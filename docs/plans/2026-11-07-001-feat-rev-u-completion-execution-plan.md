@@ -32,7 +32,7 @@ requires.
 **Product authority.** Owner (Stab-Rabbit-coding). Sprint order is a recommendation. Each owner-decision
 gate (§5) needs the owner's word, and nothing here closes one.
 
-**Status of this plan.** **Approved by the owner 2026-11-08.** **Theme C (tail EDF cooling, S42–S54) added 2026-11-16 on the owner's direction.** S0 and S1 are closed. **OD-17 decided 2026-11-11** (option D, rounded end plate with fillets, 22.8° taper kept); **S2 implements it** from `docs/plans/2026-11-11-001-sprint-2-handoff.md`.
+**Status of this plan.** **Approved by the owner 2026-11-08.** **Theme C (tail EDF cooling, S42–S54) added 2026-11-16 on the owner's direction.** S0 and S1 are closed. **OD-17 decided 2026-11-11** (option D, rounded end plate with fillets, 22.8° taper kept); **S2 implements it**; the 2026-11-11 handoff (`docs/plans/2026-11-11-001-sprint-2-handoff.md`) is superseded, and the S2 status lines below are the current source.
 
 ## 1. Definition of "complete"
 
@@ -198,7 +198,7 @@ bore to the disconnect bay. (The bay itself, NAC-64-ASM-03, was closed 2026-11-0
 inserts, open mouth.)
 - Open an exit from the bore mouth (trunnion/collar side port or a spar-tip exit slot), route to the
   bay, set harness lengths; SPAR-20-WIREOD (record the measured or datasheet wire OD, cite it).
-- Exit: `--stage cable` finds a route at r 0.32 in (8.14 mm) on both sides; routed length recorded;
+- Exit (amended by the owner, OD-24 item 1): `--stage wires` passes on both sides (was `--stage cable` at r 0.32 in (8.14 mm)); routed length recorded;
   centreline bend radius ≥ 3 × wire OD (the repo's NASA-STD-8739.4A citation; verify the clause, per
   `REFERENCES.md`) at every bend. Both WA-R10 entries closed. −3.
 - Est. 1 / 2 / 3.

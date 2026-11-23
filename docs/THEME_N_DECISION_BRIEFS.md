@@ -681,7 +681,7 @@ material study's thicknesses.
 neighbours' contour, plus a continuous pad over ESC B − from Z 68.1 to 81 mm**. Every channel then has
 at least the study's 0.059 in (1.5 mm) floor. It costs about 0.002 lbm (0.9 g) per nacelle, with the
 fill box as an upper bound of 1.1 g, and departs at most 0.038 in (0.96 mm) outward along one
-0.50 in (12.7 mm) strip. Re-issued 2026-11-23 after two adversarial review cycles: cycle 1 verdict
+0.42 in (10.5 mm) wide, 0.50 in (12.7 mm) long strip. Re-issued 2026-11-23 after two adversarial review cycles: cycle 1 verdict
 "does not stand", cycle 2 "stands with changes" (see below).
 
 ### What we measured
@@ -718,7 +718,7 @@ three wires pass beside it, on solid skin.
 **The 0.54 vs 1.59 mm cross-check (finding 2).** 0.54 mm is real. It is the ESC B − skin at Z 69–70,
 where the wire leaves the bay lip. The containment method and the first method agree on it, and the
 coarse exploratory run that read 1.59 mm stepped over it. It is not on the socket edge: ESC B − is at
-Y +9.5 mm, outside the socket's Y −6 to +1.
+Y +9.5 mm, outside the socket's Y −6.5 to +2.5.
 
 ![Inboard face, X-ray, decided pivot: channels in red from the spar mouth (top) to the four bay studs (bottom)](figures/brief_od17_breach_xray.png)
 
@@ -762,7 +762,7 @@ owner classes this skin as load-bearing, the study's stiffness-parity rule appli
 | **Structural integrity** | Below the floor (0.54 mm) and open. **Fails.** | Meets the floor. The 8.5 mm pad is a thick local boss. **Passes**, but poor. | Breaks the skin for 16 mm under the junction-fairing footprint (Z ≥ 74.3 at H1). **Marginal**: no one has shown whether that skin is in the load path. | Integral; restores solid skin where the socket was. **Passes.** |
 | **Mechanism and component interactions** | No change. | An 8.5 mm pad at Z 70–78 sits forward of the fairing (Z ≥ 74.3) and overlaps it in Z. **Open.** | Screw bosses must clear the channels and the bay; not yet laid out. **Open.** | The fill stops at X 46.8, short of the neighbouring face (47.3), so it adds no outward departure. The ESC B − pad starts at the bay opening edge (Z 68.1); its clearance from the bay closure and stud access is not checked. Its aft end (Z 74–81) sits inside the fairing footprint. **Open:** clash check against the bay and the fairing. |
 | **Weight and balance** | 0. | +0.0017 lbm (0.76 g) per nacelle (ESTIMATE). | +0.004 lbm (1.8 g) per nacelle (ESTIMATE). | About +0.002 lbm (0.9 g) per nacelle (ESTIMATE). Upper bound 1.1 g: the 10 × 9.5 × 9.4 mm fill box plus the 88 mm³ pad, PA CF 1.11 g/cm³. CG effect nil. |
-| **Canonical shape** | Keeps the socket, a canonical-model artifact. | An 8.5 mm boss on the inboard face. **Poor.** | Flush; one panel line. | The fill restores the intended face. One 12.7 mm strip up to 0.96 mm proud at ESC B −. |
+| **Canonical shape** | Keeps the socket, a canonical-model artifact. | An 8.5 mm boss on the inboard face. **Poor.** | Flush; one panel line. | The fill restores the intended face. One 10.5 mm wide, 12.7 mm long strip up to 0.96 mm proud at ESC B −. |
 
 ### Recommendation
 
@@ -771,7 +771,7 @@ owner classes this skin as load-bearing, the study's stiffness-parity rule appli
 - It closes every channel to the study's floor.
 - It removes a canonical-model artifact rather than building over it. This is the treatment the
   inboard boss socket got in Rev R2.
-- It departs from the outer surface by under 1 mm on one 12.7 mm strip.
+- It departs from the outer surface by under 1 mm on one 10.5 × 12.7 mm strip.
 - It costs about 1 g per nacelle and adds no part.
 
 The margin over X2 is smaller than the first re-issue implied. X2 spans the whole thin ESC B − run,
@@ -792,7 +792,7 @@ was not run: cycle 2 kept the recommendation and corrected its pad extent.
 | # | Challenge | Class | Response |
 | --- | --- | --- | --- |
 | 1 | An open trough at Z 71–77 was hidden by the mouth exclusion, and the bay mouth was misstated. | fixed | Traced to a vestigial socket in the canonical shell, not to any of our cuts. The tool now uses containment and first-crossing, and excludes only the SCAD bay (Z 54.1–68.1). X3 added. |
-| 2 | The 0.54 vs 1.59 mm discrepancy: both are artifacts, and the true minimum is negative on all four wires. | partly rebutted | Only ESC A + is in the socket (Y −3.7). The other wires are at Y +3.7 and ±9.5, outside Y −6 to +1, and containment finds no open length on them. 0.54 mm on ESC B − is real; the coarse run missed it. |
+| 2 | The 0.54 vs 1.59 mm discrepancy: both are artifacts, and the true minimum is negative on all four wires. | partly rebutted | Only ESC A + is in the socket (Y −3.7). The other wires are at Y +3.7 and ±9.5, outside Y −6.5 to +2.5, and containment finds no open length on them. 0.54 mm on ESC B − is real; the coarse run missed it. |
 | 3 | Fairing coverage aft of Z 88 was asserted, not measured. | fixed (pod) / open (wing side) | With first-crossing plus containment, no open length aft of Z 81 at H1. The pod's own collar and fairing are in the measured render. The wing-fixed fairing is not needed for closure. |
 | 4 | The bottom line understated the pad (2.4 mm). | fixed | The target is now the study floor (1.5 mm, not 2.0). X3's maximum departure, 0.96 mm, is stated in the bottom line. |
 | 5 | The mechanism check passed by construction (one gap only). | open | Assembled clash check of the ESC B − pad at Z 78–81 against the junction fairing at H1, at S4.5. |
@@ -828,6 +828,8 @@ was not run: cycle 2 kept the recommendation and corrected its pad extent.
 
 1. Add `smooth_socket_fill()` to `nacelle_pod_64mm_tandem.scad`, next to `smooth_boss_fill()` in Zone A,
    and the ESC B − pad. Re-render, re-run this tool on both sides at H1, then the S4.5 re-bake.
+   Pass on each side: minimum skin >= 1.5 mm by minimum distance from the channel surface, and no open
+   length on any wire.
    WBS NAC-64-OD17-BREACH.
 2. Record the owner's classification of the skin in NAC-64-OD17-BREACH.
 
@@ -877,6 +879,10 @@ was not run: cycle 2 kept the recommendation and corrected its pad extent.
 - 2026-11-22 — S4.1 keep-out frame fix (WBS NAC-64-ESC-KEEPOUT-FRAME): the inboard / nav keep-outs were
   mirrored, so G1's ESC A power bay (az 336) sat in the trunnion gear cavity (2,229 mm³). ESC A re-sited to
   az 210 / 268 (margin −1.78 mm, was −0.94); ESC B (H1) unchanged; H1 pivot Z 109.27 mm. G1 and H1 stand.
-- 2026-11-23 — Brief I: cycle-2 review applied (real filled mesh; continuous ESC B − pad; ~0.9 g).
-- 2026-11-23 — Brief I re-issued after the adversarial review: containment measurement, canonical-shell socket found, X3 recommended.
-- 2026-11-23 — Brief I added (NAC-64-OD17-BREACH: close the OD-17 wire-channel skin breach), written with the decision-brief skill.
+- 2026-11-23 — Brief I: cycle-2 review applied
+  (real filled mesh; continuous ESC B − pad; ~0.9 g).
+- 2026-11-23 — Brief I re-issued after the adversarial review: containment measurement,
+  canonical-shell socket found, X3 recommended.
+- 2026-11-23 — Brief I added (NAC-64-OD17-BREACH: close the OD-17
+  wire-channel skin breach),
+  written with the decision-brief skill.

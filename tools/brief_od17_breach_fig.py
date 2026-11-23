@@ -12,10 +12,13 @@ draws the brief's figures.
 
 METHOD
   Per wire: densify the path; drop samples inside the bend chamber (dia 42.6 about the spar axis,
-  X > 36.8) and inside the disconnect bay (Z < 64.6); drop samples where the pod's own outer surface
-  is below r 40 mm (the bay's designed open mouth).  Skin over channel = outermost pod hit along the
-  radial ray at the sample - (sample radius + 3.25 mm).  Pad thickening = max(0, 2.0 - skin); pad
-  volume = thickening x (channel 6.5 + 2 x 2.0 mm) x path length (ESTIMATE, a strip model).
+  X > 36.8) and inside the SCAD disconnect bay (Z < BAY_Z1 = 68.09, all Y).  Containment first: a
+  channel centre outside the pod is open (negative skin).  Otherwise skin = FIRST outward crossing
+  on the radial ray - (sample radius + 3.25 mm).  Radial, not surface-normal: reads up to 1/cos
+  thick on a sloping face (minimum-distance re-check pending, Brief I C2-5).  Pad thickening =
+  max(0, TARGET - skin), TARGET 1.5 mm (SLS study floor; 2.0 if the skin is classed load-bearing);
+  pad volume = thickening x (channel + 2 x 2.0 mm) x path length (ESTIMATE, strip model).  X3 is
+  measured on a boolean-filled mesh (filled()).  This is a figure tool, not a gate: it exits 0.
 
 Usage:  /usr/bin/python3 tools/brief_od17_breach_fig.py --pod118 NOCH_118.stl --pod109 NOCH_109.stl
             [--json OUT] [--outdir docs/figures]
