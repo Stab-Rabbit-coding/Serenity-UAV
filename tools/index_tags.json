@@ -11123,6 +11123,14 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-11-28-S4.5-x3-and-s5-start.md": {
+      "description": "What changed",
+      "tags": [
+        "documentation",
+        "security"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -17714,6 +17722,7 @@
       "docs/handoffs/2026-11-02-canonical-gear-box-closeout.md",
       "docs/handoffs/2026-11-02-nacelle-exterior-canon.md",
       "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md",
+      "docs/handoffs/2026-11-28-S4.5-x3-and-s5-start.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -18410,6 +18419,7 @@
       "docs/VERIFY_PLACEMENT_WORKFLOW.md",
       "docs/WBS.md",
       "docs/brainstorms/2026-09-29-commo-standalone-node-requirements.md",
+      "docs/handoffs/2026-11-28-S4.5-x3-and-s5-start.md",
       "docs/plans/2026-08-25-001-finish-avionics-plan.md",
       "docs/plans/2026-08-25-003-feat-emi-rf-design-test-plan-plan.md",
       "docs/plans/2026-09-15-001-first-flight-readiness-plan.md",
