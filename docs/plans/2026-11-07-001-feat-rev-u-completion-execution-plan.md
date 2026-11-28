@@ -212,7 +212,7 @@ inserts, open mouth.)
   open in S2: OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST, OD17-JUNC-RETEST, OD17-CFD-BLOCKAGE (agent, after
   S4) and NAC-64-WIRE-QUAL (owner bench test). **New S2 defect:** NAC-64-OD17-BREACH (found 2026-11-22):
   the drawn route breaks through the inboard pod skin at Z 79-86 mm -- the S2 exit proved bend radius and
-  duct clearance but never the skin. Owner decision (OD-17). `--stage wires` and `--stage bay` re-checked
+  duct clearance but never the skin. Owner decided 2026-11-28 (OD-17 amendment, Brief I): X3, fill the canonical-shell socket plus a continuous ESC B − pad; skin non-load-bearing; built at S4.5. `--stage wires` and `--stage bay` re-checked
   PASS on the G1 pod source; re-run after the S4.5 pivot move. Not S2: OD17-TOOLS-01 and WBS-BURNDOWN-01
   (excluded by the handoff); the 2026-11-11 feed-wire decisions (FEED-THERM, DESIGN-AMPS, PHASE-TEST,
   FUSE-COORD, WIRE-10AWG-MASS) belong to the bench blocks and the power work.

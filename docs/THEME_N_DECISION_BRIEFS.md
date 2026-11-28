@@ -810,9 +810,32 @@ was not run: cycle 2 kept the recommendation and corrected its pad extent.
 | C2-7 | Pre-mortem: padding only the strips leaves ESC B − at 0.6–1.3 mm. | fixed | Same fix as C2-1. |
 | C2-8 | Presentation: the 1.67 mm was misattributed; extents differed between prose and code. | fixed | The table cites ESC A + 1.72 mm; extents match the code. |
 
+### Owner decision (2026-11-28)
+
+**X3 chosen**, recorded as an amendment to OD-17. It is built at S4.5, together with the pivot move to
+Z 109.27 mm.
+
+**Skin load category: non-load-bearing.** The owner asked what loads the skin carries; the answer
+below uses the statics-and-dynamics and mechanical-engineering skills.
+
+- **Load path.** Thrust, fan weight and rotor gyroscopic loads go from the motor spider (Z 87.75) aft
+  to the trunnion collar. None of them crosses the channel section at Z 68–81.
+- **What does cross it:**
+  - inlet-lip suction, 5.2 lbf (23.2 N): half of 10.45 lbf (46.5 N) thrust per nacelle; the lip
+    share is ASSUMED as an upper bound;
+  - the intake section's inertia: 0.45 lbm (202 g) at a load factor of 10 (ASSUMED), giving 4.5 lbf
+    (19.8 N) of shear and 6.2 lbf·in (0.70 N·m) of bending.
+- **Stress.** On a skin-only ring (1.5 mm at r 45 mm; duct wall ignored): axial 8 psi, bending 11 psi,
+  shear 13 psi. Combined von Mises 30 psi (0.21 MPa).
+- **Margin.** About 130 against 8,930 psi (61.6 MPa), the Z-direction strength in
+  `sls_min_wall.props("any")`, even with the 2.25 load-bearing factor. The margin is about 70 if the
+  ledger's thrust is per nacelle.
+- **What governs.** The local handling press does (0.72 mm needed), so the study's 1.5 mm floor
+  applies.
+
 ### Still unverified
 
-- **The load category of this skin.** The owner's call: non-load-bearing means the 1.5 mm floor;
+- ~~**The load category of this skin.**~~ Decided 2026-11-28: non-load-bearing (see above). The owner's call: non-load-bearing means the 1.5 mm floor;
   load-bearing means the parity rule, 2.0 mm with XY fixed or 2.8 mm in any orientation. Under parity,
   X3's ESC B − pad grows to about 1.5 mm and the filled socket needs 2.0 mm over ESC A +; it gives
   1.70 mm (ESTIMATE).
@@ -879,6 +902,8 @@ was not run: cycle 2 kept the recommendation and corrected its pad extent.
 - 2026-11-22 — S4.1 keep-out frame fix (WBS NAC-64-ESC-KEEPOUT-FRAME): the inboard / nav keep-outs were
   mirrored, so G1's ESC A power bay (az 336) sat in the trunnion gear cavity (2,229 mm³). ESC A re-sited to
   az 210 / 268 (margin −1.78 mm, was −0.94); ESC B (H1) unchanged; H1 pivot Z 109.27 mm. G1 and H1 stand.
+- 2026-11-28 — Brief I: owner chose X3 (OD-17 amendment); skin classed non-load-bearing
+  (statics: margin ~130); built at S4.5.
 - 2026-11-23 — Brief I: cycle-2 review applied
   (real filled mesh; continuous ESC B − pad; ~0.9 g).
 - 2026-11-23 — Brief I re-issued after the adversarial review: containment measurement,

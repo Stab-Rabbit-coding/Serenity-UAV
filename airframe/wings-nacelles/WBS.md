@@ -2582,8 +2582,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             the adversarial review): at H1 only ESC A + is open (7.4 mm, through a vestigial socket
             in the canonical shell, Y -6..+1, Z 70-78); ESC B - has 0.54 mm at Z 70.  Recommends
             X3, filling the socket and a continuous ESC B - pad, Z 68.1-81 (~0.9 g, <= 0.96 mm proud;
-            two review cycles).  OWNER DECISION
-            PENDING.
+            two review cycles).  OWNER DECIDED
+            2026-11-28: X3, an OD-17 amendment; skin non-load-bearing (1.5 mm floor); built at S4.5.
             CAUTION: as published, the inboard skin is open over the 10 AWG power feed.  Airflow
             into the open channel and chafe on its edges can damage the insulation; a short on the
             feed loses a fan (aircraft loss; per AGENTS.md sec. 6 a WARNING only if people are
