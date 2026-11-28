@@ -16690,6 +16690,13 @@
       ],
       "archived": false
     },
+    "tools/nacelle64_wire_twist.py": {
+      "description": "nacelle64_wire_twist.py -- NAC-64-WIRE-TWIST: OD-17 10 AWG feed wires taking the tilt as twist.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nacelle_64_proportion_trade.py": {
       "description": "nacelle_64_proportion_trade.py \u2014 multi-objective sweep of the 64 mm nacelle's",
       "tags": [
@@ -21632,6 +21639,7 @@
       "tools/nacelle64_optD_concept.py",
       "tools/nacelle64_optD_glove.py",
       "tools/nacelle64_wing_fairing.py",
+      "tools/nacelle64_wire_twist.py",
       "tools/nacelle_64_proportion_trade.py",
       "tools/nacelle_64_scale.py",
       "tools/nacelle_cowl_fair.py",

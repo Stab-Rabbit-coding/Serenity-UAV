@@ -3379,6 +3379,21 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
     stroke (it adds to the tilt-drive load), their torsional fatigue life, and the wing-side exit from
     the spar, which is not drawn. Done when each is computed or measured and cited; the fatigue part
     shares the bench rig of NAC-64-WIRE-QUAL.
+    - [x] Computed 2026-11-28 (`tools/nacelle64_wire_twist.py`; C11000 G 6,400 ksi / E 17,000 ksi from
+          the Copper Development Association C11000 page; 105/30 stranding from REF-PWR-016; 30 AWG
+          strand dia from the standard table, REQUIRES VERIFICATION):
+          - **Torque on the tilt drive:** about 2.4 lbf*in (0.27 N*m) for the four wires, with
+            strands free to slide plus the jacket. The upper bound is 246 lbf*in if the strands lock.
+          - **Axial slack:** the helix lengthens each off-axis wire by 0.025 in (0.64 mm), so the run
+            must provide that much.
+          - **Strand strain:** 0.44 % shear per 140 deg stroke over the model's 2.76 in (70 mm). That
+            is plastic in soft copper, so each transition is a low-cycle fatigue cycle. Keeping it to
+            0.10 % needs about 12.2 in (310 mm) of free twist length.
+    - [ ] Fatigue life: needs a strain-life curve for the strand temper; none was reachable
+          (copper.org's property table is on a host outside the network allowlist). Measure it on the
+          NAC-64-WIRE-QUAL bench at 0.44 % strand shear.
+    - [ ] Real twist length available in the spar bore, and the wing-side exit (not drawn): S6 wing
+          work.
 - [ ] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** Finding 3
     of the brief review (owner: keep the end-plate decision, add a dated caveat, retest). The 14 % drag
     advantage of the rounded end plate over the 1.50 in glove compared two idealised zero-wall bodies.
