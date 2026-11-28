@@ -3961,6 +3961,13 @@
       ],
       "archived": false
     },
+    "avionics/datasheets/extracted/KST_CM07.json": {
+      "description": "JSON data (21 top-level keys)",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
     "avionics/datasheets/extracted/TPSM828224SILR_c2607d.json": {
       "description": "JSON data (15 top-level keys)",
       "tags": [
@@ -20050,6 +20057,7 @@
       "avionics/datasheets/ecs-inc/ECX-2236.pdf",
       "avionics/datasheets/epson/TG2520SMN_en-2584158.pdf",
       "avionics/datasheets/extracted/AM625_PB2I_header_mux.json",
+      "avionics/datasheets/extracted/KST_CM07.json",
       "avionics/datasheets/extracted/TPSM828224SILR_c2607d.json",
       "avionics/datasheets/extracted/manifest.json",
       "avionics/datasheets/ezurio/ezurio-datasheet-sterling-lwb5plus-usb-adapter.pdf",

@@ -76,8 +76,13 @@ CM07 = {
     "L": 20.5,
     "W": 7.5,
     "H": 19.0,
-    "stub": 4.5,
-}  # axial, radial, tangential; shaft 4.5 from aft end
+    "stub": 4.99,
+    "lugs": 28.5,
+    "lug_t": 1.2,
+    "lug_top": 13.4,
+}  # axial, radial, tangential; shaft 4.99 from the aft body end, on the centreline; lugs 28.5 over,
+#  1.2 thick, top 13.4 above the base, Ø2 holes on 24.5 -- KST CM07 sheet 2026-05 drawing [REF-ACT-006]
+#  (was 4.5, an estimate; corrected 2026-11-28 from the published drawing, owner direction)
 T_CONT, T_STALL6 = 0.45 * 0.0980665, 1.80 * 0.0980665  # N.m
 SPRING, FS = 2.0, 1.5
 F1_FLAP_L = 46.6

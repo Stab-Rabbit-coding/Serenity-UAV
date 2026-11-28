@@ -2629,7 +2629,19 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         0, ring vs linkage 0/0, stops engage, nozzle slide-off 0.
         - [ ] **SERVO-01.a** — pod + nozzle + cover + bellcrank re-render, bake,
             mass/CG (PIVOT_Z re-converge), census re-run.
-        - [ ] **SERVO-01.b** — verify KST X06 + BMS dims/torque on physical units
+        - [x] **SERVO-01.b** — CLOSED 2026-11-28 by the published KST CM07 sheet (owner direction: use
+              the published specifications; sheet 2026-05, `avionics/datasheets/kst/`, extraction
+              `avionics/datasheets/extracted/KST_CM07.json`, REF-ACT-006).
+              - **Confirmed:** body 20.5 x 7.5 x 19 mm; torque 1.80 kgf*cm at 6.0 V; the
+                performance chart's continuous zone ends ~0.45 kgf*cm at 7.4 V.
+              - **New from the drawing:** shaft 4.99 mm from the body end, on the centreline (the
+                tools had 4.5); lugs 28.5 mm over x 1.2 mm thick, top 13.4 mm above the base, with
+                Ø2 holes on 24.5 mm; spline 2.7 mm proud.
+              - **Consequence:** `tools/nozzle64_f1_drive.py` now FAILS on 3 bellcrank-arm samples
+                inside the 0.6 mm case clearance (clean at 4.5, first hit at 4.7). Fix with the
+                F1-B review fixes: shift the servo or the bellcrank about 0.5 mm. The pocket
+                (`nsv_servo_body`) also needs the lug envelope and 2 screw bosses.
+              Original: verify KST X06 + BMS dims/torque on physical units
             (REF-ACT-004/005 are secondary sources).
         - [ ] **SERVO-01.c** — U8 bench: flap load at the ball <= 1.7 N, spring
             cam-out with servo seized (KTD3 fail-open), refit with servo at open.
