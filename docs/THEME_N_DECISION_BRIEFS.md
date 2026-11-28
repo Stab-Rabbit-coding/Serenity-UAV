@@ -812,8 +812,8 @@ was not run: cycle 2 kept the recommendation and corrected its pad extent.
 
 ### Owner decision (2026-11-28)
 
-**X3 chosen**, recorded as an amendment to OD-17. It is built at S4.5, together with the pivot move to
-Z 109.27 mm.
+**X3 chosen**, recorded as an amendment to OD-17. The fill and pad are built at S4.5 (eefc73a). The pivot move to Z 4.302 in (109.27 mm), H1,
+converges after S5 (owner 2026-11-28; plan S4/S5 status).
 
 **Skin load category: non-load-bearing.** The owner asked what loads the skin carries; the answer
 below uses the statics-and-dynamics and mechanical-engineering skills.
@@ -839,7 +839,7 @@ below uses the statics-and-dynamics and mechanical-engineering skills.
   load-bearing means the parity rule, 2.0 mm with XY fixed or 2.8 mm in any orientation. Under parity,
   X3's ESC B − pad grows to about 1.5 mm and the filled socket needs 2.0 mm over ESC A +; it gives
   1.70 mm (ESTIMATE).
-- **The fill and the ESC B − pad as built in the SCAD.** Re-measure on the re-baked H1 pod at S4.5 by
+- **The fill and the ESC B − pad as built in the SCAD.** Re-measure on the H1 pod at the single re-bake after S5 by
   minimum distance from the channel surface, not by radial rays (C2-5).
 - **ESC B − pad against the bay closure and stud access** (C2-3).
 - **The port pod.** Not measured separately (finding 8).
@@ -850,7 +850,7 @@ below uses the statics-and-dynamics and mechanical-engineering skills.
 ### If chosen
 
 1. Add `smooth_socket_fill()` to `nacelle_pod_64mm_tandem.scad`, next to `smooth_boss_fill()` in Zone A,
-   and the ESC B − pad. Re-render, re-run this tool on both sides at H1, then the S4.5 re-bake.
+   and the ESC B − pad. Re-render, re-run this tool on both sides at H1, then the single re-bake after S5.
    Pass on each side: minimum skin >= 1.5 mm by minimum distance from the channel surface, and no open
    length on any wire.
    WBS NAC-64-OD17-BREACH.
