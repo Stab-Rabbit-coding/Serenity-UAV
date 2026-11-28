@@ -14276,6 +14276,13 @@
       ],
       "archived": false
     },
+    "docs/solutions/workflow-issues/derived-target-assumes-unbuilt-work.md": {
+      "description": "A derived target silently assumed work from a later sprint",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/solutions/workflow-issues/generate-open-item-views-never-hand-patch-them.md": {
       "description": "A \"generated\" open-items view that has no generator becomes the source of truth by accident",
       "tags": [
@@ -18107,6 +18114,7 @@
       "docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md",
       "docs/solutions/runtime-errors/pcbnew-flip-segfault-before-board-add.md",
       "docs/solutions/workflow-issues/a-recorded-route-or-clearance-goes-stale-when-its-part-changes.md",
+      "docs/solutions/workflow-issues/derived-target-assumes-unbuilt-work.md",
       "docs/solutions/workflow-issues/generate-open-item-views-never-hand-patch-them.md",
       "docs/solutions/workflow-issues/read-the-decision-record-before-verifying-first-pass-geometry.md",
       "docs/structural_analysis.md",
