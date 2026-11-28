@@ -3034,8 +3034,22 @@ module trunnion_collar_cut() {
 T_NAV_AZ = 210;   // [deg] part frame; 35 deg from the 175 bolt, 45 from 255
 
 // ── Parse-time checks specific to the 64 mm pod ──────────────────────────────
-assert(EDF2_Z_EXIT <= NOZZLE_RING_Z,
-       "motor-2 tail enters the nozzle pocket — axial fit gate (R11) fails");
+// R11 restated 2026-11-28 (S5, Brief F F1): the old gate (EDF2_Z_EXIT <= NOZZLE_RING_Z) was an axial
+// stand-in for "the motor-2 can does not hit the nozzle".  Under F1 the hinge moves to the canonical
+// petal root and the can tail sits ~3.5 mm aft of the hinge, inside the petal zone, which is fine as
+// long as the closed flaps' inner face clears the can radially.  Copies of the iris values (keep in
+// step with nacelle_nozzle_iris_64mm.scad's echo NZ64 = [R_HINGE, PHI_CLOSED, ...] and FLAP_THICKNESS):
+R11_R_HINGE    = 34.5;    // [mm] hinge circle radius (iris R_HINGE, 64 mm)
+R11_PHI_CLOSED = 9.93;    // [deg] closed flap angle at FLAP_LENGTH 46.6 (F1); 12.95 at 36.0 (F0)
+R11_FLAP_T     = 2.5;     // [mm] iris FLAP_THICKNESS
+R11_HINGE_DZ   = 15.0;    // [mm] iris HINGE_Z = THROAT_LEN, from the ring pocket face
+R11_CAN_R      = 27.80 / 2;  // [mm] QF2822 can Ø27.80 (REF-EDF-003 8-4.jpg, VERIFY)
+R11_CLEAR_MIN  = 2.0;     // [mm] radial clearance required
+r11_dz    = EDF2_Z_EXIT - (NOZZLE_RING_Z + R11_HINGE_DZ);      // can tail aft of the hinge
+r11_inner = R11_R_HINGE - max(r11_dz, 0) * tan(R11_PHI_CLOSED) - R11_FLAP_T;
+echo(R11 = [EDF2_Z_EXIT, NOZZLE_RING_Z + R11_HINGE_DZ, r11_dz, r11_inner, R11_CAN_R]);
+assert(EDF2_Z_EXIT <= NOZZLE_RING_Z || r11_inner - R11_CAN_R >= R11_CLEAR_MIN,
+       "motor-2 can is not clear of the closed nozzle flaps — fit gate (R11) fails");
 assert(EDF1_Z_ENTRY >= P64_LIP_A,
        "rotor 1 is inside the lip — it must run in the constant 64 mm bore");
 assert(MOTOR_BOLT_R + M3_CLEAR_D / 2 < R_HUB,

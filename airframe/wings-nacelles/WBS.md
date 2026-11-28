@@ -2301,9 +2301,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             Supersedes NAC-64-SERVO-L1.
             - [ ] S5 build start (2026-11-28): the iris renders with FLAP_LENGTH 46.6 (solve 9.93 /
                   -1.97 deg, no asserts). The pod at P64_Z_NOZ 160.25 fails R11
-                  (EDF2_Z_EXIT 178.8 <= NOZZLE_RING_Z) as Brief F predicted. Next: restate R11 as a
-                  radial clash gate (closed-flap inner surface vs motor-2 can over Z 175.25-178.8),
-                  then trim the pod skin aft of the root and the stage-2 liner to the housing face,
+                  (EDF2_Z_EXIT <= NOZZLE_RING_Z) as Brief F predicted. R11 RESTATED 2026-11-28 as a
+                  radial gate: at F1 the can tail is 1.65 mm aft of the hinge and the closed flaps'
+                  inner face (31.7 mm) clears the Ø27.80 can by 17.8 mm (>= 2.0 required). Next: trim the pod skin aft of the root and the stage-2 liner to the housing face,
                   move the CM07 pocket / cover / screw, re-derive the cam, and run the F1-B generator.
                   Pivot converges after S5 (owner 2026-11-28).
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
