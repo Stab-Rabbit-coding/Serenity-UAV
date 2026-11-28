@@ -251,6 +251,22 @@ inserts, open mouth.)
 - Est. 1 / 2 / 3.
 
 **S6 — Wings and spar.** Needs OD-9 (closed 2026-11-21: SPAR-25-5 superseded).
+- **Status 2026-11-28 (triage).**
+  - **Done.**
+    - Both wings re-render watertight. Each is 5.55 in³ (91.0 cm³), the same as the published
+      meshes, so no re-bake is needed.
+    - SPAR-20-TSCALE closed: airfoil integrity PASS at root t/c 17.7 % and tip t/c 26.7 %.
+    - The ledger is recomputed: hover_twin_2200 AUW 15.28 lbm (6,933 g), T/W 1.37.
+  - **Unblocked, not yet done.** WA-R3/R17, the split-collar part (mesh plus BOM row). This is the
+    exit item left that needs no outside input.
+  - **Blocked on outside data.**
+    - SPAR-20-ALLOW needs a CF tube coupon or mill allowable.
+    - SPAR-20-AERO needs wing CFD or bench lift data before any S1223 performance claim.
+    - The SPAR-02 bolt pattern needs the physical part.
+  - **Needs an owner call.** SPAR-25-6's actuator re-select (a gearmotor or stepper on the AK7455)
+    conflicts with SPAR-02's "DS3225 stands".
+  - **Stale.** SPAR-20-8 (re-datum the nozzle drive on the trunnion, delete the spar crank) predates
+    the servo nozzle drive (F1-B), and F1-B supersedes it.
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
 - Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.

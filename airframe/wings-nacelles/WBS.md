@@ -3166,7 +3166,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     including the 7.6 N lift figure at `wings_s1223_revo.scad` L35 — becomes
     **requires-verification** until CFD or bench data exists. Do not present the
     re-lofted wing as an S1223 performance match.
-- [ ] **SPAR-20-TSCALE** — `s1223_section()` carries a note that `t_scale` was
+- [x] **SPAR-20-TSCALE** — CLOSED 2026-11-28 (S6): `tools/wing_airfoil_integrity.py` PASS at the built scales
+    (root t_scale 1.460, max t/c 17.72 %; tip 2.200, 26.70 %; both closed, valid sections).  Original:
+    `s1223_section()` carries a note that `t_scale` was
     intended for 0.85–1.0 and had "left that range long ago" at 1.25. This work
     takes it past 2.0; run `tools/wing_airfoil_integrity.py` before any
     downstream gate.
@@ -3394,13 +3396,17 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
           NAC-64-WIRE-QUAL bench at 0.44 % strand shear.
     - [ ] Real twist length available in the spar bore, and the wing-side exit (not drawn): S6 wing
           work.
-- [ ] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** Finding 3
+- [ ] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** RUNNING 2026-11-28: as-built
+    glove body `geom_asbuilt.py S --glove` (glove widened 28 -> 30 mm half-width, APPROXIMATION of the
+    end plate's 2 mm wall; same open bore and real parts), case `glove_asbuilt`, to compare with
+    `asbuilt` (0.806 N). Finding 3
     of the brief review (owner: keep the end-plate decision, add a dated caveat, retest). The 14 % drag
     advantage of the rounded end plate over the 1.50 in glove compared two idealised zero-wall bodies.
     Re-run both on as-built geometry (printed wall, bore treatment as decided under OD17-FAIR-BORE) with
     `tools/od17_junction_cfd/`. Done when the brief's OD-17 junction basis cites the as-built
     comparison; if the glove then wins, it returns to the owner.
-- [ ] **OD17-CFD-BLOCKAGE — Check the strip CFD for blockage (2026-11-16).** Finding
+- [ ] **OD17-CFD-BLOCKAGE — Check the strip CFD for blockage (2026-11-16).** RUNNING 2026-11-28: the
+    as-built and end-plate cases at Y +-0.24 m (`mkcase.py S <body> 0.24`, cases `*_y240`). Finding
     14 (owner: correct the far field and check blockage). The domain's slip far-field walls are 4.7 in
     (120 mm) above and below the tilt axis (`mkcase.py`), not 1.8 in as the brief said. Measured
     blockage (frontal area of the body over the domain cross-section, 2026-11-16): 15.4 % as-built,
