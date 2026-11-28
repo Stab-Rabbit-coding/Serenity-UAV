@@ -1652,7 +1652,17 @@ reported an 8.60 mm/side mortise foul against a correctly-sized mortise. See
     `docs/TILT_DRIVE_CONTROL_SPEC.md` §7.3 for the bench test that decides it.
     **BLOCKS flight release.**
 
-- [ ] **WA-R17 — Split-collar pinch clamp (WA-R3) is still not a part.** The
+- [ ] **WA-R17 — Split-collar pinch clamp (WA-R3) — PART MADE 2026-11-28 (S6); placement open.**
+    - [x] `airframe/openscad/wings/spar_split_collar.scad` -> `airframe/stls/wings/spar_split_collar.stl`:
+          - Ø1.19 in (30.2 mm) OD x 0.79 in (20 mm); 5 mm wall over a 20.2 mm slide-on bore.
+          - 2.0 mm split. 1.06 mm stays open after closing on a 19.9 mm tube (asserted).
+          - 2 x M3 screws into M3x6 heat-set inserts, with 2.0 mm wall round each insert. No set screws.
+          - Watertight; 0.024 lbm (11.1 g) each.
+          - BOM row PRINT-SPAR-COLLAR, qty 2.
+    - [ ] Its station on the spar at the fuselage wall (against the root flange / Ø30.1 socket boss)
+          in the fuselage-mid assembly, with a clash check. Screw torque and insert pull-out on the
+          bench.
+    Original:
     Ø30.1 socket boss now matches the ~Ø30 clamp envelope WA-R3 specifies, but
     the clamp itself has no SCAD, no STL and no BOM row. ≥ 5 mm wall over Ø20,
     M3 heat-set inserts, 2 screws, **positive split gap when clamped** (if the

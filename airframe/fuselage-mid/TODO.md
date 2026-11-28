@@ -150,6 +150,6 @@
 - [ ] WA-R18 — Mass/CG/T-W re-derivation after Rev S1g
 - [ ] MA-1 — Reconcile every `PRINT-*` BOM row to its STL
 - [ ] MA-7 — The BOM mass column mixes installed mass, consumable stock…
-- [ ] WA-R17 — Split-collar pinch clamp (WA-R3) is still not a part
+- [ ] WA-R17 — Split-collar pinch clamp (WA-R3) — PART MADE 2026-11-28 (S6)
 
 ---

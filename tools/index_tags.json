@@ -1532,6 +1532,14 @@
       ],
       "archived": false
     },
+    "airframe/openscad/wings/spar_split_collar.scad": {
+      "description": "spar_split_collar.scad -- WA-R3 / WA-R17 split-collar pinch clamp for the \u00d820 CF spar",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/wings/wing_tilt_pinion.scad": {
       "description": "wing_tilt_pinion.scad \u2014 nacelle tilt drive, wing-side 14T pinion (64 mm, A)",
       "tags": [
@@ -3272,6 +3280,14 @@
       "tags": [
         "cad-mesh",
         "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/wings/spar_split_collar.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -9888,7 +9904,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (231 items)",
+      "description": "Bill of materials, CSV (232 items)",
       "tags": [
         "bom",
         "specification"
@@ -9896,7 +9912,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (231 items)",
+      "description": "Bill of materials, JSON (232 items)",
       "tags": [
         "bom",
         "specification"
@@ -18886,6 +18902,7 @@
       "airframe/openscad/nacelles/nacelle_tip_gear_variants.scad",
       "airframe/openscad/nacelles/nacelle_trunnion_64mm.scad",
       "airframe/openscad/nacelles/nozzle_servo_linkage_64_params.scad",
+      "airframe/openscad/wings/spar_split_collar.scad",
       "airframe/openscad/wings/wing_tilt_pinion.scad",
       "airframe/openscad/wings/wings_s1223_revo.scad",
       "airframe/openscad/wings/wings_s1223_revo.scad.backup-2026-07-18",
@@ -19093,6 +19110,7 @@
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl",
+      "airframe/stls/wings/spar_split_collar.stl",
       "airframe/stls/wings/wing_port_s1223_revo.stl",
       "airframe/stls/wings/wing_stbd_s1223_revo.stl",
       "airframe/stls/wings/wing_tilt_pinion_port.stl",
@@ -19220,6 +19238,7 @@
       "airframe/openscad/nacelles/nacelle_tip_gear_variants.scad",
       "airframe/openscad/nacelles/nacelle_trunnion_64mm.scad",
       "airframe/openscad/nacelles/nozzle_servo_linkage_64_params.scad",
+      "airframe/openscad/wings/spar_split_collar.scad",
       "airframe/openscad/wings/wing_tilt_pinion.scad",
       "airframe/openscad/wings/wings_s1223_revo.scad",
       "airframe/openscad/wings/wings_s1223_revo.scad.backup-2026-07-18",
@@ -19417,6 +19436,7 @@
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl",
+      "airframe/stls/wings/spar_split_collar.stl",
       "airframe/stls/wings/wing_port_s1223_revo.stl",
       "airframe/stls/wings/wing_stbd_s1223_revo.stl",
       "airframe/stls/wings/wing_tilt_pinion_port.stl",
