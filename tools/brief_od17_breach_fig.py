@@ -24,7 +24,8 @@ Usage:  /usr/bin/python3 tools/brief_od17_breach_fig.py --pod118 NOCH_118.stl --
             [--json OUT] [--outdir docs/figures]
         NOCH_*.stl: the pod rendered with hollow_cavity() and od17_wire_channels() commented out,
         default frame (left shell, inboard +X), at PIVOT_Z_64 118.2 / 109.27.
-Requires: numpy, trimesh, matplotlib; the decision-brief skill's scripts/brief_fig.py (SecureControllers).
+Requires: numpy, trimesh, matplotlib; the decision-brief skill's scripts/brief_fig.py
+          (SecureControllers).
 
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner direction.
 AI note: Tool by Claude (Claude Opus 5.5, Anthropic), 2026-11-23, per AGENTS.md sec. 3.
@@ -41,19 +42,21 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-import nacelle64_hollow_skin_check as hs
 import nacelle64_optD_concept as d
 import sls_min_wall as smw
 
 REPO = Path(__file__).resolve().parents[1]
 CH_R = 3.25  # channel radius (OD17_CH_D 6.5 / 2)
-TARGET = 1.5  # pad target skin, mm = the SLS study floor (non-load-bearing); 2.0 if load-bearing XY-fixed
+# pad target skin, mm = the SLS study floor (non-load-bearing); 2.0 if load-bearing XY-fixed
+TARGET = 1.5
 STUDY_FLOOR = smw.T_PROC  # 1.5 mm, docs/SLS_MIN_WALL_THICKNESS.md
 BAY_Z1 = 61.09 + 14.0 / 2  # SCAD ESC_DISC_Z + ESC_DISC_H/2: end of the designed bay opening
 # canonical-shell socket (vestigial, inboard face): Z range and the neighbours' surface radius
-SOCKET = (68.75, 78.25, 46.8)  # Z0, Z1, neighbour face X (ray-cast canonical shell 47.3-47.6; 46.8 conservative)
+# Z0, Z1, neighbour face X (ray-cast canonical shell 47.3-47.6; 46.8 conservative)
+SOCKET = (68.75, 78.25, 46.8)
 SOCKET_Y = (-7.0, 3.0)  # 0.5 mm margin on the measured Y -6.5..+2.5
-SOCKET_MM3 = (SOCKET_Y[1] - SOCKET_Y[0]) * (SOCKET[1] - SOCKET[0]) * (SOCKET[2] - 37.4)  # ESTIMATE: Y 8 x Z 8.5 x depth to neighbours' contour
+# ESTIMATE: fill box Y x Z x depth to the neighbours' contour (socket floor X 37.4)
+SOCKET_MM3 = (SOCKET_Y[1] - SOCKET_Y[0]) * (SOCKET[1] - SOCKET[0]) * (SOCKET[2] - 37.4)
 PAD_W = 2 * CH_R + 2 * 2.0  # strip width: channel + 2 mm each side
 sys.path.insert(0, str(REPO.parent / "SecureControllers/.claude/skills/decision-brief/scripts"))
 
@@ -97,7 +100,6 @@ def skin_along(pod: trimesh.Trimesh, pz: float) -> dict:
             [np.linspace(pts[i], pts[i + 1], 40, endpoint=False) for i in range(len(pts) - 1)]
             + [pts[-1:]]
         )
-        r = np.hypot(p[:, 0], p[:, 1])
         sel = ~((np.hypot(p[:, 1], p[:, 2] - pz) < 21.3) & (p[:, 0] > 36.8)) & (p[:, 2] >= BAY_Z1)
         m = np.array([_skin_one(pod, q, pz) if ok else np.nan for q, ok in zip(p, sel)])
         ds = np.r_[0.0, np.linalg.norm(np.diff(p, axis=0), axis=1)]
@@ -125,7 +127,8 @@ def figures(res: dict, study: dict, outdir: Path, x3=None) -> list:
     col = {"ESC A +": "#c0392b", "ESC A -": "#2a6fdb", "ESC B +": "#e08a00", "ESC B -": "#8e44ad"}
     for a, (pz, rows) in zip(ax, res.items()):
         for n, v in rows.items():
-            a.plot(v["z"], v["skin_mm"], ".-", ms=3, color=col[n], label=f"{n} (min {v['min_mm']:.2f})")
+            a.plot(v["z"], v["skin_mm"], ".-", ms=3, color=col[n],
+                   label=f"{n} (min {v['min_mm']:.2f})")
         a.axhline(0, color="k")
         a.axhline(STUDY_FLOOR, color="g", ls="--")
         a.text(92, STUDY_FLOOR + 0.05, "SLS study floor 0.059 in (1.5 mm)", color="g", fontsize=8)
@@ -137,8 +140,8 @@ def figures(res: dict, study: dict, outdir: Path, x3=None) -> list:
         a.set_xlim(62, 112)
         a.set_ylim(-1.5, 6)
         a.set_xlabel("Z from intake face, mm (0.0394 in/mm)")
-        a.set_title(f"pivot Z {float(pz):.2f} mm" + (" (decided, H1)" if float(pz) < 115 else
-                                                       " (today's render)"), loc="left")
+        tag = " (decided, H1)" if float(pz) < 115 else " (today's render)"
+        a.set_title(f"pivot Z {float(pz):.2f} mm" + tag, loc="left")
         a.legend(fontsize=8, loc="upper right")
     ax[0].set_ylabel("skin left over the wire channel, mm (< 0 = channel open to air)")
     fig.suptitle("NAC-64-OD17-BREACH: skin over each OD-17 channel along its run.  "
@@ -178,7 +181,8 @@ def figures(res: dict, study: dict, outdir: Path, x3=None) -> list:
            fontsize=8)
     names = list(col)
     x0 = [round(h1[n]["min_mm"], 2) for n in names]
-    bf.margins(ax[0, 2], [f"{n} X0" for n in names] + ["all X1 (pad)", "X2 (cover)", "X3 fill + B- pad"],
+    labels = [f"{n} X0" for n in names] + ["all X1 (pad)", "X2 (cover)", "X3 fill + B- pad"]
+    bf.margins(ax[0, 2], labels,
                x0 + [TARGET, 1.5, TARGET], STUDY_FLOOR, limit_label="SLS study floor")
     a = ax[1, 0]  # mechanism: nearest wing-fixed part
     a.barh([0, 1], [81.31 - 48.1, 81.31 - 46.6], color="#3a9a5a")

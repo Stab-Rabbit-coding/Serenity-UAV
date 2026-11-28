@@ -663,7 +663,7 @@ def _assess_v2(
 
     for esc, idx in order:
         fwd, aft = loops[esc]
-        bay_ids = sel[idx * nb : (idx + 1) * nb] if len(sel) == 2 * nb else []
+        bay_ids = sel[idx * nb:(idx + 1) * nb] if len(sel) == 2 * nb else []
         if not bay_ids:
             results[esc] = None
             continue
@@ -753,7 +753,7 @@ def merge_shroud(zs, skin, scad_path):
     import re
 
     txt = Path(scad_path).read_text()
-    body = txt[txt.index("points = [") + 10 : txt.index("], faces")]
+    body = txt[txt.index("points = [") + 10:txt.index("], faces")]
     pts = np.array(
         [
             [float(v) for v in t.split(",")]

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-23",
+  "generated": "2026-11-28",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -11108,6 +11108,14 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md": {
+      "description": "What changed (this sprint)",
+      "tags": [
+        "documentation",
+        "power"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -17662,6 +17670,7 @@
       "docs/handoffs/2026-10-27-head-section-layout.md",
       "docs/handoffs/2026-11-02-canonical-gear-box-closeout.md",
       "docs/handoffs/2026-11-02-nacelle-exterior-canon.md",
+      "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -19753,6 +19762,7 @@
       "docs/figures/od3_esc_path.png",
       "docs/figures/od3_esc_thermal.png",
       "docs/handoffs/2026-10-26-split-battery-and-fe-pdb.md",
+      "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md",
       "docs/plans/2026-08-26-001-nacelle-esc-intake-integration-plan.md",
       "docs/plans/2026-08-29-002-nacelle-esc-power-routing-plan.md",
       "docs/plans/2026-09-17-001-feat-tilt-controller-open-secure-esc-build-plan.md",
