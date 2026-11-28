@@ -231,6 +231,12 @@ inserts, open mouth.)
 - Exit: `check_nacelle_deps.py --strict-parts` PASS; BOM NOT COVERED −1 row; pytest failures 3 → 1. −3.
 - Est. 1 / 1 / 2.
 
+- **Status 2026-11-28 (owner): pivot after S5.** H1 (Z 109.27 mm) assumes the F1 nozzle (S5,
+  −5.8 mm). On the built pod with G1 ESC rows the tilting CG is 115.6 mm, which is about 109.8 mm
+  with F1, in agreement with H1. So S4.5 builds Brief I X3 (done, eefc73a) and fixes the mass/CG
+  ESC rows. The pivot is converged with `tools/nacelle_mass_cg_64.py` after S5, and every pod part
+  is re-baked once.
+
 **S5 — Nozzle servo drive implementation.** Needs OD-8.
 - **Indexed 2026-11-16 (owner):** `docs/plans/2026-11-16-001-feat-nozzle-servo-selection-osc-integration-plan.md`
   runs as S5's sub-sprints **S5.0–S5.6** (its U1–U7, Sprints 0–6) and goes first. Its D-SV-1 (servo) and

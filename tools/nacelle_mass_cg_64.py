@@ -172,14 +172,14 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
          "ASSUMED 20 g +/-10 g — QX publishes no rotor mass; WEIGH (FIT-02)"),
         ("Rotor 2 (12-blade + spinner)", 20.0, mid(ROTOR2),
          "ASSUMED 20 g +/-10 g — QX publishes no rotor mass; WEIGH (FIT-02)"),
-        ("ESC A (70 A, fwd motor, 2 bays)", 52.7, 125.4,
-         ("ESTIMATE: tools/esc80_cooptimize.py on tools/esc70_design.json "
-          "(Open-Secure-ESC 70 A, two hinged bays); centre from the bay fit")),
-        ("ESC B (70 A, aft motor, 2 bays)", 52.7, 136.4,
-         ("ESTIMATE: tools/esc80_cooptimize.py on tools/esc70_design.json; "
-          "centre from the bay fit")),
+        ("ESC A (70 A, fwd motor, G1 bays az 210/268)", 47.6, 110.3,
+         ("ESTIMATE: G1 layout (S4.1, ESC_BAYS; tools/esc_f1_pivot_iter.py G1_ESC_G/G1_ESC_Z); "
+          "was 52.7 g at Z 125.4 before G1 (corrected S4.5 2026-11-28)")),
+        ("ESC B (70 A, aft motor, G1 bays az 78/136)", 47.6, 125.0,
+         ("ESTIMATE: G1 layout (S4.1, ESC_BAYS; tools/esc_f1_pivot_iter.py G1_ESC_G/G1_ESC_Z); "
+          "was 52.7 g at Z 136.4 before G1")),
         ("4 x ESC access cover", 4 * printed_by_ref()["PRINT-NAC64-ESC-COVER"],
-         0.5 * (125.4 + 136.4),
+         0.5 * (110.3 + 125.0),
          ("MEASURED per cover (mean of the four published 64 mm covers, 2026-11-21); x 4 per "
           "nacelle for the 70 A two-bays-per-ESC layout (esc70_design.json). The pod cuts 2 "
           "bays today (NAC-64-ESC-80A.l), so the count is conservative")),
