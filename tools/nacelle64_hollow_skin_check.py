@@ -122,6 +122,9 @@ def radial_hits_many(mesh, za) -> list:
     return [np.sort(r[idx == i]) for i in range(len(za))]
 
 
+NOCAV_MIN_MM3 = 5000.0  # [mm3] the cavity removes ~10^5 mm3; a re-used mesh adds 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Hollow-cavity skin check of the 64 mm pod.")
     ap.add_argument("--pod-local", type=Path, required=True)
@@ -153,6 +156,17 @@ def main(argv=None) -> int:
     wall = np.where(live, k_r * true - cav, np.nan)
 
     pod = trimesh.load(a.pod_local)
+    nocav = None
+    if a.pod_nocavity:
+        nocav = trimesh.load(a.pod_nocavity)
+        # Guard (code review 2026-11-23, P0): the same or a stale cavity mesh passed as the
+        # no-cavity render reclassifies every defect as feature_* and the gate passes.  The
+        # no-cavity render must be a different, larger solid by at least NOCAV_MIN_MM3.
+        dv = nocav.volume - pod.volume
+        if dv < NOCAV_MIN_MM3:
+            print(f"ERROR: --pod-nocavity is not a no-cavity render of this pod (volume "
+                  f"+{dv:.0f} mm3 < {NOCAV_MIN_MM3:.0f}); refusing to reclassify defects")
+            return 2
     covers = [trimesh.load(c) for c in a.covers]
     cls: dict[str, list] = {
         "skin_ok": [],
@@ -167,7 +181,7 @@ def main(argv=None) -> int:
     cells = np.argwhere(live)
     za = [(float(z50[k] * k_a), math.radians(j * 360.0 / naz)) for k, j in cells]
     hp_ = radial_hits_many(pod, za)
-    hn_ = radial_hits_many(trimesh.load(a.pod_nocavity), za) if a.pod_nocavity else None
+    hn_ = radial_hits_many(nocav, za) if nocav is not None else None
     hc_ = [radial_hits_many(c, za) for c in covers]
     flagged = 0
     for n, (k, j) in enumerate(cells):

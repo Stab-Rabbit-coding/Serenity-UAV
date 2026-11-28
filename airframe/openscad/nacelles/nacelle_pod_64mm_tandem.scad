@@ -1942,6 +1942,45 @@ module smooth_boss_fill() {   // union: solid 25..contour (Y6..25) — closes th
         translate([0, 0, BOSS_Z_LO]) linear_extrude(BOSS_Z_H) polygon(fc);
 }
 
+// ── OD-17 breach closure, Brief I option X3 (owner 2026-11-28, OD-17 amendment) ──────────────
+// The canonical shell carries a second vestigial rectangular socket on the inboard face (found
+// 2026-11-23 by Brief I's adversarial review; present on both shells): render frame Y -6.5..+2.5,
+// Z 69..77.5, floor X 37.3, against a neighbouring face at X 47.3-47.6.  The ESC A + OD-17
+// channel ran 7.4 mm through it in air.  Fill it flush: a box over the socket, clipped to the
+// shell's own convex hull, so the fill ends on the neighbours' contour (no outward departure).
+// Skin category: non-load-bearing (owner 2026-11-28; statics margin ~130), 1.5 mm SLS floor.
+SOCKET_Y   = [-7.0, 3.0];     // [mm] 0.5 mm margin on the measured Y -6.5..+2.5
+SOCKET_Z   = [68.75, 78.25];  // [mm] 0.25-0.75 mm margin on the measured Z 69..77.5
+SOCKET_X0  = 36.0;            // [mm] below the 37.3 floor
+SOCKET_X1  = 50.0;            // [mm] beyond the face; the hull clips it
+module smooth_socket_fill() {
+    intersection() {
+        translate([PYLON_SIDE > 0 ? SOCKET_X0 : -SOCKET_X1, SOCKET_Y[0], SOCKET_Z[0]])
+            cube([SOCKET_X1 - SOCKET_X0, SOCKET_Y[1] - SOCKET_Y[0], SOCKET_Z[1] - SOCKET_Z[0]]);
+        hull() nacelle_shell_imported();
+    }
+}
+
+// ESC B - pad: the channel tube grown to OD17_CH_D + 2 x 1.5 mm along the ESC B - path from the
+// disconnect-bay edge to Z 81, so the skin over that channel is >= 1.5 mm.  Where the shell is
+// already thicker the tube stays inside it (no change); where it is thin it stands proud by up to
+// 0.96 mm (Brief I).  Zone A, so the bore cut and od17_wire_channels() trim it.
+OD17_PAD_SKIN = 1.5;                             // [mm] SLS study floor, non-load-bearing
+OD17_PAD_TOL  = 0.1;                             // [mm] sphere faceting allowance ($fn 24)
+// Starts inside the bay: esc_disconnect_bay() (Zone B) trims it back to the pocket edge, so the
+// pad meets the pocket with no thin transition at Z 68.1.
+OD17_PAD_Z    = [ESC_DISC_Z + ESC_DISC_H / 2 - 3.0, 81.0];
+module od17_bminus_pad() {
+    pts = [for (q = od17_pts(OD17_OFFS[3])) if (q[2] >= OD17_PAD_Z[0] - 10 && q[2] <= OD17_PAD_Z[1] + 10) q];
+    intersection() {
+        for (i = [0 : len(pts) - 2])
+            hull() for (q = [pts[i], pts[i + 1]])
+                translate([PYLON_SIDE * q[0], q[1], q[2]])
+                    sphere(d = OD17_CH_D + 2 * (OD17_PAD_SKIN + OD17_PAD_TOL), $fn = 24);
+        translate([-100, -100, OD17_PAD_Z[0]]) cube([200, 200, OD17_PAD_Z[1] - OD17_PAD_Z[0]]);
+    }
+}
+
 module smooth_boss_shave() {  // difference: remove material beyond the contour
     scale([PYLON_SIDE * RADIAL_K, RADIAL_K, 1])
         translate([0, 0, BOSS_Z_LO]) linear_extrude(BOSS_Z_H)
@@ -2412,6 +2451,10 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
 
                 // ── Fill the vestigial inboard-face socket (Rev R2) ──────
                 smooth_boss_fill();
+
+                // ── OD-17 breach closure, Brief I option X3 (owner 2026-11-28) ─
+                smooth_socket_fill();
+                od17_bminus_pad();
 
             } // end union (Zone A additive)
 
