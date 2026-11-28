@@ -46,10 +46,11 @@ import nacelle64_assembly_check as a  # noqa: E402
 import nacelle64_optD_concept as d  # noqa: E402
 import nacelle64_wing_fairing as wf  # noqa: E402
 
-if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != '--cap'):
-    sys.exit('usage: geom_asbuilt.py S [--cap]')
+if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] not in ('--cap', '--glove')):
+    sys.exit('usage: geom_asbuilt.py S [--cap | --glove]')
 S = sys.argv[1]
-CAP = len(sys.argv) == 3
+CAP = len(sys.argv) == 3 and sys.argv[2] == '--cap'
+GLOVE = len(sys.argv) == 3 and sys.argv[2] == '--glove'
 X_FLANK = 48.0          # geom.py's X0: the nacelle flank, where the CFD domain starts
 h2l = a.hull_to_local('stbd')
 
@@ -65,6 +66,20 @@ collar_end = float(parts['pod'].bounds[1, 0])            # 74.8: the pod's colla
 wing = a.to_man(parts['wing'])
 pin = load('wings/wing_tilt_pinion_stbd.stl')
 fairing = wf.Builder(wing, pin).part()                    # printed outer shape, bore and pocket cut
+if GLOVE:
+    # OD17-JUNC-RETEST (2026-11-28): the 1.50 in glove given the same as-built treatment as the end
+    # plate.  geom.py's glove has zero wall at the bore (half-width 28 mm = R_BORE); the printed end
+    # plate gained 2 mm per side, so the glove outline is widened 28 -> 30 mm in Y (APPROXIMATION:
+    # a Y scale about the axis, not a true 2 mm offset; the trailing edge thickens by less), then the
+    # same open bore is cut from the flank to the glove's outboard end and the real parts are added.
+    g = trimesh.load(f'{S}/cfd/glove.stl', force='mesh')
+    g.apply_scale(1000.0)
+    g.apply_transform(trimesh.transformations.scale_matrix(30.0 / 28.0, [0, 0, wf.PZ], [0, 1, 0]))
+    gm = a.to_man(g)
+    g_x1 = float(g.bounds[1, 0])
+    bore = m.Manifold.cylinder(g_x1 - X_FLANK + 1, wf.R_BORE, wf.R_BORE, 160).rotate(
+        [0, 90, 0]).translate([X_FLANK - 0.5, 0, wf.PZ])
+    fairing = gm - bore
 collar = m.Manifold.cylinder(collar_end - X_FLANK, wf.R_BORE, wf.R_BORE, 160).rotate(
     [0, 90, 0]).translate([X_FLANK, 0, wf.PZ])
 solid = collar + fairing + wing
@@ -85,4 +100,5 @@ print(f'collar r {wf.R_BORE} mm to X {collar_end:.1f}; trunnion X {parts["trunni
       f'fairing X {a.to_trimesh(fairing).bounds[:, 0].round(1)}; wing tip face X {a.WING_TIP_FACE:.1f}')
 os.makedirs(f'{S}/cfd', exist_ok=True)
 t.apply_scale(0.001)
-t.export(f'{S}/cfd/asbuilt_capped.stl' if CAP else f'{S}/cfd/asbuilt.stl')
+t.export(f'{S}/cfd/asbuilt_capped.stl' if CAP else
+         f'{S}/cfd/glove_asbuilt.stl' if GLOVE else f'{S}/cfd/asbuilt.stl')

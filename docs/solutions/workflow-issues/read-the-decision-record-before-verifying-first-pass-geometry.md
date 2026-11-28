@@ -12,9 +12,9 @@ applies_when:
   - "a source file's own header is the only thing framing the problem you are about to solve"
 related_components:
   - docs/NOZZLE_DRIVE_TRADE.md
-  - airframe/openscad/nacelles/nacelle_nozzle_pushrod.scad
+  - airframe/openscad/nacelles/nacelle_nozzle_pushrod.scad  # archived (d95fde4); see archives/MANIFEST.md
   - airframe/wings-nacelles/WBS.md
-  - tools/nozzle_linkage_check.py
+  - tools/nozzle_linkage_check.py  # archived (d95fde4); see archives/MANIFEST.md
 tags: [decision-records, trade-study, stale-source, investigation-order, verify-items, wbs]
 ---
 

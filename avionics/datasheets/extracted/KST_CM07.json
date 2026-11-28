@@ -1,0 +1,129 @@
+{
+ "mpn": "KST CM07",
+ "manufacturer": "KST Digital Technology Limited",
+ "category": "servo_actuator",
+ "source_pdf": "kst/KST_CM07_Technical_Specification_2026-05.pdf",
+ "source_pdf_hash": "sha256:cd3c6a748a1e901d648ed177c14e835448d486b5d1cd5db23331056fb3d62aef",
+ "source_url": "https://cdn.shopify.com/s/files/1/0712/1472/7353/files/CM07_Technical_Specifcation.pdf?v=1788317595",
+ "document": "CM07 Technical Specification, rev 2026-05, 1 page (content subject to change without notice)",
+ "extraction_date": "2026-11-28T16:55:53.191014+00:00",
+ "extraction_version": 2,
+ "operating": {
+  "rated_voltage_V": 7.4,
+  "voltage_range_V": [
+   3.5,
+   8.4
+  ],
+  "temperature_range_C": [
+   -10,
+   65
+  ],
+  "working_frequency": "1520 us / 333 Hz",
+  "default_travel_deg": 120,
+  "travel_note": "+/-60 deg"
+ },
+ "torque_kgf_cm": {
+  "3.5": 1.1,
+  "4.2": 1.4,
+  "6.0": 1.8,
+  "7.4": 2.1,
+  "8.4": 2.4
+ },
+ "torque_note": "The sheet labels these 'Torque' with no stall/continuous qualifier.",
+ "speed_s_per_60deg": {
+  "3.5": 0.14,
+  "4.2": 0.11,
+  "6.0": 0.08,
+  "7.4": 0.07,
+  "8.4": 0.06
+ },
+ "command": {
+  "interface": "PWM",
+  "signal_high_V": [
+   3.3,
+   5.0
+  ],
+  "signal_low_V": [
+   0.0,
+   1.5
+  ],
+  "pulse_us": [
+   900,
+   2100
+  ],
+  "position_map_us_deg": {
+   "1000": -60,
+   "1500": 0,
+   "2000": 60
+  }
+ },
+ "pins": [
+  {
+   "pin": 1,
+   "color": "orange",
+   "function": "PWM command"
+  },
+  {
+   "pin": 2,
+   "color": "red",
+   "function": "DC+ supply"
+  },
+  {
+   "pin": 3,
+   "color": "brown",
+   "function": "DC- ground"
+  }
+ ],
+ "mechanical": {
+  "case_mm": [
+   20.5,
+   7.5,
+   19.0
+  ],
+  "case_tolerance_mm": 0.2,
+  "mass_g": 7,
+  "mass_tolerance_pct": 10,
+  "output_spline": "4 mm 15T",
+  "case_material": "plastic",
+  "gear_material": "hardened steel",
+  "bearings": "2BB",
+  "motor": "coreless DC",
+  "position_sensor": "potentiometer"
+ },
+ "not_on_sheet": [
+  "stall current (chart ends ~0.6 A at 2.1 kgf.cm)",
+  "idle current",
+  "horn hole geometry"
+ ],
+ "extraction_score": 9.0,
+ "score_note": "Complete for every field the one-page sheet carries; current draw and continuous torque are absent.",
+ "performance_chart_7V4": {
+  "continuous_zone_end_kgf_cm": 0.45,
+  "short_time_zone": "<10 s repeat, to ~2.1 kgf.cm",
+  "red_zone": "<1 s, 60 s cool, from ~2.1 kgf.cm",
+  "speed_deg_s_at_0_load": "~850",
+  "current_A_at_2_1_kgf_cm": "~0.6",
+  "note": "read off the chart image (approximate), not tabulated"
+ },
+ "drawing_mm": {
+  "over_lugs": 28.5,
+  "mount_hole_spacing": 24.5,
+  "body_length": 20.5,
+  "thickness": 7.5,
+  "height": 19.0,
+  "mount_hole_dia": 2.0,
+  "height_callouts": [
+   13.4,
+   4.4,
+   2.7,
+   1.2
+  ],
+  "shaft_from_body_end": 3.75,
+  "offsets_side_view": [
+   4.99,
+   6.99,
+   8.99
+  ],
+  "note": "dimension callouts as printed; datum for 4.99/6.99/8.99 not stated"
+ }
+}

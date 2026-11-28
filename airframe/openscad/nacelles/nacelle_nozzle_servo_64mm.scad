@@ -67,13 +67,15 @@ module nsv_seg(p, q, d) { hull() { translate(p) sphere(d = d, $fn = 16); transla
 
 // Servo body: L along z, W radial (centred on the shaft radius), H tangential
 // on the NSL_SERVO_SIDE side of the horn plane (-1: centred on the shroud
-// crest).  Shaft 4.5 mm from the body's aft end.
+// crest).  Shaft NSV_SHAFT_STUB from the body's aft end (KST CM07 drawing 2026-05: 4.99 on the
+// centreline; lugs 28.5 over x 1.2 thick, Ø2 holes on 24.5 -- REF-ACT-006).
+NSV_SHAFT_STUB = 4.99;      // [mm] was 4.5 (estimate) until 2026-11-28
 module nsv_servo_body(clr = 0) {
     s = NSL_SERVO;
     rotate([0, 0, NSL_SHAFT_AZ])
         translate([norm([NSL_SHAFT[0], NSL_SHAFT[1]]) - s[1] / 2 - clr,
                    NSL_SERVO_SIDE > 0 ? 1.5 - clr : -(1.5 + s[2]) - clr,
-                   NSL_SHAFT[2] - (s[0] - 4.5) - clr])
+                   NSL_SHAFT[2] - (s[0] - NSV_SHAFT_STUB) - clr])
             cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * clr]);
 }
 
@@ -126,7 +128,7 @@ module nsv_pod_cuts() {
         hull() { nsv_servo_body(NSV_CLR);
                  rotate([0, 0, NSL_SHAFT_AZ]) translate([0, 0, 0]) scale([1, 1, 1])
                      translate([norm([NSL_SHAFT[0], NSL_SHAFT[1]]) + 8, 1.5 - NSV_CLR,
-                                NSL_SHAFT[2] - (NSL_SERVO[0] - 4.5) - NSV_CLR])
+                                NSL_SHAFT[2] - (NSL_SERVO[0] - NSV_SHAFT_STUB) - NSV_CLR])
                          cube([4, NSL_SERVO[2] + 2 * NSV_CLR, NSL_SERVO[0] + 2 * NSV_CLR]); }
         translate(NSL_C) rotate([0, 0, NSL_C_AZ]) rotate([0, 90, 0])
             translate([0, 0, -1.5]) cylinder(r = NSL_L_OUT + 2.5, h = 12, $fn = 48);

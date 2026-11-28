@@ -32,7 +32,7 @@ requires.
 **Product authority.** Owner (Stab-Rabbit-coding). Sprint order is a recommendation. Each owner-decision
 gate (§5) needs the owner's word, and nothing here closes one.
 
-**Status of this plan.** **Approved by the owner 2026-11-08.** **Theme C (tail EDF cooling, S42–S54) added 2026-11-16 on the owner's direction.** S0 and S1 are closed. **OD-17 decided 2026-11-11** (option D, rounded end plate with fillets, 22.8° taper kept); **S2 implements it** from `docs/plans/2026-11-11-001-sprint-2-handoff.md`.
+**Status of this plan.** **Approved by the owner 2026-11-08.** **Theme C (tail EDF cooling, S42–S54) added 2026-11-16 on the owner's direction.** S0 and S1 are closed. **OD-17 decided 2026-11-11** (option D, rounded end plate with fillets, 22.8° taper kept); **S2 implements it**; the 2026-11-11 handoff (`docs/plans/2026-11-11-001-sprint-2-handoff.md`) is superseded, and the S2 status lines below are the current source.
 
 ## 1. Definition of "complete"
 
@@ -152,7 +152,7 @@ shape, each with a picture and vectors where loads or motion are involved (owner
 | OD-6 | Bay A forward thermal tier — **overtaken 2026-11-16: the tail EDF supplies the airflow (Theme C); the sustained transmit limit is re-stated from S51** | BAYA-FWD-T1 | S21 |
 | OD-7 | Nozzle strike during a full ductile-fuse arrest | LG-28 | S12 |
 | OD-8 | Nozzle-servo gateway variant (with D-SV-1/D-SV-2 of the nozzle-servo plan, indexed as S5.0–S5.6) | D-NZ-1 | S5 |
-| OD-9 | Wing SPAR-25-5 decision (§1.1.3.1) | SPAR-25-5 | S6 |
+| OD-9 | Wing SPAR-25-5 decision (§1.1.3.1) — **closed 2026-11-21 (owner): superseded by the servo nozzle drive; nozzle servo = KST CM07** | SPAR-25-5 | S6 |
 | OD-10 | Commo RF: 1553 coupling, 49 MHz channel list, re-baselined RF current, antenna-shell bond | avionics "Owner:" items | S16 |
 | OD-11 | TPM path: SLB9672 vs OPTIGA Trust M on gateway + FE | avionics §1.9.2 | S18 |
 | OD-12 | 2026-10-18 branch reconciliation | avionics "Reconcile 2026-10-18" | S21 |
@@ -198,7 +198,7 @@ bore to the disconnect bay. (The bay itself, NAC-64-ASM-03, was closed 2026-11-0
 inserts, open mouth.)
 - Open an exit from the bore mouth (trunnion/collar side port or a spar-tip exit slot), route to the
   bay, set harness lengths; SPAR-20-WIREOD (record the measured or datasheet wire OD, cite it).
-- Exit: `--stage cable` finds a route at r 0.32 in (8.14 mm) on both sides; routed length recorded;
+- Exit (amended by the owner, OD-24 item 1): `--stage wires` passes on both sides (was `--stage cable` at r 0.32 in (8.14 mm)); routed length recorded;
   centreline bend radius ≥ 3 × wire OD (the repo's NASA-STD-8739.4A citation; verify the clause, per
   `REFERENCES.md`) at every bend. Both WA-R10 entries closed. −3.
 - Est. 1 / 2 / 3.
@@ -207,6 +207,15 @@ inserts, open mouth.)
   after the bend. Open in S2: the 2026-11-16 brief review close-out (OD17-FAIR-BORE capped-bore run,
   OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST, OD17-JUNC-RETEST, OD17-CFD-BLOCKAGE) and the owner bench test
   NAC-64-WIRE-QUAL. The 2026-11-11 handoff is superseded.
+- **Status 2026-11-23 (S2 audit before Theme N close-out):** OD17-FAIR-BORE closed 2026-11-21 (owner,
+  brief C option C1); OD17-FAIR-WALL closed by reference; root mirror of SPAR-20-WIREOD synced. Still
+  open in S2: OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST, OD17-JUNC-RETEST, OD17-CFD-BLOCKAGE (agent, after
+  S4) and NAC-64-WIRE-QUAL (owner bench test). **New S2 defect:** NAC-64-OD17-BREACH (found 2026-11-22):
+  the drawn route breaks through the inboard pod skin at Z 79-86 mm -- the S2 exit proved bend radius and
+  duct clearance but never the skin. Owner decided 2026-11-28 (OD-17 amendment, Brief I): X3, fill the canonical-shell socket plus a continuous ESC B − pad; skin non-load-bearing; built at S4.5. `--stage wires` and `--stage bay` re-checked
+  PASS on the G1 pod source; re-run after the pivot converges after S5 (owner 2026-11-28). Not S2: OD17-TOOLS-01 and WBS-BURNDOWN-01
+  (excluded by the handoff); the 2026-11-11 feed-wire decisions (FEED-THERM, DESIGN-AMPS, PHASE-TEST,
+  FUSE-COORD, WIRE-10AWG-MASS) belong to the bench blocks and the power work.
 
 **S3 — Pivot, gates and re-bake.** Needs OD-4.
 - NAC-64-PIVOT-RC, NAC-64-GEOM-05 (port the trunnion/ESC-bay/mass gates to the 64 mm wrapper),
@@ -222,6 +231,12 @@ inserts, open mouth.)
 - Exit: `check_nacelle_deps.py --strict-parts` PASS; BOM NOT COVERED −1 row; pytest failures 3 → 1. −3.
 - Est. 1 / 1 / 2.
 
+- **Status 2026-11-28 (owner): pivot after S5.** H1 (Z 109.27 mm) assumes the F1 nozzle (S5,
+  −5.8 mm). On the built pod with G1 ESC rows the tilting CG is 115.6 mm, which is about 109.8 mm
+  with F1, in agreement with H1. So S4.5 builds Brief I X3 (done, eefc73a) and fixes the mass/CG
+  ESC rows. The pivot is converged with `tools/nacelle_mass_cg_64.py` after S5, and every pod part
+  is re-baked once.
+
 **S5 — Nozzle servo drive implementation.** Needs OD-8.
 - **Indexed 2026-11-16 (owner):** `docs/plans/2026-11-16-001-feat-nozzle-servo-selection-osc-integration-plan.md`
   runs as S5's sub-sprints **S5.0–S5.6** (its U1–U7, Sprints 0–6) and goes first. Its D-SV-1 (servo) and
@@ -235,7 +250,23 @@ inserts, open mouth.)
   `serenity_assembly.py` reports no COVERAGE GAP for the 64 mm nacelle. −7.
 - Est. 1 / 2 / 3.
 
-**S6 — Wings and spar.** Needs OD-9.
+**S6 — Wings and spar.** Needs OD-9 (closed 2026-11-21: SPAR-25-5 superseded).
+- **Status 2026-11-28 (triage).**
+  - **Done.**
+    - Both wings re-render watertight. Each is 5.55 in³ (91.0 cm³), the same as the published
+      meshes, so no re-bake is needed.
+    - SPAR-20-TSCALE closed: airfoil integrity PASS at root t/c 17.7 % and tip t/c 26.7 %.
+    - The ledger is recomputed: hover_twin_2200 AUW 15.28 lbm (6,933 g), T/W 1.37.
+  - **Unblocked, not yet done.** WA-R3/R17, the split-collar part (mesh plus BOM row). This is the
+    exit item left that needs no outside input.
+  - **Blocked on outside data.**
+    - SPAR-20-ALLOW needs a CF tube coupon or mill allowable.
+    - SPAR-20-AERO needs wing CFD or bench lift data before any S1223 performance claim.
+    - The SPAR-02 bolt pattern needs the physical part.
+  - **Needs an owner call.** SPAR-25-6's actuator re-select (a gearmotor or stepper on the AK7455)
+    conflicts with SPAR-02's "DS3225 stands".
+  - **Stale.** SPAR-20-8 (re-datum the nozzle drive on the trunnion, delete the spar crank) predates
+    the servo nozzle drive (F1-B), and F1-B supersedes it.
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
 - Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.
