@@ -16,12 +16,12 @@ METHOD
   inside skin and cover, outside the pocket floor, forward of the housing, rod only in the ear
   window, push only, monotonic, servo body and lugs >= 2 mm from the housing, zero body or lug
   clearance violations, servo and chain inside the 244-298 deg keep-out band), plus the layout
-  limit: the forward lug end at or aft of --lug-z-min
-  (default 121.35 = the 2026-11-22 servo keep-out Z 107.35 + the owner's 10 mm buffer + the 4 mm
-  cover lead, so the G1 ESC bays and Open-Secure-ESC issue #23 stand).  Among feasible designs it
+  limit: the forward lug end at or aft of --lug-z-min (default 116.0: ESC A logic board end
+  Z 105.4 + the owner's 10 mm buffer + the 0.6 mm cover clearance ahead of the lug; see main()),
+  so the G1 ESC bays and Open-Secure-ESC issue #23 stand.  Among feasible designs it
   maximises the smallest normalised margin.  The winner is re-checked by nozzle64_f1_drive.main().
 
-Usage:  /usr/bin/python3 tools/nozzle64_f1b_search.py [--lug-z-min 121.35] [--seed 1]
+Usage:  /usr/bin/python3 tools/nozzle64_f1b_search.py [--lug-z-min 116.0] [--seed 1]
             [--maxiter 300] [--json PATH]
 
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner direction.
@@ -117,7 +117,11 @@ def evaluate(d: dict[str, float], grid, lug_z_min: float) -> tuple[float, float,
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--lug-z-min", type=float, default=121.35)
+    # 116.0 (Brief J, 2026-11-29): the cover opening starts NSV_CLR 0.6 ahead of the forward lug,
+    # and the owner's 10 mm buffer runs from it to ESC A's logic board end (Z 105.4):
+    # 105.4 + 10 + 0.6.  The same station leaves a 2.0 mm skin web to ESC A's cover opening.
+    # 121.35 / 119.4 used before counted the 4 mm lug overhang twice (it IS the old cover lead).
+    ap.add_argument("--lug-z-min", type=float, default=116.0)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--maxiter", type=int, default=300)
     ap.add_argument("--json", type=Path)

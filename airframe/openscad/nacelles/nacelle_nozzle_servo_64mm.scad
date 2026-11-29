@@ -70,7 +70,12 @@ NSV_COVER_T = 1.6;          // [mm] cover skin thickness (>= 1.5)
 // tools/nozzle_servo_linkage_64.py from the same P64_Z_NOZ.
 NSV_Z_NOZ0  = 187.86;                  // nozzle ring Z the drive was designed at
 NSV_DZ      = NSV_F1 ? 0 : P64_Z_NOZ - NSV_Z_NOZ0;  // = 11.27 mm at x1.06 (F0); F1 is absolute
-NSV_SPINE_Z = NSV_F1 ? [115.0, 158.25]       // F1: lugs from Z ~117 to the 2 mm land before the housing
+// F1 (Brief J, 2026-11-29): the cover opening starts NSV_CLR ahead of the CM07's forward lug end, so the
+// servo lifts out through it and the opening follows the drive; it was a fixed Z 115, which left a
+// 1.6 mm skin web to ESC A's logic-bay cover opening (ends Z 113.4) whatever the servo's station.
+NSV_SHAFT_STUB = 4.99;      // [mm] was 4.5 (estimate) until 2026-11-28
+NSV_F1_LUG_Z0 = NF1_SHAFT[2] - (NF1_SERVO[0] - NSV_SHAFT_STUB) + NF1_SERVO[0] / 2 - NF1_SERVO_LUGS[0] / 2;
+NSV_SPINE_Z = NSV_F1 ? [NSV_F1_LUG_Z0 - NSV_CLR, 158.25]   // F1: to the 2 mm land before the housing
                      : [124.0 + NSV_DZ, 187.0 + NSV_DZ];   // cover / opening axial span (servo body from ~Z 124)
 NSV_SPINE_AZ = [250.0, 292.0];  // cover / opening azimuth span (stbd)
 NSV_FLOOR_R = 36.4;         // bore wall (34.7) + 1.7
@@ -96,7 +101,6 @@ module nsv_seg(p, q, d) { hull() { translate(p) sphere(d = d, $fn = 16); transla
 // on the NV_SERVO_SIDE side of the horn plane (-1: centred on the shroud
 // crest).  Shaft NSV_SHAFT_STUB from the body's aft end (KST CM07 drawing 2026-05: 4.99 on the
 // centreline; lugs 28.5 over x 1.2 thick, Ø2 holes on 24.5 -- REF-ACT-006).
-NSV_SHAFT_STUB = 4.99;      // [mm] was 4.5 (estimate) until 2026-11-28
 module nsv_servo_body(clr = 0) {
     s = NV_SERVO;
     rotate([0, 0, NV_SHAFT_AZ])
