@@ -77,7 +77,9 @@ NSV_SHAFT_STUB = 4.99;      // [mm] was 4.5 (estimate) until 2026-11-28
 NSV_F1_LUG_Z0 = NF1_SHAFT[2] - (NF1_SERVO[0] - NSV_SHAFT_STUB) + NF1_SERVO[0] / 2 - NF1_SERVO_LUGS[0] / 2;
 NSV_SPINE_Z = NSV_F1 ? [NSV_F1_LUG_Z0 - NSV_CLR, 158.25]   // F1: to the 2 mm land before the housing
                      : [124.0 + NSV_DZ, 187.0 + NSV_DZ];   // cover / opening axial span (servo body from ~Z 124)
-NSV_SPINE_AZ = [250.0, 292.0];  // cover / opening azimuth span (stbd)
+NSV_SPINE_AZ = NSV_F1 ? [251.5, 292.0] : [250.0, 292.0];  // cover / opening azimuth span (stbd)
+// F1 lower edge 250 -> 251.5 (Brief J, 2026-11-29): measured 1.7 mm skin web at the opening's aft corner
+// (az 250, Z ~158) to ESC A's power-bay cover cut; +1.5 deg is +1.3 mm at r 48.
 NSV_FLOOR_R = 36.4;         // bore wall (34.7) + 1.7
 
 // Side: the pod passes its PYLON_SIDE as $nsv_side (a 'use'd file keeps its
@@ -147,7 +149,7 @@ module offset_skin_inner() {
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
 // Third screw re-sited 289.5/155 -> 251/156 (2026-11-29): the old site was half in the bellcrank
 // well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
-NSV_F1_COVER_SCREWS = [[252.5, 118.0], [289.5, 118.0], [251.0, 156.0]];
+NSV_F1_COVER_SCREWS = [[253.5, 118.0], [289.5, 118.0], [253.0, 156.0]];   // moved in with the edge
 NSV_COVER_SCREWS = NSV_F1 ? NSV_F1_COVER_SCREWS
                  : [[252.5, 127.0 + NSV_DZ], [289.5, 127.0 + NSV_DZ], [287.0, 184.0 + NSV_DZ]];   // [az, z] on solid ledge
 module nsv_cover_screw_axes(d, h0, h1) {
