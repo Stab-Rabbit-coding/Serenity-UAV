@@ -87,19 +87,25 @@ T_CONT, T_STALL6 = 0.45 * 0.0980665, 1.80 * 0.0980665  # N.m
 SPRING, FS = 2.0, 1.5
 F1_FLAP_L = 46.6
 
-# ── F1-B (2026-11-22) ─────────────────────────────────────────────────────────────────────────
+# ── F1-B (re-solved 2026-11-29) ──────────────────────────────────────────────────────────────
+# Re-solved by tools/nozzle64_f1b_search.py --lug-z-min 119.4 --seed 1 --maxiter 800 (keep-out
+# lower edge 249 deg) (owner
+# direction 2026-11-29) with the CM07 lugs in the case model: the 2026-11-22 solution (pivot
+# az 268.2 / Z 146.0 / r 42.5, arms 9.84 / 10.83, horn 7.51, shaft Z 137.35) ran the aft lug
+# through the bellcrank.  119.4 = ESC A logic bay end (Z 105.4) + the owner's 10 mm buffer + the
+# 4 mm cover lead, so the G1 bays and Open-Secure-ESC issue #23 stand.
 DESIGN = {
-    "pivot_az_deg": 268.20952,
-    "pivot_z_mm": 146.00417,
-    "pivot_r_mm": 42.493217,  # radial pivot axis
-    "out_arm_mm": 9.841518,
-    "out_phase_rad": 4.225571,  # output arm angle at closed
-    "in_arm_mm": 10.82719,
-    "in_offset_rad": -1.304943,  # input arm angle = output + offset
-    "horn_mm": 7.506528,
-    "horn_closed_rad": -1.132008,  # horn angle at closed, in (e_r, e_z)
-    "servo_az_deg": 275.871839,
-    "servo_shaft_z_mm": 137.348098,
+    "pivot_az_deg": 269.589309,
+    "pivot_z_mm": 151.007418,
+    "pivot_r_mm": 38.988980,  # radial pivot axis
+    "out_arm_mm": 7.492511,
+    "out_phase_rad": 4.156379,  # output arm angle at closed
+    "in_arm_mm": 7.491800,
+    "in_offset_rad": -1.202837,  # input arm angle = output + offset
+    "horn_mm": 7.028755,
+    "horn_closed_rad": -0.783494,  # horn angle at closed, in (e_r, e_z)
+    "servo_az_deg": 280.638283,
+    "servo_shaft_z_mm": 138.911035,
 }
 N = 97
 
@@ -247,6 +253,56 @@ def in_box(p, S0, az_s, clr):
     )
 
 
+def in_lugs(p, S0, az_s, clr):
+    """CM07 mounting lugs: L-wise 'lugs' over, 'lug_t' thick in H, top 'lug_top' above the base
+    (base at H = -(1.5 + H)), W wide radially, centred on the body.  Added 2026-11-29 (S5): the
+    body-only box missed them, and the aft lug end sits 4 mm from the F1-B pivot."""
+    r0 = math.hypot(S0[0], S0[1])
+    x, y, z = p @ er(az_s), p @ et(az_s), p[..., 2]
+    zc = S0[2] - (CM07["L"] - CM07["stub"]) + CM07["L"] / 2
+    y1 = -(1.5 + CM07["H"]) + CM07["lug_top"]
+    return (
+        (x > r0 - CM07["W"] / 2 - clr)
+        & (x < r0 + CM07["W"] / 2 + clr)
+        & (y > y1 - CM07["lug_t"] - clr)
+        & (y < y1 + clr)
+        & (z > zc - CM07["lugs"] / 2 - clr)
+        & (z < zc + CM07["lugs"] / 2 + clr)
+    )
+
+
+# Servo keep-out azimuth band the G1 ESC bays were optimised against (tools/esc70_design_f1.json,
+# "2026-11-22_keepout_frame": servo 244-298, symmetric).  Added 2026-11-29 (S5): the F1-B re-solve
+# found a layout with the CM07 body reaching az 223, into ESC A's power bay.
+# Lower edge raised 244 -> 249 (2026-11-29): measured on the F1 render, ESC A power bay's cover
+# recess reaches az ~246.4 at r 43 (Z ~134), so 244 left the servo pocket 0.32 mm INTO that cut;
+# 249 buys the 2.0 mm wall (AGENTS.md sec. 7) at r 43 plus margin.  Re-measure on every change.
+KEEPOUT_AZ = (249.0, 298.0)
+
+
+def servo_corners(S0, az_s) -> np.ndarray:
+    """The 8 corners of the CM07 body box and the 8 of its lug plate, nacelle frame."""
+    r0 = math.hypot(S0[0], S0[1])
+    z0 = S0[2] - (CM07["L"] - CM07["stub"])
+    zc, y1 = z0 + CM07["L"] / 2, -(1.5 + CM07["H"]) + CM07["lug_top"]
+    boxes = [((r0 - CM07["W"] / 2, r0 + CM07["W"] / 2), (-(1.5 + CM07["H"]), -1.5),
+              (z0, z0 + CM07["L"])),
+             ((r0 - CM07["W"] / 2, r0 + CM07["W"] / 2), (y1 - CM07["lug_t"], y1),
+              (zc - CM07["lugs"] / 2, zc + CM07["lugs"] / 2))]
+    pts = [x * er(az_s) + y * et(az_s) + z * EZ
+           for bx in boxes for x in bx[0] for y in bx[1] for z in bx[2]]
+    return np.array(pts)
+
+
+def keepout_margin(k: dict[str, Any], d: dict[str, float]) -> float:
+    """Smallest angular margin (deg) of the servo corners and the moving chain inside KEEPOUT_AZ."""
+    C = k["C"]
+    chain = np.concatenate([servo_corners(k["S0"], d["servo_az_deg"]), seg(C, k["O"]),
+                            seg(C, k["I"]), seg(k["H"], k["I"])])
+    az = np.degrees(np.arctan2(chain[:, 1], chain[:, 0])) % 360
+    return float(min(np.min(az - KEEPOUT_AZ[0]), np.min(KEEPOUT_AZ[1] - az)))
+
+
 def seg(a, b, n=8):
     t = np.linspace(0, 1, n)[:, None, None]
     return (a[None] + t * (b - a)[None]).reshape(-1, 3)
@@ -277,7 +333,9 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
         "pivot boss (2.5 + 0.6)": (k["C"][None], 3.1),
     }
     case = {
-        g: int(np.sum(in_box(p, k["S0"], d["servo_az_deg"], c))) for g, (p, c) in groups.items()
+        g: int(np.sum(in_box(p, k["S0"], d["servo_az_deg"], c)
+                      | in_lugs(p, k["S0"], d["servo_az_deg"], c)))
+        for g, (p, c) in groups.items()
     }
     return {
         "inside_skin_and_cover": bool(
@@ -288,7 +346,12 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
         "rod_only_in_ear_window": bool(
             not np.any(in_win & ((raz < PSI_O - 8) | (raz > PSI_C + 8) | (r_r > 42.0)))
         ),
-        "servo_aft_face_to_housing_mm": float(Z0N - (k["S0"][2] + CM07["stub"])),
+        # aft-most of the body and the lugs (lugs run (lugs - L) / 2 past each body end)
+        "servo_aft_face_to_housing_mm": float(
+            Z0N - max(k["S0"][2] + CM07["stub"],
+                      servo_corners(k["S0"], d["servo_az_deg"])[:, 2].max())
+        ),
+        "keepout_az_margin_deg": keepout_margin(k, d),
         "case_clearance_violations": case,
         "push_only": bool(np.all(np.sum(k["ur"] * k["TC"], 1) > 0)),
         "min_skin_margin_mm": float(
@@ -417,9 +480,56 @@ def figure(k, f, gas, path: Path) -> None:
     plt.close(fig)
 
 
+SCAD_OUT = REPO / "airframe" / "openscad" / "nacelles" / "nozzle_servo_f1b_params.scad"
+
+
+def write_scad(k: dict[str, Any], d: dict[str, float], path: Path) -> None:
+    """Emit the F1-B chain for nacelle_nozzle_servo_64mm.scad (NF1_*, same roles as NSL_*).
+
+    Angles are tabulated against the ring fraction f (0 closed .. 1 open) from the closed-form
+    solve, so the SCAD sweep follows the real (non-linear) bellcrank and horn maps.
+    """
+    v3 = lambda p: "[" + ", ".join(f"{x:.4f}" for x in p) + "]"  # noqa: E731
+    idx = np.linspace(0, N - 1, 9).round().astype(int)
+    fr = np.abs((k["psis"][idx] - PSI_C) / (PSI_O - PSI_C))
+    tab = lambda a: "[" + ", ".join(  # noqa: E731
+        f"[{f:.4f}, {math.degrees(x):.3f}]" for f, x in zip(fr, a[idx])) + "]"
+    lines = [
+        "// GENERATED by tools/nozzle64_f1_drive.py --scad -- do not edit by hand.",
+        "// F1-B nozzle drive (Brief F / F1-B), nacelle-local starboard frame; same roles as the",
+        "// NSL_* (L1) parameters in nozzle_servo_linkage_64_params.scad.",
+        "// Read when P64_NOZ_LAYOUT = \"F1\".",
+        f"NF1_B_R = {BR}; NF1_B_Z = {BZ};",
+        f"NF1_PSI_CLOSED = {PSI_C}; NF1_PSI_OPEN = {PSI_O};",
+        f"NF1_C = {v3(k['C'])};  NF1_C_AZ = {d['pivot_az_deg']:.4f}; "
+        f"NF1_C_R = {d['pivot_r_mm']:.4f};",
+        f"NF1_U = {v3(k['u'])};  NF1_V = {v3(k['v'])};",
+        f"NF1_L_OUT = {d['out_arm_mm']:.4f}; NF1_L_IN = {d['in_arm_mm']:.4f}; "
+        f"NF1_L_ROD = {k['l_rod']:.4f}; NF1_LINK = {k['l_link']:.4f};",
+        f"NF1_PHI_CLOSED = {math.degrees(k['ph'][0]):.3f}; "
+        f"NF1_PHI_OPEN = {math.degrees(k['ph'][-1]):.3f};",
+        f"NF1_ARM_OFFSET = {math.degrees(d['in_offset_rad']):.3f};   "
+        "// input arm angle - output arm angle",
+        f"NF1_SHAFT = {v3(k['S0'])};  NF1_SHAFT_AZ = {d['servo_az_deg']:.4f};",
+        f"NF1_HORN = {d['horn_mm']:.4f}; NF1_SERVO_SWEEP = {k['servo_sweep_deg']:.2f};",
+        f"NF1_TH_CLOSED = {math.degrees(k['th'][0]):.3f}; "
+        f"NF1_TH_OPEN = {math.degrees(k['th'][-1]):.3f};",
+        f"NF1_PHI_TAB = {tab(k['ph'])};",
+        f"NF1_TH_TAB = {tab(k['th'])};",
+        "NF1_SERVO_SIDE = -1;   // body on the -az side of the horn plane (tool in_box)",
+        f"NF1_SERVO = [{CM07['L']}, {CM07['W']}, {CM07['H']}];   // KST CM07 L x W x H",
+        f"NF1_SERVO_LUGS = [{CM07['lugs']}, {CM07['lug_t']}, {CM07['lug_top']}];  "
+        "// over-length, thickness, top above base [REF-ACT-006]",
+        f"NF1_FLOOR = {FLOOR}; NF1_Z0N = {Z0N};",
+    ]
+    path.write_text("\n".join(lines) + "\n")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--scad", type=Path, nargs="?", const=SCAD_OUT,
+                    help=f"write the F1-B SCAD parameters (default {SCAD_OUT.name})")
     ap.add_argument("--fig", type=Path, default=FIG / "nozzle64_f1_drive.png")
     a = ap.parse_args(argv)
     k = solve(DESIGN)
@@ -428,6 +538,8 @@ def main(argv: list[str] | None = None) -> int:
     cont, stall = k["MA"] * T_CONT / req, k["MA"] * T_STALL6 / req
     f = forces(k, gas)
     ck = checks(k, oml_grid(), DESIGN)
+    if a.scad:
+        write_scad(k, DESIGN, a.scad)
     j = int(np.argmax(cont < 1.0)) if np.any(cont < 1.0) else N - 1
     res = {
         "design": DESIGN,
@@ -496,6 +608,7 @@ def main(argv: list[str] | None = None) -> int:
         and ck["push_only"]
         and not any(ck["case_clearance_violations"].values())
         and ck["servo_aft_face_to_housing_mm"] >= 2.0
+        and ck["keepout_az_margin_deg"] >= 0.0
     )
     print(f"wrote {a.fig} -> {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 2

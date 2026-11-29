@@ -25,7 +25,16 @@
 P64_SCALE      = 1.06;                  // [-] uniform enlargement (2026-10-05)
 P64_K          = 1.21 * P64_SCALE;      // [-] radial shell scale  = 1.2826
 P64_A          = 1.13 * P64_SCALE;      // [-] axial shell scale   = 1.1978
-P64_Z_NOZ      = 166.25 * P64_A;        // [mm] nozzle-ring pocket station = 199.13
+// S5 (Brief F, F1 decided 2026-11-22): the nozzle module moves forward so its hinge sits at the
+// canonical petal root (Z 175.25) and the pod ends at the housing face, Z 160.25.  F1 lands in
+// pieces (pod aft trim, F1-B pocket and drive, cam, iris flaps), so the layout is a switch; it
+// stays "F0" (as built) until every piece is in, then flips once.  Render F1 with
+// -D 'P64_NOZ_LAYOUT="F1"'.
+P64_NOZ_LAYOUT = "F0";                 // "F0" as built | "F1" hinge at the canonical root
+P64_Z_NOZ_F0   = 166.25 * P64_A;        // [mm] F0 nozzle-ring pocket station = 199.13
+P64_Z_NOZ_F1   = 160.25;                // [mm] F1 housing face (hinge 175.25 - 15; Brief F)
+P64_Z_NOZ      = P64_NOZ_LAYOUT == "F1" ? P64_Z_NOZ_F1 : P64_Z_NOZ_F0;  // [mm] nozzle station
+assert(P64_NOZ_LAYOUT == "F0" || P64_NOZ_LAYOUT == "F1", "P64_NOZ_LAYOUT must be F0 or F1");
 P64_AXIS_SHIFT_S = 34.0 * P64_K - 34.0; // [mm] pylon-face axis shift  = 9.61
 // OD-17 option D (owner decision 2026-11-11): the tilt joint (spar tip, trunnion, collar seat, wing
 // tip pad) sits this far OUTBOARD of the pod's pylon face, which opens the bend chamber the four

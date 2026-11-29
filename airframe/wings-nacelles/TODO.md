@@ -84,8 +84,6 @@
 
 - [ ] OD17-FALLBACK-CLR — Fallback channel needs +2 mm shift (2026-11-16)
 - [ ] NAC-64-WIRE-TWIST — Verify the in-spar twist (2026-11-16)
-- [ ] OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16)
-- [ ] OD17-CFD-BLOCKAGE — Check the strip CFD for blockage (2026-11-16)
 - [ ] OD17-TOOLS-01 — One fairing module
 - [ ] WBS-BURNDOWN-01 — Count closures by identity, not by count
 

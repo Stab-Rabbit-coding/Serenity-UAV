@@ -2306,6 +2306,55 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   inner face (31.7 mm) clears the Ø27.80 can by 17.8 mm (>= 2.0 required). Next: trim the pod skin aft of the root and the stage-2 liner to the housing face,
                   move the CM07 pocket / cover / screw, re-derive the cam, and run the F1-B generator.
                   Pivot converges after S5 (owner 2026-11-28).
+            - [x] F1-B clash with the CM07 published shaft offset (4.99 mm) FIXED 2026-11-29: servo
+                  shaft Z 137.35 -> 136.65 (-0.7 mm) and horn 7.51 -> 7.71 mm (+0.2, to hold the
+                  sweep <= 115 deg). `tools/nozzle64_f1_drive.py` PASS: 0 case-clearance
+                  violations (was 3, bellcrank arms), sweep 112.2 deg, dead-centre >= 20.1 deg,
+                  end margins 1.80 / 2.24, 6 V stall worst 1.68. Mid-stroke continuous margin
+                  stays 0.42 (unchanged; holds to ring 1.2 deg). Still open: lug envelope and
+                  the two screw bosses in the pocket (SCAD pocket work).
+            - [ ] F1 build behind a switch (2026-11-29): `nacelle_64_scale.scad` P64_NOZ_LAYOUT
+                  "F0" (default, as built) | "F1" (P64_Z_NOZ 199.13 -> 160.25). F0 renders
+                  identical to before (volume, bounds, facets). Done under F1: pod aft trim
+                  (`f1_pod_aft_trim()`, everything aft of the housing face except the dorsal
+                  cowl tongue az 250-292), -66,310 mm3 (~72 g PA CF) per pod, watertight; the
+                  stage-2 liner follows (Z_AFT = P64_Z_NOZ - 3). Open before the flip: the L1
+                  servo SCAD is placed off P64_Z_NOZ (NSV_DZ) and slides 38.9 mm forward
+                  under F1 -- replace it with F1-B (pocket, lugs, 2 bosses, cover, screws);
+                  regenerate the dorsal shroud; cam; iris flaps 46.6; tools reading
+                  P64_Z_NOZ as the F0 baseline (nozzle64_hinge_root_brief) -> P64_Z_NOZ_F0.
+            - [ ] L1 -> F1-B swap in the servo SCAD (2026-11-29, in progress): F1-B is emitted by
+                  `nozzle64_f1_drive.py --scad` (`nozzle_servo_f1b_params.scad`, NF1_*, with the
+                  solved non-linear bellcrank/horn tables) and selected by P64_NOZ_LAYOUT (NV_*).
+                  Under F1: CM07 lug envelope cut + 2 M2 heat-set inserts; cover span Z 115-158.25;
+                  bellcrank disk sized from the longer arm. F0 pod still renders identical.
+                  `tools/nacelle_64_scale.py` parses the switch (strings, ==, ternary; env override
+                  P64_NOZ_LAYOUT), with tests. FINDING: the CM07 LUGS (not checked by the
+                  2026-11-22 search, body box only) run through the bellcrank: 394 arm samples +
+                  the pivot boss; the drive tool now checks lugs and reports FAIL. A >= 3 mm
+                  forward servo shift clears it (4 mm taken for margin: all gates pass), but puts
+                  the forward lug at Z 113.1 and, with the 4 mm cover and the owner's 10 mm
+                  buffer, the keep-out at ~Z 99, 6 mm into ESC A logic (ends Z 105.4; hardware gap
+                  7.7 mm). Also open: aft cover screw (Z 155) half in a void.
+            - [x] F1-B RE-SOLVED 2026-11-29 (owner: "resolve F1-B, be ready to update issue 23"):
+                  new `tools/nozzle64_f1b_search.py` (differential evolution over the 11 design
+                  variables, every drive gate as a penalty). Gates added to the drive tool: CM07
+                  lugs in the case model, lugs >= 2 mm from the housing face, servo + chain in the
+                  servo keep-out band (lower edge 244 -> 249 deg: measured, ESC A power bay's cover
+                  recess reaches az ~246.4 at r 43). Lug-forward limit 119.4 = ESC A logic bay end
+                  105.4 + owner 10 mm buffer + 4 mm cover lead (121.35 is infeasible; 119.4 keeps
+                  the full buffer to the real bay). Issue #23 NOT affected. Result (seed 1): pivot
+                  az 269.6 / Z 151.0 / r 39.0, arms 7.49 / 7.49, horn 7.03, servo az 280.6 shaft
+                  Z 138.9; PASS: sweep 109.1, dead-centre 25.9 all joints, ear transmission 60.0
+                  (at the limit), end margins 1.30 / 2.55, stall 1.78, mid-stroke continuous 0.44.
+                  SCAD measured: pocket -> ESC A bay wall 2.24 mm; cover screws re-sited
+                  (252.5/118, 289.5/118, 251/156) all solid to 2 mm; forward lug insert solid.
+            - [ ] OPEN (owner): the AFT CM07 lug hole lands in the moving link/bellcrank sweep
+                  (35 % of the 2 mm boss ring inside the 0.6 mm-clearance sweep; 64 % solid). The
+                  CM07 holes sit 2 mm past each body end, so the boss also meets the case pocket.
+                  Options: retain the aft lug by the cover (pad), a short screw with less engagement,
+                  or re-run the search with an aft-boss clearance gate.
+                  F1 render: main body watertight; zero-volume sliver bodies to clean at the bake.
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
                   "use the thicknesses derived from the material studies"), not the 2.0 mm
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives
@@ -3408,7 +3457,9 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
           NAC-64-WIRE-QUAL bench at 0.44 % strand shear.
     - [ ] Real twist length available in the spar bore, and the wing-side exit (not drawn): S6 wing
           work.
-- [ ] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** RUNNING 2026-11-28: as-built
+- [x] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** DONE 2026-11-29: as-built glove
+    1.145 N (0.257 lbf) vs as-built end plate 0.806 N (0.181 lbf), +42 %; the glove does not win, OD-17
+    end plate stands (brief, "Blockage sensitivity and the as-built glove retest"). Was RUNNING 2026-11-28: as-built
     glove body `geom_asbuilt.py S --glove` (glove widened 28 -> 30 mm half-width, APPROXIMATION of the
     end plate's 2 mm wall; same open bore and real parts), case `glove_asbuilt`, to compare with
     `asbuilt` (0.806 N). Finding 3
@@ -3417,7 +3468,9 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
     Re-run both on as-built geometry (printed wall, bore treatment as decided under OD17-FAIR-BORE) with
     `tools/od17_junction_cfd/`. Done when the brief's OD-17 junction basis cites the as-built
     comparison; if the glove then wins, it returns to the owner.
-- [ ] **OD17-CFD-BLOCKAGE — Check the strip CFD for blockage (2026-11-16).** RUNNING 2026-11-28: the
+- [x] **OD17-CFD-BLOCKAGE — Check the strip CFD for blockage (2026-11-16).** DONE 2026-11-29: far field
+    doubled, strip drag -4 % idealised / -8 % as-built; as-built/idealised ratio 1.24 -> 1.19 (brief
+    limits updated). Was RUNNING 2026-11-28: the
     as-built and end-plate cases at Y +-0.24 m (`mkcase.py S <body> 0.24`, cases `*_y240`). Finding
     14 (owner: correct the far field and check blockage). The domain's slip far-field walls are 4.7 in
     (120 mm) above and below the tilt axis (`mkcase.py`), not 1.8 in as the brief said. Measured

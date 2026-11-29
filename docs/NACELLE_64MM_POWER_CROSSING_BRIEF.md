@@ -491,3 +491,38 @@ as a drag fix.**
 Limits: as above, plus the capped and open bodies are on different meshes (1.27 M and 1.51 M cells) and
 the difference is a single pair of runs with no grid study; the sign is the robust finding, the 15 % is
 not.
+
+### Blockage sensitivity and the as-built glove retest (OD17-CFD-BLOCKAGE, OD17-JUNC-RETEST; run 2026-11-28/29)
+
+Same setup as above (`tools/od17_junction_cfd/`, iterations 1,500–2,000 averaged over 11 saved
+snapshots). Blockage cases: `mkcase.py S <body> 0.24`, far-field slip walls moved from 4.7 in (120 mm)
+to 9.4 in (240 mm) above and below the tilt axis, which halves the blockage to about 8 %. The glove case
+is `geom_asbuilt.py S --glove` at the original far field (Y ±0.12 m), so it compares with the as-built
+end plate at 0.806 N.
+
+| Case | Far field | Drag at 40 kt | sd | Cells |
+|---|---|---|---|---|
+| Idealised end plate | ±4.7 in | 0.147 lbf (0.652 N) | 0.003 lbf | 1.23 M |
+| Idealised end plate | ±9.4 in | **0.141 lbf (0.626 N)** | 0.006 lbf (0.025 N) | 1.34 M |
+| As-built end plate | ±4.7 in | 0.181 lbf (0.806 N) | 0.004 lbf | 1.51 M |
+| As-built end plate | ±9.4 in | **0.167 lbf (0.743 N)** | 0.005 lbf (0.022 N) | 1.60 M |
+| As-built glove (approximation) | ±4.7 in | **0.257 lbf (1.145 N)** | 0.009 lbf (0.042 N) | 1.59 M |
+
+**Blockage (OD17-CFD-BLOCKAGE).** Doubling the far field lowers strip drag by 4 % (idealised) and 8 %
+(as-built): the absolute numbers at ±4.7 in are inflated by that much. The as-built/idealised ratio
+falls from 1.24 to 1.19, so the as-built excess is real and not a blockage artefact; about a fifth of it
+was. The spreads also grew (sd 0.022–0.025 N against 0.015–0.016 N), so the ±9.4 in runs are noisier.
+Conclusions above that rest on ratios between bodies at the same far field stand; absolute drag figures
+from the ±4.7 in runs should be read as up to 8 % high.
+
+**Glove retest (OD17-JUNC-RETEST).** On as-built geometry the glove has **42 % more drag** than the end
+plate (1.145 against 0.806 N, about eight times the combined spread). Almost all of it is pressure drag
+(1.134 N against 0.778 N), and the reversed-flow share of the junction strip rises to 57 % (13,446 of
+23,423 mm²) against 31 %. **The glove does not win; the end-plate decision (OD-17) stands and does not
+return to the owner.** The earlier 14 % idealised advantage of the end plate is confirmed in sign and
+grows on the printed parts.
+
+**Limits.** All the limits above apply. In addition, the as-built glove is an APPROXIMATION: the glove
+is widened from a 1.10 in (28 mm) to a 1.18 in (30 mm) half-width to stand in for a printed 0.08 in
+(2 mm) wall and then bored like the fairing; no printable glove part was designed. The glove case was
+not re-run at ±9.4 in; with the end-plate sensitivity at 8 %, a 42 % gap cannot close from blockage.

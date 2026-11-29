@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import ast
 import operator
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -27,11 +28,18 @@ _OPS = {ast.Add: operator.add, ast.Sub: operator.sub,
 
 
 def _eval(node, env):
-    """Evaluate a numeric SCAD expression: numbers, names, + - * /, unary -."""
+    """Evaluate a SCAD expression: numbers, strings, names, + - * /, unary -, ==, and the ternary
+    (translated to a Python conditional by _py())."""
     if isinstance(node, ast.Expression):
         return _eval(node.body, env)
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
         return float(node.value)
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.Compare) and len(node.ops) == 1 and isinstance(node.ops[0], ast.Eq):
+        return _eval(node.left, env) == _eval(node.comparators[0], env)
+    if isinstance(node, ast.IfExp):
+        return _eval(node.body, env) if _eval(node.test, env) else _eval(node.orelse, env)
     if isinstance(node, ast.Name):
         return env[node.id]
     if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
@@ -41,12 +49,30 @@ def _eval(node, env):
     raise ValueError(f"unsupported expression in scale file: {ast.dump(node)}")
 
 
+_TERNARY = re.compile(r"^(?P<c>[^?]+?)\s*\?\s*(?P<a>[^:]+?)\s*:\s*(?P<b>.+)$")
+
+
+def _py(expr: str) -> str:
+    """SCAD `c ? a : b` -> Python `(a) if (c) else (b)`; anything else unchanged."""
+    m = _TERNARY.match(expr.strip())
+    return f"({m['a']}) if ({m['c']}) else ({m['b']})" if m else expr
+
+
 @lru_cache(maxsize=None)
 def values() -> dict:
-    """All `NAME = <numeric expr>;` assignments in nacelle_64_scale.scad."""
+    """All `NAME = <expr>;` assignments in nacelle_64_scale.scad.
+
+    The environment variable P64_NOZ_LAYOUT ("F0" or "F1") overrides the file's nozzle layout,
+    as `-D 'P64_NOZ_LAYOUT="F1"'` does for OpenSCAD (S5 F1 build, 2026-11-29).
+    """
     env: dict = {}
+    over = os.environ.get("P64_NOZ_LAYOUT")
     for m in re.finditer(r"^(\w+)\s*=\s*([^;]+);", SCALE_SCAD.read_text(), re.M):
-        env[m.group(1)] = _eval(ast.parse(m.group(2), mode="eval"), env)
+        name = m.group(1)
+        env[name] = over if (name == "P64_NOZ_LAYOUT" and over) else _eval(
+            ast.parse(_py(m.group(2)), mode="eval"), env)
+    if env.get("P64_NOZ_LAYOUT") not in (None, "F0", "F1"):
+        raise ValueError(f"P64_NOZ_LAYOUT must be F0 or F1, got {env['P64_NOZ_LAYOUT']!r}")
     return env
 
 
