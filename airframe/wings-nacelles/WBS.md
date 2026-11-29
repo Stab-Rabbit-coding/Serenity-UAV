@@ -2306,6 +2306,13 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   inner face (31.7 mm) clears the Ø27.80 can by 17.8 mm (>= 2.0 required). Next: trim the pod skin aft of the root and the stage-2 liner to the housing face,
                   move the CM07 pocket / cover / screw, re-derive the cam, and run the F1-B generator.
                   Pivot converges after S5 (owner 2026-11-28).
+            - [x] F1-B clash with the CM07 published shaft offset (4.99 mm) FIXED 2026-11-29: servo
+                  shaft Z 137.35 -> 136.65 (-0.7 mm) and horn 7.51 -> 7.71 mm (+0.2, to hold the
+                  sweep <= 115 deg). `tools/nozzle64_f1_drive.py` PASS: 0 case-clearance
+                  violations (was 3, bellcrank arms), sweep 112.2 deg, dead-centre >= 20.1 deg,
+                  end margins 1.80 / 2.24, 6 V stall worst 1.68. Mid-stroke continuous margin
+                  stays 0.42 (unchanged; holds to ring 1.2 deg). Still open: lug envelope and
+                  the two screw bosses in the pocket (SCAD pocket work).
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
                   "use the thicknesses derived from the material studies"), not the 2.0 mm
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives

@@ -96,10 +96,11 @@ DESIGN = {
     "out_phase_rad": 4.225571,  # output arm angle at closed
     "in_arm_mm": 10.82719,
     "in_offset_rad": -1.304943,  # input arm angle = output + offset
-    "horn_mm": 7.506528,
+    "horn_mm": 7.706528,  # was 7.506528; +0.2 mm 2026-11-29 to keep the sweep <= 115 deg (S5)
     "horn_closed_rad": -1.132008,  # horn angle at closed, in (e_r, e_z)
     "servo_az_deg": 275.871839,
-    "servo_shaft_z_mm": 137.348098,
+    "servo_shaft_z_mm": 136.648098,  # was 137.348098; -0.7 mm 2026-11-29: the CM07 published
+    #  shaft offset (4.99, not 4.5) put the case 0.49 mm nearer the bellcrank arms (S5 F1-B clash)
 }
 N = 97
 
