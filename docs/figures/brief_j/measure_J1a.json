@@ -2,15 +2,15 @@
  "tag": "J1a",
  "params": "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
  "pedestals": "1,1",
- "wall_to_esc_bay_mm": 1.5999999999999943,
+ "wall_to_esc_bay_mm": 1.7134763332927934,
  "wall_at": {
-  "r": 50.75255415926596,
-  "az": 263.99777790970035,
-  "z": 115.0
+  "r": 48.145947616469996,
+  "az": 250.00191266783543,
+  "z": 158.1499053886483
  },
- "samples_inside_oml": 23391,
- "pedestal_mm3": 234.01937406510115,
- "pedestal_g": 0.25274092399030923,
+ "samples_inside_oml": 23636,
+ "pedestal_mm3": 234.01937406492652,
+ "pedestal_g": 0.25274092399012066,
  "loose_bodies_mm3": [],
  "main_watertight": true
 }
