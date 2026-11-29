@@ -156,7 +156,9 @@ module nsv_cover_screw_axes(d, h0, h1) {
 // body spans H tangentially from -(1.5 + H) (base) to -1.5 (shaft face), so the lug plane sits at
 // y -(1.5 + H) + 13.4.  Bosses: the pod under each lug end keeps its material; an M2 x 3 heat-set
 // insert (Ø3.2 x 4, repo convention for M2) is bored into it along the screw axis.
-NSV_M2_INSERT = [3.2, 4.0];
+// Lug holes: dia 1.6 pilot x 4 for a thread-forming M2 (a dia 3.2 heat-set insert breaks 0.2 mm into
+// the case pocket; Brief J 2026-11-29).  Same as tools/nozzle64_f1_drive.py PILOT_D / PILOT_L.
+NSV_M2_INSERT = [1.6, 4.0];
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
 function nsv_lug_y1() = -(1.5 + NV_SERVO[2]) + NF1_SERVO_LUGS[2];      // lug top (toward the shaft face)
@@ -175,7 +177,7 @@ module nsv_lug_envelope(clr = 0, out = 0) {
 // BOSS_D wide axially round the hole -- the same envelope tools/nozzle64_f1_drive.py in_bosses()
 // gates.  NSV_PEDESTALS selects which holes get one ([fwd, aft]); the cuts that follow (sweep, case
 // clearance, lug envelope, bore) are applied in nsv_pod_adds().
-NSV_BOSS_D = 3.2 + 2 * 2.0;                  // insert bore + 2.0 mm wall (AGENTS.md sec. 7)
+NSV_BOSS_D = NSV_M2_INSERT[0] + 2 * 2.0;     // pilot + 2.0 mm wall (AGENTS.md sec. 7) = tool BOSS_D
 NSV_PEDESTALS = [1, 1];
 module nsv_lug_bosses() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);

@@ -303,7 +303,12 @@ def keepout_margin(k: dict[str, Any], d: dict[str, float]) -> float:
     return float(min(np.min(az - KEEPOUT_AZ[0]), np.min(KEEPOUT_AZ[1] - az)))
 
 
-BOSS_D, BOSS_L = 3.2 + 2 * 2.0, 4.0 + 2.0  # M2 x 3 insert bore + 2.0 mm wall (AGENTS.md sec. 7)
+# Lug fastener (Brief J, 2026-11-29): an M2 heat-set insert (dia 3.2) breaks 0.2 mm into the case
+# pocket (holes 2.0 mm past the body end, 0.6 mm case clearance), so the holes take a thread-forming
+# M2 in a dia 1.6 pilot, 4 mm deep.  The pedestal envelope follows the fastener: pilot + 2.0 mm
+# wall each side, pilot depth + 2.0 mm floor (AGENTS.md sec. 7).
+PILOT_D, PILOT_L = 1.6, 4.0
+BOSS_D, BOSS_L = PILOT_D + 2 * 2.0, PILOT_L + 2.0
 
 
 def in_bosses(p, S0, az_s, clr):
