@@ -303,6 +303,29 @@ def keepout_margin(k: dict[str, Any], d: dict[str, float]) -> float:
     return float(min(np.min(az - KEEPOUT_AZ[0]), np.min(KEEPOUT_AZ[1] - az)))
 
 
+BOSS_D, BOSS_L = 3.2 + 2 * 2.0, 4.0 + 2.0  # M2 x 3 insert bore + 2.0 mm wall (AGENTS.md sec. 7)
+
+
+def in_bosses(p, S0, az_s, clr):
+    """The two lug-screw PEDESTALS: from the pocket floor (FLOOR) up to the lug's outer face,
+    BOSS_D wide axially round each hole, and from the lug underside down the case side to the
+    case's base face, so each one is anchored to the floor and carries a BOSS_L deep insert.
+    Added 2026-11-29 (S5, Brief J): the aft hole of the re-solved F1-B landed in the link sweep,
+    and a column hanging under the lug alone floats (no pod material there once the shroud stops
+    refilling the pocket)."""
+    r0 = math.hypot(S0[0], S0[1])
+    x, y, z = p @ er(az_s), p @ et(az_s), p[..., 2]
+    zc = S0[2] - (CM07["L"] - CM07["stub"]) + CM07["L"] / 2
+    y0 = -(1.5 + CM07["H"]) + CM07["lug_top"] - CM07["lug_t"]  # lug underside
+    y_base = -(1.5 + CM07["H"])
+    out = np.zeros(np.shape(z), bool)
+    for dz in (-12.25, 12.25):  # holes on 24.5 [REF-ACT-006]
+        out |= ((x > FLOOR - clr) & (x < r0 + CM07["W"] / 2 + clr)
+                & (y < y0 + clr) & (y > min(y_base, y0 - BOSS_L) - clr)
+                & (np.abs(z - (zc + dz)) < BOSS_D / 2 + clr))
+    return out
+
+
 def seg(a, b, n=8):
     t = np.linspace(0, 1, n)[:, None, None]
     return (a[None] + t * (b - a)[None]).reshape(-1, 3)
@@ -337,6 +360,9 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
                       | in_lugs(p, k["S0"], d["servo_az_deg"], c)))
         for g, (p, c) in groups.items()
     }
+    bosses = {
+        g: int(np.sum(in_bosses(p, k["S0"], d["servo_az_deg"], c))) for g, (p, c) in groups.items()
+    }
     return {
         "inside_skin_and_cover": bool(
             np.all(r_b <= oml(body) - COVER - CLR) and np.all(r_r <= oml(rod) - COVER - CLR)
@@ -353,6 +379,7 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
         ),
         "keepout_az_margin_deg": keepout_margin(k, d),
         "case_clearance_violations": case,
+        "boss_clearance_violations": bosses,
         "push_only": bool(np.all(np.sum(k["ur"] * k["TC"], 1) > 0)),
         "min_skin_margin_mm": float(
             min(np.min(oml(body) - COVER - r_b), np.min(oml(rod) - COVER - r_r))
@@ -607,6 +634,7 @@ def main(argv: list[str] | None = None) -> int:
         and ck["rod_only_in_ear_window"]
         and ck["push_only"]
         and not any(ck["case_clearance_violations"].values())
+        and not any(ck["boss_clearance_violations"].values())
         and ck["servo_aft_face_to_housing_mm"] >= 2.0
         and ck["keepout_az_margin_deg"] >= 0.0
     )

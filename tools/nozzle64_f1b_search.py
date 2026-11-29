@@ -48,7 +48,7 @@ KEYS = list(f.DESIGN)
 BOUNDS = {
     "pivot_az_deg": (252.0, 292.0),
     "pivot_z_mm": (138.0, 158.0),
-    "pivot_r_mm": (38.0, 45.0),
+    "pivot_r_mm": (36.8, 45.0),  # floor gate (36.4 + 0.2 + parts) is the real limit
     "out_arm_mm": (6.0, 14.0),
     "out_phase_rad": (0.0, 2 * math.pi),
     "in_arm_mm": (6.0, 14.0),
@@ -95,6 +95,7 @@ def evaluate(d: dict[str, float], grid, lug_z_min: float) -> tuple[float, float,
         "monotonic": 0.0 if k["monotonic"] else 2.0,
         "aft_face": max(0.0, 2.0 - ck["servo_aft_face_to_housing_mm"]),
         "case": 0.05 * viol,
+        "boss": 0.05 * sum(ck["boss_clearance_violations"].values()),
         "lug_z": max(0.0, lug_z_min - lug_fwd_z(d)),
         "keepout_az": max(0.0, -ck["keepout_az_margin_deg"]) / 2,
     }
