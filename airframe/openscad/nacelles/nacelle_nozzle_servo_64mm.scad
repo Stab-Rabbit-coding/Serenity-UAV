@@ -169,14 +169,23 @@ module nsv_lug_envelope(clr = 0, out = 0) {
                            nsv_body_zc() - NF1_SERVO_LUGS[0] / 2 - clr])
         cube([NV_SERVO[1] + 2 * clr + out, NF1_SERVO_LUGS[1] + 2 * clr, NF1_SERVO_LUGS[0] + 2 * clr]);
 }
-// Lug bosses (F1): a Ø(insert + 4) column under each lug hole, 2 mm longer than the insert, added
-// AFTER the pod cuts (nsv_pod_adds) so the bellcrank's round clearance disk does not remove the
-// aft one; only the real moving sweep, the case clearance and the insert bore are taken out.
+// Lug PEDESTALS (F1, 2026-11-29, Brief J): a column hanging under the lug floats (no pod material
+// there once the shroud stops refilling the pocket), so each boss is a block from the pocket floor
+// (NF1_FLOOR) to the lug's outer face, from the lug underside down the case side to the case base,
+// BOSS_D wide axially round the hole -- the same envelope tools/nozzle64_f1_drive.py in_bosses()
+// gates.  NSV_PEDESTALS selects which holes get one ([fwd, aft]); the cuts that follow (sweep, case
+// clearance, lug envelope, bore) are applied in nsv_pod_adds().
+NSV_BOSS_D = 3.2 + 2 * 2.0;                  // insert bore + 2.0 mm wall (AGENTS.md sec. 7)
+NSV_PEDESTALS = [1, 1];
 module nsv_lug_bosses() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
-    nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
-        translate([r0, nsv_lug_y1() - NF1_SERVO_LUGS[1] - NSV_CLR, nsv_body_zc() + dz])
-            rotate([90, 0, 0]) cylinder(d = NSV_M2_INSERT[0] + 4.0, h = NSV_M2_INSERT[1] + 2.0, $fn = 24);
+    y_base = -(1.5 + NV_SERVO[2]);
+    y0 = nsv_lug_y1() - NF1_SERVO_LUGS[1];
+    nsv_frame() for (i = [0, 1]) if (NSV_PEDESTALS[i] == 1)
+        translate([NF1_FLOOR - 0.5, min(y_base, y0 - NSV_M2_INSERT[1] - 2.0),
+                   nsv_body_zc() + (i == 0 ? -1 : 1) * 24.5 / 2 - NSV_BOSS_D / 2])
+            cube([r0 + NV_SERVO[1] / 2 - NF1_FLOOR + 0.5,
+                  y0 - min(y_base, y0 - NSV_M2_INSERT[1] - 2.0), NSV_BOSS_D]);
 }
 module nsv_lug_inserts() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);

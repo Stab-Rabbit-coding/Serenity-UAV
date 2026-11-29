@@ -45,6 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nozzle64_f1_drive as f  # noqa: E402
 
 KEYS = list(f.DESIGN)
+KO_EXTRA = 0.0  # extra keep-out margin (deg) beyond the drive tool's KEEPOUT_AZ (--keepout-extra)
 BOUNDS = {
     "pivot_az_deg": (252.0, 292.0),
     "pivot_z_mm": (138.0, 158.0),
@@ -97,7 +98,7 @@ def evaluate(d: dict[str, float], grid, lug_z_min: float) -> tuple[float, float,
         "case": 0.05 * viol,
         "boss": 0.05 * sum(ck["boss_clearance_violations"].values()),
         "lug_z": max(0.0, lug_z_min - lug_fwd_z(d)),
-        "keepout_az": max(0.0, -ck["keepout_az_margin_deg"]) / 2,
+        "keepout_az": max(0.0, KO_EXTRA - ck["keepout_az_margin_deg"]) / 2,
     }
     margin = min(
         (dc - 20.0) / 20.0,
@@ -120,7 +121,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--maxiter", type=int, default=300)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--keepout-extra", type=float, default=0.0,
+                    help="extra keep-out margin (deg); the wall to ESC A is measured on the render")
     a = ap.parse_args(argv)
+    global KO_EXTRA
+    KO_EXTRA = a.keepout_extra
     grid = f.oml_grid()
 
     def cost(x):
