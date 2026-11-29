@@ -76,9 +76,12 @@ def measure(params: Path, pedestals: str, work: Path) -> dict:
     cuts = _render(_scad(work, "cuts", "nsv_pod_cuts();"), work / "cuts.stl", ped)
     bay = _render(_scad(work, "bay", "esc_bay_cut();"), work / "bay.stl")
     oml = _render(_scad(work, "oml", "nsv_outer();"), work / "oml.stl")
-    pts, _ = trimesh.sample.sample_surface_even(cuts, 150000)
-    pts = pts[oml.contains(pts)]
-    gap = -trimesh.proximity.ProximityQuery(bay).signed_distance(pts)
+    pts, _ = trimesh.sample.sample_surface_even(cuts, 60000)
+    # chunked: whole-array containment / proximity queries exhausted the session memory
+    inside = np.concatenate([oml.contains(c) for c in np.array_split(pts, 30)])
+    pts = pts[inside]
+    pq = trimesh.proximity.ProximityQuery(bay)
+    gap = -np.concatenate([pq.signed_distance(c) for c in np.array_split(pts, 30)])
     k = int(np.argmin(gap))
     bodies = [c for c in trimesh.graph.split(pod_p, only_watertight=False) if abs(c.volume) > 1.0]
     main = max(bodies, key=lambda c: c.volume)
