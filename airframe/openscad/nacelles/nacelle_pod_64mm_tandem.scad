@@ -2413,6 +2413,7 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
            && ESC_DISC_Z + ESC_DISC_H / 2 <= ESC_DISC_Z_HI,
            "disconnect bay has left the measured-depth Z window");
 
+    difference() {
     union() {
 
         // ── Zone A + Zone B ──────────────────────────────────────────────────
@@ -2555,6 +2556,24 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
         sleeve_retention_bosses();
 
     } // end union (top-level)
+        // S5 / F1: the pod ends at the nozzle housing face (P64_Z_NOZ); nothing is cut under F0.
+        if (P64_NOZ_LAYOUT == "F1") f1_pod_aft_trim();
+    } // end F1 aft trim
+}
+
+// S5 / F1 (Brief F): everything aft of the housing face goes, except the canonical dorsal cowl
+// tongue (az 250-292 stbd, the NSV spine wedge; Brief F measured the step running aft to Z ~197 over
+// az 250-290), which the nozzle slides out under.  Port mirrors like the servo drive.
+F1_TONGUE_AZ = [250.0, 292.0];   // [deg] stbd; = NSV_SPINE_AZ
+module f1_pod_aft_trim() {
+    difference() {
+        translate([0, 0, NOZZLE_RING_Z]) cylinder(r = 90, h = 200, $fn = 96);
+        mirror([PYLON_SIDE < 0 ? 1 : 0, 0, 0])
+            rotate([0, 0, F1_TONGUE_AZ[0]])
+                rotate_extrude(angle = F1_TONGUE_AZ[1] - F1_TONGUE_AZ[0], $fn = 96)
+                    translate([NOZZLE_RING_OD / 2, NOZZLE_RING_Z - 1])
+                        square([90 - NOZZLE_RING_OD / 2, 202]);
+    }
 }
 
 

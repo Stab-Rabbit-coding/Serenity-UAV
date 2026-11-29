@@ -2313,6 +2313,16 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   end margins 1.80 / 2.24, 6 V stall worst 1.68. Mid-stroke continuous margin
                   stays 0.42 (unchanged; holds to ring 1.2 deg). Still open: lug envelope and
                   the two screw bosses in the pocket (SCAD pocket work).
+            - [ ] F1 build behind a switch (2026-11-29): `nacelle_64_scale.scad` P64_NOZ_LAYOUT
+                  "F0" (default, as built) | "F1" (P64_Z_NOZ 199.13 -> 160.25). F0 renders
+                  identical to before (volume, bounds, facets). Done under F1: pod aft trim
+                  (`f1_pod_aft_trim()`, everything aft of the housing face except the dorsal
+                  cowl tongue az 250-292), -66,310 mm3 (~72 g PA CF) per pod, watertight; the
+                  stage-2 liner follows (Z_AFT = P64_Z_NOZ - 3). Open before the flip: the L1
+                  servo SCAD is placed off P64_Z_NOZ (NSV_DZ) and slides 38.9 mm forward
+                  under F1 -- replace it with F1-B (pocket, lugs, 2 bosses, cover, screws);
+                  regenerate the dorsal shroud; cam; iris flaps 46.6; tools reading
+                  P64_Z_NOZ as the F0 baseline (nozzle64_hinge_root_brief) -> P64_Z_NOZ_F0.
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
                   "use the thicknesses derived from the material studies"), not the 2.0 mm
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives
