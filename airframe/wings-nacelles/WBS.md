@@ -3408,7 +3408,9 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
           NAC-64-WIRE-QUAL bench at 0.44 % strand shear.
     - [ ] Real twist length available in the spar bore, and the wing-side exit (not drawn): S6 wing
           work.
-- [ ] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** RUNNING 2026-11-28: as-built
+- [x] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** DONE 2026-11-29: as-built glove
+    1.145 N (0.257 lbf) vs as-built end plate 0.806 N (0.181 lbf), +42 %; the glove does not win, OD-17
+    end plate stands (brief, "Blockage sensitivity and the as-built glove retest"). Was RUNNING 2026-11-28: as-built
     glove body `geom_asbuilt.py S --glove` (glove widened 28 -> 30 mm half-width, APPROXIMATION of the
     end plate's 2 mm wall; same open bore and real parts), case `glove_asbuilt`, to compare with
     `asbuilt` (0.806 N). Finding 3
@@ -3417,7 +3419,9 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
     Re-run both on as-built geometry (printed wall, bore treatment as decided under OD17-FAIR-BORE) with
     `tools/od17_junction_cfd/`. Done when the brief's OD-17 junction basis cites the as-built
     comparison; if the glove then wins, it returns to the owner.
-- [ ] **OD17-CFD-BLOCKAGE — Check the strip CFD for blockage (2026-11-16).** RUNNING 2026-11-28: the
+- [x] **OD17-CFD-BLOCKAGE — Check the strip CFD for blockage (2026-11-16).** DONE 2026-11-29: far field
+    doubled, strip drag -4 % idealised / -8 % as-built; as-built/idealised ratio 1.24 -> 1.19 (brief
+    limits updated). Was RUNNING 2026-11-28: the
     as-built and end-plate cases at Y +-0.24 m (`mkcase.py S <body> 0.24`, cases `*_y240`). Finding
     14 (owner: correct the far field and check blockage). The domain's slip far-field walls are 4.7 in
     (120 mm) above and below the tilt axis (`mkcase.py`), not 1.8 in as the brief said. Measured
