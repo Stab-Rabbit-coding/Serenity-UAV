@@ -2323,6 +2323,21 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   under F1 -- replace it with F1-B (pocket, lugs, 2 bosses, cover, screws);
                   regenerate the dorsal shroud; cam; iris flaps 46.6; tools reading
                   P64_Z_NOZ as the F0 baseline (nozzle64_hinge_root_brief) -> P64_Z_NOZ_F0.
+            - [ ] L1 -> F1-B swap in the servo SCAD (2026-11-29, in progress): F1-B is emitted by
+                  `nozzle64_f1_drive.py --scad` (`nozzle_servo_f1b_params.scad`, NF1_*, with the
+                  solved non-linear bellcrank/horn tables) and selected by P64_NOZ_LAYOUT (NV_*).
+                  Under F1: CM07 lug envelope cut + 2 M2 heat-set inserts; cover span Z 115-158.25;
+                  bellcrank disk sized from the longer arm. F0 pod still renders identical.
+                  `tools/nacelle_64_scale.py` parses the switch (strings, ==, ternary; env override
+                  P64_NOZ_LAYOUT), with tests. FINDING: the CM07 LUGS (not checked by the
+                  2026-11-22 search, body box only) run through the bellcrank: 394 arm samples +
+                  the pivot boss; the drive tool now checks lugs and reports FAIL. A >= 3 mm
+                  forward servo shift clears it (4 mm taken for margin: all gates pass), but puts
+                  the forward lug at Z 113.1 and, with the 4 mm cover and the owner's 10 mm
+                  buffer, the keep-out at ~Z 99, 6 mm into ESC A logic (ends Z 105.4; hardware gap
+                  7.7 mm). OWNER DECISION pending. Also open: aft cover screw (Z 155) half in a
+                  void -> re-site after the servo station is set; F1 render has zero-volume
+                  sliver bodies (main body watertight).
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
                   "use the thicknesses derived from the material studies"), not the 2.0 mm
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives

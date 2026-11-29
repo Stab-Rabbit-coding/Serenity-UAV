@@ -1,0 +1,45 @@
+"""Regression tests for tools/nacelle_64_scale.py (S5 F0/F1 nozzle layout switch, 2026-11-29).
+
+Author: Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding.
+License: MIT -- see LICENSES/MIT (SPDX-License-Identifier: MIT)
+"""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import nacelle_64_scale as n  # noqa: E402
+
+
+def _fresh(monkeypatch, layout=None):
+    n.values.cache_clear()
+    if layout is None:
+        monkeypatch.delenv("P64_NOZ_LAYOUT", raising=False)
+    else:
+        monkeypatch.setenv("P64_NOZ_LAYOUT", layout)
+    return n.values()
+
+
+def test_default_layout_is_f0(monkeypatch):
+    v = _fresh(monkeypatch)
+    assert v["P64_NOZ_LAYOUT"] == "F0"
+    assert v["P64_Z_NOZ"] == pytest.approx(166.25 * v["P64_A"])
+    assert v["P64_Z_NOZ_F0"] == pytest.approx(v["P64_Z_NOZ"])
+
+
+def test_f1_override(monkeypatch):
+    v = _fresh(monkeypatch, "F1")
+    assert v["P64_Z_NOZ"] == pytest.approx(160.25)
+    n.values.cache_clear()
+
+
+def test_bad_layout_rejected(monkeypatch):
+    with pytest.raises(ValueError):
+        _fresh(monkeypatch, "F2")
+    n.values.cache_clear()
+
+
+def test_ternary_translation():
+    assert n._py('A == "F1" ? 1 : 2') == '(1) if (A == "F1") else (2)'
+    assert n._py("1.5 * K") == "1.5 * K"
