@@ -141,7 +141,9 @@ module offset_skin_inner() {
     scale([k, k, 1]) nsv_outer();
 }
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
-NSV_F1_COVER_SCREWS = [[252.5, 118.0], [289.5, 118.0], [289.5, 155.0]];
+// Third screw re-sited 289.5/155 -> 251/156 (2026-11-29): the old site was half in the bellcrank
+// well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
+NSV_F1_COVER_SCREWS = [[252.5, 118.0], [289.5, 118.0], [251.0, 156.0]];
 NSV_COVER_SCREWS = NSV_F1 ? NSV_F1_COVER_SCREWS
                  : [[252.5, 127.0 + NSV_DZ], [289.5, 127.0 + NSV_DZ], [287.0, 184.0 + NSV_DZ]];   // [az, z] on solid ledge
 module nsv_cover_screw_axes(d, h0, h1) {
@@ -166,6 +168,15 @@ module nsv_lug_envelope(clr = 0, out = 0) {
     nsv_frame() translate([r0 - NV_SERVO[1] / 2 - clr, nsv_lug_y1() - NF1_SERVO_LUGS[1] - clr,
                            nsv_body_zc() - NF1_SERVO_LUGS[0] / 2 - clr])
         cube([NV_SERVO[1] + 2 * clr + out, NF1_SERVO_LUGS[1] + 2 * clr, NF1_SERVO_LUGS[0] + 2 * clr]);
+}
+// Lug bosses (F1): a Ø(insert + 4) column under each lug hole, 2 mm longer than the insert, added
+// AFTER the pod cuts (nsv_pod_adds) so the bellcrank's round clearance disk does not remove the
+// aft one; only the real moving sweep, the case clearance and the insert bore are taken out.
+module nsv_lug_bosses() {
+    r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
+    nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
+        translate([r0, nsv_lug_y1() - NF1_SERVO_LUGS[1] - NSV_CLR, nsv_body_zc() + dz])
+            rotate([90, 0, 0]) cylinder(d = NSV_M2_INSERT[0] + 4.0, h = NSV_M2_INSERT[1] + 2.0, $fn = 24);
 }
 module nsv_lug_inserts() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
@@ -219,6 +230,13 @@ module nsv_pod_adds() {
         for (a = [302, 316]) rotate([0, 0, a]) translate([42.0, 0, P64_Z_NOZ + 5.0])
             rotate([0, 90, 0]) { cylinder(d = 3.4, h = 12, $fn = 16);
                                  translate([0, 0, 3.6]) cylinder(d = 5.8, h = 10, $fn = 20); }
+    }
+    if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
+        nsv_lug_bosses();
+        nsv_sweep(2 * NSV_CLR);
+        nsv_servo_body(NSV_CLR);
+        nsv_lug_envelope(NSV_CLR);
+        nsv_lug_inserts();
     }
 }
 

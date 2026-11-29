@@ -2335,9 +2335,26 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   forward servo shift clears it (4 mm taken for margin: all gates pass), but puts
                   the forward lug at Z 113.1 and, with the 4 mm cover and the owner's 10 mm
                   buffer, the keep-out at ~Z 99, 6 mm into ESC A logic (ends Z 105.4; hardware gap
-                  7.7 mm). OWNER DECISION pending. Also open: aft cover screw (Z 155) half in a
-                  void -> re-site after the servo station is set; F1 render has zero-volume
-                  sliver bodies (main body watertight).
+                  7.7 mm). Also open: aft cover screw (Z 155) half in a void.
+            - [x] F1-B RE-SOLVED 2026-11-29 (owner: "resolve F1-B, be ready to update issue 23"):
+                  new `tools/nozzle64_f1b_search.py` (differential evolution over the 11 design
+                  variables, every drive gate as a penalty). Gates added to the drive tool: CM07
+                  lugs in the case model, lugs >= 2 mm from the housing face, servo + chain in the
+                  servo keep-out band (lower edge 244 -> 249 deg: measured, ESC A power bay's cover
+                  recess reaches az ~246.4 at r 43). Lug-forward limit 119.4 = ESC A logic bay end
+                  105.4 + owner 10 mm buffer + 4 mm cover lead (121.35 is infeasible; 119.4 keeps
+                  the full buffer to the real bay). Issue #23 NOT affected. Result (seed 1): pivot
+                  az 269.6 / Z 151.0 / r 39.0, arms 7.49 / 7.49, horn 7.03, servo az 280.6 shaft
+                  Z 138.9; PASS: sweep 109.1, dead-centre 25.9 all joints, ear transmission 60.0
+                  (at the limit), end margins 1.30 / 2.55, stall 1.78, mid-stroke continuous 0.44.
+                  SCAD measured: pocket -> ESC A bay wall 2.24 mm; cover screws re-sited
+                  (252.5/118, 289.5/118, 251/156) all solid to 2 mm; forward lug insert solid.
+            - [ ] OPEN (owner): the AFT CM07 lug hole lands in the moving link/bellcrank sweep
+                  (35 % of the 2 mm boss ring inside the 0.6 mm-clearance sweep; 64 % solid). The
+                  CM07 holes sit 2 mm past each body end, so the boss also meets the case pocket.
+                  Options: retain the aft lug by the cover (pad), a short screw with less engagement,
+                  or re-run the search with an aft-boss clearance gate.
+                  F1 render: main body watertight; zero-volume sliver bodies to clean at the bake.
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
                   "use the thicknesses derived from the material studies"), not the 2.0 mm
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives

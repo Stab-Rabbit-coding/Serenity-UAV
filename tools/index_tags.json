@@ -16858,6 +16858,13 @@
       ],
       "archived": false
     },
+    "tools/nozzle64_f1b_search.py": {
+      "description": "nozzle64_f1b_search.py -- re-solve the F1-B nozzle drive with the CM07 lugs in the case model.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nozzle64_flap_loads.py": {
       "description": "nozzle64_flap_loads.py -- exhaust gas load on the 64 mm iris nozzle flaps, carried to the servo.",
       "tags": [
@@ -21705,6 +21712,7 @@
       "tools/node_thermal_forced_air.py",
       "tools/nonfo_simon_fit.py",
       "tools/nozzle64_f1_drive.py",
+      "tools/nozzle64_f1b_search.py",
       "tools/nozzle64_flap_loads.py",
       "tools/nozzle64_hinge_root_brief.py",
       "tools/nozzle64_linkage_ma.py",
