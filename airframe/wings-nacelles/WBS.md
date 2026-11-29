@@ -2355,6 +2355,20 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   Options: retain the aft lug by the cover (pad), a short screw with less engagement,
                   or re-run the search with an aft-boss clearance gate.
                   F1 render: main body watertight; zero-volume sliver bodies to clean at the bake.
+            - [ ] BRIEF J (owner 2026-11-29: "full /decision-brief, it hits multiple disciplines") --
+                  aft CM07 lug retention. IN PROGRESS. Facts so far:
+                  (1) BUG FIXED: under F1 the dorsal shroud (generated round L1, added after the
+                  pod cuts) refilled 2,818 mm3 = 89 % of the F1 servo pocket; it now has the drive
+                  cuts removed (F0 unchanged). Every earlier F1 'solid' probe near the servo was
+                  contaminated by it.
+                  (2) With the pocket open there is NO pod material at the aft lug hole: a column
+                  under the lug floats (135.6 mm3 loose body). A real boss is a PEDESTAL from the
+                  pocket floor to the lug; `nozzle64_f1_drive.py` now gates it (in_bosses) and the
+                  committed design FAILs it.
+                  (3) Pedestal search vs forward-lug limit: Z 119.4 (owner 10 mm buffer) not found;
+                  118.4 (9 mm) margin 0.233; 117.4 (8 mm) 0.302; 116.4 (7 mm) 0.327.
+                  (4) NEW FINDING: the 3 cover-screw M2 inserts render as sealed voids (bore r
+                  38.6-44 ends under the ledge surface); check against the ledge radius (also F0).
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
                   "use the thicknesses derived from the material studies"), not the 2.0 mm
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives

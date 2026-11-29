@@ -16,12 +16,12 @@ METHOD
   inside skin and cover, outside the pocket floor, forward of the housing, rod only in the ear
   window, push only, monotonic, servo body and lugs >= 2 mm from the housing, zero body or lug
   clearance violations, servo and chain inside the 244-298 deg keep-out band), plus the layout
-  limit: the forward lug end at or aft of --lug-z-min
-  (default 121.35 = the 2026-11-22 servo keep-out Z 107.35 + the owner's 10 mm buffer + the 4 mm
-  cover lead, so the G1 ESC bays and Open-Secure-ESC issue #23 stand).  Among feasible designs it
+  limit: the forward lug end at or aft of --lug-z-min (default 116.0: ESC A logic board end
+  Z 105.4 + the owner's 10 mm buffer + the 0.6 mm cover clearance ahead of the lug; see main()),
+  so the G1 ESC bays and Open-Secure-ESC issue #23 stand.  Among feasible designs it
   maximises the smallest normalised margin.  The winner is re-checked by nozzle64_f1_drive.main().
 
-Usage:  /usr/bin/python3 tools/nozzle64_f1b_search.py [--lug-z-min 121.35] [--seed 1]
+Usage:  /usr/bin/python3 tools/nozzle64_f1b_search.py [--lug-z-min 116.0] [--seed 1]
             [--maxiter 300] [--json PATH]
 
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner direction.
@@ -45,10 +45,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nozzle64_f1_drive as f  # noqa: E402
 
 KEYS = list(f.DESIGN)
+KO_EXTRA = 0.0  # extra keep-out margin (deg) beyond the drive tool's KEEPOUT_AZ (--keepout-extra)
 BOUNDS = {
     "pivot_az_deg": (252.0, 292.0),
     "pivot_z_mm": (138.0, 158.0),
-    "pivot_r_mm": (38.0, 45.0),
+    "pivot_r_mm": (36.8, 45.0),  # floor gate (36.4 + 0.2 + parts) is the real limit
     "out_arm_mm": (6.0, 14.0),
     "out_phase_rad": (0.0, 2 * math.pi),
     "in_arm_mm": (6.0, 14.0),
@@ -95,8 +96,9 @@ def evaluate(d: dict[str, float], grid, lug_z_min: float) -> tuple[float, float,
         "monotonic": 0.0 if k["monotonic"] else 2.0,
         "aft_face": max(0.0, 2.0 - ck["servo_aft_face_to_housing_mm"]),
         "case": 0.05 * viol,
+        "boss": 0.05 * sum(ck["boss_clearance_violations"].values()),
         "lug_z": max(0.0, lug_z_min - lug_fwd_z(d)),
-        "keepout_az": max(0.0, -ck["keepout_az_margin_deg"]) / 2,
+        "keepout_az": max(0.0, KO_EXTRA - ck["keepout_az_margin_deg"]) / 2,
     }
     margin = min(
         (dc - 20.0) / 20.0,
@@ -115,11 +117,19 @@ def evaluate(d: dict[str, float], grid, lug_z_min: float) -> tuple[float, float,
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--lug-z-min", type=float, default=121.35)
+    # 116.0 (Brief J, 2026-11-29): the cover opening starts NSV_CLR 0.6 ahead of the forward lug,
+    # and the owner's 10 mm buffer runs from it to ESC A's logic board end (Z 105.4):
+    # 105.4 + 10 + 0.6.  The same station leaves a 2.0 mm skin web to ESC A's cover opening.
+    # 121.35 / 119.4 used before counted the 4 mm lug overhang twice (it IS the old cover lead).
+    ap.add_argument("--lug-z-min", type=float, default=116.0)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--maxiter", type=int, default=300)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--keepout-extra", type=float, default=0.0,
+                    help="extra keep-out margin (deg); the wall to ESC A is measured on the render")
     a = ap.parse_args(argv)
+    global KO_EXTRA
+    KO_EXTRA = a.keepout_extra
     grid = f.oml_grid()
 
     def cost(x):

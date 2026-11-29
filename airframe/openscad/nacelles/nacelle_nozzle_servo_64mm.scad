@@ -70,9 +70,16 @@ NSV_COVER_T = 1.6;          // [mm] cover skin thickness (>= 1.5)
 // tools/nozzle_servo_linkage_64.py from the same P64_Z_NOZ.
 NSV_Z_NOZ0  = 187.86;                  // nozzle ring Z the drive was designed at
 NSV_DZ      = NSV_F1 ? 0 : P64_Z_NOZ - NSV_Z_NOZ0;  // = 11.27 mm at x1.06 (F0); F1 is absolute
-NSV_SPINE_Z = NSV_F1 ? [115.0, 158.25]       // F1: lugs from Z ~117 to the 2 mm land before the housing
+// F1 (Brief J, 2026-11-29): the cover opening starts NSV_CLR ahead of the CM07's forward lug end, so the
+// servo lifts out through it and the opening follows the drive; it was a fixed Z 115, which left a
+// 1.6 mm skin web to ESC A's logic-bay cover opening (ends Z 113.4) whatever the servo's station.
+NSV_SHAFT_STUB = 4.99;      // [mm] was 4.5 (estimate) until 2026-11-28
+NSV_F1_LUG_Z0 = NF1_SHAFT[2] - (NF1_SERVO[0] - NSV_SHAFT_STUB) + NF1_SERVO[0] / 2 - NF1_SERVO_LUGS[0] / 2;
+NSV_SPINE_Z = NSV_F1 ? [NSV_F1_LUG_Z0 - NSV_CLR, 158.25]   // F1: to the 2 mm land before the housing
                      : [124.0 + NSV_DZ, 187.0 + NSV_DZ];   // cover / opening axial span (servo body from ~Z 124)
-NSV_SPINE_AZ = [250.0, 292.0];  // cover / opening azimuth span (stbd)
+NSV_SPINE_AZ = NSV_F1 ? [251.5, 292.0] : [250.0, 292.0];  // cover / opening azimuth span (stbd)
+// F1 lower edge 250 -> 251.5 (Brief J, 2026-11-29): measured 1.7 mm skin web at the opening's aft corner
+// (az 250, Z ~158) to ESC A's power-bay cover cut; +1.5 deg is +1.3 mm at r 48.
 NSV_FLOOR_R = 36.4;         // bore wall (34.7) + 1.7
 
 // Side: the pod passes its PYLON_SIDE as $nsv_side (a 'use'd file keeps its
@@ -96,7 +103,6 @@ module nsv_seg(p, q, d) { hull() { translate(p) sphere(d = d, $fn = 16); transla
 // on the NV_SERVO_SIDE side of the horn plane (-1: centred on the shroud
 // crest).  Shaft NSV_SHAFT_STUB from the body's aft end (KST CM07 drawing 2026-05: 4.99 on the
 // centreline; lugs 28.5 over x 1.2 thick, Ø2 holes on 24.5 -- REF-ACT-006).
-NSV_SHAFT_STUB = 4.99;      // [mm] was 4.5 (estimate) until 2026-11-28
 module nsv_servo_body(clr = 0) {
     s = NV_SERVO;
     rotate([0, 0, NV_SHAFT_AZ])
@@ -143,7 +149,7 @@ module offset_skin_inner() {
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
 // Third screw re-sited 289.5/155 -> 251/156 (2026-11-29): the old site was half in the bellcrank
 // well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
-NSV_F1_COVER_SCREWS = [[252.5, 118.0], [289.5, 118.0], [251.0, 156.0]];
+NSV_F1_COVER_SCREWS = [[253.5, 118.0], [289.5, 118.0], [253.0, 156.0]];   // moved in with the edge
 NSV_COVER_SCREWS = NSV_F1 ? NSV_F1_COVER_SCREWS
                  : [[252.5, 127.0 + NSV_DZ], [289.5, 127.0 + NSV_DZ], [287.0, 184.0 + NSV_DZ]];   // [az, z] on solid ledge
 module nsv_cover_screw_axes(d, h0, h1) {
@@ -156,7 +162,9 @@ module nsv_cover_screw_axes(d, h0, h1) {
 // body spans H tangentially from -(1.5 + H) (base) to -1.5 (shaft face), so the lug plane sits at
 // y -(1.5 + H) + 13.4.  Bosses: the pod under each lug end keeps its material; an M2 x 3 heat-set
 // insert (Ø3.2 x 4, repo convention for M2) is bored into it along the screw axis.
-NSV_M2_INSERT = [3.2, 4.0];
+// Lug holes: dia 1.6 pilot x 4 for a thread-forming M2 (a dia 3.2 heat-set insert breaks 0.2 mm into
+// the case pocket; Brief J 2026-11-29).  Same as tools/nozzle64_f1_drive.py PILOT_D / PILOT_L.
+NSV_M2_INSERT = [1.6, 4.0];
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
 function nsv_lug_y1() = -(1.5 + NV_SERVO[2]) + NF1_SERVO_LUGS[2];      // lug top (toward the shaft face)
@@ -169,14 +177,23 @@ module nsv_lug_envelope(clr = 0, out = 0) {
                            nsv_body_zc() - NF1_SERVO_LUGS[0] / 2 - clr])
         cube([NV_SERVO[1] + 2 * clr + out, NF1_SERVO_LUGS[1] + 2 * clr, NF1_SERVO_LUGS[0] + 2 * clr]);
 }
-// Lug bosses (F1): a Ø(insert + 4) column under each lug hole, 2 mm longer than the insert, added
-// AFTER the pod cuts (nsv_pod_adds) so the bellcrank's round clearance disk does not remove the
-// aft one; only the real moving sweep, the case clearance and the insert bore are taken out.
+// Lug PEDESTALS (F1, 2026-11-29, Brief J): a column hanging under the lug floats (no pod material
+// there once the shroud stops refilling the pocket), so each boss is a block from the pocket floor
+// (NF1_FLOOR) to the lug's outer face, from the lug underside down the case side to the case base,
+// BOSS_D wide axially round the hole -- the same envelope tools/nozzle64_f1_drive.py in_bosses()
+// gates.  NSV_PEDESTALS selects which holes get one ([fwd, aft]); the cuts that follow (sweep, case
+// clearance, lug envelope, bore) are applied in nsv_pod_adds().
+NSV_BOSS_D = NSV_M2_INSERT[0] + 2 * 2.0;     // pilot + 2.0 mm wall (AGENTS.md sec. 7) = tool BOSS_D
+NSV_PEDESTALS = [1, 1];
 module nsv_lug_bosses() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
-    nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
-        translate([r0, nsv_lug_y1() - NF1_SERVO_LUGS[1] - NSV_CLR, nsv_body_zc() + dz])
-            rotate([90, 0, 0]) cylinder(d = NSV_M2_INSERT[0] + 4.0, h = NSV_M2_INSERT[1] + 2.0, $fn = 24);
+    y_base = -(1.5 + NV_SERVO[2]);
+    y0 = nsv_lug_y1() - NF1_SERVO_LUGS[1];
+    nsv_frame() for (i = [0, 1]) if (NSV_PEDESTALS[i] == 1)
+        translate([NF1_FLOOR - 0.5, min(y_base, y0 - NSV_M2_INSERT[1] - 2.0),
+                   nsv_body_zc() + (i == 0 ? -1 : 1) * 24.5 / 2 - NSV_BOSS_D / 2])
+            cube([r0 + NV_SERVO[1] / 2 - NF1_FLOOR + 0.5,
+                  y0 - min(y_base, y0 - NSV_M2_INSERT[1] - 2.0), NSV_BOSS_D]);
 }
 module nsv_lug_inserts() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
@@ -220,6 +237,10 @@ module nsv_pod_cuts() {
 // under it), the sleeve bore, the nozzle's retention-boss clearances and the
 // two captive M3 screw counterbores removed.
 module nsv_pod_adds() {
+    // F1 (2026-11-29): the shroud is generated round the L1 drive and is added AFTER the pod cuts,
+    // so it refilled 2,818 mm3 of the F1 servo pocket (89 % of the CM07 body + lugs).  Under F1
+    // the whole drive cut set comes out of it too.  F0 is unchanged.
+    difference() {
     mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         dorsal_shroud_64();
         translate([0, 0, P64_Z_NOZ]) cylinder(r = 42.9, h = 30, $fn = 180);
@@ -230,6 +251,8 @@ module nsv_pod_adds() {
         for (a = [302, 316]) rotate([0, 0, a]) translate([42.0, 0, P64_Z_NOZ + 5.0])
             rotate([0, 90, 0]) { cylinder(d = 3.4, h = 12, $fn = 16);
                                  translate([0, 0, 3.6]) cylinder(d = 5.8, h = 10, $fn = 20); }
+    }
+    if (NSV_F1) nsv_pod_cuts();
     }
     if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         nsv_lug_bosses();
