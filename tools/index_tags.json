@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -10879,6 +10879,13 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_k_buffer.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_od17_breach_six_checks.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -16138,6 +16145,13 @@
       ],
       "archived": false
     },
+    "tools/brief_k_buffer_fig.py": {
+      "description": "brief_k_buffer_fig.py -- Brief K figure: grounding the servo-cover-to-ESC-A standoff.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_od17_breach_fig.py": {
       "description": "brief_od17_breach_fig.py -- figures for the Owner Decision Brief on NAC-64-OD17-BREACH.",
       "tags": [
@@ -17813,6 +17827,7 @@
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1c.scad",
       "docs/figures/brief_j_aft_lug.png",
+      "docs/figures/brief_k_buffer.png",
       "docs/figures/brief_od17_breach_six_checks.png",
       "docs/figures/brief_od17_breach_skin.png",
       "docs/figures/brief_od17_breach_xray.png",
@@ -21698,6 +21713,7 @@
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
+      "tools/brief_k_buffer_fig.py",
       "tools/brief_od17_breach_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
