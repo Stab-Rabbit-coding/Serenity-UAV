@@ -71,7 +71,10 @@ OZIN = 0.141612  # ozf.in per mN.m
 Z0N = 160.25  # F1 nozzle pocket face (hinge 175.25 - 15)
 BR, BZ = 39.0, Z0N + 4.0
 PSI_C, PSI_O = 292.5, 268.75
-FLOOR, COVER, CLR = 36.4, 1.6, 1.0
+# CLR: moving parts to the cover's inner face.  Standoff audit (owner 2026-11-30): was 1.0 mm
+# with no stated basis; now the running clearance used everywhere else in the drive, 0.6 mm =
+# 2 x the SLS +/-0.3 mm design tolerance (docs/MATSPEC_SLS_PA_CF.md; NSV_CLR).
+FLOOR, COVER, CLR = 36.4, 1.6, 0.6
 CM07 = {
     "L": 20.5,
     "W": 7.5,

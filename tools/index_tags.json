@@ -17153,6 +17153,13 @@
       ],
       "archived": false
     },
+    "tools/servo_thermal_standoff.py": {
+      "description": "servo_thermal_standoff.py -- ESTIMATED thermal standoff between ESC A's power bay and the CM07.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/shift_baked_stl.py": {
       "description": "Translate an already hull-frame-baked binary STL along hull X, in place.",
       "tags": [
@@ -21847,6 +21854,7 @@
       "tools/rcs_jets.py",
       "tools/rear_cone_layout_fit.py",
       "tools/scad_flatten.py",
+      "tools/servo_thermal_standoff.py",
       "tools/shift_baked_stl.py",
       "tools/skid_failure_mode_study.py",
       "tools/skid_mount_loads.py",

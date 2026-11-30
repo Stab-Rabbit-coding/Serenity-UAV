@@ -40,6 +40,7 @@ import trimesh
 REPO = Path(__file__).resolve().parents[1]
 NAC = REPO / "airframe" / "openscad" / "nacelles"
 RHO = 1.08e-3  # g/mm3, SLS PA CF
+WEB_REQUIRED = 2.0 + 2 * 0.3  # mm
 RENDER = ["-D", "SWIRL_DIR=1", "-D", "PYLON_SIDE=1", "-D", "NACELLE_SIDE=1",
           "-D", 'P64_NOZ_LAYOUT="F1"']
 
@@ -97,6 +98,10 @@ def measure(params: Path, pedestals: str, work: Path) -> dict:
         "loose_bodies_mm3": [round(float(c.volume), 1) for c in bodies
                              if c is not main and c.volume > 0],
         "main_watertight": bool(main.is_watertight),
+        # Brief K / standoff audit: every servo-cut to ESC-cut web >= 2.0 mm land (AGENTS.md sec. 7,
+        # convention) + 2 x 0.3 mm SLS tolerance
+        "web_required_mm": WEB_REQUIRED,
+        "web_pass": bool(gap[k] >= WEB_REQUIRED),
     }
 
 

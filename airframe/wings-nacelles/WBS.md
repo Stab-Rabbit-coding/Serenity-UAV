@@ -2355,6 +2355,13 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   Options: retain the aft lug by the cover (pad), a short screw with less engagement,
                   or re-run the search with an aft-boss clearance gate.
                   F1 render: main body watertight; zero-volume sliver bodies to clean at the bake.
+            - [ ] **NAC-64-SERVO-THERMAL — CM07 heat path (ESTIMATE, 2026-11-30, standoff audit).**
+                  `tools/servo_thermal_standoff.py`: in its 0.6 mm air gaps the CM07 case runs 108-126 C
+                  in a 40 C hover whatever the wall to ESC A's power bay (2 -> 3 mm changes < 2 K), so no
+                  thermal standoff is reserved. Required instead: seat the case on the duct-cooled floor
+                  through a 0.5 mm thermal pad (58.6-65.6 C for PA CF k 0.45-1.2; still 74-85 C at
+                  k <= 0.25). Close by measuring PA CF through-plane k or a bench test at the hot-day
+                  case; bay air (issue #23), ambient and servo heat are ESTIMATE / ASSUMED.
             - [ ] BRIEF J (owner 2026-11-29: "full /decision-brief, it hits multiple disciplines") --
                   aft CM07 lug retention. IN PROGRESS. Facts so far:
                   (1) BUG FIXED: under F1 the dorsal shroud (generated round L1, added after the

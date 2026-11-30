@@ -1089,8 +1089,10 @@ Measured on the F1 render (Brief J, `tools/brief_j_measure.py`), servo cuts to E
   - The repo's optimiser gives 154.6 °F (68.1 °C) (Brief G).
   - The CM07 is rated 14–149 °F (−10 to +65 °C) [REF-ACT-006]. The servo also holds the nozzle at
     0.91–1.27 W in a sealed pocket (Brief D).
-  - A channel-air figure is not a case temperature, so this is a **screening flag only**. It needs a
-    combined thermal check: ESC A's power bay plus the servo's own heating.
+  - A channel-air figure is not a case temperature. The combined estimate (ESC A's bay plus the
+    servo's own heating) is in the standoff audit below.
+  - Result: spacing barely matters; a thermal pad to the duct-cooled floor is what's needed
+    (ESTIMATE).
 - **Electrical.**
   - The ESC's 0.295 in (7.5 mm) creepage applies inside the ESC (issue #23), not between the ESC
     and the servo.
@@ -1181,6 +1183,49 @@ Measured on the F1 render (Brief J, `tools/brief_j_measure.py`), servo cuts to E
   an open item. Part of what the reserve was protecting (Brief J, the harness route) is still
   unfinished.
 
+### Standoff audit — servo and ESC A (owner direction 2026-11-30)
+
+Owner: "Remove unnecessary standoff limitations. Verify that only legitimately required spacing is
+reserved. This includes best estimate thermal requirements. But they must be labeled appropriately."
+
+Every spacing between the CM07 servo, its drive and ESC A was traced to a basis and then kept or
+removed.
+
+| Spacing | Where | Was | Disposition | Basis now |
+|---|---|---|---|---|
+| Servo to ESC "owner buffer" | `esc70_design*.json`, `--lug-z-min` | 10 mm | **Removed** | Reserve for the undesigned linkage (2026-10-04). Replaced by the K1 stack: land 2.0 + 2 × 0.3 + `ESC_LEDGE_W` 8.0 = 10.6 mm from ESC A's board end to the servo opening; lug Z ≥ 116.6. The optimiser's numeric keep-out stays until Brief J sets the servo station; the bays can then only grow. |
+| Moving parts to the inside of the cover | `nozzle64_f1_drive.py` `CLR` | 1.0 mm | **Reduced to 0.6 mm** | No stated basis. 0.6 mm = 2 × the SLS ±0.3 mm design tolerance, the running clearance used everywhere else in the drive. |
+| Running clearance, servo case and moving parts | `NSV_CLR`, drive case groups | 0.6 mm | Kept | 2 × the SLS ±0.3 mm tolerance (MATSPEC, design value). |
+| Every servo-cut to ESC-cut web | measured by `brief_j_measure.py` (`web_pass`) | ad hoc (az 249 proxy, edge moved to 251.5) | **Kept, as a measured gate** | Land 2.0 mm (§7, convention) + 2 × 0.3 mm = 2.6 mm. The az 249° keep-out in the drive tool is only a search proxy; the measured web is the gate. |
+| Bays to the nozzle housing | `ESC_BAYS` assert | 2.0 mm | Kept | §7 wall. |
+| Search margin beyond the keep-out | `--keepout-extra` | 2.5° used for J1a | **Default 0** | It was a search aid. The measured web decides. |
+| **Thermal: ESC A power bay to the servo** | new, `tools/servo_thermal_standoff.py` | none | **No spacing reserved; a heat path is required instead (ESTIMATE)** | See below. |
+
+**Thermal requirement (ESTIMATE).** `tools/servo_thermal_standoff.py` uses a one-node model of the
+CM07 case with three paths: to ESC A's power-bay air, through the duct-cooled floor, and through the
+cover. Inputs:
+- hot day 104 °F (40 °C, ASSUMED);
+- bay air 188 °F (86.3 °C), from issue #23 scaled with ambient (ESTIMATE);
+- servo holding heat 1.27 W (ESTIMATE);
+- PA CF k swept 0.15–1.2 W/m·K (not published).
+
+Results:
+- **Spacing does almost nothing.** Going from a 2 mm to a 3 mm wall to the bay changes the case
+  temperature by 0.1–1.6 K. No wall thickness up to 0.79 in (20 mm) brings the case under 149 °F
+  (65 °C) while the servo floats in its 0.6 mm air gaps: 226–259 °F (108–126 °C) in hover.
+- **What works is seating the case on the duct-cooled floor through a 0.020 in (0.5 mm) thermal pad
+  (k 3, typical).** This assumes the fan runs whenever the servo is powered and heavily loaded, and
+  the model takes the duct film coefficient from the hover duct velocity. With the pad, the case is
+  137–150 °F (58.6–65.6 °C) for k 0.45–1.2: within the rating, but with almost no margin. At k ≤ 0.25
+  it is still 165–185 °F (73.9–85.2 °C).
+
+**The legitimate thermal requirement is therefore a heat path, not a standoff.** It is:
+- the case seated on the pocket floor through a thermal pad;
+- a measured PA CF k, or a bench test.
+
+It is open as WBS NAC-64-SERVO-THERMAL. All figures are ESTIMATE: the bay air temperature is
+analytical, the ambient is ASSUMED, and k is not published.
+
 ## Changelog
 
 - 2026-11-21 — first issue: briefs A–E (Claude Opus 5.5).
@@ -1240,3 +1285,4 @@ Measured on the F1 render (Brief J, `tools/brief_j_measure.py`), servo cuts to E
 - 2026-11-29 — Brief J re-issued after review cycle 1: buffer restated (lug ≥ 116.0), pilot-sized pedestals, measured walls; options J1a / J2.
 - 2026-11-30 — Brief K added (servo-cover-to-ESC-A standoff: origin of the 10 mm, grounded rule; K1/K2/K3), DRAFT under adversarial review. Brief J waits on it.
 - 2026-11-30 — Brief K revised after review cycle 1 (two-edge tolerance, every-web rule, convention stated, K4 added, thermal reconciled); for owner decision.
+- 2026-11-30 — Standoff audit (owner): 10 mm buffer removed (K1 stack), cover clearance 1.0 → 0.6 mm, measured web gate, thermal requirement estimated (heat path, not spacing).
