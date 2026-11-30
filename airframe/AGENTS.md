@@ -46,6 +46,12 @@ here to fuselage, wings, and nacelles alike: where function forces a departure f
 (e.g., the 64 mm intake), fair it into the measured canonical skin rather than adding a
 foreign shape (worked example: `tools/nacelle_cowl_fair.py`).
 
+**Standoffs reserve only required spacing** (owner 2026-11-30). Every keep-out, buffer or
+clearance states its basis: a running clearance, a wall rule (root §7), a print tolerance, or
+a best-estimate thermal or other physical need labelled ESTIMATE / ASSUMED. A reserve for
+unfinished design is dated and retired once that design exists. Remove any spacing with no
+basis. Worked example: Brief K and its standoff audit (`docs/THEME_N_DECISION_BRIEFS.md`).
+
 ## Fabrication and Validation
 
 Root `AGENTS.md` §7 governs material, print parameters, walls, foam, joints, and the mesh gate.
