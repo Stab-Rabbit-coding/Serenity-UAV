@@ -53,7 +53,7 @@ CM07_MAX_C, ESC_A_C = 65.0, 71.3
 
 def stack() -> dict:
     esc_open = BOARD_END + LEDGE
-    opening_min = esc_open + WEB + TOL
+    opening_min = esc_open + WEB + 2 * TOL  # both rebate edges can move (review cycle 1, M2)
     return {
         "esc_open": esc_open,
         "opening_min": opening_min,
@@ -82,8 +82,8 @@ def main(argv=None) -> int:
     p = fig.add_subplot(2, 3, (1, 2))
     y = 0
     segs = [(BOARD_END, s["esc_open"], "#aed6f1", f"ESC A cover landing band {LEDGE:.1f} mm"),
-            (s["esc_open"], s["esc_open"] + WEB, "#7f8c8d", f"skin web {WEB:.1f} mm (sec. 7)"),
-            (s["esc_open"] + WEB, s["opening_min"], "#f5b041", f"SLS tol {TOL} mm"),
+            (s["esc_open"], s["esc_open"] + WEB, "#7f8c8d", f"land {WEB:.1f} mm (sec. 7)"),
+            (s["esc_open"] + WEB, s["opening_min"], "#f5b041", f"SLS tol 2 x {TOL} mm"),
             (s["opening_min"], s["lug_min_grounded"], "#f9e79f", f"clearance {CLR} mm")]
     for i, (z0, z1, c, lab) in enumerate(segs):
         p.barh(y, z1 - z0, left=z0, color=c, ec="k")

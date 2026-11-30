@@ -1031,106 +1031,155 @@ committed drive but holds the servo partly by its cover:
 > These checks inform engineering judgment; they do not replace it. Applying unreviewed results to
 > the aircraft can cause equipment damage or loss of the aircraft.
 
-**Status: DRAFT — UNDER REVIEW** (adversarial review pending).
+**Status: for owner decision.** Adversarial review cycle 1 is closed; see the end of this brief.
 
 **Question.** What standoff must separate the CM07 servo's cover opening from ESC A, and on what
 grounds?
 
-**Trigger.** The Brief J cycle-2 review found that the recommendation depends on where the 10 mm
+**Trigger.** The Brief J cycle-2 review found that the recommendation turns on where the 10 mm
 buffer is measured to. Owner, 2026-11-29: "I can't remember the reason for the 10mm buffer. Is there
 a first principles reason for it or is it arbitrary? Use /decision-brief and give me solid grounding
 for the spacing and standoff."
 
-**Where the 10 mm came from.** It was a design-maturity allowance, not a physical standoff:
-- On 2026-10-04 the owner asked for a "Z buffer for unfinished linkage".
-- The servo/linkage keep-out was set "from Z 128 (pocket 138, minus a 10 mm buffer)"
-  (`airframe/wings-nacelles/WBS.md`, the 2026-10-04 follow-up; `CLAUDE-MEMORY.md`, "a 10 mm buffer
-  for the unfinished linkage").
-- It reserved room for a linkage that had not been designed. It was later carried into
-  `tools/esc70_design_f1.json` as "cover 4 mm ahead, 10 mm owner buffer -> Z 107.35".
+**Where the 10 mm came from.** It was a design-maturity reserve, not a physical standoff. On
+2026-10-04 the owner asked for a "Z buffer for unfinished linkage". The servo keep-out became "from
+Z 128 (pocket 138, minus a 10 mm buffer)" (`airframe/wings-nacelles/WBS.md`, 2026-10-04 follow-up;
+`CLAUDE-MEMORY.md`). A search of the docs, plans, handoffs, tools and commit messages found **no
+other stated reason** (no EMI, heat, service or wiring reason).
 
-The linkage now exists (F1-B), modelled with its lugs, sweep and clearances, so the reason for the
-allowance is gone.
+Its meaning has already changed once:
+- It began as a reserve measured **forward from the servo pocket**, to protect ESC planning.
+- It was later restated as "cover 4 mm ahead, 10 mm owner buffer -> Z 107.35"
+  (`tools/esc70_design_f1.json`).
+- In Brief J it became 10 mm **aft of the ESC board end**.
 
-**What a standoff actually has to provide** (each term sourced in `tools/brief_k_buffer_fig.py`):
+**What it reserved for is now mostly designed.** F1-B exists with its lugs, sweep and clearances,
+and it grows *aft* of the servo (bellcrank pivot Z 5.95 in / 151 mm). Not everything is finished:
+- Brief J (lug retention and station) is still open.
+- The CM07 lead exit and harness route are undesigned.
 
-| Term | Value | Source | Why |
+So retiring the reserve is a judgment that nothing unfinished needs room *ahead* of the servo. It is
+not a proven fact.
+
+**What the spacing has to provide.** Each term is sourced in `tools/brief_k_buffer_fig.py`.
+
+| Term | Value | Source | Basis |
 |---|---|---|---|
-| ESC A logic board end | Z 4.150 in (105.4 mm) | `ESC_BAYS` (G1) | The datum. |
-| ESC A cover landing band | 0.315 in (8.0 mm) | `ESC_LEDGE_W` | ESC A's cover lands and screws on it, so its opening ends at Z 4.465 in (113.4 mm). |
-| Skin web between two openings | ≥ 0.079 in (2.0 mm) | `AGENTS.md` §7 | Minimum SLS wall where the load category is not stated; the two covers stay independent. |
-| SLS tolerance, one edge | ±0.012 in (±0.3 mm) | `docs/MATSPEC_SLS_PA_CF.md` | The web must survive a worst-case print. |
-| Servo cover opening may start | **Z 4.555 in (115.7 mm)** | sum | |
-| Running clearance, opening to lug | 0.024 in (0.6 mm) | `NSV_CLR` | The servo lifts out through its opening. |
-| **Forward lug may sit at** | **Z ≥ 4.579 in (116.3 mm)** | sum | |
+| ESC A logic board end | Z 4.150 in (105.4 mm) | `ESC_BAYS` (G1) | Datum. |
+| ESC A cover rebate past the board | 0.315 in (8.0 mm) | `ESC_LEDGE_W`; rebate edge Z 4.465 in (113.4 mm) at az 245–296, measured from `esc_bay_footprint` by the reviewer | ESC A's cover lands and screws on this band. |
+| Land between the two rebates | 0.079 in (2.0 mm) | `AGENTS.md` §7, the default where the load category is unstated | **Convention, not a derived load requirement.** Both openings are rebates 0.06 in (1.5–1.6 mm) deep over continuous skin. The land carries no screw load. It keeps the two covers' edges separate and printable. |
+| Print tolerance, **both edges** | 2 × 0.012 in (2 × 0.3 mm) | `docs/MATSPEC_SLS_PA_CF.md` (a design value until the bureau states its own; the row there is uncited; ±0.3 % gives ±0.35 mm at Z 116) | Each rebate edge can move toward the other. |
+| Running clearance, opening to lug | 0.024 in (0.6 mm) | `NSV_CLR` | The servo lifts out through its own opening. |
+| **Forward lug** | **Z ≥ 4.591 in (116.6 mm)** | sum | |
 
-From the board end that is 10.9 mm, close to the 10 mm. The coincidence is ESC A's own 8 mm cover
-landing band, which takes up most of the gap.
+**The rule applies to every web, not one.** The same land + tolerance applies to every edge where a
+servo cut meets an ESC cut. That includes the servo opening's lower edge against ESC A's *power*
+bay rebate, which runs beside the servo. The lower edge was moved to az 251.5° ad hoc, after a
+measured 1.7 mm web.
 
-**Other proximity effects, checked and placed.**
-- **Thermal (the real risk, and not axial).** ESC A's power bay sits *beside* the servo pocket, with
-  a measured wall of 2.25–3.04 mm (Brief J), not ahead of it.
-  - Issue #23 estimates its channel at **160 °F (71.3 °C)**: analytical, UNVERIFIED, and on the
-    pre-correction skin.
-  - The CM07 is rated **14–149 °F (−10 to +65 °C)** [REF-ACT-006].
-  - No axial buffer addresses this. It needs the per-bay thermal model (WBS item: "REQUIRES the
-    thermal model per bay") or a bench measurement.
+Measured on the F1 render (Brief J, `tools/brief_j_measure.py`), servo cuts to ESC A's cuts:
+- **J1a: 0.120 in (3.04 mm). Passes** the 2.6 mm rule.
+- **J2: 0.089 in (2.25 mm). Fails** by 0.014 in (0.35 mm).
+
+**Other proximity effects.**
+- **Thermal (the real proximity risk, and not axial).** ESC A's power bay (az 210, Z 111.1–157.4)
+  sits *beside* the servo pocket, 2.25–3.04 mm away. The logic bay, which is ahead of the servo,
+  dissipates little. The estimates disagree and none is measured:
+  - Issue #23 gives the hotter ESC's channel as 160 °F (71.3 °C), G1, analytical.
+  - The repo's optimiser gives 154.6 °F (68.1 °C) (Brief G).
+  - The CM07 is rated 14–149 °F (−10 to +65 °C) [REF-ACT-006]. The servo also holds the nozzle at
+    0.91–1.27 W in a sealed pocket (Brief D).
+  - A channel-air figure is not a case temperature, so this is a **screening flag only**. It needs a
+    combined thermal check: ESC A's power bay plus the servo's own heating.
 - **Electrical.**
-  - The ESC's 7.5 mm creepage applies inside the ESC (isolated CAN-FD / RS-485, issue #23). It does
-    not apply between the ESC and the servo.
-  - The servo's signal is a 3.3–5 V, 333 Hz PWM pulse (KST_CM07.json).
-  - No cited requirement sets a board-to-servo spacing; the coupling path is the wiring, which harness
-    routing controls.
-  - Not a standoff driver.
-- **The servo cover's own screws.** These sit inside the servo opening, not in the web.
-  - Brief J cycle 2 found the forward screws stranded by the moved opening (M1), and J1a's insert at
-    about 1.3 mm to the lug cut (M2).
-  - These are fixed by placing the screws relative to the opening, not by a buffer.
+  - The ESC's 0.295 in (7.5 mm) creepage applies inside the ESC (issue #23), not between the ESC
+    and the servo.
+  - The servo signal is a 3.3–5 V, 333 Hz pulse (KST_CM07.json).
+  - No cited requirement sets a board-to-servo spacing. The coupling path is the harness, which is
+    still undesigned.
+- **The servo cover's own screws.** An M2 insert (Ø0.126 in / Ø3.2 mm) needs its centre at least
+  0.142 in (3.6 mm) from any cut edge (1.6 + 2.0), stated as a rule the way `ESC_BOSS_INSET` is for
+  the ESC. This fixes Brief J cycle-2 issues M1/M2.
 
 **Options.**
-
-- **K1 — Retire the 10 mm allowance and adopt the grounded rule.**
-  - The servo opening starts ≥ 2.0 mm + 0.3 mm tolerance aft of ESC A's cover opening, so the
-    forward lug is at Z ≥ 116.3.
-  - The thermal check opens as its own item.
-  - The rule follows `ESC_LEDGE_W`, so it stays right if the ESC cover changes.
-- **K2 — Keep "10 mm", measured from ESC A's board end.** The forward lug is at Z ≥ 116.0. It is
-  almost the same number, but with no reason attached, and it does not track a change in ESC A's
-  cover band. A 6 mm band would leave a 4 mm web, and a 12 mm band would put the openings in each
-  other.
-- **K3 — Keep "10 mm", measured from the optimiser keep-out line Z 107.35.** The forward lug is at
-  Z ≥ 117.95. That builds in the optimiser's 1.95 mm of slack.
+- **K1 — Retire the reserve; every servo-to-ESC cut web ≥ 2.0 mm (convention) + 2 × 0.3 mm
+  tolerance.** Forward lug Z ≥ 4.591 in (116.6 mm). Keyed to `ESC_LEDGE_W`, so it tracks a change to
+  ESC A's cover band. Includes the combined thermal check.
+- **K2 — Keep "10 mm", measured from ESC A's board end.** Forward lug Z ≥ 4.567 in (116.0 mm).
+  - Within 0.6 mm of K1, but with no reason attached and no side-web rule.
+  - It does not follow the ESC band: a 6 mm band would leave a 4 mm land, and a 12 mm band would
+    make the rebates overlap.
+- **K3 — Keep "10 mm", measured from the optimiser line Z 107.35.** Forward lug Z ≥ 4.644 in
+  (117.95 mm). This builds in the optimiser's 0.077 in (1.95 mm) of slack.
+- **K4 — Abut or merge the two rebates.** The skin under them is continuous, so a shared land or
+  one stepped rebate is buildable, and the lug could then move forward freely.
+  - It gives up cover independence: one cover edge would seal against the other, and removing one
+    cover disturbs the other.
+  - It needs a cover-edge design that does not exist.
 
 ![Brief K](figures/brief_k_buffer.png)
 
-| Check | K1 | K2 | K3 |
-|---|---|---|---|
-| **Statics and dynamics** | The web is skin. Its load case is the skin statics (Brief I: lip suction and n = 10 inertia, 30 psi against 8,930 psi, margin about 130). | Same. | Same. |
-| **Function** (servo service) | The servo lifts out through an opening 0.6 mm clear of the lug; the covers stay independent. | Same. | Same. |
-| **Structural integrity** | Web ≥ 2.0 mm (§7) after a worst-case ±0.3 mm edge. | Web 2.0 mm only if the ESC band stays 8.0 mm; no tolerance. | Web 3.95 mm. |
-| **Mechanism** | Not affected: moving parts never cross the web. | Same. | Same. |
-| **Weight and balance** | No material moves. | Same. | Same. |
-| **Canonical shape** | OML unchanged. | Same. | Same. |
-| **Brief J consequence** | J1a (lug 117.4): web 3.4 mm, **passes by 1.1 mm**. J2 (lug 119.4): passes. | Both pass. | **J1a fails by 0.55 mm.** It needs a re-solve (lug Z 118.4 was found feasible at margin 0.233), or J2. |
+| Check | K1 | K2 | K3 | K4 |
+|---|---|---|---|---|
+| **Statics and dynamics** | The land carries no screw load; both covers land on their own rebates. The real failure modes are edge chipping and cover-edge bearing during removal. Neither is computed: no cited allowable for a 0.06 in (1.5 mm) SLS land edge. | Same. | Same. | One shared edge takes both covers' removal loads. Not computed. |
+| **Function** | The servo lifts out 0.6 mm clear of the lug; covers independent. | Same. | Same. | Removing one cover disturbs the other. |
+| **Structural integrity** | Every web ≥ 2.6 mm after worst-case tolerance on both edges. | Forward land 2.0 mm only while the ESC band stays 8.0 mm; no tolerance; no side web. | Forward land 3.95 mm; no side web. | No land. |
+| **Mechanism** | Not affected: moving parts never cross a web. | Same. | Same. | Same. |
+| **Weight and balance** | No material moves. | Same. | Same. | Same. |
+| **Canonical shape** | OML unchanged. | Same. | Same. | Same. |
+| **Effect on Brief J** | J1a passes: forward land 3.4 mm, side wall 3.04 mm. **J2 fails its side wall (2.25 against 2.6)**. Moving its opening edge about 0.5° would fix it, at the cost of the servo's lift-out margin (cycle-2 review: about 2° spare). | J1a and J2 pass (side web unchecked). | **J1a fails by 0.55 mm.** J2 passes. | Both pass. |
 
-**Bottom line (DRAFT).** Recommend **K1**. The 10 mm was an allowance for an undesigned linkage, so
-it is arbitrary today. The physical requirement is a 2.0 mm skin web, with print tolerance, between
-the servo opening and ESC A's cover opening. Because ESC A's cover band is 8 mm wide, that comes out
-close to 10 mm from the board end (10.9 mm to the lug). The real proximity risk is thermal, from ESC
-A's power bay *beside* the servo, and it needs its own check, which no axial buffer provides.
+**Bottom line.** Recommend **K1**.
+- **The 10 mm was arbitrary.** It reserved room for a linkage that has since been designed.
+- **The spacing between the two covers is a convention.** It is a 2.0 mm land between two cover
+  rebates, with tolerance on both edges. It is not a first-principles load requirement, and K1 says
+  so. It should apply to every web between the servo and ESC A, not only the forward one.
+- **For J1a the choice is nearly moot.** K1, K2 and K4 all pass it; only K3 fails it. The real
+  effects of choosing K1 are rejecting K3, catching J2's 2.25 mm side wall, and keying the rule to
+  ESC A's cover band.
+- **The real proximity risk is thermal.** ESC A's power bay sits beside the servo, and the servo
+  heats itself while holding the nozzle. That needs a combined thermal check, which no spacing rule
+  provides.
 
 **Still unverified.**
-- The ESC A channel temperature (analytical; old skin).
-- The SLS ±0.3 mm (a design value until the bureau states its own).
-- Whether the ESC cover band stays 8.0 mm through the ESC re-layout.
+- The thermal figures: two analytical estimates that disagree (154.6 and 160 °F), none measured; and
+  the servo's case temperature.
+- The SLS tolerance (bureau to state it).
+- Edge-chipping strength of a 0.06 in (1.5 mm) land.
+- Whether a hollow-skin cavity sits under the servo rebate floor in this Z band. If it does, the
+  rebate floor governs.
+- The CM07 lead and harness route.
 
 **If chosen (K1).**
-- Replace "10 mm owner buffer" in `tools/esc70_design_f1.json` and `tools/esc70_design.json` with
-  the stack, keyed to `ESC_LEDGE_W`.
-- Set `nozzle64_f1b_search.py --lug-z-min` from the stack (116.3).
-- Add a SCAD assert: web ≥ 2.0 + 0.3 between the two openings.
-- Open WBS NAC-64-SERVO-THERMAL: CM07 against the ESC A power-bay temperature.
-- Brief J then compares J1a and J2 under K1.
+- Replace "10 mm owner buffer" in both `tools/esc70_design*.json` with the stack, keyed to
+  `ESC_LEDGE_W`.
+- Search default `--lug-z-min 116.6`.
+- SCAD asserts: every servo-to-ESC cut web ≥ 2.6 mm.
+- Cover-screw centres ≥ 3.6 mm from any cut edge.
+- Open WBS NAC-64-SERVO-THERMAL (ESC A power bay plus the servo's own heating).
+- Brief J then compares J1a and J2 under K1. J2 needs its side web fixed.
+
+**Adversarial review.**
+- **Cycle 1** (fresh-context reviewer, 2026-11-30): **stands with changes**; no finding flips K1
+  against K2 for J1a.
+  - **M1** (the rule was applied to one web only; J2's side wall fails it): **fixed** (above).
+  - **M2** (tolerance on one edge only): **fixed** (2 × 0.3 mm; lug Z ≥ 116.6).
+  - **M3** (2.0 mm is a convention for a land, not a wall): **fixed**, stated plainly.
+  - **M4** (missing option, merged rebates): **fixed** (K4).
+  - **M5** (its meaning changed; unfinished work remains): **fixed** (above).
+  - **M6** (thermal source and comparison): **fixed**. Both estimates are given, it is labelled a
+    screening flag, and the servo's own heating is added.
+  - **m1** (cover-screw rule): **fixed**.
+  - **m2** (units): **fixed** in the text; the figure axes stay metric.
+  - **m3** (callout grade): **rebutted**. The WARNING is the engineering-review banner every brief
+    carries (DOC_TEMPLATES); the hazard callout is the CAUTION.
+  - **m4** (statics borrowed from the skin case): **fixed**. The real failure modes are named and
+    left open.
+  - **m5** (the choice is moot for J1a): **fixed**. Stated in the bottom line.
+- **Strongest case against K1** (the reviewer's). K1 replaces an unexplained number with a
+  convention applied to a 0.06 in (1.5 mm) land. The thermal risk, which matters more, is left as
+  an open item. Part of what the reserve was protecting (Brief J, the harness route) is still
+  unfinished.
 
 ## Changelog
 
@@ -1190,3 +1239,4 @@ A's power bay *beside* the servo, and it needs its own check, which no axial buf
 - 2026-11-29 — Brief J added (CM07 aft-lug retention; J1a / J1b / J2), DRAFT under adversarial review.
 - 2026-11-29 — Brief J re-issued after review cycle 1: buffer restated (lug ≥ 116.0), pilot-sized pedestals, measured walls; options J1a / J2.
 - 2026-11-30 — Brief K added (servo-cover-to-ESC-A standoff: origin of the 10 mm, grounded rule; K1/K2/K3), DRAFT under adversarial review. Brief J waits on it.
+- 2026-11-30 — Brief K revised after review cycle 1 (two-edge tolerance, every-web rule, convention stated, K4 added, thermal reconciled); for owner decision.
