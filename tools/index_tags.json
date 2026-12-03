@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-12-03",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -3611,6 +3611,13 @@
       ],
       "archived": false
     },
+    "avionics/datasheets/KSTservos/CM07_Technical_Specifcation.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
     "avionics/datasheets/Murata_DFE201610P.pdf": {
       "description": "PDF document",
       "tags": [
@@ -3626,6 +3633,13 @@
       "archived": false
     },
     "avionics/datasheets/TaiyoYuden_LMK325BJ476KMHP_SS.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/TowerPro/SG90-datasheet.pdf": {
       "description": "PDF document",
       "tags": [
         "avionics-hardware"
@@ -3710,6 +3724,62 @@
       "archived": false
     },
     "avionics/datasheets/ad/21-100699a.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/ad/DS2475.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/ad/DS2478.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/ad/DS28C22.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/ad/DS28C40.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/ad/DS28E10.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/ad/DS28E16.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/ad/DS28E35.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/ad/DS28E40.pdf": {
       "description": "PDF document",
       "tags": [
         "avionics-hardware"
@@ -3879,7 +3949,21 @@
       ],
       "archived": false
     },
+    "avionics/datasheets/bourns/Bourns_CDSOT23-SM712.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
     "avionics/datasheets/bourns/Bourns_MF-PSMF.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/bourns/Bourns_SMAJ.pdf": {
       "description": "PDF document",
       "tags": [
         "avionics-hardware"
@@ -4272,8 +4356,23 @@
       ],
       "archived": false
     },
+    "avionics/datasheets/molex/1053131204-kicad.zip": {
+      "description": "Archived snapshot bundle",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/datasheets/molex/1053131204.pdf": {
       "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/molex/1053131204.stp": {
+      "description": "1=DIRECTION('',(0.E0,0.E0,1.E0));",
       "tags": [
         "avionics-hardware"
       ],
@@ -4286,8 +4385,29 @@
       ],
       "archived": false
     },
+    "avionics/datasheets/molex/195730967-659-1053131204.zip": {
+      "description": "Archived snapshot bundle",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/molex/195730985-21-1053131204.zip": {
+      "description": "Archived snapshot bundle",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
     "avionics/datasheets/molex/987651-1223.pdf": {
       "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/molex/exports.zip": {
+      "description": "Archived snapshot bundle",
       "tags": [
         "avionics-hardware"
       ],
@@ -4402,6 +4522,13 @@
       "archived": false
     },
     "avionics/datasheets/murata/Murata_BLM15EX_JENF243A-0023M-01.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/murata/Murata_DFE201610P.pdf": {
       "description": "PDF document",
       "tags": [
         "avionics-hardware"
@@ -20124,9 +20251,11 @@
       "avionics/datasheets/ESD2CANxx24-Q1_SLVSFW5D.pdf",
       "avionics/datasheets/HolyStone_HVC_Series.pdf",
       "avionics/datasheets/ImportGuides.html",
+      "avionics/datasheets/KSTservos/CM07_Technical_Specifcation.pdf",
       "avionics/datasheets/Murata_DFE201610P.pdf",
       "avionics/datasheets/Pulse_TC002_PulseChip.pdf",
       "avionics/datasheets/TaiyoYuden_LMK325BJ476KMHP_SS.pdf",
+      "avionics/datasheets/TowerPro/SG90-datasheet.pdf",
       "avionics/datasheets/YAGEO_CC0402JRNPO9BN150.pdf",
       "avionics/datasheets/YAGEO_PYU-RC_51_ROHS_P.pdf",
       "avionics/datasheets/YAGEO_PYU-RC_GROUP_51_ROHS_L.pdf",
@@ -20139,6 +20268,14 @@
       "avionics/datasheets/_unidentified/X2Y_15-2237598.pdf",
       "avionics/datasheets/_unidentified/smaj-series-tvs-datasheet.pdf",
       "avionics/datasheets/ad/21-100699a.pdf",
+      "avionics/datasheets/ad/DS2475.pdf",
+      "avionics/datasheets/ad/DS2478.pdf",
+      "avionics/datasheets/ad/DS28C22.pdf",
+      "avionics/datasheets/ad/DS28C40.pdf",
+      "avionics/datasheets/ad/DS28E10.pdf",
+      "avionics/datasheets/ad/DS28E16.pdf",
+      "avionics/datasheets/ad/DS28E35.pdf",
+      "avionics/datasheets/ad/DS28E40.pdf",
       "avionics/datasheets/ad/adin1300.pdf",
       "avionics/datasheets/ad/adm2795e.pdf",
       "avionics/datasheets/ad/max42408-max42410.pdf",
@@ -20162,7 +20299,9 @@
       "avionics/datasheets/beagleboard/pocketbeagle2_sch.pdf",
       "avionics/datasheets/beagleboard/pocketbeagle2_srm.pdf",
       "avionics/datasheets/bosch-sensortec/bst-bmp388-ds001.pdf",
+      "avionics/datasheets/bourns/Bourns_CDSOT23-SM712.pdf",
       "avionics/datasheets/bourns/Bourns_MF-PSMF.pdf",
+      "avionics/datasheets/bourns/Bourns_SMAJ.pdf",
       "avionics/datasheets/bourns/SRF2012A.pdf",
       "avionics/datasheets/central-semiconductor/2N3866_SERIES.PDF",
       "avionics/datasheets/ck/Littelfuse-CK-KMR2-Series-Datasheet.pdf",
@@ -20218,9 +20357,14 @@
       "avionics/datasheets/molex/1040310811_sd.pdf",
       "avionics/datasheets/molex/1051620001.pdf",
       "avionics/datasheets/molex/1051620001_sd.pdf",
+      "avionics/datasheets/molex/1053131204-kicad.zip",
       "avionics/datasheets/molex/1053131204.pdf",
+      "avionics/datasheets/molex/1053131204.stp",
       "avionics/datasheets/molex/1053131204_sd.pdf",
+      "avionics/datasheets/molex/195730967-659-1053131204.zip",
+      "avionics/datasheets/molex/195730985-21-1053131204.zip",
       "avionics/datasheets/molex/987651-1223.pdf",
+      "avionics/datasheets/molex/exports.zip",
       "avionics/datasheets/molex/molex-104031.pdf",
       "avionics/datasheets/molex/molex-1040310811.pdf",
       "avionics/datasheets/molex/molex_105162-0001_drawing.pdf",
@@ -20237,6 +20381,7 @@
       "avionics/datasheets/murata/GRM188Z71A106MA73#_EC-data.pdf",
       "avionics/datasheets/murata/GRM188Z71A106MA73-01A-EN.pdf",
       "avionics/datasheets/murata/Murata_BLM15EX_JENF243A-0023M-01.pdf",
+      "avionics/datasheets/murata/Murata_DFE201610P.pdf",
       "avionics/datasheets/murata/TYPE2EL.pdf",
       "avionics/datasheets/murata/TYPE2LL.pdf",
       "avionics/datasheets/murata/type2el-2dl-2ll-2kl-unified-design-guide.pdf",
@@ -20908,6 +21053,7 @@
     "pcb-design": [
       "avionics/datasheets/AX88772E_DEMO_BOARD_SCHEMATIC_V101.pdf",
       "avionics/datasheets/asix/AX88772E_DEMO_BOARD_SCHEMATIC_V101.zip",
+      "avionics/datasheets/molex/1053131204-kicad.zip",
       "avionics/datasheets/molex/ul_1040310811/KiCADv6/2026-10-05_14-13-00.kicad_sym",
       "avionics/datasheets/molex/ul_1040310811/KiCADv6/footprints.pretty/104031-0811_MOL.kicad_mod",
       "avionics/datasheets/ti/KiCADv6/2026-10-17_14-51-28.kicad_sym",
