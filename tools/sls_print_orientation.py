@@ -520,56 +520,56 @@ ORIENT = {
         "R-RING: bearing axis X -> Z keeps the H7 bore round; flange plate in plane",
         "M",
     ),
-    "nacelles/edf_motor_mount_64mm_stage2_stbd.stl": (
+    "nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl": (
         "Z",
         "PA CF",
         "motor torque + thrust through stator vanes",
         "R-RING: duct axis Z; vanes radial in plane",
         "M",
     ),
-    "nacelles/edf_motor_mount_64mm_stage2_port.stl": (
+    "nacelles/edf_motor_mount_64mm_stage2_port_print.stl": (
         "Z",
         "PA CF",
         "motor torque + thrust through stator vanes",
         "R-RING: duct axis Z; vanes radial in plane",
         "M",
     ),
-    "nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl": (
+    "nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl": (
         "Z",
         "PA CF",
         "duct hoop",
         "R-RING",
         "H",
     ),
-    "nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl": (
+    "nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl": (
         "Z",
         "PA CF",
         "unison-ring hoop + tooth bending",
         "R-RING",
         "H",
     ),
-    "nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl": (
+    "nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl": (
         "Z",
         "PA CF",
         "duct hoop",
         "R-RING",
         "H",
     ),
-    "nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl": (
+    "nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl": (
         "Z",
         "PA CF",
         "unison-ring hoop + tooth bending",
         "R-RING",
         "H",
     ),
-    "nacelles/nozzles/nacelle_nozzle_flap_64mm.stl": (
+    "nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl": (
         "X",
         "PA CF",
         "flap cantilever bending along its 36 mm length (Z)",
         "R-BEAM: flap length in plane",
         "M",
     ),
-    "nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl": (
+    "nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl": (
         "X",
         "PA CF",
         "flap cantilever bending along its 36 mm length (Z)",
@@ -577,14 +577,45 @@ ORIENT = {
         "M",
     ),
 }
+# G1 ESC and servo covers are curved shell patches.  Their source files specify
+# inner-face-down as the print intent; the exact machine-axis mapping remains
+# unverified pending the open S4.5 orientation review.
+for _side in ("port", "stbd"):
+    for _bay in ("a_power", "a_logic", "b_power", "b_logic"):
+        ORIENT[f"nacelles/esc/nacelle_esc_cover_64mm_{_side}_{_bay}_print.stl"] = (
+            "Z",
+            "PA CF",
+            "cover handling / flex; inner face down",
+            "R-PLATE: curved shell-patch orientation estimate; verify at S4.5",
+            "V",
+        )
+    ORIENT[f"nacelles/servo/nacelle_nozzle_servo_cover_64mm_{_side}_print.stl"] = (
+        "Z",
+        "PA CF",
+        "cover handling / flex",
+        "R-PLATE: curved shell-patch orientation estimate; verify at SERVO-01.a",
+        "V",
+    )
+
 # Hull-frame copies of parts that ship a leg-local *_print.stl; not print files.
 NOT_PRINT = {
     f"fuselage/landing-gear/lg_r6_3_0in_bay_{c}.stl"
     for c in ("aft-port", "aft-stbd", "fore-port", "fore-stbd")
 } | {
+    # Hull-frame assembly meshes have separate local print exports.
+    "nacelles/edf_motor_mount_64mm_stage2_port.stl",
+    "nacelles/edf_motor_mount_64mm_stage2_stbd.stl",
+    "nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl",
+    "nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl",
+    "nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl",
+    "nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl",
     # H1 housing reference solid (tools/nacelle64_esc_housing.py --out), imported by
     # nacelle_esc_cover_64mm.scad; the printed parts are the ESC B housing-covers.
     "nacelles/esc/h1_esc_housing_64mm_solid.stl",
+} | {
+    f"nacelles/esc/nacelle_esc_cover_64mm_{side}_{bay}.stl"
+    for side in ("port", "stbd")
+    for bay in ("a_power", "a_logic", "b_power", "b_logic")
 }
 
 

@@ -120,6 +120,8 @@
 - [ ] REF-HT-001 edition and sections — read the heat-transfer text
 - [ ] Brass thermal conductivity — the 70 Btu/(hr ft F) (121.2 W/m-K)…
 - [ ] RCS jets (TEDF-05, owner/G1): ventral azimuth DECIDED 2026-11-18…
+- [ ] GW-RCS servo path (issue #318 review; owner decision 2026-12-05)
+- [ ] AUW ledger gate (found 2026-12-05, issue #318)
 - [ ] [CAUTION] RCS valves are not specified (found 2026-11-19, owner flag
 - [ ] Tail EDF de-swirl (owner direction 2026-11-18
 - [ ] EDF first critical speed (TEDF-05, also the nacelle units)
@@ -208,7 +210,6 @@
 - [ ] ★ CARGO-03c coupon gates tenon vs second spar (15 MPa)
 - [ ] head_shell24.stl
 - [ ] cargo_sect_shell24.stl
-- [ ] Clamshell door halves
 - [ ] cargo_sect_shell24.scad — shuttle exterior fairing profiles on…
 - [ ] Update REVN_BUILD_GUIDE_24IN.md bay layout table
 - [ ] Regenerate cargo_sect_shell24.stl
@@ -628,7 +629,7 @@
 - [ ] Bench-test tail EDF; seat it; bond its retaining ring
 - [ ] Route tail EDF motor leads to its ESC; install the ESC
 - [ ] Bond the fixed tail nozzle flush to the hull
-- [ ] Install 4 RCS nozzles and valves; calibrate; bench authority
+- [ ] Install 3 RCS nozzles and valves (owner 2026-11-18…
 - [ ] Move 49 MHz aft post to the tail nozzle; re-string wire
 - [ ] Enable tail EDF ESC in FC firmware; build GW-RCS gateway
 - [ ] RCS valves in the mixer as signed RCS_COMMAND frames

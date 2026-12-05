@@ -311,7 +311,8 @@ module nsv_bellcrank() {
 
 if (is_undef(NSV_NO_RENDER)) {
     if (NSV_PART == "cover") nsv_cover();
-    else if (NSV_PART == "bellcrank") nsv_bellcrank();
+    else if (NSV_PART == "bellcrank")
+        mirror([NSV_SIDE < 0 ? 1 : 0, 0, 0]) nsv_bellcrank();
     else mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) {
         color("Red") nsv_servo_body();
         color("Black") nsv_moving(0.5);

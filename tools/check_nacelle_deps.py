@@ -54,20 +54,66 @@ CANON_OK = {"eng_left_shell24_50mm_repaired.stl", "eng_right_shell24_50mm_repair
 REQUIRED_PARTS = {
     "nacelles/nacelle_port_64mm.stl": "pod shell, port (stage 1 integral)",
     "nacelles/nacelle_stbd_64mm.stl": "pod shell, starboard (stage 1 integral)",
-    "nacelles/edf_motor_mount_64mm_stage2_port.stl": "stage-2 cartridge, port",
-    "nacelles/edf_motor_mount_64mm_stage2_stbd.stl": "stage-2 cartridge, starboard",
+    "nacelles/edf_motor_mount_64mm_stage2_port.stl": "installed stage-2 cartridge, port",
+    "nacelles/edf_motor_mount_64mm_stage2_stbd.stl": "installed stage-2 cartridge, starboard",
+    "nacelles/edf_motor_mount_64mm_stage2_port_print.stl": "stage-2 cartridge print mesh, port",
+    "nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl":
+        "stage-2 cartridge print mesh, starboard",
     "nacelles/nacelle_trunnion_64mm_port.stl": "tilt trunnion, port",
     "nacelles/nacelle_trunnion_64mm_stbd.stl": "tilt trunnion, starboard",
-    "nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl": "nozzle throat + housing, port",
-    "nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl": "nozzle throat + housing, starboard",
-    "nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl": "unison ring, port",
-    "nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl": "unison ring, starboard",
-    "nacelles/nozzles/nacelle_nozzle_flap_64mm.stl": "nozzle flap (master)",
-    "nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl": "nozzle flap (seal)",
-    "nacelles/esc/nacelle_esc_cover_64mm_port_a.stl": "ESC bay cover, port A",
-    "nacelles/esc/nacelle_esc_cover_64mm_port_b.stl": "ESC bay cover, port B",
-    "nacelles/esc/nacelle_esc_cover_64mm_stbd_a.stl": "ESC bay cover, starboard A",
-    "nacelles/esc/nacelle_esc_cover_64mm_stbd_b.stl": "ESC bay cover, starboard B",
+    "nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl": "nozzle throat + housing, port",
+    "nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl":
+        "nozzle throat + housing, starboard",
+    "nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl": "unison ring, port",
+    "nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl": "unison ring, starboard",
+    "nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl": "nozzle flap (master)",
+    "nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl": "nozzle flap (seal)",
+    "nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl":
+        "installed nozzle preview, port",
+    "nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl":
+        "installed nozzle preview, starboard",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl": "ESC A power cover, port",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl": "ESC A logic cover, port",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl": "ESC B power cover, port",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl": "ESC B logic cover, port",
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl": "ESC A power cover, starboard",
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl": "ESC A logic cover, starboard",
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl": "ESC B power cover, starboard",
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl": "ESC B logic cover, starboard",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_a_power_print.stl":
+        "ESC A power cover print mesh, port",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl":
+        "ESC A logic cover print mesh, port",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_b_power_print.stl":
+        "ESC B power cover print mesh, port",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_b_logic_print.stl":
+        "ESC B logic cover print mesh, port",
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power_print.stl":
+        "ESC A power cover print mesh, starboard",
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic_print.stl":
+        "ESC A logic cover print mesh, starboard",
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl":
+        "ESC B power cover print mesh, starboard",
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl":
+        "ESC B logic cover print mesh, starboard",
+    "nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl": "nozzle-servo access cover, port",
+    "nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl":
+        "nozzle-servo access cover, starboard",
+    "nacelles/servo/nacelle_nozzle_servo_cover_64mm_port_print.stl":
+        "nozzle-servo cover print mesh, port",
+    "nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl":
+        "nozzle-servo cover print mesh, starboard",
+    "nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl": "nozzle-servo bellcrank, port",
+    "nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl":
+        "nozzle-servo bellcrank, starboard",
+    "nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl":
+        "bellcrank prototype, port",
+    "nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl":
+        "bellcrank prototype, starboard",
+    "nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl":
+        "installed nozzle-servo preview, port",
+    "nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl":
+        "installed nozzle-servo preview, starboard",
 }
 
 INC = re.compile(r"^\s*(?:include|use)\s*<([^>]+)>", re.M)

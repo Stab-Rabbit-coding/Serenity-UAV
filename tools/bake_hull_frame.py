@@ -57,6 +57,7 @@ License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier
 
 import argparse
 import os
+import re
 import struct
 import sys
 
@@ -70,6 +71,7 @@ REPO_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 STL_DIR = os.path.join(REPO_ROOT, "airframe", "stls")
 sys.path.insert(0, SCRIPT_DIR)
 import hull_datums as hd  # noqa: E402  single-source hull datums (X_CL)
+import nacelle_64_scale  # noqa: E402
 
 # Marker stamped into the 80-byte binary STL header after baking.
 # Its presence means "vertices are already hull-frame" — do not re-bake.
@@ -179,6 +181,48 @@ COMPONENTS = {
     # placement is in archives/rev-T-frozen.tar.gz.
 }
 
+
+def _scad_scalar(path, name):
+    """Read one numeric assignment from a SCAD source."""
+    with open(path, encoding="utf-8") as fh:
+        match = re.search(rf"^{name}\s*=\s*([-+0-9.eE]+)\s*;", fh.read(), re.M)
+    if match is None:
+        raise ValueError(f"{name} not found in {path}")
+    return float(match.group(1))
+
+
+def _scad_vector(path, name):
+    """Read one three-number vector assignment from a SCAD source."""
+    with open(path, encoding="utf-8") as fh:
+        match = re.search(rf"^{name}\s*=\s*\[([^\]]+)\]\s*;", fh.read(), re.M)
+    if match is None:
+        raise ValueError(f"{name} not found in {path}")
+    values = tuple(float(value.strip()) for value in match.group(1).split(","))
+    if len(values) != 3:
+        raise ValueError(f"{name} in {path} is not a three-number vector")
+    return values
+
+
+def _rot_z(deg):
+    """Return a 3x3 rotation matrix about nacelle-local Z."""
+    rad = np.deg2rad(deg)
+    c, s = np.cos(rad), np.sin(rad)
+    return np.array(((c, -s, 0.0), (s, c, 0.0), (0.0, 0.0, 1.0)))
+
+
+_NACELLE_SCAD = os.path.join(REPO_ROOT, "airframe", "openscad", "nacelles")
+_STAGE2_Z = _scad_scalar(os.path.join(_NACELLE_SCAD, "edf_motor_mount_64mm.scad"), "Z_JOINT")
+_NOZZLE_Z = nacelle_64_scale.get("P64_Z_NOZ_F0")
+_SERVO_PARAMS = os.path.join(_NACELLE_SCAD, "nozzle_servo_linkage_64_params.scad")
+_BELLCRANK_CENTER = _scad_vector(_SERVO_PARAMS, "NSL_C")
+_BELLCRANK_PHI = _scad_scalar(_SERVO_PARAMS, "NSL_PHI_CLOSED")
+
+# Optional transforms from each source mesh's part-local coordinates into
+# nacelle-local coordinates, applied before the shared hull-frame placement.
+LOCAL_TRANSFORMS = {}
+_IDENTITY3 = np.eye(3)
+
+
 # ---------------------------------------------------------------------------
 # 64 mm nacelles (Rev T6, 2026-10-03) — DERIVED FROM SHARED DATUMS, mirrored.
 #
@@ -236,9 +280,30 @@ for _side in ("Port", "Stbd"):
     COMPONENTS[f"TiltPinion64_{_side}"] = (f"wings/wing_tilt_pinion_{_s}.stl", _pl)
     # ESC bay covers (NAC-64-GEOM-03, 2026-11-21): authored in place in the pod's nacelle-local
     # frame (nacelle_esc_cover_64mm.scad), so they take the pod's transform.
-    for _bay in ("a", "b"):
-        COMPONENTS[f"EscCover64_{_side}_{_bay.upper()}"] = (
-            f"nacelles/esc/nacelle_esc_cover_64mm_{_s}_{_bay}.stl", _pl)
+    for _bay, _name in (
+        (0, "a_power"), (1, "a_logic"), (2, "b_power"), (3, "b_logic"),
+    ):
+        _label = ("A_Power", "A_Logic", "B_Power", "B_Logic")[_bay]
+        COMPONENTS[f"EscCover64_{_side}_{_label}"] = (
+            f"nacelles/esc/nacelle_esc_cover_64mm_{_s}_{_name}.stl", _pl)
+    COMPONENTS[f"NozzleServoCover64_{_side}"] = (
+        f"nacelles/servo/nacelle_nozzle_servo_cover_64mm_{_s}.stl", _pl)
+    COMPONENTS[f"EDF2Cartridge64_{_side}"] = (
+        f"nacelles/edf_motor_mount_64mm_stage2_{_s}.stl", _pl)
+    LOCAL_TRANSFORMS[f"EDF2Cartridge64_{_side}"] = (
+        _IDENTITY3, (0.0, 0.0, _STAGE2_Z))
+    COMPONENTS[f"NozzleAssembly64_{_side}"] = (
+        f"nacelles/nozzles/nacelle_nozzle_assembly_64mm_{_s}_preview.stl", _pl)
+    LOCAL_TRANSFORMS[f"NozzleAssembly64_{_side}"] = (
+        _IDENTITY3, (0.0, 0.0, _NOZZLE_Z))
+    COMPONENTS[f"NozzleServoPreview64_{_side}"] = (
+        f"nacelles/servo/nacelle_nozzle_servo_64mm_{_s}_preview.stl", _pl)
+    _phi = _BELLCRANK_PHI if _side == "Stbd" else -_BELLCRANK_PHI
+    _center = _BELLCRANK_CENTER if _side == "Stbd" else (
+        -_BELLCRANK_CENTER[0], _BELLCRANK_CENTER[1], _BELLCRANK_CENTER[2])
+    COMPONENTS[f"NozzleServoBellcrank64_{_side}"] = (
+        f"nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_{_s}.stl", _pl)
+    LOCAL_TRANSFORMS[f"NozzleServoBellcrank64_{_side}"] = (_rot_z(_phi), _center)
 
 
 def quat_to_matrix(qx, qy, qz, qw):
@@ -363,6 +428,17 @@ def bbox_str(tris):
     )
 
 
+def transform_triangles(tris, placement, local_transform=None):
+    """Transform local triangles through nacelle-local and hull-frame placements."""
+    if local_transform is not None:
+        local_rot, local_pos = local_transform
+        tris = np.einsum("ij,nkj->nki", local_rot, tris) + np.asarray(local_pos)
+    px, py, pz, qx, qy, qz, qw = placement
+    rot = quat_to_matrix(qx, qy, qz, qw)
+    pos = np.array([px, py, pz], dtype=np.float64)
+    return np.einsum("ij,nkj->nki", rot, tris) + pos
+
+
 def bake_component(name, check_only=False):
     """
     Bake one component's placement into its STL file.
@@ -385,17 +461,11 @@ def bake_component(name, check_only=False):
         print(f"[PENDING] {name}: {rel_path} not yet baked")
         return "check"
 
-    px, py, pz, qx, qy, qz, qw = placement
-    rot = quat_to_matrix(qx, qy, qz, qw)
-    pos = np.array([px, py, pz], dtype=np.float64)
-
     tris = read_stl(path)
     print(f"[BAKE   ] {name}: {tris.shape[0]} facets")
     print(f"          before: {bbox_str(tris)}")
 
-    # v' = R @ v + P applied to every vertex; einsum keeps the
-    # (N, 3, 3) triangle structure intact.
-    tris = np.einsum("ij,nkj->nki", rot, tris) + pos
+    tris = transform_triangles(tris, placement, LOCAL_TRANSFORMS.get(name))
     print(f"          after : {bbox_str(tris)}")
 
     header = MARKER + b" " + name.encode("ascii") + b" 2026-06-11"

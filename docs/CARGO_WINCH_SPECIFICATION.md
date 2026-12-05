@@ -553,7 +553,9 @@ when the firmware task starts.
 **§3.8 created this hazard and did not address it.** Designating the spool as the
 sacrificial element means planning for it to degrade in service. A wear item
 directly above clamshell doors that open 180° to free air must therefore be
-*positively captive*, and Rev B's retention was not.
+*positively captive*, and Rev B's retention was not. *(2026-12-05: the doors are now fused
+shut and the bay is a sealed duct with a belly service hatch; the containment requirement is
+retained as written until the owner re-assesses it for that configuration.)*
 
 #### 3.10.1 The defect this exposes
 

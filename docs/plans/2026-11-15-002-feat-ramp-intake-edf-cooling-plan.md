@@ -11,6 +11,8 @@ execution: code
 
 # Cargo-Ramp Intake, Tail EDF Cooling and Forward Relocation - Plan
 
+> **Amendment 2026-11-18 (owner, brief 3 option B; R16, R32, KD16, OQ3; `tools/rcs_jets.py`).** The aircraft has THREE RCS jets, valves and servos: upper at 45° and 135° (radial, 56° sector passages) and one ventral at 270° canted 25° aft on the centre belly panel. The body below states the three-jet design. Planning figures that were computed for the earlier four-jet pattern are marked as such; they are not re-derived here (`tools/hover_trim_rcs.py` holds the current moments).
+
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (owner; every product decision below is his). Requirements and plan drafted by Claude (Anthropic) under the author's direction, using the `ce-brainstorm` and `ce-plan` skills, per `AGENTS.md` §3. AI-generated and not yet reviewed.
 **License:** CC BY-SA 4.0 — see LICENSES/CC-BY-SA-4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
 **Target repo:** `Serenity-UAV`. All paths are relative to that repo.
@@ -114,7 +116,7 @@ Internal cargo occupies the centre of the fuselage, which is the only place wher
 
 **RCS**
 
-- R16. Four RCS jets shall be fitted and working in the first build, with their valves, servos and gateway. (2026-11-18, owner option B: three RCS jets, two upper and one ventral, with three servos; `tools/rcs_jets.py`.)
+- R16. Three RCS jets (two upper and one ventral) shall be fitted and working in the first build, with their three valves, three servos and the gateway. (Originally four jets; amended 2026-11-18, owner option B; `tools/rcs_jets.py`.)
 - R17. Each RCS jet shall have a clear discharge path past the dorsal pod, the skids and the skid crossbar, checked in 3D for the spreading jet at its stated azimuth and aft cant.
 - R32. The ventral RCS jets shall exit the skin at station Y 628 or further aft, 50° apart (245° and 295°) and canted 25° aft, clear of the skid crossbar. (Owner direction, 2026-11-16: a radial ventral jet at Y 634 strikes the crossbar at Y 626 to 627; from 20° aft cant the jet is clear. The upper jets stay radial.) (Amended 2026-11-18, owner: one ventral jet at 270°, canted 25° aft, its exhaust sides on the port and starboard joints of the centre belly panel (about 245.5° and 294.5°), from Y 635 to Y 649, 0.66 in² (428 mm²); the 245°/295° pair strikes the skid pods (TEDF-05 3D check), and a jet at 255° to 285° clears the crossbar from Y 635 aft; `tools/rcs_jets.py`.)
 
@@ -152,7 +154,7 @@ Internal cargo occupies the centre of the fuselage, which is the only place wher
 - AE9. **Covers R12.** Given the belly panel opened and closed for the rated cycle count in a bench test, then no fastener or receptacle wears out of tolerance, no fastener comes free of the panel, and the gasket still seals.
 - AE3. **Covers R10.** Given each analysed throttle, when the analysis runs, then it reports installed thrust beside free-air thrust.
 - AE4. **Covers R23.** Given the ledger with every moved and added part, when the hover CG is outside the owner's window, forward or aft, then the run fails and an Owner Decision Brief is written.
-- AE5. **Covers R17.** Given the chosen RCS stations, when the jet-path check runs, then all four jets are clear.
+- AE5. **Covers R17.** Given the chosen RCS stations, when the jet-path check runs, then all three jets are clear.
 - AE6. **Covers R14, R23.** Given a slung load on the line, when the ledger runs, then the loaded CG is no further from the pivot than the empty CG.
 
 ### Success Criteria
@@ -199,7 +201,7 @@ Internal cargo occupies the centre of the fuselage, which is the only place wher
     - The X5 would need the Flight Engineer box left where it is; the QX needs it forward.
     - The QX 64 mm is inside the controllable envelope with the Flight Engineer box forward, and the owner chose it (KD14).
     - The last column is the full-throttle case. At the 80 % hover throttle the couple alone trims at 0.09 in (2.3 mm) aft, which is the KTD9 target.
-- **RCS sizing and CG window for the chosen case, planning estimate.** QX 64 mm, Flight Engineer box, speed controller and RCS servos forward, GNSS antenna in the nose: hover mass 15.08 lbm (6,840 g), CG 0.09 in (2.3 mm) aft of the pivot. Low-loss ramp, jet path loss 1.0, four jets of 0.71 in (18 mm) bore, fed by scoops at station Y 628 (KD20) and exiting the skin from about Y 632, the ventral pair at 245° and 295° (50° apart, 25° aft cant) and the upper pair at 45° and 135° (radial). **The table is the plain screened ramp case: it takes no louvre loss.** U3 and U4 report the same figures across the louvre loss cases (R27), and at full, nominal and end-of-hover pack voltage (U4). The table uses radial jets; with the ventral pair canted 25° aft (R32) the ventral moment falls to about 86 % unless the bore grows to about 0.77 in (19.4 mm), which U4 decides.
+- **RCS sizing and CG window for the chosen case, planning estimate.** QX 64 mm, Flight Engineer box, speed controller and RCS servos forward, GNSS antenna in the nose: hover mass 15.08 lbm (6,840 g), CG 0.09 in (2.3 mm) aft of the pivot. Low-loss ramp, jet path loss 1.0, jets of 0.71 in (18 mm) bore, fed by scoops at station Y 628 (KD20) and exiting the skin from about Y 632. The table was computed for the earlier four-jet pattern (a ventral pair at 245° and 295°, 50° apart, 25° aft cant, plus the upper pair at 45° and 135°, radial); the flown pattern is three jets (one ventral at 270°, 25° aft cant, 0.66 in² (428 mm²); upper pair unchanged) and its moments are in `tools/hover_trim_rcs.py`. **The table is the plain screened ramp case: it takes no louvre loss.** U3 and U4 report the same figures across the louvre loss cases (R27), and at full, nominal and end-of-hover pack voltage (U4). The table uses radial jets; with the ventral jet canted 25° aft (R32) the ventral moment falls to about 86 % of the radial figure (computed for the pair) unless the bore grows to about 0.77 in (19.4 mm), which U4 decides.
 
 | Tail throttle | Untrimmed moment | Trim use | Nose-down reserve | Nose-up reserve | Tail thrust, jets closed |
 | --- | --- | --- | --- | --- | --- |
@@ -254,7 +256,7 @@ Internal cargo occupies the centre of the fuselage, which is the only place wher
 - OQ10. **Payload-release servo.** Does the servo that releases the sling's hook or magnet survive the fused doors, or does it retire with the door servos? Default: keep one servo until G1 decides. Tied to what the Cargo Observer watches (OQ4). Decided at G1.
 - OQ11. **Independent monitor and trim logic.** Which sensor (thrust-tube pressure, rotor speed tach, or speed-controller lead current), the owner's pitch-excursion limit for a tail EDF loss, and the trim logic's authority bound. U4 derives the latency requirement from the limit. Decided at G1.
 - OQ2. **Response to an EDF fault in flight.** Default for planning, in hover: switch to the tilt-vectoring degraded mode, hold attitude nose-down, hold position slowly and land now. In forward flight: shed radio transmit power, report the fault, and land. The owner confirms or changes both. Decided at G1.
-- OQ3. **RCS jet pattern and size.** The estimate supports four jets of 0.71 in (18 mm) equivalent bore, scoops at station Y 628: two ventral at 245° and 295° canted 25° aft, two upper at 45° and 135° radial. A larger bore of about 0.77 in (19.4 mm) restores the ventral moment the cant costs; U4 decides. Planning confirms the size with the measured jet path loss and gives each exhaust its trapezoidal outline at the same flow area, 0.39 in² (254 mm²). Settled in U4 and U5; outlines decided at G1. (2026-11-18, owner: the ventral pair becomes one jet at 270° on the centre belly panel, 0.66 in² (428 mm²); the upper pair stays at 45° and 135°; the upper passages are 56° sectors, owner, TEDF-05 brief 4, 2026-11-18.)
+- OQ3. **RCS jet pattern and size.** The decided pattern is three jets, scoops at station Y 628: one ventral at 270° canted 25° aft (0.66 in² (428 mm²)) and two upper at 45° and 135° radial (56° sector passages). The original estimate (four jets of 0.71 in (18 mm) equivalent bore, a ventral pair at 245° and 295°) is superseded. A larger bore of about 0.77 in (19.4 mm) restores the ventral moment the cant costs; U4 decides. Planning confirms the size with the measured jet path loss and gives each exhaust its trapezoidal outline at the same flow area, 0.39 in² (254 mm²). Settled in U4 and U5; outlines decided at G1. (Decided 2026-11-18, owner: the ventral pair became one jet at 270° on the centre belly panel; the upper passages are 56° sectors, owner, TEDF-05 brief 4.)
 - OQ4. **What the Cargo Observer watches** now that there is no internal cargo. Default: the sling load and the ground below, through the belly. Decided at G1.
 
 ### Relationship to the Earlier Plan
@@ -386,7 +388,7 @@ flowchart TB
 
 | Risk | Effect | Mitigation |
 | --- | --- | --- |
-| Tail EDF or speed-controller loss in hover | The thrust couple and all four jets are lost together. With the nacelles tilted aft at the trim, the unopposed moment at the instant of loss at the KTD9 CG target is about 0.60 lbf·in (0.068 N·m), about 1.0 rad/s² nose-up, and the aircraft drifts aft | Independent detection and compensation (KD21): the thrust monitor (R39) reports the loss to every controller and the independent trim logic (R40) swings both nacelles to the moment-balance tilt, about 12.9° aft of vertical (102.9° tilt) at zero tail thrust, within about 0.1 s (ASSUMED budget), against 0.3 s or more through the flight controller. The aircraft then settles about 12.6° nose-down, so that the thrust is vertical in the world, holds position slowly and lands now. Planning estimate: 0.112 lbf·in (0.0127 N·m) per degree of tilt; a PD loop at 4 rad/s crossover gives about 58° phase margin and 28 dB gain margin with an ASSUMED 0.05 s servo lag and 10 ms delay. Position hold has a right-half-plane zero near 3.3 rad/s and must stay below about 1.5 rad/s. U4 gives the transient time history, the credited minimum hover height, the tilt range and rate against `docs/TILT_DRIVE_CONTROL_SPEC.md` (−5° to +140°, slew limiter, TILT-CTL-07), and the yaw source; U8 shows the CG-target trade at 0.1, 0.3, 0.6 and 1.0 s detection; U13 checks the nose-down touchdown |
+| Tail EDF or speed-controller loss in hover | The thrust couple and all three jets are lost together. With the nacelles tilted aft at the trim, the unopposed moment at the instant of loss at the KTD9 CG target is about 0.60 lbf·in (0.068 N·m), about 1.0 rad/s² nose-up, and the aircraft drifts aft | Independent detection and compensation (KD21): the thrust monitor (R39) reports the loss to every controller and the independent trim logic (R40) swings both nacelles to the moment-balance tilt, about 12.9° aft of vertical (102.9° tilt) at zero tail thrust, within about 0.1 s (ASSUMED budget), against 0.3 s or more through the flight controller. The aircraft then settles about 12.6° nose-down, so that the thrust is vertical in the world, holds position slowly and lands now. Planning estimate: 0.112 lbf·in (0.0127 N·m) per degree of tilt; a PD loop at 4 rad/s crossover gives about 58° phase margin and 28 dB gain margin with an ASSUMED 0.05 s servo lag and 10 ms delay. Position hold has a right-half-plane zero near 3.3 rad/s and must stay below about 1.5 rad/s. U4 gives the transient time history, the credited minimum hover height, the tilt range and rate against `docs/TILT_DRIVE_CONTROL_SPEC.md` (−5° to +140°, slew limiter, TILT-CTL-07), and the yaw source; U8 shows the CG-target trade at 0.1, 0.3, 0.6 and 1.0 s detection; U13 checks the nose-down touchdown |
 | RCS fault in hover, tail EDF running | Pitch reserve lost, or an uncommanded moment from a stuck jet | Nacelle tilt gives about 0.19 rad/s² per degree, so about ±17° of tilt matches the full jet reserve; KTD14 and the GW-RCS failsafe state at G1 |
 | Ramp screen blocked by debris in hover | Cooling, the thrust couple and jet authority fall together | U3 and U4 sweep blocked screen area to fully blocked (bow inlets only) and state where R27 or R30 fails; duct-pressure or motor-current monitoring is the detection signal handed to the flight controller under KTD4; pitch falls back to the tilt-vectoring mode |
 | As-built CG outside the window | Trim uses RCS reserve, or runs out | Bench balance and ballast pocket (R34, R36); U14 gate G2 |
@@ -535,7 +537,7 @@ flowchart TB
     4f. Derive the latency requirement for the monitor and the trim logic from the owner's pitch-excursion limit (OQ11).
     5. Find the CG window that holds trim use to R30 over a stated throttle range.
     6. Add the slung-load case at the fairlead station.
-- **Technical design:** Directional only. Moment about the CG, pitch-up positive: `W·d − F_tail·(z_tail − z_pivot) − ΣF_ventral·cos(cant)·cos(splay)·arm + ΣF_ventral·sin(cant)·h_v + ΣF_upper·sin(azimuth)·arm`, where `cant` is the ventral jets' aft cant (25°, R32), `splay` their angle from straight down (25° for the 245° and 295° pair) and `h_v` their exit height below the CG (about 1.28 in, 32 mm); a canted jet's forward thrust acting below the CG opposes its own pitch moment.
+- **Technical design:** Directional only. Moment about the CG, pitch-up positive: `W·d − F_tail·(z_tail − z_pivot) − ΣF_ventral·cos(cant)·cos(splay)·arm + ΣF_ventral·sin(cant)·h_v + ΣF_upper·sin(azimuth)·arm`, where `cant` is the ventral jets' aft cant (25°, R32), `splay` their angle from straight down (25° for the original 245° and 295° pair; 0° for the flown 270° jet) and `h_v` their exit height below the CG (about 1.28 in, 32 mm); a canted jet's forward thrust acting below the CG opposes its own pitch moment.
 - **Test scenarios:**
     - Covers AE7. At the hover throttle, trim use is at or below 50 %.
     - Covers AE4. A CG outside the window makes the run exit non-zero.
@@ -555,7 +557,7 @@ flowchart TB
 
 ### U5. Rear-cone layout
 
-- **Goal:** Place the QX pusher unit, the fused tube, the nozzle and the four RCS exhausts on the Rev U aft hull.
+- **Goal:** Place the QX pusher unit, the fused tube, the nozzle and the three RCS exhausts on the Rev U aft hull.
 - **Requirements:** R16, R17, R18, R22, R32, R33, R37, R38, R42. Implements KTD6, KTD8.
 - **Dependencies:** U1.
 - **Files:** `tools/rear_cone_layout_fit.py`, `tools/tests/test_rear_cone_layout_fit.py`.
@@ -568,7 +570,7 @@ flowchart TB
     6. Record the measured plumbing limits: the 0.28 to 0.37 in (7 to 9.4 mm) annulus between tube and skin from Y 634 to Y 628, the room past the fan mounting ring (none aft of about Y 627, so the ring ends forward of Y 625), and the tube girth taken by the jet apertures. Lay out each of the three valve concepts for the G1 trade (sliding shutter, hinged skin-plate flap, servos aft at Y 590 to 600), with cable runs, not pushrods, from the forward servos, and the air path as a keep-out.
 - **Patterns to follow:** `tools/nonfo_simon_fit.py`; `docs/solutions/design-patterns/build-every-joint-in-context-through-its-full-motion.md`.
 - **Test scenarios:**
-    - Covers AE5. All four jets have a clear path at the chosen stations.
+    - Covers AE5. All three jets have a clear path at the chosen stations.
     - The ventral exhausts are at station Y 628 or further aft, and the scoops are at Y 628.
     - Each passage's area is at least its exhaust's.
     - The 245° and 295° ventral pair clears the skid pods in the 3D check. (2026-11-18: it does not; the flown ventral jet is the 270° panel jet, which clears.)
@@ -856,7 +858,7 @@ flowchart TB
 - **Execution note:** Use the control-systems method: state the plant before the gains, and state the margins and the failure behaviour with every gain set. No firmware is written; the output is figures.
 - **Approach:**
     1. Take the pitch and yaw plant from the final ledger inertia and CG, the jet authority per unit command from U4 with U9's as-built geometry and the jet coupon's measured feed pressure, K and effective direction, and the tilt plant, lag, rate and backlash from `docs/TILT_DRIVE_CONTROL_SPEC.md` and U4's degraded-mode history.
-    2. Calculate the RCS mixer matrix from pitch and yaw commands to the four valve commands, with the saturation and the cross-coupling of the canted ventral pair and the radial upper pair stated.
+    2. Calculate the RCS mixer matrix from pitch and yaw commands to the three valve commands, with the saturation and the cross-coupling of the canted ventral jet and the radial upper pair stated.
     3. Calculate the nacelle tilt and trim PID gains for normal hover trim and for the degraded mode, including the independent trim logic's schedule (R40) and its hand-over to the attitude loop. State the gain and phase margins and the frequencies at which they occur, the effect of the backlash dead band, and the integrator's behaviour on saturation.
     4. State what each loop does on sensor loss, actuator failure and a monitor "unknown" report.
     5. Write the document to the `docs/DOC_TEMPLATES.md` analysis template, imperial units first, with each figure marked PROVISIONAL where an input is ASSUMED.

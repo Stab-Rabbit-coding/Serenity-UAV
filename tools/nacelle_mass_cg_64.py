@@ -110,10 +110,10 @@ MOTOR_G = 140.0
 def nozzle_masses() -> dict[str, float]:
     """Per-nacelle nozzle part masses, g, measured from the published 64 mm STLs."""
     d = base.REPO / "airframe/stls/nacelles/nozzles"
-    names = {"throat": "nacelle_nozzle_throat_64mm_stbd.stl",
-             "ring": "nacelle_nozzle_ring_64mm_stbd.stl",
-             "flap": "nacelle_nozzle_flap_64mm.stl",
-             "flap_seal": "nacelle_nozzle_flap_seal_64mm.stl"}
+    names = {"throat": "nacelle_nozzle_throat_64mm_stbd_print.stl",
+             "ring": "nacelle_nozzle_ring_64mm_stbd_print.stl",
+             "flap": "nacelle_nozzle_flap_64mm_print.stl",
+             "flap_seal": "nacelle_nozzle_flap_seal_64mm_print.stl"}
     return {k: float(base.trimesh.load_mesh(d / v, force="mesh").volume * base.RHO_PRINT)
             for k, v in names.items()}
 
@@ -123,7 +123,7 @@ def printed_by_ref() -> dict[str, float]:
 
     Priced from the published STLs at the SLS datasheet density.  The BOM
     (current-specification/bom_revU.*) must equal these; tools/check_bom_mesh_sync.py gates it.
-    The ESC bay cover is the mean of the four published 64 mm covers (NAC-64-GEOM-03, 2026-11-21).
+    The ESC bay cover is the mean of the eight published G1 covers (four per nacelle).
     """
     n = base.REPO / "airframe/stls/nacelles"
 
@@ -133,16 +133,21 @@ def printed_by_ref() -> dict[str, float]:
     noz = nozzle_masses()
     return {
         "PRINT-NAC64-POD": 0.5 * (g("nacelle_port_64mm.stl") + g("nacelle_stbd_64mm.stl")),
-        "PRINT-NAC64-CARTRIDGE": 0.5 * (g("edf_motor_mount_64mm_stage2_port.stl")
-                                        + g("edf_motor_mount_64mm_stage2_stbd.stl")),
+        "PRINT-NAC64-CARTRIDGE": 0.5 * (
+            g("edf_motor_mount_64mm_stage2_port_print.stl")
+            + g("edf_motor_mount_64mm_stage2_stbd_print.stl")
+        ),
         "PRINT-NAC64-TRUNNION": 0.5 * (g("nacelle_trunnion_64mm_port.stl")
                                        + g("nacelle_trunnion_64mm_stbd.stl")),
         "PRINT-NOZ64-THROAT": noz["throat"],
         "PRINT-NOZ64-RING": noz["ring"],
         "PRINT-NOZ64-FLAP": noz["flap"],
         "PRINT-NOZ64-FLAP-SEAL": noz["flap_seal"],
-        "PRINT-NAC64-ESC-COVER": 0.25 * sum(g(f"esc/nacelle_esc_cover_64mm_{s}_{b}.stl")
-                                            for s in ("port", "stbd") for b in ("a", "b")),
+        "PRINT-NAC64-ESC-COVER": 0.125 * sum(
+            g(f"esc/nacelle_esc_cover_64mm_{s}_{b}_print.stl")
+            for s in ("port", "stbd")
+            for b in ("a_power", "a_logic", "b_power", "b_logic")
+        ),
     }
 
 
@@ -156,7 +161,7 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
     # Stage 1 is INTEGRAL with the pod (owner 2026-10-03), so its plate and
     # vanes are already inside the measured pod shell row above.
     af_m, af_cg = base.measure(
-        "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd.stl",
+        "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl",
         ("local", AFT_SLV[0]))
     aft = (af_m, af_cg, "MEASURED edf_motor_mount_64mm.scad STAGE=2")
     harness_50 = {r[0]: r for r in base.HARNESS}
@@ -180,15 +185,15 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
           "was 52.7 g at Z 136.4 before G1")),
         ("4 x ESC access cover", 4 * printed_by_ref()["PRINT-NAC64-ESC-COVER"],
          0.5 * (110.3 + 125.0),
-         ("MEASURED per cover (mean of the four published 64 mm covers, 2026-11-21); x 4 per "
-          "nacelle for the 70 A two-bays-per-ESC layout (esc70_design.json). The pod cuts 2 "
-          "bays today (NAC-64-ESC-80A.l), so the count is conservative")),
+         ("MEASURED per cover (mean of the eight published G1 covers); x 4 per nacelle for "
+          "the 70 A two-bays-per-ESC layout (esc70_design.json)")),
         ("Nozzle throat + housing", noz["throat"], NOZ_Z + 8.55,
-         "MEASURED nacelle_nozzle_throat_64mm_stbd.stl (Rev U); station from the iris frame"),
+         "MEASURED nacelle_nozzle_throat_64mm_stbd_print.stl (Rev U); station from the iris frame"),
         ("Unison ring", noz["ring"], NOZ_Z + 3.65,
-         "MEASURED nacelle_nozzle_ring_64mm_stbd.stl (Rev U)"),
+         "MEASURED nacelle_nozzle_ring_64mm_stbd_print.stl (Rev U)"),
         ("8 x nozzle flap (40 mm)", 4 * noz["flap"] + 4 * noz["flap_seal"], NOZ_Z + 31.95,
-         "MEASURED 4 x nacelle_nozzle_flap_64mm.stl + 4 x ..._flap_seal_64mm.stl (Rev U)"),
+         "MEASURED 4 x nacelle_nozzle_flap_64mm_print.stl "
+         "+ 4 x ..._flap_seal_64mm_print.stl (Rev U)"),
         ("Nozzle servo drive (KST CM07 + bellcrank)", 7.0 + 1.0 + 1.0 + 1.5,
          0.5 * (NOZ_Z - 43.86 + NOZ_Z - 8.86),
          ("KST CM07 7 g [REF-ACT-006] + link 1 + spring 1 + bellcrank/pins 1.5 g "

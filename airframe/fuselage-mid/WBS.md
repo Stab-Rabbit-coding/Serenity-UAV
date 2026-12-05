@@ -1232,6 +1232,9 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
       `hover_twin_2200` the headline configuration for the tools that read `hover_4000`.
 - [ ] **BAYA-FWD-09** — Assembly/build guide: use `head_cargo_shell24_2mm_merged_hatch.stl`
     and the new parts; retire the single-cell rail/sled/catch from the assembly.
+    - 2026-12-01: `serenity_assembly.py` now imports the hatch-integrated hull; the assembly
+      Makefile extracts the published middle/rear hull archive. Build-guide updates and the
+      retired single-cell equipment audit remain open.
 - [ ] **BAYA-FWD-10** — Hatch seal (rain/dust) and cover-to-PGND bond decision.
 - [ ] **BAYA-FWD-11** — Place the TACCO antennas and cut the 3 MMCX coax leads to length
     (plan 003 deferred antenna placement).
@@ -1269,7 +1272,7 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
   mover. All its air passes through the interior: most through a louvred, screened forward
   cargo ramp, the rest through the bow inlets. The cargo doors are fused shut, with one
   belly service hatch; there is no internal cargo. The winch stays on the cargo floor, with
-  its fairlead under the tilt pivot. Four RCS jets are populated. The tail EDF is the
+  its fairlead under the tilt pivot. Four RCS jets were populated in the shift as adopted; the owner reduced them to three on 2026-11-18 (option B: two upper, one ventral, `tools/rcs_jets.py`). The tail EDF is the
   QX-Motor 64 mm nacelle unit in a pusher shroud. The Flight Engineer box, the tail EDF
   speed controller and the RCS servos move forward. The GNSS antenna moves under the
   bridge window, and the bow gains an adjustable ballast pocket.

@@ -1,5 +1,7 @@
 # Cargo-Door Servo Gateway (GW-CARGO-DOOR) — Specification, Rev A (2026-09-21)
 
+> **PARTLY HISTORICAL (2026-12-05 reconciliation, issue #318).** §§1-8, the door servos, `DOOR_COMMAND`, and the door/hinge clamshell geometry describe the retired actuated-door system (superseded 2026-11-16). **§9 (GW-RCS) is current**; it repurposes the same `N_STACKS=1` gateway for the RCS valves. The aircraft has three RCS jets (owner, 2026-11-18, `tools/rcs_jets.py`); §9 now states three valves. Governing decision: `airframe/fuselage-mid/WBS.md` §1.1.1.4.0 and `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md` (KD5, R12).
+
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 **AI note:** Drafted by Claude (model: Claude Opus 5, Anthropic) under the author's
 direction, 2026-09-21, per `AGENTS.md` §3 AI attribution.
@@ -23,7 +25,7 @@ Two things, in one document:
 | § | Item | Status |
 |---|---|---|
 | 1–8 | **GW-CARGO-DOOR** — one `SKIPPER-CAN-PERIPH-GW-PCB` (`N_STACKS=1`) that hosts the SG90-class cargo-bay **door** servos (port, starboard) and the payload **release** servo, mounted on a printed card-edge tray at the forward rim of the clamshell aperture | **Specified, wired in, mount points cut** (this revision) |
-| 9 | **GW-RCS** — a second gateway for the four SG90-class RCS bleed-valve servos of the deferred aft EDF (former Phase 11) | **Specified only** — not implemented; `deferred/WBS.md` §Phase11 |
+| 9 | **GW-RCS** — a second gateway for the three RCS bleed-valve servos (originally four SG90-class) of the deferred aft EDF (former Phase 11) | **Specified only** — not implemented; `deferred/WBS.md` §Phase11 |
 
 What this closes: the SG90 cargo servos were declared bus-networked on 2026-09-20
 (`avionics/WBS.md` §1.9.2, XO board-area fix: "the winch and SG90 door servos are
@@ -239,27 +241,27 @@ Per `deferred/DEFERRED_ITEM_TEMPLATE.md` fields:
 
 - **Title / revision:** GW-RCS — RCS bleed-valve servo gateway, Rev A concept (2026-09-21).
 - **Status:** first build since 2026-11-16 (plan 2026-11-15-002 KD8; TEDF-10/TEDF-11); not yet built. The G1 valve concept and failsafe decisions apply.
-- **Scope.** Host the four SG90-class proportional bleed-valve servos (`SERVO-RCS-VALVE`,
-  ×4, OpenServoCore per REF-SENSOR-015) that modulate the 4 RCS jets fed by the 55 mm aft
+- **Scope.** Host the three proportional bleed-valve servos (`SERVO-RCS-VALVE`, KST CM07 per the BOM,
+  ×3, OpenServoCore per REF-SENSOR-015) that modulate the 3 RCS jets (originally 4; owner 2026-11-18) fed by the aft
   EDF (now the QX 64 mm tail EDF), as a TPM-signed node on the isolated CAN-FD/RS-485 trunks — replacing the former Phase 11
   WBS wording that maps the valves onto FC2's local PWM/mixer, which contradicts
   `avionics/WBS.md` U1 (retire local PWM headers; every actuator is a trunk node).
 - **Technical approach.**
   - **Board:** one `SKIPPER-CAN-PERIPH-GW-PCB`. Two configurations, decided by GW-DOOR-2's
-    answer: (a) OpenServoCore shippable → `N_STACKS=1`, all four valves on one osc-native
-    chain (`FLEX_UART_TX/RX`, IDs 1–4), status chain returns valve position; (b) stock PWM
+    answer. **Owner decision 2026-12-05:** the valve actuator is the KST CM07; the control board is preferably OpenServoCoreSecure (the owner's fork of OpenServoCore, `open-servo-core-secure`), and if that board cannot be made to work the fallback is the edge gateway (configuration (b); mapping confirmed by the owner 2026-12-05). (a) OpenServoCore(Secure) shippable → `N_STACKS=1`, all three valves on one osc-native
+    chain (`FLEX_UART_TX/RX`, IDs 1–3), status chain returns valve position; (b) stock PWM
     → `N_STACKS=2`, `END_TO_END` (≈ 99 × 25.5 mm) — each lane gives two hardware timer
-    channels (`FLEX_PWM_IO` PA25 / `FLEX_BSHOT_IO` PA26), four channels total, both lanes
+    channels (`FLEX_PWM_IO` PA25 / `FLEX_BSHOT_IO` PA26), four channels available (three used), both lanes
     sharing the bus connectors and buck. RCS valves are **attitude effectors**, so unlike the
     doors they are not one-shot: the command rate is the attitude loop's (≥ 50 Hz), which
     rules out bit-banged channels — hence (b) needs two lanes.
-  - **Frames:** `RCS_COMMAND` (≥ 50 Hz, Pilot/FC → gateway, four 0–100 % openings, signed
+  - **Frames:** `RCS_COMMAND` (≥ 50 Hz, Pilot/FC → gateway, three 0–100 % openings, signed
     with freshness) and `RCS_STATUS` (20 Hz). Latency budget: one CAN-FD frame at 2 Mbit/s
     data phase + TPM-signed republication — **the per-frame signing cost on the MSPM0 hot
     path must be measured** (the OPTIGA Trust M protected-op budget rule in
     `TILT_DRIVE_CONTROL_SPEC.md` §5.5 applies: signing is CMAC on the MCU, never a
     secure-element private-key op per frame).
-  - **Failsafe:** heartbeat loss or MAC failure → **all four valves CLOSED** (no bleed, the
+  - **Failsafe:** heartbeat loss or MAC failure → **all three valves CLOSED** (no bleed, the
     aft EDF's thrust stays axial) — the opposite polarity from the door gateway's hold-last;
     the attitude mixer must treat RCS authority as absent when `RCS_STATUS` stops.
   - **Location (superseded 2026-11-19):** plan 002 KD11 moves the RCS servos and their gateway forward into the cargo duct; `tools/cargo_duct_layout_fit.py` places the gateway and three SG90 servos (owner option B, three jets) at Y 308-368. The text that follows is the pre-plan record.

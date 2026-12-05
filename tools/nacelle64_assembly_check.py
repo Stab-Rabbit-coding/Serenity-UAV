@@ -223,7 +223,9 @@ def load_parts(pod_path: Path, trunnion_path: Path,
     h2l = hull_to_local("stbd")
     parts: dict[str, trimesh.Trimesh] = {}
     parts["pod"] = fix_nonmanifold(trimesh.load(pod_path, force="mesh"))
-    cart = trimesh.load(STL / "nacelles/edf_motor_mount_64mm_stage2_stbd.stl", force="mesh")
+    cart = trimesh.load(
+        STL / "nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl", force="mesh"
+    )
     parts["cartridge"] = xform(cart, mat4(
         [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, CART_Z0], [0, 0, 0, 1]]))
     for nm in ("throat", "ring"):

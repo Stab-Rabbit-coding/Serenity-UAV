@@ -25,7 +25,7 @@ spar and Rev S4c nacelle geometry; re-render pending (see `TODO.md` §0.10).*
 
 Serenity UAV is a fully functional electric ducted fan (EDF) tilt-rotor aircraft engineered as an
 actual physical build of the Firefly-class transport *Serenity* (Joss Whedon, 2002) — every
-component here is fabricated or procured, not conceptual. A two-part SLS-printed hull (one-piece forward head+cargo section and one-piece aft middle+rear section) carries two tilting EDF nacelles, a belly cargo bay with powered winch and clamshell doors,
+component here is fabricated or procured, not conceptual. A two-part SLS-printed hull (one-piece forward head+cargo section and one-piece aft middle+rear section) carries two tilting EDF nacelles, a sealed cargo-bay air duct with a floor winch that handles the payload externally on a sling (the actuated clamshell doors were retired in the 2026-11-16 design shift),
 and an 8-node cooperative avionics architecture with PACE (Primary/Alternate/Contingency/Emergency)
 failover across every flight-critical function.
 
@@ -45,15 +45,20 @@ decision in this repository.
 ### Nominal Mission Profile
 
 1. Take off VTOL.
-2. Land vertically with cargo bay open and load and secure a 4″ × 3″ × 3″, 8 oz payload.
+2. Land vertically and load and secure a 4″ × 3″ × 3″, 8 oz payload.
 3. Take off VTOL with payload.
 4. Fly into a 500 W/m² broadband RF environment.
 5. Lower and release the payload from the cargo bay onto a platform.
 6. Identify a 4″ × 3″ × 3″ payload on a moving platform.
 7. Synchronize flight with the platform.
 8. Attach the payload to the hoist and lift it from the platform.
-9. Pull the payload into the cargo bay and close the clamshells.
+9. Winch the payload up to the aircraft and secure it on its external sling (the cargo bay is a sealed duct, not a payload hold).
 10. Exit the hazardous environment and return to origin.
+
+> **NOTE:** Steps 2, 5, 8, and 9 are written for the adopted Rev U configuration (external sling,
+> floor winch, fairlead under the tilt pivot; `airframe/fuselage-mid/WBS.md` §1.1.1.4.0). The
+> original mission text assumed an internal bay with clamshell doors; hoist, sling, and release
+> qualification are open work.
 
 Throughout the mission, the aircraft shall also:
 
@@ -133,7 +138,7 @@ rotating-shaft design.
 
 **Landing Gear**
 
-Four corner legs pair a rigid CF-PETG post with spring and ductile wire braces, giving a
+Four corner legs pair a rigid post (material per `docs/LANDING_GEAR_ANALYSIS.md`; flight parts are SLS PA CF with PA11 at impact points) with spring and ductile wire braces, giving a
 deliberately progressive, field-replaceable failure mode rated for a 6 ft full-AUW drop.
 
 [Landing Gear Analysis →](docs/LANDING_GEAR_ANALYSIS.md)
@@ -193,12 +198,12 @@ the nose pod handles obstacle avoidance and rough size/orientation sizing of the
 </tr>
 <tr>
 <td colspan="2" valign="top">
-<img src="graphical-build-guide/shellview/cargoax_iso.png" width="100%" alt="Cargo Handling — belly clamshell bay"><br><br>
+<img src="graphical-build-guide/shellview/cargoax_iso.png" width="100%" alt="Cargo Handling — belly cargo bay (pre-shift render with clamshell doors)"><br><br>
 
 **Cargo Handling — Observer**
 
-A belly clamshell cargo bay with a powered winch and hoist loads/releases an 8 oz payload in
-flight, guided by the downward-facing **Observer** node for close-in 3D imaging of the payload.
+A floor-mounted powered winch and hoist loads/releases an 8 oz payload externally on a sling in
+flight (the pre-shift render above shows the retired clamshell doors), guided by the downward-facing **Observer** node for close-in 3D imaging of the payload.
 
 [Cargo Winch Specification →](docs/CARGO_WINCH_SPECIFICATION.md)
 
