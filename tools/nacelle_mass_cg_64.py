@@ -192,7 +192,8 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
         ("Unison ring", noz["ring"], NOZ_Z + 3.65,
          "MEASURED nacelle_nozzle_ring_64mm_stbd_print.stl (Rev U)"),
         ("8 x nozzle flap (40 mm)", 4 * noz["flap"] + 4 * noz["flap_seal"], NOZ_Z + 31.95,
-         "MEASURED 4 x nacelle_nozzle_flap_64mm_print.stl + 4 x ..._flap_seal_64mm_print.stl (Rev U)"),
+         "MEASURED 4 x nacelle_nozzle_flap_64mm_print.stl "
+         "+ 4 x ..._flap_seal_64mm_print.stl (Rev U)"),
         ("Nozzle servo drive (KST CM07 + bellcrank)", 7.0 + 1.0 + 1.0 + 1.5,
          0.5 * (NOZ_Z - 43.86 + NOZ_Z - 8.86),
          ("KST CM07 7 g [REF-ACT-006] + link 1 + spring 1 + bellcrank/pins 1.5 g "
