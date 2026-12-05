@@ -131,7 +131,8 @@ def main(argv=None) -> int:
     set_side(a.side)
     work = a.scratch or Path(tempfile.mkdtemp(prefix="brief_j_"))
     work.mkdir(parents=True, exist_ok=True)
-    r = {"tag": a.tag, "params": str(a.params), "side": a.side, **measure(a.params.resolve(), a.pedestals, work)}
+    r = {"tag": a.tag, "params": str(a.params), "side": a.side,
+         **measure(a.params.resolve(), a.pedestals, work)}
     print(json.dumps(r, indent=1))
     if a.json:
         a.json.write_text(json.dumps(r, indent=1))

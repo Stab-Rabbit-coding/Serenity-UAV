@@ -11113,6 +11113,20 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_j/measure_J1a_port.json": {
+      "description": "JSON data (13 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_j/measure_J1a_port_b1proxy.json": {
+      "description": "JSON data (10 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_j/measure_J2.json": {
       "description": "JSON data (12 top-level keys)",
       "tags": [
@@ -16457,6 +16471,13 @@
       ],
       "archived": false
     },
+    "tools/brief_j_port_b1_proxy.py": {
+      "description": "Brief J port-side web with the ESC bays X-mirrored per Brief B (B1).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_k_buffer_fig.py": {
       "description": "brief_k_buffer_fig.py -- Brief K figure: grounding the servo-cover-to-ESC-A standoff.",
       "tags": [
@@ -18174,6 +18195,8 @@
       "docs/figures/brief_j/drive_J1a.json",
       "docs/figures/brief_j/drive_J2.json",
       "docs/figures/brief_j/measure_J1a.json",
+      "docs/figures/brief_j/measure_J1a_port.json",
+      "docs/figures/brief_j/measure_J1a_port_b1proxy.json",
       "docs/figures/brief_j/measure_J2.json",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
@@ -22168,6 +22191,7 @@
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
+      "tools/brief_j_port_b1_proxy.py",
       "tools/brief_k_buffer_fig.py",
       "tools/brief_od17_breach_fig.py",
       "tools/build_head_shell.py",
