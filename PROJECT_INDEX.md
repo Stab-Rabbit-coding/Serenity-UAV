@@ -3451,7 +3451,7 @@ nacelle_mass_cg_64.py — nacelle_mass_cg_64.py — rotating-assembly mass, CG a
 nacelle_tilt_dynamics.py — nacelle_tilt_dynamics.py — tilt-axis inertia, gyroscopic moment and drive / [build-tooling, propulsion]
 node_thermal_forced_air.py — node_thermal_forced_air.py -- forced-air thermal budget for every CN/FC [build-tooling]
 nonfo_simon_fit.py — nonfo_simon_fit.py -- S34 gates for the NoNFO-Pilot-PB2 stern stack at Simon's med bay. [build-tooling]
-nozzle64_f1_drive.py — Python script [build-tooling]
+nozzle64_f1_drive.py — nozzle64_f1_drive.py -- F1 nozzle drive: CM07, horn, link, bellcrank, push rod, ring ear. [build-tooling]
 nozzle64_f1b_search.py — nozzle64_f1b_search.py -- re-solve the F1-B nozzle drive with the CM07 lugs in the case model. [build-tooling]
 nozzle64_flap_loads.py — nozzle64_flap_loads.py -- exhaust gas load on the 64 mm iris nozzle flaps, carried to the servo. [build-tooling]
 nozzle64_hinge_root_brief.py — Python script [build-tooling]

@@ -413,7 +413,7 @@ def esc_field():
 _ESC_FIELD = None
 
 
-def esc_webs(k: dict[str, Any], d: dict[str, float], oml) -> dict[str, float]:
+def esc_webs(k: dict[str, Any], d: dict[str, float], oml) -> dict[str, float | None]:
     """Smallest web (mm) from each servo group to the ESC bay cut, inside the OML, conservative."""
     fld = esc_field()
     out = {}
@@ -435,7 +435,7 @@ def esc_webs(k: dict[str, Any], d: dict[str, float], oml) -> dict[str, float]:
 PILOT_D, PILOT_L = 1.6, 4.0
 # Which lug holes get a pedestal, (forward, aft): NSV_PEDESTALS.  J1a (1, 1); J2 (1, 0)
 # (--pedestals).
-PEDESTALS = (1, 1)
+PEDESTALS: tuple[int, ...] = (1, 1)
 BOSS_D, BOSS_L = PILOT_D + 2 * 2.0, PILOT_L + 2.0
 
 

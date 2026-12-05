@@ -81,7 +81,8 @@ class MeshField:
     def __init__(self, mesh: trimesh.Trimesh, box=None, max_edge: float = MAX_EDGE):
         parts = [c for c in trimesh.graph.split(mesh, only_watertight=False)
                  if abs(c.volume) > 1e-3]
-        m = trimesh.util.concatenate(parts) if parts else mesh
+        m: trimesh.Trimesh = (trimesh.util.concatenate(parts)  # type: ignore[assignment]
+                              if parts else mesh)
         self.whole = m if m.is_watertight else None  # before the crop: signs far points
         if box is not None:
             lo, hi = np.asarray(box[0], float), np.asarray(box[1], float)

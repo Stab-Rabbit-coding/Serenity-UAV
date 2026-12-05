@@ -50,6 +50,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import trimesh
@@ -233,7 +234,8 @@ def main(argv=None) -> int:
         a.json.write_text(json.dumps(res, indent=1))
     if a.fig:
         figure(s, best, a.tag, a.fig)
-    np.savez(work / "scan.npz", **{k: v for k, v in s.items() if isinstance(v, np.ndarray)})
+    arrays: dict[str, Any] = {k: v for k, v in s.items() if isinstance(v, np.ndarray)}
+    np.savez(work / "scan.npz", **arrays)
     return 0
 
 
