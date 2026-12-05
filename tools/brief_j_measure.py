@@ -16,7 +16,7 @@ and reports
   * loose bodies (anything not connected to the main pod) and whether the main body is watertight.
 
 Usage:  /usr/bin/python3 tools/brief_j_measure.py PARAMS.scad --pedestals 1,1 --tag J1a
-            [--scratch DIR] [--json OUT.json]
+            [--scratch DIR] [--json OUT.json] [--side -1]
 
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner direction.
 AI note: Tool by Claude (Claude Opus 5.5, Anthropic), 2026-11-29, per AGENTS.md sec. 3.
@@ -43,6 +43,13 @@ RHO = 1.08e-3  # g/mm3, SLS PA CF
 WEB_REQUIRED = 2.0 + 2 * 0.3  # mm
 RENDER = ["-D", "SWIRL_DIR=1", "-D", "PYLON_SIDE=1", "-D", "NACELLE_SIDE=1",
           "-D", 'P64_NOZ_LAYOUT="F1"']
+
+
+def set_side(side: int) -> None:
+    """Render the starboard (+1) or port (-1) pod.  ESC A's skin rebate picks a different measured
+    skin grid on each side, so the port web is measured, not assumed to mirror (Brief J cycle 3)."""
+    for k in ("SWIRL_DIR", "PYLON_SIDE", "NACELLE_SIDE"):  # pod header: port is -1 for all three
+        RENDER[RENDER.index(next(x for x in RENDER if x.startswith(k)))] = f"{k}={side}"
 
 
 def _scad(work: Path, name: str, body: str) -> Path:
@@ -118,10 +125,13 @@ def main(argv=None) -> int:
     ap.add_argument("--tag", default="")
     ap.add_argument("--scratch", type=Path)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--side", type=int, choices=(1, -1), default=1,
+                    help="+1 starboard (default), -1 port")
     a = ap.parse_args(argv)
+    set_side(a.side)
     work = a.scratch or Path(tempfile.mkdtemp(prefix="brief_j_"))
     work.mkdir(parents=True, exist_ok=True)
-    r = {"tag": a.tag, "params": str(a.params), **measure(a.params.resolve(), a.pedestals, work)}
+    r = {"tag": a.tag, "params": str(a.params), "side": a.side, **measure(a.params.resolve(), a.pedestals, work)}
     print(json.dumps(r, indent=1))
     if a.json:
         a.json.write_text(json.dumps(r, indent=1))
