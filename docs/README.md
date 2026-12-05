@@ -5,7 +5,7 @@
 **Current design revision:** Rev U (2026-11-03, see `WBS.md` §6.5 for the changelog)  
 **Last updated:** 2026-11-03
 
-> **Rev U baseline:** 24-inch CF-PETG hull, 8-node cooperative avionics (Pilot + TACCO on every
+> **Rev U baseline:** 24-inch two-part SLS PA CF hull (CF-PETG for prototypes), 8-node cooperative avionics (Pilot + TACCO on every
 > PB2-I), fixed CF wing spar (Rev S1g) with a worm-driven tilt actuator, 64 mm tandem EDF nacelles
 > (QX-Motor QF2822; the 50 mm Rev S4c nacelle is archived), servo-driven variable nozzles, a cargo bay with
 > SPT5425LV/LibreServo winch, and a standalone Commo node (Rev T, approved 2026-09-29). The
@@ -25,7 +25,7 @@
   rolled up from the live WBS federation
 - **[PHASED_BUILD_GUIDE.md](./PHASED_BUILD_GUIDE.md)** — Rev S phases 0–10 assembly steps (not yet
   updated for Rev T geometry; tracked in `WBS.md` §1.5)
-- **[REVN_BUILD_GUIDE_24IN.md](./REVN_BUILD_GUIDE_24IN.md)** — Phase 1–4 guidance for the 24-inch
+- **[REVN_BUILD_GUIDE_24IN.md](../graphical-build-guide/REVN_BUILD_GUIDE_24IN.md)** — Phase 1–4 guidance for the 24-inch
   hull structure
 - **[DOC_TEMPLATES.md](./DOC_TEMPLATES.md)** — required content templates for specifications,
   analyses, and compliance records
@@ -55,7 +55,8 @@
   **[CARGO_WINCH_SPECIFICATION.md](./CARGO_WINCH_SPECIFICATION.md)**,
   **[CARGO_DOOR_LATCH_SPEC.md](./CARGO_DOOR_LATCH_SPEC.md)**,
   **[CARGO_DOOR_GATEWAY_SPEC.md](./CARGO_DOOR_GATEWAY_SPEC.md)** — cargo bay layout, winch, door
-  latch, and door gateway
+  latch (historical, retired 2026-11-16), and the gateway (§9 GW-RCS current; door sections
+  historical)
 - **[BATTERY_MOUNT.md](./BATTERY_MOUNT.md)**, **[POWER_DISTRIBUTION.md](./POWER_DISTRIBUTION.md)**,
   **[electrical_fault_margins.md](./electrical_fault_margins.md)** — battery mount, power
   distribution, and fault margins

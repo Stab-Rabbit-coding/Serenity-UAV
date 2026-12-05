@@ -4,7 +4,7 @@
 See `docs/attribution_and_licensing.md`.  
 **Current design revision (project-wide):** Rev U (2026-11-03, see `docs/WBS.md` §6.5 for
 changelog).  
-**Last updated:** 2026-11-03
+**Last updated:** 2026-12-05 (airframe text reconciled, issue #318)
 
 > Bill of Materials, component specifications, and system-level design parameters for
 > Serenity UAV in JSON and CSV formats. **`bom_revU.json` / `bom_revU.csv` (2026-11-03) are the
@@ -28,6 +28,7 @@ changelog).
   - **64 mm nacelle:** its rows are in the Rev U BOM and the 50 mm rows are retired at Qty 0. Open:
     the ESC current rating and part (`OSESC-NAC`, WBS NAC-64-ESC-80A), the unpublished ESC bay covers
     (`PRINT-NAC64-ESC-COVER`, no mesh), prices for the purchased parts, and the stale published pod STLs.
+  - **RCS valve count:** `SERVO-RCS-VALVE` notes now state three (one per RCS jet, owner 2026-11-18, `tools/rcs_jets.py`); Qty remains 0 until the G1 valve concept fixes the part and TEDF-14 enters it in the ledger at 3.
   - **AUW and T/W:** the 3,911 g figure and the 1.14 hover T/W are provisional pending the
     bottom-up AUW ledger recompute (`docs/WBS.md` §0.10.1).
 - **Known data defect:** a few rows in the JSON files have parse-shifted `Category` values
@@ -80,8 +81,8 @@ changelog).
 
 ### Airframe (Printed, Machined, Procured)
 
-- **Fuselage shells** (head, cargo bay, middle, rear sections)
-- **Wings & nacelle structures** (printed CF-PETG + carbon-fiber skin)
+- **Fuselage hull** (two SLS DuraForm PA CF prints: one-piece head+cargo and one-piece middle+rear, one internal splice collar; the head, cargo, middle, and rear names are design regions, frame R2)
+- **Wings & nacelle structures** (SLS DuraForm PA CF flight parts, FDM CF-PETG for prototypes, + carbon-fiber spar and skin)
 - **Access panels & hatches** (lids, latches, removable covers)
 - **Internals** (cable clips, bosses, tray frames, battery bay)
 - **Landing gear** (4130 steel wire, epoxy-bonded; printed mounting brackets)
@@ -108,17 +109,18 @@ changelog).
 - **Servos:**
   - Nacelle tilt: **superseded** by the 2× Pololu 20D 25:1 worm drive with pin brake (Rev T5e, `GM-TILT-20D`); the SPT5425LV tilt servos are retired
   - 1× SPT5425LV + LibreServo v2 (winch motor, continuous rotation + encoder feedback, was STS3215)
-  - SG90 + OpenServoCore (door actuator, payload release)
+  - SG90 + OpenServoCore (payload release; the door-actuator role is retired, doors are fused shut since 2026-11-16)
+  - RCS valve servos: three jets (owner 2026-11-18, `tools/rcs_jets.py`); the BOM row `SERVO-RCS-VALVE` notes three at Qty 0 (see below)
 
 ### Cargo System
 
-- **Cargo shell** (printed CF-PETG, with clamshell door halves; the separate gondola shell was superseded 2026-09-15)
+- **Cargo bay** (the cargo region of the head+cargo SLS print: a sealed duct for the tail EDF with doors fused into the skin and one belly service hatch, since the 2026-11-16 design shift; the clamshell door halves and the separate gondola shell are retired)
 - **Winch mechanism:**
   - SPT5425LV + LibreServo v2 servo (continuous rotation, was STS3215)
   - Twin pedestal spool (magnetic brake ratchet)
   - Dyneema line (2 mm, 3 m length, 100 lb break strength)
   - Auto-latch and payload release solenoid
-- **Door actuator:** SG90 servo, spring-assist open
+- **Door actuator:** retired 2026-11-16 (TEDF-10); the cargo is carried externally on a sling, with the winch fairlead under the tilt pivot
 
 ### Comms & Sensors
 
@@ -146,17 +148,17 @@ changelog).
 
 | Phase | Description | Key BOM Items | Qty Complete | Status |
 |-------|-------------|----------------|--------------|--------|
-| 0 | Print all parts | All fuselage/nacelle/wing STLs | ~66 STLs | Ready |
+| 0 | Print all parts | All fuselage/nacelle/wing STLs (two SLS hull prints) | ~66 STLs | Ready |
 | 1 | Hull structure | Keel, ring frames, access panels, standoffs | — | Design complete |
 | 2 | Nacelle assembly | EDFs, servo-driven nozzles | — | CAD complete (50 mm); 64 mm redesign in progress |
 | 3 | Tilt mechanism | Servo mounts, pivot rod, linkages | — | CAD complete |
 | 4 | Hull foam & close | Foam pour, panel lids | — | Ready |
 | 5 | Avionics (4 nodes, minimal) | Pilot/TACCO on Shepherd + Inara, ESCs | — | Pilot and TACCO placed, DRC 0; routing open |
 | 6 | Full 8-node architecture | All 8 nodes + Commo + Flight Engineer + Observer | — | Flight Engineer, Commo Rev T, and Observer PCBs open |
-| 7 | Cargo system | Cargo shell, winch, servo, solenoid | — | CAD in progress (`airframe/fuselage-mid/WBS.md`) |
+| 7 | Cargo system | Cargo duct, belly service hatch, winch, sling, release | — | CAD in progress (`airframe/fuselage-mid/WBS.md`) |
 | 8 | Finishing | Decals, documentation | — | Awaiting first flight |
 | 9–10 | Flight tuning & extended range | Gimbal tracking | — | Deferred |
-| 11+ | Aft EDF + RCS | 55 mm EDF, valve manifold, nozzle | — | Deferred |
+| 11+ (moved to Phase 5, 2026-11-16) | Tail EDF + RCS | QX 64 mm tail EDF, fixed tail nozzle, three RCS jets and valves | — | First build (TEDF items); the 55 mm EDF is retired |
 
 ## Revision History
 

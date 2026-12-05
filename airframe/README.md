@@ -4,17 +4,31 @@
 
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
 **Current design revision:** Rev U (2026-11-03, see `docs/WBS.md` §6.5 for changelog)
-**Last updated:** 2026-10-07
+**Last updated:** 2026-12-05 (documentation reconciliation, issue #318)
 
 > Structural design, 3D CAD, STL generation, and fabrication guidance for the Serenity UAV
-> airframe: 24-inch CF-PETG printed fuselage, carbon-fiber wings with tilt-drive nacelles, and
-> integrated landing gear.
+> airframe: a 24-inch two-part SLS DuraForm PA CF (33% carbon-fibre-filled PA12) fuselage,
+> carbon-fiber wings with tilt-drive nacelles, and integrated landing gear. This describes the
+> adopted design (Rev U); hardware status is tracked in the WBS files, not here. Material and
+> process rules: root `AGENTS.md` §7 and `docs/MATSPEC_SLS_PA_CF.md`.
 
-## Current Status (2026-10-07)
+## Current Status (design intent; updated 2026-12-05)
 
-- **Hull:** all four fuselage SCAD shells are at the Rev S baseline and carry into Rev T
-  unchanged. The cargo-shell mesh-validation defect (MESH-01) and several STL re-exports remain
-  open (`TODO.md`, `fuselage-mid/TODO.md`).
+- **Hull:** two primary SLS prints, a one-piece head+cargo section and a one-piece
+  middle+rear section, joined by one internal splice collar (root `AGENTS.md` §7). The four
+  named fuselage regions (head, cargo, middle, rear) remain the design vocabulary; they are no
+  longer four separate prints. Both published merged hulls are gzip tarballs under
+  `stls/fuselage/` and carry the frame R2 header marker. Open hull work (the Bay A hatch mass
+  basis, fit, sealing, and cooling gates) is tracked in `fuselage-mid/WBS.md` §1.1.1.4.0 and
+  root `WBS.md`.
+- **Tail EDF and cargo bay (design shift adopted 2026-11-16):** the tail EDF flies in the first
+  build and draws its air through the fuselage. The cargo bay is a sealed duct with the doors
+  fused shut and one belly service hatch; cargo rides externally on a sling and floor winch with
+  the fairlead under the tilt pivot (`docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`).
+  The earlier actuated clamshell doors, hinges, and latches are retired. Fit, sealing, thermal,
+  and qualification gates are open.
+- **RCS:** three jets, two upper (45° and 135°) and one ventral (270°, canted 25° aft)
+  (owner decision 2026-11-18; `tools/rcs_jets.py`). Earlier four-jet figures are history.
 - **TACCO envelope (2026-10-06):** the TACCO board grew to 60 × 35 mm, so the airframe
   stations were re-proved: nose Faraday tray 65 mm, cargo chin pouches 63 mm with a 1.5 mm
   static gap (`tools/cargo_layout_fit.py` Rev T5g), Simon's CN4 slot 63 mm
@@ -22,10 +36,10 @@
   `simon_node_saddle`, `void_former_cargo_node_bay`, `head_shell24`) still need re-export
   (item TACCO-60); `tools/check_tacco_envelope_sync.py` reports them as pending.
 - **Nacelles:** the 64 mm tandem-EDF nacelle (NAC-64-SERVO-01) is the Rev U nacelle; the 50 mm
-  geometry (Rev S4c/S4d) is archived in `archives/rev-T-frozen.tar.gz`. It is the active design: a servo-driven variable nozzle was designed and
-  fit-closed 2026-10-04, and a uniform ×1.06 enlargement through a single source was wired
-  2026-10-05. Pivot, CFD, mass/CG, and bench gates are open, so the 50 mm figures below stay the
-  baseline until the 64 mm thrust, power, and mass verification passes.
+  geometry (Rev S4c/S4d) is archived in `archives/rev-T-frozen.tar.gz`. A servo-driven variable
+  nozzle was designed and fit-closed 2026-10-04, and a uniform ×1.06 enlargement through a
+  single source was wired 2026-10-05. Pivot, CFD, mass/CG, and bench gates are open; current
+  masses are in `current-specification/auw_ledger.json`.
 - **Nozzle drive:** one sub-micro servo per nacelle (owner decision 2026-09-28) replaced the
   passive gear and linkage drives (`docs/NOZZLE_DRIVE_TRADE.md`).
 - **Tilt drive:** Pololu 20D 25:1 motor with a six-start worm and a pin brake (Rev T5e,
@@ -37,15 +51,17 @@
 
 ## Design Philosophy
 
-- **Printed structure:** All fuselage and nacelle shells (except landing-gear wire) are 3D-printed
-  CF-PETG (carbon-filled polyethylene terephthalate) with 0.15 mm layer height, ≥4 perimeters,
-  and ≥40% infill for load-bearing parts
+- **Printed structure:** Flight-article fuselage and nacelle shells (except landing-gear wire)
+  are SLS DuraForm PA CF (33% carbon-fibre-filled PA12), with PA11 at impact points, per
+  `docs/MATSPEC_SLS_PA_CF.md`. FDM CF-PETG (0.15 mm layers, ≥4 perimeters, ≥40% infill for
+  load-bearing parts) remains the specification for prototype prints and parts not yet moved to SLS
 - **Integrated provisions:** Cable runs, cooling ducting, battery bay, avionics racks, and
   mounting bosses are designed into the shell geometry; separate fastening is minimal
 - **Watertight hull:** Outer shell hollow to 2.0 mm; interior foam-filled with 2 lb/ft³
   low-density polyurethane for buoyancy, flotation, and EMI shielding
-- **Modular sections:** Four fuselage sections (head, cargo bay, middle neck/horseshoe ring,
-  rear) plus wings and tilting nacelles allow field disassembly for transport and maintenance
+- **Modular sections:** Four named fuselage regions (head, cargo bay, middle neck/horseshoe
+  ring, rear) built as two SLS prints, plus wings and tilting nacelles, allow field
+  disassembly for transport and maintenance
 
 ### Section roles (moved from `airframe/AGENTS.md` "Geometry Reference Points", 2026-11-17)
 
@@ -55,32 +71,40 @@
 - **Rear** — aftmost; houses engine room, dorsal pod, and two landing skids extending aft
 - **Wings** attach to the cargo section lateral walls; **nacelles** are at the pylon tips, outboard of the wings, stored in forward-flight attitude, and tilt to vertical thrust in hover
 
-## Coordinate Standard (Rev R1)
+## Coordinate Standard (frame R2)
 
-All design artifacts (SCAD, STL, Blender/FreeCAD scripts) use the **hull frame** coordinate
-system:
+All design artifacts (SCAD, STL, Blender/FreeCAD scripts) use the **aircraft datum, frame R2**
+(`airframe/AGENTS.md` "Aircraft Datum"; WBS DATUM-R2):
 
-- **X-axis:** +port (lateral)
-- **Y-axis:** +aft (longitudinal); the nose tip is at Y ≈ −305.6 mm
-- **Z-axis:** +dorsal (vertical)
-- **Origin:** the `SerenityAssembly.FCStd` world origin
+- **X-axis:** +port (lateral); X = 0 is the centreline
+- **Y-axis:** +aft (longitudinal); Y = 0 at the nose tip
+- **Z-axis:** +dorsal (vertical); Z = 0 on the static ground plane (3.0 in landing gear)
+- Frame R2 = frame R1 + (169.85, 305.70, 80.00) mm. A file is in frame R2 only if its STL header
+  carries `SerenityUAV AIRCRAFT-FRAME R2` or its code imports `tools/hull_datums.py`. Numbers in
+  documents dated before 2026-10-19 are frame R1 (origin at the FreeCAD assembly world origin,
+  nose tip at Y ≈ −305.6 mm).
 
-All primary component STLs are **baked to hull frame** by `tools/bake_hull_frame.py` (header
-marker: `SerenityUAV HULL-FRAME R1`); component positions are embedded in the STL vertex data.
-See `HULL_FRAME_REFERENCE.md` for the validated component placement extents table.
+Primary component STLs are baked to the aircraft frame by `tools/bake_hull_frame.py` and import
+into FreeCAD with identity placement. See `HULL_FRAME_REFERENCE.md` for the bake workflow and
+the validated component extents.
 
 ## Structure Overview
 
 | Section | Role | Length | Key Features |
 |---------|------|--------|--------------|
 | **Head** | Nose cone + sensor mount | ~90 mm | Bow sensor pod apertures; cockpit cap (GPS antenna access) |
-| **Cargo Bay** | Payload + winch + door actuation | ~150 mm | Clamshell doors; SPT5425LV/LibreServo v2 winch mount; DRV8833 H-bridge tray (the gondola shell was superseded 2026-09-15) |
+| **Cargo Bay** | Sealed tail-EDF air duct + external-cargo winch | ~150 mm | Doors fused into the skin, one belly service hatch, louvred forward ramp intake; SPT5425LV/LibreServo v2 winch on the floor, fairlead under the tilt pivot (the clamshell doors and the gondola shell are retired) |
 | **Middle / Neck** | Avionics + power + fuel (battery) | ~230 mm | Horseshoe ring frame; Flight Engineer PDB mount; battery bay; 4× avionics bays (A–D); foam fill; keel rod |
-| **Rear** | Tail cone + tail boom | ~140 mm | Optional former Phase 11 aft-EDF intake; twin rear-nozzle pods; landing-gear hard points |
+| **Rear** | Tail cone + tail EDF pusher shroud | ~140 mm | Tail EDF and fixed elliptical tail nozzle (first build); three RCS exhausts; landing-gear hard points |
 | **Wings** | Port + stbd lift surfaces | 486 mm span (19.1 in) | Fixed, bonded 20 mm CF spar (Rev T1); bonded root moment flanges; wing + spar clamps into the fuselage (releasable) |
 | **Nacelles** | Two tilting propulsion pods | ~200 mm each | 64 mm tandem EDF pair (QX-Motor QF2822-2300KV, 12-blade); servo-driven variable nozzle; trunnion on 2 × 6804ZZ, concentric with the fixed spar, driven by the cargo-bay worm drive |
 
-## Mass Budget (Phase 5–10, Nacelles Only)
+## Mass Budget (pre-shift, nacelles only — history)
+
+> **NOTE:** This table is the pre-2026-11-16 nacelles-only roll-up, kept as a dated record. Its
+> landing-gear row still quotes the retired 1.5 in leg, and its totals exclude the tail EDF, RCS,
+> and cargo-duct hardware now in the first build. The current mass, CG, and AUW are in
+> `current-specification/auw_ledger.json` (gated by `tools/auw_ledger.py --check`), not here.
 
 | Component | Mass (g) | Mass (oz) | Notes |
 |-----------|----------|-----------|-------|
@@ -101,7 +125,12 @@ Thrust: 9.84 lbf (4,464 g) nacelles-only; hover T/W ≈ 1.14 at 8.62 lbm (3,911 
 
 ## Printing Specifications
 
-**Material:** 20% CF-PETG (carbon-fiber-filled polyethylene terephthalate - 20% CF)  [REF-MAT-002]
+**Flight articles:** SLS DuraForm PA CF (33% carbon-fibre-filled PA12), service-bureau printed;
+PA11 at impact points; walls and process per `docs/MATSPEC_SLS_PA_CF.md` and
+`docs/SLS_MIN_WALL_THICKNESS.md` (root `AGENTS.md` §7). The FDM parameters below apply to
+prototype prints and parts not yet moved to SLS.
+
+**FDM material:** 20% CF-PETG (carbon-fiber-filled polyethylene terephthalate - 20% CF)  [REF-MAT-002]
 **Nozzle temperature:** 240–250°C  
 **Bed temperature:** 80–90°C  
 **Layer height:** 0.15 mm (all parts)  
@@ -120,7 +149,7 @@ Thrust: 9.84 lbf (4,464 g) nacelles-only; hover T/W ≈ 1.14 at 8.62 lbm (3,911 
 
 - Trim all support marks flush
 - Epoxy-bond all section mating faces (2-part structural epoxy, 2 h cure)
-- Fill voids with 2 lb/ft³ PU foam (inert, closed-cell, chemically neutral to CF-PETG)
+- Fill voids with 2 lb/ft³ PU foam (inert, closed-cell, chemically neutral to CF-PETG and PA CF)
 - Sand outer mold line to ±0.5 mm if detail requires it (e.g., nacelle body fairings)
 - Apply matte polyurethane clear coat (1–2 coats) for UV protection and dirt resistance
 
@@ -130,7 +159,7 @@ See `graphical-build-guide/` for detailed visual assembly steps (SVGs + photos):
 
 1. **Phase 0:** Print all parts; calibrate extrusion, pressure-advance, filament dry time
 2. **Phase 1:** Bond keel, ring frames, access panels; install standoffs and cable runs
-3. **Phase 2:** Assemble nacelles (EDFs, nozzle iris, gearing, hall encoder)
+3. **Phase 2:** Assemble nacelles (EDFs, servo-driven variable nozzle, trunnion bearings, tilt encoder)
 4. **Phase 3:** Install tilt mechanism (pivot rod, servo linkage, hard stops)
 5. **Phase 4:** Foam pour and close hull; install access panel lids
 
@@ -149,10 +178,11 @@ Phases 5–10 add avionics, comms, cargo, and flight testing.
 
 All generated STLs go to `stls/` subdirectories by section:
 
-- `stls/fuselage/` — head, cargo, middle, and rear shells; splice collars; access covers;
+- `stls/fuselage/` — the two merged hull prints (head+cargo, middle+rear, each a gzip tarball),
+  the per-region repaired shells they derive from; splice collars; access covers;
   wing-root flanges; battery tray; belly panel; bow sensor faceplate
-- `stls/fuselage/cargo/` — cargo doors, hinges, latches, winch parts, FPV bezel, chin node shelf,
-  tilt-actuator parts
+- `stls/fuselage/cargo/` — winch parts, FPV bezel, chin node shelf, tilt-actuator parts (the
+  retired clamshell door, hinge, and latch STLs are history, not the flight configuration)
 - `stls/fuselage/landing-gear/` — landing-gear parts
 - `stls/nacelles/` — 64 mm nacelle pods, trunnions, stage-2 cartridges, and the canonical engine
   shell meshes (`eng_*_shell24_50mm_repaired.stl`, the canon reference the 64 mm pod is scaled from;

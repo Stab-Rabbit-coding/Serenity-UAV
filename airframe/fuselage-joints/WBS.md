@@ -291,7 +291,7 @@ and baked to hull frame.  SCAD fuselage shell files are secondary references onl
             authoritative boss X exists yet to check X-overlap against the block's X range.
             Recommend: finalize LG-10 boss X clear of block X ranges above, and hold the
             leg row at Y≤95 mm (≥14 mm clear of block face) rather than Y≈100.
-        - [ ] Door latching: the aperture is a clean opening (no seating rabbet); the
+        - [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the skin and the belly service hatch replaces them, plan 002 KD5 and R12; the door STLs are history) Door latching: the aperture is a clean opening (no seating rabbet); the
             deferred latch-catch lips + `cargo_cradle_autolatch` hooks provide closure.
 - [ ] **Middle section inner neck — Phase 5-10 print guidance** — the Blender middle mesh includes
     the inner neck (closed tube) and the outer horseshoe ring as one piece.  Confirm in slicer that

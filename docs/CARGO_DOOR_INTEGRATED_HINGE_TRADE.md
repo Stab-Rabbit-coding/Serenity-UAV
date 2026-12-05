@@ -1,5 +1,7 @@
 # Cargo Doors — Integrated (Print-in-Place) Hinge vs Separate Doors, SLS
 
+> **HISTORICAL — superseded 2026-11-16 (2026-12-05 reconciliation, issue #318).** The doors are fused into the skin, so the hinge question this trade answered no longer arises. Kept as a dated trade record. Governing decision: `airframe/fuselage-mid/WBS.md` §1.1.1.4.0 and `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md` (KD5, R12).
+
 **License:** CC BY-SA 4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
 **Date:** 2026-11-01
 **Author:** Steve Griffing, PE(CSE) (Stab-Rabbit-coding). Trade study by

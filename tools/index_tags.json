@@ -11486,6 +11486,13 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-12-05-I318-airframe-docs-reconciliation.md": {
+      "description": "What changed",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -12657,6 +12664,14 @@
       "tags": [
         "documentation",
         "security"
+      ],
+      "archived": false
+    },
+    "docs/plans/2026-12-04-1553-airframe-docs-sync-plan.md": {
+      "description": "Airframe Documentation Reconciliation",
+      "tags": [
+        "comms-protocol",
+        "documentation"
       ],
       "archived": false
     },
@@ -14655,6 +14670,13 @@
     },
     "docs/solutions/workflow-issues/read-the-decision-record-before-verifying-first-pass-geometry.md": {
       "description": "A source file's \"first-pass / VERIFY\" comment may be stale \u2014 read the decision record first",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/workflow-issues/superseded-design-count-survives-in-dated-plan-bodies.md": {
+      "description": "What happened",
       "tags": [
         "documentation"
       ],
@@ -18130,6 +18152,7 @@
       "docs/handoffs/2026-11-02-nacelle-exterior-canon.md",
       "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md",
       "docs/handoffs/2026-11-28-S4.5-x3-and-s5-start.md",
+      "docs/handoffs/2026-12-05-I318-airframe-docs-reconciliation.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -18287,6 +18310,7 @@
       "docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md",
       "docs/plans/2026-11-16-001-feat-nozzle-servo-selection-osc-integration-plan.md",
       "docs/plans/2026-11-19-001-feat-flight-engineer-split-relayout-plan.md",
+      "docs/plans/2026-12-04-1553-airframe-docs-sync-plan.md",
       "docs/plans/feedback-sweep-plan.md",
       "docs/references/108090023_STS3215-C001_Datasheet.pdf",
       "docs/references/AC_43.13-1B_w-chg1.pdf",
@@ -18533,6 +18557,7 @@
       "docs/solutions/workflow-issues/derived-target-assumes-unbuilt-work.md",
       "docs/solutions/workflow-issues/generate-open-item-views-never-hand-patch-them.md",
       "docs/solutions/workflow-issues/read-the-decision-record-before-verifying-first-pass-geometry.md",
+      "docs/solutions/workflow-issues/superseded-design-count-survives-in-dated-plan-bodies.md",
       "docs/structural_analysis.md",
       "gcs/AGENTS.md",
       "gcs/README.md",
@@ -20392,6 +20417,7 @@
       "docs/WIFI_MODULE_OD20_BRIEF.md",
       "docs/brainstorms/2026-09-29-commo-49mhz-single-chip-search.md",
       "docs/plans/2026-09-29-002-feat-commo-revt-49mhz-iq-radio-plan.md",
+      "docs/plans/2026-12-04-1553-airframe-docs-sync-plan.md",
       "gcs/skipper/software/config/mavlink_router.conf",
       "gcs/skipper/software/install/install_mavlink_router.sh"
     ],
