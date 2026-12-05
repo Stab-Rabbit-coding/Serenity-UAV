@@ -110,6 +110,7 @@ annotation (P3-4). Open:
 ### Doc review (step 1)
 
 Fixed:
+
 - the padded-case figure (65.6 °C at k 0.45 is **over** the 65 °C rating);
 - the unpadded range (108–128 °C);
 - the wall-thickness mechanism;
@@ -120,11 +121,37 @@ Fixed:
 - Brief J's 10 mm text marked superseded.
 
 Open:
+
 - **Brief J's checks table, bottom line and figure** still use the 10 mm buffer and the 2.0 mm gate.
   Re-issue Brief J under K1 after the cover work: J2's side wall is 2.25 mm against 2.6 mm (fails).
 - **Brief J's drive gates** were not re-run at `CLR` 0.6.
 - **Brief K's trigger** cites the J cycle-2 review, but J still says "cycle 2 pending". Record the
   cycle-2 outcome in J.
+
+### Plan review (step 1, updated skill)
+
+Added only dated status notes to the plan: S4 waits on Brief J; the S5 thermal heat path. The
+plan is owner-approved, so these **owner-approval** items are carried, with the reviewer's suggested
+text in this sprint's transcript:
+
+- **F1 (P1).** The S5 scope bullet predates F1-B. Add the `P64_NOZ_LAYOUT` flip, the cover tongue
+  and floor-anchored bosses, Brief J's re-issue, the shroud, the cam and flaps,
+  `P64_Z_NOZ_F0`, NAC-64-SERVO-THERMAL, and the pivot and re-bake. "Flush cover" contradicts the
+  owner's tongue decision.
+- **F2 (P1).** The S5 exit cannot prove completion; S5 could close with F0 still the default.
+  Proposed exit:
+  - F1 is the default;
+  - the drive tool passes at `CLR` 0.6 mm;
+  - `web_pass` on both sides (every web ≥ 0.10 in / 2.6 mm);
+  - 0 interference over the full stroke and tilt;
+  - no COVERAGE GAP;
+  - pivot residual ≤ 0.04 in (1.0 mm), and pods re-baked watertight;
+  - the thermal item closed, or carried as ESTIMATE.
+- **F3 (P2).** Track the keep-out fix (code review P1-2 / P2-1) and the missing tests in the plan.
+- **F4 (P2).** Make the cover screw bosses a work item.
+- **F5 (P2).** The S5 "(U4)" tag points at the wrong unit of the 2026-11-16 sub-plan.
+- **F7 (P3).** Add an S4.5 heading with its scope and exit.
+- **F9 (P3).** Re-estimate S5 (1 / 2 / 3 is stale) and the totals.
 
 ### Carried
 
