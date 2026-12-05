@@ -147,7 +147,7 @@ module offset_skin_inner() {
     scale([k, k, 1]) nsv_outer();
 }
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
-// Third screw re-sited 289.5/155 -> 251/156 (2026-11-29): the old site was half in the bellcrank
+// Third screw re-sited 289.5/155 -> 251/156 (2026-11-29), then to 253/156 with the az 251.5 edge: the old site was half in the bellcrank
 // well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
 NSV_F1_COVER_SCREWS = [[253.5, 118.0], [289.5, 118.0], [253.0, 156.0]];   // moved in with the edge
 NSV_COVER_SCREWS = NSV_F1 ? NSV_F1_COVER_SCREWS

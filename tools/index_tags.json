@@ -11500,6 +11500,13 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md": {
+      "description": "What changed",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -14665,6 +14672,14 @@
       "description": "A derived target silently assumed work from a later sprint",
       "tags": [
         "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/workflow-issues/design-reserve-hardened-into-requirement.md": {
+      "description": "A reserve for unfinished design hardened into a requirement",
+      "tags": [
+        "documentation",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -18175,6 +18190,7 @@
       "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md",
       "docs/handoffs/2026-11-28-S4.5-x3-and-s5-start.md",
       "docs/handoffs/2026-12-05-I318-airframe-docs-reconciliation.md",
+      "docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -18577,6 +18593,7 @@
       "docs/solutions/runtime-errors/pcbnew-flip-segfault-before-board-add.md",
       "docs/solutions/workflow-issues/a-recorded-route-or-clearance-goes-stale-when-its-part-changes.md",
       "docs/solutions/workflow-issues/derived-target-assumes-unbuilt-work.md",
+      "docs/solutions/workflow-issues/design-reserve-hardened-into-requirement.md",
       "docs/solutions/workflow-issues/generate-open-item-views-never-hand-patch-them.md",
       "docs/solutions/workflow-issues/read-the-decision-record-before-verifying-first-pass-geometry.md",
       "docs/solutions/workflow-issues/superseded-design-count-survives-in-dated-plan-bodies.md",
@@ -18678,6 +18695,7 @@
       "docs/plans/2026-10-26-003-feat-mass-diet-two-sortie-plan.md",
       "docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md",
       "docs/solutions/conventions/pb2-cape-datasheet-verified-footprints-and-courtyard-budget-before-layout.md",
+      "docs/solutions/workflow-issues/design-reserve-hardened-into-requirement.md",
       "gcs/skipper/firmware/pb2i/dts/k3-am6254-pocketbeagle2-skipper-cape-b2.dts",
       "graphical-build-guide/REVN_BUILD_GUIDE_24IN.md",
       "graphical-build-guide/flight-phases/WBS.md",

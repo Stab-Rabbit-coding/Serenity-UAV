@@ -2341,7 +2341,13 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   variables, every drive gate as a penalty). Gates added to the drive tool: CM07
                   lugs in the case model, lugs >= 2 mm from the housing face, servo + chain in the
                   servo keep-out band (lower edge 244 -> 249 deg: measured, ESC A power bay's cover
-                  recess reaches az ~246.4 at r 43). Lug-forward limit 119.4 = ESC A logic bay end
+                  recess reaches az ~246.4 at r 43).
+                  **CORRECTED 2026-12-05:** the 10 mm owner buffer behind this lug limit (119.4 /
+                  121.35) was
+                  retired on 2026-11-30 (Brief K, standoff audit); the current limit is lug Z >= 116.6
+                  and every servo-to-ESC web >= 2.6 mm. This dated text is kept as the record; do not
+                  cite it as current.
+                  Lug-forward limit 119.4 = ESC A logic bay end
                   105.4 + owner 10 mm buffer + 4 mm cover lead (121.35 is infeasible; 119.4 keeps
                   the full buffer to the real bay). Issue #23 NOT affected. Result (seed 1): pivot
                   az 269.6 / Z 151.0 / r 39.0, arms 7.49 / 7.49, horn 7.03, servo az 280.6 shaft
@@ -2359,8 +2365,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   `tools/servo_thermal_standoff.py`: in its 0.6 mm air gaps the CM07 case runs 108-126 C
                   in a 40 C hover whatever the wall to ESC A's power bay (2 -> 3 mm changes < 2 K), so no
                   thermal standoff is reserved. Required instead: seat the case on the duct-cooled floor
-                  through a 0.5 mm thermal pad (58.6-65.6 C for PA CF k 0.45-1.2; still 74-85 C at
-                  k <= 0.25). Close by measuring PA CF through-plane k or a bench test at the hot-day
+                  through a 0.5 mm thermal pad (58.6-60.8 C for PA CF k 0.8-1.2; 65.6 C at k 0.45, just
+                  over the 65 C rating; 74-85 C at k <= 0.25). Close by measuring PA CF through-plane k or a bench test at the hot-day
                   case; bay air (issue #23), ambient and servo heat are ESTIMATE / ASSUMED.
             - [ ] BRIEF J (owner 2026-11-29: "full /decision-brief, it hits multiple disciplines") --
                   aft CM07 lug retention. IN PROGRESS. Facts so far:
@@ -2372,6 +2378,11 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   under the lug floats (135.6 mm3 loose body). A real boss is a PEDESTAL from the
                   pocket floor to the lug; `nozzle64_f1_drive.py` now gates it (in_bosses) and the
                   committed design FAILs it.
+                  **CORRECTED 2026-12-05:** the 10 mm owner buffer behind this lug limit (119.4 /
+                  121.35) was
+                  retired on 2026-11-30 (Brief K, standoff audit); the current limit is lug Z >= 116.6
+                  and every servo-to-ESC web >= 2.6 mm. This dated text is kept as the record; do not
+                  cite it as current.
                   (3) Pedestal search vs forward-lug limit: Z 119.4 (owner 10 mm buffer) not found;
                   118.4 (9 mm) margin 0.233; 117.4 (8 mm) 0.302; 116.4 (7 mm) 0.327.
                   (4) NEW FINDING: the 3 cover-screw M2 inserts render as sealed voids (bore r

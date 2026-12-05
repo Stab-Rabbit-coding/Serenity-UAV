@@ -116,10 +116,12 @@ def main(argv=None) -> int:
     q = ax[0, 2]
     q.axis("off")
     q.text(0, 0.95, "1 Statics and dynamics", fontsize=10, fontweight="bold", va="top")
-    q.text(0, 0.82, "The 2.0 mm web carries the skin between two cover openings.\n"
-           "Its load case is the skin's (Brief I statics: lip suction and\n"
-           "n = 10 inertia, combined 30 psi against 8,930 psi, margin ~130).\n"
-           "No new load path: the covers land on their own ledges.", fontsize=9, va="top")
+    q.text(0, 0.82, "The 2.0 mm land sits between two cover rebates over continuous\n"
+           "skin and carries no screw load (each cover lands on its own rebate).\n"
+           "Its failure modes are edge chipping and cover-edge bearing during\n"
+           "removal: not computed (no cited allowable).  2.0 mm is a\n"
+           "convention (AGENTS.md sec. 7), not a derived load requirement.",
+           fontsize=9, va="top")
 
     # 4 Mechanism: lug-to-opening clearance and servo removal
     r = ax[1, 0]
@@ -139,8 +141,9 @@ def main(argv=None) -> int:
         t.text(v, yy, " " + f2c(v), va="center", fontsize=9)
     t.set_xlim(0, 90)
     t.set_xlabel("C")
-    t.set_title("5 Thermal -- the power bay is BESIDE the servo (wall 2.25-3.04 mm),\n"
-                "not ahead of it: the axial buffer does not govern this", fontsize=9, loc="left")
+    t.set_title("5 Thermal -- channel AIR estimate, not a case temperature (ESTIMATE);\n"
+                "case model: tools/servo_thermal_standoff.py (standoff audit)", fontsize=9,
+                loc="left")
 
     # 6 Weight and balance / canonical shape
     u = ax[1, 2]

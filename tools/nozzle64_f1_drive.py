@@ -34,7 +34,8 @@ METHOD
     at 6.0 V, travel +/-60 deg (KST technical specification 2026-05, open-servo-core-secure
     hardware/CM07_Technical_Specifcation.pdf; not yet in REFERENCES.md, plan 2026-11-16-001 U2).
   * Envelope: every part inside the outer mould line (canonical shell + resized dorsal shroud, made
-    from nacelle_nozzle_servo_64mm.scad nsv_outer()) less the 1.6 mm cover and 1.0 mm, outside the
+    from nacelle_nozzle_servo_64mm.scad nsv_outer()) less the 1.6 mm cover and 0.6 mm (CLR,
+    2 x the SLS tolerance; was 1.0 until 2026-11-30), outside the
     36.4 mm pocket floor, forward of the nozzle housing face (only the rod enters the ear window).
 
 Usage:  /usr/bin/python3 tools/nozzle64_f1_drive.py [--json PATH] [--fig PATH]
@@ -90,6 +91,9 @@ T_CONT, T_STALL6 = 0.45 * 0.0980665, 1.80 * 0.0980665  # N.m
 SPRING, FS = 2.0, 1.5
 F1_FLAP_L = 46.6
 
+# NOTE (sprint close 2026-12-05): this DESIGN is the 2026-11-29 committed point (J0, lug Z 119.4).
+# The search default is now --lug-z-min 116.6 (Brief K); Brief J's J1a is in
+# docs/figures/brief_j/design_J1a.json.  DESIGN changes only on the owner's Brief J decision.
 # ── F1-B (re-solved 2026-11-29) ──────────────────────────────────────────────────────────────
 # Re-solved by tools/nozzle64_f1b_search.py --lug-z-min 119.4 --seed 1 --maxiter 800 (keep-out
 # lower edge 249 deg) (owner
