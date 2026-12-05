@@ -867,7 +867,8 @@ below uses the statics-and-dynamics and mechanical-engineering skills.
 > These checks inform engineering judgment; they do not replace it. Applying unreviewed results to
 > the aircraft can cause equipment damage or loss of the aircraft.
 
-**Status: DRAFT — UNDER REVIEW** (re-issue after adversarial review cycle 1; cycle 2 pending).
+**Status: DRAFT — UNDER REVIEW** (re-issued 2026-12-05 under Brief K option K1; adversarial review
+cycle 3 pending).
 
 **Question.** How is the aft end of the KST CM07 servo held in the F1-B nozzle drive?
 
@@ -879,18 +880,32 @@ clashes with the bellcrank's sweep (444 samples). Owner, 2026-11-29: "Give me a 
 /decision-brief for this. It hits multiple engineering disciplines", after checking the updated
 70 A ESC size.
 
+**Why re-issued (2026-12-05).** The first two issues measured against the owner's 10 mm buffer. Brief
+K and the standoff audit (2026-11-30) retired that buffer. Every servo-cut to ESC-cut web is now
+held to 0.102 in (2.6 mm): a 2.0 mm land plus 2 × 0.3 mm SLS tolerance (K1). Three other things
+changed:
+- The moving-part-to-cover clearance (`CLR`) is now 0.024 in (0.6 mm), down from 1.0 mm.
+- The drive tool's keep-out was an azimuth band. It is now a distance to the rendered ESC bay cut,
+  and it includes the pedestals (code review P1-2 / P2-1).
+- The servo cover now has a forward tongue (owner decision 2026-11-30).
+
+Every number below was re-run on the current pod.
+
 **If nothing is decided:** the S5 pocket, the cover and the F1 flip stay blocked, and the aft lug has
 no fixing.
 
 **Bounds in force.**
 - F1 and F1-B (owner 2026-11-22); G1 ESC bays (owner 2026-11-22).
-- ~~The owner's 0.39 in (10 mm) buffer from the servo cover to ESC A's logic bay~~ **Superseded
-  2026-11-30 by Brief K and the standoff audit:** forward lug Z ≥ 4.591 in (116.6 mm), and every
-  servo-to-ESC cut web ≥ 0.102 in (2.6 mm). The J text below still uses the 10 mm reading and is
-  re-issued after the cover-retention work.
+- Brief K K1 (owner direction 2026-11-30, standoff audit):
+  - forward lug at Z ≥ 4.591 in (116.6 mm);
+  - every servo-to-ESC cut web ≥ 0.102 in (2.6 mm).
 - Walls ≥ 0.079 in (2.0 mm) [`AGENTS.md` §7].
-- Every F1-B drive gate in `tools/nozzle64_f1_drive.py`. These now include the lugs, lug to housing,
-  the 249–298° keep-out band and a floor-anchored pedestal under each lug hole.
+- Servo cover: a forward tongue under a skin lip, with every screw aft or on the sides
+  (owner 2026-11-30).
+- Every F1-B drive gate in `tools/nozzle64_f1_drive.py`, at `CLR` 0.6 mm:
+  - the lugs, and lug to housing;
+  - the servo-to-ESC web, as a distance (`esc_webs`, `WEB_ESC` 2.6 mm);
+  - a floor-anchored pedestal under each fitted lug hole (`--pedestals`).
 
 **The 70 A ESC, checked first (owner request).** Open-Secure-ESC moved the phase runs to 16 AWG bus
 wire (owner choice, commit 6b85302; BW-1 later chose a 1.3 × 1 mm bar on the same land). The power
@@ -910,38 +925,34 @@ little logic moves onto the power board. The BW-1 bar's need was not re-run in t
 UNVERIFIED, expected close to the wire's. **Neither option below changes the bays, and issue #23
 stands.**
 
-**The buffer, restated (correction).** *Superseded 2026-11-30 by Brief K (lug Z ≥ 116.6; under K1
-J1a's forward land is 3.4 mm and J2's side wall fails 2.6 mm). Kept as the record of this review
-cycle.* The first draft held the forward lug at Z ≥ 4.70 in
-(119.4 mm), which counted the 0.16 in (4 mm) lug overhang twice. The "4 mm cover lead" in the
-keep-out *is* the overhang. Restated:
-- The cover opening starts 0.024 in (0.6 mm) ahead of the forward lug. The SCAD now places it there
-  instead of at a fixed Z 115.
-- The buffer runs from that edge to the end of ESC A's logic board, Z 4.15 in (105.4 mm).
-- So the lug must sit at Z ≥ 4.567 in (116.0 mm). The same station leaves a 0.079 in (2.0 mm) skin
-  web to ESC A's cover opening, which ends at Z 113.4.
-- Under that rule the first draft's J1a buffer is **11.4 mm, not 8 mm**. J1b (a shorter logic bay)
-  and a 10 mm-buffer re-solve are therefore unnecessary.
-
-**Options.** Each one is geometry: F1 pod renders, measured by `tools/brief_j_measure.py`
-(`docs/figures/brief_j/measure_*.json`).
+**Options.** Each one is measured on the F1 pod render:
+- walls: `tools/brief_j_measure.py`, output in `docs/figures/brief_j/measure_*.json`;
+- drive gates: `tools/nozzle64_f1_drive.py --json`, output in `docs/figures/brief_j/drive_*.json`.
 
 - **J1a — Re-solved drive, floor pedestals under both lugs.**
   - Solved with `tools/nozzle64_f1b_search.py --lug-z-min 117.4 --keepout-extra 2.5 --seed 2`
-    (`docs/figures/brief_j/design_J1a.json`).
+    (2026-11-29; `docs/figures/brief_j/design_J1a.json`).
   - Pivot az 270.1 / Z 150.6 / r 39.3; arms 7.89 / 7.88; horn 7.12; servo az 281.8; shaft Z 136.9;
     forward lug Z 117.4.
   - Both lug holes are Ø0.063 in (Ø1.6 mm) pilots for a thread-forming M2, 4 mm deep, in pedestals
     anchored to the pocket floor (`NSV_PEDESTALS [1,1]`).
 - **J2 — Committed drive (b55ce29c), forward pedestal only; a pad on the inside of the servo cover
   holds the aft end down** (`NSV_PEDESTALS [1,0]`). Forward lug Z 119.4.
+  - **As committed, J2 fails K1.** Its thinnest web is 0.088 in (2.23–2.25 mm) against 2.6 mm.
+  - That web is at the servo pocket itself (r 41.6, az 250.1, Z 134.7), not at the cover opening's
+    edge. So Brief K's suggested fix does not work: moving the opening edge about 0.5° leaves this
+    web unchanged.
+  - J2 passes only if the servo body moves at least 0.35 mm away from ESC A, about +0.5° of servo
+    azimuth at r 41.6. That changes the horn plane, so the chain must be re-solved. A re-solved J2 is
+    no longer "the committed drive", which was its main advantage.
 
 **Dropped, with the reason.**
 - **Short screw in a partial boss.** There is no pod material at the aft hole.
-- **Pedestals with the 10 mm buffer re-solved (lug Z ≥ 119.4).**
-  - The re-solve was marginal: dead centre at 20.0° and one pivot-hub sample.
-  - It is not needed now that J1a meets the buffer.
-- **Shorter ESC A logic bay (old J1b).** Not needed: J1a meets the buffer without it.
+- **Shorter ESC A logic bay (old J1b).** Not needed: J1a meets K1 without it.
+- **Trimming ESC A's power-bay cover rebate by about 0.4 mm to pass J2.**
+  - It reopens the G1 bays (owner decision 2026-11-22).
+  - It narrows ESC A's cover landing band below `ESC_LEDGE_W` 8.0 mm along the servo side.
+  - Not offered unless the owner wants to reopen G1.
 - **Printed hook or clip on the aft lug.** It needs pod material at the aft lug, which is exactly
   where the bellcrank sweeps under the committed drive. That is the J2 geometry.
 - **Adhesive or a strap.**
@@ -953,77 +964,101 @@ keep-out *is* the overhang. Restated:
 
 ![Brief J six checks](figures/brief_j_aft_lug.png)
 
-| Check | J1a | J2 |
+| Check | J1a | J2 (as committed) |
 |---|---|---|
-| **Statics and dynamics** (panel 1) | Free body in the lug plane: peak link force 2.19 lbf (9.74 N) at the horn plus the 6 V stall couple 1.56 lbf·in (0.177 N·m), both screws 0.96 in (24.5 mm) apart: worst screw **2.71 lbf (12.1 N)**. This is a scalar upper bound: it adds the link force and the couple as if parallel, and it pairs stall with the peak gas load (conservative). Inertia at n = 10 (ASSUMED): 7 g → 0.15 lbf (0.69 N). | One screw takes the link force plus the couple, with the aft end on the pocket wall: **3.89 lbf (17.3 N)**, ×1.43 (couple over the 24.5 mm hole spacing; a 22.5 mm lever to the body end gives 17.6 N). The cover pad and the cover's three screws carry the radial load. |
-| **Function** (panel 2) | Every F1-B gate passes: sweep 108.9° (≤ 115), worst joint 26.1° from dead centre (≥ 20), ear transmission 59.9° (≤ 60), continuous at closed 1.30 / open 2.32, 6 V stall 1.81. Mid-stroke continuous 0.45, as in every F1-B. | Committed design: 109.1°, 25.9°, 60.0°, 1.30 / 2.55, 1.78. |
-| **Structural integrity** (panel 3) | Wall from the servo cuts to ESC A's bay cuts **0.120 in (3.04 mm)**, at r 41.7 / az 251.4 / Z 134.5. Measured on the render, sampling only inside the outer mould line (≥ 2.0). Pedestals connected; no loose bodies; main body watertight. | **0.089 in (2.25 mm)** at r 41.8 / az 250.3 / Z 134.1 (≥ 2.0). Forward pedestal connected. |
+| **Statics and dynamics** (panel 1) | Free body in the lug plane: peak link force 2.19 lbf (9.74 N) at the horn, plus the 6 V stall couple 1.56 lbf·in (0.177 N·m); the two screws are 0.96 in (24.5 mm) apart. Worst screw: **2.71 lbf (12.1 N)**. This is a scalar upper bound: it adds the link force and the couple as if parallel, and it pairs stall with the peak gas load (conservative). Inertia at n = 10 (ASSUMED): 7 g → 0.15 lbf (0.69 N). | One screw takes the link force (2.27 lbf, 10.1 N) plus the couple, with the aft end on the pocket wall: **3.89 lbf (17.3 N)**, ×1.43. The cover pad and the cover's screws carry the radial load. |
+| **Function** (panel 2), drive tool at `CLR` 0.6 | **PASS**. Sweep 108.9° (≤ 115); worst joint 26.1° from dead centre (≥ 20); ear transmission 59.9° (≤ 60); continuous margin 1.30 at closed and 2.32 at open; 6 V stall 1.81. Mid-stroke continuous 0.45, as in every F1-B. | **FAIL**, on the web gate only. Sweep 109.1°; 25.9°; 60.0°; 1.30 / 2.55; 1.78. |
+| **Structural integrity** (panel 3) | Servo cuts to ESC A's bay cuts: **0.119 in (3.03 mm)** at r 41.5 / az 251.3 / Z 134.2, on the render (≥ 2.6, **passes K1**). The drive tool's distance gate agrees: 3.01 mm raw, +0.16 mm margin after subtracting its method error. Forward land 0.134 in (3.4 mm). Pedestals connected; no loose bodies; main body watertight. | **0.088 in (2.25 mm)** at r 41.6 / az 250.1 / Z 134.7 (**fails K1** by 0.35 mm). Forward land 5.4 mm. No loose bodies. |
 | | **Both:** each CM07 hole sits 0.08 in (2.0 mm) past the body end. With the 0.6 mm case clearance, an M2 heat-set insert (Ø3.2) would break 0.2 mm into the servo pocket. So the holes are Ø1.6 pilots for a thread-forming M2, leaving about 0.6 mm of wall to the pocket. **This is under the 2.0 mm insert rule at every lug hole in both options**: an engineering-review item. M2 thread-forming pull-out in SLS PA CF has no cited value; the loads are 2.7–3.9 lbf. | |
 | **Mechanism** (panel 4) | Pedestals clear every moving part at its clearance: 0 samples. | No aft pedestal. With the 0.024 in (0.6 mm) case clearance the body can turn atan(0.6 / 24.5) = **1.40°** about the forward screw. That moves the shaft 0.017 in (0.43 mm) sideways. Re-solving the chain with the link set at closed, the ring is **1.29° off at open** (5.4 % of the 23.75° stroke). The rod only pushes (`push_only`), so the servo should sit against one wall and the offset can be calibrated. The 1.29° applies only if vibration shifts it to the other wall. The 0.5° line in panel 4 is ASSUMED. |
-| **Weight and balance** (panel 5) | **+0.0006 lbm (+0.26 g)** per nacelle, measured. The pivot converges after S5 (owner). | +0.0002 lbm (+0.11 g). The forward pedestal adds 7 mm³ (the hole is in solid pod); the pad is 0.10 g, ESTIMATE. |
-| **Canonical shape / ESC fit** (panel 6) | OML unchanged. ESC A −5 mm² per face (bays unchanged). **Buffer 11.4 mm** (≥ 10). | OML unchanged. ESC A −5 mm². Buffer 13.4 mm. |
+| **Weight and balance** (panel 5) | **+0.0005 lbm (+0.24 g)** per nacelle, measured. The pivot converges after S5 (owner). | +0.0002 lbm (+0.10 g): the pad, ESTIMATE. The forward pedestal adds no measurable volume (its hole lands in solid pod). |
+| **Canonical shape / ESC fit** (panel 6) | OML unchanged. ESC A −5 mm² per face (bays unchanged). | Same. |
 
-**Fixed in the pod during this brief (both options).**
-- The shroud refilled the F1 pocket (`111e4f65`).
-- The servo cover opening now follows the lugs; at a fixed Z 115 it left a 1.6 mm skin web to ESC A's
-  logic-bay cover.
-- The cover's lower edge moved from az 250 to 251.5, with two cover screws moved in; the opening's
-  aft corner left a 1.7 mm web to ESC A's power-bay cover.
-- F0 renders identical throughout.
+**Shared by both options: the cover's screw bosses do not fit in the opening as drawn.**
+- **Done 2026-12-05 (F1 only):**
+  - The forward tongue and skin lip are built. The lip is kept inside the opening's footprint, so
+    the forward web is unchanged (WBS NAC-64-SERVO-COVER).
+  - The two forward cover screws were removed.
+- **The search.** `tools/servo_cover_bosses.py` scanned the render for floor-anchored M2 boss sites:
+  - a Ø0.28 in (Ø7.2 mm) boss round a Ø3.2 insert;
+  - insert to ESC A's cut ≥ 2.6 mm;
+  - screw centre ≥ 3.6 mm from each opening edge.
+- **Result, on both J1a and J2: no site inside the opening passes.** The best margins are −1.7 to
+  −2.3 mm.
+- **Where a boss does fit:**
+  - above the opening's upper edge, az ≈ 297–306°, Z ≈ 117–148;
+  - at the aft-upper corner, where the edge rule fails it.
+- **The lower side cannot take a screw.** Below az ≈ 251° an insert fails the web to ESC A's power
+  bay.
+- So the cover needs an owner decision that neither J option makes. It is listed under "If chosen"
+  and in the WBS, and the choice between J1a and J2 does not depend on it.
 
-**Bottom line (DRAFT).** Recommend **J1a**. It is the only option that screws both lugs into pod
-material, and it keeps the owner's 10 mm buffer (11.4 mm) with no ESC change. Its drive margins match
-or beat the committed design's, and its wall to ESC A is thicker (3.04 against 2.25 mm). J2 keeps the
-committed drive but holds the servo partly by its cover:
+**Bottom line (DRAFT).** Recommend **J1a**.
+- Under K1 it is the only option that passes as drawn: web 3.03 mm against 2.6, and every drive gate
+  passes at `CLR` 0.6.
+- It screws both lugs into pod material.
+- Its drive margins match the committed design's.
+
+J2 fails K1 at the servo pocket. Fixing that needs a drive re-solve, which removes J2's reason to
+exist ("keep the reviewed drive"). Even then, J2 holds the servo partly by its cover:
 - one screw carries 1.43× the load;
-- up to 1.29° of ring error at open if the servo shifts across its clearance.
+- the ring can be up to 1.29° off at open if the servo shifts across its clearance.
 
 **Still unverified.**
 - The M2 thread-forming pull-out and the 0.6 mm pilot wall at the lug holes (both options).
 - The J2 pad mass and the 0.5° acceptance line (ESTIMATE / ASSUMED).
 - The ESC bar need (BW-1).
-- The cover-screw inserts: they render as sealed voids (WBS fact 4), in both options and F0. Fix them
-  before any cover is relied on.
+- The cover retention: boss sites, and whether the lower edge can go unscrewed (above).
+- The aft cover screw (253 / 156) still renders as a sealed void (−42 mm³ cavity, WBS fact 4). Its
+  site is superseded by the boss decision.
 - The port side is not rendered (the drive mirrors).
+- J1a's ear transmission is 59.9°, at the 60° limit.
 
 **If chosen.**
 - **J1a:**
   - adopt `docs/figures/brief_j/design_J1a.json` as the `nozzle64_f1_drive.py` DESIGN;
   - regenerate `nozzle_servo_f1b_params.scad`;
   - keep `NSV_PEDESTALS [1,1]`;
-  - re-run `brief_j_measure.py`.
+  - re-run `brief_j_measure.py` and `servo_cover_bosses.py`.
 - **J2:**
+  - re-solve the drive with the servo at least 0.5° further from ESC A, and re-measure;
   - `NSV_PEDESTALS [1,0]`;
   - add the cover pad;
-  - fix the sealed cover-screw inserts first;
   - record the calibration offset against the nozzle schedule.
+- **Either:** the cover boss decision (see the shared finding above).
 
 **Adversarial review.**
 - **Cycle 1** (fresh-context reviewer, 2026-11-29): *stands with changes at best*.
   - **1** (would flip; the pedestal was sized for the rejected Ø3.2 insert): **fixed**. The gate
-    and SCAD now follow the Ø1.6 pilot, and the buffer was restated (above). J1a now meets the
-    buffer.
-  - **2** (fastener, mass and gate out of sync): **fixed**. Masses are re-measured with the pilot
+    and SCAD follow the Ø1.6 pilot.
+  - **2** (fastener, mass and gate out of sync): **fixed**. Masses were re-measured with the pilot
     pedestals.
   - **3** (walls not reproducible; r < 46 mask): **fixed**.
-    - `tools/brief_j_measure.py` now samples inside the OML.
-    - That exposed the two skin webs above, which are now fixed in the pod.
-    - The figure reads the measurements.
+    - `tools/brief_j_measure.py` samples inside the OML.
+    - That exposed two skin webs, which were fixed in the pod.
   - **4** (J2 under-steelmanned; ring estimate unmethoded): **fixed**. The ring error is computed
-    through the chain (1.29°, not the draft's 0.3°), and the push-only, calibratable-offset case is
-    stated. The sealed inserts are moved to "still unverified" for both options.
+    through the chain (1.29°).
   - **5** (missing hook, clip or adhesive option): **fixed**. Dropped, with reasons.
   - **6** (J1b cost text): option **dropped**.
   - **7** (screw loads): **fixed**. The bound and the lever are stated.
-  - **8** (gate and SCAD agree by construction): **open**. The SCAD pedestal is built from the
-    same envelope as the gate. The render shows connection, mass and the wall, but not an
-    independent clash check.
+  - **8** (gate and SCAD agree by construction): **partly fixed 2026-12-05.**
+    - The web gate is now an independent distance on the rendered ESC cut.
+    - It agrees with the render measurement: 3.01 against 3.03 mm.
+    - The pedestal clash check is still built from the same envelope as the SCAD.
   - **9** (units): **fixed** in the text. The figure keeps metric-only axis units.
+- **Cycle 2** (fresh-context reviewer, 2026-11-29/30): the recommendation turned on where the 10 mm
+  buffer was measured to. That became Brief K (K1 applied under the owner's standoff-audit direction
+  of 2026-11-30).
+  - Its cover-screw findings (J-M1 / J-M2) became Brief K's 3.6 mm screw-edge rule. They are now
+    the cover work above.
+  - Its lift-out note (about 2° spare at J2's opening edge) is moot: J2's governing web is at the
+    pocket.
+  - The cycle-2 text was not kept beyond what Brief K records.
 - **Strongest case against J1a.** It changes the whole drive late, on a search result. Its
   ear-transmission angle sits at the 60° limit (59.9°), and its holes depend on a thread-forming M2
-  in a 0.6 mm wall with no cited pull-out value. J2 keeps the drive that has already been reviewed;
-  its penalties are a calibratable offset and a heavier single screw.
-- **Cycle 2:** pending.
+  in a 0.6 mm wall with no cited pull-out value. Its web margin under K1 is 0.43 mm (3.03 against
+  2.6), which is about the size of the SLS tolerance stack it is meant to cover.
+- **Cycle 3:** pending (this re-issue).
 
 ## Brief K — The servo-cover-to-ESC-A standoff: what the 10 mm buffer was, and what replaces it (2026-11-30)
 
@@ -1293,3 +1328,4 @@ analytical, the ambient is ASSUMED, and k is not published.
 - 2026-11-30 — Brief K added (servo-cover-to-ESC-A standoff: origin of the 10 mm, grounded rule; K1/K2/K3), DRAFT under adversarial review. Brief J waits on it.
 - 2026-11-30 — Brief K revised after review cycle 1 (two-edge tolerance, every-web rule, convention stated, K4 added, thermal reconciled); for owner decision.
 - 2026-11-30 — Standoff audit (owner): 10 mm buffer removed (K1 stack), cover clearance 1.0 → 0.6 mm, measured web gate, thermal requirement estimated (heat path, not spacing).
+- 2026-12-05 — Brief J re-issued under Brief K K1 at `CLR` 0.6 with the distance web gate: J1a passes (web 3.03 mm), J2 as committed fails (2.25 mm, at the servo pocket; a fix needs a drive re-solve). Shared finding: the servo cover's screw bosses do not fit in the opening as drawn (owner decision). DRAFT; review cycle 3 pending.
