@@ -1,5 +1,7 @@
 # Cargo Clamshell Door — Cross-Link + Positive Mechanical Latch, Rev A (2026-09-21)
 
+> **HISTORICAL — superseded 2026-11-16 (2026-12-05 reconciliation, issue #318).** The cargo doors are fused into the skin and the belly service hatch replaces them, so no door latch or cross-link is built. The analysis is kept as the record of why a positive latch was required of the retired clamshell system; it is not a current specification. Not archived to a tarball because the retired door generators, the SCAD, and the BOM Qty 0 rows still cite this path. Governing decision: `airframe/fuselage-mid/WBS.md` §1.1.1.4.0 and `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md` (KD5, R12).
+
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 **AI note:** Drafted by Claude (model: Claude Sonnet 5, Anthropic) under the author's
 direction, 2026-09-21, per `AGENTS.md` §3 AI attribution. Uses the `statics-and-dynamics`

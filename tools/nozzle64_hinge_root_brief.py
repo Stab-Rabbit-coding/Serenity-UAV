@@ -310,7 +310,7 @@ def compute() -> dict[str, Any]:
         fl.min_gap(cm07, 30),
     )
     cart = trimesh.load_mesh(
-        REPO / "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd.stl", force="mesh"
+        REPO / "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl", force="mesh"
     )
     cart.apply_translation([0, 0, 103.7])
     cm = _man(cart)

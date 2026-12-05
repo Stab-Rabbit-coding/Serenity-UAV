@@ -1,4 +1,4 @@
-# Archive manifest (generated at the Rev U compaction, 2026-11-07)
+# Archive manifest (updated 2026-12-01; original Rev U compaction 2026-11-07)
 
 Every file that was under `archives/` is inside one of the tarballs below, at its original path
 relative to `archives/`. Unpack one with `tar -xzf archives/<name>.tar.gz -C archives`, or list it with
@@ -17,10 +17,32 @@ relative to `archives/`. Unpack one with `tar -xzf archives/<name>.tar.gz -C arc
 | `loose-files.tar.gz` | 25 | 0.3 | `e504c11156086508…` |
 | `loose-zips.tar.gz` | 9 | 35.4 | `fa5e13f55c97f4d4…` |
 | `rev-T-and-earlier.tar.gz` | 23 | 0.3 | `eef9f9fee51ffbe5…` |
+| `rev-U-g1-esc-covers-2026-12-01.tar.gz` | 4 | 0.5 | `83b2d6efed0623d267a13e39b0105b1abe4f4bd7f1d22ddd134d619f1f0dd49a` |
+| `rev-U-nozzle-print-meshes-2026-12-01.tar.gz` | 6 | 0.4 | `f5f796dff6ffe6506d7e955c68821e3cdc85fb718e2864a45cf5fbf970897894` |
 | `root-readme-deep-dive-2026-08-03.tar.gz` | 2 | 0.0 | `6c6ccefea6b3530d…` |
 | `serenity.tar.gz` | 19 | 0.2 | `795c3faa88ed10ce…` |
 | `stale-20260601.tar.gz` | 66 | 0.4 | `0d1ef7b2922c718d…` |
 | `stl.tar.gz` | 52 | 23.1 | `f3eae4dcd74b97dc…` |
+
+## rev-U-g1-esc-covers-2026-12-01.tar.gz
+
+SHA-256 `83b2d6efed0623d267a13e39b0105b1abe4f4bd7f1d22ddd134d619f1f0dd49a`
+
+- `rev-U-g1-esc-covers/airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a.stl`
+- `rev-U-g1-esc-covers/airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b.stl`
+- `rev-U-g1-esc-covers/airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a.stl`
+- `rev-U-g1-esc-covers/airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b.stl`
+
+## rev-U-nozzle-print-meshes-2026-12-01.tar.gz
+
+SHA-256 `f5f796dff6ffe6506d7e955c68821e3cdc85fb718e2864a45cf5fbf970897894`
+
+- `rev-U-nozzle-print-meshes/airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl`
+- `rev-U-nozzle-print-meshes/airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl`
+- `rev-U-nozzle-print-meshes/airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl`
+- `rev-U-nozzle-print-meshes/airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl`
+- `rev-U-nozzle-print-meshes/airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm.stl`
+- `rev-U-nozzle-print-meshes/airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl`
 
 ## 18in-scale-scad.tar.gz
 

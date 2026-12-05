@@ -100,7 +100,7 @@ Each phase build guide includes a **completion checklist** that shall be verifie
 
 **Phase 5–10 Completion Sign-Off:**
 
-- [ ] All four fuselage sections printed, validated, and assembled
+- [ ] Both SLS hull prints (head+cargo, middle+rear) received, validated, and assembled
 - [ ] Landing gear installed and load-tested
 - [ ] Wings and nacelles attached and balanced
 - [ ] All four avionics stacks populated and tested (CAN communication verified)

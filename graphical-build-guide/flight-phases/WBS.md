@@ -23,7 +23,7 @@
 
 > **Design shift, 2026-11-16** (`airframe/fuselage-mid/WBS.md` §1.1.1.4.0,
 > `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`): the tail EDF (QX 64 mm), its
-> speed controller and the four RCS jets are part of the first build and flight-critical in hover,
+> speed controller and the three RCS jets (owner decision 2026-11-18, `tools/rcs_jets.py`) are part of the first build and flight-critical in hover,
 > so a nacelle-only first hover is no longer the plan. TEDF-16 brings their installation into
 > Phase 5. The Galaxy X5 nacelle units and the ~2,768 g AUW below are pre-shift figures; the
 > planning estimate
@@ -139,9 +139,9 @@
 
 - [ ] Verify the fixed tail nozzle in the printed aft hull: the exit measures 2.06×1.76 in (52.3×44.7 mm) within tolerance and fairs flush into the canonical outer mold line. **Fixed — no moving petals.**
 
-- [ ] Check the four RCS jets in the printed aft hull: scoop at Y 24.7 in (628 mm) in the thrust-tube wall, a passage to each trapezoidal exhaust on the canon plate pattern, exhausts at 245° and 295° (canted 25° aft) and 45° and 135° (radial); each exhaust open from scoop to skin, with its flow area within tolerance.
+- [ ] Check the three RCS jets in the printed aft hull: scoop at Y 24.7 in (628 mm) in the thrust-tube wall, a passage to each trapezoidal exhaust on the canon plate pattern, exhausts at 45° and 135° (radial) and one ventral exhaust at 270° (canted 25° aft, its sides on the belly-panel joints at 245.5° and 294.5°); each exhaust open from scoop to skin, with its flow area within tolerance.
 
-- [ ] Install the four RCS valves and their servos for the G1 valve concept (TEDF-11): each valve, closed, blocks its scoop and, open, passes the design area. Cables, not pushrods, run from the forward servos.
+- [ ] Install the three RCS valves and their servos for the G1 valve concept (TEDF-11): each valve, closed, blocks its scoop and, open, passes the design area. Cables, not pushrods, run from the forward servos.
 
 - [ ] Calibrate each RCS valve: 0% = closed; 100% = full jet. Map the jets to pitch and yaw per the RCS mixer matrix (TEDF-17); the RCS gives pitch authority in both directions about the trim point, and yaw (R31).
 
@@ -169,7 +169,7 @@
 
 - [ ] **GW-RCS — build the RCS valve gateway** *(first build since 2026-11-16, TEDF-10/TEDF-11 and the G1 valve-concept and failsafe decisions of plan 002; latency is measured on the repurposed `N_STACKS=1` board, not on the retired door gateway; the placement depends on the valve concept, not Panel F by default)* (specified 2026-09-21, `docs/CARGO_DOOR_GATEWAY_SPEC.md` §9; `avionics/kicad/CAN-PERIPH-GW-1/CAN-PERIPH-GW-1.md` Deployment 5): one `SKIPPER-CAN-PERIPH-GW-PCB` in the Panel F bay beside the 50 A ESC — `N_STACKS=1` on an osc-native chain if OpenServoCore has shipped (GW-DOOR-2), else `N_STACKS=2` `END_TO_END` for four hardware timer channels; tray = `gateway_door_tray.scad` re-parameterised (`GW_PCB_L`) on bosses cut into the rear-cone shell (blocked on its MESH-01 regeneration); `J_PWR` from the aft 5 V feed, valves on a fused 6 V branch; trunks extended aft through the inner neck. ~+23 g to the Phase 11 mass line.
 
-- [ ] Add the 4 RCS proportional-valve channels to the attitude-control mixer **as signed `RCS_COMMAND` frames to GW-RCS (≥ 50 Hz, fail-CLOSED on heartbeat/MAC loss — RCS authority absent when `RCS_STATUS` stops)**, not as FC2 local PWM (`avionics/WBS.md` U1); measure the per-frame signing latency on the repurposed `N_STACKS=1` gateway board (the door gateway is retired); calibrate pitch/yaw authority via `governor_cal.py`.
+- [ ] Add the 3 RCS proportional-valve channels to the attitude-control mixer **as signed `RCS_COMMAND` frames to GW-RCS (≥ 50 Hz, fail-CLOSED on heartbeat/MAC loss — RCS authority absent when `RCS_STATUS` stops)**, not as FC2 local PWM (`avionics/WBS.md` U1); measure the per-frame signing latency on the repurposed `N_STACKS=1` gateway board (the door gateway is retired); calibrate pitch/yaw authority via `governor_cal.py`.
 
 **Ground tests:**
 
@@ -239,7 +239,7 @@
 
 - [ ] Fixed tail nozzle flush with the hull outer mold line; exit 2.06×1.76 in (52.3×44.7 mm) verified
 
-- [ ] All 4 RCS valves calibrated; pitch/yaw authority confirmed on bench
+- [ ] All 3 RCS valves calibrated; pitch/yaw authority confirmed on bench
 
 - [ ] 49 MHz aft wire post on the tail nozzle; top wire re-strung at full ~18.5 in (470 mm) span
 

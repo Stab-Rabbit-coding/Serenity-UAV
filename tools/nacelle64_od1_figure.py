@@ -30,7 +30,7 @@ import trimesh
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nacelle64_assembly_check as a  # noqa: E402
 
-CART = "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd.stl"
+CART = "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl"
 K = 1.0 / a.MM_IN
 
 
@@ -58,8 +58,8 @@ def main(argv: list[str] | None = None) -> int:
 
     z0 = a.NOZ_Z0
     noz = a.STL / "nacelles/nozzles"
-    thr_t = trimesh.load(noz / "nacelle_nozzle_throat_64mm_stbd.stl", force="mesh")
-    ring_t = trimesh.load(noz / "nacelle_nozzle_ring_64mm_stbd.stl", force="mesh")
+    thr_t = trimesh.load(noz / "nacelle_nozzle_throat_64mm_stbd_print.stl", force="mesh")
+    ring_t = trimesh.load(noz / "nacelle_nozzle_ring_64mm_stbd_print.stl", force="mesh")
     tf = a.mat4([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, z0], [0, 0, 0, 1]])
     thr, ring = a.to_man(a.xform(thr_t, tf)), a.to_man(a.xform(ring_t, tf))
     before, after = a.to_man(load_at(args.before_rev)), a.to_man(load_at(None))

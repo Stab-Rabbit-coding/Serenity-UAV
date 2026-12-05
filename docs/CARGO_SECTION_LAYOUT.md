@@ -1,5 +1,7 @@
 # Cargo Section Layout — Rev U (2026-11-07; carried forward from Rev T5f, 2026-09-21; Rev T5e 2026-09-16, Rev T5/T5b 2026-09-15 base)
 
+> **NOTE (2026-12-05 reconciliation, issue #318).** Door, clamshell-aperture, and door-gateway statements below are the pre-2026-11-16 layout. The cargo bay is now a sealed duct with fused doors and one belly service hatch; the current interior layout is gated by `tools/cargo_duct_layout_fit.py` (`airframe/AGENTS.md` "Interior Air Path"). Governing decision: `airframe/fuselage-mid/WBS.md` §1.1.1.4.0 and `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md` (KD5, R12).
+
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 **AI note:** Drafted by Claude (model: Claude Opus 5, Anthropic) under the author's
 direction, 2026-09-15 / 2026-09-16, per `AGENTS.md` §3 AI attribution.

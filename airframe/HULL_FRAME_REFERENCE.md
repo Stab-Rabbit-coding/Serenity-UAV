@@ -6,8 +6,11 @@ to. For project-wide standards see the root `AGENTS.md`.
 
 ## Bake Workflow (if you regenerate primary STLs)
 
-As of R1 (2026-06-11), validated component placements are **baked into the published STL vertex
-data** by `tools/bake_hull_frame.py` (binary header marker: `SerenityUAV HULL-FRAME R1`). Every
+Since R1 (2026-06-11), validated component placements are **baked into the published STL vertex
+data** by `tools/bake_hull_frame.py`. The current frame is **R2** (header marker
+`SerenityUAV AIRCRAFT-FRAME R2`; `airframe/AGENTS.md` "Aircraft Datum"); the R1 marker
+`SerenityUAV HULL-FRAME R1` marks a pre-2026-10-19 file and its extents below are frame R1
+unless stated. Every
 primary STL in `airframe/stls/` is stored **directly in hull-frame coordinates** and imports
 into FreeCAD with **identity placement**. Do not apply per-part transforms when positioning
 these components.
@@ -46,7 +49,7 @@ Terms" → "Canonical-Accuracy Reference Hierarchy") and `docs/AGENTS.md`. These
 arbiter of what "canonical" means; keep the canonical outer mold line intact per "Geometry
 Integrity" in `airframe/AGENTS.md`.
 
-## Validated Baked Extents (hull frame, mm — updated 2026-06-13)
+## Validated Baked Extents (frame R1, mm — dated 2026-06-13; pre-R2)
 
 | Component | X min..max | Y min..max | Z min..max |
 | --- | --- | --- | --- |

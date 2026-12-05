@@ -158,7 +158,7 @@ Z = +dorsal; origin = SerenityAssembly.FCStd world origin). See CLAUDE.md
         55.2×106.0×9.1 mm (hinge X ≈ −117.6 mm, hinge Z ≈ 5.11 mm), stbd
         55.7×106.0×9.2 mm (hinge X ≈ −222.5 mm, hinge Z ≈ 5.22 mm); both verified as a
         single connected watertight body (`trimesh` `split()` → 1 body each).
-    - [ ] **Verify cargo door fit in slicer** — open `cargo_door_port.stl` and
+    - [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the skin and the belly service hatch replaces them, plan 002 KD5 and R12; the door STLs are history) **Verify cargo door fit in slicer** — open `cargo_door_port.stl` and
         `cargo_door_stbd.stl` in slicer; confirm hinge knuckles align at X ≈ −117.53 mm
         (port) and X ≈ −222.68 mm (stbd), free edges meet at X ≈ −169.85 mm, and panels
         cover Y = 2..108 mm at Z ≈ 0..5 mm (coordinates corrected 2026-09-21 — the doors
@@ -188,7 +188,7 @@ Z = +dorsal; origin = SerenityAssembly.FCStd world origin). See CLAUDE.md
             current shell so the CF rod hinge pin actually aligns between the door
             knuckles and the fixed retention bores — it did not, against what was
             committed, before this fix. See `docs/CARGO_DOOR_LATCH_SPEC.md` §7a.
-    - [ ] **Piano-hinge CF rod (×2, independent)** — verify 3 mm CF rod passes through
+    - [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the skin and the belly service hatch replaces them, plan 002 KD5 and R12; the door STLs are history) **Piano-hinge CF rod (×2, independent)** — verify 3 mm CF rod passes through
         each door's own 4 knuckle bores (3.15 mm bore) — port and stbd are now two
         separate pins/rods, not one shared centerline pin; test in printed prototype
         before final assembly.

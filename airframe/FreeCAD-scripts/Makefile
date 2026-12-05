@@ -2,31 +2,29 @@
 # Makefile — Serenity UAV airframe build pipeline
 # airframe/FreeCAD-scripts/Makefile
 #
-# Runs the headless FreeCAD assembly, and (optionally) compiles the
-# SCAD-sourced nacelle-mechanism / wing / accessory parts to STL.
+# Compiles current SCAD-sourced airframe parts, bakes nacelle-local parts into
+# the aircraft frame, then runs the headless FreeCAD assembly.
 #
 # Usage (run from airframe/FreeCAD-scripts/):
-#   make assembly    — run the FreeCAD assembly on the existing STLs (default)
-#   make stls        — compile the SCAD-sourced parts to STL
+#   make assembly    — build required SCAD STLs, then run the FreeCAD assembly
+#   make stls        — compile SCAD-sourced parts and bake nacelle components
 #   make all         — build those STLs, then run the assembly
 #   make clean-stls  — remove the SCAD-compiled STLs (see WARNING below)
 #   make help        — show this message
 #
-# IMPORTANT — what this Makefile does and does NOT build:
-#   The four PRIMARY fuselage shells (head/cargo/middle/rear
-#   *_2mm_repaired.stl), the baked nacelle pods (nacelle_*_revs.stl) and
-#   the baked wings are NOT produced here — they come from the Blender
-#   hollowing pipeline + interior-merge scripts + the hull-frame bake:
+# Build scope:
+#   The two merged primary fuselage shells and the baked wings are NOT
+#   produced here — they come from the Blender hollowing and merge pipelines.
+#   The aft hull is distributed as a gzip tarball and unpacked automatically
+#   for assembly:
 #     - airframe/blender-scripts/  (hollowing sources)
 #     - airframe/blender-scripts/merge_cargo_interior.py   (cargo)
 #     - airframe/blender-scripts/regen_rear_interior.py    (rear)
 #     - airframe/blender-scripts/add_structural_features.py (head/middle)
 #     - tools/bake_hull_frame.py   (bake to hull frame)
-#   The `assembly` target therefore CONSUMES the STLs already present in
-#   airframe/stls/ and does NOT depend on `stls`; run those pipelines first
-#   if a primary shell needs regenerating.  The `stls` target here only
-#   (re)builds the SCAD-sourced nacelle-mechanism, wing and accessory parts
-#   the assembly also imports.
+#   The `stls` target builds the 64 mm nacelle pods, mechanisms, covers, and
+#   fuselage accessories. It bakes nacelle-local pod, ESC
+#   cover, and servo-cover meshes into the aircraft frame before assembly.
 #
 # Dependencies: openscad (2021.01+), freecadcmd (FreeCAD 1.0+)
 #   Run the assembly with the freecadcmd CONSOLE binary — not
@@ -41,6 +39,7 @@
 # ---- Tool paths -----------------------------------------------
 OPENSCAD  := openscad
 FREECADCMD := freecadcmd
+PYTHON    := /usr/bin/python3
 
 # ---- Directory layout (relative to this Makefile) -------------
 ROOT     := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))
@@ -49,6 +48,12 @@ SCAD     := $(AIRFRAME)/openscad
 STLS     := $(AIRFRAME)/stls
 SCRIPT   := $(ROOT)/serenity_assembly.py
 OUTPUT   := $(AIRFRAME)/freecad/assembly/SerenityAssembly.FCStd
+BAKE     := $(AIRFRAME)/../tools/bake_hull_frame.py
+FUSELAGE := $(STLS)/fuselage
+FUSELAGE_HULLS := \
+    $(FUSELAGE)/head_cargo_shell24_2mm_merged_hatch.stl \
+    $(FUSELAGE)/middle_rear_shell24_2mm_merged.stl
+MIDDLE_REAR_HULL_TARBALL := $(FUSELAGE)/middle_rear_shell24_2mm_merged.stl.tar.gz
 
 # ---- OpenSCAD flags -------------------------------------------
 # --hardwarnings: treat parameter warnings as errors
@@ -56,8 +61,8 @@ SCAD_FLAGS := --hardwarnings
 
 # ============================================================
 # STL build targets — SCAD-sourced parts the assembly imports.
-# (Primary shells / baked nacelles / baked wings are built by the
-# Blender + bake pipeline, not here — see header.)
+# (Primary fuselage shells and baked wings are built by the Blender
+# pipeline, not here — see header.)
 # ============================================================
 
 # -- Fuselage accessories (SCAD-sourced) -----------------------
@@ -65,53 +70,93 @@ FUSELAGE_STLS := \
     $(STLS)/fuselage/battery_tray.stl \
     $(STLS)/fuselage/belly_panel.stl
 
-# -- Nacelle (Rev U: the 64 mm nacelle; part-local prints, handed by PYLON_SIDE / NZ_SIDE) --
-# The 50 mm sleeve, spider, trunnion, iris and ESC-cover rules were removed with the 50 mm
-# sources (frozen in archives/rev-T-frozen.tar.gz).  The 64 mm ESC bay covers are not built
-# here: they wait on the 80 A ESC part selection (WBS NAC-64-ESC-80A), and
-# tools/check_nacelle_deps.py lists them as NOT PUBLISHED.  Pods and trunnions are baked
-# elsewhere (tools/bake_hull_frame.py).
+ESC_COVER_STLS := $(foreach side,port stbd,$(foreach bay,a_power a_logic b_power b_logic,$(STLS)/nacelles/esc/nacelle_esc_cover_64mm_$(side)_$(bay).stl))
+ESC_COVER_PRINT_STLS := $(patsubst %.stl,%_print.stl,$(ESC_COVER_STLS))
+
+# -- Nacelle (Rev U: active F0 / G1 64 mm design) -----------------
 NACELLE_STLS := \
+    $(STLS)/nacelles/nacelle_port_64mm.stl \
+    $(STLS)/nacelles/nacelle_stbd_64mm.stl \
     $(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd.stl \
     $(STLS)/nacelles/edf_motor_mount_64mm_stage2_port.stl \
-    $(STLS)/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl \
-    $(STLS)/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl \
-    $(STLS)/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl \
-    $(STLS)/nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl \
-    $(STLS)/nacelles/nozzles/nacelle_nozzle_flap_64mm.stl \
-    $(STLS)/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl
+    $(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl \
+    $(STLS)/nacelles/edf_motor_mount_64mm_stage2_port_print.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port_print.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl \
+    $(ESC_COVER_STLS) \
+    $(ESC_COVER_PRINT_STLS)
 
-# -- Wings (SCAD-sourced part-local prints; the port/stbd wing
-#    shells the ASSEMBLY uses are baked elsewhere) --------------
-WING_STLS := \
-    $(STLS)/wings/wing_nacelle_pylon_revo.stl
-
-ALL_STLS := $(FUSELAGE_STLS) $(NACELLE_STLS) $(WING_STLS)
+# The standalone wing pylon is retired and integrated into the wing shells.
+ALL_STLS := $(FUSELAGE_STLS) $(NACELLE_STLS)
+NACELLE_BAKED_STLS := \
+    $(STLS)/nacelles/nacelle_port_64mm.stl \
+    $(STLS)/nacelles/nacelle_stbd_64mm.stl \
+    $(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd.stl \
+    $(STLS)/nacelles/edf_motor_mount_64mm_stage2_port.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl \
+    $(foreach side,port stbd,$(foreach bay,a_power a_logic b_power b_logic,$(STLS)/nacelles/esc/nacelle_esc_cover_64mm_$(side)_$(bay).stl)) \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl \
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl
+NACELLE_BAKE_COMPONENTS := \
+    Nacelle64_Port Nacelle64_Stbd \
+    EDF2Cartridge64_Port EDF2Cartridge64_Stbd \
+    NozzleAssembly64_Port NozzleAssembly64_Stbd \
+    NozzleServoPreview64_Port NozzleServoPreview64_Stbd \
+    NozzleServoBellcrank64_Port NozzleServoBellcrank64_Stbd \
+    EscCover64_Port_A_Power EscCover64_Port_A_Logic \
+    EscCover64_Port_B_Power EscCover64_Port_B_Logic \
+    EscCover64_Stbd_A_Power EscCover64_Stbd_A_Logic \
+    EscCover64_Stbd_B_Power EscCover64_Stbd_B_Logic \
+    NozzleServoCover64_Port NozzleServoCover64_Stbd
 
 # ============================================================
 # Phony targets
 # ============================================================
-.PHONY: all stls assembly clean-stls help
+.PHONY: all stls bake-nacelle-parts assembly clean-stls help
 
-# Default: run the assembly on the existing STLs.
-all: stls assembly
+# Default: build current SCAD parts and then run the assembly.
+all: assembly
 
 # ============================================================
 # STL target — compile the SCAD-sourced parts above
 # ============================================================
-stls: $(ALL_STLS)
+stls: $(ALL_STLS) bake-nacelle-parts
+
+bake-nacelle-parts: $(NACELLE_BAKED_STLS)
+	$(PYTHON) $(BAKE) $(NACELLE_BAKE_COMPONENTS)
 
 # ============================================================
-# Assembly target — run FreeCAD headlessly on the existing STLs.
-# Intentionally does NOT depend on `stls`: the primary shells the
-# assembly needs are produced by the Blender + bake pipeline, not
-# this Makefile (see header).  Run `make stls` first if you want the
-# SCAD-sourced mechanism parts rebuilt beforehand, or `make all`.
+# Assembly target — build the required SCAD parts, then run FreeCAD headlessly.
+# The primary fuselage shells and wings still come from the Blender pipeline.
 # ============================================================
-assembly:
+assembly: stls $(FUSELAGE_HULLS)
 	@echo "[assembly] Building $(OUTPUT) with freecadcmd ..."
 	$(FREECADCMD) $(SCRIPT)
 	@echo "[assembly] Done: $(OUTPUT)"
+
+$(FUSELAGE)/middle_rear_shell24_2mm_merged.stl: $(MIDDLE_REAR_HULL_TARBALL)
+	tar -xzf $< -C $(FUSELAGE) middle_rear_shell24_2mm_merged.stl
 
 # ============================================================
 # Fuselage accessory rules
@@ -136,67 +181,194 @@ $(STLS)/fuselage/belly_panel.stl: \
 # Nacelle mechanism rules (64 mm)
 # ============================================================
 NAC=$(SCAD)/nacelles
+SERVO_STL=$(STLS)/nacelles/servo
+NOZZLE_STL=$(STLS)/nacelles/nozzles
+ESC_STL=$(STLS)/nacelles/esc
+ESC_COVER_SIDE_SIGN_port := -1
+ESC_COVER_SIDE_SIGN_stbd := 1
+ESC_COVER_BAY_INDEX_a_power := 0
+ESC_COVER_BAY_INDEX_a_logic := 1
+ESC_COVER_BAY_INDEX_b_power := 2
+ESC_COVER_BAY_INDEX_b_logic := 3
+POD_DEPS := $(NAC)/nacelle_pod_64mm_tandem.scad \
+    $(NAC)/nacelle_64_scale.scad $(NAC)/nacelle_esc_bay.scad \
+    $(NAC)/nacelle_nozzle_servo_64mm.scad \
+    $(NAC)/nozzle_servo_linkage_64_params.scad \
+    $(NAC)/nozzle_servo_f1b_params.scad \
+    $(NAC)/nacelle_dorsal_shroud_64_gen.scad \
+    $(NAC)/nacelle_cowl_fair_table.scad
+SERVO_DEPS := $(NAC)/nacelle_nozzle_servo_64mm.scad \
+    $(NAC)/nacelle_64_scale.scad \
+    $(NAC)/nozzle_servo_linkage_64_params.scad \
+    $(NAC)/nozzle_servo_f1b_params.scad \
+    $(NAC)/nacelle_dorsal_shroud_64_gen.scad \
+    $(NAC)/nacelle_cowl_fair_table.scad \
+    $(STLS)/nacelles/eng_right_shell24_50mm_repaired.stl
+NOZZLE_DEPS := $(NAC)/nacelle_nozzle_iris_64mm.scad \
+    $(NAC)/nacelle_64_scale.scad \
+    $(NAC)/nozzle_servo_linkage_64_params.scad
+ESC_COVER_DEPS := $(NAC)/nacelle_esc_cover_64mm.scad $(POD_DEPS) \
+    $(ESC_STL)/h1_esc_housing_64mm_solid.stl
 
-$(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd.stl: $(NAC)/edf_motor_mount_64mm.scad $(NAC)/nacelle_64_scale.scad
+$(STLS)/nacelles/nacelle_stbd_64mm.stl: $(POD_DEPS)
 	@mkdir -p $(dir $@)
-	$(OPENSCAD) $(SCAD_FLAGS) -D PYLON_SIDE=1 $(NAC)/edf_motor_mount_64mm.scad -o $@
+	$(OPENSCAD) $(SCAD_FLAGS) \
+	    -D SWIRL_DIR=1 -D PYLON_SIDE=1 -D NACELLE_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_pod_64mm_tandem.scad -o $@
 	@echo "[stl] $@"
 
-$(STLS)/nacelles/edf_motor_mount_64mm_stage2_port.stl: $(NAC)/edf_motor_mount_64mm.scad $(NAC)/nacelle_64_scale.scad
+$(STLS)/nacelles/nacelle_port_64mm.stl: $(POD_DEPS)
 	@mkdir -p $(dir $@)
-	$(OPENSCAD) $(SCAD_FLAGS) -D PYLON_SIDE=-1 $(NAC)/edf_motor_mount_64mm.scad -o $@
+	$(OPENSCAD) $(SCAD_FLAGS) \
+	    -D SWIRL_DIR=-1 -D PYLON_SIDE=-1 -D NACELLE_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_pod_64mm_tandem.scad -o $@
 	@echo "[stl] $@"
+
+$(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl: $(NAC)/edf_motor_mount_64mm.scad $(NAC)/nacelle_64_scale.scad
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D STAGE=2 -D SWIRL_DIR=1 -D PYLON_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/edf_motor_mount_64mm.scad -o $@
+	@echo "[stl] $@ (print orientation)"
+
+$(STLS)/nacelles/edf_motor_mount_64mm_stage2_port_print.stl: $(NAC)/edf_motor_mount_64mm.scad $(NAC)/nacelle_64_scale.scad
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D STAGE=2 -D SWIRL_DIR=-1 -D PYLON_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/edf_motor_mount_64mm.scad -o $@
+	@echo "[stl] $@ (print orientation)"
+
+$(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd.stl: $(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl
+	cp $< $@
+	@echo "[stl] $@ (nacelle-local; hull-frame bake follows)"
+
+$(STLS)/nacelles/edf_motor_mount_64mm_stage2_port.stl: $(STLS)/nacelles/edf_motor_mount_64mm_stage2_port_print.stl
+	cp $< $@
+	@echo "[stl] $@ (nacelle-local; hull-frame bake follows)"
 
 # Throat and ring are handed (NZ_SIDE +1 starboard, -1 port: the ring lever azimuth and the
 # housing stop pocket mirror).  The flaps are common to both nozzles: 4 master + 4 seal per
 # nacelle, the seal lapped 0.2 mm radially outboard of the master.
-$(STLS)/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl: $(NAC)/nacelle_nozzle_iris_64mm.scad
+$(NOZZLE_STL)/nacelle_nozzle_throat_64mm_stbd_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
-	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="throat"' -D NZ_SIDE=1 $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="throat"' -D NZ_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
-$(STLS)/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl: $(NAC)/nacelle_nozzle_iris_64mm.scad
+$(NOZZLE_STL)/nacelle_nozzle_throat_64mm_port_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
-	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="throat"' -D NZ_SIDE=-1 $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="throat"' -D NZ_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
-$(STLS)/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl: $(NAC)/nacelle_nozzle_iris_64mm.scad
+$(NOZZLE_STL)/nacelle_nozzle_ring_64mm_stbd_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
-	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="ring"' -D NZ_SIDE=1 $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="ring"' -D NZ_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
-$(STLS)/nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl: $(NAC)/nacelle_nozzle_iris_64mm.scad
+$(NOZZLE_STL)/nacelle_nozzle_ring_64mm_port_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
-	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="ring"' -D NZ_SIDE=-1 $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="ring"' -D NZ_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
-$(STLS)/nacelles/nozzles/nacelle_nozzle_flap_64mm.stl: $(NAC)/nacelle_nozzle_iris_64mm.scad
+$(NOZZLE_STL)/nacelle_nozzle_flap_64mm_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="flap"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
-$(STLS)/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl: $(NAC)/nacelle_nozzle_iris_64mm.scad
+$(NOZZLE_STL)/nacelle_nozzle_flap_seal_64mm_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="flap_seal"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
-# ============================================================
-# Wing rules
-# ============================================================
-$(STLS)/wings/wing_nacelle_pylon_revo.stl: \
-        $(SCAD)/wings/wing_nacelle_pylon_revo.scad
+$(NOZZLE_STL)/nacelle_nozzle_assembly_64mm_stbd_preview.stl: $(NOZZLE_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="asm"' -D NZ_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	@echo "[stl] $@ (assembly preview; not for printing)"
+
+$(NOZZLE_STL)/nacelle_nozzle_assembly_64mm_port_preview.stl: $(NOZZLE_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="asm"' -D NZ_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	@echo "[stl] $@ (assembly preview; not for printing)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_stbd_print.stl: $(SERVO_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="cover"' -D NSV_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	@echo "[stl] $@ (print orientation)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_port_print.stl: $(SERVO_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="cover"' -D NSV_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	@echo "[stl] $@ (print orientation)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_stbd.stl: $(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_stbd_print.stl
+	cp $< $@
+	@echo "[stl] $@ (nacelle-local; hull-frame bake follows)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_port.stl: $(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_port_print.stl
+	cp $< $@
+	@echo "[stl] $@ (nacelle-local; hull-frame bake follows)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl: $(SERVO_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="bellcrank"' -D NSV_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	@echo "[stl] $@ (CF-PETG prototype mesh)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl: $(SERVO_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="bellcrank"' -D NSV_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	@echo "[stl] $@ (CF-PETG prototype mesh)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl: $(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl
+	cp $< $@
+	@echo "[stl] $@ (pivot-local; hull-frame bake follows)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_port.stl: $(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl
+	cp $< $@
+	@echo "[stl] $@ (pivot-local; hull-frame bake follows)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_64mm_stbd_preview.stl: $(SERVO_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="asm"' -D NSV_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	@echo "[stl] $@ (assembly preview; not for printing)"
+
+$(SERVO_STL)/nacelle_nozzle_servo_64mm_port_preview.stl: $(SERVO_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="asm"' -D NSV_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	@echo "[stl] $@ (assembly preview; not for printing)"
+
+$(ESC_STL)/nacelle_esc_cover_64mm_%_print.stl: $(ESC_COVER_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) \
-	    $(SCAD)/wings/wing_nacelle_pylon_revo.scad \
-	    -o $@
-	@echo "[stl] $@"
+	    -D RENDER_BAY=$(ESC_COVER_BAY_INDEX_$(word 2,$(subst _, ,$*))_$(word 3,$(subst _, ,$*))) \
+	    -D PYLON_SIDE=$(ESC_COVER_SIDE_SIGN_$(word 1,$(subst _, ,$*))) \
+	    -D NACELLE_SIDE=$(ESC_COVER_SIDE_SIGN_$(word 1,$(subst _, ,$*))) \
+	    -D 'P64_NOZ_LAYOUT="F0"' \
+	    $(NAC)/nacelle_esc_cover_64mm.scad -o $@
+	@echo "[stl] $@ (print orientation)"
+
+$(ESC_STL)/nacelle_esc_cover_64mm_port_%.stl: $(ESC_STL)/nacelle_esc_cover_64mm_port_%_print.stl
+	cp $< $@
+	@echo "[stl] $@ (nacelle-local; hull-frame bake follows)"
+
+$(ESC_STL)/nacelle_esc_cover_64mm_stbd_%.stl: $(ESC_STL)/nacelle_esc_cover_64mm_stbd_%_print.stl
+	cp $< $@
+	@echo "[stl] $@ (nacelle-local; hull-frame bake follows)"
 
 # ============================================================
 # Utility targets
 # ============================================================
-# WARNING: clean-stls removes ONLY the SCAD-compiled parts listed in
-# ALL_STLS.  It does NOT touch the Blender/bake-pipeline primary shells,
-# baked nacelles or baked wings (those are not in ALL_STLS).
+# WARNING: clean-stls removes every generated part listed in ALL_STLS,
+# including the nacelle-local components baked by this Makefile. It does
+# NOT touch the primary fuselage shells or baked wings.
 clean-stls:
 	@echo "[clean] Removing SCAD-compiled STLs ..."
 	rm -f $(ALL_STLS)
@@ -206,14 +378,13 @@ help:
 	@echo "Serenity UAV airframe build pipeline"
 	@echo ""
 	@echo "Targets:"
-	@echo "  assembly    Run FreeCAD headless assembly on existing STLs (freecadcmd)"
-	@echo "  stls        Compile the SCAD-sourced mechanism/wing/accessory parts"
+	@echo "  assembly    Build SCAD parts, then run FreeCAD headlessly"
+	@echo "  stls        Compile SCAD parts and bake nacelle components"
 	@echo "  all         Build those STLs, then run the assembly"
 	@echo "  clean-stls  Remove the SCAD-compiled STLs (not the baked shells)"
 	@echo "  help        Show this message"
 	@echo ""
-	@echo "Primary fuselage shells + baked nacelles/wings come from the"
-	@echo "Blender + bake pipeline (see the header of this Makefile), not here."
+	@echo "Primary fuselage shells + baked wings come from the Blender pipeline."
 	@echo ""
 	@echo "Tools required:"
 	@echo "  openscad (2021.01+)"
