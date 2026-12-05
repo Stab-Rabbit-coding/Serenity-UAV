@@ -43,3 +43,12 @@ def test_bad_layout_rejected(monkeypatch):
 def test_ternary_translation():
     assert n._py('A == "F1" ? 1 : 2') == '(1) if (A == "F1") else (2)'
     assert n._py("1.5 * K") == "1.5 * K"
+
+
+def test_get_is_numeric_and_layout_is_string(monkeypatch):
+    _fresh(monkeypatch)
+    assert isinstance(n.get("P64_Z_NOZ"), float)
+    assert n.layout() == "F0"
+    with pytest.raises(TypeError):
+        n.get("P64_NOZ_LAYOUT")
+    n.values.cache_clear()

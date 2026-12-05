@@ -76,9 +76,18 @@ def values() -> dict:
     return env
 
 
-def get(name: str) -> float | str:
-    """One scale-file value, e.g. get("P64_K")."""
-    return values()[name]
+def get(name: str) -> float:
+    """One numeric scale-file value, e.g. get("P64_K").  Raises TypeError for a string value
+    (use layout() for P64_NOZ_LAYOUT)."""
+    v = values()[name]
+    if isinstance(v, str):
+        raise TypeError(f"{name} is a string ({v!r}); use layout()")
+    return float(v)
+
+
+def layout() -> str:
+    """The nozzle layout, "F0" or "F1" (P64_NOZ_LAYOUT, environment override applied)."""
+    return str(values()["P64_NOZ_LAYOUT"])
 
 
 def pivot_z() -> float:
