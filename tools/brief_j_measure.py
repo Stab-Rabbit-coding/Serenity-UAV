@@ -105,7 +105,7 @@ def measure(params: Path, pedestals: str, work: Path) -> dict:
         "wall_to_esc_bay_mm": float(gap[k]),
         "wall_at": {"r": float(np.hypot(p[0], p[1])),
                     "az": float(np.degrees(np.arctan2(p[1], p[0])) % 360), "z": float(p[2])},
-        "samples_inside_oml": int(len(pts)),
+        "samples_inside_oml": len(pts),
         "pedestal_mm3": float(pod_p.volume - pod_n.volume),
         "pedestal_g": float((pod_p.volume - pod_n.volume) * RHO),
         "loose_bodies_mm3": [round(float(c.volume), 1) for c in bodies
