@@ -54,7 +54,10 @@ a margin. Standing rule: `airframe/AGENTS.md`, "Standoffs reserve only required 
 
 ## Examples
 
-Brief K and its standoff audit in `docs/THEME_N_DECISION_BRIEFS.md`: the 10 mm reserve was retired.
-The cover clearance for moving parts went from 1.0 mm (no basis) to 0.6 mm (2 x the SLS tolerance).
-The thermal need became a labelled heat-path requirement (WBS NAC-64-SERVO-THERMAL) rather than a
-spacing.
+Brief K and its standoff audit in `docs/THEME_N_DECISION_BRIEFS.md`:
+
+- the 10 mm reserve was retired;
+- the cover clearance for moving parts went from 1.0 mm (no basis)
+  to 0.6 mm (2 x the SLS tolerance);
+- the thermal need became a labelled heat-path requirement
+  (WBS NAC-64-SERVO-THERMAL) rather than a spacing.

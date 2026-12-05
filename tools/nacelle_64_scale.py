@@ -76,7 +76,7 @@ def values() -> dict:
     return env
 
 
-def get(name: str) -> float:
+def get(name: str) -> float | str:
     """One scale-file value, e.g. get("P64_K")."""
     return values()[name]
 

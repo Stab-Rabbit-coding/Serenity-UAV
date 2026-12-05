@@ -238,6 +238,13 @@ inserts, open mouth.)
   is re-baked once.
 
 **S5 — Nozzle servo drive implementation.** Needs OD-8.
+
+- **Status 2026-12-05 (sprint close): S5 open.** F1 builds behind `P64_NOZ_LAYOUT` (F0
+  unchanged). F1-B was re-solved with the CM07 lugs and floor pedestals. Briefs J and K are written;
+  the standoff audit retired the 10 mm reserve. Blockers: servo cover retention (forward tongue,
+  owner; the screw bosses must be floor-anchored, because no rim site is solid), Brief J's
+  re-issue and decision, shroud, cam, flaps, flip, then pivot and re-bake. Handoff:
+  `docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md`.
 - **Indexed 2026-11-16 (owner):** `docs/plans/2026-11-16-001-feat-nozzle-servo-selection-osc-integration-plan.md`
   runs as S5's sub-sprints **S5.0–S5.6** (its U1–U7, Sprints 0–6) and goes first. Its D-SV-1 (servo) and
   D-SV-2 (nozzle rail voltage) gate the geometry units below; its KTD4 (osc-native command path in place

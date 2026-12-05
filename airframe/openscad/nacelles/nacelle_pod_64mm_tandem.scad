@@ -2564,7 +2564,7 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
 // S5 / F1 (Brief F): everything aft of the housing face goes, except the canonical dorsal cowl
 // tongue (az 250-292 stbd, the NSV spine wedge; Brief F measured the step running aft to Z ~197 over
 // az 250-290), which the nozzle slides out under.  Port mirrors like the servo drive.
-F1_TONGUE_AZ = [250.0, 292.0];   // [deg] stbd; = NSV_SPINE_AZ
+F1_TONGUE_AZ = [250.0, 292.0];   // [deg] stbd; the F0 NSV_SPINE_AZ (F1 opening is 251.5-292; open: Brief J)
 module f1_pod_aft_trim() {
     difference() {
         translate([0, 0, NOZZLE_RING_Z]) cylinder(r = 90, h = 200, $fn = 96);

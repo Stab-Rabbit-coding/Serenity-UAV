@@ -11232,6 +11232,13 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md": {
+      "description": "What changed",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -17891,6 +17898,7 @@
       "docs/handoffs/2026-11-02-nacelle-exterior-canon.md",
       "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md",
       "docs/handoffs/2026-11-28-S4.5-x3-and-s5-start.md",
+      "docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",

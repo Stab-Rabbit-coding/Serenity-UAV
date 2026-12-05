@@ -90,6 +90,9 @@ T_CONT, T_STALL6 = 0.45 * 0.0980665, 1.80 * 0.0980665  # N.m
 SPRING, FS = 2.0, 1.5
 F1_FLAP_L = 46.6
 
+# NOTE (sprint close 2026-12-05): this DESIGN is the 2026-11-29 committed point (J0, lug Z 119.4).
+# The search default is now --lug-z-min 116.6 (Brief K); Brief J's J1a is in
+# docs/figures/brief_j/design_J1a.json.  DESIGN changes only on the owner's Brief J decision.
 # ── F1-B (re-solved 2026-11-29) ──────────────────────────────────────────────────────────────
 # Re-solved by tools/nozzle64_f1b_search.py --lug-z-min 119.4 --seed 1 --maxiter 800 (keep-out
 # lower edge 249 deg) (owner
