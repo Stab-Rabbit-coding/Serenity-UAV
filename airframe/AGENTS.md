@@ -47,10 +47,10 @@ here to fuselage, wings, and nacelles alike: where function forces a departure f
 foreign shape (worked example: `tools/nacelle_cowl_fair.py`).
 
 **Standoffs reserve only required spacing** (owner 2026-11-30). Every keep-out, buffer or
-clearance states its basis: a running clearance, a wall rule (root §7), a print tolerance, or
+clearance shall state its basis: a running clearance, a wall rule (root §7), a print tolerance, or
 a best-estimate thermal or other physical need labelled ESTIMATE / ASSUMED. A reserve for
-unfinished design is dated and retired once that design exists. Remove any spacing with no
-basis. Worked example: Brief K and its standoff audit (`docs/THEME_N_DECISION_BRIEFS.md`).
+unfinished design shall be dated and retired once that design exists. Any spacing with no stated
+basis shall be removed. Worked example: Brief K and its standoff audit (`docs/THEME_N_DECISION_BRIEFS.md`).
 
 ## Fabrication and Validation
 

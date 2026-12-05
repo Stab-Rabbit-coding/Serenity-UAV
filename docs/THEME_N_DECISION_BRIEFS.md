@@ -884,7 +884,10 @@ no fixing.
 
 **Bounds in force.**
 - F1 and F1-B (owner 2026-11-22); G1 ESC bays (owner 2026-11-22).
-- The owner's 0.39 in (10 mm) buffer from the servo cover to ESC A's logic bay (esc70_design_f1.json).
+- ~~The owner's 0.39 in (10 mm) buffer from the servo cover to ESC A's logic bay~~ **Superseded
+  2026-11-30 by Brief K and the standoff audit:** forward lug Z ≥ 4.591 in (116.6 mm), and every
+  servo-to-ESC cut web ≥ 0.102 in (2.6 mm). The J text below still uses the 10 mm reading and is
+  re-issued after the cover-retention work.
 - Walls ≥ 0.079 in (2.0 mm) [`AGENTS.md` §7].
 - Every F1-B drive gate in `tools/nozzle64_f1_drive.py`. These now include the lugs, lug to housing,
   the 249–298° keep-out band and a floor-anchored pedestal under each lug hole.
@@ -907,7 +910,9 @@ little logic moves onto the power board. The BW-1 bar's need was not re-run in t
 UNVERIFIED, expected close to the wire's. **Neither option below changes the bays, and issue #23
 stands.**
 
-**The buffer, restated (correction).** The first draft held the forward lug at Z ≥ 4.70 in
+**The buffer, restated (correction).** *Superseded 2026-11-30 by Brief K (lug Z ≥ 116.6; under K1
+J1a's forward land is 3.4 mm and J2's side wall fails 2.6 mm). Kept as the record of this review
+cycle.* The first draft held the forward lug at Z ≥ 4.70 in
 (119.4 mm), which counted the 0.16 in (4 mm) lug overhang twice. The "4 mm cover lead" in the
 keep-out *is* the overhang. Restated:
 - The cover opening starts 0.024 in (0.6 mm) ahead of the forward lug. The SCAD now places it there
@@ -1101,7 +1106,7 @@ Measured on the F1 render (Brief J, `tools/brief_j_measure.py`), servo cuts to E
     still undesigned.
 - **The servo cover's own screws.** An M2 insert (Ø0.126 in / Ø3.2 mm) needs its centre at least
   0.142 in (3.6 mm) from any cut edge (1.6 + 2.0), stated as a rule the way `ESC_BOSS_INSET` is for
-  the ESC. This fixes Brief J cycle-2 issues M1/M2.
+  the ESC. This fixes the Brief J cycle-2 review's cover-screw issues (J-M1/J-M2).
 
 **Options.**
 - **K1 — Retire the reserve; every servo-to-ESC cut web ≥ 2.0 mm (convention) + 2 × 0.3 mm
@@ -1155,7 +1160,8 @@ Measured on the F1 render (Brief J, `tools/brief_j_measure.py`), servo cuts to E
 **If chosen (K1).**
 - Replace "10 mm owner buffer" in both `tools/esc70_design*.json` with the stack, keyed to
   `ESC_LEDGE_W`.
-- Search default `--lug-z-min 116.6`.
+- Search default `--lug-z-min 116.6`: **done (pre-applied 2026-11-30 with the standoff audit;
+  revert if K2, K3 or K4 is chosen)**.
 - SCAD asserts: every servo-to-ESC cut web ≥ 2.6 mm.
 - Cover-screw centres ≥ 3.6 mm from any cut edge.
 - Open WBS NAC-64-SERVO-THERMAL (ESC A power bay plus the servo's own heating).
@@ -1211,13 +1217,14 @@ cover. Inputs:
 
 Results:
 - **Spacing does almost nothing.** Going from a 2 mm to a 3 mm wall to the bay changes the case
-  temperature by 0.1–1.6 K. No wall thickness up to 0.79 in (20 mm) brings the case under 149 °F
-  (65 °C) while the servo floats in its 0.6 mm air gaps: 226–259 °F (108–126 °C) in hover.
+  temperature by 0.1–1.6 K, and a thicker wall is slightly *hotter*: it insulates the case from
+  the duct-cooled floor. No wall thickness up to 0.79 in (20 mm) brings the case under 149 °F
+  (65 °C) while the servo floats in its 0.6 mm air gaps: 226–262 °F (108–128 °C) in hover.
 - **What works is seating the case on the duct-cooled floor through a 0.020 in (0.5 mm) thermal pad
   (k 3, typical).** This assumes the fan runs whenever the servo is powered and heavily loaded, and
   the model takes the duct film coefficient from the hover duct velocity. With the pad, the case is
-  137–150 °F (58.6–65.6 °C) for k 0.45–1.2: within the rating, but with almost no margin. At k ≤ 0.25
-  it is still 165–185 °F (73.9–85.2 °C).
+  137–141 °F (58.6–60.8 °C) for k 0.8–1.2: within the rating, with little margin. At k 0.45 it is
+  150 °F (65.6 °C), just over the 149 °F (65 °C) rating. At k ≤ 0.25 it is 165–185 °F (73.9–85.2 °C).
 
 **The legitimate thermal requirement is therefore a heat path, not a standoff.** It is:
 - the case seated on the pocket floor through a thermal pad;
