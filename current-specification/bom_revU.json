@@ -44,7 +44,7 @@
     },
     {
       "Ref": "SERVO-RCS-VALVE",
-      "Description": "RCS bleed-jet valve servo — KST CM07 (owner 2026-11-19), gutted, secure slim control board — first build; Qty 0 until the G1 valve concept fixes the part",
+      "Description": "RCS bleed-jet valve servo — KST CM07 (owner 2026-11-19), gutted, control board = OpenServoCoreSecure (owner's fork) preferred, edge-gateway PWM fallback (owner 2026-12-05) — first build; Qty 0 until the G1 valve concept fixes the part",
       "Category": "Servo",
       "Qty": "0",
       "Unit_Mass_g": "7",

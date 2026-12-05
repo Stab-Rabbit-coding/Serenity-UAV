@@ -248,7 +248,7 @@ Per `deferred/DEFERRED_ITEM_TEMPLATE.md` fields:
   `avionics/WBS.md` U1 (retire local PWM headers; every actuator is a trunk node).
 - **Technical approach.**
   - **Board:** one `SKIPPER-CAN-PERIPH-GW-PCB`. Two configurations, decided by GW-DOOR-2's
-    answer: (a) OpenServoCore shippable → `N_STACKS=1`, all three valves on one osc-native
+    answer. **Owner decision 2026-12-05:** the valve actuator is the KST CM07; the control board is preferably OpenServoCoreSecure (the owner's fork of OpenServoCore, `open-servo-core-secure`), and if that board cannot be made to work the fallback is the edge gateway (configuration (b); mapping confirmed by the owner 2026-12-05). (a) OpenServoCore(Secure) shippable → `N_STACKS=1`, all three valves on one osc-native
     chain (`FLEX_UART_TX/RX`, IDs 1–3), status chain returns valve position; (b) stock PWM
     → `N_STACKS=2`, `END_TO_END` (≈ 99 × 25.5 mm) — each lane gives two hardware timer
     channels (`FLEX_PWM_IO` PA25 / `FLEX_BSHOT_IO` PA26), four channels available (three used), both lanes
