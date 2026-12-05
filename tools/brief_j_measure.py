@@ -59,7 +59,8 @@ def _render(src: Path, out: Path, extra=()) -> trimesh.Trimesh:
     return trimesh.load_mesh(out)
 
 
-def measure(params: Path, pedestals: str, work: Path) -> dict:
+def stage(params: Path, work: Path) -> Path:
+    """Copy airframe/openscad/nacelles into work/nac with `params` as the F1-B parameters."""
     nac = work / "nac"
     if nac.exists():
         shutil.rmtree(nac)
@@ -70,6 +71,11 @@ def measure(params: Path, pedestals: str, work: Path) -> dict:
         if t2 != t:
             f.write_text(t2)
     shutil.copy(params, nac / "nozzle_servo_f1b_params.scad")
+    return nac
+
+
+def measure(params: Path, pedestals: str, work: Path) -> dict:
+    nac = stage(params, work)
     ped = ["-D", f"NSV_PEDESTALS=[{pedestals}]"]
     pod_p = _render(nac / "nacelle_pod_64mm_tandem.scad", work / "pod_p.stl", ped)
     pod_n = _render(nac / "nacelle_pod_64mm_tandem.scad", work / "pod_n.stl",

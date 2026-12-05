@@ -38,7 +38,13 @@ METHOD
     2 x the SLS tolerance; was 1.0 until 2026-11-30), outside the
     36.4 mm pocket floor, forward of the nozzle housing face (only the rod enters the ear window).
 
-Usage:  /usr/bin/python3 tools/nozzle64_f1_drive.py [--json PATH] [--fig PATH]
+  * Servo-to-ESC web (2026-12-05, Brief K K1): every servo cut, the lug pedestals and the moving
+    sweep >= 2.6 mm from ESC A's rendered bay cut, as a distance (tools/mesh_field.py); it was an
+    azimuth band until code review P1-2 / P2-1.  See WEB_ESC.
+
+Usage:  /usr/bin/python3 tools/nozzle64_f1_drive.py [--json PATH] [--fig PATH] [--design JSON]
+Example: /usr/bin/python3 tools/nozzle64_f1_drive.py --design docs/figures/brief_j/design_J1a.json
+Needs:  OpenSCAD (manifold backend), numpy, scipy, trimesh, matplotlib.  ~2 min (the ESC field).
 
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner direction.
 AI note: Design and tool by Claude (Claude Opus 5.5, Anthropic), 2026-11-22, per AGENTS.md sec. 3.
@@ -62,6 +68,7 @@ import trimesh
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nozzle64_hinge_root_brief as hrb  # noqa: E402
+from mesh_field import CAP  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 FIG = REPO / "docs" / "figures"
@@ -165,7 +172,8 @@ def oml_grid() -> dict[str, np.ndarray]:
             capture_output=True,
         )
         m = trimesh.load_mesh(out)
-    azs, zs = np.arange(200, 341, 1.0), np.arange(120, 200.1, 1.0)
+    # Z from 100 (code review P2-7: the F1 lugs and cover start at Z 116-119; was 120)
+    azs, zs = np.arange(200, 341, 1.0), np.arange(100, 200.1, 1.0)
     R = np.full((len(azs), len(zs)), np.nan)
     for j, az in enumerate(azs):
         a = math.radians(az)
@@ -278,13 +286,25 @@ def in_lugs(p, S0, az_s, clr):
     )
 
 
-# Servo keep-out azimuth band the G1 ESC bays were optimised against (tools/esc70_design_f1.json,
-# "2026-11-22_keepout_frame": servo 244-298, symmetric).  Added 2026-11-29 (S5): the F1-B re-solve
-# found a layout with the CM07 body reaching az 223, into ESC A's power bay.
-# Lower edge raised 244 -> 249 (2026-11-29): measured on the F1 render, ESC A power bay's cover
-# recess reaches az ~246.4 at r 43 (Z ~134), so 244 left the servo pocket 0.32 mm INTO that cut;
-# 249 buys the 2.0 mm wall (AGENTS.md sec. 7) at r 43 plus margin.  Re-measure on every change.
-KEEPOUT_AZ = (249.0, 298.0)
+# Servo-to-ESC web (Brief K option K1; code review 2026-12-05 P1-2 / P2-1).  Until 2026-12-05 this
+# was an azimuth band, KEEPOUT_AZ = (249, 298): the bare servo corners were tested against az 249
+# (ESC A power bay's cover recess reaches az ~246.4 at r 43), so a search could report FEASIBLE
+# while the measured web failed, and the lug pedestals, ~1 deg nearer ESC A than the case, were not
+# tested at all.  It is now a DISTANCE on the render: ESC_BAYS' cut (esc_bay_cut(), F1) against
+#   * the servo pocket (case box + CLR) and the lug envelope (+ CLR): cuts, web >= WEB_ESC;
+#   * the lug pilot bores (dia PILOT_D): cuts, web >= WEB_ESC;
+#   * the moving chain's swept capsules (part radius + CLR, as nsv_sweep(2 * NSV_CLR)) and the
+#     bellcrank well (radius max(arm) + 2.5, nsv_drive_cuts()): cuts, web >= WEB_ESC;
+#   * the lug PEDESTALS (material), held to the same WEB_ESC from their faces: the owner's
+#     direction for this fix (2026-12-05: "2.6 mm web + CLR at each corner's radius, pedestals
+#     included"); conservative, since pod material next to the ESC cut is itself wall.
+# Only surface points inside the outer mould line count (outside the skin is air, not a web).
+# The margin subtracts the distance-field error (tools/mesh_field.py) and the sampling
+# half-diagonal, so it never over-reads.  tools/brief_j_measure.py (web_pass) stays the render
+# gate on the whole cut set (it also sees the cover opening and the service wells).
+WEB_ESC = 2.0 + 2 * 0.3  # mm: 2.0 land (AGENTS.md sec. 7, convention) + 2 x SLS +/-0.3 (MATSPEC)
+WEB_H = 0.25  # mm, surface sampling pitch (margin subtracts the half-diagonal, 0.18 mm)
+ESC_BOX = [[-32.0, -58.0, 100.0], [30.0, -26.0, 170.0]]  # field crop, nacelle frame
 
 
 def servo_corners(S0, az_s) -> np.ndarray:
@@ -301,13 +321,111 @@ def servo_corners(S0, az_s) -> np.ndarray:
     return np.array(pts)
 
 
-def keepout_margin(k: dict[str, Any], d: dict[str, float]) -> float:
-    """Smallest angular margin (deg) of the servo corners and the moving chain inside KEEPOUT_AZ."""
-    C = k["C"]
-    chain = np.concatenate([servo_corners(k["S0"], d["servo_az_deg"]), seg(C, k["O"]),
-                            seg(C, k["I"]), seg(k["H"], k["I"])])
-    az = np.degrees(np.arctan2(chain[:, 1], chain[:, 0])) % 360
-    return float(min(np.min(az - KEEPOUT_AZ[0]), np.min(KEEPOUT_AZ[1] - az)))
+def _box_surface(lo, hi, h=WEB_H) -> np.ndarray:
+    """Points on the faces of an axis box in its own frame, pitch <= h, edges included."""
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+    ax = [np.linspace(lo[i], hi[i], max(2, int(math.ceil((hi[i] - lo[i]) / h)) + 1))
+          for i in range(3)]
+    pts = []
+    for i in range(3):
+        j, k = [n for n in range(3) if n != i]
+        A, B = np.meshgrid(ax[j], ax[k], indexing="ij")
+        for c in (lo[i], hi[i]):
+            P = np.zeros(A.shape + (3,))
+            P[..., i], P[..., j], P[..., k] = c, A, B
+            pts.append(P.reshape(-1, 3))
+    return np.concatenate(pts)
+
+
+def _to_nacelle(p, az_s) -> np.ndarray:
+    """Servo frame (x radial at az_s, y tangential, z axial) -> nacelle frame."""
+    return (p[:, :1] * er(az_s) + p[:, 1:2] * et(az_s) + p[:, 2:3] * EZ)
+
+
+def web_groups(k: dict[str, Any], d: dict[str, float]) -> dict[str, tuple[np.ndarray, float]]:
+    """{name: (points, offset)}: the web is distance(point) - offset."""
+    az_s, S0 = d["servo_az_deg"], k["S0"]
+    r0 = math.hypot(S0[0], S0[1])
+    W, H, L = CM07["W"], CM07["H"], CM07["L"]
+    z0 = S0[2] - (L - CM07["stub"])
+    zc, y1 = z0 + L / 2, -(1.5 + H) + CM07["lug_top"]
+    y_base = -(1.5 + H)
+    y0 = y1 - CM07["lug_t"]
+    c = CLR
+    groups = {
+        "servo pocket (case + CLR)": (_box_surface(
+            [r0 - W / 2 - c, y_base - c, z0 - c], [r0 + W / 2 + c, -1.5 + c, z0 + L + c]), 0.0),
+        "lug envelope (+ CLR)": (_box_surface(
+            [r0 - W / 2 - c, y0 - c, zc - CM07["lugs"] / 2 - c],
+            [r0 + W / 2 + c + 8.0, y1 + c, zc + CM07["lugs"] / 2 + c]), 0.0),
+    }
+    ped, pil = [], []
+    for dz, on in zip((-12.25, 12.25), PEDESTALS):  # holes on 24.5 [REF-ACT-006]
+        if not on:
+            continue
+        ped.append(_box_surface([FLOOR, min(y_base, y0 - BOSS_L), zc + dz - BOSS_D / 2],
+                                [r0 + W / 2, y0, zc + dz + BOSS_D / 2]))
+        pil.append(np.array([[r0, y0 - s, zc + dz] for s in np.linspace(0, PILOT_L, 9)]))
+    if ped:
+        groups["lug pedestals (material)"] = (np.concatenate(ped), 0.0)
+        groups["lug pilots (dia 1.6)"] = (np.concatenate(pil), PILOT_D / 2)
+    for g in groups:
+        p, off = groups[g]
+        groups[g] = (_to_nacelle(p, az_s), off)
+    # moving chain, swept: horn 3.0, link 3.2, bellcrank 4.0, rod 3.2 (nsv_moving) + CLR
+    caps = [(seg(S0[None].repeat(N, 0), k["H"]), 1.5), (seg(k["H"], k["I"]), 1.6),
+            (np.concatenate([seg(k["C"][None].repeat(N, 0), k["O"]),
+                             seg(k["C"][None].repeat(N, 0), k["I"])]), 2.0),
+            (seg(k["O"], k["B"] - 1.8 * k["ur"], 10), 1.6)]
+    for name, (p, rad) in zip(("horn", "link", "bellcrank arms", "push rod"), caps):
+        groups[f"{name} sweep"] = (p, rad + CLR)
+    # bellcrank well: cylinder r max(arm) + 2.5 on the radial pin axis, -1.5 .. +10.5
+    Rw = max(d["out_arm_mm"], d["in_arm_mm"]) + 2.5
+    th = np.radians(np.arange(0, 360, 5))
+    hs = np.arange(-1.5, 10.51, WEB_H)
+    ring = (np.cos(th)[:, None, None] * k["u"] + np.sin(th)[:, None, None] * k["v"]) * Rw
+    well = k["C"] + ring + hs[None, :, None] * k["ax"]
+    groups["bellcrank well"] = (well.reshape(-1, 3), 0.0)
+    return groups
+
+
+def esc_field():
+    """Signed-distance field to the F1 ESC bay cut (render, cached per process)."""
+    global _ESC_FIELD
+    if _ESC_FIELD is None:
+        from mesh_field import MeshField
+
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "bay.scad"
+            f.write_text("P64_NO_RENDER = 1;\n"
+                         f"include <{REPO / 'airframe/openscad/nacelles'}"
+                         "/nacelle_pod_64mm_tandem.scad>\n"
+                         "$nsv_side = PYLON_SIDE;\nesc_bay_cut();\n")
+            out = Path(td) / "bay.stl"
+            subprocess.run(["openscad", "--backend=manifold", "-o", str(out), str(f),
+                            "-D", "SWIRL_DIR=1", "-D", "PYLON_SIDE=1", "-D", "NACELLE_SIDE=1",
+                            "-D", 'P64_NOZ_LAYOUT="F1"'],
+                           check=True, capture_output=True, cwd=f.parent)
+            _ESC_FIELD = MeshField(trimesh.load_mesh(out), ESC_BOX)
+    return _ESC_FIELD
+
+
+_ESC_FIELD = None
+
+
+def esc_webs(k: dict[str, Any], d: dict[str, float], oml) -> dict[str, float]:
+    """Smallest web (mm) from each servo group to the ESC bay cut, inside the OML, conservative."""
+    fld = esc_field()
+    out = {}
+    for g, (p, off) in web_groups(k, d).items():
+        r = np.hypot(p[:, 0], p[:, 1])
+        p = p[r <= oml(p)]
+        if len(p) == 0:
+            continue
+        dmin = float(np.min(fld(p)))
+        # None = farther than the field's cap (mesh_field.CAP), i.e. not a governing web
+        out[g] = None if dmin >= CAP else dmin - off - fld.err_mm - WEB_H / math.sqrt(2)
+    return out
 
 
 # Lug fastener (Brief J, 2026-11-29): an M2 heat-set insert (dia 3.2) breaks 0.2 mm into the case
@@ -315,6 +433,9 @@ def keepout_margin(k: dict[str, Any], d: dict[str, float]) -> float:
 # M2 in a dia 1.6 pilot, 4 mm deep.  The pedestal envelope follows the fastener: pilot + 2.0 mm
 # wall each side, pilot depth + 2.0 mm floor (AGENTS.md sec. 7).
 PILOT_D, PILOT_L = 1.6, 4.0
+# Which lug holes get a pedestal, (forward, aft): NSV_PEDESTALS.  J1a (1, 1); J2 (1, 0)
+# (--pedestals).
+PEDESTALS = (1, 1)
 BOSS_D, BOSS_L = PILOT_D + 2 * 2.0, PILOT_L + 2.0
 
 
@@ -331,7 +452,9 @@ def in_bosses(p, S0, az_s, clr):
     y0 = -(1.5 + CM07["H"]) + CM07["lug_top"] - CM07["lug_t"]  # lug underside
     y_base = -(1.5 + CM07["H"])
     out = np.zeros(np.shape(z), bool)
-    for dz in (-12.25, 12.25):  # holes on 24.5 [REF-ACT-006]
+    for dz, on in zip((-12.25, 12.25), PEDESTALS):  # holes on 24.5 [REF-ACT-006]
+        if not on:
+            continue
         out |= ((x > FLOOR - clr) & (x < r0 + CM07["W"] / 2 + clr)
                 & (y < y0 + clr) & (y > min(y_base, y0 - BOSS_L) - clr)
                 & (np.abs(z - (zc + dz)) < BOSS_D / 2 + clr))
@@ -389,7 +512,8 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
             Z0N - max(k["S0"][2] + CM07["stub"],
                       servo_corners(k["S0"], d["servo_az_deg"])[:, 2].max())
         ),
-        "keepout_az_margin_deg": keepout_margin(k, d),
+        "esc_web_mm": (webs := esc_webs(k, d, oml)),
+        "esc_web_margin_mm": float(min(v for v in webs.values() if v is not None) - WEB_ESC),
         "case_clearance_violations": case,
         "boss_clearance_violations": bosses,
         "push_only": bool(np.all(np.sum(k["ur"] * k["TC"], 1) > 0)),
@@ -570,18 +694,26 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scad", type=Path, nargs="?", const=SCAD_OUT,
                     help=f"write the F1-B SCAD parameters (default {SCAD_OUT.name})")
     ap.add_argument("--fig", type=Path, default=FIG / "nozzle64_f1_drive.png")
+    ap.add_argument("--design", type=Path,
+                    help="check a candidate instead of DESIGN: a JSON file with a 'design' object "
+                         "(e.g. docs/figures/brief_j/design_J1a.json)")
+    ap.add_argument("--pedestals", default="1,1",
+                    help="lug pedestals fitted, forward,aft (NSV_PEDESTALS): J1a 1,1; J2 1,0")
     a = ap.parse_args(argv)
-    k = solve(DESIGN)
+    global PEDESTALS
+    PEDESTALS = tuple(int(x) for x in a.pedestals.split(","))
+    design = json.loads(a.design.read_text())["design"] if a.design else DESIGN
+    k = solve(design)
     gas = loads(k["ring"])
     req = FS * (SPRING + gas)
     cont, stall = k["MA"] * T_CONT / req, k["MA"] * T_STALL6 / req
     f = forces(k, gas)
-    ck = checks(k, oml_grid(), DESIGN)
+    ck = checks(k, oml_grid(), design)
     if a.scad:
-        write_scad(k, DESIGN, a.scad)
+        write_scad(k, design, a.scad)
     j = int(np.argmax(cont < 1.0)) if np.any(cont < 1.0) else N - 1
     res = {
-        "design": DESIGN,
+        "design": design,
         "rod_mm": k["l_rod"],
         "link_mm": k["l_link"],
         "servo_sweep_deg": k["servo_sweep_deg"],
@@ -648,7 +780,7 @@ def main(argv: list[str] | None = None) -> int:
         and not any(ck["case_clearance_violations"].values())
         and not any(ck["boss_clearance_violations"].values())
         and ck["servo_aft_face_to_housing_mm"] >= 2.0
-        and ck["keepout_az_margin_deg"] >= 0.0
+        and ck["esc_web_margin_mm"] >= 0.0
     )
     print(f"wrote {a.fig} -> {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 2

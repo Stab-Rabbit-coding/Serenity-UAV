@@ -17240,7 +17240,7 @@
       "archived": false
     },
     "tools/nozzle64_f1_drive.py": {
-      "description": "nozzle64_f1_drive.py -- F1 nozzle drive: CM07, horn, link, bellcrank, push rod, ring ear.",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
