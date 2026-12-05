@@ -11092,15 +11092,29 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_j/drive_J1a.json": {
+      "description": "JSON data (20 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_j/drive_J2.json": {
+      "description": "JSON data (20 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_j/measure_J1a.json": {
-      "description": "JSON data (10 top-level keys)",
+      "description": "JSON data (12 top-level keys)",
       "tags": [
         "documentation"
       ],
       "archived": false
     },
     "docs/figures/brief_j/measure_J2.json": {
-      "description": "JSON data (10 top-level keys)",
+      "description": "JSON data (12 top-level keys)",
       "tags": [
         "documentation"
       ],
@@ -17008,6 +17022,14 @@
       ],
       "archived": false
     },
+    "tools/mesh_field.py": {
+      "description": "mesh_field.py -- fast signed distance from points to a closed mesh, for search loops.",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/middle_layout_fit.py": {
       "description": "middle_layout_fit.py -- Rev U (carried forward from Rev T6) middle-section equipment layout and",
       "tags": [
@@ -17451,6 +17473,13 @@
       ],
       "archived": false
     },
+    "tools/servo_cover_bosses.py": {
+      "description": "servo_cover_bosses.py -- find floor-anchored screw-boss sites for the F1 servo cover.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/servo_thermal_standoff.py": {
       "description": "servo_thermal_standoff.py -- ESTIMATED thermal standoff between ESC A's power bay and the CM07.",
       "tags": [
@@ -17685,6 +17714,14 @@
       "description": "Tests for tools/joint_register.py (plan 2026-11-02-001 U1).",
       "tags": [
         "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_mesh_field.py": {
+      "description": "Tests for tools/mesh_field.py and the drive tool's web sampling.",
+      "tags": [
+        "build-tooling",
+        "security"
       ],
       "archived": false
     },
@@ -18134,6 +18171,8 @@
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
       "docs/figures/brief_j/design_J1c.json",
+      "docs/figures/brief_j/drive_J1a.json",
+      "docs/figures/brief_j/drive_J2.json",
       "docs/figures/brief_j/measure_J1a.json",
       "docs/figures/brief_j/measure_J2.json",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad",
@@ -18940,12 +18979,14 @@
       "tools/landing_gear_bay_pad_fit.py",
       "tools/lg_bellcrank_fbd.py",
       "tools/lg_side_hit_study.py",
+      "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
       "tools/nozzle_servo_linkage_64.py",
       "tools/open_mating_faces.py",
       "tools/precommit_index.py",
+      "tools/tests/test_mesh_field.py",
       "tools/tests/test_tail_strike_requirement.py",
       "tools/wing_internal_clearance.py"
     ],
@@ -22203,6 +22244,7 @@
       "tools/lg_wire_layout_study.py",
       "tools/merge_head_cargo_shell.py",
       "tools/merge_middle_rear_shell.py",
+      "tools/mesh_field.py",
       "tools/middle_layout_fit.py",
       "tools/migrate_stl_r2.py",
       "tools/min_stretch_relocation.py",
@@ -22261,6 +22303,7 @@
       "tools/rcs_jets.py",
       "tools/rear_cone_layout_fit.py",
       "tools/scad_flatten.py",
+      "tools/servo_cover_bosses.py",
       "tools/servo_thermal_standoff.py",
       "tools/shift_baked_stl.py",
       "tools/skid_failure_mode_study.py",
@@ -22294,6 +22337,7 @@
       "tools/tests/test_export_pcb_step.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",
+      "tools/tests/test_mesh_field.py",
       "tools/tests/test_nacelle64_assembly_check.py",
       "tools/tests/test_nacelle64_esc_housing.py",
       "tools/tests/test_nacelle64_esc_outline.py",
