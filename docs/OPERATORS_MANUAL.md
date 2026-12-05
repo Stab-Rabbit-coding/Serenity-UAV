@@ -1,5 +1,5 @@
 <!-- SYNC-STAMP
-parent commit: df3dda34
+parent commit: ab06f9c2
 source digest: 9c31c3cfb979
 current-specification/auw_ledger.json: 74ed5c381e
 current-specification/flight_limits.json: 25167e891e
@@ -197,8 +197,8 @@ specific one and says so. Report an error or a disagreement by opening a work it
 
 The Serenity UAV is a high-wing tilt-rotor VTOL aircraft with a permanently bonded printed hull,
 two wings, and **two tilting nacelles**, each carrying **two
-64 mm EDFs in tandem (series)** [`docs/flight_envelope.md` "Design inputs"]. A sealed cargo-bay
-air duct (doors fused shut, one belly service hatch) with a floor winch carries a payload externally on a sling. Eight networked compute nodes fly the
+64 mm EDFs in tandem (series)** [`docs/flight_envelope.md` "Design inputs"]. A belly cargo bay
+with a winch and clamshell doors carries a payload. Eight networked compute nodes fly the
 aircraft with PACE (Primary / Alternate / Contingency / Emergency) failover [root `AGENTS.md` §1].
 
 <!-- AUTO:config -->
@@ -341,9 +341,9 @@ Six RGB LEDs show red (port), green (starboard) and white (aft), with a white be
 [`graphical-build-guide/flight-phases/WBS.md` Phase 5]. They are the anti-collision lighting
 referred to in Ch. 3 for civil-twilight operations [REF-FAA-002 §107.29].
 
-### 2.6 Cargo system *(`docs/CARGO_WINCH_SPECIFICATION.md`)*
+### 2.6 Cargo system *(`docs/CARGO_WINCH_SPECIFICATION.md`; `docs/CARGO_DOOR_LATCH_SPEC.md`)*
 
-A winch and a one-way safety ratchet carry and lower the payload on a line
+Clamshell doors, a winch and a one-way safety ratchet carry and lower the payload on a line
 (1.5 m / 4.9 ft) [`docs/flight_envelope.md` §6.2].
 
 | Condition | Solenoid | Ratchet | Spool | Outcome |
@@ -360,8 +360,7 @@ A winch and a one-way safety ratchet carry and lower the payload on a line
 > **NOTE**
 >
 > The cargo **winch** is not a first-flight item (Phase 7). The cargo **doors** are
-> fused shut (design shift 2026-11-16); the belly service hatch is the only opening. First-flight
-> status: [`docs/FIRST_FLIGHT_READINESS.md`].
+> [`docs/FIRST_FLIGHT_READINESS.md`].
 
 ## Chapter 3 — Operating limitations
 
@@ -536,7 +535,7 @@ The preflight is the Phase 5 **ABCD** check: Airframe, Battery, Comms, Docs.
    [`docs/LANDING_GEAR_ANALYSIS.md`]. Gear is **not flight-cleared** (Ch. 2.1).
 4. EDF intakes and nozzles clear of debris. Rotate each fan by hand: free, no rub.
 5. Nacelles tilt smoothly through 0°–90°; both nacelles are at the same angle (Ch. 6.4).
-6. Belly service hatch closed, seated and fastened; ratchet engaged; line spooled.
+6. Cargo doors open, close and latch; ratchet engaged; line spooled.
 7. Weigh the aircraft. Record AUW and compare with the ledger. Balance per Ch. 5.2.
 
 ### 6.2 B — Battery
@@ -603,7 +602,7 @@ throttle until step 7.
 > **WARNING**
 >
 > **Servos power and move at T+20 ms**, before the flight controller finishes booting. Keep hands
-> and tools clear of the nacelles, nozzles and belly hatch when connecting the battery.
+> and tools clear of the nacelles, nozzles and cargo doors when connecting the battery.
 
 > **NOTE**
 >
@@ -666,12 +665,12 @@ before the next.
 
 ## Chapter 9 — Cargo operations
 
-*Sources: `README.md` mission profile; `docs/CARGO_WINCH_SPECIFICATION.md`.*
+*Sources: `README.md` mission profile; `docs/CARGO_WINCH_SPECIFICATION.md`; `docs/CARGO_DOOR_LATCH_SPEC.md`.*
 
 > **NOTE**
 >
-> The winch is a Phase 7 item. The first flights carry no payload and keep the belly service hatch
-> closed and fastened.
+> The winch is a Phase 7 item. The first flights carry no payload and keep the doors closed and
+> latched.
 
 ### 9.1 Payload
 
@@ -680,11 +679,11 @@ The payload shall be secured and its mass recorded before loading.
 
 ### 9.2 Loading and release *[PLANNED — Phase 7]*
 
-1. Land level beside the payload (Ch. 8.4); the payload is carried externally, not inside the bay.
-2. Attach and secure the payload on its sling; verify the attachment. The belly hatch stays closed.
+1. Land with the cargo doors facing the payload (aircraft level, Ch. 8.4).
+2. Open the doors; load and secure the payload; close and latch the doors; verify the latch.
 3. In flight, a commanded pay-out lowers the payload on the 1.5 m line; the ratchet disengages
    only while commanded.
-4. Retrieval: lower the line, attach the hook, reel in until the payload is seated on the sling.
+4. Retrieval: lower the line, attach the hook, reel in, close the doors.
 
 > **WARNING**
 >
@@ -694,9 +693,9 @@ The payload shall be secured and its mass recorded before loading.
 
 > **CAUTION**
 >
-> The cargo doors are fused shut; the belly service hatch is the only opening. A hatch that
-> does not seat and fasten shall be treated as a failure, because the bay is the tail EDF's air
-> duct; land and inspect [`airframe/fuselage-mid/WBS.md` §1.1.1.4.0].
+> The cargo-door servos run on their own gateway board and the doors rely on a positive
+> mechanical latch, not friction. A door that does not latch shall be treated as a failure; land
+> and inspect [`docs/CARGO_DOOR_LATCH_SPEC.md`].
 
 ## Chapter 10 — Shutdown and postflight
 
@@ -924,7 +923,7 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 
 `README.md` · `AGENTS.md` · `docs/flight_envelope.md` · `docs/failsafe_thresholds.md` ·
 `docs/POWER_DISTRIBUTION.md` · `docs/FIRST_FLIGHT_READINESS.md` · `docs/CARGO_WINCH_SPECIFICATION.md` ·
-`docs/LANDING_GEAR_ANALYSIS.md` · `docs/TILT_DRIVE_CONTROL_SPEC.md` ·
+`docs/CARGO_DOOR_LATCH_SPEC.md` · `docs/LANDING_GEAR_ANALYSIS.md` · `docs/TILT_DRIVE_CONTROL_SPEC.md` ·
 `docs/CG_RELOCATION_STUDY.md` · `graphical-build-guide/flight-phases/WBS.md` ·
 `graphical-build-guide/build_guide_25_test_flight.svg` · `gcs/README.md`
 
@@ -989,7 +988,7 @@ the text and tracked in `WBS.md` §0.10.3.
 
 ### C.1 Preflight (ABCD)
 
-- [ ] **A** Registration · airframe · gear · inlets · tilt · belly hatch · weigh (Ch. 6.1)
+- [ ] **A** Registration · airframe · gear · inlets · tilt · doors · weigh (Ch. 6.1)
 - [ ] **B** Cells · connectors · strap · no swelling (Ch. 6.2)
 - [ ] **C** C2 heartbeat · GPS HDOP ≤ 1.5 · radios · lights (Ch. 6.3)
 - [ ] **D** Documents · ESC cal · spin · tilt cal · write-block · failover · tether test (Ch. 6.4)
