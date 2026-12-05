@@ -166,6 +166,8 @@ NSV_TG_BR  = 4.0;   // [mm] bridge, axial, from the cover skin down to the tongu
                     //      trimmed clear of the servo pocket, nsv_servo_body(NSV_CLR))
 NSV_TG_E   = 1.5;   // [deg] tongue set in from each side of the opening, so the lip has ends
 NSV_TG_CLR = NSV_CLR;   // slot = tongue + 2 x SLS 0.3 (NSV_CLR), split top and bottom
+NSV_TG_BW  = 5.0;   // [deg] bridges only at the tongue's two ends: a full-width bridge well cut
+                    //      off a 43 mm3 ledge strip (az 273-281) that hangs from the forward rim (J2)
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
 // Third screw re-sited 289.5/155 -> 251/156 (2026-11-29), then to 253/156 with the az 251.5 edge: the old site was half in the bellcrank
 // well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
@@ -272,7 +274,9 @@ module nsv_f1_opening() {
                      nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], z0, zl + 0.01);
                      difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
     intersection() { nsv_wedge(a0, a1, z0, zl + NSV_TG_BR); nsv_skin_band(NSV_LIP_T, d_slot); }
-    intersection() { nsv_wedge(a0, a1, zl, zl + NSV_TG_BR); nsv_skin_band(NSV_COVER_T - 0.01, d_slot); }
+    for (w = [[a0, a0 + NSV_TG_BW], [a1 - NSV_TG_BW, a1]])
+        intersection() { nsv_wedge(w[0], w[1], zl, zl + NSV_TG_BR);
+                         nsv_skin_band(NSV_COVER_T - 0.01, d_slot); }
 }
 
 module nsv_pod_cuts() {
@@ -348,8 +352,9 @@ module nsv_f1_cover_body() {
         union() {
             intersection() { nsv_wedge(a0, a1, z0 + NSV_TG_CLR, zl + NSV_TG_BR - 0.3);
                              nsv_skin_band(d_top, d_top + NSV_TG_T); }
-            intersection() { nsv_wedge(a0, a1, zl + 0.3, zl + NSV_TG_BR - 0.3);
-                             nsv_skin_band(NSV_COVER_T - 0.01, d_top + NSV_TG_T); }
+            for (w = [[a0, a0 + NSV_TG_BW - 0.6], [a1 - NSV_TG_BW + 0.6, a1]])
+                intersection() { nsv_wedge(w[0], w[1], zl + 0.3, zl + NSV_TG_BR - 0.3);
+                                 nsv_skin_band(NSV_COVER_T - 0.01, d_top + NSV_TG_T); }
         }
         nsv_lug_tab(2 * NSV_CLR);
         nsv_servo_body(NSV_CLR);

@@ -1,0 +1,86 @@
+{
+ "design": {
+  "pivot_az_deg": 270.1292821796398,
+  "pivot_z_mm": 150.60338442971923,
+  "pivot_r_mm": 39.297887296122425,
+  "out_arm_mm": 7.88954597412154,
+  "out_phase_rad": 4.176946574665202,
+  "in_arm_mm": 7.881164178110947,
+  "in_offset_rad": -1.1905753449311047,
+  "horn_mm": 7.120044351275271,
+  "horn_closed_rad": -0.8550568243596686,
+  "servo_az_deg": 281.8336047243352,
+  "servo_shaft_z_mm": 136.9110314983868
+ },
+ "rod_mm": 13.211972022628743,
+ "link_mm": 18.474349023293215,
+ "servo_sweep_deg": 108.87634709072846,
+ "bellcrank_sweep_deg": 104.31008921706659,
+ "monotonic": true,
+ "MA_closed": 522.8416148085697,
+ "MA_min": 48.05651721399361,
+ "MA_open": 48.05651721399361,
+ "cont_margin_closed": 1.3033347334910403,
+ "cont_margin_open": 2.317266490407343,
+ "cont_margin_min": 0.45163055161010207,
+ "stall6_margin_min": 1.8065222064404083,
+ "continuous_hold_to_ring_deg": 0.7421875,
+ "continuous_window_servo_deg": 12.844534448955406,
+ "dead_centre_margin_deg": {
+  "output arm": 26.054746644446162,
+  "input arm": 26.06981078924558,
+  "horn": 26.064947326275295
+ },
+ "ear_transmission_max_deg": 59.921507672134325,
+ "forces_closed": {
+  "F_ear": 11.802013535222894,
+  "F_rod": 13.879719335436022,
+  "F_link": 6.468433334604332,
+  "M_bc_Nmm": 48.09771516766004,
+  "T_Nm": 0.02257282741264583
+ },
+ "forces_peak": {
+  "F_ear": 11.802013535222894,
+  "F_rod": 13.879719335436022,
+  "F_link": 9.739684966779262,
+  "M_bc_Nmm": 69.59282911435906,
+  "T_Nm": 0.0651416293585882
+ },
+ "checks": {
+  "inside_skin_and_cover": true,
+  "outside_pocket_floor": true,
+  "forward_of_housing": true,
+  "rod_only_in_ear_window": true,
+  "servo_aft_face_to_housing_mm": 14.348968501613228,
+  "esc_web_mm": {
+   "servo pocket (case + CLR)": 2.760013066393659,
+   "lug envelope (+ CLR)": 3.1492548030901344,
+   "lug pedestals (material)": 2.9492548030901315,
+   "lug pilots (dia 1.6)": 4.9482233047033635,
+   "horn sweep": 3.6482233047033628,
+   "link sweep": 3.5482233047033627,
+   "bellcrank arms sweep": 3.1482233047033628,
+   "push rod sweep": 3.5482233047033627,
+   "bellcrank well": 4.881597784707838
+  },
+  "esc_web_margin_mm": 0.16001306639365875,
+  "case_clearance_violations": {
+   "link rod (r 0.8 + 0.6)": 0,
+   "input ball link (2.3 + 0.6)": 0,
+   "output ball link (2.3 + 0.6)": 0,
+   "push rod (1.0 + 0.6)": 0,
+   "bellcrank arms (2.1 + 0.6)": 0,
+   "pivot boss (2.5 + 0.6)": 0
+  },
+  "boss_clearance_violations": {
+   "link rod (r 0.8 + 0.6)": 0,
+   "input ball link (2.3 + 0.6)": 0,
+   "output ball link (2.3 + 0.6)": 0,
+   "push rod (1.0 + 0.6)": 0,
+   "bellcrank arms (2.1 + 0.6)": 0,
+   "pivot boss (2.5 + 0.6)": 0
+  },
+  "push_only": true,
+  "min_skin_margin_mm": 3.7510577654417148
+ }
+}
