@@ -154,6 +154,46 @@ All of these are in WBS NAC-64-SERVO-F1B and NAC-64-SERVO-THERMAL, mirrored into
   - moving parts to cover: 0.024 in (0.6 mm).
 - **Loss:** no change. The CM07 holding heat is 1.27 W (ESTIMATE).
 
+## Subsystems and dependent documents (dependency-aware scrub)
+
+Touched subsystems: **airframe / wings-nacelles** (the 64 mm nacelle pod, the nozzle servo drive
+and its tools), and **docs** (Briefs J and K, the plan, the learning). Dependent subsystems followed:
+the **ESC bay layout** (optimiser inputs `tools/esc70_design*.json`, and Open-Secure-ESC issue #23,
+which is external and unchanged), and **avionics servo integration** (the CM07 rating claims).
+
+Search terms, for each changed fact (non-archive `*.md`, `*.py`, `*.json`, `*.scad`):
+
+| Search terms | Changed fact |
+|---|---|
+| `10 mm owner buffer`, `owner buffer`, `10 mm buffer`, `119.4`, `121.35`, `lug-z-min` | the retired buffer |
+| `1.6 mm cover and 1.0 mm`, `COVER - CLR` | cover clearance 1.0 → 0.6 mm |
+| `KEEPOUT_AZ` | |
+| `P64_NOZ_LAYOUT` | |
+| `65 C` / `65 °C` | CM07 thermal |
+| `NAC-64-SERVO-THERMAL` | |
+
+Findings and dispositions:
+
+- **Updated:**
+  - `tools/nozzle64_f1_drive.py`: docstring clearance 1.0 → 0.6 mm.
+  - `airframe/wings-nacelles/WBS.md`: dated CORRECTED notes beside the two NAC-64-SERVO-F1B entries
+    that state the 119.4 / 121.35 limit.
+  - `tools/esc70_design*.json`: the standoff-audit text (this sprint).
+- **Historical, kept:**
+  - `CLAUDE-MEMORY.md` and the WBS 2026-10-04 entry (origin of the reserve);
+  - the `DESIGN` comment in `nozzle64_f1_drive.py` (notes the J0 point);
+  - older handoffs.
+- **Valid, no change:** the CM07 −10 to +65 °C rating in the root `WBS.md`, plan 2026-11-16-001 and
+  `tools/theme_n_od_briefs.py`. These are ratings, which this sprint did not change; the heat-path
+  requirement lives in NAC-64-SERVO-THERMAL.
+- **Unrelated:** the `119.4` matches in the avionics KiCad analysis, `observer_nose_envelope.json`
+  and `auw_ledger.json` are other quantities.
+- **Open, to re-issue Brief J:** `tools/brief_j_aft_lug_fig.py` still shows "buffer 11.4".
+- **No dependents found** for the `P64_NOZ_LAYOUT` and `layout()` API outside the changed tools and
+  SCAD. F0 consumers read `P64_Z_NOZ`; code-review P2-2 covers the override hazard.
+- **Plan review:** included this time (the updated skill always reviews the plan). Its result is
+  recorded below.
+
 ## Process notes
 
 - **Steps run:**

@@ -34,7 +34,8 @@ METHOD
     at 6.0 V, travel +/-60 deg (KST technical specification 2026-05, open-servo-core-secure
     hardware/CM07_Technical_Specifcation.pdf; not yet in REFERENCES.md, plan 2026-11-16-001 U2).
   * Envelope: every part inside the outer mould line (canonical shell + resized dorsal shroud, made
-    from nacelle_nozzle_servo_64mm.scad nsv_outer()) less the 1.6 mm cover and 1.0 mm, outside the
+    from nacelle_nozzle_servo_64mm.scad nsv_outer()) less the 1.6 mm cover and 0.6 mm (CLR,
+    2 x the SLS tolerance; was 1.0 until 2026-11-30), outside the
     36.4 mm pocket floor, forward of the nozzle housing face (only the rod enters the ear window).
 
 Usage:  /usr/bin/python3 tools/nozzle64_f1_drive.py [--json PATH] [--fig PATH]
