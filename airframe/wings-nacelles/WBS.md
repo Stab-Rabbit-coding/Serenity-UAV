@@ -2428,7 +2428,16 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             - [x] Motor leads re-clocked (`edf_motor_mount_64mm.scad` lead_az 78 / 210, pod
                   `motor_lead_routes`): motor 1 -> ESC B power via the stage-1 conduit (open
                   Z 46-77.4), motor 2 -> ESC A power via the stage-2 slot (opens into the bay at
-                  Z 119+).  Stage-2 cartridge STL must be re-exported (S4.5).
+                  Z 119+). Stage-2 cartridge STLs re-exported for port and starboard on 2026-12-01;
+                  print and fit gates remain open (S4.5).
+            - [x] **Rev U STL export refresh (2026-12-01):** regenerated the 64 mm pods, stage-2
+                  cartridges, nozzle print/preview meshes, servo previews/linkages/covers, and
+                  separate A/B power/logic ESC covers. Superseded covers and nozzle print meshes
+                  are recorded in `archives/README.md` and `archives/MANIFEST.md`. All 143 STL
+                  files pass `tools/validate_stls.py`; the 19-file nacelle dependency closure
+                  passes. FreeCAD export includes these parts; fit and flight-qualification
+                  gates remain open. SLS orientation generation remains blocked by nine
+                  pre-existing missing assignments outside the nacelle outputs.
             - [x] Cavity webs: forward bay-tied web 54.4 (asserted); aft web keeps 139.85.
             - [x] ESC A flat covers (`nacelle_esc_cover_64mm.scad`, RENDER_BAY 0 / 1 into
                   ESC_BAYS): watertight, ~5.7 / 5.6 g, no clash with the pod; louvres 11 x 1.2 x
@@ -2479,9 +2488,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   0 mm3 into the pod; B covers 0 mm3 into board + 0.39 and lift off clean over
                   15 mm (<= 0.2 mm3); masses ~5.3 / 5.2 / 9.5 / 5.7 g (A pwr, A logic, B pwr,
                   B logic).  ESC A covers' only interference is the board corners (below).
-                  The published cover STLs (a/b per side) are the Rev-T pair: re-export as four
-                  per side at S4.5 and add their orientations (the orientation gate already
-                  fails on the old covers -- pre-existing).
+                  The Rev-T cover pair was replaced by four per side (A/B power and logic) on
+                  2026-12-01; cover fit and print-orientation gates remain open (S4.5).
             - [ ] Cavity slivers + trunnion collar wall (NAC-64-HOLLOW-SKIN-2, S4.3); re-bake and
                   gates (S4.5).
         - [ ] **NAC-64-ESC-KEEPOUT-FRAME — inboard / nav keep-outs were mirrored; G1's ESC A power

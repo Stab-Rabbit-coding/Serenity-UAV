@@ -39,4 +39,24 @@ RETIRED = {
     "fuselage/belly_panel.stl": "BOM qty 0 since the 2026-10-19 weight pass (keel tray, "
     "head battery bay gone)",
     "fuselage/battery_tray.stl": "BOM qty 0 (keel tray superseded by the twin pack tray)",
+    "nacelles/esc/nacelle_esc_cover_64mm_port_a.stl": (
+        "superseded by the four-bay G1 set: port ESC A power and logic covers"),
+    "nacelles/esc/nacelle_esc_cover_64mm_port_b.stl": (
+        "superseded by the four-bay G1 set: port ESC B power and logic covers"),
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_a.stl": (
+        "superseded by the four-bay G1 set: starboard ESC A power and logic covers"),
+    "nacelles/esc/nacelle_esc_cover_64mm_stbd_b.stl": (
+        "superseded by the four-bay G1 set: starboard ESC B power and logic covers"),
+    "nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl": (
+        "superseded by explicit local *_print exports and baked assembly previews"),
+    "nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl": (
+        "superseded by explicit local *_print exports and baked assembly previews"),
+    "nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl": (
+        "superseded by explicit local *_print exports and baked assembly previews"),
+    "nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl": (
+        "superseded by explicit local *_print exports and baked assembly previews"),
+    "nacelles/nozzles/nacelle_nozzle_flap_64mm.stl": (
+        "superseded by explicit local *_print export and baked assembly previews"),
+    "nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl": (
+        "superseded by explicit local *_print export and baked assembly previews"),
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-12-05",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -3118,6 +3118,15 @@
       "archived": false
     },
     "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EDF2Cartridge64_Port 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port_print.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -3127,6 +3136,15 @@
       "archived": false
     },
     "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EDF2Cartridge64_Stbd 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -3163,8 +3181,8 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_A 2026-06-11",
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_A_Logic 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3173,8 +3191,8 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_B 2026-06-11",
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3183,8 +3201,8 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_A 2026-06-11",
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_A_Power 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3193,8 +3211,128 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_B 2026-06-11",
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_B_Logic 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_B_Power 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_A_Logic 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_A_Power 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_B_Logic 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_B_Power 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3239,7 +3377,25 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm.stl": {
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleAssembly64_Port 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleAssembly64_Stbd 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -3248,7 +3404,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl": {
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -3257,7 +3413,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl": {
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -3266,7 +3422,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl": {
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -3275,7 +3431,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl": {
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -3284,7 +3440,97 @@
       ],
       "archived": false
     },
-    "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl": {
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleServoPreview64_Port 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleServoPreview64_Stbd 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleServoBellcrank64_Port 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleServoBellcrank64_Stbd 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleServoCover64_Port 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleServoCover64_Stbd 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -3378,7 +3624,7 @@
       "archived": true
     },
     "archives/MANIFEST.md": {
-      "description": "Archive manifest (generated at the Rev U compaction, 2026-11-07)",
+      "description": "Archive manifest (updated 2026-12-01; original Rev U compaction 2026-11-07)",
       "tags": [
         "archive",
         "documentation"
@@ -3453,6 +3699,22 @@
       "description": "\b\u0000\u0000\u0000\u0000\u0000\u0002r\u001bYv.k<",
       "tags": [
         "archive"
+      ],
+      "archived": true
+    },
+    "archives/rev-U-g1-esc-covers-2026-12-01.tar.gz": {
+      "description": "\u000eXh/e \u0004$f@${\u0015\u0011O\u001bD([Q\\\u001b.TW\u000331*\u0015:\b\u000e\u04cb",
+      "tags": [
+        "archive",
+        "power"
+      ],
+      "archived": true
+    },
+    "archives/rev-U-nozzle-print-meshes-2026-12-01.tar.gz": {
+      "description": "\b\u0000\u0000\u0000\u0000\u0000\u0002\u0003\u02ce<-\b\u6e1f_~\u012ba{ZA\u01c9DP\u00078*\u0014W[$m\u0019E\u0017@G\u0002",
+      "tags": [
+        "archive",
+        "propulsion"
       ],
       "archived": true
     },
@@ -10303,7 +10565,6 @@
       "description": "Cargo Clamshell Door \u2014 Cross-Link + Positive Mechanical Latch, Rev A (2026-09-21)",
       "tags": [
         "documentation",
-        "redundancy-failover",
         "security"
       ],
       "archived": false
@@ -17291,6 +17552,14 @@
       ],
       "archived": false
     },
+    "tools/tests/test_bake_hull_frame_nacelle_instances.py": {
+      "description": "Regression tests for hull-frame placement of nacelle-local source meshes.",
+      "tags": [
+        "build-tooling",
+        "propulsion"
+      ],
+      "archived": false
+    },
     "tools/tests/test_bay_a_fwd_mounts.py": {
       "description": "test_bay_a_fwd_mounts.py -- Bay A forward mounts and hatch (plan",
       "tags": [
@@ -18408,7 +18677,6 @@
       "deferred/README.md",
       "docs/AVIONICS_PB2_REDESIGN.md",
       "docs/CARGO_DOOR_GATEWAY_SPEC.md",
-      "docs/CARGO_DOOR_LATCH_SPEC.md",
       "docs/ETHERNET_PHY_TRADE.md",
       "docs/OPERATORS_MANUAL.md",
       "docs/PACE_REBALANCE_BRIEF.md",
@@ -19208,24 +19476,50 @@
       "airframe/stls/fuselage/wing_root_flange_port.stl",
       "airframe/stls/fuselage/wing_root_flange_stbd.stl",
       "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port.stl",
+      "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port_print.stl",
       "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd.stl",
+      "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl",
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_stbd.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port_print.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl",
       "airframe/stls/wings/spar_split_collar.stl",
       "airframe/stls/wings/wing_port_s1223_revo.stl",
       "airframe/stls/wings/wing_stbd_s1223_revo.stl",
@@ -19535,24 +19829,50 @@
       "airframe/stls/fuselage/wing_root_flange_port.stl",
       "airframe/stls/fuselage/wing_root_flange_stbd.stl",
       "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port.stl",
+      "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port_print.stl",
       "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd.stl",
+      "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl",
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_stbd.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port_print.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl",
       "airframe/stls/wings/spar_split_collar.stl",
       "airframe/stls/wings/wing_port_s1223_revo.stl",
       "airframe/stls/wings/wing_stbd_s1223_revo.stl",
@@ -19643,26 +19963,53 @@
       "airframe/placeholders/propulsion/ESC_80A_6S_BLHeli32_deferred.stl",
       "airframe/stls/fuselage/middle_canonical_edf_intake.stl",
       "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port.stl",
+      "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port_print.stl",
       "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd.stl",
+      "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl",
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_stbd.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port.stl",
-      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port_print.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl",
+      "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl",
       "airframe/wings-nacelles/TODO.md",
       "airframe/wings-nacelles/WBS.md",
+      "archives/rev-U-nozzle-print-meshes-2026-12-01.tar.gz",
       "avionics/kicad/Encoder/ENC-NACELLE-1.kicad_pcb",
       "avionics/kicad/Encoder/ENC-NACELLE-1.kicad_prl",
       "avionics/kicad/Encoder/ENC-NACELLE-1.kicad_pro",
@@ -19799,6 +20146,7 @@
       "tools/nozzle_servo_linkage_64.py",
       "tools/prep_nacelle_64_bake.py",
       "tools/tail_edf_flow.py",
+      "tools/tests/test_bake_hull_frame_nacelle_instances.py",
       "tools/tests/test_nacelle_64_scale.py",
       "tools/tests/test_nacelle_esc_service.py",
       "tools/tests/test_nacelle_hollow_profile.py",
@@ -19949,10 +20297,23 @@
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/cargo/battery_cradle.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a.stl",
-      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
+      "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "archives/rev-U-g1-esc-covers-2026-12-01.tar.gz",
       "avionics/kicad/FlightEngineer/kicads/Kaylee.kicad_sch.pre-g351x",
       "docs/BATTERY_MOUNT.md",
       "docs/BATTERY_SPLIT_OPTIONS.md",
@@ -20101,6 +20462,8 @@
       "archives/loose-zips.tar.gz",
       "archives/rev-T-and-earlier.tar.gz",
       "archives/rev-T-frozen.tar.gz",
+      "archives/rev-U-g1-esc-covers-2026-12-01.tar.gz",
+      "archives/rev-U-nozzle-print-meshes-2026-12-01.tar.gz",
       "archives/root-readme-deep-dive-2026-08-03.tar.gz",
       "archives/serenity.tar.gz",
       "archives/stale-20260601.tar.gz",
@@ -21852,6 +22215,7 @@
       "tools/tests/fixtures/open_secure_esc/open_secure_esc_6s_50a_can485_faraday.kicad_pcb",
       "tools/tests/test_allowables.py",
       "tools/tests/test_auw_ledger_cooling.py",
+      "tools/tests/test_bake_hull_frame_nacelle_instances.py",
       "tools/tests/test_bay_a_fwd_mounts.py",
       "tools/tests/test_bay_a_fwd_routes.py",
       "tools/tests/test_bay_a_thermal_budget.py",

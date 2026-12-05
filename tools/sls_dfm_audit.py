@@ -74,7 +74,8 @@ ESCAPE_HOLE_MIN_MM = 2.0                # [REF-MFG-001 p. 6]
 # meshes are for clearance checks only.
 SKIP_TOKENS = ("void_former", "reference", "_ref.", "envelope", "keepout",
                # assembly / kinematic views and metal wire, not printed parts
-               "_assembled", "_deformed", "hull_stance", "hull_legs",
+               "_assembled", "_preview", "_prototype", "_deformed",
+               "hull_stance", "hull_legs",
                "iris-open", "iris-closed", "_wire_")
 
 

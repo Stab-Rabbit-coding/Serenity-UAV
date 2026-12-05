@@ -1232,6 +1232,9 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
       `hover_twin_2200` the headline configuration for the tools that read `hover_4000`.
 - [ ] **BAYA-FWD-09** — Assembly/build guide: use `head_cargo_shell24_2mm_merged_hatch.stl`
     and the new parts; retire the single-cell rail/sled/catch from the assembly.
+    - 2026-12-01: `serenity_assembly.py` now imports the hatch-integrated hull; the assembly
+      Makefile extracts the published middle/rear hull archive. Build-guide updates and the
+      retired single-cell equipment audit remain open.
 - [ ] **BAYA-FWD-10** — Hatch seal (rain/dust) and cover-to-PGND bond decision.
 - [ ] **BAYA-FWD-11** — Place the TACCO antennas and cut the 3 MMCX coax leads to length
     (plan 003 deferred antenna placement).

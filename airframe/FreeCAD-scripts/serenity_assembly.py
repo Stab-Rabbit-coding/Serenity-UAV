@@ -262,7 +262,7 @@ def transform_mesh(obj, rows):
 # nozzle exit at Z = NACELLE_L = 185.2 mm), local X is the spanwise/pylon
 # axis, and local Y is the third (mesh-offset) axis.  This is exactly the
 # STL vertex frame that tools/bake_hull_frame.py bakes via
-# COMPONENTS['Nacelle_Port'] / ['Nacelle_Stbd'].  Every internal mechanism
+# COMPONENTS['Nacelle64_Port'] / ['Nacelle64_Stbd'].  Every internal mechanism
 # part below (gears, sleeves, nozzle, etc.) is modelled in SCAD using this
 # SAME nacelle-local frame, so each part's hull-frame placement is the
 # nacelle's own bake transform applied to the part's local offset:
@@ -290,15 +290,6 @@ R_BAKE = (
     (0.0, -1.0, 0.0),
 )
 
-# Per-side bake translation, READ from tools/bake_hull_frame.py
-# COMPONENTS['Nacelle_Port'] / ['Nacelle_Stbd'] (the single source of truth
-# for the primary nacelle placement).  Until 2026-10-20 these were copied here
-# as R1 numbers.
-T_BAKE_50 = {
-    "port": hd.bake_translation("Nacelle_Port"),
-    "stbd": hd.bake_translation("Nacelle_Stbd"),
-}
-
 # NACELLE GENERATION (Rev T6, 2026-10-03).  64 = the QX 64 mm EDF nacelle
 # (nacelle_pod_64mm_tandem.scad), the build baseline; 50 keeps the legacy
 # 50 mm pod and its internals for reference.  The 64 mm bake translation is
@@ -308,11 +299,12 @@ T_BAKE_50 = {
 # starboard about the old measured plane X -169.241, 1.218 mm off the
 # re-centred starboard pod (5149b8ce).
 NACELLE_GEN = 64
-T_BAKE_64 = {
+if NACELLE_GEN != 64:
+    raise RuntimeError("Only 64 mm nacelles have active hull-frame bake placements.")
+T_BAKE = {
     "port": hd.bake_translation("Nacelle64_Port"),
     "stbd": hd.bake_translation("Nacelle64_Stbd"),
 }
-T_BAKE = T_BAKE_64 if NACELLE_GEN == 64 else T_BAKE_50
 
 # Nacelle pylon-side sign, matching nacelle_pod_64mm_tandem.scad's
 # PYLON_SIDE override table (Rev R1/nacelle-swap, 2026-06-11):
@@ -370,42 +362,13 @@ def nacelle_rows(side, r_local, t_local):
     ]
 
 
-# Nacelle local-frame Z stations, mm (nacelle_pod_64mm_tandem.scad):
-#   intake Z=0 .. STATOR_SLV_Z_START=90.0 .. AFT_SLV_Z_START=122.5 ..
-#   NOZZLE_RING_Z(=CROWN_Z)=166.25 .. NACELLE_L=185.2 (nozzle exit).
-#   PIVOT_Z is the spar-crank / CG station, inside the sleeve span.
-# Hoisted to module level (was local to assemble()) so nacelle_pivot_hull()
-# can use PIVOT_Z; kept together since they share one source (the SCAD).
-STATOR_SLV_Z_START = 90.0
-AFT_SLV_Z_START = 122.5
-# PIVOT_Z — the tilt pivot sits at the rotating assembly's CG, so this is an
-# OUTPUT of a mass roll-up and not a chosen number.  `tools/nacelle_mass_cg.py`
-# is the authority for it; this constant must track that tool's result and the
-# SCAD's own PIVOT_Z, or the assembly tilts the nacelle about the wrong station.
-#
-# UPDATED 2026-09-06 (Rev T4c/T4d): 111.5 -> 107.5.  Raised as LG-33 by the
-# landing-gear session, which found this file still carrying the 2026-07-19
-# figure while the measured CG had moved twice underneath it.
-#
-# The history is worth keeping, because every move was a correction rather than
-# a redesign, and the direction was not always the same:
-#   111.5  2026-07-19, from an ESTIMATED header table that put the pod shell and
-#          both sleeves at 130 g combined
-#   105.8  the pod MEASURED, solid, at 285 g — the CG moved FORWARD
-#   113.8  the pod hollowed with a forward-biased wall (Rev T4b), plus the
-#          in-nacelle harness, which no earlier roll-up had counted at all
-#   107.5  the ESCs sited where they actually FIT (measured bay centroid Z 104)
-#          instead of at plan 003 KTD8's assumed Z 150.6 — a station no board
-#          can occupy, so that lever never existed
+# The 64 mm pivot is derived from the rotating-assembly CG. Keep the SCAD
+# datum and mass roll-up aligned; the latter is the independent check.
+# See nacelle_64_scale.py and tools/nacelle_mass_cg_64.py.
 PIVOT_Z = 107.5  # pivot station = full-assembly nacelle CG; see the note above
-NOZZLE_RING_Z = 166.25  # nozzle ring station (nozzle placement)
-# 64 mm: PIVOT_Z is single-sourced in nacelle_64_scale.scad PIVOT_Z_64 (2026-11-21, S3;
-# Rev T6 typed 109.7 here), re-iterated to the rotating CG by tools/nacelle_mass_cg_64.py;
-# nozzle ring at 187.86 (nacelle_pod_64mm_tandem.scad).
 if NACELLE_GEN == 64:
     import nacelle_64_scale  # noqa: E402  tools/ is on sys.path (above)
     PIVOT_Z = nacelle_64_scale.pivot_z()
-    NOZZLE_RING_Z = 187.86
 
 
 # ---------------------------------------------------------------------------
@@ -528,7 +491,7 @@ def assemble():
     # -------------------------------------------------------------------
     print("[assembly] Fuselage sections (2-section hull) ...", flush=True)
 
-    fwd = add_mesh(doc, _stl("fuselage/head_cargo_shell24_2mm_merged.stl"),
+    fwd = add_mesh(doc, _stl("fuselage/head_cargo_shell24_2mm_merged_hatch.stl"),
                    "Hull_Forward_HeadCargo")
     place_mesh(fwd, PL_IDENTITY)
 
@@ -814,30 +777,24 @@ def assemble():
         stbd_nac.Placement = tilt_placement("stbd")
 
     # -------------------------------------------------------------------
-    # NACELLE INTERNAL COMPONENTS (gear train, nozzle iris, EDF sleeves)
+    # NACELLE INTERNAL COMPONENTS (stage-2 cartridge, nozzle, servo drive)
     # VERIFY: none of these sub-component placements have been validated
     # in FreeCAD; every entry below uses transform_mesh() via the
     # nacelle_rows() helper (see derivation comment above add_mesh()).
-    # Station constants are taken from
-    # airframe/openscad/nacelles/nacelle_pod_64mm_tandem.scad — the
-    # canonical gear-train + iris-nozzle nacelle variant (TODO.md §1.1.3
-    # build-task list references only this variant; the parallel
-    # no-gear-train "_simple"/"_straight" variant is not on the tracked
-    # build path and is NOT placed here).
+    # Part stations are read from the active F0 OpenSCAD sources and generated
+    # linkage parameters.  These VERIFY-tier placements still need a fit census.
     # -------------------------------------------------------------------
     print(
-        "[assembly] Nacelle internal components (gear train, nozzle, sleeves) ...",
+        "[assembly] Nacelle internal components (stage-2 cartridge, nozzle, servo drive) ...",
         flush=True,
     )
 
-    # Nacelle local-frame Z stations -- module-level (STATOR_SLV_Z_START,
-    # AFT_SLV_Z_START, PIVOT_Z, NOZZLE_RING_Z; see their definitions above,
-    # near the NACELLE TILT CONFIGURATION block -- PIVOT_Z is hoisted there
-    # because nacelle_pivot_hull() needs it before assemble() runs).
+    # Nacelle-local stations and linkage placements are baked into the
+    # corresponding hull-frame STLs by tools/bake_hull_frame.py.
 
     if NACELLE_GEN == 64:
-        # 64 mm tilt joint (baked in hull frame, tools/prep_nacelle_64_bake.py
-        # + bake_hull_frame.py): the trunnion is bolted to the pod and tilts
+        # 64 mm tilt joint (baked in hull frame by tools/bake_hull_frame.py):
+        # the trunnion is bolted to the pod and tilts
         # with it; the tilt pinion rides the WING shaft and does not tilt.
         for side in ("port", "stbd"):
             label = "Port" if side == "port" else "Stbd"
@@ -847,19 +804,59 @@ def assemble():
                 tr.Placement = tilt_placement(side)
             add_mesh(doc, _stl(f"wings/wing_tilt_pinion_{side}.stl"),
                      f"Wing_{label}_Tilt_Pinion")
-        # COVERAGE GAPS (joint census, plan 2026-10-03-002 R1): the 50 mm
-        # stator / aft-spider sleeves and the 50 mm nozzle iris do not fit the
-        # 64 mm bore and have no 64 mm counterparts yet (WBS NAC-64-GEOM-01,
-        # nozzle per plan 2026-09-28-001).  Reported, never placed at 50 mm
-        # stations.
-        for gap in ("64 mm stator sleeve", "64 mm aft spider sleeve",
-                    "64 mm nozzle iris", "64 mm EDF rotors/motors", "70 A ESCs"):
+            cartridge = add_mesh(
+                doc,
+                _stl(f"nacelles/edf_motor_mount_64mm_stage2_{side}.stl"),
+                f"EDF2_Cartridge_{label}",
+            )
+            if cartridge is not None:
+                cartridge.Placement = tilt_placement(side)
+
+            nozzle = add_mesh(
+                doc,
+                _stl(f"nacelles/nozzles/nacelle_nozzle_assembly_64mm_{side}_preview.stl"),
+                f"Nacelle_{label}_Nozzle_Assembly",
+            )
+            if nozzle is not None:
+                nozzle.Placement = tilt_placement(side)
+
+            servo_preview = add_mesh(
+                doc,
+                _stl(f"nacelles/servo/nacelle_nozzle_servo_64mm_{side}_preview.stl"),
+                f"Nacelle_{label}_Nozzle_Servo_Preview",
+            )
+            if servo_preview is not None:
+                servo_preview.Placement = tilt_placement(side)
+
+            bellcrank = add_mesh(
+                doc,
+                _stl(f"nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_{side}.stl"),
+                f"Nacelle_{label}_Nozzle_Servo_Bellcrank",
+            )
+            if bellcrank is not None:
+                bellcrank.Placement = tilt_placement(side)
+
+            for bay in ("a_power", "a_logic", "b_power", "b_logic"):
+                cover = add_mesh(
+                    doc,
+                    _stl(f"nacelles/esc/nacelle_esc_cover_64mm_{side}_{bay}.stl"),
+                    f"Nacelle_{label}_ESC_{bay.upper()}_Cover",
+                )
+                if cover is not None:
+                    cover.Placement = tilt_placement(side)
+
+            servo_cover = add_mesh(
+                doc,
+                _stl(f"nacelles/servo/nacelle_nozzle_servo_cover_64mm_{side}.stl"),
+                f"Nacelle_{label}_Nozzle_Servo_Cover",
+            )
+            if servo_cover is not None:
+                servo_cover.Placement = tilt_placement(side)
+
+        for gap in ("64 mm EDF rotors/motors", "ESC boards"):
             print(f"[assembly] COVERAGE GAP: {gap} — no placed solid", flush=True)
 
-    # Rev U: the 50 mm sleeve / spider / pushrod placements that lived here were removed with
-    # the 50 mm nacelle sources (frozen in archives/rev-T-frozen.tar.gz).  The 64 mm nacelle's
-    # parts are listed in tools/check_nacelle_deps.py; the ones still unplaced are reported
-    # as COVERAGE GAPs above.
+    # Rev U: the retired 50 mm sleeve / spider / pushrod parts remain archived.
     # -------------------------------------------------------------------
     # NACELLE SERVO BRACKETS — Fuselage-mounted tilt-control actuators
     # VERIFY: all parts imported at origin (identity placement).
