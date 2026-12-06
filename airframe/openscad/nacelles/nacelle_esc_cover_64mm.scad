@@ -232,5 +232,10 @@ module nacelle_esc_housing_cover_64mm(b) {
     cover_region(b); }
 }
 
-if (bay_is_housed(COVER_BAY)) nacelle_esc_housing_cover_64mm(COVER_BAY);
-else nacelle_esc_cover_64mm();
+// The pod is subtracted last (2026-12-06): the H1 solid is built on the stbd scan and mirrored, and
+// the port scan differs by up to 3.8 mm, which left 0.4-1.5 mm3 of port cover inside the pod.
+difference() {
+    if (bay_is_housed(COVER_BAY)) nacelle_esc_housing_cover_64mm(COVER_BAY);
+    else nacelle_esc_cover_64mm();
+    nacelle_pod(swirl_dir = SWIRL_DIR);
+}

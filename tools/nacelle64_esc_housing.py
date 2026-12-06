@@ -101,6 +101,7 @@ LOUVRE_W, LOUVRE_L, LOUVRE_P = 1.2, 18.0, 3.0  # Z width, circumferential length
 LOUVRE_FWD_N, LOUVRE_AFT_N = 4, 7  # slots per field (power face)
 LOUVRE_END = 4.0  # field inset from the bay end (= ESC_LEDGE_W / 2, as the flat cover)
 FOD_SCREEN_GROSS_MIN = 230.4  # mm2: nacelle_pod_64mm_tandem.scad FOD screen sizing
+SPECK_MM3 = 20.0  # proud pieces smaller than this are dropped (loose after the cover cut)
 X_BURY = 36.0  # housing base buried inside the skin (r), so the union is clean
 
 # G1 bays (port-frame = render-frame hinge azimuth; Z = board span incl. harness reserves)
@@ -248,6 +249,17 @@ def build():
         x = housing(b, role)
         hs = x if hs is None else hs + x
     proud = hs - oml
+    # Drop isolated proud specks (< SPECK_MM3): where the housing dips under the skin a lone
+    # bump can stand proud on its own, and the cover cut then leaves it loose (ESC A logic,
+    # 11.7 mm3 at az 236-245, Z 81-86, 2026-12-06).  The board-enclosure and wall checks below
+    # run on what is kept.
+    parts = proud.decompose()
+    specks = [p.volume() for p in parts if p.volume() < SPECK_MM3]
+    kept = [p for p in parts if p.volume() >= SPECK_MM3]
+    proud = kept[0]
+    for p in kept[1:]:
+        proud = proud + p
+    hs = proud
     housed = oml + hs
     boards_b = board(G1_BAYS[ESC][0], ENV["power"]) + board(G1_BAYS[ESC][1], ENV["logic"])
     m = tmesh(proud)
@@ -265,6 +277,7 @@ def build():
         "louvres_blocked": blocked,
         "louvre_gross_area_mm2": round(len(louvre_z(G1_BAYS[ESC][0])) * LOUVRE_W * LOUVRE_L, 1),
         "fod_screen_gross_min_mm2": FOD_SCREEN_GROSS_MIN,
+        "dropped_specks_mm3": [round(v, 2) for v in specks],
     }
     return proud, rep
 

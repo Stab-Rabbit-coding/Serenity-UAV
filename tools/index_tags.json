@@ -3226,6 +3226,16 @@
       ],
       "archived": false
     },
+    "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl": {
       "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_A_Logic 2026-06-11",
       "tags": [
@@ -19860,6 +19870,7 @@
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
+      "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
@@ -20216,6 +20227,7 @@
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
+      "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
@@ -20353,6 +20365,7 @@
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
+      "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
@@ -20683,6 +20696,7 @@
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/cargo/battery_cradle.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
+      "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",

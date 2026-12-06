@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 74732142.378882,
-   "T_W": 1.402684,
+   "I_pitch_gmm2": 74732141.501171,
+   "T_W": 1.402685,
    "cg": [
     -0.110692,
-    347.916724,
-    157.460249
+    347.91673,
+    157.460256
    ],
-   "k_pitch_mm": 105.154879,
-   "mass_g": 6758.472841
+   "k_pitch_mm": 105.154916,
+   "mass_g": 6758.468099
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 75090755.518503,
-   "T_W": 1.382433,
+   "I_pitch_gmm2": 75090754.62722,
+   "T_W": 1.382434,
    "cg": [
     -0.109094,
-    347.494928,
-    157.915582
+    347.494934,
+    157.91559
    ],
-   "k_pitch_mm": 104.643243,
-   "mass_g": 6857.472841
+   "k_pitch_mm": 104.643278,
+   "mass_g": 6857.468099
   },
   "hover_4000": {
-   "I_pitch_gmm2": 74876972.878381,
-   "T_W": 1.429719,
+   "I_pitch_gmm2": 74876971.902259,
+   "T_W": 1.42972,
    "cg": [
     -0.112826,
-    347.186913,
-    158.90121
+    347.186918,
+    158.901218
    ],
-   "k_pitch_mm": 106.266246,
-   "mass_g": 6630.672841
+   "k_pitch_mm": 106.266283,
+   "mass_g": 6630.668099
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 83465747.05926,
-   "T_W": 1.425848,
+   "I_pitch_gmm2": 83465746.32782,
+   "T_W": 1.425849,
    "cg": [
     -0.11252,
-    337.868938,
-    159.175818
+    337.868937,
+    159.175827
    ],
-   "k_pitch_mm": 112.043498,
-   "mass_g": 6648.672841
+   "k_pitch_mm": 112.043538,
+   "mass_g": 6648.668099
   }
  },
  "cooling_airflow": {
@@ -94,9 +94,9 @@
  },
  "pitch_inertia": {
   "I_kg_m2": 0.083466,
-  "I_lbm_in2": 285.217038,
+  "I_lbm_in2": 285.217035,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.411161
+  "k_pitch_in": 4.411163
  },
  "rows_hover": [
   {
@@ -706,7 +706,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 982.44,
+   "mass_g": 982.43,
    "name": "Nacelle port rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -718,7 +718,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 982.44,
+   "mass_g": 982.43,
    "name": "Nacelle stbd rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -2299,7 +2299,7 @@
  "subtotals_hover_g": {
   "BOM": 2386.904,
   "GAP": 295.9714,
-  "NACELLE": 1972.670059,
+  "NACELLE": 1972.665317,
   "PRINT": 1975.127383
  },
  "thrust_gf": 9480.0,

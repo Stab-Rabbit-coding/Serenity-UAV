@@ -2488,8 +2488,10 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   and the cover aero load.
             - [x] Tongue corner bridges 5 -> 8 deg (owner 2026-12-06), checked at 5 / 8 / 11 deg on
                   J1a: cover one body, zero overlap, no new loose bodies; cover +14.6 mm3.
-            - [ ] Tiny sealed void 0.76 mm3 in the pod at az 319, r 37, Z 148-153 (found
-                  2026-12-06, below the 1 mm3 loose-body filter; pre-existing; trace and remove).
+            - [x] Tiny sealed void 0.76 mm3 in the pod at az 319, r 37, Z 148-153. FIXED 2026-12-06:
+                  `hollow_cavity()`'s 48-facet grid dips within 0.18 mm of `cavity_duct_wall()`, cutting
+                  a 0.78 mm3 lens off the cavity (a trapped-powder pocket). The sector is now kept solid,
+                  X-mirrored for port (az 215-228). Both pods watertight, no void above 0.002 mm3.
             - [ ] BRIEF J (owner 2026-11-29: "full /decision-brief, it hits multiple disciplines") --
                   aft CM07 lug retention. IN PROGRESS. Facts so far:
                   (1) BUG FIXED: under F1 the dorsal shroud (generated round L1, added after the
@@ -2558,8 +2560,11 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   - All 8 covers: boards 0 mm3, servo cover 0 mm3, manifold NoError. Stbd covers vs
                     pod 0 mm3; port 0-1.46 mm3, the same kind as the port ESC B logic cover at HEAD
                     (1.22 mm3, mirrored stbd housing on the port scan, shells differ up to 3.8 mm).
-                  - Open: the stbd ESC A logic cover leaves a loose 1.4 mm3 sliver of the housing
-                    feather edge (r 44-46, az 243-245, Z 81.6-85.3). Remove it before printing.
+                  - FIXED 2026-12-06: the loose 1.4 mm3 sliver on the stbd ESC A logic cover came from
+                    an isolated 11.7 mm3 proud bump in the housing. The generator now drops proud
+                    pieces under 20 mm3 (`SPECK_MM3`); the boards stay enclosed and the wall stays 1.9 mm.
+                    The covers now subtract the pod last, so the port covers' 0.4-1.5 mm3 overlaps are
+                    gone. All 8 covers: no loose bodies, boards 0, pod 0, manifold NoError.
             - [x] (resolved above) **FINDING 2026-12-06: the ESC A flat covers cut into the board envelope at the panel
                   edges.** Power cover 85.5 mm3 (r 41.1-43.4, Z 133-157; was 43.2 at 2.0 mm parts);
                   logic cover 10.5 mm3 (r 42.5-44.0, Z 80-87), unchanged. The same holds on F0, so

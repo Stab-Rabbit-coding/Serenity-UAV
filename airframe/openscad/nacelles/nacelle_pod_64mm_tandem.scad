@@ -2166,6 +2166,14 @@ module hollow_cavity() {
         // the cavity left 0.3 mm between the 2.5 mm-deep emitter recess and the cavity.
         nav_pocket_keepout(pylon_side = PYLON_SIDE);
 
+        // Keep a sealed cavity scrap solid (found 2026-11-29 as a 0.76 mm3 void; traced 2026-12-06):
+        // here the 48-facet cavity grid dips to within 0.18 mm of cavity_duct_wall(), which cut a
+        // 0.78 mm3 lens (r 37.16-37.34, az 312-325 stbd, Z 147.8-152.7) off the main cavity -- a
+        // trapped-powder pocket in an SLS part.  Port: the X-mirror (az 215-228).
+        mirror([PYLON_SIDE < 0 ? 1 : 0, 0, 0])
+            translate([0, 0, 146.8]) rotate([0, 0, 309])
+                rotate_extrude(angle = 19, $fn = 96) translate([30.0, 0]) square([8.0, 7.0]);
+
         // Keep the vestigial-boss cleanup region solid.  smooth_boss_shave()
         // trims the canonical shell back to a MEASURED contour at this station,
         // and the cavity's own 48-facet surface crosses that contour at a
