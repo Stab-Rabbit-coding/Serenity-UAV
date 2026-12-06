@@ -105,7 +105,7 @@ F1_FLAP_L = 46.6
 # Brief J option J1a, chosen by the owner 2026-12-06: re-solved by tools/nozzle64_f1b_search.py
 # --lug-z-min 117.4 --keepout-extra 2.5 --seed 2 (2026-11-29; docs/figures/brief_j/design_J1a.json),
 # re-checked under Brief K K1 at CLR 0.6 (servo-to-ESC web 3.01 mm >= 2.6).  The superseded
-# committed drive (b55ce29c, Brief J's J0/J2) is docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad.
+# committed drive (b55ce29c, Brief J's J0/J2): docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad.
 DESIGN = {
     "pivot_az_deg": 270.129282,
     "pivot_z_mm": 150.603384,

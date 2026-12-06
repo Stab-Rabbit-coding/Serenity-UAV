@@ -7,7 +7,7 @@ the option's SCAD overrides and measures, on the mesh:
     (axial, the pocket end face is a Z plane in the servo frame), wall = second hit - first hit, at
     eight depths down the hole;
   * pedestal volume / mass (pod with minus without pedestals) and loose bodies;
-  * the servo-cut to ESC-cut web (tools/brief_j_measure.py's method), since the insert bore is a cut.
+  * the servo-cut to ESC-cut web (brief_j_measure.py's method): the insert bore is a cut.
 The wall expected from the geometry is 2.0 (hole past the case end, REF-ACT-006) - end clearance -
 hole radius; the mesh value cross-checks it.
 
