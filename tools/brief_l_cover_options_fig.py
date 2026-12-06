@@ -261,10 +261,12 @@ def main(argv=None) -> int:
     for opt in ("A", "B", "C"):
         pod, crop, cov, _ = meshes["A" if opt == "A" else "base"]
         hw, probes, arrows = option_hardware(opt, g, frc)
-        field = MeshField(pod, box=[centre - 40, centre + 40])
         inter = {}
-        for name, pts, rad in probes:
-            dmin = float(np.min(field(np.asarray(pts))) - rad)
+        for name, pts, rad in probes:   # one small field per part (a single 80 mm field ran OOM)
+            pts = np.asarray(pts, float)
+            field = MeshField(pod, box=[pts.min(0) - 8, pts.max(0) + 8], max_edge=0.3)
+            dmin = float(np.min(field(pts)) - rad)
+            del field
             inter[name] = round(dmin, 2)
         report["options"][opt] = {"interference_mm (negative = clash with pod)": inter}
         ext = work / f"ext_{opt}.scad"
