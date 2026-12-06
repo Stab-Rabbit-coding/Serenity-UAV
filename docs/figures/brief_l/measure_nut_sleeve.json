@@ -1,0 +1,19 @@
+{
+ "tag": "J1a-nut-sleeve",
+ "params": "airframe/openscad/nacelles/nozzle_servo_f1b_params.scad",
+ "side": 1,
+ "pedestals": "1,1",
+ "wall_to_esc_bay_mm": 3.039359506619625,
+ "wall_at": {
+  "r": 41.57332195567056,
+  "az": 251.33368920189773,
+  "z": 134.88554497997853
+ },
+ "samples_inside_oml": 22958,
+ "pedestal_mm3": 343.0569601827301,
+ "pedestal_g": 0.3705015169973485,
+ "loose_bodies_mm3": [],
+ "main_watertight": true,
+ "web_required_mm": 2.6,
+ "web_pass": true
+}

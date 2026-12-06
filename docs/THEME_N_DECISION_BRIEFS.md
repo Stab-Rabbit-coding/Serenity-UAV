@@ -1408,6 +1408,7 @@ As built:
   | Radial outer | 1.5 mm |
   | Radial inner | 5.07 mm |
 
+- **ESC web.** Servo-to-ESC A web 0.120 in (3.04 mm) ≥ 2.6; pedestals 0.0008 lbm (0.37 g) per nacelle (`docs/figures/brief_l/measure_nut_sleeve.json`).
 - **Mesh.** No loose bodies; main body watertight. Two pre-existing touching edges near r 37,
   az 271–276, Z 144–150 (older renders had eight) are logged in the WBS.
 
