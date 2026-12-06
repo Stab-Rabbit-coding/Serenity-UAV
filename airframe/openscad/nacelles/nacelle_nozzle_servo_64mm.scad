@@ -113,13 +113,37 @@ module nsv_servo_body(clr = 0, clr_z = undef) {
             cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * cz]);
 }
 
+// Bellcrank boss sizes (F1-B review fix, 2026-12-06): Ø5.8 ends round the Ø1.8 M2 taps (2.0 mm wall; Ø6 touched the lug pedestals)
+// and a Ø6.1 hub round the Ø2.1 pin (2.0 mm wall) -- the AGENTS.md sec. 7 2.0 mm boss wall; the
+// printed part was Ø4.2 / Ø5.0 (1.2 / 1.45 mm).  F0 (L1) keeps the old part.
+NSV_BC_END_D = NSV_F1 ? 5.8 : 4.2;
+NSV_BC_HUB_D = NSV_F1 ? 6.1 : 5.0;
+NSV_BC_ARM_D = NSV_F1 ? 5.8 : 4.0;   // swept arm envelope (was 4.0 both)
+// F1-B bellcrank as the printed part (S5 2026-12-06): a 3.0 mm plate in the U-V (arm) plane on the
+// radial pivot pin, from the pivot face outward (W = U x V = radial), output arm at angle ph.  The
+// isotropic sphere sweep used before reached 2.9 mm radially inward with the Ø5.8 ends and thinned
+// the pocket-to-cartridge-bore floor to 0.93 mm.  d_add grows it on every side.
+module nsv_f1_bellcrank_at(ph, d_add = 0) {
+    w = cross(NF1_U, NF1_V);
+    multmatrix([[NF1_U[0], NF1_V[0], w[0], NF1_C[0]], [NF1_U[1], NF1_V[1], w[1], NF1_C[1]],
+                [NF1_U[2], NF1_V[2], w[2], NF1_C[2]], [0, 0, 0, 1]])
+        rotate([0, 0, ph]) translate([0, 0, -d_add / 2]) hull() {
+            cylinder(d = NSV_BC_HUB_D + d_add, h = 3.0 + d_add, $fn = 24);
+            rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, 0])
+                cylinder(d = NSV_BC_END_D + d_add, h = 3.0 + d_add, $fn = 20);
+            translate([NV_L_OUT, 0, 0]) cylinder(d = NSV_BC_END_D + d_add, h = 3.0 + d_add, $fn = 20);
+        }
+}
 // Everything that moves, swept over the stroke (for cuts) or at fraction f.
 module nsv_moving(f, d_add = 0) {
     th = nsv_th(f); ph = nsv_phi(f); ps = nsv_psi(f);
     nsv_seg(NV_SHAFT, nsv_horn(th), 3.0 + d_add);                        // horn
     nsv_seg(nsv_horn(th), nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), 3.2 + d_add); // link + ball links
-    nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, 4.0 + d_add);  // bellcrank in-arm
-    nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), 4.0 + d_add);                  // bellcrank out-arm
+    if (NSV_F1) nsv_f1_bellcrank_at(ph, d_add);                               // bellcrank plate
+    else {
+        nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, NSV_BC_ARM_D + d_add);  // bellcrank in-arm
+        nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), NSV_BC_ARM_D + d_add);                  // bellcrank out-arm
+    }
     nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);           // rod + ball link
 }
 // Aft part of the mechanism only (bellcrank output arm + rod): the part that
@@ -141,8 +165,9 @@ module nsv_moving_part(f, i, d_add = 0) {
     th = nsv_th(f); ph = nsv_phi(f); ps = nsv_psi(f);
     if (i == 0) nsv_seg(NV_SHAFT, nsv_horn(th), 3.0 + d_add);
     if (i == 1) nsv_seg(nsv_horn(th), nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), 3.2 + d_add);
-    if (i == 2) nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, 4.0 + d_add);
-    if (i == 3) nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), 4.0 + d_add);
+    if (i == 2) { if (NSV_F1) nsv_f1_bellcrank_at(ph, d_add);    // the printed plate (F1)
+                  else nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, 4.0 + d_add); }
+    if (i == 3 && !NSV_F1) nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), 4.0 + d_add);
     if (i == 4) nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);
 }
 module nsv_sweep_tight(d_add) {
@@ -331,7 +356,7 @@ module nsv_drive_cuts() {
                          cube([4, NV_SERVO[2] + 2 * NSV_CLR, NV_SERVO[0] + 2 * NSV_CLR]); }
         translate(NV_C) rotate([0, 0, NV_C_AZ]) rotate([0, 90, 0])
             // sized from the LONGER arm: L1 had out 14.0 / in 4.5, F1-B has out 9.8 / in 10.8 (2026-11-29)
-            translate([0, 0, -1.5]) cylinder(r = max(NV_L_OUT, NV_L_IN) + 2.5, h = 12, $fn = 48);
+            translate([0, 0, -1.5]) cylinder(r = max(NV_L_OUT, NV_L_IN) + NSV_BC_END_D / 2 + 0.4, h = 12, $fn = 48);
         // pivot pin bore (radial), Ø2 press into the floor boss
         translate(NV_C) rotate([0, 0, NV_C_AZ]) translate([-6.0, 0, 0])
             rotate([0, 90, 0]) cylinder(d = 2.0, h = 6.0, $fn = 16);
@@ -516,9 +541,10 @@ module nsv_f1_rod_slide_clearance_ring_frame(d = 4.0, travel = 14) {
 module nsv_bellcrank() {
     difference() {
         hull() {
-            cylinder(d = 5.0, h = 3.0, $fn = 32);
-            rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, 0]) cylinder(d = 4.2, h = 3.0, $fn = 24);
-            translate([NV_L_OUT, 0, 0]) cylinder(d = 4.2, h = 3.0, $fn = 24);
+            cylinder(d = NSV_BC_HUB_D, h = 3.0, $fn = 32);
+            rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, 0])
+                cylinder(d = NSV_BC_END_D, h = 3.0, $fn = 24);
+            translate([NV_L_OUT, 0, 0]) cylinder(d = NSV_BC_END_D, h = 3.0, $fn = 24);
         }
         translate([0, 0, -1]) cylinder(d = 2.1, h = 5, $fn = 16);                       // pin
         rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, -1]) cylinder(d = 1.8, h = 5, $fn = 12); // M2 tap

@@ -2082,7 +2082,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     gear reaction. The LG-11 coupon is **demoted here** from a gate to a
     packaging convenience (flange FOS 29.2 / 87.6 / 274.6 at 5 / 15 / 47 MPa).
     Full spec: `docs/WING_ATTACH_INTERFACE.md` §3, WA-R1/R1b/R2..R6.
-- [ ] **SPAR-20-8 (U8)** — Re-datum the nozzle drive onto the fixed trunnion
+- [x] **SPAR-20-8 (U8)** — CLOSED 2026-12-06 as SUPERSEDED: the F1-B servo nozzle drive (pod-mounted KST CM07 + bellcrank, NAC-64-SERVO-F1B) has no spar crank and no trunnion-datum drive; the S6 2026-11-28 triage marked this stale. Original: Re-datum the nozzle drive onto the fixed trunnion
     (a fixed datum is better than the retired rotating one); delete the spar
     crank; re-verify full iris travel.
 - [ ] **SPAR-20-9 (U9)** — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but
@@ -2511,6 +2511,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   118.4 (9 mm) margin 0.233; 117.4 (8 mm) 0.302; 116.4 (7 mm) 0.327.
                   (4) NEW FINDING: the 3 cover-screw M2 inserts render as sealed voids (bore r
                   38.6-44 ends under the ledge surface); check against the ledge radius (also F0).
+                  **CLOSED for F1 2026-12-06:** the F1 cover screws sit in the floor bosses (Brief L
+                  option A) and the default F1 pods have no void above 0.002 mm3 (both sides, after
+                  the cavity-scrap fix). F0 is the legacy layout and is not re-checked.
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
                   "use the thicknesses derived from the material studies"), not the 2.0 mm
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives
@@ -2540,9 +2543,25 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   (Z 160.25); B80 re-checked.
             - [ ] PIVOT_Z_64 -> 109.73 via PIVOT-RC; hull re-bake; tilt-sweep (-5..+135 deg),
                   OD-17 fairing and canonical nacelle-to-wing placement re-checks; AUW ledger.
-            - [ ] F1-B review fixes: dia 6 mm bellcrank bosses; CM07 pocket-to-liner wall
-                  (1.33 mm < 2.0 mm); cam re-derived so the F1 flaps clear the unison ring.
-            - [ ] Lateral (cross-axis) CG check added to the nacelle roll-up.
+            - [x] F1-B review fixes, 2026-12-06.
+                  - **Bellcrank bosses:** Ø5.8 arm ends round the Ø1.8 M2 taps and a Ø6.1 hub
+                    round the Ø2.1 pin, i.e. 2.0 mm walls (were Ø4.2 / Ø5.0, 1.2 / 1.45 mm). Ø6.0
+                    ends touched the lug pedestals. Drive tool PASS with arms 2.9 + 0.6 and hub
+                    3.05 + 0.6.
+                  - **Bellcrank sweep:** the pocket cuts now sweep the printed plate itself
+                    (`nsv_f1_bellcrank_at`: 3 mm thick, outboard of the r 39.3 pivot), not an
+                    isotropic sphere sweep. The sphere sweep with the bigger ends had thinned the
+                    floor to 0.93 mm.
+                  - **Pocket-to-cartridge-bore wall** (az 278-282, Z 158-160, over the r 34.7 bore):
+                    1.42 -> 1.76 mm. The output ball link (r 2.3 + 0.6 running clearance) caps it at
+                    1.70-1.89 mm for az 270-282, so 2.0 mm there needs a design change (smaller ball
+                    link, pivot outboard) or an owner-accepted deviation. OPEN, owner.
+                  - **Cam re-derived:** done 2026-12-06 (iris item above).
+            - [x] Lateral (cross-axis) CG check, 2026-12-06: `nacelle_mass_cg_64.py` prints it.
+                  - Stbd frame: X +1.27 mm (along the tilt axis), Y -0.90 mm (lever arm).
+                  - Gravity moment on the tilt drive is at most 0.077 lbf.in (0.0086 N.m).
+                  - ESTIMATE: ESC, cover and drive rows are placed at their azimuths; harness rows
+                    are left out.
             - [ ] Await the shorter-board layout from Open-Secure-ESC issue #23.
         - [ ] **NAC-64-ESC-BAYS — G1 four-bay layout built into the pod SCAD (S4.1/S4.2, 2026-11-22).**
             - [x] Power-bay part height 0.079 -> 0.104 in (2.0 -> 2.64 mm), owner 2026-12-06: "The ESC
@@ -3081,7 +3100,18 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         mm)), pivot residual +0.372 → +0.340 in (+9.45 → +8.64 mm), hover arm +0.032 in (+0.81 mm),
         nozzle tip 0.032 in (0.81 mm) lower; AUW +0.015 lbm (6.9 g) for both. The insert length itself
         moves brass by about 0.0002 lbm (0.1 g) per insert.
-    - [ ] **NAC-64-ASM-04 — assembly-check coverage gaps.** Not yet in
+    - [ ] **NAC-64-ASM-04 — assembly-check coverage gaps.** PROGRESS 2026-12-06 (S5):
+        - `nacelle64_assembly_check.py --extra NAME=STL` sweeps nacelle-local moving parts with the
+          pod. With the iris at flaps closed and open and the F1-B servo drive preview: 0 mm3
+          against the wing, spar, pinion and fairing over -5..+135 deg. The only contact is
+          trunnion|pinion, 2-26 mm3 (the gear mesh as modelled, carried).
+        - Port runs X-mirrored into the tool's +1 frame and matches stbd.
+        - Rotors, motors and ESC boards have placed reference envelopes
+          (`nacelle_internals_ref_64mm.scad`): 0 mm3 against both pods and all covers.
+        - Hover ground clearance on the 3.0 in gear is +1.26 in (`nacelle_mass_cg_64.py`).
+        - Still open: 6804 bearings, phase and nav leads, hull clearance at tilt (needs the hull
+          in the tool's frame).
+        Original: Not yet in
         `tools/nacelle64_assembly_check.py`: nozzle flaps and servo linkage
         (published placement needed), rotors, ESC boards and covers (unpublished,
         NAC-64-GEOM-03), 2 x 6804-ZZ bearings, hull and ground clearance, phase

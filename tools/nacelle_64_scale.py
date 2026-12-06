@@ -49,13 +49,91 @@ def _eval(node, env):
     raise ValueError(f"unsupported expression in scale file: {ast.dump(node)}")
 
 
-_TERNARY = re.compile(r"^(?P<c>[^?]+?)\s*\?\s*(?P<a>[^:]+?)\s*:\s*(?P<b>.+)$")
+def _top_level(expr: str, ch: str) -> int:
+    """Index of the first `ch` outside strings and brackets, or -1 (code review P2-3)."""
+    depth, quote = 0, None
+    for i, c in enumerate(expr):
+        if quote:
+            if c == quote:
+                quote = None
+        elif c in "\"'":
+            quote = c
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif c == ch and depth == 0:
+            return i
+    return -1
+
+
+def _closing(expr: str, i: int) -> int:
+    """Index of the bracket that closes the one at `i` (strings skipped), or -1."""
+    depth, quote = 0, None
+    for j in range(i, len(expr)):
+        c = expr[j]
+        if quote:
+            if c == quote:
+                quote = None
+        elif c in "\"'":
+            quote = c
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+            if depth == 0:
+                return j
+    return -1
 
 
 def _py(expr: str) -> str:
-    """SCAD `c ? a : b` -> Python `(a) if (c) else (b)`; anything else unchanged."""
-    m = _TERNARY.match(expr.strip())
-    return f"({m['a']}) if ({m['c']}) else ({m['b']})" if m else expr
+    """SCAD `c ? a : b` -> Python `(a) if (c) else (b)`; anything else unchanged.
+
+    The split ignores `?` and `:` inside strings and brackets, and the false branch is translated
+    again, so nested (right-associative) ternaries work (code review P2-3, 2026-12-06).
+    """
+    e = expr.strip()
+    if e.startswith("(") and _closing(e, 0) == len(e) - 1:
+        return f"({_py(e[1:-1])})"           # a parenthesised ternary as a branch
+    q = _top_level(e, "?")
+    if q < 0:                              # no ternary here: translate inside each (...) group
+        out, i = [], 0
+        while i < len(e):
+            if e[i] == "(" and (j := _closing(e, i)) > 0:
+                out.append(f"({_py(e[i + 1:j])})")
+                i = j + 1
+            elif e[i] in "\"'":
+                j = e.find(e[i], i + 1)
+                j = len(e) - 1 if j < 0 else j
+                out.append(e[i:j + 1])
+                i = j + 1
+            else:
+                out.append(e[i])
+                i += 1
+        return "".join(out)
+    rest = e[q + 1:]
+    depth, quote, k, nest = 0, None, -1, 0
+    for i, c in enumerate(rest):          # the ':' that closes THIS '?', skipping nested ones
+        if quote:
+            if c == quote:
+                quote = None
+        elif c in "\"'":
+            quote = c
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif depth == 0 and c == "?":
+            nest += 1
+        elif depth == 0 and c == ":":
+            if nest == 0:
+                k = i
+                break
+            nest -= 1
+    if k < 0:
+        raise ValueError(f"unbalanced ternary: {expr!r}")
+    c_, a_, b_ = e[:q].strip(), rest[:k].strip(), rest[k + 1:].strip()
+    return f"({_py(a_)}) if ({c_}) else ({_py(b_)})"
 
 
 @lru_cache(maxsize=None)

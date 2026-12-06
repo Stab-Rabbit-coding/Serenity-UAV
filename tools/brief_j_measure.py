@@ -45,6 +45,9 @@ RENDER = ["-D", "SWIRL_DIR=1", "-D", "PYLON_SIDE=1", "-D", "NACELLE_SIDE=1",
           "-D", 'P64_NOZ_LAYOUT="F1"']
 
 
+SKIN_TOL = 0.5  # mm outside the OML still counted as a web sample (P2-5)
+
+
 def set_side(side: int) -> None:
     """Render the starboard (+1) or port (-1) pod.  ESC A's skin rebate picks a different measured
     skin grid on each side, so the port web is measured, not assumed to mirror (Brief J cycle 3)."""
@@ -92,8 +95,13 @@ def measure(params: Path, pedestals: str, work: Path) -> dict:
     oml = _render(_scad(work, "oml", "nsv_outer();"), work / "oml.stl")
     pts, _ = trimesh.sample.sample_surface_even(cuts, 60000)
     # chunked: whole-array containment / proximity queries exhausted the session memory
-    inside = np.concatenate([oml.contains(c) for c in np.array_split(pts, 30)])
-    pts = pts[inside]
+    # Keep samples inside the OML or within SKIN_TOL outside it (code review P2-5, 2026-12-06): a
+    # strict contains() dropped samples on the skin edge, where a web can be thinnest.
+    oq = trimesh.proximity.ProximityQuery(oml)
+    sd = np.concatenate([oq.signed_distance(c) for c in np.array_split(pts, 30)])
+    pts = pts[sd >= -SKIN_TOL]   # trimesh: positive inside, negative outside
+    if len(pts) == 0:
+        raise ValueError("no servo-cut samples inside the OML: check the render and the side")
     pq = trimesh.proximity.ProximityQuery(bay)
     gap = -np.concatenate([pq.signed_distance(c) for c in np.array_split(pts, 30)])
     k = int(np.argmin(gap))

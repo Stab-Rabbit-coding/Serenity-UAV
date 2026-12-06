@@ -49,6 +49,15 @@ def test_ternary_translation():
     assert n._py("1.5 * K") == "1.5 * K"
 
 
+def test_ternary_strings_and_nesting():
+    """Code review P2-3: '?' / ':' inside strings, and nested ternaries."""
+    assert eval(n._py('"a:b" == "a:b" ? 1 : 2')) == 1
+    assert eval(n._py('"x?" == "y" ? 1 : 2')) == 2
+    assert eval(n._py('1 > 2 ? 10 : 2 > 1 ? 20 : 30')) == 20
+    assert eval(n._py('1 < 2 ? (3 > 4 ? 5 : 6) : 7')) == 6
+    assert eval(n._py('(1) + (2 > 1 ? 3 : 4)')) == 4
+
+
 def test_get_is_numeric_and_layout_is_string(monkeypatch):
     _fresh(monkeypatch)
     assert isinstance(n.get("P64_Z_NOZ"), float)

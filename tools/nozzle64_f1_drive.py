@@ -506,8 +506,9 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
         "input ball link (2.3 + 0.6)": (k["I"], 2.9),
         "output ball link (2.3 + 0.6)": (k["O"], 2.9),
         "push rod (1.0 + 0.6)": (rod, 1.6),
-        "bellcrank arms (2.1 + 0.6)": (np.concatenate([seg(C, k["O"]), seg(C, k["I"])]), 2.7),
-        "pivot boss (2.5 + 0.6)": (k["C"][None], 3.1),
+        # Ø5.8 ends / Ø6.1 hub since the 2026-12-06 F1-B review fix (2.0 mm boss walls)
+        "bellcrank arms (2.9 + 0.6)": (np.concatenate([seg(C, k["O"]), seg(C, k["I"])]), 3.5),
+        "pivot boss (3.05 + 0.6)": (k["C"][None], 3.65),
     }
     case = {
         g: int(np.sum(in_box(p, k["S0"], d["servo_az_deg"], c)

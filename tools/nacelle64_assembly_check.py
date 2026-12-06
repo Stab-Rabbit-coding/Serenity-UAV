@@ -255,7 +255,11 @@ def load_parts(pod_path: Path, trunnion_path: Path,
     return parts
 
 
-TILTING = ("pod", "cartridge", "motor1", "motor2", "nozzle_throat", "nozzle_ring", "trunnion")
+TILTING = ["pod", "cartridge", "motor1", "motor2", "nozzle_throat", "nozzle_ring", "trunnion"]
+# NAC-64-ASM-04 (S5 2026-12-06): optional moving-mechanism parts (--extra NAME=STL, nacelle-local),
+# e.g. the iris with the flaps closed and open and the servo drive preview; they tilt with the pod
+# and join the sweep against the wing-fixed parts, but not the static matrix (they mesh by design).
+EXTRA: dict[str, Path] = {}
 FIXED = ("spar", "wing", "pinion", "fairing")
 
 
@@ -550,25 +554,36 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--step", type=float, default=5.0)
     ap.add_argument("--json", type=Path)
     ap.add_argument("--figs", type=Path, help="write section figures to this directory")
+    ap.add_argument("--extra", action="append",
+                    help="NAME=STL: a nacelle-local moving part swept with the pod (ASM-04)")
     ap.add_argument("--stage", choices=("static", "sweep", "cable", "bay", "wires", "all"),
                     default="all")
     args = ap.parse_args(argv)
 
     parts = load_parts(args.pod, args.trunnion)
     man = {k: to_man(v) for k, v in parts.items()}
+    for spec in args.extra or []:
+        nm, path = spec.split("=", 1)
+        t = trimesh.load(path, force="mesh")
+        q = m.Mesh(vert_properties=np.asarray(t.vertices, dtype=np.float32),
+                   tri_verts=np.asarray(t.faces, dtype=np.uint32))
+        q.merge()                       # manifold3d welds the OpenSCAD export; no edge repair
+        man[nm] = m.Manifold(q)
+        TILTING.append(nm)
+        EXTRA[nm] = Path(path)
     print("part status/volume, imperial first:")
     for k, v in man.items():
         print(f"  {k:14s} {v.status().name:10s} {cu_in(v.volume())}")
     res: dict = {"static": [], "sweep": []}
     if args.stage in ("static", "all"):
         print("\nstatic overlap at tilt 0 (> 0.00006 in3 (1 mm3)):")
-        for a, b, v in overlap_matrix(man):
+        for a, b, v in overlap_matrix({k: v for k, v in man.items() if k not in EXTRA}):
             if v > 1.0:
                 print(f"  {a:14s} x {b:14s} {cu_in(v)}")
                 res["static"].append([a, b, round(v, 1)])
         print("\nnearest approach of non-overlapping pairs within 0.236 in (6 mm):")
         res["gap"] = []
-        names = list(man)
+        names = [n for n in man if n not in EXTRA]
         for i, a in enumerate(names):
             for b in names[i + 1:]:
                 if (man[a] ^ man[b]).volume() > 1.0:

@@ -243,6 +243,42 @@ def roll_up(pod_stl: Path) -> dict:
             "clear_3in": tip - base.GROUND_PLANES[base.GEAR_3IN]}
 
 
+def _az_xy(az_list: list[tuple[float, float]], r: float) -> tuple[float, float]:
+    """Mean (x, y) of points at radius r, weighted: [(azimuth deg, weight), ...]."""
+    import math
+    w = sum(a[1] for a in az_list)
+    return (sum(a[1] * r * math.cos(math.radians(a[0])) for a in az_list) / w,
+            sum(a[1] * r * math.sin(math.radians(a[0])) for a in az_list) / w)
+
+
+def lateral(pod_stl: Path, total_g: float) -> dict:
+    """Cross-axis CG (WBS NAC-64-NOZ-ROOT-ESC 'lateral CG check', S5 2026-12-06).
+
+    Nacelle-local frame of the render (stbd, PYLON_SIDE +1): tilt axis along X, so the CG's Y
+    offset is the lever arm of the gravity moment on the tilt drive (largest when the offset is
+    horizontal); the X offset only moves load between the two trunnion bearings.  MEASURED: pod and
+    cartridge (mesh centroids).  ESTIMATE: ESC boards and covers at their bays' azimuths (G1 table,
+    weighted by bay length) at r 33.5 / 43; the F1-B drive at its shaft and pivot (az 281.8 /
+    270.1, r 40.2 / 39.3).  On-axis rows (motors, rotors, nozzle, cans) contribute nothing; harness
+    rows are left out (ESTIMATE, a few grams near the trunnion)."""
+    mesh = base.trimesh.load_mesh(pod_stl, force="mesh")
+    cart = base.trimesh.load_mesh(base.REPO / str(CART_STL), force="mesh")
+    pod_m = float(mesh.volume * base.RHO_PRINT)
+    cart_m = float(cart.volume * base.RHO_PRINT)
+    esc_a = _az_xy([(210.0, 157.4 - 111.1), (268.0, 105.4 - 67.4)], 33.5)
+    esc_b = _az_xy([(78.0, 133.7 - 73.4), (136.0, 157.4 - 135.4)], 33.5)
+    cov_a = _az_xy([(210.0, 157.4 - 111.1), (268.0, 105.4 - 67.4)], 43.0)
+    cov_b = _az_xy([(78.0, 133.7 - 73.4), (136.0, 157.4 - 135.4)], 43.0)
+    drv = _az_xy([(281.8, 1.0), (270.1, 1.0)], 39.75)
+    cov_g = 2 * printed_by_ref()["PRINT-NAC64-ESC-COVER"]
+    rows = [(pod_m, *mesh.center_mass[:2]), (cart_m, *cart.center_mass[:2]),
+            (47.6, *esc_a), (47.6, *esc_b), (cov_g, *cov_a), (cov_g, *cov_b), (10.5, *drv)]
+    mx = sum(r[0] * r[1] for r in rows) / total_g
+    my = sum(r[0] * r[2] for r in rows) / total_g
+    moment = total_g / 1000.0 * 9.80665 * abs(my) / 1000.0   # N.m, CG offset horizontal
+    return {"cg_x_mm": mx, "cg_y_mm": my, "tilt_moment_Nm": moment}
+
+
 def main(argv: list[str] | None = None) -> int:
     """Print the roll-up, imperial-primary, and return the gate code."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
@@ -279,6 +315,12 @@ def main(argv: list[str] | None = None) -> int:
     state = "CONVERGED" if abs(delta) <= 0.25 else "NOT CONVERGED — re-render"
     print(f"Fixed point: wrapper PIVOT_Z {PIVOT_Z_SET:.1f}, measured CG "
           f"{res['cg_z']:.2f}, residual {delta:+.2f} mm -> {state}")
+    lat = lateral(args.pod_stl, res["total_g"])
+    print(f"Cross-axis CG (stbd frame, tilt axis X): X {lat['cg_x_mm'] / 25.4:+.3f} in "
+          f"({lat['cg_x_mm']:+.2f} mm), Y {lat['cg_y_mm'] / 25.4:+.3f} in "
+          f"({lat['cg_y_mm']:+.2f} mm); "
+          f"gravity moment on the tilt drive up to {lat['tilt_moment_Nm'] * 8.8507:.3f} lbf.in "
+          f"({lat['tilt_moment_Nm']:.4f} N.m) -- ESTIMATE")
     print(f"Hover: arm {res['arm']:.1f} mm, nozzle tip at hull Z "
           f"{res['tip_hull_z']:+.1f} mm; clearance 3.0 in gear "
           f"{res['clear_3in'] / 25.4:+.2f} in ({res['clear_3in']:+.1f} mm)")
