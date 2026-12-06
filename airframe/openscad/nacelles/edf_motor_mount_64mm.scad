@@ -122,7 +122,9 @@ LEAD_SLOT_T = 4.4;               // [mm] channel: passes a 4 mm bullet pin
 // Mirrored with the pod.  $mm_side lets the pod pass its own PYLON_SIDE.
 function mm_side()  = is_undef($mm_side) ? PYLON_SIDE : $mm_side;
 function mm_swirl() = is_undef($mm_swirl) ? SWIRL_DIR : $mm_swirl;
-function lead_az(stage) = mm_side() * (stage == 1 ? 78 : 210);
+// B1 (NAC-64-LEAD-AZ, 2026-12-06): X-mirror, port azimuth = 180 - stbd (was -a, a Y-mirror that
+// put the port leads 44 deg from their bays).
+function lead_az(stage) = let(a = stage == 1 ? 78 : 210) mm_side() < 0 ? 180 - a : a;
 LEAD_EXIT_W = 8.6;               // [mm] wall exit, matches the pod slot
 
 // ── Retention (stage 2 aft face) ──────────────────────────────────────────────

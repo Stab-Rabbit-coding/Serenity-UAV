@@ -2884,7 +2884,20 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         OD-3 four-bay layout; one bay per ESC is 73 % of the outline a 70 A ESC needs).
         Related: the roll-up counts 4 covers per nacelle (70 A, two bays per ESC,
         `esc70_design.json`) while the pod cuts 2 bays (68 / 248) -- decide the bay count with it.
-    - [ ] **NAC-64-LEAD-AZ — DECIDED 2026-11-21 (owner, brief B option B1): enforce the X-mirror
+    - [x] **NAC-64-LEAD-AZ — BUILT 2026-12-06 (S5).** `bay_az()` and the signed half-angles
+        `esc_a_pow()` / `esc_a_sig()` (pod SCAD, `esc_side()` from PYLON_SIDE) give the -1 pod
+        azimuth 180 - a with every tangential offset reversed. Bays, bosses, discharge ports and
+        channel, seat keep-out, lead routes (`motor_lead_routes`, no longer -a) and
+        `edf_motor_mount_64mm.scad` `lead_az()` follow. In the covers, `cover_split()` works in the
+        +1 frame, and the H1 housing import is mirrored on -1. Result:
+        - The +1 pod is unchanged: 386,874.1 mm3 before and after.
+        - The -1 F0 pod against the X-mirror of +1 differs by 1,240 / 1,098 mm3 (shell scan
+          asymmetry). The old port differed by 44,917 / 54,128 mm3.
+        - The -1 pod is 387,015 mm3, against 377,664 published.
+        - F1 port (P2-4): watertight; differs from the mirrored stbd by 1,083 / 924 mm3, spread
+          evenly in azimuth.
+        Ports, covers and the port stage-2 cartridge re-publish at the S5 flip.
+    - [x] (was) **NAC-64-LEAD-AZ — DECIDED 2026-11-21 (owner, brief B option B1): enforce the X-mirror
         rule (port azimuth = 180 - starboard) for every ESC feature: bays, discharge slots, lead
         conduits and slots, lead vanes and covers; re-render the port stage-2 cartridge.
         Implementation open.** Original finding: port stage-1 lead conduit misses the port bay

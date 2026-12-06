@@ -106,10 +106,12 @@ module half_plane_az(lo) {             // the 180 deg wedge [lo, lo + 180]
 // one the H1 halves need: a Z-plane between ESC B's bays handed the logic housing's forward
 // ramp to the power cover as a loose piece); a Z-plane only when they do.
 function cover_split(b, o) =
-    let(d = wrap180(bay_az(o) - bay_az(b)),
-        edge_b = d > 0 ? bay_az(b) + 2 * esc_a_pow() : bay_az(b) - 2 * esc_a_sig(),
-        edge_o = d > 0 ? bay_az(o) - 2 * esc_a_sig() : bay_az(o) + 2 * esc_a_pow(),
-        gap = d > 0 ? wrap180(edge_o - edge_b) : wrap180(edge_b - edge_o))
+    // B1: dd is d in the +1 frame (the -1 pod is the X-mirror), so the edge choice and the gap
+    // sign follow the mirror; the half-plane below still uses the raw d.
+    let(d = wrap180(bay_az(o) - bay_az(b)), dd = esc_side() * d,
+        edge_b = dd > 0 ? bay_az(b) + 2 * esc_a_pow() : bay_az(b) - 2 * esc_a_sig(),
+        edge_o = dd > 0 ? bay_az(o) - 2 * esc_a_sig() : bay_az(o) + 2 * esc_a_pow(),
+        gap = esc_side() * (dd > 0 ? wrap180(edge_o - edge_b) : wrap180(edge_b - edge_o)))
     [d, gap, edge_b + wrap180(edge_o - edge_b) / 2];
 module cover_side_of(b, o) {
     c = cover_split(b, o);
@@ -207,7 +209,7 @@ module nacelle_esc_housing_cover_64mm(b) {
             // forward feather edge starts at the doubler band, ahead of which the 0.25 mm
             // stand-off left loose slivers (Z 57-62, 2026-11-22)
             intersection() {
-                import(H1_SOLID, convexity = 10);
+                mirror([esc_side() < 0 ? 1 : 0, 0, 0]) import(H1_SOLID, convexity = 10);  // B1
                 translate([0, 0, bay_z0(b) - ESC_LEDGE_W - 3.0]) cylinder(r = 90, h = 200);
             }
         }

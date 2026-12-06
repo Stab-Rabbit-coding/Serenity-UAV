@@ -1471,6 +1471,7 @@
         "cad-mesh",
         "power",
         "propulsion",
+        "security",
         "structural"
       ],
       "archived": false
@@ -17499,6 +17500,13 @@
       ],
       "archived": false
     },
+    "tools/nozzle64_iris_clash.py": {
+      "description": "Flap vs unison ring / throat / neighbour-flap interference over the nozzle stroke.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nozzle64_linkage_ma.py": {
       "description": "nozzle64_linkage_ma.py -- 64 mm nozzle servo linkage mechanical advantage, by virtual work.",
       "tags": [
@@ -19053,6 +19061,7 @@
       "airframe/openscad/fuselage/cargo/cargo_spar_drive.scad",
       "airframe/openscad/fuselage/landing_leg_assy.scad",
       "airframe/openscad/nacelles/nacelle_esc_bay.scad",
+      "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/placeholders/generate_placeholders.py",
       "airframe/stls/fuselage/cargo/generate_cargo_hinge_retention.py",
@@ -22519,6 +22528,7 @@
       "tools/nozzle64_f1b_search.py",
       "tools/nozzle64_flap_loads.py",
       "tools/nozzle64_hinge_root_brief.py",
+      "tools/nozzle64_iris_clash.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
       "tools/nozzle_servo_linkage_64.py",

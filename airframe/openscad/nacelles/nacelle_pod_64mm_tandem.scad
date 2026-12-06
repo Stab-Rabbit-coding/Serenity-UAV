@@ -1336,7 +1336,12 @@ ESC_BAYS = [
     [ 78.0,  73.4, 133.7, 6.00, 1, 0, 1],   // ESC B power (H1 housing)
     [136.0, 135.4, 157.4, 6.65, 1, 1, 1],   // ESC B logic (H1 housing)
 ];
-function bay_az(b)  = b[0];
+// NAC-64-LEAD-AZ, owner Brief B option B1 (2026-11-21), built S5 2026-12-06: every ESC feature
+// obeys the X-mirror rule -- the table is the PYLON_SIDE +1 frame, and the -1 pod takes azimuth
+// 180 - a with every tangential offset reversed (esc_a_pow / esc_a_sig carry the sign), so the
+// bays, bosses, discharge ports, seats, lead routes and covers mirror together.
+function esc_side() = PYLON_SIDE < 0 ? -1 : 1;
+function bay_az(b)  = esc_side() > 0 ? b[0] : 180 - b[0];
 function bay_z0(b)  = b[1];
 function bay_z1(b)  = b[2];
 function bay_env(b) = b[3];
@@ -1568,8 +1573,8 @@ ESC_DSLOT_CART_MARGIN = 1.0;                          // [mm] min. axial land ah
 // atan((w/2) / ESC_MOUNT_R) and the fold angle is the sum of the two.  At
 // R 30.2 that is 20.85° + 9.40° = 30.25°, so the panels sit at 149.75° to each
 // other — a shallow fold, well inside what a flex hinge will take.
-function esc_a_pow() = atan((ESC_W_POWER  / 2) / ESC_MOUNT_R);
-function esc_a_sig() = atan((ESC_W_SIGNAL / 2) / ESC_MOUNT_R);
+function esc_a_pow() = esc_side() * atan((ESC_W_POWER  / 2) / ESC_MOUNT_R);   // signed (B1)
+function esc_a_sig() = esc_side() * atan((ESC_W_SIGNAL / 2) / ESC_MOUNT_R);   // signed (B1)
 
 
 // ── Module: esc_bay_footprint ────────────────────────────────────────────────
@@ -3007,7 +3012,7 @@ module motor_lead_routes() {
     $mm_side = PYLON_SIDE;  $mm_swirl = SWIRL_DIR;
     // G1 (2026-11-22): motor 1 -> ESC B power (ESC_BAYS[2], az 78, from Z 73.4); motor 2 ->
     // ESC A power (ESC_BAYS[0], az 210, Z 111.1-157.4).  Must equal edf_motor_mount_64mm lead_az.
-    az1 = PYLON_SIDE * bay_az(ESC_BAYS[2]);  az2 = PYLON_SIDE * bay_az(ESC_BAYS[0]);
+    az1 = bay_az(ESC_BAYS[2]);  az2 = bay_az(ESC_BAYS[0]);   // B1: bay_az() mirrors
     lead_channel_stage(1, LEAD_CONDUIT_R + 1.0);
     rotate([0, 0, az1]) translate([LEAD_CONDUIT_R, 0, 46.0])
         cylinder(d = LEAD_CONDUIT_D, h = bay_z0(ESC_BAYS[2]) + 4.0 - 46.0, $fn = 24);

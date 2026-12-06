@@ -56,7 +56,8 @@ K = nacelle_64_scale.get("P64_K")    # radial scale
 A = nacelle_64_scale.get("P64_A")    # axial scale
 ROTOR_Z = 30.5           # rotor-1 hub face, behind the elliptical lip + duct
 STAGE = 72.7             # shaft 10.7 + gap 1 + plate 3 + body 58.0
-NOZ_Z = 166.25 * A       # nozzle pocket rides on the stretched shell
+NOZ_Z = nacelle_64_scale.get("P64_Z_NOZ")   # nozzle pocket station (F0 166.25 x A; F1 160.25)
+F1 = nacelle_64_scale.layout() == "F1"      # S5: P64_NOZ_LAYOUT (environment override applied)
 LBM_PER_G = 1.0 / 453.592
 
 # Adopted stack stations [mm] — mirror nacelle_pod_64mm_tandem.scad.
@@ -69,7 +70,14 @@ AFT_SLV = (ROTOR_Z + STAGE + 0.5, NOZ_Z)
 ESC_BAY_CG = 95.0 * A    # bays centred with the stretched shell
 DISC_BAY_Z = 51.0 * A    # 10 AWG disconnect bay (wrapper ESC_DISC_Z)
 PIVOT_Z_SET = nacelle_64_scale.pivot_z()   # PIVOT_Z currently set in the 64 mm wrapper
-NOZ_REACH = 221.3 - 166.25   # iris reach aft of its pocket, 40 mm flaps
+# Iris reach aft of its pocket.  F0: 40 mm flaps (as published).  F1 (S5): hinge 15 + 46.6 mm
+# flaps x cos(9.93 deg closed) = 60.9 mm.
+NOZ_REACH = 15.0 + 46.6 * 0.98502 if F1 else 221.3 - 166.25
+# F1 (S5) row stations: flap mass centre 15 + 46.6 / 2 (F0 31.95, 40 mm flaps); F1-B drive
+# between the CM07 shaft (Z 136.9) and the bellcrank pivot (Z 150.6), nozzle_servo_f1b_params.scad.
+FLAP_DZ = 15.0 + 46.6 / 2 if F1 else 31.95
+DRIVE_Z = 0.5 * (136.91 + 150.60) if F1 else 0.5 * (NOZ_Z - 43.86 + NOZ_Z - 8.86)
+NOZ_DIR = None   # --nozzle-dir: rendered iris parts (nz_<L>_<part>.stl) instead of the published
 
 
 def mid(span: tuple[float, float]) -> float:
@@ -109,6 +117,10 @@ MOTOR_G = 140.0
 
 def nozzle_masses() -> dict[str, float]:
     """Per-nacelle nozzle part masses, g, measured from the published 64 mm STLs."""
+    if NOZ_DIR is not None:
+        lay = "F1" if F1 else "F0"
+        return {k: float(base.trimesh.load_mesh(NOZ_DIR / f"nz_{lay}_{k}.stl", force="mesh").volume
+                         * base.RHO_PRINT) for k in ("throat", "ring", "flap", "flap_seal")}
     d = base.REPO / "airframe/stls/nacelles/nozzles"
     names = {"throat": "nacelle_nozzle_throat_64mm_stbd_print.stl",
              "ring": "nacelle_nozzle_ring_64mm_stbd_print.stl",
@@ -191,11 +203,12 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
          "MEASURED nacelle_nozzle_throat_64mm_stbd_print.stl (Rev U); station from the iris frame"),
         ("Unison ring", noz["ring"], NOZ_Z + 3.65,
          "MEASURED nacelle_nozzle_ring_64mm_stbd_print.stl (Rev U)"),
-        ("8 x nozzle flap (40 mm)", 4 * noz["flap"] + 4 * noz["flap_seal"], NOZ_Z + 31.95,
+        ("8 x nozzle flap (46.6 mm)" if F1 else "8 x nozzle flap (40 mm)",
+         4 * noz["flap"] + 4 * noz["flap_seal"], NOZ_Z + FLAP_DZ,
          "MEASURED 4 x nacelle_nozzle_flap_64mm_print.stl "
          "+ 4 x ..._flap_seal_64mm_print.stl (Rev U)"),
         ("Nozzle servo drive (KST CM07 + bellcrank)", 7.0 + 1.0 + 1.0 + 1.5,
-         0.5 * (NOZ_Z - 43.86 + NOZ_Z - 8.86),
+         DRIVE_Z,
          ("KST CM07 7 g [REF-ACT-006] + link 1 + spring 1 + bellcrank/pins 1.5 g "
           "(ASSUMED); station midway servo shaft (Z_NOZ - 43.86) .. bellcrank "
           "(Z_NOZ - 8.86), nozzle_servo_linkage_64.py")),
@@ -236,7 +249,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     ap.add_argument("--pod-stl", type=Path, required=True)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--nozzle-dir", type=Path,
+                    help="rendered iris parts nz_<F0|F1>_<throat|ring|flap|flap_seal>.stl")
     args = ap.parse_args(argv)
+    global NOZ_DIR
+    NOZ_DIR = args.nozzle_dir
     res = roll_up(args.pod_stl)
     if args.json:
         print(json.dumps({k: v for k, v in res.items() if k != "rows"},
