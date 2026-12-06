@@ -240,8 +240,9 @@ NSV_NUT = [3.8, 1.9, 1.9, 1.2];  // [radial width, extent to the case side, exte
                                  // Owner 2026-12-06: SAE, hex socket cap -> #1-72 UNF SHCS, 3/16 in
                                  // long; plate drilled #53 (0.0595 in) and tapped #1-72 (~3.4 threads
                                  // in 1.2 mm).  Head 0.118 x 0.073 in, 1/16 in hex drive: Fastenere
-                                 // 842176101361 drawing (airframe/datasheets/).  Tap drill #53 still
-                                 // REQUIRES VERIFICATION.  6-32 / 2-56 do not pass the dia 2.0 lug hole.  The case-side face stops 0.1 mm
+                                 // 842176101361 drawing (airframe/datasheets/).  Tap drill No. 53
+                                 // (0.0595 in): American Fastener Technologies tap & drill chart.
+                                 // 6-32 / 2-56 do not pass the dia 2.0 lug hole.  The case-side face stops 0.1 mm
                                  // short of the case end.  Flats cannot turn; the sleeve carries the
                                  // clamp, so bearing area no longer governs creep.
 // Compression sleeve (owner 2026-12-06): steel/brass tube through the PA ceiling from the lug
