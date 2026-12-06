@@ -1458,6 +1458,21 @@ it, I'd rather have an sae instead of metric").** The owner chose #1-72 UNF and 
   against a catalogue page.
 - **Sleeve.** The Ø2.1 mm ID still clears the screw.
 
+**Aft screw part, verified (owner-supplied drawings, 2026-12-06).** Fastenere #1-72 socket head cap
+screws; drawings are stored as `airframe/datasheets/Fastenere-8421761013xx-SHCS-1-72x*.jpg`.
+
+| Part number | Length | Head (Ø × height) | Thread / major diameter | Drive |
+|---|---|---|---|---|
+| **842176101361** (selected) | 0.188 in (3/16) | 0.118 × 0.073 in (3.0 × 1.85 mm) | 1-72, 0.073 in | 1/16 in hex |
+| 842176101378 (alternate) | 0.250 in (1/4) | same | same | same |
+| 842176101354 | 0.125 in (1/8) | same | same | same |
+
+- **Matches.** The head and key sizes match those used in the access and clearance checks above, so
+  those results stand.
+- **842176101354 is too short.** It cannot reach the plate: the lug and sleeve stack is 3.3 mm, and
+  1/8 in is 3.18 mm.
+- **Still unverified.** The tap drill (#53) and the socket depth; neither is on the drawing.
+
 **Socket cap access checked (owner, 2026-12-06: "Swap for an external hex only if the socket cap is
 too proud and can't be turned").** It is neither, so the socket cap stays. Rays from the screw axis on
 the J1a render, with the moving parts at five stroke positions:
