@@ -53,6 +53,12 @@ INERTIA_N = 0.69 / 2           # Brief J: 7 g servo at n = 10 (ASSUMED), shared 
 L, W, H, STUB = 20.5, 7.5, 19.0, 4.99
 LUG = (28.5, 1.2, 13.4)
 SPAN_A = (251.5, 306.0)        # option A: upper edge widened
+# Boss margin to the servo/drive keep-out (lift-out hulls, sweep, ESC web), from
+# tools/servo_cover_bosses.py on J1a (2026-12-05): above the upper edge the zone az 297-306 /
+# Z 117-148 passes; the aft-upper corner (az 291, Z 146.5) fails by 2.56 mm.
+KEEPOUT = {"A": {"bosses az 300 vs drive keep-out (boss search)": 0.0},
+           "B": {"boss aft-upper vs drive keep-out (boss search)": -2.56},
+           "C": {}}
 
 
 def lbf(n: float) -> str:
@@ -218,14 +224,15 @@ def arrow_scad(arrows) -> str:
 def render(scene: Path, png: Path, eye, centre, size=(1300, 1000)) -> None:
     cam = ",".join(f"{c:.2f}" for c in (*eye, *centre))
     subprocess.run(["openscad", "-o", str(png), f"--imgsize={size[0]},{size[1]}",
-                    f"--camera={cam}", "--projection=p", "--colorscheme=Tomorrow", "--autocenter=0",
-                    "--viewall=0", str(scene)], check=True, capture_output=True)
+                    f"--camera={cam}", "--projection=o", "--colorscheme=Tomorrow", str(scene)],
+                   check=True, capture_output=True)
 
 
 # ---------------------------------------------------------------- main
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--scratch", type=Path)
+    ap.add_argument("--reuse", action="store_true", help="reuse pod/cover STLs in --scratch")
     a = ap.parse_args(argv)
     work = a.scratch or Path(tempfile.mkdtemp(prefix="brief_l_cov_"))
     work.mkdir(parents=True, exist_ok=True)
@@ -235,14 +242,17 @@ def main(argv=None) -> int:
     for key, span in (("base", None), ("A", SPAN_A)):
         d = work / key
         d.mkdir(exist_ok=True)
-        nac = bm.stage(params, d)
-        if span:
+        nac = d / "nac" if a.reuse and (d / "nac").exists() else bm.stage(params, d)
+        if span and not a.reuse:
             f = nac / "nacelle_nozzle_servo_64mm.scad"
             t = f.read_text().replace("[251.5, 292.0] : [250.0, 292.0]",
                                       f"[{span[0]}, {span[1]}] : [250.0, 292.0]")
             f.write_text(t)
-        pod = bm._render(nac / "nacelle_pod_64mm_tandem.scad", d / "pod.stl")
-        cov = bm._render(bm._scad(d, "cov", "nsv_cover();"), d / "cover.stl")
+        if a.reuse and (d / "pod.stl").exists():   # re-draw only (geometry unchanged)
+            pod = trimesh.load_mesh(d / "pod.stl")
+        else:
+            pod = bm._render(nac / "nacelle_pod_64mm_tandem.scad", d / "pod.stl")
+            bm._render(bm._scad(d, "cov", "nsv_cover();"), d / "cover.stl")
         box = trimesh.creation.box(extents=[110, 80, 90],
                                    transform=trimesh.transformations.translation_matrix(
                                        [0, -40, 135]))
@@ -251,9 +261,12 @@ def main(argv=None) -> int:
         crop.export(d / "pod_crop.stl")
         meshes[key] = (pod, d / "pod_crop.stl", d / "cover.stl", box)
     report = {"forces": {k: round(v_, 3) for k, v_ in frc.items()}, "options": {}}
-    centre = world(278.0, 44.0, 137.0)
-    eye_ext = world(278.0, 150.0, 175.0)
-    eye_int = world(268.0, 115.0, 150.0)
+    centre = world(276.0, 44.0, 137.0)
+    eye_ext = world(276.0, 260.0, 150.0)
+    eye_int = world(282.0, 260.0, 175.0)
+    eye_obl = world(330.0, 220.0, 205.0)
+    skin_cut = ("difference() { cylinder(r = 90, h = 200, $fn = 8); "
+                "translate([0, 0, -1]) cylinder(r = 43.5, h = 202, $fn = 180); }")
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.image as mpimg
@@ -263,30 +276,35 @@ def main(argv=None) -> int:
         hw, probes, arrows = option_hardware(opt, g, frc)
         inter = {}
         for name, pts, rad in probes:   # one small field per part (a single 80 mm field ran OOM)
+            if name.startswith("boss"):  # a boss is pod material by design: see KEEPOUT below
+                continue
             pts = np.asarray(pts, float)
             field = MeshField(pod, box=[pts.min(0) - 8, pts.max(0) + 8], max_edge=0.3)
             dmin = float(np.min(field(pts)) - rad)
             del field
             inter[name] = round(dmin, 2)
+        inter.update(KEEPOUT[opt])
         report["options"][opt] = {"interference_mm (negative = clash with pod)": inter}
         ext = work / f"ext_{opt}.scad"
         ext.write_text(f'color("#d0d3d4") import("{crop}");\ncolor("#5dade2") import("{cov}");\n'
                        + (hw if opt != "C" else hw))
         inn = work / f"int_{opt}.scad"
-        inn.write_text(f'color("#d0d3d4", 0.9) import("{crop}");\n' + servo_parts(g) + hw
-                       + arrow_scad(arrows))
+        inn.write_text(f'color("#d0d3d4") difference() {{ import("{crop}"); {skin_cut} }}\n'
+                       + servo_parts(g) + hw + arrow_scad(arrows))
         render(ext, work / f"ext_{opt}.png", eye_ext, centre)
         render(inn, work / f"int_{opt}.png", eye_int, centre)
-        fig = plt.figure(figsize=(20, 9.5))
-        gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 0.62])
-        for j, (img, ttl) in enumerate(((work / f"ext_{opt}.png", "Exterior: cover fitted"),
-                                        (work / f"int_{opt}.png",
-                                         "Interior: cover removed, force vectors"))):
-            ax = fig.add_subplot(gs[0, j])
+        render(inn, work / f"obl_{opt}.png", eye_obl, centre)
+        fig = plt.figure(figsize=(20, 15))
+        gs = fig.add_gridspec(2, 2)
+        for j, (img, ttl) in enumerate((
+                (work / f"ext_{opt}.png", "Exterior: cover fitted (looking radially in)"),
+                (work / f"int_{opt}.png", "Interior: cover and skin removed (radial view)"),
+                (work / f"obl_{opt}.png", "Interior: oblique view (radial forces visible)"))):
+            ax = fig.add_subplot(gs[j // 2, j % 2])
             ax.imshow(mpimg.imread(img))
             ax.set_title(ttl, fontsize=13, fontweight="bold")
             ax.axis("off")
-        ax = fig.add_subplot(gs[0, 2])
+        ax = fig.add_subplot(gs[1, 1])
         ax.axis("off")
         y = 0.97
         ax.text(0, y, "Force vectors (arrow length grows with load)", fontweight="bold",
@@ -319,6 +337,10 @@ def main(argv=None) -> int:
             ax.text(0, y, line, fontsize=9.5, va="top")
         fig.suptitle(f"Brief L - cover and forward-lug hold-down, option {opt} (J1a, starboard)",
                      fontsize=15, fontweight="bold")
+        fig.text(0.5, 0.035, "Views: aft (nozzle) at the top, forward (intake) at the bottom; "
+                 "orange = cover bosses, grey block = aft rectangular nut, dark = CM07 case. "
+                 "Hold-down parts are schematic (placement, not final shape).",
+                 ha="center", fontsize=10)
         fig.text(0.5, 0.01, "Analytical, unreviewed - ENGINEERING REVIEW REQUIRED. Forces: design "
                  "values from nozzle64_f1_drive.py; hold-down = 2.25 x (peak radial + inertia).",
                  ha="center", color="#c0392b")
