@@ -1135,7 +1135,13 @@ What can help (owner choice pending):
 > A lug screw that splits its wall lets the nozzle servo shift or come loose. An unpositioned nozzle
 > can cause loss of the aircraft.
 
-**Status: READY FOR OWNER DECISION** (adversarial review cycle 1 reconciled below).
+**Status: DRAFT — REOPENED 2026-12-06.** An ideation pass
+(`docs/ideation/2026-12-06-cm07-lug-retention-ideation.md`) found that **the forward lug screw
+cannot be installed in J1a**. The lug top has 0.024 in (0.6 mm) of clearance under solid pod
+material, with no driver access. That affects L0–L3 as written. New options are pending the owner's
+choice:
+- a steel nut trap at the aft lug;
+- forward lug captured in its slot, with a preloaded hold-down.
 
 **Question.** In the adopted J1a drive, each CM07 lug screw threads into a pedestal with only 0.024 in
 (0.6 mm) of wall between the hole and the servo case pocket. How should that joint be built?
@@ -1595,4 +1601,5 @@ analytical, the ambient is ASSUMED, and k is not published.
 - 2026-12-05 — Brief J cycle 3 reconciled: webs 3.01 / 2.23 mm; pilot walls shown as a FAIL against §7 (open); port ESC bays found not yet mirrored (NAC-64-LEAD-AZ), J1a port web 3.03 mm with a B1 proxy; thermal, lip normal thickness and a K1-native re-solve added. Ready for owner decision.
 - 2026-12-06 — Owner chose Brief J **J1a**. A heat-set insert (−0.2 mm, breaks through) or a larger boss does not fix the lug pilot wall; options recorded.
 - 2026-12-06 — Brief L drafted (CM07 lug-hole wall: L0 as drawn, L1 case-backed pilot, L2 case-backed insert); recommends L1 with a coupon test. DRAFT; adversarial review pending.
+- 2026-12-06 — Brief L reopened: the forward lug screw has no tool access in J1a (0.6 mm over the lug top); ideation survivors recorded in docs/ideation/2026-12-06-cm07-lug-retention-ideation.md.
 - 2026-12-06 — Brief L cycle 1 reconciled: walls given as ranges, L3 (M1.6, pilot shifted, slip fit) added and measured at 1.15 mm, L4 cover clamp assessed; recommendation changed to L3 with L1 in the same coupon. Cycle 2 pending.
