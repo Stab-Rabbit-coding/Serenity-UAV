@@ -122,6 +122,16 @@ cover and the servo.
 
 - **Verified:** KST CM07 package lists "4 * Mounting Screw" (kstservos.com); Spirol boss 2–3 ×
   insert diameter (spirol.com); Protolabs SLS minimum wall 0.762 mm (protolabs.com).
+- **Verified through the DigiKey Product Information API v4 (2026-12-06, owner's API credentials):**
+  - **Smallest heat-set insert found.** E-Z LOK HI-002-WH: 2-56 internal thread, Ø0.14 in × 0.16 in
+    (3.6 × 4.0 mm). Recommended hole 0.126 in (3.2 mm) (datasheet, mm.digikey.com). With a
+    3.2 mm hole the insert still breaks through, so no smaller insert rescues L2.
+  - **M2 hex nut.** BFirst MHNZ 002 4: 0.157 in (4.00 mm) across flats (DigiKey H761-ND). The
+    survivor-1 nut trap must be trimmed or replaced by a nut plate, as stated above.
+  - **M2 6H internal thread.** Normal engagement 0.039–0.118 in (1–3 mm); minor diameter
+    1.567–1.679 mm (BFirst "Nuts_M" datasheet, DIN 13 / ISO 68). A 1.0–1.6 mm thick steel nut plate
+    is inside the normal engagement range.
+  - DigiKey lists no thread-forming plastic screws, self-clinching M2 nuts, or KST servo hardware.
 - **Unverified (search snippets; vendor sites returned 403/404):** EJOT PT boss = 2 × d1; DELTA PT
   pilot = 0.8–0.88 × d1; M2 heat-set hole of about 3.2 mm (Accu, PEM).
 - **Not obtained:** CM07 screw size and type; M1.6 thread-former data; SLS insert guidance from
