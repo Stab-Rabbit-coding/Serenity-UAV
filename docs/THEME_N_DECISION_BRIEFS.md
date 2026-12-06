@@ -1135,13 +1135,10 @@ What can help (owner choice pending):
 > A lug screw that splits its wall lets the nozzle servo shift or come loose. An unpositioned nozzle
 > can cause loss of the aircraft.
 
-**Status: DRAFT — REOPENED 2026-12-06.** An ideation pass
-(`docs/ideation/2026-12-06-cm07-lug-retention-ideation.md`) found that **the forward lug screw
-cannot be installed in J1a**. The lug top has 0.024 in (0.6 mm) of clearance under solid pod
-material, with no driver access. That affects L0–L3 as written. New options are pending the owner's
-choice:
-- a steel nut trap at the aft lug;
-- forward lug captured in its slot, with a preloaded hold-down.
+**Status: DECIDED — Option 1** (owner, 2026-12-06: "Option 1 for brief L. A rectangular nut, such
+as those found in server racks, (but smaller) would work."). Aft lug: a steel rectangular nut in a slot
+under the lug seat. Forward lug: held in its slot by a preloaded hold-down (design open, see "Owner
+decision" below). The earlier options L0–L4 are kept for the record.
 
 **Question.** In the adopted J1a drive, each CM07 lug screw threads into a pedestal with only 0.024 in
 (0.6 mm) of wall between the hole and the servo case pocket. How should that joint be built?
@@ -1328,6 +1325,68 @@ sanding limit is "stop at 0.035 in (0.9 mm) wall", gauged. Then, for each specim
     the other briefs. The figure's axes stay metric, as in Briefs J and K.
 - **Cycle 2:** the recommendation changed in cycle 1, so a second cycle reviews the re-issue.
   **Pending.**
+
+### Owner decision (2026-12-06) — Option 1, rectangular nut
+
+**Why the scheme changed.** The forward lug screw cannot be installed in J1a: pod material sits
+0.024 in (0.6 mm) over the forward lug top, and runs about 1.4 in (36 mm) out to the skin. The aft
+lug has 0.43 in (11 mm) clear above it (`docs/ideation/2026-12-06-cm07-lug-retention-ideation.md`).
+
+**Built (`NSV_LUG_RETENTION = "nut"`, `nacelle_nozzle_servo_64mm.scad`).**
+- **Aft lug.**
+  - An M2 steel rectangular nut, 0.157 × 0.118 × 0.047 in (4.0 radial × 3.0 axial × 1.2 thick mm),
+    with its thread offset 1.4 mm from the case-side face (`NSV_NUT`).
+  - Source: a custom plate, or a 4 × 4 mm square nut ground to 3.0 mm on the case side. The
+    dimensions REQUIRE VERIFICATION against a supplier drawing.
+  - The nut slides into a slot under the lug seat from the empty pocket. The slot is open on the
+    case side, and the nut's case-side face is flush with the pocket's end face.
+  - M2 screw from above, through a Ø0.087 in (Ø2.2 mm) clearance hole, driven with a short-arm hex
+    key in the 0.43 in (11 mm) well. M2 × 5 mm.
+  - **No thread is formed in the PA.**
+  - The aft pedestal grows 0.024 in (0.6 mm) outboard (`NSV_NUT_PED_EXT`), away from the case and
+    from ESC A.
+- **Forward lug.** No screw and no hole. The lug sits in its slot: held tangentially and axially,
+  with the floor stopping it radially inward. The radial hold-down is **not yet designed** (below).
+
+**Measured on the starboard J1a render.** Rays were cast from inside the slot outward
+(`/tmp/.../n1.py`).
+
+| Wall around the nut slot | mm | Rule |
+|---|---|---|
+| Ceiling (pedestal top to nut) | 1.50 | meets the 1.5 floor, under the 2.0 rule |
+| Outboard end wall | 1.65 | meets the 1.5 floor, under the 2.0 rule |
+| Radial outer wall | 1.60 | meets the 1.5 floor, under the 2.0 rule |
+| Radial inner wall | 5.17 | passes |
+| Floor | about 17 | passes |
+| Clearance-hole ligament on the case side | 0.3 | compression only; carries no thread |
+
+- Servo-to-ESC A web 0.121 in (3.07 mm) ≥ 2.6 (`docs/figures/brief_l/measure_option1_nut.json`).
+- Pedestals 0.0006 lbm (0.25 g) per nacelle.
+- No loose bodies; main body watertight.
+
+**Load screen (indicative; ENGINEERING REVIEW REQUIRED).**
+- **Preload.** At 0.44 lbf·in (0.05 N·m, ASSUMED) and K = 0.2 (ASSUMED), preload is 28 lbf (125 N).
+- **Bearing.** The nut bears on the ceiling over about 0.019 in² (12.2 mm²): 1,490 psi (10.3 MPa).
+  Against 5,370 psi (37 MPa) (MATSPEC: compression = tensile, × 0.44 Z), MS +2.6 static.
+- **Lug-plane load.** Friction gives about 25 N against the 27.2 N design load. Past slip, the nut
+  bears on the slot's 1.65 mm outboard end wall when pulled outboard. When pushed toward the case,
+  the nut's flush face meets the case end after 0.024 in (0.6 mm) of travel.
+- **Thread.** Steel, inside the 1–3 mm normal engagement for an M2 6H thread (BFirst "Nuts_M",
+  DIN 13).
+
+**Still open.**
+1. **Forward hold-down.** A preloaded stainless spring tab, or the cover's lug tab with an elastomer
+   pad, pressing the forward lug onto the floor. It anchors on the upper-edge boss row
+   (az about 297–306°) that the cover screws need, so it waits on the **cover-boss decision** from
+   Brief J. The peak outward reaction at the forward lug must come from the drive's force set
+   (REQUIRES VERIFICATION).
+2. **The 1.5 mm walls around the slot** meet the printable floor but not the 2.0 mm rule. Owner
+   waiver, or grow the pedestal radially.
+3. **Coupon:** nut-slot print in flight orientation; five servo remove/refit cycles; preload loss
+   (PA creep); vibration back-out; pull-out at 6.1 lbf (27.2 N).
+4. **Drive tool** `nozzle64_f1_drive.py` still models pilots at both lugs and the old pedestal; it
+   needs updating to the nut scheme.
+5. **Port side,** after NAC-64-LEAD-AZ.
 
 ## Brief K — The servo-cover-to-ESC-A standoff: what the 10 mm buffer was, and what replaces it (2026-11-30)
 
@@ -1601,5 +1660,6 @@ analytical, the ambient is ASSUMED, and k is not published.
 - 2026-12-05 — Brief J cycle 3 reconciled: webs 3.01 / 2.23 mm; pilot walls shown as a FAIL against §7 (open); port ESC bays found not yet mirrored (NAC-64-LEAD-AZ), J1a port web 3.03 mm with a B1 proxy; thermal, lip normal thickness and a K1-native re-solve added. Ready for owner decision.
 - 2026-12-06 — Owner chose Brief J **J1a**. A heat-set insert (−0.2 mm, breaks through) or a larger boss does not fix the lug pilot wall; options recorded.
 - 2026-12-06 — Brief L drafted (CM07 lug-hole wall: L0 as drawn, L1 case-backed pilot, L2 case-backed insert); recommends L1 with a coupon test. DRAFT; adversarial review pending.
+- 2026-12-06 — Owner chose Brief L Option 1 (rectangular nut). Built as `NSV_LUG_RETENTION = "nut"`: aft nut slot walls 1.50–1.65 mm, ESC web 3.07 mm, no loose bodies; the forward hold-down waits on the cover-boss decision.
 - 2026-12-06 — Brief L reopened: the forward lug screw has no tool access in J1a (0.6 mm over the lug top); ideation survivors recorded in docs/ideation/2026-12-06-cm07-lug-retention-ideation.md.
 - 2026-12-06 — Brief L cycle 1 reconciled: walls given as ranges, L3 (M1.6, pilot shifted, slip fit) added and measured at 1.15 mm, L4 cover clamp assessed; recommendation changed to L3 with L1 in the same coupon. Cycle 2 pending.

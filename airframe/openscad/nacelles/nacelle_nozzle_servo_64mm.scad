@@ -200,6 +200,18 @@ NSV_LUG_END_CLR = NSV_CLR;
 // Ø2 lug hole has 0.2 mm of radial slack, so the pilot may sit up to that far outboard of the lug
 // hole centre.  0 = on the lug hole centre (today).
 NSV_LUG_PILOT_SHIFT = 0;
+// Brief L option 1 (owner 2026-12-06: "Option 1 for brief L.  A rectangular nut, such as those found
+// in server racks, (but smaller) would work."): "nut" = an M2 steel rectangular nut in a slot under
+// the AFT lug seat, M2 screw from above through a clearance hole (no thread in the PA); the forward
+// lug has no screw.  "pilot" = the thread-forming pilots (L0-L3).
+NSV_LUG_RETENTION = "nut";
+NSV_NUT = [4.0, 1.4, 1.6, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
+                                 // from the hole centre; custom plate, or a 4 x 4 square nut ground
+                                 // to 3.0 on the case side (dims REQUIRE VERIFICATION)
+NSV_NUT_CEIL = 1.5;              // PA between the pedestal top and the nut (MATSPEC 1.5 floor)
+NSV_NUT_SLOT_CLR = 0.15;         // slide fit per face
+NSV_NUT_HOLE = 2.2;              // M2 clearance
+NSV_NUT_PED_EXT = 0.6;           // aft pedestal grown outboard so the slot's end wall is >= 1.5
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
 function nsv_lug_y1() = -(1.5 + NV_SERVO[2]) + NF1_SERVO_LUGS[2];      // lug top (toward the shaft face)
@@ -224,17 +236,35 @@ module nsv_lug_bosses() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
     y_base = -(1.5 + NV_SERVO[2]);
     y0 = nsv_lug_y1() - NF1_SERVO_LUGS[1];
-    nsv_frame() for (i = [0, 1]) if (NSV_PEDESTALS[i] == 1)
+    nsv_frame() for (i = [0, 1]) if (NSV_PEDESTALS[i] == 1) {
+        s = i == 0 ? -1 : 1;
+        ext = (NSV_LUG_RETENTION == "nut" && i == 1) ? NSV_NUT_PED_EXT : 0;   // aft, outboard only
         translate([NF1_FLOOR - 0.5, min(y_base, y0 - NSV_M2_INSERT[1] - 2.0),
-                   nsv_body_zc() + (i == 0 ? -1 : 1) * 24.5 / 2 - NSV_BOSS_D / 2])
+                   nsv_body_zc() + s * 24.5 / 2 - NSV_BOSS_D / 2 + (s < 0 ? -ext : 0)])
             cube([r0 + NV_SERVO[1] / 2 - NF1_FLOOR + 0.5,
-                  y0 - min(y_base, y0 - NSV_M2_INSERT[1] - 2.0), NSV_BOSS_D]);
+                  y0 - min(y_base, y0 - NSV_M2_INSERT[1] - 2.0), NSV_BOSS_D + ext]);
+    }
 }
 module nsv_lug_inserts() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
-    nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
-        translate([r0, nsv_lug_y1() - NF1_SERVO_LUGS[1] + 0.01,
-                   nsv_body_zc() + dz + sign(dz) * NSV_LUG_PILOT_SHIFT])
+    y0 = nsv_lug_y1() - NF1_SERVO_LUGS[1];               // lug underside
+    if (NSV_LUG_RETENTION == "nut") nsv_frame() {
+        // Brief L option 1 (owner 2026-12-06): aft lug only.  The forward lug has no tool access
+        // (0.6 mm of pod over its top) and is held in its slot by the forward hold-down.
+        zh = nsv_body_zc() + 24.5 / 2;
+        ys = y0 - NSV_CLR - NSV_NUT_CEIL;                 // slot top (nut bears up on the ceiling)
+        // M2 clearance hole: lug underside through the ceiling, the nut slot and 2 mm below it
+        translate([r0, y0 + 0.01, zh]) rotate([90, 0, 0])
+            cylinder(d = NSV_NUT_HOLE, h = NSV_CLR + NSV_NUT_CEIL + NSV_NUT[3] + 2.0, $fn = 20);
+        // nut slot: open on the case side (the nut slides in from the empty pocket), closed
+        // outboard, above and below
+        translate([r0 - NSV_NUT[0] / 2 - NSV_NUT_SLOT_CLR,
+                   ys - NSV_NUT[3] - 2 * NSV_NUT_SLOT_CLR,
+                   zh - NSV_NUT[1] - NSV_CLR - 0.5])
+            cube([NSV_NUT[0] + 2 * NSV_NUT_SLOT_CLR, NSV_NUT[3] + 2 * NSV_NUT_SLOT_CLR,
+                  NSV_NUT[1] + NSV_NUT[2] + NSV_NUT_SLOT_CLR + NSV_CLR + 0.5]);
+    } else nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
+        translate([r0, y0 + 0.01, nsv_body_zc() + dz + sign(dz) * NSV_LUG_PILOT_SHIFT])
             rotate([90, 0, 0]) cylinder(d = NSV_M2_INSERT[0], h = NSV_M2_INSERT[1], $fn = 16);
 }
 
