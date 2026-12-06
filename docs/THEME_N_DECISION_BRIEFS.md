@@ -1440,6 +1440,17 @@ ENGINEERING REVIEW REQUIRED.
 - **Powder removal.** The M2 clearance hole runs 2 mm blind below the nut slot. 3D Systems asks for
   a ≥ 2 mm through-hole at the base of any blind boss, so this one needs a check.
 
+**Cover inserts: heat-set (owner, 2026-12-06: "Go with heat set").**
+- **Insert.** M2 brass heat-set inserts in the two cover bosses, as drawn: Ø3.2 × 4.3 mm bore,
+  Ø7.2 mm boss.
+- **Boss rule.** The wall is 2.0 mm (`AGENTS.md` §7). The boss is 2.25 × the insert diameter, inside
+  the Stratasys Direct 2–3 × rule.
+- **Not chosen.** Keensert KNCA with 3M 2216 epoxy, which Stratasys Direct recommends for SLS, was
+  not chosen; it stays the fallback.
+- **Open.** A pull-out and torque-out coupon in DuraForm PA CF (`allowables.json`: `insert_pullout`
+  requires verification). Carbon fibre reduces melt flow into the knurls, so check the install
+  temperature and whether the boss wall distorts.
+
 **Aft nut simplified to a shop-made plate (owner, 2026-12-06).** Owner: "Don't overcomplicate the nut.
 A simple steel shim with a tapped 6-32 or m2 threaded hole might be easier to make on my drill press
 than to procure."
