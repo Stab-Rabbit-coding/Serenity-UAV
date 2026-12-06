@@ -2402,6 +2402,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             - [x] Aft screw: #1-72 UNF socket head cap, 3/16 in (owner 2026-12-06: SAE, hex socket); plate
                   drilled #53 and tapped #1-72; 1/16 in short-arm key; head clears moving parts 2.21 mm.
                   Head, tap drill and key sizes REQUIRE VERIFICATION against a catalogue.
+            - [x] Socket-cap access checked (2026-12-06): 9.52 mm above the head to the pod, moving parts
+                  clear at 25-75 % stroke; 60 deg key swing out through the opening. Install at mid-
+                  stroke with a 1/16 in L-key, short arm cut to <= 9 mm. No external hex needed.
             - [x] Cover inserts: M2 heat-set in the az 300 bosses (owner 2026-12-06); Keensert KNCA + 3M 2216
                   is the fallback. Open: pull-out / torque-out coupon in DuraForm PA CF.
             - [x] Aft lug nut -> shop-made steel plate 3.8 x 3.8 x 1.2, centred hole drilled 1.6 and tapped

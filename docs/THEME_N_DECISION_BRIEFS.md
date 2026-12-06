@@ -1458,6 +1458,24 @@ it, I'd rather have an sae instead of metric").** The owner chose #1-72 UNF and 
   against a catalogue page.
 - **Sleeve.** The Ø2.1 mm ID still clears the screw.
 
+**Socket cap access checked (owner, 2026-12-06: "Swap for an external hex only if the socket cap is
+too proud and can't be turned").** It is neither, so the socket cap stays. Rays from the screw axis on
+the J1a render, with the moving parts at five stroke positions:
+
+- **Not too proud.** The head clears the moving parts by 0.087 in (2.21 mm) over the whole stroke.
+- **Room above the head.**
+  - 0.375 in (9.52 mm) to the pod.
+  - The moving parts pass 0.16 in (4.1 mm) above it only near full closed and full open. From 25 %
+    to 75 % stroke they are clear.
+- **Room to turn.** With the drive at mid-stroke, a key's long arm sitting 1 mm above the head is
+  clear out through the cover opening from −15° to +45° of radial-out: a 60° swing. Every direction
+  out to ±60° has at least 9.8 mm.
+- **Procedure.**
+  1. Set the nozzle to mid-stroke.
+  2. Use a 1/16 in hex L-key with the short arm cut to ≤ 0.35 in (9 mm).
+  3. Turn about 1/6 of a turn per swing.
+- **Unverified.** Key engagement depth in the #1 socket. An external hex is not needed.
+
 **Cover inserts: heat-set (owner, 2026-12-06: "Go with heat set").**
 - **Insert.** M2 brass heat-set inserts in the two cover bosses, as drawn: Ø3.2 × 4.3 mm bore,
   Ø7.2 mm boss.
