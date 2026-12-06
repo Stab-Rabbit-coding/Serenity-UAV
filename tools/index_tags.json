@@ -16513,6 +16513,13 @@
       ],
       "archived": false
     },
+    "tools/brief_l_cover_options_fig.py": {
+      "description": "brief_l_cover_options_fig.py -- renderings of the three cover / forward-lug hold-down options.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_l_fig.py": {
       "description": "brief_l_fig.py -- Brief L figure: the wall between each CM07 lug hole and the servo case pocket.",
       "tags": [
@@ -22239,6 +22246,7 @@
       "tools/brief_j_measure.py",
       "tools/brief_j_port_b1_proxy.py",
       "tools/brief_k_buffer_fig.py",
+      "tools/brief_l_cover_options_fig.py",
       "tools/brief_l_fig.py",
       "tools/brief_l_lug_wall.py",
       "tools/brief_od17_breach_fig.py",
