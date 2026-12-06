@@ -215,12 +215,18 @@ NSV_LUG_PILOT_SHIFT = 0;
 // the AFT lug seat, M2 screw from above through a clearance hole (no thread in the PA); the forward
 // lug has no screw.  "pilot" = the thread-forming pilots (L0-L3).
 NSV_LUG_RETENTION = "nut";
-NSV_NUT = [4.0, 1.4, 2.6, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
-                                 // from the hole centre: a 4 x 4 x 1.2 rectangular nut with its thread
+NSV_NUT = [4.2, 1.4, 2.1, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
+                                 // from the hole centre: a 4.2 x 3.5 x 1.2 rectangular nut with its thread
                                  // offset 1.4 from the case-side face (custom plate; dims REQUIRE
                                  // VERIFICATION).  Owner 2026-12-06: "The rectangular shape would
-                                 // counteract creepage better than a hex nut" -- bearing 12.2 mm2 vs
-                                 // 10.1 for an M2 hex (AF 4.0), and flats that cannot turn.
+                                 // counteract creepage better than a hex nut" -- bearing 10.9 mm2 vs
+                                 // 10.1 for an M2 hex (AF 4.0), and flats that cannot turn.  4 x 4
+                                 // left a 1.06 mm end wall: the sweep trims the aft pedestal at
+                                 // hole + 3.8, so the nut went 4.2 radial x 3.5 axial (2026-12-06).
+                                 // OPEN (2026-12-06): on the floor side the sweep comes within
+                                 // 0.2-0.6 mm (axial) of the hole, so this slot breaks into the
+                                 // sweep cut there; best fit is about 4.2 x 3.3 (-1.9..+1.4).
+                                 // Owner decision pending (Brief L: compression sleeve or not).
 NSV_NUT_CEIL = 1.5;              // PA between the pedestal top and the nut (MATSPEC 1.5 floor)
 NSV_NUT_SLOT_CLR = 0.15;         // slide fit per face
 NSV_NUT_HOLE = 2.2;              // M2 clearance
