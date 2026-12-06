@@ -19,7 +19,7 @@
   "aft-lower": {
    "az": 296.0,
    "z": 124.0,
-   "margin_mm": -Infinity,
+   "margin_mm": null,
    "boss_mm": 2.3249999999999997,
    "web_mm": 1.725,
    "edge_mm": 3.598999999999998,
@@ -39,7 +39,7 @@
   "side-lower": {
    "az": 296.0,
    "z": 124.0,
-   "margin_mm": -Infinity,
+   "margin_mm": null,
    "boss_mm": 2.3249999999999997,
    "web_mm": 1.725,
    "edge_mm": 3.598999999999998,

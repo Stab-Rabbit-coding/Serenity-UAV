@@ -188,7 +188,9 @@ def zones(s: dict, span_az, span_z) -> dict:
         mg = np.where(m & np.isfinite(s["margin"]), s["margin"], -np.inf)
         i = np.unravel_index(int(np.argmax(mg)), mg.shape)
         out[k] = {"az": float(s["azs"][i[0]]), "z": float(s["zs"][i[1]]),
-                  "margin_mm": float(mg[i]), "boss_mm": float(s["boss"][i]),
+                  # JSON has no Infinity: a site with no finite margin is written as null
+                  "margin_mm": (float(mg[i]) if np.isfinite(mg[i]) else None),
+                  "boss_mm": float(s["boss"][i]),
                   "web_mm": float(s["web"][i]), "edge_mm": float(s["edge"][i]),
                   "r_cover_in": float(s["r_in"][i]),
                   "feasible_cells": int(np.sum(m & (s["margin"] >= 0)))}
@@ -207,7 +209,8 @@ def figure(s: dict, best: dict, tag: str, path: Path) -> None:
     ax.contour(s["azs"], s["zs"], s["margin"].T, levels=[0], colors="k", linewidths=0.8)
     for k, b in best.items():
         ax.plot(b["az"], b["z"], "ko", ms=4)
-        ax.annotate(f"{k}\n{b['margin_mm']:+.2f} mm", (b["az"], b["z"]), fontsize=7,
+        mtxt = "n/a" if b["margin_mm"] is None else format(b["margin_mm"], "+.2f")
+        ax.annotate(f"{k}\n{mtxt} mm", (b["az"], b["z"]), fontsize=7,
                     xytext=(4, 4), textcoords="offset points")
     fig.colorbar(pc, label="boss margin, mm (>= 0 feasible)")
     ax.set_xlabel("azimuth, deg (starboard frame; 270 = top)")

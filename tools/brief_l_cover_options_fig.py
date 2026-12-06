@@ -32,6 +32,7 @@ License: MIT -- see LICENSES/MIT (SPDX-License-Identifier: MIT)
 from __future__ import annotations
 
 import argparse
+from typing import Any
 import json
 import math
 import subprocess
@@ -247,7 +248,7 @@ def main(argv=None) -> int:
     work.mkdir(parents=True, exist_ok=True)
     frc, g = compute_forces()
     params = bm.NAC / "nozzle_servo_f1b_params.scad"
-    meshes = {}
+    meshes: dict[str, tuple[Any, Any, Any, Any]] = {}
     for key, span in (("base", None), ("A", SPAN_A)):
         d = work / key
         d.mkdir(exist_ok=True)
@@ -281,10 +282,10 @@ def main(argv=None) -> int:
     import matplotlib.image as mpimg
     import matplotlib.pyplot as plt
     for opt in a.only.split(","):
-        pod, crop, cov, _ = meshes["A" if opt == "A" else "base"]
+        pod, crop, cov_path, _ = meshes["A" if opt == "A" else "base"]
         hw, probes, arrows = option_hardware(opt, g, frc)
-        inter = {}
-        cov_mesh = trimesh.load_mesh(cov)
+        inter: dict[str, float] = {}
+        cov_mesh = trimesh.load_mesh(cov_path)
         for name, pts, rad in probes:   # one small field per part (a single 80 mm field ran OOM)
             if name.startswith("boss"):  # a boss is pod material by design: see KEEPOUT below
                 continue
@@ -298,7 +299,8 @@ def main(argv=None) -> int:
         inter.update(KEEPOUT[opt])
         report["options"][opt] = {"interference_mm (negative = clash with pod)": inter}
         ext = work / f"ext_{opt}.scad"
-        ext.write_text(f'color("#d0d3d4") import("{crop}");\ncolor("#5dade2") import("{cov}");\n'
+        ext.write_text(f'color("#d0d3d4") import("{crop}");\n'
+                       f'color("#5dade2") import("{cov_path}");\n'
                        + (hw if opt != "C" else hw))
         inn = work / f"int_{opt}.scad"
         inn.write_text(f'color("#d0d3d4") difference() {{ import("{crop}"); {skin_cut} }}\n'

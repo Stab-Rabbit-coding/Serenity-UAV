@@ -1485,6 +1485,15 @@
       ],
       "archived": false
     },
+    "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad": {
+      "description": "nacelle_internals_ref_64mm.scad -- REFERENCE envelopes (not printed parts) of the 64 mm",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad": {
       "description": "nacelle_nozzle_iris_64mm.scad \u2014 spring-open servo iris nozzle, 64 mm (U11)",
       "tags": [
@@ -3372,6 +3381,24 @@
       "tags": [
         "cad-mesh",
         "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Port 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Stbd 2026-06-11",
+      "tags": [
+        "cad-mesh",
         "propulsion",
         "structural"
       ],
@@ -19626,6 +19653,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
@@ -19848,6 +19876,8 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
@@ -19989,6 +20019,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
@@ -20201,6 +20232,8 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
@@ -20296,6 +20329,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
@@ -20335,6 +20369,8 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
