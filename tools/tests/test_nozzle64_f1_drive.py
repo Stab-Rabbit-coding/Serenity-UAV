@@ -67,7 +67,7 @@ def test_lug_forward_end_meets_k1_limit():
 
 
 def test_thermal_wall_monotonic():
-    """Thicker PA CF wall -> hotter case; a thermal pad lowers it (Brief D / NAC-64-SERVO-THERMAL)."""
+    """Thicker PA CF wall -> hotter case; a pad lowers it (Brief D, NAC-64-SERVO-THERMAL)."""
     t_thin = th.case_temp(0.45, 1.0e-3, 40.0, th.H_HOVER_OUT)
     t_thick = th.case_temp(0.45, 3.0e-3, 40.0, th.H_HOVER_OUT)
     assert t_thick > t_thin
