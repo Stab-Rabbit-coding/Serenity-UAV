@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -16485,6 +16485,13 @@
       ],
       "archived": false
     },
+    "tools/brief_l_lug_wall.py": {
+      "description": "brief_l_lug_wall.py -- Brief L: the wall between each CM07 lug hole and the servo case pocket.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_od17_breach_fig.py": {
       "description": "brief_od17_breach_fig.py -- figures for the Owner Decision Brief on NAC-64-OD17-BREACH.",
       "tags": [
@@ -22193,6 +22200,7 @@
       "tools/brief_j_measure.py",
       "tools/brief_j_port_b1_proxy.py",
       "tools/brief_k_buffer_fig.py",
+      "tools/brief_l_lug_wall.py",
       "tools/brief_od17_breach_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
