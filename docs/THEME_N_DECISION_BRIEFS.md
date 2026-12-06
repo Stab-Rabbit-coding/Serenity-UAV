@@ -1473,6 +1473,25 @@ screws; drawings are stored as `airframe/datasheets/Fastenere-8421761013xx-SHCS-
   1/8 in is 3.18 mm.
 - **Tap drill, verified.** No. 53 (0.0595 in) for 1-72 UNF: American Fastener Technologies Corp., Tap & Drill Size Chart (americanfastener.com, owner-saved page 2026-12-06). Socket depth: not published; **accepted as unknown** (owner, 2026-12-06: "Accept that unknown and move on").
 
+**Cover bosses re-checked as built (2026-12-06; `tools/servo_cover_bosses.py`, output
+`docs/figures/brief_l/cover_bosses_optionA.json`).**
+
+- **First result was wrong.** The first run read the az 300 bosses at −5.04 mm (Z 127.5) and
+  −0.18 mm (Z 146). Its keep-out used `nsv_drive_cuts()`, whose `nsv_sweep()` hulls the whole
+  mechanism per stroke step. That is the same over-sized block that trimmed the nut pedestal.
+- **Direct check.** Against the moving parts (25 poses), both bosses clear by 0.094 in (2.40 mm).
+  The servo and lug lift-out paths and the bellcrank well are more than 6 mm away.
+- **Tool fixed.** The keep-out now uses `nsv_sweep_tight()` plus the other drive cuts, listed
+  explicitly. Re-run margins at both sites:
+
+  | Gate | Z 127.5 | Z 146 |
+  |---|---|---|
+  | Keep-out | +2.32 mm | +2.32 mm |
+  | Insert to ESC A web | +1.73 mm | +1.73 mm |
+  | Screw-to-edge rule | +1.52 mm | +1.50 mm |
+
+  **Both pass.**
+
 **Socket cap access checked (owner, 2026-12-06: "Swap for an external hex only if the socket cap is
 too proud and can't be turned").** It is neither, so the socket cap stays. Rays from the screw axis on
 the J1a render, with the moving parts at five stroke positions:

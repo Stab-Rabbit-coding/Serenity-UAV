@@ -1,0 +1,60 @@
+{
+ "tag": "J1a-optA",
+ "params": "airframe/openscad/nacelles/nozzle_servo_f1b_params.scad",
+ "span_z": [
+  116.801,
+  158.25
+ ],
+ "span_az": [
+  251.5,
+  306.0
+ ],
+ "boss_radius_mm": 3.6,
+ "edge_min_mm": 3.6,
+ "web_esc_mm": 2.6,
+ "field_err_mm": 0.075,
+ "feasible_cells": 636,
+ "cells": 901,
+ "best": {
+  "aft-lower": {
+   "az": 296.0,
+   "z": 124.0,
+   "margin_mm": -Infinity,
+   "boss_mm": 2.3249999999999997,
+   "web_mm": 1.725,
+   "edge_mm": 3.598999999999998,
+   "r_cover_in": 49.272900533416575,
+   "feasible_cells": 0
+  },
+  "aft-upper": {
+   "az": 296.0,
+   "z": 146.5,
+   "margin_mm": 1.725,
+   "boss_mm": 2.3249999999999997,
+   "web_mm": 1.725,
+   "edge_mm": 4.893105848003993,
+   "r_cover_in": 48.661912004850684,
+   "feasible_cells": 96
+  },
+  "side-lower": {
+   "az": 296.0,
+   "z": 124.0,
+   "margin_mm": -Infinity,
+   "boss_mm": 2.3249999999999997,
+   "web_mm": 1.725,
+   "edge_mm": 3.598999999999998,
+   "r_cover_in": 49.272900533416575,
+   "feasible_cells": 0
+  },
+  "side-upper": {
+   "az": 296.0,
+   "z": 124.0,
+   "margin_mm": 1.725,
+   "boss_mm": 2.3249999999999997,
+   "web_mm": 1.725,
+   "edge_mm": 3.598999999999998,
+   "r_cover_in": 49.272900533416575,
+   "feasible_cells": 540
+  }
+ }
+}

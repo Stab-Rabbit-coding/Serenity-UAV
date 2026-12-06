@@ -70,8 +70,17 @@ BOX = [[-32.0, -58.0, 100.0], [30.0, -26.0, 170.0]]  # crop round the servo regi
 
 KEEPOUT = """
 module nsv_lift() { translate(20 * [cos(NV_SHAFT_AZ), sin(NV_SHAFT_AZ), 0]) children(); }
+// 2026-12-06 (Brief L): the moving parts are nsv_sweep_tight() (each part hulled on its own), not
+// nsv_drive_cuts()'s nsv_sweep() -- that hulls the whole mechanism per stroke step, a convex block
+// that read the option A bosses at az 300 as -5.0 / -0.2 mm when they clear the moving parts by
+// 2.4 mm.  The other drive cuts are listed explicitly.
 union() {
-    nsv_drive_cuts();
+    nsv_sweep_tight(2 * NSV_CLR + 1.45);
+    nsv_servo_body(NSV_CLR);
+    hull() { nsv_lug_envelope(NSV_CLR); nsv_lug_envelope(NSV_CLR, 8); }
+    nsv_lug_inserts();
+    translate(NV_C) rotate([0, 0, NV_C_AZ]) rotate([0, 90, 0])
+        translate([0, 0, -1.5]) cylinder(r = max(NV_L_OUT, NV_L_IN) + 2.5, h = 12, $fn = 48);
     hull() { nsv_servo_body(NSV_CLR); nsv_lift() nsv_servo_body(NSV_CLR); }
     hull() { nsv_lug_envelope(NSV_CLR); nsv_lug_envelope(NSV_CLR, 20); }
 }

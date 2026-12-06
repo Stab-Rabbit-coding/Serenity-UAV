@@ -156,8 +156,9 @@ def servo_parts(g) -> str:
                    "#34495e")
     zh = zc + 12.25
     ys = y0 - 0.6 - 1.5
-    s += frame_box(P, r0 - 2.0, r0 + 2.0, ys - 1.35, ys - 0.15, zh - 1.4, zh + 2.6,
-                   "#95a5a6")                                                     # nut
+    s += frame_box(P, r0 - 1.9, r0 + 1.9, ys - 1.5, ys - 0.3, zh - 1.9, zh + 1.9,
+                   "#95a5a6")                                     # 3.8 sq steel plate, #1-72
+    s += seg(P(r0, y0, zh), P(r0, ys - 0.3, zh), 2.8, "#c9a227")  # compression sleeve
     s += seg(P(r0, y0 + LUG[1], zh), P(r0, ys - 1.35 - 0.5, zh), 1.85, "#bdc3c7")  # #1-72
     s += seg(P(r0, y0 + LUG[1], zh), P(r0, y0 + LUG[1] + 1.85, zh), 3.0, "#7f8c8d")  # #1 SHCS
     return s
@@ -335,7 +336,7 @@ def main(argv=None) -> int:
         notes = {
             "A": ["ADOPTED (owner 2026-12-06). Upper edge az 292 -> 306 (~11 mm at r 48).",
                   "M2 bosses at az 300, Z 127.5 and 146 carry the cover; the forward one anchors",
-                  "the 0.3 mm stainless spring tab that preloads the forward lug onto the floor."],
+                  "the 0.381 x 6 mm 301 spring tab (contact Z 125) on the forward lug."],
             "B": ["One screw at the aft-upper corner (edge rule waived: about 2.9 vs 3.6 mm).",
                   "Forward lug held by an elastomer pad on the cover's lug tab: the cover",
                   "fixing then carries the hold-down load (J2-type dependence)."],
@@ -349,7 +350,8 @@ def main(argv=None) -> int:
         fig.suptitle(f"Brief L - cover and forward-lug hold-down, option {opt} (J1a, starboard)",
                      fontsize=15, fontweight="bold")
         fig.text(0.5, 0.035, "Views: aft (nozzle) at the top, forward (intake) at the bottom; "
-                 "orange = cover bosses, grey block = aft rectangular nut, dark = CM07 case. "
+                 "orange = cover bosses, grey = aft tapped steel plate, gold = sleeve, "
+                 "dark = CM07 case. "
                  "Hold-down parts are schematic (placement, not final shape).",
                  ha="center", fontsize=10)
         fig.text(0.5, 0.01, "Analytical, unreviewed - ENGINEERING REVIEW REQUIRED. Forces: design "
