@@ -2370,6 +2370,10 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   case; bay air (issue #23), ambient and servo heat are ESTIMATE / ASSUMED.
             - [ ] **NAC-64-SERVO-COVER — F1 servo cover retention (owner decision 2026-11-30: forward
                   tongue under a skin lip; every cover screw aft or on the sides, on floor-anchored
+            - [x] Tongue corner bridges 5 -> 8 deg (owner 2026-12-06), checked at 5 / 8 / 11 deg on
+                  J1a: cover one body, zero overlap, no new loose bodies; cover +14.6 mm3.
+            - [ ] Tiny sealed void 0.76 mm3 in the pod at az 319, r 37, Z 148-153 (found
+                  2026-12-06, below the 1 mm3 loose-body filter; pre-existing; trace and remove).
                   bosses clear of the moving sweep).** Basis: the 2026-12-01 rim scan found no site on
                   the cover rim with a full 2.0 mm wall round an M2 insert (J1a and J2).
                   DONE 2026-12-05 (F1 only; F0 renders identical, surface deviation 0.0 mm):

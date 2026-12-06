@@ -167,8 +167,10 @@ NSV_TG_BR  = 4.0;   // [mm] bridge, axial, from the cover skin down to the tongu
                     //      trimmed clear of the servo pocket, nsv_servo_body(NSV_CLR))
 NSV_TG_E   = 1.5;   // [deg] tongue set in from each side of the opening, so the lip has ends
 NSV_TG_CLR = NSV_CLR;   // slot = tongue + 2 x SLS 0.3 (NSV_CLR), split top and bottom
-NSV_TG_BW  = 5.0;   // [deg] bridges only at the tongue's two ends: a full-width bridge well cut
-                    //      off a 43 mm3 ledge strip (az 273-281) that hangs from the forward rim (J2)
+NSV_TG_BW  = 8.0;   // [deg] bridges only at the tongue's two ends: a full-width bridge well cut
+                    //      off a 43 mm3 ledge strip (az 273-281) that hangs from the forward rim (J2).
+                    //      5 -> 8 (owner 2026-12-06): checked clean at 8 and 11 on J1a (cover one
+                    //      body, zero cover/pod overlap, no new loose bodies); 11 nears the ledge zone.
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
 // Third screw re-sited 289.5/155 -> 251/156 (2026-11-29), then to 253/156 with the az 251.5 edge: the old site was half in the bellcrank
 // well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
