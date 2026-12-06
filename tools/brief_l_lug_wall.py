@@ -50,8 +50,10 @@ def _param(name: str) -> list[float]:
     return [float(x) for x in m.group(1).split(",")]
 
 
-def hole_rays(depths=np.linspace(0.25, 3.75, 8)):
-    """Ray origins on each hole axis and the unit direction toward the case centre (world)."""
+def hole_rays(depths=np.linspace(0.75, 3.75, 7)):
+    """Ray origins on each hole axis and the unit direction toward the case centre (world).
+
+    Depths start below the lug clearance (NSV_CLR 0.6 under the lug is the lug slot, not wall)."""
     shaft = _param("NF1_SHAFT")
     az = float(re.search(r"NF1_SHAFT_AZ\s*=\s*([\d.]+)", PARAMS.read_text()).group(1))
     r0 = math.hypot(shaft[0], shaft[1])

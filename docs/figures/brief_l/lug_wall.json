@@ -1,0 +1,59 @@
+[
+ {
+  "tag": "L0",
+  "overrides": {
+   "NSV_LUG_END_CLR": "0.6",
+   "NSV_M2_INSERT": "[1.6,4.0]"
+  },
+  "wall_expected_mm": 0.6,
+  "wall_mesh_mm": {
+   "fwd": 0.6,
+   "aft": 0.6
+  },
+  "pedestal_g": 0.243,
+  "esc_web_mm": 3.028,
+  "loose_bodies_mm3": [
+   -42.3
+  ],
+  "main_watertight": true,
+  "note": "wall re-read at depths 0.75-3.75 mm (all 7 equal to expected, both holes); loose -42.3 mm3 = the known aft cover-screw void (WBS NAC-64-SERVO-COVER fact 4)"
+ },
+ {
+  "tag": "L1",
+  "overrides": {
+   "NSV_LUG_END_CLR": "0",
+   "NSV_M2_INSERT": "[1.6,4.0]"
+  },
+  "wall_expected_mm": 1.2,
+  "wall_mesh_mm": {
+   "fwd": 1.2,
+   "aft": 1.2
+  },
+  "pedestal_g": 0.364,
+  "esc_web_mm": 3.076,
+  "loose_bodies_mm3": [
+   -42.3
+  ],
+  "main_watertight": true,
+  "note": "wall re-read at depths 0.75-3.75 mm (all 7 equal to expected, both holes); loose -42.3 mm3 = the known aft cover-screw void (WBS NAC-64-SERVO-COVER fact 4)"
+ },
+ {
+  "tag": "L2",
+  "overrides": {
+   "NSV_LUG_END_CLR": "0",
+   "NSV_M2_INSERT": "[3.2,4.0]"
+  },
+  "wall_expected_mm": 0.4,
+  "wall_mesh_mm": {
+   "fwd": 0.4,
+   "aft": 0.4
+  },
+  "pedestal_g": 0.392,
+  "esc_web_mm": 3.042,
+  "loose_bodies_mm3": [
+   -42.3
+  ],
+  "main_watertight": true,
+  "note": "wall re-read at depths 0.75-3.75 mm (all 7 equal to expected, both holes); loose -42.3 mm3 = the known aft cover-screw void (WBS NAC-64-SERVO-COVER fact 4)"
+ }
+]
