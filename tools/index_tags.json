@@ -1464,6 +1464,7 @@
       "tags": [
         "cad-mesh",
         "propulsion",
+        "security",
         "structural"
       ],
       "archived": false
@@ -18877,6 +18878,7 @@
       "airframe/openscad/fuselage/landing_leg_assy.scad",
       "airframe/openscad/nacelles/nacelle_esc_bay.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
+      "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/placeholders/generate_placeholders.py",
       "airframe/stls/fuselage/cargo/generate_cargo_hinge_retention.py",
       "avionics/AGENTS.md",

@@ -196,6 +196,10 @@ NSV_M2_INSERT = [1.6, 4.0];   // [dia, depth]; Brief L option L2 renders the Ø3
 // pocket is 2.0 (lug hole past the case end, REF-ACT-006) - NSV_LUG_END_CLR - hole radius.
 // NSV_CLR keeps today's pocket (L0); 0 lets the case end bear on the pedestal (L1, L2).
 NSV_LUG_END_CLR = NSV_CLR;
+// Pilot shift away from the case end (Brief L option L3, 2026-12-06): an M1.6 screw in the CM07's
+// Ø2 lug hole has 0.2 mm of radial slack, so the pilot may sit up to that far outboard of the lug
+// hole centre.  0 = on the lug hole centre (today).
+NSV_LUG_PILOT_SHIFT = 0;
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
 function nsv_lug_y1() = -(1.5 + NV_SERVO[2]) + NF1_SERVO_LUGS[2];      // lug top (toward the shaft face)
@@ -229,7 +233,8 @@ module nsv_lug_bosses() {
 module nsv_lug_inserts() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
     nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
-        translate([r0, nsv_lug_y1() - NF1_SERVO_LUGS[1] + 0.01, nsv_body_zc() + dz])
+        translate([r0, nsv_lug_y1() - NF1_SERVO_LUGS[1] + 0.01,
+                   nsv_body_zc() + dz + sign(dz) * NSV_LUG_PILOT_SHIFT])
             rotate([90, 0, 0]) cylinder(d = NSV_M2_INSERT[0], h = NSV_M2_INSERT[1], $fn = 16);
 }
 

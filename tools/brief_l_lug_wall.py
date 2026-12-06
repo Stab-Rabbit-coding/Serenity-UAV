@@ -38,6 +38,8 @@ OPTIONS = {
     "L0": {"NSV_LUG_END_CLR": "0.6", "NSV_M2_INSERT": "[1.6,4.0]"},   # as drawn
     "L1": {"NSV_LUG_END_CLR": "0", "NSV_M2_INSERT": "[1.6,4.0]"},     # case-backed pilot
     "L2": {"NSV_LUG_END_CLR": "0", "NSV_M2_INSERT": "[3.2,4.0]"},     # case-backed heat-set insert
+    # M1.6 thread-former (pilot dia 1.3, ESTIMATE), pilot shifted 0.1 outboard, 0.3 slip clearance
+    "L3": {"NSV_LUG_END_CLR": "0.3", "NSV_M2_INSERT": "[1.3,4.0]", "NSV_LUG_PILOT_SHIFT": "0.1"},
 }
 L_BODY, H_BODY, LUG = 20.5, 19.0, (28.5, 1.2, 13.4)   # REF-ACT-006 (nozzle_servo_f1b_params.scad)
 HOLE_DZ, HOLE_PAST_END, STUB = 24.5 / 2, 2.0, 4.99
@@ -48,6 +50,9 @@ def _param(name: str) -> list[float]:
     if m is None:
         raise ValueError(name)
     return [float(x) for x in m.group(1).split(",")]
+
+
+SHIFT = 0.0  # set per option from NSV_LUG_PILOT_SHIFT
 
 
 def hole_rays(depths=np.linspace(0.75, 3.75, 7)):
@@ -62,7 +67,8 @@ def hole_rays(depths=np.linspace(0.75, 3.75, 7)):
     c, s = math.cos(math.radians(az)), math.sin(math.radians(az))
     out = []
     for i, dz in enumerate((-HOLE_DZ, HOLE_DZ)):
-        o = np.array([[r0 * c - (y0 - d) * s, r0 * s + (y0 - d) * c, zc + dz] for d in depths])
+        zh = zc + dz + math.copysign(SHIFT, dz)
+        o = np.array([[r0 * c - (y0 - d) * s, r0 * s + (y0 - d) * c, zh] for d in depths])
         out.append(("fwd" if i == 0 else "aft", o, np.array([0, 0, -math.copysign(1, dz)])))
     return out
 
@@ -81,7 +87,9 @@ def wall(mesh: trimesh.Trimesh) -> dict[str, float]:
 
 
 def measure(tag: str, work: Path) -> dict:
+    global SHIFT
     o = OPTIONS[tag]
+    SHIFT = float(o.get("NSV_LUG_PILOT_SHIFT", 0))
     nac = bm.stage(PARAMS, work)
     extra = [x for k, v in o.items() for x in ("-D", f"{k}={v}")]
     pod = bm._render(nac / "nacelle_pod_64mm_tandem.scad", work / f"pod_{tag}.stl", extra)
@@ -99,7 +107,7 @@ def measure(tag: str, work: Path) -> dict:
     end_clr, hole_d = float(o["NSV_LUG_END_CLR"]), float(o["NSV_M2_INSERT"][1:].split(",")[0])
     return {
         "tag": tag, "overrides": o,
-        "wall_expected_mm": round(HOLE_PAST_END - end_clr - hole_d / 2, 3),
+        "wall_expected_mm": round(HOLE_PAST_END + SHIFT - end_clr - hole_d / 2, 3),
         "wall_mesh_mm": wall(pod),
         "pedestal_g": round((pod.volume - pod0.volume) * bm.RHO, 3),
         "esc_web_mm": round(float(gap.min()), 3),
