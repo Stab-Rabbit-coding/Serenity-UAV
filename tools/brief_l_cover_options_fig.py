@@ -178,11 +178,11 @@ def option_hardware(opt: str, g, frc) -> tuple[str, list, list]:
     scad, probes, arrows = "", [], []
     hold = frc["holddown_design_N"]
     if opt == "A":
-        for z in (124.0, 146.0):
+        for z in (127.5, 146.0):   # as built (forward boss moved 124 -> 127.5)
             s, pts = boss(300.0, z)
             scad += s
             probes.append((f"boss az 300 Z {z:.0f}", np.linspace(pts[0], pts[1], 25), 3.6))
-        p0 = world(300.0, 47.0, 124.0)
+        p0 = world(300.0, 47.0, 127.5)
         p1 = world(272.0, 47.0, 120.5)
         p2 = lug_edge + out * 0.4
         scad += seg(p0, p1, 0.6, "#d5dbdb") + seg(p1, p2, 0.6, "#d5dbdb")
@@ -233,6 +233,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--scratch", type=Path)
     ap.add_argument("--reuse", action="store_true", help="reuse pod/cover STLs in --scratch")
+    ap.add_argument("--only", default="A,B,C", help="options to draw (A is the adopted design)")
     a = ap.parse_args(argv)
     work = a.scratch or Path(tempfile.mkdtemp(prefix="brief_l_cov_"))
     work.mkdir(parents=True, exist_ok=True)
@@ -271,7 +272,7 @@ def main(argv=None) -> int:
     matplotlib.use("Agg")
     import matplotlib.image as mpimg
     import matplotlib.pyplot as plt
-    for opt in ("A", "B", "C"):
+    for opt in a.only.split(","):
         pod, crop, cov, _ = meshes["A" if opt == "A" else "base"]
         hw, probes, arrows = option_hardware(opt, g, frc)
         inter = {}
@@ -322,9 +323,9 @@ def main(argv=None) -> int:
                     fontsize=10, va="top", color="#c0392b" if dmin < 0 else "k")
         y -= 0.09
         notes = {
-            "A": ["Opening upper edge moved az 292 -> 306 (panel line moves ~11 mm at r 48).",
-                  "Two M2 bosses at az 300 carry the cover; the forward one anchors the",
-                  "0.3 mm stainless spring tab that preloads the forward lug onto the floor."],
+            "A": ["ADOPTED (owner 2026-12-06). Upper edge az 292 -> 306 (~11 mm at r 48).",
+                  "M2 bosses at az 300, Z 127.5 and 146 carry the cover; the forward one anchors",
+                  "the 0.3 mm stainless spring tab that preloads the forward lug onto the floor."],
             "B": ["One screw at the aft-upper corner (edge rule waived: about 2.9 vs 3.6 mm).",
                   "Forward lug held by an elastomer pad on the cover's lug tab: the cover",
                   "fixing then carries the hold-down load (J2-type dependence)."],

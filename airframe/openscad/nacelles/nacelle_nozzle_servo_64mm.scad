@@ -77,7 +77,7 @@ NSV_SHAFT_STUB = 4.99;      // [mm] was 4.5 (estimate) until 2026-11-28
 NSV_F1_LUG_Z0 = NF1_SHAFT[2] - (NF1_SERVO[0] - NSV_SHAFT_STUB) + NF1_SERVO[0] / 2 - NF1_SERVO_LUGS[0] / 2;
 NSV_SPINE_Z = NSV_F1 ? [NSV_F1_LUG_Z0 - NSV_CLR, 158.25]   // F1: to the 2 mm land before the housing
                      : [124.0 + NSV_DZ, 187.0 + NSV_DZ];   // cover / opening axial span (servo body from ~Z 124)
-NSV_SPINE_AZ = NSV_F1 ? [251.5, 292.0] : [250.0, 292.0];  // cover / opening azimuth span (stbd)
+NSV_SPINE_AZ = NSV_F1 ? [251.5, 306.0] : [250.0, 292.0];  // cover / opening azimuth span (stbd)
 // F1 lower edge 250 -> 251.5 (Brief J, 2026-11-29): measured 1.7 mm skin web at the opening's aft corner
 // (az 250, Z ~158) to ESC A's power-bay cover cut; +1.5 deg is +1.3 mm at r 48.
 NSV_FLOOR_R = 36.4;         // bore wall (34.7) + 1.7
@@ -178,7 +178,15 @@ NSV_TG_BW  = 8.0;   // [deg] bridges only at the tongue's two ends: a full-width
 // puts no screw forward, and they now land in the lip (code review P1-1).  The aft one stays until
 // the boss sites are decided (WBS NAC-64-SERVO-COVER; tools/servo_cover_bosses.py found none in the
 // opening as drawn).
-NSV_F1_COVER_SCREWS = [[253.0, 156.0]];
+// 2026-12-06 (owner, Brief L cover option A): the opening's upper edge moves az 292 -> 306 and two
+// floor-anchored M2 bosses at az 300 carry the cover screws (tools/servo_cover_bosses.py: the zone
+// az 297-306 / Z 117-148 clears the drive keep-out on J1a).  The forward boss also anchors the
+// stainless spring tab that holds the forward CM07 lug down.  The aft-lower screw (253 / 156, a
+// sealed void) is dropped.
+NSV_F1_COVER_SCREWS = [[300.0, 127.5], [300.0, 146.0]];  // Z 124 -> 127.5: clear of the tongue's end bridge
+NSV_F1_BOSS_D = 3.2 + 2 * 2.0;        // M2 heat-set insert Ø3.2 + 2.0 mm wall (AGENTS.md sec. 7)
+NSV_F1_BOSS_R0 = 35.5;                 // boss root, anchored in the pocket floor (tool R_ANCHOR)
+NSV_F1_INSERT_L = 4.3;                 // insert bore depth below the cover's inner face
 NSV_COVER_SCREWS = NSV_F1 ? NSV_F1_COVER_SCREWS
                  : [[252.5, 127.0 + NSV_DZ], [289.5, 127.0 + NSV_DZ], [287.0, 184.0 + NSV_DZ]];   // [az, z] on solid ledge
 module nsv_cover_screw_axes(d, h0, h1) {
@@ -324,6 +332,21 @@ module nsv_f1_opening() {
                          nsv_skin_band(NSV_COVER_T - 0.01, d_slot); }
 }
 
+// F1 cover bosses (Brief L cover option A, owner 2026-12-06): a Ø7.2 column from the pocket floor up
+// to the cover's inner face, the M2 heat-set insert bored in its top.
+module nsv_f1_cover_bosses() {
+    intersection() {
+        nsv_cover_screw_axes(NSV_F1_BOSS_D, NSV_F1_BOSS_R0, 60);
+        nsv_skin_band(NSV_COVER_T, 20);
+    }
+}
+module nsv_f1_cover_inserts() {
+    intersection() {
+        nsv_cover_screw_axes(3.2, NSV_F1_BOSS_R0, 60);
+        nsv_skin_band(NSV_COVER_T - 0.01, NSV_COVER_T + NSV_F1_INSERT_L);
+    }
+}
+
 module nsv_pod_cuts() {
     mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) {
         nsv_drive_cuts();
@@ -331,8 +354,9 @@ module nsv_pod_cuts() {
         if (NSV_F1) nsv_f1_opening();
         else intersection() { nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], NSV_SPINE_Z[0], NSV_SPINE_Z[1]);
                               difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
-        // M2 x 3 heat-set inserts for the captive cover screws (into the ledge)
-        nsv_cover_screw_axes(3.2, 38.6, 44.0);
+        // M2 x 3 heat-set inserts for the captive cover screws (into the ledge); F1: in the bosses,
+        // cut in nsv_pod_adds() because the bosses are added after the pod cuts
+        if (!NSV_F1) nsv_cover_screw_axes(3.2, 38.6, 44.0);
     }
 }
 
@@ -357,6 +381,13 @@ module nsv_pod_adds() {
                                  translate([0, 0, 3.6]) cylinder(d = 5.8, h = 10, $fn = 20); }
     }
     if (NSV_F1) nsv_pod_cuts();
+    }
+    if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
+        nsv_f1_cover_bosses();
+        nsv_sweep(2 * NSV_CLR);
+        nsv_servo_body(NSV_CLR);
+        hull() { nsv_lug_envelope(NSV_CLR); nsv_lug_envelope(NSV_CLR, 8); }
+        nsv_f1_cover_inserts();
     }
     if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         nsv_lug_bosses();
@@ -403,6 +434,9 @@ module nsv_f1_cover_body() {
         }
         nsv_lug_tab(2 * NSV_CLR);
         nsv_servo_body(NSV_CLR);
+        // clear of the cover bosses (+ NSV_TG_CLR) below the cover's own skin
+        intersection() { nsv_cover_screw_axes(NSV_F1_BOSS_D + 2 * NSV_TG_CLR, NSV_F1_BOSS_R0, 60);
+                         nsv_skin_band(NSV_COVER_T + 0.01, 20); }
     }
 }
 
