@@ -1547,8 +1547,11 @@ ENGINEERING REVIEW REQUIRED.
   | Stress at preload | 60 ksi (414 MPa) |
   | Stress at design load | 87 ksi (601 MPa); MS +0.61 to proof |
 
-  19 of the 128 combinations searched pass. The route clearance (≥ 0.79 mm) was checked for a
-  0.6 mm rod, so the **6 mm-wide strip must be re-checked** on the render.
+  19 of the 128 combinations searched pass.
+- **Strip route, re-checked full width (2026-12-06).** The 6 × 0.381 mm strip, checked over its whole
+  width against the option A pod and cover, clears both by ≥ 0.026 in (0.66 mm), above the 0.6 mm
+  running clearance. Its contact moves to the lug's outer edge at Z 125; at Z 124 the wide strip
+  came closer. `tools/brief_l_cover_options_fig.py` draws this route.
 - **Still open.**
   - Fatigue and stress relaxation of 301 Full Hard under nacelle vibration: TEST.
   - Stock source. The owner's Trinity Brand 301 Full Hard shim link (item 1-8301120-5) is behind a

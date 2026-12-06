@@ -187,8 +187,8 @@ def option_hardware(opt: str, g, frc) -> tuple[str, list, list]:
         # the tongue, pressing the lug's outer edge at Z 124 (just aft of the lug end, 117.4-121.4).
         p0 = world(300.0, 48.6, 127.5)
         pa = world(294.5, 48.2, 127.0)
-        p1 = world(274.0, 46.6, 124.5)
-        tab_lug = P(r0 + W / 2, y0 + LUG[1] / 2, 124.0)
+        p1 = world(274.0, 46.6, 125.5)   # 6 mm strip: >= 0.66 mm clear at Z 125 (2026-12-06)
+        tab_lug = P(r0 + W / 2, y0 + LUG[1] / 2, 125.0)
         p2 = tab_lug + out * 0.4
         scad += seg(p0, pa, 0.6, "#d5dbdb") + seg(pa, p1, 0.6, "#d5dbdb") + seg(p1, p2, 0.6,
                                                                                 "#d5dbdb")

@@ -2422,7 +2422,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   (sealed void) removed; zero cover/pod overlap; ESC web 3.02 mm.
             - [x] Spring tab sized (2026-12-06, tools/brief_l_spring_tab.py): 301 Full Hard (ASTM A666)
                   0.381 x 6 mm, 20 mm free, 1.5 mm install deflection; preload 3.0 N (worst 2.2 N
-                  >= 1.94 N limit), 414 / 601 MPa at preload / design. Re-check the 6 mm strip's route.
+                  >= 1.94 N limit), 414 / 601 MPa at preload / design. 6 mm strip route re-checked:
+                  >= 0.66 mm clear of pod and cover, contact at Z 125.
             - [ ] Forward-lug spring tab (0.3 mm stainless, clamped on the Z 127.5 boss, presses the lug
                   edge at Z 124; route >= 0.79 mm clear): strip width/rate, relaxation, cover recess,
                   and the cover aero load.
