@@ -1471,7 +1471,7 @@ screws; drawings are stored as `airframe/datasheets/Fastenere-8421761013xx-SHCS-
   those results stand.
 - **842176101354 is too short.** It cannot reach the plate: the lug and sleeve stack is 3.3 mm, and
   1/8 in is 3.18 mm.
-- **Tap drill, verified.** No. 53 (0.0595 in) for 1-72 UNF: American Fastener Technologies Corp., Tap & Drill Size Chart (americanfastener.com, owner-saved page 2026-12-06). Still unverified: the socket depth.
+- **Tap drill, verified.** No. 53 (0.0595 in) for 1-72 UNF: American Fastener Technologies Corp., Tap & Drill Size Chart (americanfastener.com, owner-saved page 2026-12-06). Socket depth: not published; **accepted as unknown** (owner, 2026-12-06: "Accept that unknown and move on").
 
 **Socket cap access checked (owner, 2026-12-06: "Swap for an external hex only if the socket cap is
 too proud and can't be turned").** It is neither, so the socket cap stays. Rays from the screw axis on

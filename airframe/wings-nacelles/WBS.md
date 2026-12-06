@@ -2403,7 +2403,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   drilled #53 and tapped #1-72; 1/16 in short-arm key; head clears moving parts 2.21 mm.
                   Part: Fastenere 842176101361 (1-72 x 3/16; head 0.118 x 0.073, 1/16 hex; drawing in
                   airframe/datasheets). Tap drill No. 53 (0.0595 in) verified (American Fastener chart).
-                  Socket depth still REQUIRES VERIFICATION.
+                  Socket depth unknown: accepted by the owner 2026-12-06.
             - [x] Socket-cap access checked (2026-12-06): 9.52 mm above the head to the pod, moving parts
                   clear at 25-75 % stroke; 60 deg key swing out through the opening. Install at mid-
                   stroke with a 1/16 in L-key, short arm cut to <= 9 mm. No external hex needed.
