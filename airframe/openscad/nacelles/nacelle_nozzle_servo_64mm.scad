@@ -205,13 +205,16 @@ NSV_LUG_PILOT_SHIFT = 0;
 // the AFT lug seat, M2 screw from above through a clearance hole (no thread in the PA); the forward
 // lug has no screw.  "pilot" = the thread-forming pilots (L0-L3).
 NSV_LUG_RETENTION = "nut";
-NSV_NUT = [4.0, 1.4, 1.6, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
-                                 // from the hole centre; custom plate, or a 4 x 4 square nut ground
-                                 // to 3.0 on the case side (dims REQUIRE VERIFICATION)
+NSV_NUT = [4.0, 1.4, 2.6, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
+                                 // from the hole centre: a 4 x 4 x 1.2 rectangular nut with its thread
+                                 // offset 1.4 from the case-side face (custom plate; dims REQUIRE
+                                 // VERIFICATION).  Owner 2026-12-06: "The rectangular shape would
+                                 // counteract creepage better than a hex nut" -- bearing 12.2 mm2 vs
+                                 // 10.1 for an M2 hex (AF 4.0), and flats that cannot turn.
 NSV_NUT_CEIL = 1.5;              // PA between the pedestal top and the nut (MATSPEC 1.5 floor)
 NSV_NUT_SLOT_CLR = 0.15;         // slide fit per face
 NSV_NUT_HOLE = 2.2;              // M2 clearance
-NSV_NUT_PED_EXT = 0.6;           // aft pedestal grown outboard so the slot's end wall is >= 1.5
+NSV_NUT_PED_EXT = 1.6;           // aft pedestal grown outboard so the slot's end wall is >= 1.5
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
 function nsv_lug_y1() = -(1.5 + NV_SERVO[2]) + NF1_SERVO_LUGS[2];      // lug top (toward the shaft face)
