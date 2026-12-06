@@ -863,8 +863,9 @@ below uses the statics-and-dynamics and mechanical-engineering skills.
 > qualified engineer. Applying unreviewed results to the aircraft can cause equipment damage or loss
 > of the aircraft.
 
-**Status: READY FOR OWNER DECISION** (re-issued 2026-12-05 under Brief K option K1; adversarial
-review cycle 3 reconciled below).
+**Status: DECIDED — J1a** (owner, 2026-12-06: "Go with j1a. See if a heat set threaded insert can
+mitigate the screw hole failure, or increase the boss around it."). The pilot-wall FAIL stays open;
+see "Owner decision (2026-12-06)" at the end of this brief.
 
 **Question.** How is the aft end of the KST CM07 servo held in the F1-B nozzle drive?
 
@@ -1101,6 +1102,27 @@ exist ("keep the reviewed drive"). Even then, J2 holds the servo partly by its c
   - **10** (presentation): callout regraded to CAUTION; ESC claim softened; source repo named;
     web coordinates in inches; W&B per aircraft. Figure panel fixes (4 label overlap, 2 J2 web
     FAIL, 5 limit source) **open**: cosmetic, the table carries the values.
+
+### Owner decision (2026-12-06)
+
+**J1a.** The owner asked whether a heat-set insert or a larger boss fixes the 0.6 mm pilot wall.
+Neither does, because the thin side is set by the servo itself:
+- The CM07 hole centre is 0.079 in (2.0 mm) past the case end [REF-ACT-006]. The pocket clears the
+  case end by `NSV_CLR` 0.6 mm, and the hole runs 4 mm down beside the case. So the wall is
+  2.0 − clearance − hole radius.
+- **Heat-set insert (Ø3.2, repo convention for M2):** 2.0 − 0.6 − 1.6 = **−0.2 mm**. It breaks
+  through. Not viable at this hole position.
+- **Larger boss:** the pedestal can grow on its other three sides, but not toward the case end,
+  which is where the wall is thin. It adds no wall there.
+
+What can help (owner choice pending):
+- **Close the clearance at the case ends, below the lugs only.**
+  - At 0.3 mm (SLS tolerance only), the wall is 0.9 mm.
+  - At zero (the case bears on the pedestal), the wall is 1.2 mm and the servo case backs it, so it
+    cannot split into the pocket. Fit is by light sanding.
+  - Both are still under 2.0 mm, so a waiver is needed.
+- **Test the thread-former as drawn:** pull-out and split of an M2 thread-former in a 0.6 mm SLS PA CF
+  wall, against 2.7 lbf (12.1 N).
 
 ## Brief K — The servo-cover-to-ESC-A standoff: what the 10 mm buffer was, and what replaces it (2026-11-30)
 
@@ -1372,3 +1394,4 @@ analytical, the ambient is ASSUMED, and k is not published.
 - 2026-11-30 — Standoff audit (owner): 10 mm buffer removed (K1 stack), cover clearance 1.0 → 0.6 mm, measured web gate, thermal requirement estimated (heat path, not spacing).
 - 2026-12-05 — Brief J re-issued under Brief K K1 at `CLR` 0.6 with the distance web gate: J1a passes (web 3.03 mm), J2 as committed fails (2.25 mm, at the servo pocket; a fix needs a drive re-solve). Shared finding: the servo cover's screw bosses do not fit in the opening as drawn (owner decision). DRAFT; review cycle 3 pending.
 - 2026-12-05 — Brief J cycle 3 reconciled: webs 3.01 / 2.23 mm; pilot walls shown as a FAIL against §7 (open); port ESC bays found not yet mirrored (NAC-64-LEAD-AZ), J1a port web 3.03 mm with a B1 proxy; thermal, lip normal thickness and a K1-native re-solve added. Ready for owner decision.
+- 2026-12-06 — Owner chose Brief J **J1a**. A heat-set insert (−0.2 mm, breaks through) or a larger boss does not fix the lug pilot wall; options recorded.
