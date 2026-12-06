@@ -34,11 +34,11 @@
  "interconnect_loop": 6.0,
  "pack_bullet_len": 0.0,
  "bays_per_esc": 2,
- "h_outer_power": 2.0,
+ "h_outer_power": 2.64,
  "sig_od": 2.0,
  "_notes": {
   "owner_2026-10-03": "two bays/ESC, smaller shield, in-layout lane, lengthen bay all approved; packing 0.75 both faces incl. pours + thermal vias; account for harness loops; verify bay limits before extending",
-  "h_outer_power": "power bay holds no isolators: tallest = WE-SHC 3670209/3671209 shield, 1.7 ref assembled (OSE docs/datasheets); FET 1.0+/-0.1 [OSE 49]; WSLP2512 0.635+/-0.254; INA240 PW 1.2 max; 1210 bulk caps must be sourced <= 2.0 mm (OPEN)",
+  "h_outer_power": "owner 2026-12-06: the power bays (ESC A and ESC B, one board design) carry isolators needing 0.104 in (2.64 mm) of height; was 2.0 ('power bay holds no isolators', superseded).",
   "bend_k": "NASA-STD-8739.4A Chg 3 Table 7-1 minimum 3x OD (AWG 10 and smaller); optimum 10x",
   "phase_od/pack_od/sig_od/bullet_len": "VERIFY - not from a datasheet",
   "rejected": "3670110 shield (2.8 ref height breaks the 2.0 power-bay cap); in-layout 4 mm lane (Tch 379 C - strip-wall convection only)",

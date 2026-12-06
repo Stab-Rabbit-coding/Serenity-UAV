@@ -1328,12 +1328,12 @@ CAVITY_TRUNNION_X1 = 40.0 + P64_AXIS_SHIFT + P64_STUB_EXTRA + P64_JOINT_SHIFT; /
 // az 180.  The same table drives tools/nacelle64_esc_housing.py (G1_BAYS); keep them equal.
 //   [hinge az (deg), z0, z1 (mm), radial envelope incl. cooling lane (mm), esc (0 A, 1 B),
 //    role (0 power, 1 logic), cover (0 flat flush, 1 H1 housing)]
-// Envelope: PCB 1.6 + outer parts (power 2.0 / logic 2.65) + inner parts 1.1 + mount 0.3
+// Envelope: PCB 1.6 + outer parts (power 2.64 since 2026-12-06, owner: isolators 0.104 in; logic 2.65) + inner parts 1.1 + mount 0.3
 // + lane 1.0 (esc70_design_f1.json).
 ESC_BAYS = [
-    [210.0, 111.1, 157.4, 6.00, 0, 0, 0],   // ESC A power
+    [210.0, 111.1, 157.4, 6.64, 0, 0, 0],   // ESC A power (6.00 -> 6.64: isolators 2.64 tall, owner 2026-12-06)
     [268.0,  67.4, 105.4, 6.65, 0, 1, 0],   // ESC A logic
-    [ 78.0,  73.4, 133.7, 6.00, 1, 0, 1],   // ESC B power (H1 housing)
+    [ 78.0,  73.4, 133.7, 6.64, 1, 0, 1],   // ESC B power (H1 housing; 6.00 -> 6.64, isolators)
     [136.0, 135.4, 157.4, 6.65, 1, 1, 1],   // ESC B logic (H1 housing)
 ];
 // NAC-64-LEAD-AZ, owner Brief B option B1 (2026-11-21), built S5 2026-12-06: every ESC feature

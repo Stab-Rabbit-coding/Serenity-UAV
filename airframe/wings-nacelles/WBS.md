@@ -2543,6 +2543,18 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             - [ ] Lateral (cross-axis) CG check added to the nacelle roll-up.
             - [ ] Await the shorter-board layout from Open-Secure-ESC issue #23.
         - [ ] **NAC-64-ESC-BAYS — G1 four-bay layout built into the pod SCAD (S4.1/S4.2, 2026-11-22).**
+            - [x] Power-bay part height 0.079 -> 0.104 in (2.0 -> 2.64 mm), owner 2026-12-06: "The ESC
+                  needs 0.104 in of height for its isolators in bay B"; ESC A follows (one board
+                  design, owner). Envelope 6.00 -> 6.64 mm in `ESC_BAYS` rows 0 and 2,
+                  `nacelle64_esc_housing.ENV` and `esc70_design_f1.json` h_outer_power. The H1 housing
+                  was regenerated and passes (wall over boards 1.9 mm). Boards clear both pods (0 mm3).
+            - [ ] **FINDING 2026-12-06: the ESC A flat covers cut into the board envelope at the panel
+                  edges.** Power cover 85.5 mm3 (r 41.1-43.4, Z 133-157; was 43.2 at 2.0 mm parts);
+                  logic cover 10.5 mm3 (r 42.5-44.0, Z 80-87), unchanged. The same holds on F0, so
+                  this dates from G1, not the shroud change. Measured with the reference envelopes
+                  (`nacelle_internals_ref_64mm.scad`; flat panel corners). Owner decision: H1 housing
+                  for ESC A, a local blister on the flat cover, or confirm that parts keep clear of the
+                  panel edges.
             `nacelle_pod_64mm_tandem.scad` `ESC_BAYS` table (same rows as
             `tools/nacelle64_esc_housing.G1_BAYS`): ESC A power az 210 Z 111.1-157.4, ESC A logic
             az 268 Z 67.4-105.4 (flat covers); ESC B power az 78 Z 73.4-133.7, ESC B logic az 136
