@@ -2399,6 +2399,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   The two forward F1 cover screws (Z 118; code review P1-1) are removed: no screw goes
                   forward under the owner's decision. The aft one (253 / 156) stays until the boss
                   sites are decided.
+            - [x] Aft lug nut -> shop-made steel plate 3.8 x 3.8 x 1.2, centred hole drilled 1.6 and tapped
+                  M2 x 0.4 (owner 2026-12-06); slot clearance 0.3/face; walls 1.5 / 1.55 / 1.88-2.2 mm.
             - [x] Aft lug: M2 rectangular nut 4.2 x 4.0 x 1.2 (thread offset 1.9 from the case side;
                   13.0 mm2 bearing vs 10.1 hex) + compression sleeve Ø2.8/Ø2.1 x 2.1 (owner
                   2026-12-06). Pedestals cut by nsv_sweep_tight() (per-part hull, pad 2 CLR + 1.45);

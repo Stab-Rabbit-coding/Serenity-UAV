@@ -233,20 +233,20 @@ NSV_LUG_PILOT_SHIFT = 0;
 // the AFT lug seat, M2 screw from above through a clearance hole (no thread in the PA); the forward
 // lug has no screw.  "pilot" = the thread-forming pilots (L0-L3).
 NSV_LUG_RETENTION = "nut";
-NSV_NUT = [4.2, 1.9, 2.1, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
-                                 // from the hole centre: a 4.2 x 4.0 x 1.2 rectangular nut, thread
-                                 // offset 1.9 from the case-side face (custom plate; dims REQUIRE
-                                 // VERIFICATION).  Owner 2026-12-06: "The rectangular shape would
-                                 // counteract creepage better than a hex nut" -- bearing 13.0 mm2 vs
-                                 // 10.1 for an M2 hex (AF 4.0), and flats that cannot turn.  The case
-                                 // side runs to 0.1 mm short of the case end.  Fits once the pedestals
-                                 // are cut by nsv_sweep_tight() (end wall >= 2.0).
+NSV_NUT = [3.8, 1.9, 1.9, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
+                                 // from the hole centre.  Owner 2026-12-06: "Don't overcomplicate the
+                                 // nut.  A simple steel shim with a tapped 6-32 or m2 threaded hole".
+                                 // A 3.8 x 3.8 x 1.2 steel plate, hole centred (mark by the diagonals),
+                                 // drilled 1.6 and tapped M2 x 0.4 (3 threads).  6-32 / 2-56 do not
+                                 // pass the CM07's dia 2.0 lug hole.  The case-side face stops 0.1 mm
+                                 // short of the case end.  Flats cannot turn; the sleeve carries the
+                                 // clamp, so bearing area no longer governs creep.
 // Compression sleeve (owner 2026-12-06): steel/brass tube through the PA ceiling from the lug
 // underside to the nut, so the clamp runs lug - sleeve - nut, steel to steel, and the PA carries no
 // preload (no creep).  [OD, ID]; length = NSV_CLR + NSV_NUT_CEIL.  ESTIMATE, source a part.
 NSV_NUT_SLEEVE = [2.8, 2.1];
 NSV_NUT_CEIL = 1.5;              // PA between the pedestal top and the nut (MATSPEC 1.5 floor)
-NSV_NUT_SLOT_CLR = 0.15;         // slide fit per face
+NSV_NUT_SLOT_CLR = 0.3;          // per face: hand-cut plate in a slot printed to +/-0.4 (Stratasys Direct)
 NSV_NUT_HOLE = 2.2;              // M2 clearance
 NSV_NUT_PED_EXT = 1.6;           // aft pedestal grown outboard so the slot's end wall is >= 1.5
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)

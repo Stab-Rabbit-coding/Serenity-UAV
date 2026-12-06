@@ -1440,6 +1440,24 @@ ENGINEERING REVIEW REQUIRED.
 - **Powder removal.** The M2 clearance hole runs 2 mm blind below the nut slot. 3D Systems asks for
   a ≥ 2 mm through-hole at the base of any blind boss, so this one needs a check.
 
+**Aft nut simplified to a shop-made plate (owner, 2026-12-06).** Owner: "Don't overcomplicate the nut.
+A simple steel shim with a tapped 6-32 or m2 threaded hole might be easier to make on my drill press
+than to procure."
+
+- **Size.** M2 only. A 6-32 thread (Ø0.138 in, 3.5 mm) and a #2-56 (Ø0.086 in, 2.2 mm) do not pass
+  the CM07's Ø0.079 in (2.0 mm) lug hole.
+- **Plate.** Steel, 0.150 × 0.150 × 0.047 in (3.8 × 3.8 × 1.2 mm), with the hole in the centre
+  (marked from the diagonals). Drill 1.6 mm, tap M2 × 0.4, for about 3 threads. That is inside the
+  1–3 mm normal engagement for an M2 6H thread (BFirst "Nuts_M", DIN 13).
+- **Fit.** The case-side face stops 0.1 mm short of the case end. Slot clearance is 0.3 mm per face,
+  so a hand-cut plate drops into a slot printed to ±0.4 mm.
+- **Slot walls** (measured on the render): ceiling 1.5, radial outer 1.55, end wall 1.88–2.2 mm.
+  All meet the 1.5 mm floor; no new waiver. No loose bodies.
+- **Clamp.** The compression sleeve carries the clamp load, so the plate's bearing area no longer
+  governs creep.
+- **Sleeve candidate.** Hobby brass tube about 7/64 in (2.78 mm) OD might serve as the Ø2.8/Ø2.1
+  sleeve. Dimensions UNVERIFIED; check that its ID is ≥ 2.05 mm.
+
 **Forward-lug spring tab, sized (2026-12-06; `tools/brief_l_spring_tab.py`).** Indicative only;
 ENGINEERING REVIEW REQUIRED.
 

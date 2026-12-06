@@ -783,6 +783,13 @@
       ],
       "archived": false
     },
+    "airframe/datasheets/AtlasSteels-301-301L-301LN-Grade-Data-Sheet-2021.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/datasheets/PA-602-CF-Data-Sheet-2021.pdf": {
       "description": "PDF document",
       "tags": [
@@ -16583,6 +16590,13 @@
       ],
       "archived": false
     },
+    "tools/brief_l_spring_tab.py": {
+      "description": "brief_l_spring_tab.py -- Brief L forward-lug hold-down: size the 301 stainless spring tab.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_od17_breach_fig.py": {
       "description": "brief_od17_breach_fig.py -- figures for the Owner Decision Brief on NAC-64-OD17-BREACH.",
       "tags": [
@@ -19432,6 +19446,7 @@
       "airframe/blender-scripts/serenity_render_views.py",
       "airframe/blender-scripts/verify_shells.py",
       "airframe/datasheets/3D-Systems_SLS_Design_Guide_en_final.pdf",
+      "airframe/datasheets/AtlasSteels-301-301L-301LN-Grade-Data-Sheet-2021.pdf",
       "airframe/datasheets/PA-602-CF-Data-Sheet-2021.pdf",
       "airframe/datasheets/RW-PS-070-Stock-Plate-Panel-Angle-Tolerance-Sheet.pdf",
       "airframe/datasheets/Rhino-1411-4111-Infusion-Resin-TDS.pdf",
@@ -22305,6 +22320,7 @@
       "tools/brief_l_cover_options_fig.py",
       "tools/brief_l_fig.py",
       "tools/brief_l_lug_wall.py",
+      "tools/brief_l_spring_tab.py",
       "tools/brief_od17_breach_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
