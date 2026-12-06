@@ -1374,6 +1374,43 @@ lug has 0.43 in (11 mm) clear above it (`docs/ideation/2026-12-06-cm07-lug-reten
 - **Thread.** Steel, inside the 1–3 mm normal engagement for an M2 6H thread (BFirst "Nuts_M",
   DIN 13).
 
+**Aft nut, resized; compression sleeve added (owner, 2026-12-06).** "The rectangular shape would
+counteract creepage better than a hex nut"; the owner then chose "Nut + compression sleeve".
+
+The 4 × 3 nut had less bearing area than a hex nut, so it was enlarged. That surfaced a geometry
+problem:
+- **What went wrong.** A 4 × 4 nut left a 0.042 in (1.06 mm) end wall. Scanning the slot's full
+  width showed it breaking into the drive cut on the floor side.
+- **Why.** The pocket cut `nsv_sweep()` hulls the whole mechanism (horn, link, bellcrank, rod)
+  between stroke steps. That convex block trims the pedestals far from any moving part.
+- **Clearance to the moving parts themselves** (25 stroke positions): nut 0.151 in (3.83 mm), screw
+  head 0.091 in (2.3 mm), aft lug 0.099 in (2.52 mm).
+- **Fix.** The pedestals are now cut by `nsv_sweep_tight()`: each moving part hulled on its own
+  over 28 steps. Padding is 2 × `NSV_CLR` + 1.45 mm, so the r 2.3 mm ball links in the drive tool
+  are covered. The pocket cut is unchanged.
+
+As built:
+- **Nut.** M2 rectangular, 0.165 × 0.157 × 0.047 in (4.2 radial × 4.0 axial × 1.2 thick mm). The
+  thread is offset 1.9 mm from the case-side face, which stops 0.1 mm short of the case end.
+  - Bearing 0.0202 in² (13.0 mm²) against 10.1 mm² for an M2 hex nut.
+  - Its flats cannot turn. Custom plate; dimensions REQUIRE VERIFICATION.
+- **Sleeve.** Steel or brass compression sleeve, Ø0.110 / Ø0.083 in (Ø2.8 / Ø2.1 mm) × 2.1 mm,
+  from the lug underside to the nut (`NSV_NUT_SLEEVE`, ESTIMATE).
+  - The clamp runs lug, sleeve, nut: steel to steel. The PA ceiling carries no preload, so it
+    cannot creep under it.
+  - The bore is Ø2.9 (slip fit).
+- **Slot walls.**
+
+  | Wall | Thickness |
+  |---|---|
+  | Ceiling | 1.5 mm |
+  | Outboard end | 1.82–2.15 mm across the width |
+  | Radial outer | 1.5 mm |
+  | Radial inner | 5.07 mm |
+
+- **Mesh.** No loose bodies; main body watertight. Two pre-existing touching edges near r 37,
+  az 271–276, Z 144–150 (older renders had eight) are logged in the WBS.
+
 **Cover and forward hold-down: option A adopted (owner, 2026-12-06: "Go with option A").** Options
 A–C were rendered with force vectors, part interactions and exterior views
 (`docs/figures/brief_l_cover_options_{A,B,C}.png`, `tools/brief_l_cover_options_fig.py`). Owner

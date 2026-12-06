@@ -131,6 +131,24 @@ module nsv_moving_aft(f, d_add = 0) {
 }
 module nsv_sweep_aft(d_add) { for (k = [0 : 6]) hull() { nsv_moving_aft(k / 7, d_add); nsv_moving_aft((k + 1) / 7, d_add); } }
 module nsv_sweep(d_add) { for (k = [0 : 6]) hull() { nsv_moving(k / 7, d_add); nsv_moving((k + 1) / 7, d_add); } }
+// Tight sweep (2026-12-06, Brief L): each moving part hulled on its own between 28 stroke steps.
+// nsv_sweep() hulls the whole mechanism per step -- a large convex block that is right for the
+// pocket cut but trims the lug pedestals far from any part (it left the aft nut slot with no end
+// wall).  The pedestals use this one.  d_add pads every segment; callers pass the running clearance
+// (2 x NSV_CLR) plus 1.4 so the ball links (r 2.3 in tools/nozzle64_f1_drive.py, d 3.2 here) are
+// covered.
+module nsv_moving_part(f, i, d_add = 0) {
+    th = nsv_th(f); ph = nsv_phi(f); ps = nsv_psi(f);
+    if (i == 0) nsv_seg(NV_SHAFT, nsv_horn(th), 3.0 + d_add);
+    if (i == 1) nsv_seg(nsv_horn(th), nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), 3.2 + d_add);
+    if (i == 2) nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, 4.0 + d_add);
+    if (i == 3) nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), 4.0 + d_add);
+    if (i == 4) nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);
+}
+module nsv_sweep_tight(d_add) {
+    for (i = [0 : 4], k = [0 : 27])
+        hull() { nsv_moving_part(k / 28, i, d_add); nsv_moving_part((k + 1) / 28, i, d_add); }
+}
 
 module nsv_shell() { scale([P64_K, P64_K, P64_A]) translate([-155.02, 190.79, 0]) import(NSV_SHELL, convexity = 6); }
 // Outer mould line over the drive: the canonical shell plus the RESIZED
@@ -215,18 +233,18 @@ NSV_LUG_PILOT_SHIFT = 0;
 // the AFT lug seat, M2 screw from above through a clearance hole (no thread in the PA); the forward
 // lug has no screw.  "pilot" = the thread-forming pilots (L0-L3).
 NSV_LUG_RETENTION = "nut";
-NSV_NUT = [4.2, 1.4, 2.1, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
-                                 // from the hole centre: a 4.2 x 3.5 x 1.2 rectangular nut with its thread
-                                 // offset 1.4 from the case-side face (custom plate; dims REQUIRE
+NSV_NUT = [4.2, 1.9, 2.1, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
+                                 // from the hole centre: a 4.2 x 4.0 x 1.2 rectangular nut, thread
+                                 // offset 1.9 from the case-side face (custom plate; dims REQUIRE
                                  // VERIFICATION).  Owner 2026-12-06: "The rectangular shape would
-                                 // counteract creepage better than a hex nut" -- bearing 10.9 mm2 vs
-                                 // 10.1 for an M2 hex (AF 4.0), and flats that cannot turn.  4 x 4
-                                 // left a 1.06 mm end wall: the sweep trims the aft pedestal at
-                                 // hole + 3.8, so the nut went 4.2 radial x 3.5 axial (2026-12-06).
-                                 // OPEN (2026-12-06): on the floor side the sweep comes within
-                                 // 0.2-0.6 mm (axial) of the hole, so this slot breaks into the
-                                 // sweep cut there; best fit is about 4.2 x 3.3 (-1.9..+1.4).
-                                 // Owner decision pending (Brief L: compression sleeve or not).
+                                 // counteract creepage better than a hex nut" -- bearing 13.0 mm2 vs
+                                 // 10.1 for an M2 hex (AF 4.0), and flats that cannot turn.  The case
+                                 // side runs to 0.1 mm short of the case end.  Fits once the pedestals
+                                 // are cut by nsv_sweep_tight() (end wall >= 2.0).
+// Compression sleeve (owner 2026-12-06): steel/brass tube through the PA ceiling from the lug
+// underside to the nut, so the clamp runs lug - sleeve - nut, steel to steel, and the PA carries no
+// preload (no creep).  [OD, ID]; length = NSV_CLR + NSV_NUT_CEIL.  ESTIMATE, source a part.
+NSV_NUT_SLEEVE = [2.8, 2.1];
 NSV_NUT_CEIL = 1.5;              // PA between the pedestal top and the nut (MATSPEC 1.5 floor)
 NSV_NUT_SLOT_CLR = 0.15;         // slide fit per face
 NSV_NUT_HOLE = 2.2;              // M2 clearance
@@ -275,6 +293,9 @@ module nsv_lug_inserts() {
         // M2 clearance hole: lug underside through the ceiling, the nut slot and 2 mm below it
         translate([r0, y0 + 0.01, zh]) rotate([90, 0, 0])
             cylinder(d = NSV_NUT_HOLE, h = NSV_CLR + NSV_NUT_CEIL + NSV_NUT[3] + 2.0, $fn = 20);
+        // compression sleeve bore through the ceiling (lug underside to the nut slot)
+        translate([r0, y0 + 0.01, zh]) rotate([90, 0, 0])
+            cylinder(d = NSV_NUT_SLEEVE[0] + 0.1, h = NSV_CLR + NSV_NUT_CEIL + 0.07, $fn = 24);  // slip fit; +0.1 also stops the bore kissing the pocket face (r 1.4 = hole to face)
         // nut slot: open on the case side (the nut slides in from the empty pocket), closed
         // outboard, above and below
         translate([r0 - NSV_NUT[0] / 2 - NSV_NUT_SLOT_CLR,
@@ -397,7 +418,7 @@ module nsv_pod_adds() {
     }
     if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         nsv_lug_bosses();
-        nsv_sweep(2 * NSV_CLR);
+        nsv_sweep_tight(2 * NSV_CLR + 1.45);   // 1.45, not 1.4: 1.4 left a touching edge
         nsv_servo_body(NSV_CLR, NSV_LUG_END_CLR);
         nsv_lug_envelope(NSV_CLR);
         nsv_lug_inserts();

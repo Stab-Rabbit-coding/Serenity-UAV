@@ -2399,6 +2399,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   The two forward F1 cover screws (Z 118; code review P1-1) are removed: no screw goes
                   forward under the owner's decision. The aft one (253 / 156) stays until the boss
                   sites are decided.
+            - [x] Aft lug: M2 rectangular nut 4.2 x 4.0 x 1.2 (thread offset 1.9 from the case side;
+                  13.0 mm2 bearing vs 10.1 hex) + compression sleeve Ø2.8/Ø2.1 x 2.1 (owner
+                  2026-12-06). Pedestals cut by nsv_sweep_tight() (per-part hull, pad 2 CLR + 1.45);
+                  slot end wall 1.82-2.15 mm. Nut and sleeve dims REQUIRE VERIFICATION (source parts).
+            - [ ] Two pre-existing touching (non-manifold) edges in the pod at r ~37, az 271-276,
+                  Z 144-150 (eight in earlier renders); trace and remove.
             - [x] Cover option A (owner 2026-12-06, Brief L): opening upper edge az 292 -> 306; M2
                   bosses Ø7.2 at az 300, Z 127.5 / 146 with Ø3.2 x 4.3 inserts; aft-lower screw
                   (sealed void) removed; zero cover/pod overlap; ESC web 3.02 mm.
