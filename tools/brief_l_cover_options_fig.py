@@ -325,8 +325,8 @@ def main(argv=None) -> int:
             ax.text(0, y, "■", color=col, fontsize=14, va="top")
             ax.text(0.07, y, f"{name}: {lbf(n)}", fontsize=10, va="top")
         y -= 0.09
-        ax.text(0, y, "Part interactions (clearance to pod and cover, mm)", fontweight="bold", fontsize=11,
-                va="top")
+        ax.text(0, y, "Part interactions (clearance to pod and cover, mm)", fontweight="bold",
+                fontsize=11, va="top")
         for name, dmin in inter.items():
             y -= 0.06
             ax.text(0, y, f"{name}: {dmin:+.2f}  {'CLASH' if dmin < 0 else 'clear'}",
