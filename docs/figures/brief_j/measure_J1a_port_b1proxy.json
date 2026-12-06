@@ -1,0 +1,16 @@
+{
+ "pedestals": "1,1",
+ "wall_to_esc_bay_mm": 3.0312239687694316,
+ "wall_at": {
+  "r": 41.58089146660269,
+  "az": 288.660167099776,
+  "z": 133.90361267750006
+ },
+ "samples_inside_oml": 24685,
+ "pedestal_mm3": 225.23379264579853,
+ "pedestal_g": 0.2432524960574624,
+ "loose_bodies_mm3": [],
+ "main_watertight": true,
+ "web_required_mm": 2.6,
+ "web_pass": true
+}

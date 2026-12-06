@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -11092,7 +11092,35 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_j/drive_J1a.json": {
+      "description": "JSON data (20 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_j/drive_J2.json": {
+      "description": "JSON data (20 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_j/measure_J1a.json": {
+      "description": "JSON data (12 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_j/measure_J1a_port.json": {
+      "description": "JSON data (13 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_j/measure_J1a_port_b1proxy.json": {
       "description": "JSON data (10 top-level keys)",
       "tags": [
         "documentation"
@@ -11100,7 +11128,7 @@
       "archived": false
     },
     "docs/figures/brief_j/measure_J2.json": {
-      "description": "JSON data (10 top-level keys)",
+      "description": "JSON data (12 top-level keys)",
       "tags": [
         "documentation"
       ],
@@ -11141,6 +11169,20 @@
       "archived": false
     },
     "docs/figures/brief_k_buffer.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_l/lug_wall.json": {
+      "description": "JSON data (4 entries)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_l_lug_wall.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -11534,6 +11576,13 @@
       "tags": [
         "documentation",
         "redundancy-failover"
+      ],
+      "archived": false
+    },
+    "docs/ideation/2026-12-06-cm07-lug-retention-ideation.md": {
+      "description": "CM07 lug retention \u2014 ideation (2026-12-06)",
+      "tags": [
+        "documentation"
       ],
       "archived": false
     },
@@ -16443,8 +16492,29 @@
       ],
       "archived": false
     },
+    "tools/brief_j_port_b1_proxy.py": {
+      "description": "Brief J port-side web with the ESC bays X-mirrored per Brief B (B1).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_k_buffer_fig.py": {
       "description": "brief_k_buffer_fig.py -- Brief K figure: grounding the servo-cover-to-ESC-A standoff.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_l_fig.py": {
+      "description": "brief_l_fig.py -- Brief L figure: the wall between each CM07 lug hole and the servo case pocket.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_l_lug_wall.py": {
+      "description": "brief_l_lug_wall.py -- Brief L: the wall between each CM07 lug hole and the servo case pocket.",
       "tags": [
         "build-tooling"
       ],
@@ -17008,6 +17078,14 @@
       ],
       "archived": false
     },
+    "tools/mesh_field.py": {
+      "description": "mesh_field.py -- fast signed distance from points to a closed mesh, for search loops.",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/middle_layout_fit.py": {
       "description": "middle_layout_fit.py -- Rev U (carried forward from Rev T6) middle-section equipment layout and",
       "tags": [
@@ -17451,6 +17529,13 @@
       ],
       "archived": false
     },
+    "tools/servo_cover_bosses.py": {
+      "description": "servo_cover_bosses.py -- find floor-anchored screw-boss sites for the F1 servo cover.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/servo_thermal_standoff.py": {
       "description": "servo_thermal_standoff.py -- ESTIMATED thermal standoff between ESC A's power bay and the CM07.",
       "tags": [
@@ -17685,6 +17770,14 @@
       "description": "Tests for tools/joint_register.py (plan 2026-11-02-001 U1).",
       "tags": [
         "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_mesh_field.py": {
+      "description": "Tests for tools/mesh_field.py and the drive tool's web sampling.",
+      "tags": [
+        "build-tooling",
+        "security"
       ],
       "archived": false
     },
@@ -18134,13 +18227,19 @@
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
       "docs/figures/brief_j/design_J1c.json",
+      "docs/figures/brief_j/drive_J1a.json",
+      "docs/figures/brief_j/drive_J2.json",
       "docs/figures/brief_j/measure_J1a.json",
+      "docs/figures/brief_j/measure_J1a_port.json",
+      "docs/figures/brief_j/measure_J1a_port_b1proxy.json",
       "docs/figures/brief_j/measure_J2.json",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1c.scad",
       "docs/figures/brief_j_aft_lug.png",
       "docs/figures/brief_k_buffer.png",
+      "docs/figures/brief_l/lug_wall.json",
+      "docs/figures/brief_l_lug_wall.png",
       "docs/figures/brief_od17_breach_six_checks.png",
       "docs/figures/brief_od17_breach_skin.png",
       "docs/figures/brief_od17_breach_xray.png",
@@ -18195,6 +18294,7 @@
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
       "docs/ideation/2026-10-31-forward-trim-relocation-ideation.md",
+      "docs/ideation/2026-12-06-cm07-lug-retention-ideation.md",
       "docs/ideation/7-2.webp",
       "docs/images/EngineerByFF.png",
       "docs/images/bhd02/A_flange_cut_port.png",
@@ -18940,12 +19040,14 @@
       "tools/landing_gear_bay_pad_fit.py",
       "tools/lg_bellcrank_fbd.py",
       "tools/lg_side_hit_study.py",
+      "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
       "tools/nozzle_servo_linkage_64.py",
       "tools/open_mating_faces.py",
       "tools/precommit_index.py",
+      "tools/tests/test_mesh_field.py",
       "tools/tests/test_tail_strike_requirement.py",
       "tools/wing_internal_clearance.py"
     ],
@@ -22127,7 +22229,10 @@
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
+      "tools/brief_j_port_b1_proxy.py",
       "tools/brief_k_buffer_fig.py",
+      "tools/brief_l_fig.py",
+      "tools/brief_l_lug_wall.py",
       "tools/brief_od17_breach_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
@@ -22203,6 +22308,7 @@
       "tools/lg_wire_layout_study.py",
       "tools/merge_head_cargo_shell.py",
       "tools/merge_middle_rear_shell.py",
+      "tools/mesh_field.py",
       "tools/middle_layout_fit.py",
       "tools/migrate_stl_r2.py",
       "tools/min_stretch_relocation.py",
@@ -22261,6 +22367,7 @@
       "tools/rcs_jets.py",
       "tools/rear_cone_layout_fit.py",
       "tools/scad_flatten.py",
+      "tools/servo_cover_bosses.py",
       "tools/servo_thermal_standoff.py",
       "tools/shift_baked_stl.py",
       "tools/skid_failure_mode_study.py",
@@ -22294,6 +22401,7 @@
       "tools/tests/test_export_pcb_step.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",
+      "tools/tests/test_mesh_field.py",
       "tools/tests/test_nacelle64_assembly_check.py",
       "tools/tests/test_nacelle64_esc_housing.py",
       "tools/tests/test_nacelle64_esc_outline.py",

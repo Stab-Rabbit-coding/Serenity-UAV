@@ -1,0 +1,75 @@
+[
+ {
+  "tag": "L0",
+  "overrides": {
+   "NSV_LUG_END_CLR": "0.6",
+   "NSV_M2_INSERT": "[1.6,4.0]"
+  },
+  "wall_expected_mm": 0.6,
+  "wall_mesh_mm": {
+   "fwd": 0.6,
+   "aft": 0.6
+  },
+  "pedestal_g": 0.243,
+  "esc_web_mm": 3.04,
+  "loose_bodies_mm3": [
+   -42.3
+  ],
+  "main_watertight": true
+ },
+ {
+  "tag": "L1",
+  "overrides": {
+   "NSV_LUG_END_CLR": "0",
+   "NSV_M2_INSERT": "[1.6,4.0]"
+  },
+  "wall_expected_mm": 1.2,
+  "wall_mesh_mm": {
+   "fwd": 1.2,
+   "aft": 1.2
+  },
+  "pedestal_g": 0.364,
+  "esc_web_mm": 3.028,
+  "loose_bodies_mm3": [
+   -42.3
+  ],
+  "main_watertight": true
+ },
+ {
+  "tag": "L2",
+  "overrides": {
+   "NSV_LUG_END_CLR": "0",
+   "NSV_M2_INSERT": "[3.2,4.0]"
+  },
+  "wall_expected_mm": 0.4,
+  "wall_mesh_mm": {
+   "fwd": 0.4,
+   "aft": 0.4
+  },
+  "pedestal_g": 0.392,
+  "esc_web_mm": 3.026,
+  "loose_bodies_mm3": [
+   -42.3
+  ],
+  "main_watertight": true
+ },
+ {
+  "tag": "L3",
+  "overrides": {
+   "NSV_LUG_END_CLR": "0.3",
+   "NSV_M2_INSERT": "[1.3,4.0]",
+   "NSV_LUG_PILOT_SHIFT": "0.1"
+  },
+  "wall_expected_mm": 1.15,
+  "wall_mesh_mm": {
+   "fwd": 1.15,
+   "aft": 1.15
+  },
+  "pedestal_g": 0.296,
+  "esc_web_mm": 3.035,
+  "loose_bodies_mm3": [
+   -42.3
+  ],
+  "main_watertight": true
+ }
+]

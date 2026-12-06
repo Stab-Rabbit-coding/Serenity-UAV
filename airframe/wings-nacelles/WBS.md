@@ -2368,6 +2368,37 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   through a 0.5 mm thermal pad (58.6-60.8 C for PA CF k 0.8-1.2; 65.6 C at k 0.45, just
                   over the 65 C rating; 74-85 C at k <= 0.25). Close by measuring PA CF through-plane k or a bench test at the hot-day
                   case; bay air (issue #23), ambient and servo heat are ESTIMATE / ASSUMED.
+            - [ ] **NAC-64-SERVO-COVER — F1 servo cover retention (owner decision 2026-11-30: forward
+                  tongue under a skin lip; every cover screw aft or on the sides, on floor-anchored
+                  bosses clear of the moving sweep).** Basis: the 2026-12-01 rim scan found no site on
+                  the cover rim with a full 2.0 mm wall round an M2 insert (J1a and J2).
+                  DONE 2026-12-05 (F1 only; F0 renders identical, surface deviation 0.0 mm):
+                  (1) TONGUE AND LIP. The lip is the skin kept over the first 2.5 mm of the opening
+                  (NSV_LIP_L), 2.0 mm thick (NSV_LIP_T, AGENTS.md sec. 7), over a 1.6 mm tongue in a
+                  slot 0.6 mm taller (2 x SLS 0.3); the tongue is set in 1.5 deg from each side so the
+                  lip has ends, and a bridge joins it to the cover panel aft of the lip. The lip lies
+                  INSIDE the opening's footprint, so the forward web to ESC A's logic-bay rebate is
+                  unchanged (Brief K K1). The lug slot runs through the lip; the cover carries a tab
+                  over it. Cover and pod overlap 0.0 mm3 (render). Fit: the cover goes in tilted
+                  about 2.5 deg (1.6 mm aft-end lift over its ~37 mm length), which moves the tongue
+                  <= 0.11 mm inside its 0.3 mm gaps (geometry, not tested on hardware).
+                  (2) BOSS-SITE SEARCH, `tools/servo_cover_bosses.py` (render, exact signed distance
+                  `tools/mesh_field.py`): boss = M2 x 3 heat-set insert Ø3.2 x 4 + 2.0 mm wall
+                  (Ø7.2), radial, from the pocket floor to the cover's inner face, clear of the drive
+                  cut set and the servo's lift-out path; insert to ESC A's cut >= 2.6 mm (K1); screw
+                  centre >= 3.6 mm from every opening edge (Brief K).
+                  FINDING: on BOTH J1a and J2 no site inside the opening passes (best -1.7 mm on the
+                  forward band, -1.9 mm aft-lower, -2.0 to -2.3 mm aft-upper). The drive fills the
+                  opening. Bosses clear the drive only (a) above the opening's upper edge, az ~297-306,
+                  Z ~117-148, and (b) at the aft-upper corner, az ~286-292, Z ~150-158, where the
+                  3.6 mm edge rule fails them. The lower side cannot take a screw: below az ~251 the
+                  insert fails the 2.6 mm web to ESC A's power bay. OPEN (owner): widening the opening's
+                  upper edge moves a visible panel line (AGENTS.md sec. 5 canon rule), and the lower
+                  edge would then be held only by the tongue and the panel. Options for the decision
+                  are in Brief J's re-issue (docs/THEME_N_DECISION_BRIEFS.md).
+                  The two forward F1 cover screws (Z 118; code review P1-1) are removed: no screw goes
+                  forward under the owner's decision. The aft one (253 / 156) stays until the boss
+                  sites are decided.
             - [ ] BRIEF J (owner 2026-11-29: "full /decision-brief, it hits multiple disciplines") --
                   aft CM07 lug retention. IN PROGRESS. Facts so far:
                   (1) BUG FIXED: under F1 the dorsal shroud (generated round L1, added after the

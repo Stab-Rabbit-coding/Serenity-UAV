@@ -103,13 +103,14 @@ module nsv_seg(p, q, d) { hull() { translate(p) sphere(d = d, $fn = 16); transla
 // on the NV_SERVO_SIDE side of the horn plane (-1: centred on the shroud
 // crest).  Shaft NSV_SHAFT_STUB from the body's aft end (KST CM07 drawing 2026-05: 4.99 on the
 // centreline; lugs 28.5 over x 1.2 thick, Ø2 holes on 24.5 -- REF-ACT-006).
-module nsv_servo_body(clr = 0) {
+module nsv_servo_body(clr = 0, clr_z = undef) {
     s = NV_SERVO;
+    cz = is_undef(clr_z) ? clr : clr_z;   // axial (case-end) clearance; default = clr
     rotate([0, 0, NV_SHAFT_AZ])
         translate([norm([NV_SHAFT[0], NV_SHAFT[1]]) - s[1] / 2 - clr,
                    NV_SERVO_SIDE > 0 ? 1.5 - clr : -(1.5 + s[2]) - clr,
-                   NV_SHAFT[2] - (s[0] - NSV_SHAFT_STUB) - clr])
-            cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * clr]);
+                   NV_SHAFT[2] - (s[0] - NSV_SHAFT_STUB) - cz])
+            cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * cz]);
 }
 
 // Everything that moves, swept over the stroke (for cuts) or at fraction f.
@@ -146,10 +147,36 @@ module offset_skin_inner() {
     k = 1 - NSV_COVER_T / 48.0;
     scale([k, k, 1]) nsv_outer();
 }
+// Skin band from d0 to d1 below the outer mould line (same radial-scale approximation).
+module nsv_skin_band(d0, d1) {
+    difference() { scale([1 - d0 / 48.0, 1 - d0 / 48.0, 1]) nsv_outer();
+                   scale([1 - d1 / 48.0, 1 - d1 / 48.0, 1]) nsv_outer(); }
+}
+
+// F1 cover retention (owner 2026-11-30): the forward edge is a TONGUE under a skin LIP, and every
+// cover screw is aft or on the sides.  The lip is kept INSIDE the opening's footprint (the skin
+// over the first NSV_LIP_L of the opening stays), so nothing moves toward ESC A's logic bay and the
+// forward web is unchanged (Brief K K1).  Under the lip the forward rim is solid pod (the servo
+// body starts NSV_SHAFT_STUB-derived ~4.6 mm aft of the opening edge; only the lug plate is
+// nearer, and its slot is notched through the lip and covered by a tab of the cover).
+NSV_LIP_L  = 2.5;   // [mm] tongue engagement under the lip, axial (ESTIMATE: sized to the forward
+                    //      solid rim, 4.0 mm from the opening edge to the servo pocket)
+NSV_LIP_T  = 2.0;   // [mm] lip thickness over the tongue (AGENTS.md sec. 7 default wall)
+NSV_TG_T   = 1.6;   // [mm] tongue thickness = cover skin NSV_COVER_T
+NSV_TG_BR  = 4.0;   // [mm] bridge, axial, from the cover skin down to the tongue (aft of the lip;
+                    //      trimmed clear of the servo pocket, nsv_servo_body(NSV_CLR))
+NSV_TG_E   = 1.5;   // [deg] tongue set in from each side of the opening, so the lip has ends
+NSV_TG_CLR = NSV_CLR;   // slot = tongue + 2 x SLS 0.3 (NSV_CLR), split top and bottom
+NSV_TG_BW  = 5.0;   // [deg] bridges only at the tongue's two ends: a full-width bridge well cut
+                    //      off a 43 mm3 ledge strip (az 273-281) that hangs from the forward rim (J2)
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
 // Third screw re-sited 289.5/155 -> 251/156 (2026-11-29), then to 253/156 with the az 251.5 edge: the old site was half in the bellcrank
 // well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
-NSV_F1_COVER_SCREWS = [[253.5, 118.0], [289.5, 118.0], [253.0, 156.0]];   // moved in with the edge
+// 2026-12-05: the two forward screws (Z 118) are removed -- the owner's tongue decision (2026-11-30)
+// puts no screw forward, and they now land in the lip (code review P1-1).  The aft one stays until
+// the boss sites are decided (WBS NAC-64-SERVO-COVER; tools/servo_cover_bosses.py found none in the
+// opening as drawn).
+NSV_F1_COVER_SCREWS = [[253.0, 156.0]];
 NSV_COVER_SCREWS = NSV_F1 ? NSV_F1_COVER_SCREWS
                  : [[252.5, 127.0 + NSV_DZ], [289.5, 127.0 + NSV_DZ], [287.0, 184.0 + NSV_DZ]];   // [az, z] on solid ledge
 module nsv_cover_screw_axes(d, h0, h1) {
@@ -164,7 +191,27 @@ module nsv_cover_screw_axes(d, h0, h1) {
 // insert (Ø3.2 x 4, repo convention for M2) is bored into it along the screw axis.
 // Lug holes: dia 1.6 pilot x 4 for a thread-forming M2 (a dia 3.2 heat-set insert breaks 0.2 mm into
 // the case pocket; Brief J 2026-11-29).  Same as tools/nozzle64_f1_drive.py PILOT_D / PILOT_L.
-NSV_M2_INSERT = [1.6, 4.0];
+NSV_M2_INSERT = [1.6, 4.0];   // [dia, depth]; Brief L option L2 renders the Ø3.2 x 4 insert bore
+// Case-end clearance in the lug pedestals only (Brief L, 2026-12-06).  The pilot wall to the case
+// pocket is 2.0 (lug hole past the case end, REF-ACT-006) - NSV_LUG_END_CLR - hole radius.
+// NSV_CLR keeps today's pocket (L0); 0 lets the case end bear on the pedestal (L1, L2).
+NSV_LUG_END_CLR = NSV_CLR;
+// Pilot shift away from the case end (Brief L option L3, 2026-12-06): an M1.6 screw in the CM07's
+// Ø2 lug hole has 0.2 mm of radial slack, so the pilot may sit up to that far outboard of the lug
+// hole centre.  0 = on the lug hole centre (today).
+NSV_LUG_PILOT_SHIFT = 0;
+// Brief L option 1 (owner 2026-12-06: "Option 1 for brief L.  A rectangular nut, such as those found
+// in server racks, (but smaller) would work."): "nut" = an M2 steel rectangular nut in a slot under
+// the AFT lug seat, M2 screw from above through a clearance hole (no thread in the PA); the forward
+// lug has no screw.  "pilot" = the thread-forming pilots (L0-L3).
+NSV_LUG_RETENTION = "nut";
+NSV_NUT = [4.0, 1.4, 1.6, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
+                                 // from the hole centre; custom plate, or a 4 x 4 square nut ground
+                                 // to 3.0 on the case side (dims REQUIRE VERIFICATION)
+NSV_NUT_CEIL = 1.5;              // PA between the pedestal top and the nut (MATSPEC 1.5 floor)
+NSV_NUT_SLOT_CLR = 0.15;         // slide fit per face
+NSV_NUT_HOLE = 2.2;              // M2 clearance
+NSV_NUT_PED_EXT = 0.6;           // aft pedestal grown outboard so the slot's end wall is >= 1.5
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
 function nsv_lug_y1() = -(1.5 + NV_SERVO[2]) + NF1_SERVO_LUGS[2];      // lug top (toward the shaft face)
@@ -189,21 +236,43 @@ module nsv_lug_bosses() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
     y_base = -(1.5 + NV_SERVO[2]);
     y0 = nsv_lug_y1() - NF1_SERVO_LUGS[1];
-    nsv_frame() for (i = [0, 1]) if (NSV_PEDESTALS[i] == 1)
+    nsv_frame() for (i = [0, 1]) if (NSV_PEDESTALS[i] == 1) {
+        s = i == 0 ? -1 : 1;
+        ext = (NSV_LUG_RETENTION == "nut" && i == 1) ? NSV_NUT_PED_EXT : 0;   // aft, outboard only
         translate([NF1_FLOOR - 0.5, min(y_base, y0 - NSV_M2_INSERT[1] - 2.0),
-                   nsv_body_zc() + (i == 0 ? -1 : 1) * 24.5 / 2 - NSV_BOSS_D / 2])
+                   nsv_body_zc() + s * 24.5 / 2 - NSV_BOSS_D / 2 + (s < 0 ? -ext : 0)])
             cube([r0 + NV_SERVO[1] / 2 - NF1_FLOOR + 0.5,
-                  y0 - min(y_base, y0 - NSV_M2_INSERT[1] - 2.0), NSV_BOSS_D]);
+                  y0 - min(y_base, y0 - NSV_M2_INSERT[1] - 2.0), NSV_BOSS_D + ext]);
+    }
 }
 module nsv_lug_inserts() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
-    nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
-        translate([r0, nsv_lug_y1() - NF1_SERVO_LUGS[1] + 0.01, nsv_body_zc() + dz])
+    y0 = nsv_lug_y1() - NF1_SERVO_LUGS[1];               // lug underside
+    if (NSV_LUG_RETENTION == "nut") nsv_frame() {
+        // Brief L option 1 (owner 2026-12-06): aft lug only.  The forward lug has no tool access
+        // (0.6 mm of pod over its top) and is held in its slot by the forward hold-down.
+        zh = nsv_body_zc() + 24.5 / 2;
+        ys = y0 - NSV_CLR - NSV_NUT_CEIL;                 // slot top (nut bears up on the ceiling)
+        // M2 clearance hole: lug underside through the ceiling, the nut slot and 2 mm below it
+        translate([r0, y0 + 0.01, zh]) rotate([90, 0, 0])
+            cylinder(d = NSV_NUT_HOLE, h = NSV_CLR + NSV_NUT_CEIL + NSV_NUT[3] + 2.0, $fn = 20);
+        // nut slot: open on the case side (the nut slides in from the empty pocket), closed
+        // outboard, above and below
+        translate([r0 - NSV_NUT[0] / 2 - NSV_NUT_SLOT_CLR,
+                   ys - NSV_NUT[3] - 2 * NSV_NUT_SLOT_CLR,
+                   zh - NSV_NUT[1] - NSV_CLR - 0.5])
+            cube([NSV_NUT[0] + 2 * NSV_NUT_SLOT_CLR, NSV_NUT[3] + 2 * NSV_NUT_SLOT_CLR,
+                  NSV_NUT[1] + NSV_NUT[2] + NSV_NUT_SLOT_CLR + NSV_CLR + 0.5]);
+    } else nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
+        translate([r0, y0 + 0.01, nsv_body_zc() + dz + sign(dz) * NSV_LUG_PILOT_SHIFT])
             rotate([90, 0, 0]) cylinder(d = NSV_M2_INSERT[0], h = NSV_M2_INSERT[1], $fn = 16);
 }
 
-module nsv_pod_cuts() {
-    mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) {
+// The drive's own cut set (servo pocket, sweeps, service wells, pivot bore, lug envelope and pilots),
+// without the cover opening or the cover-screw bores; drive frame (no mirror).  Split out of
+// nsv_pod_cuts() 2026-12-05 so the cover bosses and tools/servo_cover_bosses.py can be measured
+// against the drive alone; nsv_pod_cuts() renders identical.
+module nsv_drive_cuts() {
         nsv_servo_body(NSV_CLR);
         nsv_sweep(2 * NSV_CLR);
         // service wells: open the servo pocket and the bellcrank area up to
@@ -219,16 +288,46 @@ module nsv_pod_cuts() {
         // pivot pin bore (radial), Ø2 press into the floor boss
         translate(NV_C) rotate([0, 0, NV_C_AZ]) translate([-6.0, 0, 0])
             rotate([0, 90, 0]) cylinder(d = 2.0, h = 6.0, $fn = 16);
-        // cover opening: skin outside (skin - cover) over the spine wedge
-        intersection() { nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], NSV_SPINE_Z[0], NSV_SPINE_Z[1]);
-                         difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
-        // M2 x 3 heat-set inserts for the captive cover screws (into the ledge)
-        nsv_cover_screw_axes(3.2, 38.6, 44.0);
         if (NSV_F1) {
             // lug envelope, opened radially out to the cover so the servo drops in from above
             hull() { nsv_lug_envelope(NSV_CLR); nsv_lug_envelope(NSV_CLR, 8); }
             nsv_lug_inserts();
         }
+}
+
+// Echo the cover opening span for the tools (tools/servo_cover_bosses.py); a 'use'd file's
+// variables are not visible to its caller, its modules are.
+module nsv_echo_span() { echo(SPAN_Z = NSV_SPINE_Z, SPAN_AZ = NSV_SPINE_AZ); }
+
+// The lug slot through the skin, widened by NSV_CLR: under F1 the lip is notched here and the cover
+// carries a tab over it (the slot itself is nsv_drive_cuts()' lug envelope hull).
+module nsv_lug_tab(clr) { hull() { nsv_lug_envelope(clr); nsv_lug_envelope(clr, 20); } }
+// F1 opening, drive frame: the skin band over the spine wedge, aft of the lip; the lug tab; and the
+// tongue slot under the lip plus the bridge well behind it.
+module nsv_f1_opening() {
+    z0 = NSV_SPINE_Z[0]; zl = z0 + NSV_LIP_L;
+    a0 = NSV_SPINE_AZ[0] + NSV_TG_E; a1 = NSV_SPINE_AZ[1] - NSV_TG_E;
+    d_slot = NSV_LIP_T + NSV_TG_T + NSV_TG_CLR;
+    intersection() { nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], zl, NSV_SPINE_Z[1]);
+                     difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+    intersection() { nsv_lug_tab(2 * NSV_CLR);
+                     nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], z0, zl + 0.01);
+                     difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+    intersection() { nsv_wedge(a0, a1, z0, zl + NSV_TG_BR); nsv_skin_band(NSV_LIP_T, d_slot); }
+    for (w = [[a0, a0 + NSV_TG_BW], [a1 - NSV_TG_BW, a1]])
+        intersection() { nsv_wedge(w[0], w[1], zl, zl + NSV_TG_BR);
+                         nsv_skin_band(NSV_COVER_T - 0.01, d_slot); }
+}
+
+module nsv_pod_cuts() {
+    mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) {
+        nsv_drive_cuts();
+        // cover opening: skin outside (skin - cover) over the spine wedge
+        if (NSV_F1) nsv_f1_opening();
+        else intersection() { nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], NSV_SPINE_Z[0], NSV_SPINE_Z[1]);
+                              difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+        // M2 x 3 heat-set inserts for the captive cover screws (into the ledge)
+        nsv_cover_screw_axes(3.2, 38.6, 44.0);
     }
 }
 
@@ -257,7 +356,7 @@ module nsv_pod_adds() {
     if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         nsv_lug_bosses();
         nsv_sweep(2 * NSV_CLR);
-        nsv_servo_body(NSV_CLR);
+        nsv_servo_body(NSV_CLR, NSV_LUG_END_CLR);
         nsv_lug_envelope(NSV_CLR);
         nsv_lug_inserts();
     }
@@ -267,12 +366,38 @@ module nsv_pod_adds() {
 // with captive-screw clearance holes.
 module nsv_cover() {
     mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
-        intersection() { nsv_outer();
+        if (NSV_F1) nsv_f1_cover_body();
+        else intersection() { nsv_outer();
                          nsv_wedge(NSV_SPINE_AZ[0] + 0.3, NSV_SPINE_AZ[1] - 0.3,
                                    NSV_SPINE_Z[0] + 0.3, NSV_SPINE_Z[1] - 0.3);
                          difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
         nsv_sweep(2 * NSV_CLR);
         nsv_cover_screw_axes(2.4, 38.0, 60.0);
+    }
+}
+// F1 cover body, drive frame: the skin panel aft of the lip, a tab over the lug slot, and the
+// tongue (with its bridge) that slides under the lip.  Each piece is its pod cut less 0.3 mm
+// (the SLS tolerance) on the fitting faces; the tongue rides NSV_TG_CLR / 2 off the lip.
+module nsv_f1_cover_body() {
+    z0 = NSV_SPINE_Z[0]; zl = z0 + NSV_LIP_L;
+    a0 = NSV_SPINE_AZ[0] + NSV_TG_E + 0.3; a1 = NSV_SPINE_AZ[1] - NSV_TG_E - 0.3;
+    d_top = NSV_LIP_T + NSV_TG_CLR / 2;
+    intersection() { nsv_outer();
+                     nsv_wedge(NSV_SPINE_AZ[0] + 0.3, NSV_SPINE_AZ[1] - 0.3, zl + 0.3, NSV_SPINE_Z[1] - 0.3);
+                     difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+    intersection() { nsv_outer(); nsv_lug_tab(2 * NSV_CLR - 0.3);
+                     nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], z0 + 0.3, zl + 0.31);
+                     difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+    difference() {
+        union() {
+            intersection() { nsv_wedge(a0, a1, z0 + NSV_TG_CLR, zl + NSV_TG_BR - 0.3);
+                             nsv_skin_band(d_top, d_top + NSV_TG_T); }
+            for (w = [[a0, a0 + NSV_TG_BW - 0.6], [a1 - NSV_TG_BW + 0.6, a1]])
+                intersection() { nsv_wedge(w[0], w[1], zl + 0.3, zl + NSV_TG_BR - 0.3);
+                                 nsv_skin_band(NSV_COVER_T - 0.01, d_top + NSV_TG_T); }
+        }
+        nsv_lug_tab(2 * NSV_CLR);
+        nsv_servo_body(NSV_CLR);
     }
 }
 
