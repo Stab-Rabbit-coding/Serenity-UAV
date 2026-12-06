@@ -1440,6 +1440,40 @@ ENGINEERING REVIEW REQUIRED.
 - **Powder removal.** The M2 clearance hole runs 2 mm blind below the nut slot. 3D Systems asks for
   a ≥ 2 mm through-hole at the base of any blind boss, so this one needs a check.
 
+**Forward-lug spring tab, sized (2026-12-06; `tools/brief_l_spring_tab.py`).** Indicative only;
+ENGINEERING REVIEW REQUIRED.
+
+- **Material.** 301 stainless, ASTM A666 Full Hard: tensile 185 ksi (1,275 MPa) min, 0.2 % proof
+  140 ksi (965 MPa) min, E 28,000 ksi (193 GPa). Source: Atlas Steels 301/301L/301LN Grade Data Sheet,
+  rev. 23/04/2021 (owner-supplied; `airframe/datasheets/AtlasSteels-301-301L-301LN-Grade-Data-Sheet-2021.pdf`).
+- **Model.** A straight cantilever, clamped on the forward boss and loaded at its tip by the lug. The
+  real tab bends along its route, so the straight model is an ESTIMATE.
+- **Loads.**
+  - Limit: 0.44 lbf (1.94 N), the peak outward reaction plus inertia.
+  - Design: 0.98 lbf (4.37 N), × 2.25.
+- **Criteria** (declared judgement):
+  - preload stays at or above the limit load at the worst print stack (installed deflection
+    − 0.4 mm);
+  - stress at the design load ≤ the proof stress;
+  - stress at preload ≤ 0.5 × the minimum tensile, against relaxation and fatigue (no fatigue data
+    held).
+- **Recommended:** **0.015 in (0.381 mm) × 0.236 in (6 mm)** strip, 0.79 in (20 mm) free length,
+  installed with 0.059 in (1.5 mm) deflection.
+
+  | Result | Value |
+  |---|---|
+  | Rate | 11.4 lbf/in (2.0 N/mm) |
+  | Preload | 0.67 lbf (3.0 N); worst case 0.49 lbf (2.2 N) ≥ 1.94 N limit |
+  | Stress at preload | 60 ksi (414 MPa) |
+  | Stress at design load | 87 ksi (601 MPa); MS +0.61 to proof |
+
+  19 of the 128 combinations searched pass. The route clearance (≥ 0.79 mm) was checked for a
+  0.6 mm rod, so the **6 mm-wide strip must be re-checked** on the render.
+- **Still open.**
+  - Fatigue and stress relaxation of 301 Full Hard under nacelle vibration: TEST.
+  - Stock source. The owner's Trinity Brand 301 Full Hard shim link (item 1-8301120-5) is behind a
+    Cloudflare check and could not be read here.
+
 **Cover and forward hold-down: option A adopted (owner, 2026-12-06: "Go with option A").** Options
 A–C were rendered with force vectors, part interactions and exterior views
 (`docs/figures/brief_l_cover_options_{A,B,C}.png`, `tools/brief_l_cover_options_fig.py`). Owner
