@@ -2548,7 +2548,19 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   design, owner). Envelope 6.00 -> 6.64 mm in `ESC_BAYS` rows 0 and 2,
                   `nacelle64_esc_housing.ENV` and `esc70_design_f1.json` h_outer_power. The H1 housing
                   was regenerated and passes (wall over boards 1.9 mm). Boards clear both pods (0 mm3).
-            - [ ] **FINDING 2026-12-06: the ESC A flat covers cut into the board envelope at the panel
+            - [x] **ESC A takes the H1 housing (owner 2026-12-06, answering the finding below).**
+                  - `nacelle64_esc_housing.py --esc A` builds `h1_esc_housing_a_64mm_solid.stl`:
+                    2,285 mm3 proud, Z 54.8-159.3 (squared one wall aft of the power board), wall
+                    over the boards 1.9 mm, boards outside 0, louvres clear. The ESC B solid is
+                    unchanged (same volume).
+                  - `ESC_BAYS` rows 0-1 cover column -> 1. The cover SCAD picks the housed pair and
+                    solid by ESC (`h1_bays()`, `H1_SOLID_A`).
+                  - All 8 covers: boards 0 mm3, servo cover 0 mm3, manifold NoError. Stbd covers vs
+                    pod 0 mm3; port 0-1.46 mm3, the same kind as the port ESC B logic cover at HEAD
+                    (1.22 mm3, mirrored stbd housing on the port scan, shells differ up to 3.8 mm).
+                  - Open: the stbd ESC A logic cover leaves a loose 1.4 mm3 sliver of the housing
+                    feather edge (r 44-46, az 243-245, Z 81.6-85.3). Remove it before printing.
+            - [x] (resolved above) **FINDING 2026-12-06: the ESC A flat covers cut into the board envelope at the panel
                   edges.** Power cover 85.5 mm3 (r 41.1-43.4, Z 133-157; was 43.2 at 2.0 mm parts);
                   logic cover 10.5 mm3 (r 42.5-44.0, Z 80-87), unchanged. The same holds on F0, so
                   this dates from G1, not the shroud change. Measured with the reference envelopes

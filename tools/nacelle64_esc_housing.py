@@ -94,7 +94,7 @@ COVER_T = math.ceil(study_wall(W_POWER + 2 * COVER_CLR) / 0.05 - 1e-9) * 0.05  #
 SKIN_WALL = COVER_T + COVER_CLR  # 1.9 mm side/aft wall
 GROOVE_PITCH, GROOVE_W, GROOVE_D = 20.0, 0.8, 0.45
 TOP_WALL = SKIN_WALL + GROOVE_D  # outer face: the plate is still COVER_T under a groove
-ENV = {"power": 6.64, "logic": 6.65}  # stack + lane; power parts 2.64 mm (isolators, owner 2026-12-06)
+ENV = {"power": 6.64, "logic": 6.65}  # stack + lane; power parts 2.64 mm (isolators, 2026-12-06)
 Z_F1_HOUSING = 160.25  # F1 nozzle housing forward face
 # Louvre slot = the flat covers' (pod ESC_LOUVRE_W / _L / _P; tests assert equality).
 LOUVRE_W, LOUVRE_L, LOUVRE_P = 1.2, 18.0, 3.0  # Z width, circumferential length, pitch (mm)
@@ -112,6 +112,18 @@ G1_BAYS: dict[str, list[dict[str, Any]]] = {
 }
 Z_LOGIC_AFT = G1_BAYS["B"][1]["z"][1] + SKIN_WALL  # 159.3: one full wall aft of the logic board
 assert Z_LOGIC_AFT <= Z_F1_HOUSING - 0.4, "logic housing would reach the F1 nozzle housing"
+# ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm power
+# board envelope).  --esc selects the pair; the aft-most board's housing is squared off one wall
+# aft of it (ESC B: the logic board; ESC A: the power board, Z 157.4 -> 159.3).
+ESC = "B"
+
+
+def z_aft(esc: str) -> float:
+    return max(b["z"][1] for b in G1_BAYS[esc]) + SKIN_WALL
+
+
+for _e in G1_BAYS:
+    assert z_aft(_e) <= Z_F1_HOUSING - 0.4, f"ESC {_e} housing would reach the F1 nozzle housing"
 
 
 def man(t: trimesh.Trimesh) -> mf.Manifold:
@@ -204,7 +216,7 @@ def groove_z(b: dict, role: str) -> list:
 
 def housing(b: dict, role: str) -> mf.Manifold:
     env = ENV[role]
-    aft = Z_LOGIC_AFT if role == "logic" else None
+    aft = z_aft(ESC) if b["z"][1] + SKIN_WALL >= z_aft(ESC) - 1e-6 else None
     facets = [(w, a) + facet(w, a, b["z"][0], b["z"][1], env, aft) for w, a in panel_angles(b)]
     hs = mf.Manifold.batch_hull([f[2] for f in facets])
     core = board(b, env)
@@ -232,12 +244,12 @@ def housing(b: dict, role: str) -> mf.Manifold:
 def build():
     oml = canonical_oml()
     hs = None
-    for role, b in zip(("power", "logic"), G1_BAYS["B"]):
+    for role, b in zip(("power", "logic"), G1_BAYS[ESC]):
         x = housing(b, role)
         hs = x if hs is None else hs + x
     proud = hs - oml
     housed = oml + hs
-    boards_b = board(G1_BAYS["B"][0], ENV["power"]) + board(G1_BAYS["B"][1], ENV["logic"])
+    boards_b = board(G1_BAYS[ESC][0], ENV["power"]) + board(G1_BAYS[ESC][1], ENV["logic"])
     m = tmesh(proud)
     v = m.vertices
     # Walls on housing + skin; louvres on the housing alone: inside the bay window the pod skin
@@ -251,7 +263,7 @@ def build():
         "esc_b_board_outside_mm3": round((boards_b - housed).volume(), 3),
         "wall_over_boards_min_mm": round(wall_min, 3),
         "louvres_blocked": blocked,
-        "louvre_gross_area_mm2": round(len(louvre_z(G1_BAYS["B"][0])) * LOUVRE_W * LOUVRE_L, 1),
+        "louvre_gross_area_mm2": round(len(louvre_z(G1_BAYS[ESC][0])) * LOUVRE_W * LOUVRE_L, 1),
         "fod_screen_gross_min_mm2": FOD_SCREEN_GROSS_MIN,
     }
     return proud, rep
@@ -269,7 +281,7 @@ def measure(housed: trimesh.Trimesh) -> tuple:
     o: list = []
     d: list = []
     tag: list[int | None] = []
-    for role, b in zip(("power", "logic"), G1_BAYS["B"]):
+    for role, b in zip(("power", "logic"), G1_BAYS[ESC]):
         env = ENV[role]
         lz = louvre_z(b) if role == "power" else []
         for k, (w, a) in enumerate(panel_angles(b)):
@@ -302,7 +314,7 @@ def measure(housed: trimesh.Trimesh) -> tuple:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="Canonical-styled ESC B housings (H1), 64 mm nacelle.",
+        description="Canonical-styled ESC housings (H1), 64 mm nacelle (--esc A or B).",
         epilog="example: /usr/bin/python3 tools/nacelle64_esc_housing.py "
         "--out /tmp/h1_housing.stl --json /tmp/h1_housing.json",
     )
@@ -310,14 +322,18 @@ def main(argv=None) -> int:
         "--out", type=Path, required=True, help="housing STL (starboard, nacelle-local)"
     )
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--esc", choices=("A", "B"), default="B",
+                    help="which ESC's two bays to house (default B; A since 2026-12-06)")
     a = ap.parse_args(argv)
+    global ESC
+    ESC = a.esc
     proud, rep = build()
     txt = json.dumps(rep, indent=1)
     print(txt)
     if a.json:
         a.json.write_text(txt)
     ok = rep["status_ok"] and rep["esc_b_board_outside_mm3"] < 0.05
-    ok = ok and rep["z_extent_mm"][1] <= Z_LOGIC_AFT + 0.01
+    ok = ok and rep["z_extent_mm"][1] <= z_aft(ESC) + 0.01
     ok = ok and rep["wall_over_boards_min_mm"] >= SKIN_WALL - 0.05 and not rep["louvres_blocked"]
     ok = ok and rep["louvre_gross_area_mm2"] >= FOD_SCREEN_GROSS_MIN
     if ok:

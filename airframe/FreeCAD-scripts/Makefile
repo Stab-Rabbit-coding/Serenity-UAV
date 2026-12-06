@@ -216,7 +216,7 @@ NOZZLE_DEPS := $(NAC)/nacelle_nozzle_iris_64mm.scad \
     $(NAC)/nacelle_64_scale.scad \
     $(NAC)/nozzle_servo_linkage_64_params.scad
 ESC_COVER_DEPS := $(NAC)/nacelle_esc_cover_64mm.scad $(POD_DEPS) \
-    $(ESC_STL)/h1_esc_housing_64mm_solid.stl
+    $(ESC_STL)/h1_esc_housing_64mm_solid.stl $(ESC_STL)/h1_esc_housing_a_64mm_solid.stl
 
 $(STLS)/nacelles/nacelle_stbd_64mm.stl: $(POD_DEPS)
 	@mkdir -p $(dir $@)
