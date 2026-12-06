@@ -5,20 +5,20 @@ Owner, 2026-12-06: "I need to see renderings of these, with force vectors, part 
 exterior views."  For each option this renders, from the real J1a pod (Brief L option 1 nut scheme,
 scratch copy; the repo copy is never touched):
   * an EXTERIOR view: pod + cover, the cover's panel line and any exposed screw heads;
-  * an INTERIOR view: cover removed, the CM07 case and lugs, the aft rectangular nut and screw, the
-    option's bosses / hold-down / pad / latch, and force vectors (numbered, magnitudes in the legend);
+  * an INTERIOR view: cover removed, the CM07 case and lugs, the aft rectangular nut and screw,
+    the option's bosses / hold-down / pad / latch, and force vectors (magnitudes in the legend);
 and checks each hardware item for interference with the pod (signed distance, tools/mesh_field.py).
 
 Options:
   A  widen the opening's upper edge to az 306; two M2 cover bosses at az 300 carry the cover screws,
      and a stainless spring tab from the forward boss presses the forward lug onto the floor;
-  B  one cover screw at the aft-upper corner (az 288.5 / Z 154.5, edge-rule waiver); an elastomer pad on
-     the cover's lug tab presses the forward lug;
+  B  one cover screw at the aft-upper corner (az 288.5 / Z 154.5, edge-rule waiver); an elastomer
+     pad on the cover's lug tab presses the forward lug;
   C  no cover screws: the forward tongue plus an aft spring latch; the same pad as B.
 
-Forces (design values from tools/nozzle64_f1_drive.py, solved for the servo + horn free body over the
-stroke; see compute_forces): link force at the horn, aft lug in-plane and clamp reactions, forward lug
-radial reaction and the hold-down design load (x FS 2.25 + inertia).
+Forces (design values from tools/nozzle64_f1_drive.py, solved for the servo + horn free body over
+the stroke; see compute_forces): link force at the horn, aft lug in-plane and clamp reactions,
+forward lug radial reaction and the hold-down design load (x FS 2.25 + inertia).
 
 Usage:  python tools/brief_l_cover_options_fig.py [--scratch DIR]
 Writes docs/figures/brief_l_cover_options_{A,B,C}.png and docs/figures/brief_l/cover_options.json.
@@ -150,16 +150,17 @@ def servo_parts(g) -> str:
                    "#34495e")
     zh = zc + 12.25
     ys = y0 - 0.6 - 1.5
-    s += frame_box(P, r0 - 2.0, r0 + 2.0, ys - 1.35, ys - 0.15, zh - 1.4, zh + 2.6, "#95a5a6")  # nut
-    s += seg(P(r0, y0 + LUG[1], zh), P(r0, ys - 1.35 - 0.5, zh), 2.0, "#bdc3c7")              # screw
-    s += seg(P(r0, y0 + LUG[1], zh), P(r0, y0 + LUG[1] + 1.4, zh), 3.8, "#7f8c8d")            # head
+    s += frame_box(P, r0 - 2.0, r0 + 2.0, ys - 1.35, ys - 0.15, zh - 1.4, zh + 2.6,
+                   "#95a5a6")                                                     # nut
+    s += seg(P(r0, y0 + LUG[1], zh), P(r0, ys - 1.35 - 0.5, zh), 2.0, "#bdc3c7")  # screw
+    s += seg(P(r0, y0 + LUG[1], zh), P(r0, y0 + LUG[1] + 1.4, zh), 3.8, "#7f8c8d")  # head
     return s
 
 
 def boss(az, z, r_in=48.6) -> tuple[str, list]:
     a, b = world(az, 36.0, z), world(az, r_in - 1.5, z)
-    return (seg(a, b, 7.2, "#e67e22") + seg(world(az, r_in - 5, z), world(az, r_in + 1.6, z), 2.0,
-                                             "#bdc3c7"), [a, b])
+    screw = seg(world(az, r_in - 5, z), world(az, r_in + 1.6, z), 2.0, "#bdc3c7")
+    return seg(a, b, 7.2, "#e67e22") + screw, [a, b]
 
 
 # ---------------------------------------------------------------- options
