@@ -53,7 +53,7 @@
 // S5 (2026-12-06): nozzle layout switch, same name and values as nacelle_64_scale.scad (this
 // flattened file does not include it; the Makefile and tools pass -D P64_NOZ_LAYOUT).  Under F1
 // the hinge sits at the canonical petal root and the flaps run to the canonical tip (Brief F).
-P64_NOZ_LAYOUT = "F0";
+P64_NOZ_LAYOUT = "F1";   // S5 flip 2026-12-06 (was "F0")
 assert(P64_NOZ_LAYOUT == "F0" || P64_NOZ_LAYOUT == "F1", "P64_NOZ_LAYOUT must be F0 or F1");
 
 // ---- begin include <nacelle_nozzle_iris.scad> (inlined by scad_flatten.py) ----

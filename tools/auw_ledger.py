@@ -206,6 +206,12 @@ PRINTED = [
     ("PRINT-WINGS-S1223", "wings/wing_stbd_s1223_revo.stl", 1, "hull"),
     ("PRINT-WING-ROOT-FLANGE", "fuselage/wing_root_flange_port.stl", 1, "hull"),
     ("PRINT-WING-ROOT-FLANGE", "fuselage/wing_root_flange_stbd.stl", 1, "hull"),
+    # WA-R17 split-collar pinch clamp (S6 part 2026-11-28), one per side on the spar at the
+    # fuselage wall; classified 2026-12-06 (issue #318 gate).  The pair is symmetric about the
+    # centreline, so it sits at the spar station; its exact Y on the spar is still open.
+    ("PRINT-SPAR-COLLAR", "wings/spar_split_collar.stl", 2,
+     ("st", (X_CL, hd.SPAR_Y, hd.SPAR_Z),
+      "ESTIMATE: one per side at the fuselage wall on the spar (WA-R17 station open)")),
     ("PRINT-CARGO-DOOR-PORT", "fuselage/cargo/cargo_door_port.stl", 1, "hull"),
     ("PRINT-CARGO-DOOR-STBD", "fuselage/cargo/cargo_door_stbd.stl", 1, "hull"),
     ("(hinge retention, merged-in part)", "fuselage/cargo/cargo_hinge_retention.stl", 1, "hull"),

@@ -229,7 +229,7 @@ def load_parts(pod_path: Path, trunnion_path: Path,
     parts["cartridge"] = xform(cart, mat4(
         [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, CART_Z0], [0, 0, 0, 1]]))
     for nm in ("throat", "ring"):
-        t = trimesh.load(STL / f"nacelles/nozzles/nacelle_nozzle_{nm}_64mm_stbd.stl", force="mesh")
+        t = trimesh.load(STL / f"nacelles/nozzles/nacelle_nozzle_{nm}_64mm_stbd_print.stl", force="mesh")
         parts[f"nozzle_{nm}"] = xform(
             t, mat4([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, NOZ_Z0], [0, 0, 0, 1]]))
     tr = trimesh.load(trunnion_path, force="mesh")

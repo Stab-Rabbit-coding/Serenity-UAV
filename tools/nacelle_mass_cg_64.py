@@ -77,6 +77,7 @@ NOZ_REACH = 15.0 + 46.6 * 0.98502 if F1 else 221.3 - 166.25
 # between the CM07 shaft (Z 136.9) and the bellcrank pivot (Z 150.6), nozzle_servo_f1b_params.scad.
 FLAP_DZ = 15.0 + 46.6 / 2 if F1 else 31.95
 DRIVE_Z = 0.5 * (136.91 + 150.60) if F1 else 0.5 * (NOZ_Z - 43.86 + NOZ_Z - 8.86)
+CART_STL = "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl"  # --cartridge-stl
 NOZ_DIR = None   # --nozzle-dir: rendered iris parts (nz_<L>_<part>.stl) instead of the published
 
 
@@ -172,9 +173,7 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
     # the cartridges (cartridge-local z from 0, placed at their forward face).
     # Stage 1 is INTEGRAL with the pod (owner 2026-10-03), so its plate and
     # vanes are already inside the measured pod shell row above.
-    af_m, af_cg = base.measure(
-        "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl",
-        ("local", AFT_SLV[0]))
+    af_m, af_cg = base.measure(str(CART_STL), ("local", AFT_SLV[0]))
     aft = (af_m, af_cg, "MEASURED edf_motor_mount_64mm.scad STAGE=2")
     harness_50 = {r[0]: r for r in base.HARNESS}
     phase = harness_50["6 x 16 AWG EDF phase leads"]
@@ -249,11 +248,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     ap.add_argument("--pod-stl", type=Path, required=True)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--cartridge-stl", type=Path,
+                    help="rendered stage-2 cartridge (print frame), e.g. an F1 render")
     ap.add_argument("--nozzle-dir", type=Path,
                     help="rendered iris parts nz_<F0|F1>_<throat|ring|flap|flap_seal>.stl")
     args = ap.parse_args(argv)
-    global NOZ_DIR
+    global NOZ_DIR, CART_STL
     NOZ_DIR = args.nozzle_dir
+    if args.cartridge_stl:
+        CART_STL = args.cartridge_stl
     res = roll_up(args.pod_stl)
     if args.json:
         print(json.dumps({k: v for k, v in res.items() if k != "rows"},

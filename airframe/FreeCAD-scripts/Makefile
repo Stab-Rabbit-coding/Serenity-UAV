@@ -73,7 +73,7 @@ FUSELAGE_STLS := \
 ESC_COVER_STLS := $(foreach side,port stbd,$(foreach bay,a_power a_logic b_power b_logic,$(STLS)/nacelles/esc/nacelle_esc_cover_64mm_$(side)_$(bay).stl))
 ESC_COVER_PRINT_STLS := $(patsubst %.stl,%_print.stl,$(ESC_COVER_STLS))
 
-# -- Nacelle (Rev U: active F0 / G1 64 mm design) -----------------
+# -- Nacelle (Rev U: active F1 / G1 64 mm design; F1 default since the S5 flip, 2026-12-06) --
 NACELLE_STLS := \
     $(STLS)/nacelles/nacelle_port_64mm.stl \
     $(STLS)/nacelles/nacelle_stbd_64mm.stl \
@@ -181,6 +181,9 @@ $(STLS)/fuselage/belly_panel.stl: \
 # Nacelle mechanism rules (64 mm)
 # ============================================================
 NAC=$(SCAD)/nacelles
+# Nozzle layout for every 64 mm nacelle part (S5 flip 2026-12-06: F1, hinge at the canonical petal
+# root; `make NOZ_LAYOUT=F0 ...` rebuilds the pre-flip layout).
+NOZ_LAYOUT ?= F1
 SERVO_STL=$(STLS)/nacelles/servo
 NOZZLE_STL=$(STLS)/nacelles/nozzles
 ESC_STL=$(STLS)/nacelles/esc
@@ -214,26 +217,26 @@ $(STLS)/nacelles/nacelle_stbd_64mm.stl: $(POD_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) \
 	    -D SWIRL_DIR=1 -D PYLON_SIDE=1 -D NACELLE_SIDE=1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_pod_64mm_tandem.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_pod_64mm_tandem.scad -o $@
 	@echo "[stl] $@"
 
 $(STLS)/nacelles/nacelle_port_64mm.stl: $(POD_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) \
 	    -D SWIRL_DIR=-1 -D PYLON_SIDE=-1 -D NACELLE_SIDE=-1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_pod_64mm_tandem.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_pod_64mm_tandem.scad -o $@
 	@echo "[stl] $@"
 
 $(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl: $(NAC)/edf_motor_mount_64mm.scad $(NAC)/nacelle_64_scale.scad
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D STAGE=2 -D SWIRL_DIR=1 -D PYLON_SIDE=1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/edf_motor_mount_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/edf_motor_mount_64mm.scad -o $@
 	@echo "[stl] $@ (print orientation)"
 
 $(STLS)/nacelles/edf_motor_mount_64mm_stage2_port_print.stl: $(NAC)/edf_motor_mount_64mm.scad $(NAC)/nacelle_64_scale.scad
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D STAGE=2 -D SWIRL_DIR=-1 -D PYLON_SIDE=-1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/edf_motor_mount_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/edf_motor_mount_64mm.scad -o $@
 	@echo "[stl] $@ (print orientation)"
 
 $(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd.stl: $(STLS)/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl
@@ -250,59 +253,59 @@ $(STLS)/nacelles/edf_motor_mount_64mm_stage2_port.stl: $(STLS)/nacelles/edf_moto
 $(NOZZLE_STL)/nacelle_nozzle_throat_64mm_stbd_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="throat"' -D NZ_SIDE=1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
 $(NOZZLE_STL)/nacelle_nozzle_throat_64mm_port_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="throat"' -D NZ_SIDE=-1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
 $(NOZZLE_STL)/nacelle_nozzle_ring_64mm_stbd_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="ring"' -D NZ_SIDE=1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
 $(NOZZLE_STL)/nacelle_nozzle_ring_64mm_port_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="ring"' -D NZ_SIDE=-1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
 $(NOZZLE_STL)/nacelle_nozzle_flap_64mm_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
-	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="flap"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="flap"' -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
 $(NOZZLE_STL)/nacelle_nozzle_flap_seal_64mm_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
-	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="flap_seal"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="flap_seal"' -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
 
 $(NOZZLE_STL)/nacelle_nozzle_assembly_64mm_stbd_preview.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="asm"' -D NZ_SIDE=1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@ (assembly preview; not for printing)"
 
 $(NOZZLE_STL)/nacelle_nozzle_assembly_64mm_port_preview.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="asm"' -D NZ_SIDE=-1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@ (assembly preview; not for printing)"
 
 $(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_stbd_print.stl: $(SERVO_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="cover"' -D NSV_SIDE=1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
 	@echo "[stl] $@ (print orientation)"
 
 $(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_port_print.stl: $(SERVO_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="cover"' -D NSV_SIDE=-1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
 	@echo "[stl] $@ (print orientation)"
 
 $(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_stbd.stl: $(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_stbd_print.stl
@@ -316,13 +319,13 @@ $(SERVO_STL)/nacelle_nozzle_servo_cover_64mm_port.stl: $(SERVO_STL)/nacelle_nozz
 $(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl: $(SERVO_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="bellcrank"' -D NSV_SIDE=1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
 	@echo "[stl] $@ (CF-PETG prototype mesh)"
 
 $(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl: $(SERVO_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="bellcrank"' -D NSV_SIDE=-1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
 	@echo "[stl] $@ (CF-PETG prototype mesh)"
 
 $(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl: $(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl
@@ -336,13 +339,13 @@ $(SERVO_STL)/nacelle_nozzle_servo_bellcrank_64mm_port.stl: $(SERVO_STL)/nacelle_
 $(SERVO_STL)/nacelle_nozzle_servo_64mm_stbd_preview.stl: $(SERVO_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="asm"' -D NSV_SIDE=1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
 	@echo "[stl] $@ (assembly preview; not for printing)"
 
 $(SERVO_STL)/nacelle_nozzle_servo_64mm_port_preview.stl: $(SERVO_DEPS)
 	@mkdir -p $(dir $@)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NSV_PART="asm"' -D NSV_SIDE=-1 \
-	    -D 'P64_NOZ_LAYOUT="F0"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_servo_64mm.scad -o $@
 	@echo "[stl] $@ (assembly preview; not for printing)"
 
 $(ESC_STL)/nacelle_esc_cover_64mm_%_print.stl: $(ESC_COVER_DEPS)
@@ -351,7 +354,7 @@ $(ESC_STL)/nacelle_esc_cover_64mm_%_print.stl: $(ESC_COVER_DEPS)
 	    -D RENDER_BAY=$(ESC_COVER_BAY_INDEX_$(word 2,$(subst _, ,$*))_$(word 3,$(subst _, ,$*))) \
 	    -D PYLON_SIDE=$(ESC_COVER_SIDE_SIGN_$(word 1,$(subst _, ,$*))) \
 	    -D NACELLE_SIDE=$(ESC_COVER_SIDE_SIGN_$(word 1,$(subst _, ,$*))) \
-	    -D 'P64_NOZ_LAYOUT="F0"' \
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' \
 	    $(NAC)/nacelle_esc_cover_64mm.scad -o $@
 	@echo "[stl] $@ (print orientation)"
 

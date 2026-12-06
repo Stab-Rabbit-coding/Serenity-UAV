@@ -2313,7 +2313,35 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   end margins 1.80 / 2.24, 6 V stall worst 1.68. Mid-stroke continuous margin
                   stays 0.42 (unchanged; holds to ring 1.2 deg). Still open: lug envelope and
                   the two screw bosses in the pocket (SCAD pocket work).
-            - [ ] F1 build behind a switch (2026-11-29): `nacelle_64_scale.scad` P64_NOZ_LAYOUT
+            - [x] **S5 FLIP DONE 2026-12-06: F1 is the default** (`nacelle_64_scale.scad`, the iris and
+                  the Makefile `NOZ_LAYOUT ?= F1`; `make NOZ_LAYOUT=F0` rebuilds the old layout). Every
+                  64 mm nacelle part was re-rendered and hull-baked (`make -B stls`, manifold backend,
+                  --hardwarnings: all NoError; bake re-read error <= 1.53e-05 mm).
+                  - **Pivot converged:** PIVOT_Z_64_F1 4.19 in (106.3 mm), residual -0.01 mm
+                    (`nacelle_mass_cg_64.py` fixed point: 106.7 -> 106.3). F0 keeps 118.2. Rotating
+                    assembly 2.16 lbm (980.5 g). Hover arm 114.9 mm; 3.0 in gear clearance +1.26 in
+                    (+32.0 mm).
+                  - **Gates:** `nacelle64_assembly_check.py --stage all` on both renders passes. Port
+                    was checked X-mirrored into the tool's +1 frame and matches stbd. Results: pinion
+                    pocket 0; S2 `--stage wires` OK (bend R 16.5 / 22.0 mm, wire to duct
+                    3.42 / 2.24 mm, no overlaps); disconnect bay 91 % solid, mouth clear.
+                    `check_nacelle_deps --strict-parts` PASS; `check_datum_drift` PASS;
+                    `check_bom_mesh_sync` PASS after `--write` (pod 462.7 -> 328.8 g, cartridge
+                    65.1 -> 41.8 g, flaps 3.2/3.5 -> 4.1/4.4 g, ESC cover 7.4 -> 6.4 g);
+                    `auw_ledger --check` PASS: hover_twin_2200 AUW 14.64 lbm (6,642 g), T/W 1.43
+                    (was 15.28 lbm / 1.37). Brief J webs pass on both sides (>= 2.6 mm).
+                  - **Carried, identical on F0:** static pod x trunnion 28 mm3 and pod x cartridge
+                    7 mm3; trunnion x pinion 3-26 mm3 over the sweep.
+                  - **Tool version:** this OpenSCAD snapshot writes 66 zero-area faces on the throat's
+                    Z 0 face (F0 too). The throat is a valid manifold after a vertex merge (manifold3d
+                    NoError, genus 1, 23,683.92 mm3), so trimesh's "not watertight" is the slivers only.
+                  - **Fixed in passing:** the assembly check read a non-existent
+                    `nacelle_nozzle_*_64mm_stbd.stl` (now `_stbd_print.stl`); PRINT-SPAR-COLLAR was
+                    classified in the AUW ledger (issue #318 gate).
+                  - **Pre-existing, not this change:**
+                    `test_tail_strike_requirement::test_gear_tool_regression_at_13_lbm` fails at HEAD
+                    too.
+            - [x] F1 build behind a switch (2026-11-29): `nacelle_64_scale.scad` P64_NOZ_LAYOUT
                   "F0" (default, as built) | "F1" (P64_Z_NOZ 199.13 -> 160.25). F0 renders
                   identical to before (volume, bounds, facets). Done under F1: pod aft trim
                   (`f1_pod_aft_trim()`, everything aft of the housing face except the dorsal
