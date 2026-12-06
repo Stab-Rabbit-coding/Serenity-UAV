@@ -50,6 +50,12 @@
 // author chain).  License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier: CERN-OHL-W-2.0)
 // =============================================================================
 
+// S5 (2026-12-06): nozzle layout switch, same name and values as nacelle_64_scale.scad (this
+// flattened file does not include it; the Makefile and tools pass -D P64_NOZ_LAYOUT).  Under F1
+// the hinge sits at the canonical petal root and the flaps run to the canonical tip (Brief F).
+P64_NOZ_LAYOUT = "F0";
+assert(P64_NOZ_LAYOUT == "F0" || P64_NOZ_LAYOUT == "F1", "P64_NOZ_LAYOUT must be F0 or F1");
+
 // ---- begin include <nacelle_nozzle_iris.scad> (inlined by scad_flatten.py) ----
 // ===========================================================================
 // HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11).  See CLAUDE.md.
@@ -387,7 +393,9 @@ THROAT_LEN       = 15.0;   // [mm] axial length, inboard face (Z=0) to hinge lin
 
 R_HINGE      = THROAT_OUTER_R;   // [mm] = 27.5, tangential hinge circle radius
 // [flattened] FLAP_LENGTH: value from its last assignment (override), kept at the first position
-FLAP_LENGTH        = 36.0;             // [mm] hinge to trailing edge, axial-ish length
+FLAP_LENGTH        = P64_NOZ_LAYOUT == "F1" ? 46.6 : 36.0;  // [mm] hinge to trailing edge
+                                 //   F1 (Brief F, owner 2026-11-22): 46.6 mm, flaps to the
+                                 //   canonical petal tip; PHI 9.93 / -1.97 deg.  F0: 36.0.
                                  //   Rev T2 (2026-07-18): doubled 20 -> 40 per
                                  //   user direction — a longer flap sweeps the
                                  //   same exit-radius range over a smaller swing
@@ -462,7 +470,11 @@ PHI_OPEN   = asin((R_HINGE - NOZZLE_OPEN_R)   / sqrt(FLAP_LENGTH * FLAP_LENGTH +
 // [flattened] PIN_R_REF_CLOSED: value from its last assignment (override), kept at the first position
 PIN_R_REF_CLOSED   = 36.0;   // [mm] follower-pin radius at theta_ring = 0 (closed)
 // [flattened] PIN_R_REF_OPEN: value from its last assignment (override), kept at the first position
-PIN_R_REF_OPEN     = 38.0;   // [mm] follower-pin radius at theta_ring = full stroke (open)
+PIN_R_REF_OPEN     = P64_NOZ_LAYOUT == "F1" ? 37.5 : 38.0;   // [mm] follower-pin radius, full stroke (open)
+// F1 cam (S5, 2026-12-06): the 46.6 mm flaps swing 11.9 deg (9.93 -> -1.97) instead of 15.5, so a
+// 2.0 mm follower band needed TAB_Z 9.45 mm and the tab dug 115 mm3 into the ring face.  A 1.5 mm
+// band (36.0 -> 37.5) gives TAB_Z 7.06 mm (F0: 7.16) over the same 23.75 deg ring stroke; the
+// spiral slot re-derives from pin_r_at_theta().  F0 unchanged.
 
 TAB_Z = ((PIN_R_REF_OPEN - R_HINGE) - (PIN_R_REF_CLOSED - R_HINGE) * cos(PHI_OPEN) / cos(PHI_CLOSED))
         / (sin(PHI_CLOSED) * cos(PHI_OPEN) / cos(PHI_CLOSED) - sin(PHI_OPEN));
@@ -1285,10 +1297,13 @@ module nz64_ring() {
             translate([RING_LEVER_R - (RING_BALL_D + 0.4) / 2, -(RING_BALL_D + 0.4) / 2, -0.1])
                 cube([RING_BALL_D + 0.4, RING_BALL_D + 0.4, RING_H / 2 + 0.1]);
         // rod-body clearance over the stroke (pod linkage, single-sourced)
-        nsv_rod_clearance_ring_frame();
+        // (F1: the F1-B rod, NF1_*; see nsv_f1_rod_clearance_ring_frame)
+        if (P64_NOZ_LAYOUT == "F1") nsv_f1_rod_clearance_ring_frame();
+        else nsv_rod_clearance_ring_frame();
         // slide-off: at the open pose the rod body sweeps forward through the
         // ear as the nozzle moves aft — clear that whole axial path
-        nsv_rod_slide_clearance_ring_frame();
+        if (P64_NOZ_LAYOUT == "F1") nsv_f1_rod_slide_clearance_ring_frame();
+        else nsv_rod_slide_clearance_ring_frame();
     }
 }
 
@@ -1317,3 +1332,4 @@ assert(abs(R_HINGE - FLAP_LENGTH * sin(PHI_CLOSED) - FLAP_THICKNESS * cos(PHI_CL
 assert(abs(R_HINGE - FLAP_LENGTH * sin(PHI_OPEN) - FLAP_THICKNESS * cos(PHI_OPEN)
            - NOZZLE_OPEN_R) < 0.01, "open flow exit is not 105 % of the bore");
 echo(NZ64 = [R_HINGE, PHI_CLOSED, PHI_OPEN, RING_OUTER_R, HOUSING_OUTER_R, RING_LEVER_AZ]);
+echo(NZ64_TAB = [TAB_X, TAB_Z, HINGE_Z, PIN_R_REF_CLOSED, PIN_R_REF_OPEN, THETA_RING_REF_OPEN]);

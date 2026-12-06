@@ -491,6 +491,27 @@ module nsv_rod_slide_clearance_ring_frame(d = 4.0, z_noz = P64_Z_NOZ, travel = 1
                      translate([0, 0, -travel]) nsv_seg(tip, b - 1.8 * u, d); }
 }
 
+// F1-B versions of the two ring-frame cuts, read straight from NF1_* (S5, 2026-12-06).  A file
+// that `use`s this one (the iris) cannot set P64_NOZ_LAYOUT here -- -D reaches only the main
+// file -- so the iris selects these by its own layout switch.
+function nsv_f1_arm(phi, L) = NF1_C + L * (cos(phi) * NF1_U + sin(phi) * NF1_V);
+function nsv_f1_ball(psi) = [NF1_B_R * cos(psi), NF1_B_R * sin(psi), NF1_B_Z];
+function nsv_f1_psi(f) = NF1_PSI_CLOSED + f * (NF1_PSI_OPEN - NF1_PSI_CLOSED);
+module nsv_f1_rod_clearance_ring_frame(d = 4.0) {
+    for (k = [0 : 7]) let(f = k / 7, ps = nsv_f1_psi(f),
+                          tip = nsv_f1_arm(lookup(f, NF1_PHI_TAB), NF1_L_OUT),
+                          b = nsv_f1_ball(ps), u = (b - tip) / norm(b - tip))
+        rotate([0, 0, -(ps - NF1_PSI_CLOSED)]) translate([0, 0, -NF1_Z0N])
+            nsv_seg(tip, b - 1.8 * u, d);
+}
+module nsv_f1_rod_slide_clearance_ring_frame(d = 4.0, travel = 14) {
+    let(tip = nsv_f1_arm(lookup(1, NF1_PHI_TAB), NF1_L_OUT), b = nsv_f1_ball(nsv_f1_psi(1)),
+        u = (b - tip) / norm(b - tip))
+        rotate([0, 0, -(nsv_f1_psi(1) - NF1_PSI_CLOSED)]) translate([0, 0, -NF1_Z0N])
+            hull() { nsv_seg(tip, b - 1.8 * u, d);
+                     translate([0, 0, -travel]) nsv_seg(tip, b - 1.8 * u, d); }
+}
+
 // Printed bellcrank (CF-PETG), in its own frame: pivot at the origin, axis z.
 module nsv_bellcrank() {
     difference() {

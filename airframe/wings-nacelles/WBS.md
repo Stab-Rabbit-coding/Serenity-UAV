@@ -2334,6 +2334,21 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             - [x] P64_Z_NOZ_F0 (code review P2-2, 2026-12-06): `nozzle64_hinge_root_brief.py` and the
                   L1 generator `nozzle_servo_linkage_64.py` read `P64_Z_NOZ_F0`, so `P64_NOZ_LAYOUT=F1`
                   no longer shifts their F0 baseline.
+            - [x] Iris flaps 46.6 mm and F1 cam (S5, 2026-12-06): `nacelle_nozzle_iris_64mm.scad` reads
+                  P64_NOZ_LAYOUT (local default "F0", set by -D); F1 FLAP_LENGTH 46.6 (PHI 9.93 / -1.97,
+                  asserts pass). With the F0 2.0 mm follower band the tab grew to TAB_Z 9.45 and
+                  dug 115 mm3 into the unison ring face (`tools/nozzle64_iris_clash.py`); the F1 cam
+                  band is re-derived to 36.0 -> 37.5 mm (TAB_Z 7.06, F0 7.16) over the same 23.75 deg
+                  ring stroke: flap^ring 0 over the stroke, 0.27 mm3 at the open end (F0 1.05,
+                  pin at the slot end). The ring's rod-clearance cuts now follow the F1-B rod
+                  (`nsv_f1_rod_*_ring_frame`, NF1_*); a `use`d file cannot see -D. F0 ring, flap and
+                  throat unchanged (volume and bounds). Frictionless ear load unchanged (9.80 N,
+                  virtual work). ESTIMATE, bench item (KTD3 U8): the shallower spiral (lead about
+                  5.6 deg, F0 7.4) lowers the slot's friction efficiency from about 0.40 to 0.32 at
+                  mu 0.2 (ASSUMED), so friction torque rises about x1.25 -- REQUIRES the bench test.
+                  Carried, same as F0: the solid hinge knuckles overlap the throat
+                  (about 1,600-1,760 mm3, F0 1,620-1,815); at closed the master and seal shingles
+                  overlap 65 mm3 (F0 43). Both are modelling conventions to confirm before printing.
             - [ ] L1 -> F1-B swap in the servo SCAD (2026-11-29, in progress): F1-B is emitted by
                   `nozzle64_f1_drive.py --scad` (`nozzle_servo_f1b_params.scad`, NF1_*, with the
                   solved non-linear bellcrank/horn tables) and selected by P64_NOZ_LAYOUT (NV_*).
