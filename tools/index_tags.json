@@ -10632,13 +10632,6 @@
       ],
       "archived": false
     },
-    "docs/DURAFORM_PA_CF_TEST_REQUEST_DRAFT.md": {
-      "description": "DuraForm PA CF test request (draft email)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
     "docs/ESC_RATING_OD3_BRIEF.md": {
       "description": "OD-3 \u2014 Owner Decision Brief: nacelle ESC rating, 70 A vs 80 A",
       "tags": [
@@ -11065,6 +11058,13 @@
       ],
       "archived": false
     },
+    "docs/coupon-requests/01_3d-systems_duraform-pa-cf.md": {
+      "description": "DuraForm PA CF test request (draft email)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/electrical_fault_margins.md": {
       "description": "Serenity UAV \u2014 Electrical Fault Margin Validation",
       "tags": [
@@ -11226,6 +11226,13 @@
     },
     "docs/figures/brief_l/cover_options.json": {
       "description": "JSON data (2 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_l/drive_nut.json": {
+      "description": "JSON data (20 top-level keys)",
       "tags": [
         "documentation"
       ],
@@ -18276,7 +18283,6 @@
       "docs/CARGO_WINCH_SPECIFICATION.md",
       "docs/CG_RELOCATION_STUDY.md",
       "docs/DOC_TEMPLATES.md",
-      "docs/DURAFORM_PA_CF_TEST_REQUEST_DRAFT.md",
       "docs/ESC_RATING_OD3_BRIEF.md",
       "docs/ETHERNET_PHY_TRADE.md",
       "docs/FIRST_FLIGHT_READINESS.md",
@@ -18331,6 +18337,7 @@
       "docs/brainstorms/2026-09-29-commo-49mhz-single-chip-search.md",
       "docs/brainstorms/2026-09-29-commo-standalone-node-requirements.md",
       "docs/conversation histories/2026-10-17-103355-this-session-is-being-continued-from-a-previous-c.txt",
+      "docs/coupon-requests/01_3d-systems_duraform-pa-cf.md",
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
@@ -18353,6 +18360,7 @@
       "docs/figures/brief_k_buffer.png",
       "docs/figures/brief_l/cover_bosses_optionA.json",
       "docs/figures/brief_l/cover_options.json",
+      "docs/figures/brief_l/drive_nut.json",
       "docs/figures/brief_l/lug_wall.json",
       "docs/figures/brief_l/measure_cover_optionA.json",
       "docs/figures/brief_l/measure_nut_sleeve.json",

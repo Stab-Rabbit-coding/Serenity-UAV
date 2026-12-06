@@ -2323,6 +2323,17 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   under F1 -- replace it with F1-B (pocket, lugs, 2 bosses, cover, screws);
                   regenerate the dorsal shroud; cam; iris flaps 46.6; tools reading
                   P64_Z_NOZ as the F0 baseline (nozzle64_hinge_root_brief) -> P64_Z_NOZ_F0.
+            - [x] Dorsal shroud regenerated for F1 (S5, 2026-12-06): `dorsal_shroud_resize_64.py --f1`
+                  sizes the canonical shroud over the F1-B envelope (3,314 points: arms, link, rod over
+                  the stroke, CM07 body + lugs) -> K_H 1.000, K_Z 1.00; least margin 0.091 in
+                  (2.32 mm) beyond CLR + SKIN at r 48.45, az 256.8, Z 141.9. So under F1 no resized
+                  shroud is added (`nsv_outer()` = canonical shell; `nsv_pod_adds()` F0-only shroud).
+                  F1 pod: watertight, 292,406 mm3 (-12,958 mm3, about 0.5 oz (14 g) PA CF); same residual
+                  0.76 mm3 void. Drive tool PASS (skin margin 3.75 mm, web margin +0.16 mm). F0
+                  unchanged.
+            - [x] P64_Z_NOZ_F0 (code review P2-2, 2026-12-06): `nozzle64_hinge_root_brief.py` and the
+                  L1 generator `nozzle_servo_linkage_64.py` read `P64_Z_NOZ_F0`, so `P64_NOZ_LAYOUT=F1`
+                  no longer shifts their F0 baseline.
             - [ ] L1 -> F1-B swap in the servo SCAD (2026-11-29, in progress): F1-B is emitted by
                   `nozzle64_f1_drive.py --scad` (`nozzle_servo_f1b_params.scad`, NF1_*, with the
                   solved non-linear bellcrank/horn tables) and selected by P64_NOZ_LAYOUT (NV_*).

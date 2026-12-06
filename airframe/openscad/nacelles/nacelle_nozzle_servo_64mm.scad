@@ -154,7 +154,10 @@ module nsv_shell() { scale([P64_K, P64_K, P64_A]) translate([-155.02, 190.79, 0]
 // Outer mould line over the drive: the canonical shell plus the RESIZED
 // canonical dorsal shroud (owner rule 2026-10-04: height grows only as a
 // uniform resize of the canonical shroud; tools/dorsal_shroud_resize_64.py).
-module nsv_outer() { union() { nsv_shell(); dorsal_shroud_64(); } }
+// F1 (S5, 2026-12-06): `dorsal_shroud_resize_64.py --f1` finds K_H 1.000 -- the canonical skin
+// already covers the F1-B drive by CLR + SKIN (least margin 2.32 mm) -- so the regenerated F1
+// shroud is the canonical one and no resized shroud is added.
+module nsv_outer() { union() { nsv_shell(); if (!NSV_F1) dorsal_shroud_64(); } }
 module nsv_wedge(a0, a1, z0, z1, r1 = 80) {
     translate([0, 0, z0]) linear_extrude(z1 - z0)
         polygon(concat([[0, 0]], [for (a = [a0 : 2 : a1]) r1 * [cos(a), sin(a)]], [r1 * [cos(a1), sin(a1)]]));
@@ -396,10 +399,9 @@ module nsv_pod_cuts() {
 // under it), the sleeve bore, the nozzle's retention-boss clearances and the
 // two captive M3 screw counterbores removed.
 module nsv_pod_adds() {
-    // F1 (2026-11-29): the shroud is generated round the L1 drive and is added AFTER the pod cuts,
-    // so it refilled 2,818 mm3 of the F1 servo pocket (89 % of the CM07 body + lugs).  Under F1
-    // the whole drive cut set comes out of it too.  F0 is unchanged.
-    difference() {
+    // F0 only: the resized shroud.  Under F1 the canonical skin covers the F1-B drive (K_H 1.000,
+    // 2026-12-06), so no shroud is added; this also ends the 2026-11-29 pocket-refill bug.
+    if (!NSV_F1) {
     mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         dorsal_shroud_64();
         translate([0, 0, P64_Z_NOZ]) cylinder(r = 42.9, h = 30, $fn = 180);
@@ -411,7 +413,6 @@ module nsv_pod_adds() {
             rotate([0, 90, 0]) { cylinder(d = 3.4, h = 12, $fn = 16);
                                  translate([0, 0, 3.6]) cylinder(d = 5.8, h = 10, $fn = 20); }
     }
-    if (NSV_F1) nsv_pod_cuts();
     }
     if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         nsv_f1_cover_bosses();

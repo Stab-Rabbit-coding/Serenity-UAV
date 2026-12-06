@@ -1,6 +1,6 @@
 # DuraForm PA CF test request (draft email)
 
-Status: DRAFT, not sent (2026-12-06). Basis: `docs/MATSPEC_SLS_PA_CF.md` §4 (process control) and §8
+Status: DRAFT, not sent (2026-12-06). Moved to `docs/coupon-requests/` (see `README.md`). Basis: `docs/MATSPEC_SLS_PA_CF.md` §4 (process control) and §8
 (coupon plan); Brief L open items (`docs/THEME_N_DECISION_BRIEFS.md`): insert pull-out, wall and fit
 checks. Fill the bracketed fields before sending. The 185 °F (85 °C) test point is the top of the
 servo-bay thermal estimate (WBS NAC-64-SERVO-THERMAL); replace it with a measured ESC-bay temperature
