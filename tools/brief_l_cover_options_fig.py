@@ -182,12 +182,19 @@ def option_hardware(opt: str, g, frc) -> tuple[str, list, list]:
             s, pts = boss(300.0, z)
             scad += s
             probes.append((f"boss az 300 Z {z:.0f}", np.linspace(pts[0], pts[1], 25), 3.6))
-        p0 = world(300.0, 47.0, 127.5)
-        p1 = world(272.0, 47.0, 120.5)
-        p2 = lug_edge + out * 0.4
-        scad += seg(p0, p1, 0.6, "#d5dbdb") + seg(p1, p2, 0.6, "#d5dbdb")
-        probes.append(("spring tab", np.vstack([np.linspace(p0, p1, 30), np.linspace(p1, p2, 10)]),
-                       0.3))
+        # Route searched 2026-12-06 against the pod and the cover (>= 0.79 mm clear): clamped on the
+        # forward boss top under the cover, off the boss edge at az 294.5, across at r 46.6 aft of
+        # the tongue, pressing the lug's outer edge at Z 124 (just aft of the lug end, 117.4-121.4).
+        p0 = world(300.0, 48.6, 127.5)
+        pa = world(294.5, 48.2, 127.0)
+        p1 = world(274.0, 46.6, 124.5)
+        tab_lug = P(r0 + W / 2, y0 + LUG[1] / 2, 124.0)
+        p2 = tab_lug + out * 0.4
+        scad += seg(p0, pa, 0.6, "#d5dbdb") + seg(pa, p1, 0.6, "#d5dbdb") + seg(p1, p2, 0.6,
+                                                                                "#d5dbdb")
+        probes.append(("spring tab (off the boss)",
+                       np.vstack([np.linspace(pa, p1, 40), np.linspace(p1, p2, 12)]), 0.3))
+        lug_edge = tab_lug
         arrows += [("hold-down on forward lug (design)", lug_edge + out * 6.0, -out, hold,
                     "#c0392b"),
                    ("tab reaction at forward boss (+ moment)", p0, world(300, 1, 0), hold,
@@ -276,13 +283,16 @@ def main(argv=None) -> int:
         pod, crop, cov, _ = meshes["A" if opt == "A" else "base"]
         hw, probes, arrows = option_hardware(opt, g, frc)
         inter = {}
+        cov_mesh = trimesh.load_mesh(cov)
         for name, pts, rad in probes:   # one small field per part (a single 80 mm field ran OOM)
             if name.startswith("boss"):  # a boss is pod material by design: see KEEPOUT below
                 continue
             pts = np.asarray(pts, float)
-            field = MeshField(pod, box=[pts.min(0) - 8, pts.max(0) + 8], max_edge=0.3)
-            dmin = float(np.min(field(pts)) - rad)
-            del field
+            bx = [pts.min(0) - 8, pts.max(0) + 8]
+            dmin = float(np.min(MeshField(pod, box=bx, max_edge=0.3)(pts)) - rad)
+            if opt == "A":                # the tab must also clear the cover (pads touch it)
+                dmin = min(dmin, float(np.min(MeshField(cov_mesh, box=bx, max_edge=0.3)(pts))
+                                       - rad))
             inter[name] = round(dmin, 2)
         inter.update(KEEPOUT[opt])
         report["options"][opt] = {"interference_mm (negative = clash with pod)": inter}
@@ -315,7 +325,7 @@ def main(argv=None) -> int:
             ax.text(0, y, "■", color=col, fontsize=14, va="top")
             ax.text(0.07, y, f"{name}: {lbf(n)}", fontsize=10, va="top")
         y -= 0.09
-        ax.text(0, y, "Part interactions (clearance to pod, mm)", fontweight="bold", fontsize=11,
+        ax.text(0, y, "Part interactions (clearance to pod and cover, mm)", fontweight="bold", fontsize=11,
                 va="top")
         for name, dmin in inter.items():
             y -= 0.06

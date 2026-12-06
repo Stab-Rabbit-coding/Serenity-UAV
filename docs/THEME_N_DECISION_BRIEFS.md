@@ -1374,8 +1374,38 @@ lug has 0.43 in (11 mm) clear above it (`docs/ideation/2026-12-06-cm07-lug-reten
 - **Thread.** Steel, inside the 1–3 mm normal engagement for an M2 6H thread (BFirst "Nuts_M",
   DIN 13).
 
+**Cover and forward hold-down: option A adopted (owner, 2026-12-06: "Go with option A").** Options
+A–C were rendered with force vectors, part interactions and exterior views
+(`docs/figures/brief_l_cover_options_{A,B,C}.png`, `tools/brief_l_cover_options_fig.py`). Owner
+follow-up the same day: the tongue's corner bridges went from 5° to 8°.
+
+As built (`nacelle_nozzle_servo_64mm.scad`):
+- **Opening.** The upper edge moves from az 292 to 306 (`NSV_SPINE_AZ`).
+- **Bosses.** Two floor-anchored M2 bosses, Ø0.28 in (Ø7.2 mm), at az 300, Z 127.5 and 146
+  (`NSV_F1_COVER_SCREWS`). Each takes an M2 heat-set insert, Ø3.2 × 4.3 mm.
+  - The forward boss moved from Z 124 to 127.5, because at Z 124 the tongue's end bridge
+    overlapped it by 28.4 mm³.
+  - The cover has a clearance pocket round each boss below its skin.
+- **Old screw.** The aft-lower screw (253 / 156), which rendered as a sealed void, is gone.
+- **Forward hold-down.** A 0.012 in (0.3 mm) stainless spring tab, clamped on the forward boss
+  under the cover. It presses the forward lug's outer edge at Z 124.
+  - The route was searched against both the pod and the cover; it clears both by at least
+    0.031 in (0.79 mm).
+  - Design load 0.98 lbf (4.4 N): 2.25 × (peak radial 0.36 lbf (1.59 N) + inertia).
+  - The tab still needs a 0.3 mm recess in the cover underside at the boss.
+
+Checks on the render:
+- cover in one body; zero cover/pod overlap;
+- bosses unclipped by the drive keep-out;
+- only the pre-existing 0.76 mm³ void remains;
+- servo-to-ESC A web 0.119 in (3.02 mm) ≥ 2.6 (`docs/figures/brief_l/measure_cover_optionA.json`).
+
 **Still open.**
-1. **Forward hold-down.** A preloaded stainless spring tab, or the cover's lug tab with an elastomer
+1. **Forward hold-down detail.** Strip width and rate, its relaxation, the boss-top recess, and the
+   cover's aero load (REQUIRES VERIFICATION).
+2. **Bosses, verified.** The boss-site zone came from the J1a boss search. Re-run
+   `servo_cover_bosses.py` on the as-built geometry.
+3. **Superseded.** The original open item, kept for the record: A preloaded stainless spring tab, or the cover's lug tab with an elastomer
    pad, pressing the forward lug onto the floor. It anchors on the upper-edge boss row
    (az about 297–306°) that the cover screws need, so it waits on the **cover-boss decision** from
    Brief J. The peak outward reaction at the forward lug must come from the drive's force set

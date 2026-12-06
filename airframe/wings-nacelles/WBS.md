@@ -2399,6 +2399,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   The two forward F1 cover screws (Z 118; code review P1-1) are removed: no screw goes
                   forward under the owner's decision. The aft one (253 / 156) stays until the boss
                   sites are decided.
+            - [x] Cover option A (owner 2026-12-06, Brief L): opening upper edge az 292 -> 306; M2
+                  bosses Ø7.2 at az 300, Z 127.5 / 146 with Ø3.2 x 4.3 inserts; aft-lower screw
+                  (sealed void) removed; zero cover/pod overlap; ESC web 3.02 mm.
+            - [ ] Forward-lug spring tab (0.3 mm stainless, clamped on the Z 127.5 boss, presses the lug
+                  edge at Z 124; route >= 0.79 mm clear): strip width/rate, relaxation, cover recess,
+                  and the cover aero load.
             - [x] Tongue corner bridges 5 -> 8 deg (owner 2026-12-06), checked at 5 / 8 / 11 deg on
                   J1a: cover one body, zero overlap, no new loose bodies; cover +14.6 mm3.
             - [ ] Tiny sealed void 0.76 mm3 in the pod at az 319, r 37, Z 148-153 (found

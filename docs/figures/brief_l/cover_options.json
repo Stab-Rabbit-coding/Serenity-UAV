@@ -10,20 +10,8 @@
  "options": {
   "A": {
    "interference_mm (negative = clash with pod)": {
-    "spring tab": -0.34,
+    "spring tab (off the boss)": 0.79,
     "bosses az 300 vs drive keep-out (boss search)": 0.0
-   }
-  },
-  "B": {
-   "interference_mm (negative = clash with pod)": {
-    "elastomer pad": -0.3,
-    "boss aft-upper vs drive keep-out (boss search)": -2.56
-   }
-  },
-  "C": {
-   "interference_mm (negative = clash with pod)": {
-    "elastomer pad": -0.3,
-    "aft latch": 2.3
    }
   }
  }
