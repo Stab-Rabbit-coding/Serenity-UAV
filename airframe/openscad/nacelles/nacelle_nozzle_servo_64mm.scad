@@ -236,9 +236,11 @@ NSV_LUG_RETENTION = "nut";
 NSV_NUT = [3.8, 1.9, 1.9, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
                                  // from the hole centre.  Owner 2026-12-06: "Don't overcomplicate the
                                  // nut.  A simple steel shim with a tapped 6-32 or m2 threaded hole".
-                                 // A 3.8 x 3.8 x 1.2 steel plate, hole centred (mark by the diagonals),
-                                 // drilled 1.6 and tapped M2 x 0.4 (3 threads).  6-32 / 2-56 do not
-                                 // pass the CM07's dia 2.0 lug hole.  The case-side face stops 0.1 mm
+                                 // A 3.8 x 3.8 x 1.2 steel plate, hole centred (mark by the diagonals).
+                                 // Owner 2026-12-06: SAE, hex socket cap -> #1-72 UNF SHCS, 3/16 in
+                                 // long; plate drilled #53 (0.0595 in) and tapped #1-72 (~3.4 threads
+                                 // in 1.2 mm).  Tap drill, head 0.118 x 0.073 in and 1/16 in key are
+                                 // REQUIRE VERIFICATION.  6-32 / 2-56 do not pass the dia 2.0 lug hole.  The case-side face stops 0.1 mm
                                  // short of the case end.  Flats cannot turn; the sleeve carries the
                                  // clamp, so bearing area no longer governs creep.
 // Compression sleeve (owner 2026-12-06): steel/brass tube through the PA ceiling from the lug

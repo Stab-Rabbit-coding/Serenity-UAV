@@ -10611,6 +10611,13 @@
       ],
       "archived": false
     },
+    "docs/DURAFORM_PA_CF_TEST_REQUEST_DRAFT.md": {
+      "description": "DuraForm PA CF test request (draft email)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/ESC_RATING_OD3_BRIEF.md": {
       "description": "OD-3 \u2014 Owner Decision Brief: nacelle ESC rating, 70 A vs 80 A",
       "tags": [
@@ -18241,6 +18248,7 @@
       "docs/CARGO_WINCH_SPECIFICATION.md",
       "docs/CG_RELOCATION_STUDY.md",
       "docs/DOC_TEMPLATES.md",
+      "docs/DURAFORM_PA_CF_TEST_REQUEST_DRAFT.md",
       "docs/ESC_RATING_OD3_BRIEF.md",
       "docs/ETHERNET_PHY_TRADE.md",
       "docs/FIRST_FLIGHT_READINESS.md",

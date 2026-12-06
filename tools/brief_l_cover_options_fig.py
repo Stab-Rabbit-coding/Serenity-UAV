@@ -158,8 +158,8 @@ def servo_parts(g) -> str:
     ys = y0 - 0.6 - 1.5
     s += frame_box(P, r0 - 2.0, r0 + 2.0, ys - 1.35, ys - 0.15, zh - 1.4, zh + 2.6,
                    "#95a5a6")                                                     # nut
-    s += seg(P(r0, y0 + LUG[1], zh), P(r0, ys - 1.35 - 0.5, zh), 2.0, "#bdc3c7")  # screw
-    s += seg(P(r0, y0 + LUG[1], zh), P(r0, y0 + LUG[1] + 1.4, zh), 3.8, "#7f8c8d")  # head
+    s += seg(P(r0, y0 + LUG[1], zh), P(r0, ys - 1.35 - 0.5, zh), 1.85, "#bdc3c7")  # #1-72
+    s += seg(P(r0, y0 + LUG[1], zh), P(r0, y0 + LUG[1] + 1.85, zh), 3.0, "#7f8c8d")  # #1 SHCS
     return s
 
 

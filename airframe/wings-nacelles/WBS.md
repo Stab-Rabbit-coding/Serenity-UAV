@@ -2399,6 +2399,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   The two forward F1 cover screws (Z 118; code review P1-1) are removed: no screw goes
                   forward under the owner's decision. The aft one (253 / 156) stays until the boss
                   sites are decided.
+            - [x] Aft screw: #1-72 UNF socket head cap, 3/16 in (owner 2026-12-06: SAE, hex socket); plate
+                  drilled #53 and tapped #1-72; 1/16 in short-arm key; head clears moving parts 2.21 mm.
+                  Head, tap drill and key sizes REQUIRE VERIFICATION against a catalogue.
             - [x] Cover inserts: M2 heat-set in the az 300 bosses (owner 2026-12-06); Keensert KNCA + 3M 2216
                   is the fallback. Open: pull-out / torque-out coupon in DuraForm PA CF.
             - [x] Aft lug nut -> shop-made steel plate 3.8 x 3.8 x 1.2, centred hole drilled 1.6 and tapped

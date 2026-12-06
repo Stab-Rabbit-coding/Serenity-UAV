@@ -1440,6 +1440,24 @@ ENGINEERING REVIEW REQUIRED.
 - **Powder removal.** The M2 clearance hole runs 2 mm blind below the nut slot. 3D Systems asks for
   a ≥ 2 mm through-hole at the base of any blind boss, so this one needs a check.
 
+**Aft screw: SAE socket head cap screw (owner, 2026-12-06: "Use a hex screw. And since I'm specifying
+it, I'd rather have an sae instead of metric").** The owner chose #1-72 UNF and a hex socket drive.
+
+- **Screw.** #1-72 UNF socket head cap screw, 3/16 in long: lug 1.2 + sleeve 2.1 + plate 1.2 mm,
+  with about 0.26 mm protruding into the Ø2.2 hole below. A 1/4 in screw also fits, protruding
+  1.85 mm into the 2 mm hole.
+- **Fit.** Major diameter 0.073 in (1.85 mm) in the CM07's Ø2.0 mm lug hole.
+  - #0-80 (0.060 in) was offered as the alternative.
+  - #2-56 (0.086 in) does not pass the lug hole.
+- **Plate.** The 3.8 mm square steel plate is drilled #53 (0.0595 in) and tapped #1-72: about
+  3.4 threads in 1.2 mm.
+- **Driver.** 1/16 in short-arm hex key in the 11 mm well.
+- **Head.** About 0.118 in diameter × 0.073 in tall (3.0 × 1.85 mm). It clears the moving parts by
+  0.087 in (2.21 mm) over 25 stroke positions.
+- **Unverified.** Head size, tap drill and key size are standard proportions, not yet checked
+  against a catalogue page.
+- **Sleeve.** The Ø2.1 mm ID still clears the screw.
+
 **Cover inserts: heat-set (owner, 2026-12-06: "Go with heat set").**
 - **Insert.** M2 brass heat-set inserts in the two cover bosses, as drawn: Ø3.2 × 4.3 mm bore,
   Ø7.2 mm boss.
