@@ -11217,6 +11217,13 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_l/cover_bosses_optionA.json": {
+      "description": "JSON data (11 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_l/cover_options.json": {
       "description": "JSON data (2 top-level keys)",
       "tags": [
@@ -17423,7 +17430,7 @@
       "archived": false
     },
     "tools/nozzle64_f1_drive.py": {
-      "description": "nozzle64_f1_drive.py -- F1 nozzle drive: CM07, horn, link, bellcrank, push rod, ring ear.",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -18344,6 +18351,7 @@
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1c.scad",
       "docs/figures/brief_j_aft_lug.png",
       "docs/figures/brief_k_buffer.png",
+      "docs/figures/brief_l/cover_bosses_optionA.json",
       "docs/figures/brief_l/cover_options.json",
       "docs/figures/brief_l/lug_wall.json",
       "docs/figures/brief_l/measure_cover_optionA.json",

@@ -1473,6 +1473,21 @@ screws; drawings are stored as `airframe/datasheets/Fastenere-8421761013xx-SHCS-
   1/8 in is 3.18 mm.
 - **Tap drill, verified.** No. 53 (0.0595 in) for 1-72 UNF: American Fastener Technologies Corp., Tap & Drill Size Chart (americanfastener.com, owner-saved page 2026-12-06). Socket depth: not published; **accepted as unknown** (owner, 2026-12-06: "Accept that unknown and move on").
 
+**Drive tool updated to the as-built lug scheme (2026-12-06; `tools/nozzle64_f1_drive.py`, output
+`docs/figures/brief_l/drive_nut.json`).**
+
+- **Modelled now.**
+  - Forward lug: no hole.
+  - Aft lug: the plate slot, the Ø2.9 sleeve bore and the Ø2.2 hole. These replace the Ø1.6 pilots
+    in the ESC web groups.
+  - The aft pedestal is 1.6 mm longer outboard.
+- **Gate.** Pedestal clearance is gated on the pedestals without that extension. The SCAD trims the
+  extension with `nsv_sweep_tight()`. Its 232 samples inside the bellcrank arms' and hub's path are
+  reported as `aft_pedestal_extension_trimmed_samples`: cut away, not clashes.
+- **Did the trim close the slot?** No: the render-measured slot end wall is 1.88–2.2 mm.
+- **Result: PASS.** ESC web margin +0.16 mm (unchanged; the aft cuts are more than 6 mm from ESC A),
+  pedestal violations 0, every drive gate as before.
+
 **Cover bosses re-checked as built (2026-12-06; `tools/servo_cover_bosses.py`, output
 `docs/figures/brief_l/cover_bosses_optionA.json`).**
 

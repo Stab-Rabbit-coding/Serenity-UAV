@@ -361,12 +361,24 @@ def web_groups(k: dict[str, Any], d: dict[str, float]) -> dict[str, tuple[np.nda
     for dz, on in zip((-12.25, 12.25), PEDESTALS):  # holes on 24.5 [REF-ACT-006]
         if not on:
             continue
+        ext = PED_EXT_AFT if (NUT and dz > 0) else 0.0
         ped.append(_box_surface([FLOOR, min(y_base, y0 - BOSS_L), zc + dz - BOSS_D / 2],
-                                [r0 + W / 2, y0, zc + dz + BOSS_D / 2]))
-        pil.append(np.array([[r0, y0 - s, zc + dz] for s in np.linspace(0, PILOT_L, 9)]))
+                                [r0 + W / 2, y0, zc + dz + BOSS_D / 2 + ext]))
+        if not NUT:
+            pil.append(np.array([[r0, y0 - s, zc + dz] for s in np.linspace(0, PILOT_L, 9)]))
     if ped:
         groups["lug pedestals (material)"] = (np.concatenate(ped), 0.0)
+    if pil:
         groups["lug pilots (dia 1.6)"] = (np.concatenate(pil), PILOT_D / 2)
+    if NUT and PEDESTALS[1]:
+        zh, ys = zc + 12.25, y0 - CLR - NUT_CEIL
+        h, t_ = NUT_PLATE[0] / 2 + NUT_SLOT_CLR, NUT_PLATE[1] + 2 * NUT_SLOT_CLR
+        groups["aft plate slot"] = (_box_surface([r0 - h, ys - t_, zh - h - CLR - 0.5],
+                                                 [r0 + h, ys, zh + h]), 0.0)
+        groups["aft sleeve bore (dia 2.9)"] = (np.array(
+            [[r0, y0 - s, zh] for s in np.linspace(0, CLR + NUT_CEIL, 5)]), SLEEVE_BORE / 2)
+        groups["aft screw hole (dia 2.2)"] = (np.array(
+            [[r0, ys - t_ - s, zh] for s in np.linspace(0, 2.0, 5)]), SCREW_HOLE / 2)
     for g in groups:
         p, off = groups[g]
         groups[g] = (_to_nacelle(p, az_s), off)
@@ -435,9 +447,17 @@ PILOT_D, PILOT_L = 1.6, 4.0
 # (--pedestals).
 PEDESTALS: tuple[int, ...] = (1, 1)
 BOSS_D, BOSS_L = PILOT_D + 2 * 2.0, PILOT_L + 2.0
+# Brief L option 1 (owner 2026-12-06), as built (NSV_LUG_RETENTION = "nut"): the forward lug has no
+# screw (no tool access); the aft lug takes a #1-72 SHCS through a compression sleeve (bore dia 2.9,
+# lug underside + CLR + 1.5 ceiling) into a 3.8 x 3.8 x 1.2 tapped steel plate in a slot (+0.3 per
+# face, open toward the case), with a dia 2.2 hole 2 mm below.  The aft pedestal is 1.6 mm longer
+# outboard.  These replace the pilots in the ESC web groups.
+NUT = True
+NUT_PLATE, NUT_CEIL, NUT_SLOT_CLR = (3.8, 1.2), 1.5, 0.3
+SLEEVE_BORE, SCREW_HOLE, PED_EXT_AFT = 2.9, 2.2, 1.6
 
 
-def in_bosses(p, S0, az_s, clr):
+def in_bosses(p, S0, az_s, clr, ext_on=True):
     """The two lug-screw PEDESTALS: from the pocket floor (FLOOR) up to the lug's outer face,
     BOSS_D wide axially round each hole, and from the lug underside down the case side to the
     case's base face, so each one is anchored to the floor and carries a BOSS_L deep insert.
@@ -453,9 +473,10 @@ def in_bosses(p, S0, az_s, clr):
     for dz, on in zip((-12.25, 12.25), PEDESTALS):  # holes on 24.5 [REF-ACT-006]
         if not on:
             continue
+        ext = PED_EXT_AFT if (NUT and dz > 0 and ext_on) else 0.0
         out |= ((x > FLOOR - clr) & (x < r0 + CM07["W"] / 2 + clr)
                 & (y < y0 + clr) & (y > min(y_base, y0 - BOSS_L) - clr)
-                & (np.abs(z - (zc + dz)) < BOSS_D / 2 + clr))
+                & (z > zc + dz - BOSS_D / 2 - clr) & (z < zc + dz + BOSS_D / 2 + ext + clr))
     return out
 
 
@@ -493,8 +514,17 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
                       | in_lugs(p, k["S0"], d["servo_az_deg"], c)))
         for g, (p, c) in groups.items()
     }
+    # Gate on the pedestals without the aft extension: the SCAD trims the extension with
+    # nsv_sweep_tight() (2 x CLR + 1.45 pad), so samples inside it are cut away, not clashes.  The
+    # extension's count is reported for information; the render-measured slot end wall (Brief L,
+    # 1.88-2.2 mm) is the check that the trim left the plate slot closed.
     bosses = {
-        g: int(np.sum(in_bosses(p, k["S0"], d["servo_az_deg"], c))) for g, (p, c) in groups.items()
+        g: int(np.sum(in_bosses(p, k["S0"], d["servo_az_deg"], c, ext_on=False)))
+        for g, (p, c) in groups.items()
+    }
+    bosses_ext = {
+        g: int(np.sum(in_bosses(p, k["S0"], d["servo_az_deg"], c))) - bosses[g]
+        for g, (p, c) in groups.items()
     }
     return {
         "inside_skin_and_cover": bool(
@@ -510,6 +540,7 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
             Z0N - max(k["S0"][2] + CM07["stub"],
                       servo_corners(k["S0"], d["servo_az_deg"])[:, 2].max())
         ),
+        "aft_pedestal_extension_trimmed_samples": bosses_ext,
         "esc_web_mm": (webs := esc_webs(k, d, oml)),
         "esc_web_margin_mm": float(min(v for v in webs.values() if v is not None) - WEB_ESC),
         "case_clearance_violations": case,

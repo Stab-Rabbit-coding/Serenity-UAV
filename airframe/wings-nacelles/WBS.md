@@ -2417,6 +2417,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   slot end wall 1.82-2.15 mm. Nut and sleeve dims REQUIRE VERIFICATION (source parts).
             - [ ] Two pre-existing touching (non-manifold) edges in the pod at r ~37, az 271-276,
                   Z 144-150 (eight in earlier renders); trace and remove.
+            - [x] Drive tool on the as-built lug scheme (2026-12-06): no forward hole; aft plate slot, sleeve
+                  and screw hole in the ESC web; aft pedestal +1.6 (trimmed samples reported). PASS,
+                  web margin +0.16 mm, pedestal violations 0.
             - [x] Cover bosses re-checked as built (2026-12-06): boss +2.32, web +1.73, edge +1.50/+1.52 mm
                   at az 300 Z 127.5 / 146 (servo_cover_bosses.py keep-out now uses nsv_sweep_tight()).
             - [x] Cover option A (owner 2026-12-06, Brief L): opening upper edge az 292 -> 306; M2
