@@ -1412,6 +1412,34 @@ As built:
 - **Mesh.** No loose bodies; main body watertight. Two pre-existing touching edges near r 37,
   az 271–276, Z 144–150 (older renders had eight) are logged in the WBS.
 
+**Print-shop data check (2026-12-06; owner-supplied datasheets, MATSPEC §8a).** Indicative only;
+ENGINEERING REVIEW REQUIRED.
+
+- **Strength holds.**
+  - The aft lug's in-plane design load is 5.26 lbf (23.4 N): 2.25 × the 10.4 N peak from the
+    servo free body.
+  - The sleeve bears on the PA bore at 810 psi (5.6 MPa), MS +5.6. The nut bears on the slot end
+    wall at 670 psi (4.6 MPa), MS +7.0. Both are against the §2 Z compression proxy of 5,370 psi
+    (37 MPa).
+  - The new upright data, ZX tensile 7,500 psi (51 MPa), sits above that proxy.
+  - The sleeve sees 6,730 psi (46.4 MPa) at the assumed preload. Steel or brass, so not
+    governing.
+- **Friction is marginal.** Clamp friction, μ 0.2 × 28 lbf (125 N) preload, carries 25.0 N against
+  the 23.4 N design load: MS +0.07. Past slip, the sleeve and nut bear on the PA (above). On the
+  case side, the nut face meets the servo case end after 0.1 mm.
+- **Fits fail under the bureau tolerance.** At Stratasys Direct's ±0.4 mm:
+  - **Nut slot.** 0.15 mm per face binds a 4.2 mm nut (4.5 − 0.4 = 4.1). It needs 0.3 mm per face,
+    which leaves the radial outer wall at 1.35 mm: buildable (bureau minimum 1.0) but under the
+    1.5 mm floor, so a waiver. The alternative is to print it tight and file to fit.
+  - **Sleeve bore.** Ø2.9 can print as small as Ø2.5. Ream to size after printing; it is a press
+    or slip fit.
+  - **Cover tongue slot.** Tongue 1.6 + 2 × 0.3 can interfere by 0.2 mm at worst. Fit the cover
+    by hand, or open the slot and thin the lip.
+- **Inserts.** Stratasys Direct recommends bonded stainless Keensert KNCA inserts with 3M 2216 over
+  heat-set inserts in SLS. The cover bosses (2.25 × the insert diameter) meet its 2–3 × rule.
+- **Powder removal.** The M2 clearance hole runs 2 mm blind below the nut slot. 3D Systems asks for
+  a ≥ 2 mm through-hole at the base of any blind boss, so this one needs a check.
+
 **Cover and forward hold-down: option A adopted (owner, 2026-12-06: "Go with option A").** Options
 A–C were rendered with force vectors, part interactions and exterior views
 (`docs/figures/brief_l_cover_options_{A,B,C}.png`, `tools/brief_l_cover_options_fig.py`). Owner

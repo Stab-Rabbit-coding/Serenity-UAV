@@ -11196,6 +11196,13 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_l/measure_nut_sleeve.json": {
+      "description": "JSON data (13 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_l/measure_option1_nut.json": {
       "description": "JSON data (13 top-level keys)",
       "tags": [
@@ -18290,6 +18297,7 @@
       "docs/figures/brief_l/cover_options.json",
       "docs/figures/brief_l/lug_wall.json",
       "docs/figures/brief_l/measure_cover_optionA.json",
+      "docs/figures/brief_l/measure_nut_sleeve.json",
       "docs/figures/brief_l/measure_option1_nut.json",
       "docs/figures/brief_l_cover_options_A.png",
       "docs/figures/brief_l_cover_options_B.png",
