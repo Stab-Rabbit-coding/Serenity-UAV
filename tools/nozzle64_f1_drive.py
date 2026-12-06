@@ -102,24 +102,22 @@ F1_FLAP_L = 46.6
 # The search default is now --lug-z-min 116.6 (Brief K); Brief J's J1a is in
 # docs/figures/brief_j/design_J1a.json.  DESIGN changes only on the owner's Brief J decision.
 # ── F1-B (re-solved 2026-11-29) ──────────────────────────────────────────────────────────────
-# Re-solved by tools/nozzle64_f1b_search.py --lug-z-min 119.4 --seed 1 --maxiter 800 (keep-out
-# lower edge 249 deg) (owner
-# direction 2026-11-29) with the CM07 lugs in the case model: the 2026-11-22 solution (pivot
-# az 268.2 / Z 146.0 / r 42.5, arms 9.84 / 10.83, horn 7.51, shaft Z 137.35) ran the aft lug
-# through the bellcrank.  119.4 = ESC A logic bay end (Z 105.4) + the owner's 10 mm buffer + the
-# 4 mm cover lead, so the G1 bays and Open-Secure-ESC issue #23 stand.
+# Brief J option J1a, chosen by the owner 2026-12-06: re-solved by tools/nozzle64_f1b_search.py
+# --lug-z-min 117.4 --keepout-extra 2.5 --seed 2 (2026-11-29; docs/figures/brief_j/design_J1a.json),
+# re-checked under Brief K K1 at CLR 0.6 (servo-to-ESC web 3.01 mm >= 2.6).  The superseded
+# committed drive (b55ce29c, Brief J's J0/J2) is docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad.
 DESIGN = {
-    "pivot_az_deg": 269.589309,
-    "pivot_z_mm": 151.007418,
-    "pivot_r_mm": 38.988980,  # radial pivot axis
-    "out_arm_mm": 7.492511,
-    "out_phase_rad": 4.156379,  # output arm angle at closed
-    "in_arm_mm": 7.491800,
-    "in_offset_rad": -1.202837,  # input arm angle = output + offset
-    "horn_mm": 7.028755,
-    "horn_closed_rad": -0.783494,  # horn angle at closed, in (e_r, e_z)
-    "servo_az_deg": 280.638283,
-    "servo_shaft_z_mm": 138.911035,
+    "pivot_az_deg": 270.129282,
+    "pivot_z_mm": 150.603384,
+    "pivot_r_mm": 39.297887,
+    "out_arm_mm": 7.889546,
+    "out_phase_rad": 4.176947,
+    "in_arm_mm": 7.881164,
+    "in_offset_rad": -1.190575,
+    "horn_mm": 7.120044,
+    "horn_closed_rad": -0.855057,
+    "servo_az_deg": 281.833605,
+    "servo_shaft_z_mm": 136.911031,
 }
 N = 97
 

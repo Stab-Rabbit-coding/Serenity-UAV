@@ -103,13 +103,14 @@ module nsv_seg(p, q, d) { hull() { translate(p) sphere(d = d, $fn = 16); transla
 // on the NV_SERVO_SIDE side of the horn plane (-1: centred on the shroud
 // crest).  Shaft NSV_SHAFT_STUB from the body's aft end (KST CM07 drawing 2026-05: 4.99 on the
 // centreline; lugs 28.5 over x 1.2 thick, Ø2 holes on 24.5 -- REF-ACT-006).
-module nsv_servo_body(clr = 0) {
+module nsv_servo_body(clr = 0, clr_z = undef) {
     s = NV_SERVO;
+    cz = is_undef(clr_z) ? clr : clr_z;   // axial (case-end) clearance; default = clr
     rotate([0, 0, NV_SHAFT_AZ])
         translate([norm([NV_SHAFT[0], NV_SHAFT[1]]) - s[1] / 2 - clr,
                    NV_SERVO_SIDE > 0 ? 1.5 - clr : -(1.5 + s[2]) - clr,
-                   NV_SHAFT[2] - (s[0] - NSV_SHAFT_STUB) - clr])
-            cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * clr]);
+                   NV_SHAFT[2] - (s[0] - NSV_SHAFT_STUB) - cz])
+            cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * cz]);
 }
 
 // Everything that moves, swept over the stroke (for cuts) or at fraction f.
@@ -190,7 +191,11 @@ module nsv_cover_screw_axes(d, h0, h1) {
 // insert (Ø3.2 x 4, repo convention for M2) is bored into it along the screw axis.
 // Lug holes: dia 1.6 pilot x 4 for a thread-forming M2 (a dia 3.2 heat-set insert breaks 0.2 mm into
 // the case pocket; Brief J 2026-11-29).  Same as tools/nozzle64_f1_drive.py PILOT_D / PILOT_L.
-NSV_M2_INSERT = [1.6, 4.0];
+NSV_M2_INSERT = [1.6, 4.0];   // [dia, depth]; Brief L option L2 renders the Ø3.2 x 4 insert bore
+// Case-end clearance in the lug pedestals only (Brief L, 2026-12-06).  The pilot wall to the case
+// pocket is 2.0 (lug hole past the case end, REF-ACT-006) - NSV_LUG_END_CLR - hole radius.
+// NSV_CLR keeps today's pocket (L0); 0 lets the case end bear on the pedestal (L1, L2).
+NSV_LUG_END_CLR = NSV_CLR;
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
 function nsv_lug_y1() = -(1.5 + NV_SERVO[2]) + NF1_SERVO_LUGS[2];      // lug top (toward the shaft face)
@@ -316,7 +321,7 @@ module nsv_pod_adds() {
     if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         nsv_lug_bosses();
         nsv_sweep(2 * NSV_CLR);
-        nsv_servo_body(NSV_CLR);
+        nsv_servo_body(NSV_CLR, NSV_LUG_END_CLR);
         nsv_lug_envelope(NSV_CLR);
         nsv_lug_inserts();
     }
