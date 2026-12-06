@@ -853,8 +853,18 @@ def assemble():
             if servo_cover is not None:
                 servo_cover.Placement = tilt_placement(side)
 
-        for gap in ("64 mm EDF rotors/motors", "ESC boards"):
-            print(f"[assembly] COVERAGE GAP: {gap} — no placed solid", flush=True)
+            # Reference envelopes (S5 2026-12-06): rotors, motor cans and the four ESC boards,
+            # nacelle_internals_ref_64mm.scad; closes the former COVERAGE GAP lines.
+            internals = add_mesh(
+                doc,
+                _stl(f"nacelles/nacelle_internals_ref_64mm_{side}.stl"),
+                f"Nacelle_{label}_Internals_Reference",
+            )
+            if internals is not None:
+                internals.Placement = tilt_placement(side)
+            else:
+                print(f"[assembly] COVERAGE GAP: {side} rotors/motors/ESC boards — "
+                      "reference envelope not published", flush=True)
 
     # Rev U: the retired 50 mm sleeve / spider / pushrod parts remain archived.
     # -------------------------------------------------------------------

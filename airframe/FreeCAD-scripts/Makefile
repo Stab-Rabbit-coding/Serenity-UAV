@@ -100,7 +100,9 @@ NACELLE_STLS := \
     $(STLS)/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl \
     $(STLS)/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl \
     $(ESC_COVER_STLS) \
-    $(ESC_COVER_PRINT_STLS)
+    $(ESC_COVER_PRINT_STLS) \
+    $(STLS)/nacelles/nacelle_internals_ref_64mm_port.stl \
+    $(STLS)/nacelles/nacelle_internals_ref_64mm_stbd.stl
 
 # The standalone wing pylon is retired and integrated into the wing shells.
 ALL_STLS := $(FUSELAGE_STLS) $(NACELLE_STLS)
@@ -117,7 +119,9 @@ NACELLE_BAKED_STLS := \
     $(STLS)/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl \
     $(foreach side,port stbd,$(foreach bay,a_power a_logic b_power b_logic,$(STLS)/nacelles/esc/nacelle_esc_cover_64mm_$(side)_$(bay).stl)) \
     $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl \
-    $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl
+    $(STLS)/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl \
+    $(STLS)/nacelles/nacelle_internals_ref_64mm_port.stl \
+    $(STLS)/nacelles/nacelle_internals_ref_64mm_stbd.stl
 NACELLE_BAKE_COMPONENTS := \
     Nacelle64_Port Nacelle64_Stbd \
     EDF2Cartridge64_Port EDF2Cartridge64_Stbd \
@@ -128,7 +132,8 @@ NACELLE_BAKE_COMPONENTS := \
     EscCover64_Port_B_Power EscCover64_Port_B_Logic \
     EscCover64_Stbd_A_Power EscCover64_Stbd_A_Logic \
     EscCover64_Stbd_B_Power EscCover64_Stbd_B_Logic \
-    NozzleServoCover64_Port NozzleServoCover64_Stbd
+    NozzleServoCover64_Port NozzleServoCover64_Stbd \
+    NacelleInternals64_Port NacelleInternals64_Stbd
 
 # ============================================================
 # Phony targets
@@ -219,6 +224,21 @@ $(STLS)/nacelles/nacelle_stbd_64mm.stl: $(POD_DEPS)
 	    -D SWIRL_DIR=1 -D PYLON_SIDE=1 -D NACELLE_SIDE=1 \
 	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_pod_64mm_tandem.scad -o $@
 	@echo "[stl] $@"
+
+# Reference envelopes (rotors, motor cans, ESC boards) for the assembly: not printed parts (S5).
+$(STLS)/nacelles/nacelle_internals_ref_64mm_stbd.stl: $(NAC)/nacelle_internals_ref_64mm.scad $(POD_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) \
+	    -D SWIRL_DIR=1 -D PYLON_SIDE=1 -D NACELLE_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_internals_ref_64mm.scad -o $@
+	@echo "[stl] $@ (reference envelope; hull-frame bake follows)"
+
+$(STLS)/nacelles/nacelle_internals_ref_64mm_port.stl: $(NAC)/nacelle_internals_ref_64mm.scad $(POD_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) \
+	    -D SWIRL_DIR=-1 -D PYLON_SIDE=-1 -D NACELLE_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_internals_ref_64mm.scad -o $@
+	@echo "[stl] $@ (reference envelope; hull-frame bake follows)"
 
 $(STLS)/nacelles/nacelle_port_64mm.stl: $(POD_DEPS)
 	@mkdir -p $(dir $@)
