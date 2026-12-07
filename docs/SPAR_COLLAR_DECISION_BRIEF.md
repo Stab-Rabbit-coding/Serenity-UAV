@@ -62,7 +62,7 @@ the bracket.** Every placement inboard of the boss face is also inside the cargo
 | Wing torsion about the spar, ultimate | 0.41 N·m (3.6 lbf·in) | WING_ATTACH_INTERFACE §3.5 |
 | Socket shear (the boss's own job) | 0.31 MPa, FOS 16 | merge_cargo_interior.py |
 | Spanwise (axial) load to hold, ultimate | about 17 lbf (76 N): one wing + nacelle side, about 2.9 lbm (1.3 kg) × 4 g × 1.5 | **ESTIMATE**. Mass from the AUW ledger (nacelle 980 g + wing share); spanwise g is ASSUMED. REQUIRES VERIFICATION |
-| Grip of a 2 × M3 split clamp | axial ≈ μ · 2π · T = **about 280 lbf (1,260 N)**; torsion ≈ 12.6 N·m | **ESTIMATE**: 0.3 N·m per screw, K = 0.2 gives T ≈ 500 N per screw (both ASSUMED); μ 0.2 CF on PA (ASSUMED) |
+| Grip of a 2 × M3 split clamp | axial ≈ μ · 2π · T = **about 280 lbf (1,260 N)**; torsion ≈ 112 lbf·in (12.6 N·m) | **ESTIMATE**: 0.3 N·m per screw, K = 0.2 gives T ≈ 500 N per screw (both ASSUMED); μ 0.2 CF on PA (ASSUMED) |
 | Contact pressure (14 mm grip) | about 1,030 psi (7.1 MPa) | Against about 5,400 psi (37 MPa) PA CF Z compression (MATSPEC §2.4, ASSUMED = tensile × 0.44). Creep is unquantified: coupon |
 
 Grip is not the problem: it is more than ten times the estimated need in every option below. The
@@ -104,6 +104,10 @@ becomes a two-part clamp with the flange (re-brief).
 3. Re-merge the hull. Run the validators, the clash scan above, and `cargo_layout_fit.py`.
 4. BOM: retire `PRINT-SPAR-COLLAR` (qty 2 → 0); add 4 × M3 inserts and 4 × M3 screws to the hull
    rows. AUW ledger.
+
+   **Superseded 2026-12-07:** the M3 sizes in §2, the M1 row and steps 3–4 are replaced by
+   §8 D4: 2 × #4-40 brass heat-set inserts and 2 × #4-40 screws per side, SAE per `AGENTS.md`.
+   Do not order M3 parts.
 5. Coupon (owner bench): boss segment + Ø20 tube. Slip load ≥ 76 N × 1.5, torque ≥ 0.41 N·m × 1.5,
    and preload loss over 24 h.
 6. WING_ATTACH_INTERFACE §3.4 and WA-R3 / WA-R17 updated to "integral clamp".

@@ -250,6 +250,21 @@ inserts, open mouth.)
   `docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md`. The audit's thermal estimate requires
   a CM07 heat path: a 0.020 in (0.5 mm) pad to the duct-cooled floor (NAC-64-SERVO-THERMAL, ESTIMATE).
   The S5 scope and exit below predate F1-B; their rewrite awaits the owner (handoff, plan review).
+- **Status 2026-12-07 (sprint close): S5 build work done; the exit stays open until the owner
+  rewrites the scope.**
+  - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm); every
+    64 mm part was re-baked; the assembly check passes on both sides.
+  - **Internals references** close the 64 mm COVERAGE GAP (`a69af05`).
+  - **ASM-04:** the nozzle and drive tilt sweep runs (`4be5a93`).
+  - **Briefs:** J (J1a) and L (cover option A; aft lug #1-72 SHCS) were decided by the owner.
+  - **Bellcrank** pivot moved +0.020 in (+0.5 mm) outboard, with a 0.079 in (2.0 mm) pocket floor
+    (`8d9a84a`).
+  - **ESC bays:** 0.105 in (2.67 mm) part cap in all four bays, per Open-Secure-ESC #23 (`d78f608`).
+  - **Carried to S6 (WA-R3/R17):** the Brief M spar clamp M1 is in progress (`de4afbb`, WIP). Its
+    ears must be re-sited inside the OML.
+  - **Carried, owner direction 2026-12-07:** convert all fasteners from metric to SAE.
+  - **Still owner-gated:** the S5 scope and exit rewrite (plan-review items F1 to F3 in the
+    2026-12-05 handoff). Handoff: `docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md`.
 - **Indexed 2026-11-16 (owner):** `docs/plans/2026-11-16-001-feat-nozzle-servo-selection-osc-integration-plan.md`
   runs as S5's sub-sprints **S5.0–S5.6** (its U1–U7, Sprints 0–6) and goes first. Its D-SV-1 (servo) and
   D-SV-2 (nozzle rail voltage) gate the geometry units below; its KTD4 (osc-native command path in place

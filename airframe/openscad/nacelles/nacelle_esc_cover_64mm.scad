@@ -51,7 +51,7 @@ RENDER_BAY     = 0;       // index into ESC_BAYS: 0 / 1 = ESC A power / logic (f
 // 2026-11-22: ~200 mm3 of board interference along every direction tried).  Each cover lifts
 // along its own bay's panel bisector, which carries it AWAY from the split plane, so either can
 // come off first.
-// ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm power
+// ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm (now 2.67) power
 // board envelope); its solid is tools/nacelle64_esc_housing.py --esc A.
 H1_SOLID_A     = "../../stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl";
 H1_SOLID       = "../../stls/nacelles/esc/h1_esc_housing_64mm_solid.stl";  // reference input,

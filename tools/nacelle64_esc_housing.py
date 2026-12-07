@@ -113,7 +113,7 @@ G1_BAYS: dict[str, list[dict[str, Any]]] = {
 }
 Z_LOGIC_AFT = G1_BAYS["B"][1]["z"][1] + SKIN_WALL  # 159.3: one full wall aft of the logic board
 assert Z_LOGIC_AFT <= Z_F1_HOUSING - 0.4, "logic housing would reach the F1 nozzle housing"
-# ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm power
+# ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm (now 2.67) power
 # board envelope).  --esc selects the pair; the aft-most board's housing is squared off one wall
 # aft of it (ESC B: the logic board; ESC A: the power board, Z 157.4 -> 159.3).
 ESC = "B"
