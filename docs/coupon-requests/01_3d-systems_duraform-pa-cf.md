@@ -36,7 +36,7 @@ conditioned per **ASTM D618** before test.
 Please report individual results, means and standard deviations, and the failure mode for each
 specimen.
 
-## 2. Threaded-insert coupons (M2 brass heat-set)
+## 2. Threaded-insert coupons (#1-72 or M2 brass heat-set)
 
 - Bosses Ø0.283 in (7.2 mm) OD with a Ø0.126 in (3.2 mm) × 0.169 in (4.3 mm) bore, with the boss
   axis in Z and in XY. At least 5 of each.
@@ -44,12 +44,12 @@ specimen.
   installation method.
 - Tests: **axial pull-out** and **torque-out**, reporting peak load or torque and failure mode.
   Please also note any boss-wall distortion or bulging after installation.
-- Insert part number: [to be confirmed; we can supply inserts, or please quote your standard M2
-  heat-set insert].
+- Please quote your standard #1-72 (or M2)
+  heat-set insert, or we can supply one.
 
 ## 3. Small detail coupons (as-printed fit checks)
 
-We will supply STL files for:
+Attached are STL files for:
 
 - a lug-pedestal detail with a 0.059 in (1.5 mm) wall and a 0.012 in (0.3 mm) per-side slot
   clearance;
