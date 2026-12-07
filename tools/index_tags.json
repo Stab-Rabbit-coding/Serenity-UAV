@@ -10938,6 +10938,13 @@
       ],
       "archived": false
     },
+    "docs/SPAR_COLLAR_DECISION_BRIEF.md": {
+      "description": "Brief M: Where the spar clamp goes (WA-R3 / WA-R17)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md": {
       "description": "Tail Strike on the Aft Skids (4 ft Drop) and Landing-Gear Materials in SLS",
       "tags": [
@@ -18404,6 +18411,7 @@
       "docs/SLS_MIN_WALL_THICKNESS.md",
       "docs/SLS_PRINT_ORIENTATION.md",
       "docs/SOURCING_POLICY.md",
+      "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md",
       "docs/THEME_N_DECISION_BRIEFS.md",
       "docs/TILT_ACTUATOR_OPTIONS.md",

@@ -112,7 +112,9 @@ all legal/regulatory matters are US jurisdiction.
 - **Units: imperial first, metric in parentheses**: `10 in (254 mm)`, `2.5 lbm (1.13 kg)`,
   `4.8 lbf (21.4 N)`, `25 kt (12.8 m/s)`, `25 lbf·in (2.8 N·m)`. Use **lbm** for mass and
   **lbf** for force, never bare "lb". Thrust, lift, and aerodynamic loads are forces; component
-  weight and payload are masses. Airspeed and wind speed are always **kt**.
+  weight and payload are masses. Airspeed and wind speed are always **kt**. All fasteners shall
+  be **SAE (inch) sizes** (UNC/UNF screws, nuts and inserts, e.g. #1-72, #4-40, 6-32), never
+  metric.
 - **Part selection gate:** every IC, discrete semiconductor, and module shall pass
   `docs/SOURCING_POLICY.md` (no restricted-country silicon by manufacturer domicile/control;
   public, NDA-free datasheets) before it enters a schematic or BOM.
