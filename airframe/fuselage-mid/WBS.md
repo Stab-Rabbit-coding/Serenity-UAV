@@ -1672,8 +1672,9 @@ reported an 8.60 mm/side mortise foul against a correctly-sized mortise. See
             - Against the boss face (collar X 49.85-69.85): 382 mm3 in internal hull structure,
               314-536 mm3 in `tilt_actuator_bracket_port` at every clock angle, and 4-167 mm3 in
               the 3.0 in gear legs depending on the lug's clock angle.
-            - OWNER DECISION: move or notch the tilt-actuator bracket, shorten the collar, or
-              re-site the clamp (for example, outboard of the wall in the wing-root fairing).
+            - OWNER DECISION: Brief M, `docs/SPAR_COLLAR_DECISION_BRIEF.md` (2026-12-07). It
+              recommends M1, an integral pinch-boss (slit the Ø30.1 socket boss, ears on the aft
+              side), gated on a coupon; M2 (short collar + aft web notch) is the fallback.
     Original:
     Ø30.1 socket boss now matches the ~Ø30 clamp envelope WA-R3 specifies, but
     the clamp itself has no SCAD, no STL and no BOM row. ≥ 5 mm wall over Ø20,
