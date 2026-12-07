@@ -10941,7 +10941,8 @@
     "docs/SPAR_COLLAR_DECISION_BRIEF.md": {
       "description": "Brief M: Where the spar clamp goes (WA-R3 / WA-R17)",
       "tags": [
-        "documentation"
+        "documentation",
+        "security"
       ],
       "archived": false
     },
@@ -19216,6 +19217,7 @@
       "docs/PHASED_BUILD_GUIDE.md",
       "docs/POWER_DISTRIBUTION.md",
       "docs/README.md",
+      "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/TILT_DRIVE_CONTROL_SPEC.md",
       "docs/VERIFY_PLACEMENT_WORKFLOW.md",
       "docs/WBS.md",
