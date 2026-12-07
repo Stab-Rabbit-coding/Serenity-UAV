@@ -109,9 +109,9 @@ F1_FLAP_L = 46.6
 DESIGN = {
     "pivot_az_deg": 270.129282,
     "pivot_z_mm": 150.603384,
-    "pivot_r_mm": 39.297887,
+    "pivot_r_mm": 39.797887,  # +0.5 mm outboard (owner 2026-12-07): 2.0 mm pocket floor
     "out_arm_mm": 7.889546,
-    "out_phase_rad": 4.176947,
+    "out_phase_rad": 4.126947,  # -0.05 rad (2026-12-07): ear transmission <= 60 deg
     "in_arm_mm": 7.881164,
     "in_offset_rad": -1.190575,
     "horn_mm": 7.120044,
@@ -485,6 +485,23 @@ def seg(a, b, n=8):
     return (a[None] + t * (b - a)[None]).reshape(-1, 3)
 
 
+def plate_points(k: dict[str, Any], t: float = 3.0, w: float = 5.8) -> np.ndarray:
+    """Point cloud of the printed bellcrank plate over the stroke: both arms, hub to ends, from the
+    pivot face (W = 0) to W = t, and +/- w/2 across each arm in the U-V plane."""
+    wv = np.cross(k["u"], k["v"])
+    pts = []
+    for tip in (k["O"], k["I"]):
+        along = tip - k["C"][None]
+        ln = np.linalg.norm(along, axis=1)[:, None]
+        a_hat = along / ln
+        across = np.cross(wv[None], a_hat)
+        for f_ in np.linspace(0, 1, 9):
+            for c_ in np.linspace(-w / 2, w / 2, 5):
+                for h_ in np.linspace(0, t, 4):
+                    pts.append(k["C"][None] + f_ * along + c_ * across + h_ * wv[None])
+    return np.concatenate(pts)
+
+
 def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) -> dict[str, Any]:
     def oml(p):
         az = np.degrees(np.arctan2(p[:, 1], p[:, 0])) % 360
@@ -507,7 +524,10 @@ def checks(k: dict[str, Any], grid: dict[str, np.ndarray], d: dict[str, float]) 
         "output ball link (2.3 + 0.6)": (k["O"], 2.9),
         "push rod (1.0 + 0.6)": (rod, 1.6),
         # Ø5.8 ends / Ø6.1 hub since the 2026-12-06 F1-B review fix (2.0 mm boss walls)
-        "bellcrank arms (2.9 + 0.6)": (np.concatenate([seg(C, k["O"]), seg(C, k["I"])]), 3.5),
+        # the printed 3 mm plate (outboard of the pivot along W = U x V), sampled through its
+        # thickness and across the Ø5.8 end width in the arm plane, + CLR 0.6 (2026-12-07; the
+        # isotropic 2.9 mm sphere reached inward past the plate's real inner face)
+        "bellcrank plate (+ 0.6)": (plate_points(k), 0.6),
         "pivot boss (3.05 + 0.6)": (k["C"][None], 3.65),
     }
     case = {

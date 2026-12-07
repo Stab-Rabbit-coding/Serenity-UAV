@@ -48,7 +48,8 @@ def test_moving_parts_clear_the_case_and_bosses(k):
     """Every moving group clears the CM07 case + lugs and the floor pedestals (CLR 0.6 included)."""
     d = f.DESIGN
     c = np.repeat(k["C"][None], f.N, 0)
-    groups = [(f.seg(c, k["O"]), 3.5), (f.seg(c, k["I"]), 3.5),
+    del c  # the bellcrank is checked as the printed 3 mm plate (plate_points), 2026-12-07
+    groups = [(f.plate_points(k), 0.6),
               (f.seg(k["O"], k["B"] - 1.8 * k["ur"], 10), 1.6), (k["O"], 2.9), (k["I"], 2.9)]
     for p, clr in groups:
         assert not np.any(f.in_box(p, k["S0"], d["servo_az_deg"], clr))

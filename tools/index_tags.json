@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -18042,6 +18042,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_nozzle64_f1_drive.py": {
+      "description": "Regression tests for the F1-B nozzle drive tools (code review test gaps, S5 2026-12-06).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_nozzle_servo_linkage.py": {
       "description": "Tests for tools/nozzle_servo_linkage.py \u2014 servo nozzle drive (plan U2).",
       "tags": [
@@ -22646,6 +22653,7 @@
       "tools/tests/test_nacelle_esc_service.py",
       "tools/tests/test_nacelle_hollow_profile.py",
       "tools/tests/test_nonfo_simon_fit.py",
+      "tools/tests/test_nozzle64_f1_drive.py",
       "tools/tests/test_nozzle_servo_linkage.py",
       "tools/tests/test_pace_balance.py",
       "tools/tests/test_rear_cone_layout_fit.py",

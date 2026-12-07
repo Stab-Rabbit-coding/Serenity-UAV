@@ -2552,10 +2552,22 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                     (`nsv_f1_bellcrank_at`: 3 mm thick, outboard of the r 39.3 pivot), not an
                     isotropic sphere sweep. The sphere sweep with the bigger ends had thinned the
                     floor to 0.93 mm.
-                  - **Pocket-to-cartridge-bore wall** (az 278-282, Z 158-160, over the r 34.7 bore):
-                    1.42 -> 1.76 mm. The output ball link (r 2.3 + 0.6 running clearance) caps it at
-                    1.70-1.89 mm for az 270-282, so 2.0 mm there needs a design change (smaller ball
-                    link, pivot outboard) or an owner-accepted deviation. OPEN, owner.
+                  - **Pocket-to-cartridge-bore wall: CLOSED 2026-12-07** (owner: "move the bellcrank
+                    outboard but don't break the canonical mold line").
+                    - Pivot r 39.30 -> 39.80 (+0.5 mm), output phase -0.05 rad to hold the ear
+                      transmission at <= 60 deg.
+                    - Drive tool PASS: sweep 113.8 deg; dead centre >= 21.5 deg; continuous margin
+                      x1.44 closed / x2.64 open, worst 0.46; 6 V stall 1.84.
+                    - The drive tool checks the bellcrank as the printed 3 mm plate (`plate_points`).
+                      Under F1 the SCAD rod is the Ø4.6 ball link + Ø2.0 rod + Ø3.2 cup end, each
+                      swept on its own.
+                    - The whole-mechanism hull sweep is kept as service space only outboard of
+                      r 36.7 (`NSV_F1_FLOOR_R`).
+                    - Floor over the bore: 1.42 -> 1.99 mm as rendered (2.00 analytical; facet
+                      resolution).
+                    - Mould line: the moving envelope and the servo cover are 0 mm3 outside the
+                      canonical OML; moving vs pod and cover are 0 mm3.
+                    - ESC webs 3.05 / 3.05 mm. Pivot still converged at 106.3 mm.
                   - **Cam re-derived:** done 2026-12-06 (iris item above).
             - [x] Lateral (cross-axis) CG check, 2026-12-06: `nacelle_mass_cg_64.py` prints it.
                   - Stbd frame: X +1.27 mm (along the tilt axis), Y -0.90 mm (lever arm).

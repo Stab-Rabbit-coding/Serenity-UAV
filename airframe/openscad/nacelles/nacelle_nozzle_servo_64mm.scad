@@ -134,6 +134,17 @@ module nsv_f1_bellcrank_at(ph, d_add = 0) {
             translate([NV_L_OUT, 0, 0]) cylinder(d = NSV_BC_END_D + d_add, h = 3.0 + d_add, $fn = 20);
         }
 }
+// Push rod (2026-12-07).  L1 keeps one Ø3.2 capsule.  F1 models the parts: the Ø4.6 output ball link
+// at the bellcrank arm (r 2.3, as nozzle64_f1_drive.py), a Ø2.0 rod body, and the last 1.8 mm into
+// the ring-ear ball cup as before (Ø3.2).  The Ø3.2 capsule over-cut the aft pocket floor.
+module nsv_f1_or_l1_rod(tip, b, d_add) {
+    if (!NSV_F1) nsv_seg(tip, b, 3.2 + d_add);
+    else let(u = (b - tip) / norm(b - tip)) {
+        translate(tip) sphere(d = 4.6 + d_add, $fn = 20);
+        nsv_seg(tip, b - 1.8 * u, 2.0 + d_add);
+        nsv_seg(b - 1.8 * u, b, 3.2 + d_add);
+    }
+}
 // Everything that moves, swept over the stroke (for cuts) or at fraction f.
 module nsv_moving(f, d_add = 0) {
     th = nsv_th(f); ph = nsv_phi(f); ps = nsv_psi(f);
@@ -144,7 +155,7 @@ module nsv_moving(f, d_add = 0) {
         nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, NSV_BC_ARM_D + d_add);  // bellcrank in-arm
         nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), NSV_BC_ARM_D + d_add);                  // bellcrank out-arm
     }
-    nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);           // rod + ball link
+    nsv_f1_or_l1_rod(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), d_add);       // rod + ball link
 }
 // Aft part of the mechanism only (bellcrank output arm + rod): the part that
 // leaves the canonical spine; it alone shapes the fairing.
@@ -154,7 +165,22 @@ module nsv_moving_aft(f, d_add = 0) {
     nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);
 }
 module nsv_sweep_aft(d_add) { for (k = [0 : 6]) hull() { nsv_moving_aft(k / 7, d_add); nsv_moving_aft((k + 1) / 7, d_add); } }
-module nsv_sweep(d_add) { for (k = [0 : 6]) hull() { nsv_moving(k / 7, d_add); nsv_moving((k + 1) / 7, d_add); } }
+module nsv_sweep_hull(d_add) { for (k = [0 : 6]) hull() { nsv_moving(k / 7, d_add); nsv_moving((k + 1) / 7, d_add); } }
+// F1 (2026-12-07): the whole-mechanism hull is kept as service space only outboard of
+// NSV_F1_FLOOR_R; inboard of it the cut follows each part (nsv_sweep_tight), so the pocket floor
+// keeps 2.0 mm over the r 34.7 stage-2 cartridge bore.  L1 unchanged.
+NSV_F1_FLOOR_R = 34.7 + 2.0;
+module nsv_sweep(d_add) {
+    if (!NSV_F1) nsv_sweep_hull(d_add);
+    else union() {
+        nsv_sweep_tight(d_add);
+        intersection() {
+            nsv_sweep_hull(d_add);
+            difference() { cylinder(r = 80, h = 400, $fn = 96);
+                           translate([0, 0, -1]) cylinder(r = NSV_F1_FLOOR_R, h = 402, $fn = 180); }
+        }
+    }
+}
 // Tight sweep (2026-12-06, Brief L): each moving part hulled on its own between 28 stroke steps.
 // nsv_sweep() hulls the whole mechanism per step -- a large convex block that is right for the
 // pocket cut but trims the lug pedestals far from any part (it left the aft nut slot with no end
@@ -168,10 +194,16 @@ module nsv_moving_part(f, i, d_add = 0) {
     if (i == 2) { if (NSV_F1) nsv_f1_bellcrank_at(ph, d_add);    // the printed plate (F1)
                   else nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, 4.0 + d_add); }
     if (i == 3 && !NSV_F1) nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), 4.0 + d_add);
-    if (i == 4) nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);
+    // F1 rod as three parts, each hulled on its own (one hull of all three made a Ø4.6 cone)
+    if (i == 4) { if (!NSV_F1) nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);
+                  else translate(nsv_arm(ph, NV_L_OUT)) sphere(d = 4.6 + d_add, $fn = 20); }
+    if (i == 5 && NSV_F1) let(t = nsv_arm(ph, NV_L_OUT), b = nsv_ball(ps), u = (b - t) / norm(b - t))
+        nsv_seg(t, b - 1.8 * u, 2.0 + d_add);
+    if (i == 6 && NSV_F1) let(t = nsv_arm(ph, NV_L_OUT), b = nsv_ball(ps), u = (b - t) / norm(b - t))
+        nsv_seg(b - 1.8 * u, b, 3.2 + d_add);
 }
 module nsv_sweep_tight(d_add) {
-    for (i = [0 : 4], k = [0 : 27])
+    for (i = [0 : 6], k = [0 : 27])
         hull() { nsv_moving_part(k / 28, i, d_add); nsv_moving_part((k + 1) / 28, i, d_add); }
 }
 
