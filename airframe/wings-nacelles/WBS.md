@@ -2581,6 +2581,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   design, owner). Envelope 6.00 -> 6.64 mm in `ESC_BAYS` rows 0 and 2,
                   `nacelle64_esc_housing.ENV` and `esc70_design_f1.json` h_outer_power. The H1 housing
                   was regenerated and passes (wall over boards 1.9 mm). Boards clear both pods (0 mm3).
+            - [x] Outer-face part cap 0.105 in (2.67 mm) in all four bays, owner 2026-12-07, per
+                  Open-Secure-ESC #23 comment 7470992385 (RW-20 isolators ADM3057E/ADM2582E are 2.65 mm
+                  max, 0.009 mm over the 2.64 cap). Envelope 6.64/6.65 -> 6.67 mm in every `ESC_BAYS`
+                  row, `nacelle64_esc_housing.ENV` and `esc70_design_f1.json` (h_outer, h_outer_power
+                  2.667). Both H1 housings (A and B) were regenerated and pass; covers and internals
+                  references re-rendered.
             - [x] **ESC A takes the H1 housing (owner 2026-12-06, answering the finding below).**
                   - `nacelle64_esc_housing.py --esc A` builds `h1_esc_housing_a_64mm_solid.stl`:
                     2,285 mm3 proud, Z 54.8-159.3 (squared one wall aft of the power board), wall
