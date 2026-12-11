@@ -56,7 +56,8 @@ K = nacelle_64_scale.get("P64_K")    # radial scale
 A = nacelle_64_scale.get("P64_A")    # axial scale
 ROTOR_Z = 30.5           # rotor-1 hub face, behind the elliptical lip + duct
 STAGE = 72.7             # shaft 10.7 + gap 1 + plate 3 + body 58.0
-NOZ_Z = 166.25 * A       # nozzle pocket rides on the stretched shell
+NOZ_Z = nacelle_64_scale.get("P64_Z_NOZ")   # nozzle pocket station (F0 166.25 x A; F1 160.25)
+F1 = nacelle_64_scale.layout() == "F1"      # S5: P64_NOZ_LAYOUT (environment override applied)
 LBM_PER_G = 1.0 / 453.592
 
 # Adopted stack stations [mm] — mirror nacelle_pod_64mm_tandem.scad.
@@ -69,7 +70,15 @@ AFT_SLV = (ROTOR_Z + STAGE + 0.5, NOZ_Z)
 ESC_BAY_CG = 95.0 * A    # bays centred with the stretched shell
 DISC_BAY_Z = 51.0 * A    # 10 AWG disconnect bay (wrapper ESC_DISC_Z)
 PIVOT_Z_SET = nacelle_64_scale.pivot_z()   # PIVOT_Z currently set in the 64 mm wrapper
-NOZ_REACH = 221.3 - 166.25   # iris reach aft of its pocket, 40 mm flaps
+# Iris reach aft of its pocket.  F0: 40 mm flaps (as published).  F1 (S5): hinge 15 + 46.6 mm
+# flaps x cos(9.93 deg closed) = 60.9 mm.
+NOZ_REACH = 15.0 + 46.6 * 0.98502 if F1 else 221.3 - 166.25
+# F1 (S5) row stations: flap mass centre 15 + 46.6 / 2 (F0 31.95, 40 mm flaps); F1-B drive
+# between the CM07 shaft (Z 136.9) and the bellcrank pivot (Z 150.6), nozzle_servo_f1b_params.scad.
+FLAP_DZ = 15.0 + 46.6 / 2 if F1 else 31.95
+DRIVE_Z = 0.5 * (136.91 + 150.60) if F1 else 0.5 * (NOZ_Z - 43.86 + NOZ_Z - 8.86)
+CART_STL = "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl"  # --cartridge-stl
+NOZ_DIR = None   # --nozzle-dir: rendered iris parts (nz_<L>_<part>.stl) instead of the published
 
 
 def mid(span: tuple[float, float]) -> float:
@@ -109,6 +118,10 @@ MOTOR_G = 140.0
 
 def nozzle_masses() -> dict[str, float]:
     """Per-nacelle nozzle part masses, g, measured from the published 64 mm STLs."""
+    if NOZ_DIR is not None:
+        lay = "F1" if F1 else "F0"
+        return {k: float(base.trimesh.load_mesh(NOZ_DIR / f"nz_{lay}_{k}.stl", force="mesh").volume
+                         * base.RHO_PRINT) for k in ("throat", "ring", "flap", "flap_seal")}
     d = base.REPO / "airframe/stls/nacelles/nozzles"
     names = {"throat": "nacelle_nozzle_throat_64mm_stbd_print.stl",
              "ring": "nacelle_nozzle_ring_64mm_stbd_print.stl",
@@ -160,9 +173,7 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
     # the cartridges (cartridge-local z from 0, placed at their forward face).
     # Stage 1 is INTEGRAL with the pod (owner 2026-10-03), so its plate and
     # vanes are already inside the measured pod shell row above.
-    af_m, af_cg = base.measure(
-        "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl",
-        ("local", AFT_SLV[0]))
+    af_m, af_cg = base.measure(str(CART_STL), ("local", AFT_SLV[0]))
     aft = (af_m, af_cg, "MEASURED edf_motor_mount_64mm.scad STAGE=2")
     harness_50 = {r[0]: r for r in base.HARNESS}
     phase = harness_50["6 x 16 AWG EDF phase leads"]
@@ -191,11 +202,12 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
          "MEASURED nacelle_nozzle_throat_64mm_stbd_print.stl (Rev U); station from the iris frame"),
         ("Unison ring", noz["ring"], NOZ_Z + 3.65,
          "MEASURED nacelle_nozzle_ring_64mm_stbd_print.stl (Rev U)"),
-        ("8 x nozzle flap (40 mm)", 4 * noz["flap"] + 4 * noz["flap_seal"], NOZ_Z + 31.95,
+        ("8 x nozzle flap (46.6 mm)" if F1 else "8 x nozzle flap (40 mm)",
+         4 * noz["flap"] + 4 * noz["flap_seal"], NOZ_Z + FLAP_DZ,
          "MEASURED 4 x nacelle_nozzle_flap_64mm_print.stl "
          "+ 4 x ..._flap_seal_64mm_print.stl (Rev U)"),
         ("Nozzle servo drive (KST CM07 + bellcrank)", 7.0 + 1.0 + 1.0 + 1.5,
-         0.5 * (NOZ_Z - 43.86 + NOZ_Z - 8.86),
+         DRIVE_Z,
          ("KST CM07 7 g [REF-ACT-006] + link 1 + spring 1 + bellcrank/pins 1.5 g "
           "(ASSUMED); station midway servo shaft (Z_NOZ - 43.86) .. bellcrank "
           "(Z_NOZ - 8.86), nozzle_servo_linkage_64.py")),
@@ -231,12 +243,56 @@ def roll_up(pod_stl: Path) -> dict:
             "clear_3in": tip - base.GROUND_PLANES[base.GEAR_3IN]}
 
 
+def _az_xy(az_list: list[tuple[float, float]], r: float) -> tuple[float, float]:
+    """Mean (x, y) of points at radius r, weighted: [(azimuth deg, weight), ...]."""
+    import math
+    w = sum(a[1] for a in az_list)
+    return (sum(a[1] * r * math.cos(math.radians(a[0])) for a in az_list) / w,
+            sum(a[1] * r * math.sin(math.radians(a[0])) for a in az_list) / w)
+
+
+def lateral(pod_stl: Path, total_g: float) -> dict:
+    """Cross-axis CG (WBS NAC-64-NOZ-ROOT-ESC 'lateral CG check', S5 2026-12-06).
+
+    Nacelle-local frame of the render (stbd, PYLON_SIDE +1): tilt axis along X, so the CG's Y
+    offset is the lever arm of the gravity moment on the tilt drive (largest when the offset is
+    horizontal); the X offset only moves load between the two trunnion bearings.  MEASURED: pod and
+    cartridge (mesh centroids).  ESTIMATE: ESC boards and covers at their bays' azimuths (G1 table,
+    weighted by bay length) at r 33.5 / 43; the F1-B drive at its shaft and pivot (az 281.8 /
+    270.1, r 40.2 / 39.3).  On-axis rows (motors, rotors, nozzle, cans) contribute nothing; harness
+    rows are left out (ESTIMATE, a few grams near the trunnion)."""
+    mesh = base.trimesh.load_mesh(pod_stl, force="mesh")
+    cart = base.trimesh.load_mesh(base.REPO / str(CART_STL), force="mesh")
+    pod_m = float(mesh.volume * base.RHO_PRINT)
+    cart_m = float(cart.volume * base.RHO_PRINT)
+    esc_a = _az_xy([(210.0, 157.4 - 111.1), (268.0, 105.4 - 67.4)], 33.5)
+    esc_b = _az_xy([(78.0, 133.7 - 73.4), (136.0, 157.4 - 135.4)], 33.5)
+    cov_a = _az_xy([(210.0, 157.4 - 111.1), (268.0, 105.4 - 67.4)], 43.0)
+    cov_b = _az_xy([(78.0, 133.7 - 73.4), (136.0, 157.4 - 135.4)], 43.0)
+    drv = _az_xy([(281.8, 1.0), (270.1, 1.0)], 39.75)
+    cov_g = 2 * printed_by_ref()["PRINT-NAC64-ESC-COVER"]
+    rows = [(pod_m, *mesh.center_mass[:2]), (cart_m, *cart.center_mass[:2]),
+            (47.6, *esc_a), (47.6, *esc_b), (cov_g, *cov_a), (cov_g, *cov_b), (10.5, *drv)]
+    mx = sum(r[0] * r[1] for r in rows) / total_g
+    my = sum(r[0] * r[2] for r in rows) / total_g
+    moment = total_g / 1000.0 * 9.80665 * abs(my) / 1000.0   # N.m, CG offset horizontal
+    return {"cg_x_mm": mx, "cg_y_mm": my, "tilt_moment_Nm": moment}
+
+
 def main(argv: list[str] | None = None) -> int:
     """Print the roll-up, imperial-primary, and return the gate code."""
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     ap.add_argument("--pod-stl", type=Path, required=True)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--cartridge-stl", type=Path,
+                    help="rendered stage-2 cartridge (print frame), e.g. an F1 render")
+    ap.add_argument("--nozzle-dir", type=Path,
+                    help="rendered iris parts nz_<F0|F1>_<throat|ring|flap|flap_seal>.stl")
     args = ap.parse_args(argv)
+    global NOZ_DIR, CART_STL
+    NOZ_DIR = args.nozzle_dir
+    if args.cartridge_stl:
+        CART_STL = args.cartridge_stl
     res = roll_up(args.pod_stl)
     if args.json:
         print(json.dumps({k: v for k, v in res.items() if k != "rows"},
@@ -259,6 +315,12 @@ def main(argv: list[str] | None = None) -> int:
     state = "CONVERGED" if abs(delta) <= 0.25 else "NOT CONVERGED — re-render"
     print(f"Fixed point: wrapper PIVOT_Z {PIVOT_Z_SET:.1f}, measured CG "
           f"{res['cg_z']:.2f}, residual {delta:+.2f} mm -> {state}")
+    lat = lateral(args.pod_stl, res["total_g"])
+    print(f"Cross-axis CG (stbd frame, tilt axis X): X {lat['cg_x_mm'] / 25.4:+.3f} in "
+          f"({lat['cg_x_mm']:+.2f} mm), Y {lat['cg_y_mm'] / 25.4:+.3f} in "
+          f"({lat['cg_y_mm']:+.2f} mm); "
+          f"gravity moment on the tilt drive up to {lat['tilt_moment_Nm'] * 8.8507:.3f} lbf.in "
+          f"({lat['tilt_moment_Nm']:.4f} N.m) -- ESTIMATE")
     print(f"Hover: arm {res['arm']:.1f} mm, nozzle tip at hull Z "
           f"{res['tip_hull_z']:+.1f} mm; clearance 3.0 in gear "
           f"{res['clear_3in'] / 25.4:+.2f} in ({res['clear_3in']:+.1f} mm)")

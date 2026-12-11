@@ -1328,15 +1328,21 @@ CAVITY_TRUNNION_X1 = 40.0 + P64_AXIS_SHIFT + P64_STUB_EXTRA + P64_JOINT_SHIFT; /
 // az 180.  The same table drives tools/nacelle64_esc_housing.py (G1_BAYS); keep them equal.
 //   [hinge az (deg), z0, z1 (mm), radial envelope incl. cooling lane (mm), esc (0 A, 1 B),
 //    role (0 power, 1 logic), cover (0 flat flush, 1 H1 housing)]
-// Envelope: PCB 1.6 + outer parts (power 2.0 / logic 2.65) + inner parts 1.1 + mount 0.3
+// Envelope: PCB 1.6 + outer parts 2.67 in every bay (0.105 in, owner 2026-12-07 per OSE #23: RW-20 isolators
+// 2.65 max; was power 2.64 / logic 2.65) + inner parts 1.1 + mount 0.3
 // + lane 1.0 (esc70_design_f1.json).
 ESC_BAYS = [
-    [210.0, 111.1, 157.4, 6.00, 0, 0, 0],   // ESC A power
-    [268.0,  67.4, 105.4, 6.65, 0, 1, 0],   // ESC A logic
-    [ 78.0,  73.4, 133.7, 6.00, 1, 0, 1],   // ESC B power (H1 housing)
-    [136.0, 135.4, 157.4, 6.65, 1, 1, 1],   // ESC B logic (H1 housing)
+    [210.0, 111.1, 157.4, 6.67, 0, 0, 1],   // ESC A power (6.00 -> 6.64 -> 6.67: parts 0.105 in, owner 2026-12-07)
+    [268.0,  67.4, 105.4, 6.67, 0, 1, 1],   // ESC A logic (H1 housing since 2026-12-06, owner)
+    [ 78.0,  73.4, 133.7, 6.67, 1, 0, 1],   // ESC B power (H1 housing; 6.00 -> 6.64 -> 6.67, parts 0.105 in)
+    [136.0, 135.4, 157.4, 6.67, 1, 1, 1],   // ESC B logic (H1 housing)
 ];
-function bay_az(b)  = b[0];
+// NAC-64-LEAD-AZ, owner Brief B option B1 (2026-11-21), built S5 2026-12-06: every ESC feature
+// obeys the X-mirror rule -- the table is the PYLON_SIDE +1 frame, and the -1 pod takes azimuth
+// 180 - a with every tangential offset reversed (esc_a_pow / esc_a_sig carry the sign), so the
+// bays, bosses, discharge ports, seats, lead routes and covers mirror together.
+function esc_side() = PYLON_SIDE < 0 ? -1 : 1;
+function bay_az(b)  = esc_side() > 0 ? b[0] : 180 - b[0];
 function bay_z0(b)  = b[1];
 function bay_z1(b)  = b[2];
 function bay_env(b) = b[3];
@@ -1568,8 +1574,8 @@ ESC_DSLOT_CART_MARGIN = 1.0;                          // [mm] min. axial land ah
 // atan((w/2) / ESC_MOUNT_R) and the fold angle is the sum of the two.  At
 // R 30.2 that is 20.85° + 9.40° = 30.25°, so the panels sit at 149.75° to each
 // other — a shallow fold, well inside what a flex hinge will take.
-function esc_a_pow() = atan((ESC_W_POWER  / 2) / ESC_MOUNT_R);
-function esc_a_sig() = atan((ESC_W_SIGNAL / 2) / ESC_MOUNT_R);
+function esc_a_pow() = esc_side() * atan((ESC_W_POWER  / 2) / ESC_MOUNT_R);   // signed (B1)
+function esc_a_sig() = esc_side() * atan((ESC_W_SIGNAL / 2) / ESC_MOUNT_R);   // signed (B1)
 
 
 // ── Module: esc_bay_footprint ────────────────────────────────────────────────
@@ -2160,6 +2166,14 @@ module hollow_cavity() {
         // Keep a 2.0 mm floor under the nav-light pocket (NAC-64-HOLLOW-SKIN-2, 2026-11-22):
         // the cavity left 0.3 mm between the 2.5 mm-deep emitter recess and the cavity.
         nav_pocket_keepout(pylon_side = PYLON_SIDE);
+
+        // Keep a sealed cavity scrap solid (found 2026-11-29 as a 0.76 mm3 void; traced 2026-12-06):
+        // here the 48-facet cavity grid dips to within 0.18 mm of cavity_duct_wall(), which cut a
+        // 0.78 mm3 lens (r 37.16-37.34, az 312-325 stbd, Z 147.8-152.7) off the main cavity -- a
+        // trapped-powder pocket in an SLS part.  Port: the X-mirror (az 215-228).
+        mirror([PYLON_SIDE < 0 ? 1 : 0, 0, 0])
+            translate([0, 0, 146.8]) rotate([0, 0, 309])
+                rotate_extrude(angle = 19, $fn = 96) translate([30.0, 0]) square([8.0, 7.0]);
 
         // Keep the vestigial-boss cleanup region solid.  smooth_boss_shave()
         // trims the canonical shell back to a MEASURED contour at this station,
@@ -3007,7 +3021,7 @@ module motor_lead_routes() {
     $mm_side = PYLON_SIDE;  $mm_swirl = SWIRL_DIR;
     // G1 (2026-11-22): motor 1 -> ESC B power (ESC_BAYS[2], az 78, from Z 73.4); motor 2 ->
     // ESC A power (ESC_BAYS[0], az 210, Z 111.1-157.4).  Must equal edf_motor_mount_64mm lead_az.
-    az1 = PYLON_SIDE * bay_az(ESC_BAYS[2]);  az2 = PYLON_SIDE * bay_az(ESC_BAYS[0]);
+    az1 = bay_az(ESC_BAYS[2]);  az2 = bay_az(ESC_BAYS[0]);   // B1: bay_az() mirrors
     lead_channel_stage(1, LEAD_CONDUIT_R + 1.0);
     rotate([0, 0, az1]) translate([LEAD_CONDUIT_R, 0, 46.0])
         cylinder(d = LEAD_CONDUIT_D, h = bay_z0(ESC_BAYS[2]) + 4.0 - 46.0, $fn = 24);

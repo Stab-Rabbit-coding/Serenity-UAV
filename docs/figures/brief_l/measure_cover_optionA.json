@@ -1,0 +1,19 @@
+{
+ "tag": "J1a-optA",
+ "params": "airframe/openscad/nacelles/nozzle_servo_f1b_params.scad",
+ "side": 1,
+ "pedestals": "1,1",
+ "wall_to_esc_bay_mm": 3.0204066518902946,
+ "wall_at": {
+  "r": 41.584459604684646,
+  "az": 251.34272802447015,
+  "z": 134.5719534255166
+ },
+ "samples_inside_oml": 23051,
+ "pedestal_mm3": 283.5927218605648,
+ "pedestal_g": 0.30628013960941,
+ "loose_bodies_mm3": [],
+ "main_watertight": true,
+ "web_required_mm": 2.6,
+ "web_pass": true
+}

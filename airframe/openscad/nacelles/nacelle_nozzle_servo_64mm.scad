@@ -77,7 +77,7 @@ NSV_SHAFT_STUB = 4.99;      // [mm] was 4.5 (estimate) until 2026-11-28
 NSV_F1_LUG_Z0 = NF1_SHAFT[2] - (NF1_SERVO[0] - NSV_SHAFT_STUB) + NF1_SERVO[0] / 2 - NF1_SERVO_LUGS[0] / 2;
 NSV_SPINE_Z = NSV_F1 ? [NSV_F1_LUG_Z0 - NSV_CLR, 158.25]   // F1: to the 2 mm land before the housing
                      : [124.0 + NSV_DZ, 187.0 + NSV_DZ];   // cover / opening axial span (servo body from ~Z 124)
-NSV_SPINE_AZ = NSV_F1 ? [251.5, 292.0] : [250.0, 292.0];  // cover / opening azimuth span (stbd)
+NSV_SPINE_AZ = NSV_F1 ? [251.5, 306.0] : [250.0, 292.0];  // cover / opening azimuth span (stbd)
 // F1 lower edge 250 -> 251.5 (Brief J, 2026-11-29): measured 1.7 mm skin web at the opening's aft corner
 // (az 250, Z ~158) to ESC A's power-bay cover cut; +1.5 deg is +1.3 mm at r 48.
 NSV_FLOOR_R = 36.4;         // bore wall (34.7) + 1.7
@@ -103,23 +103,59 @@ module nsv_seg(p, q, d) { hull() { translate(p) sphere(d = d, $fn = 16); transla
 // on the NV_SERVO_SIDE side of the horn plane (-1: centred on the shroud
 // crest).  Shaft NSV_SHAFT_STUB from the body's aft end (KST CM07 drawing 2026-05: 4.99 on the
 // centreline; lugs 28.5 over x 1.2 thick, Ø2 holes on 24.5 -- REF-ACT-006).
-module nsv_servo_body(clr = 0) {
+module nsv_servo_body(clr = 0, clr_z = undef) {
     s = NV_SERVO;
+    cz = is_undef(clr_z) ? clr : clr_z;   // axial (case-end) clearance; default = clr
     rotate([0, 0, NV_SHAFT_AZ])
         translate([norm([NV_SHAFT[0], NV_SHAFT[1]]) - s[1] / 2 - clr,
                    NV_SERVO_SIDE > 0 ? 1.5 - clr : -(1.5 + s[2]) - clr,
-                   NV_SHAFT[2] - (s[0] - NSV_SHAFT_STUB) - clr])
-            cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * clr]);
+                   NV_SHAFT[2] - (s[0] - NSV_SHAFT_STUB) - cz])
+            cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * cz]);
 }
 
+// Bellcrank boss sizes (F1-B review fix, 2026-12-06): Ø5.8 ends round the Ø1.8 M2 taps (2.0 mm wall; Ø6 touched the lug pedestals)
+// and a Ø6.1 hub round the Ø2.1 pin (2.0 mm wall) -- the AGENTS.md sec. 7 2.0 mm boss wall; the
+// printed part was Ø4.2 / Ø5.0 (1.2 / 1.45 mm).  F0 (L1) keeps the old part.
+NSV_BC_END_D = NSV_F1 ? 5.8 : 4.2;
+NSV_BC_HUB_D = NSV_F1 ? 6.1 : 5.0;
+NSV_BC_ARM_D = NSV_F1 ? 5.8 : 4.0;   // swept arm envelope (was 4.0 both)
+// F1-B bellcrank as the printed part (S5 2026-12-06): a 3.0 mm plate in the U-V (arm) plane on the
+// radial pivot pin, from the pivot face outward (W = U x V = radial), output arm at angle ph.  The
+// isotropic sphere sweep used before reached 2.9 mm radially inward with the Ø5.8 ends and thinned
+// the pocket-to-cartridge-bore floor to 0.93 mm.  d_add grows it on every side.
+module nsv_f1_bellcrank_at(ph, d_add = 0) {
+    w = cross(NF1_U, NF1_V);
+    multmatrix([[NF1_U[0], NF1_V[0], w[0], NF1_C[0]], [NF1_U[1], NF1_V[1], w[1], NF1_C[1]],
+                [NF1_U[2], NF1_V[2], w[2], NF1_C[2]], [0, 0, 0, 1]])
+        rotate([0, 0, ph]) translate([0, 0, -d_add / 2]) hull() {
+            cylinder(d = NSV_BC_HUB_D + d_add, h = 3.0 + d_add, $fn = 24);
+            rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, 0])
+                cylinder(d = NSV_BC_END_D + d_add, h = 3.0 + d_add, $fn = 20);
+            translate([NV_L_OUT, 0, 0]) cylinder(d = NSV_BC_END_D + d_add, h = 3.0 + d_add, $fn = 20);
+        }
+}
+// Push rod (2026-12-07).  L1 keeps one Ø3.2 capsule.  F1 models the parts: the Ø4.6 output ball link
+// at the bellcrank arm (r 2.3, as nozzle64_f1_drive.py), a Ø2.0 rod body, and the last 1.8 mm into
+// the ring-ear ball cup as before (Ø3.2).  The Ø3.2 capsule over-cut the aft pocket floor.
+module nsv_f1_or_l1_rod(tip, b, d_add) {
+    if (!NSV_F1) nsv_seg(tip, b, 3.2 + d_add);
+    else let(u = (b - tip) / norm(b - tip)) {
+        translate(tip) sphere(d = 4.6 + d_add, $fn = 20);
+        nsv_seg(tip, b - 1.8 * u, 2.0 + d_add);
+        nsv_seg(b - 1.8 * u, b, 3.2 + d_add);
+    }
+}
 // Everything that moves, swept over the stroke (for cuts) or at fraction f.
 module nsv_moving(f, d_add = 0) {
     th = nsv_th(f); ph = nsv_phi(f); ps = nsv_psi(f);
     nsv_seg(NV_SHAFT, nsv_horn(th), 3.0 + d_add);                        // horn
     nsv_seg(nsv_horn(th), nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), 3.2 + d_add); // link + ball links
-    nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, 4.0 + d_add);  // bellcrank in-arm
-    nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), 4.0 + d_add);                  // bellcrank out-arm
-    nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);           // rod + ball link
+    if (NSV_F1) nsv_f1_bellcrank_at(ph, d_add);                               // bellcrank plate
+    else {
+        nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, NSV_BC_ARM_D + d_add);  // bellcrank in-arm
+        nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), NSV_BC_ARM_D + d_add);                  // bellcrank out-arm
+    }
+    nsv_f1_or_l1_rod(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), d_add);       // rod + ball link
 }
 // Aft part of the mechanism only (bellcrank output arm + rod): the part that
 // leaves the canonical spine; it alone shapes the fairing.
@@ -129,13 +165,56 @@ module nsv_moving_aft(f, d_add = 0) {
     nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);
 }
 module nsv_sweep_aft(d_add) { for (k = [0 : 6]) hull() { nsv_moving_aft(k / 7, d_add); nsv_moving_aft((k + 1) / 7, d_add); } }
-module nsv_sweep(d_add) { for (k = [0 : 6]) hull() { nsv_moving(k / 7, d_add); nsv_moving((k + 1) / 7, d_add); } }
+module nsv_sweep_hull(d_add) { for (k = [0 : 6]) hull() { nsv_moving(k / 7, d_add); nsv_moving((k + 1) / 7, d_add); } }
+// F1 (2026-12-07): the whole-mechanism hull is kept as service space only outboard of
+// NSV_F1_FLOOR_R; inboard of it the cut follows each part (nsv_sweep_tight), so the pocket floor
+// keeps 2.0 mm over the r 34.7 stage-2 cartridge bore.  L1 unchanged.
+NSV_F1_FLOOR_R = 34.7 + 2.0;
+module nsv_sweep(d_add) {
+    if (!NSV_F1) nsv_sweep_hull(d_add);
+    else union() {
+        nsv_sweep_tight(d_add);
+        intersection() {
+            nsv_sweep_hull(d_add);
+            difference() { cylinder(r = 80, h = 400, $fn = 96);
+                           translate([0, 0, -1]) cylinder(r = NSV_F1_FLOOR_R, h = 402, $fn = 180); }
+        }
+    }
+}
+// Tight sweep (2026-12-06, Brief L): each moving part hulled on its own between 28 stroke steps.
+// nsv_sweep() hulls the whole mechanism per step -- a large convex block that is right for the
+// pocket cut but trims the lug pedestals far from any part (it left the aft nut slot with no end
+// wall).  The pedestals use this one.  d_add pads every segment; callers pass the running clearance
+// (2 x NSV_CLR) plus 1.4 so the ball links (r 2.3 in tools/nozzle64_f1_drive.py, d 3.2 here) are
+// covered.
+module nsv_moving_part(f, i, d_add = 0) {
+    th = nsv_th(f); ph = nsv_phi(f); ps = nsv_psi(f);
+    if (i == 0) nsv_seg(NV_SHAFT, nsv_horn(th), 3.0 + d_add);
+    if (i == 1) nsv_seg(nsv_horn(th), nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), 3.2 + d_add);
+    if (i == 2) { if (NSV_F1) nsv_f1_bellcrank_at(ph, d_add);    // the printed plate (F1)
+                  else nsv_seg(nsv_arm(ph + NV_ARM_OFFSET, NV_L_IN), NV_C, 4.0 + d_add); }
+    if (i == 3 && !NSV_F1) nsv_seg(NV_C, nsv_arm(ph, NV_L_OUT), 4.0 + d_add);
+    // F1 rod as three parts, each hulled on its own (one hull of all three made a Ø4.6 cone)
+    if (i == 4) { if (!NSV_F1) nsv_seg(nsv_arm(ph, NV_L_OUT), nsv_ball(ps), 3.2 + d_add);
+                  else translate(nsv_arm(ph, NV_L_OUT)) sphere(d = 4.6 + d_add, $fn = 20); }
+    if (i == 5 && NSV_F1) let(t = nsv_arm(ph, NV_L_OUT), b = nsv_ball(ps), u = (b - t) / norm(b - t))
+        nsv_seg(t, b - 1.8 * u, 2.0 + d_add);
+    if (i == 6 && NSV_F1) let(t = nsv_arm(ph, NV_L_OUT), b = nsv_ball(ps), u = (b - t) / norm(b - t))
+        nsv_seg(b - 1.8 * u, b, 3.2 + d_add);
+}
+module nsv_sweep_tight(d_add) {
+    for (i = [0 : 6], k = [0 : 27])
+        hull() { nsv_moving_part(k / 28, i, d_add); nsv_moving_part((k + 1) / 28, i, d_add); }
+}
 
 module nsv_shell() { scale([P64_K, P64_K, P64_A]) translate([-155.02, 190.79, 0]) import(NSV_SHELL, convexity = 6); }
 // Outer mould line over the drive: the canonical shell plus the RESIZED
 // canonical dorsal shroud (owner rule 2026-10-04: height grows only as a
 // uniform resize of the canonical shroud; tools/dorsal_shroud_resize_64.py).
-module nsv_outer() { union() { nsv_shell(); dorsal_shroud_64(); } }
+// F1 (S5, 2026-12-06): `dorsal_shroud_resize_64.py --f1` finds K_H 1.000 -- the canonical skin
+// already covers the F1-B drive by CLR + SKIN (least margin 2.32 mm) -- so the regenerated F1
+// shroud is the canonical one and no resized shroud is added.
+module nsv_outer() { union() { nsv_shell(); if (!NSV_F1) dorsal_shroud_64(); } }
 module nsv_wedge(a0, a1, z0, z1, r1 = 80) {
     translate([0, 0, z0]) linear_extrude(z1 - z0)
         polygon(concat([[0, 0]], [for (a = [a0 : 2 : a1]) r1 * [cos(a), sin(a)]], [r1 * [cos(a1), sin(a1)]]));
@@ -146,10 +225,46 @@ module offset_skin_inner() {
     k = 1 - NSV_COVER_T / 48.0;
     scale([k, k, 1]) nsv_outer();
 }
+// Skin band from d0 to d1 below the outer mould line (same radial-scale approximation).
+module nsv_skin_band(d0, d1) {
+    difference() { scale([1 - d0 / 48.0, 1 - d0 / 48.0, 1]) nsv_outer();
+                   scale([1 - d1 / 48.0, 1 - d1 / 48.0, 1]) nsv_outer(); }
+}
+
+// F1 cover retention (owner 2026-11-30): the forward edge is a TONGUE under a skin LIP, and every
+// cover screw is aft or on the sides.  The lip is kept INSIDE the opening's footprint (the skin
+// over the first NSV_LIP_L of the opening stays), so nothing moves toward ESC A's logic bay and the
+// forward web is unchanged (Brief K K1).  Under the lip the forward rim is solid pod (the servo
+// body starts NSV_SHAFT_STUB-derived ~4.6 mm aft of the opening edge; only the lug plate is
+// nearer, and its slot is notched through the lip and covered by a tab of the cover).
+NSV_LIP_L  = 2.5;   // [mm] tongue engagement under the lip, axial (ESTIMATE: sized to the forward
+                    //      solid rim, 4.0 mm from the opening edge to the servo pocket)
+NSV_LIP_T  = 2.0;   // [mm] lip thickness over the tongue (AGENTS.md sec. 7 default wall)
+NSV_TG_T   = 1.6;   // [mm] tongue thickness = cover skin NSV_COVER_T
+NSV_TG_BR  = 4.0;   // [mm] bridge, axial, from the cover skin down to the tongue (aft of the lip;
+                    //      trimmed clear of the servo pocket, nsv_servo_body(NSV_CLR))
+NSV_TG_E   = 1.5;   // [deg] tongue set in from each side of the opening, so the lip has ends
+NSV_TG_CLR = NSV_CLR;   // slot = tongue + 2 x SLS 0.3 (NSV_CLR), split top and bottom
+NSV_TG_BW  = 8.0;   // [deg] bridges only at the tongue's two ends: a full-width bridge well cut
+                    //      off a 43 mm3 ledge strip (az 273-281) that hangs from the forward rim (J2).
+                    //      5 -> 8 (owner 2026-12-06): checked clean at 8 and 11 on J1a (cover one
+                    //      body, zero cover/pod overlap, no new loose bodies); 11 nears the ledge zone.
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
 // Third screw re-sited 289.5/155 -> 251/156 (2026-11-29), then to 253/156 with the az 251.5 edge: the old site was half in the bellcrank
 // well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
-NSV_F1_COVER_SCREWS = [[253.5, 118.0], [289.5, 118.0], [253.0, 156.0]];   // moved in with the edge
+// 2026-12-05: the two forward screws (Z 118) are removed -- the owner's tongue decision (2026-11-30)
+// puts no screw forward, and they now land in the lip (code review P1-1).  The aft one stays until
+// the boss sites are decided (WBS NAC-64-SERVO-COVER; tools/servo_cover_bosses.py found none in the
+// opening as drawn).
+// 2026-12-06 (owner, Brief L cover option A): the opening's upper edge moves az 292 -> 306 and two
+// floor-anchored M2 bosses at az 300 carry the cover screws (tools/servo_cover_bosses.py: the zone
+// az 297-306 / Z 117-148 clears the drive keep-out on J1a).  The forward boss also anchors the
+// stainless spring tab that holds the forward CM07 lug down.  The aft-lower screw (253 / 156, a
+// sealed void) is dropped.
+NSV_F1_COVER_SCREWS = [[300.0, 127.5], [300.0, 146.0]];  // Z 124 -> 127.5: clear of the tongue's end bridge
+NSV_F1_BOSS_D = 3.2 + 2 * 2.0;        // M2 heat-set insert Ø3.2 + 2.0 mm wall (AGENTS.md sec. 7)
+NSV_F1_BOSS_R0 = 35.5;                 // boss root, anchored in the pocket floor (tool R_ANCHOR)
+NSV_F1_INSERT_L = 4.3;                 // insert bore depth below the cover's inner face
 NSV_COVER_SCREWS = NSV_F1 ? NSV_F1_COVER_SCREWS
                  : [[252.5, 127.0 + NSV_DZ], [289.5, 127.0 + NSV_DZ], [287.0, 184.0 + NSV_DZ]];   // [az, z] on solid ledge
 module nsv_cover_screw_axes(d, h0, h1) {
@@ -164,7 +279,40 @@ module nsv_cover_screw_axes(d, h0, h1) {
 // insert (Ø3.2 x 4, repo convention for M2) is bored into it along the screw axis.
 // Lug holes: dia 1.6 pilot x 4 for a thread-forming M2 (a dia 3.2 heat-set insert breaks 0.2 mm into
 // the case pocket; Brief J 2026-11-29).  Same as tools/nozzle64_f1_drive.py PILOT_D / PILOT_L.
-NSV_M2_INSERT = [1.6, 4.0];
+NSV_M2_INSERT = [1.6, 4.0];   // [dia, depth]; Brief L option L2 renders the Ø3.2 x 4 insert bore
+// Case-end clearance in the lug pedestals only (Brief L, 2026-12-06).  The pilot wall to the case
+// pocket is 2.0 (lug hole past the case end, REF-ACT-006) - NSV_LUG_END_CLR - hole radius.
+// NSV_CLR keeps today's pocket (L0); 0 lets the case end bear on the pedestal (L1, L2).
+NSV_LUG_END_CLR = NSV_CLR;
+// Pilot shift away from the case end (Brief L option L3, 2026-12-06): an M1.6 screw in the CM07's
+// Ø2 lug hole has 0.2 mm of radial slack, so the pilot may sit up to that far outboard of the lug
+// hole centre.  0 = on the lug hole centre (today).
+NSV_LUG_PILOT_SHIFT = 0;
+// Brief L option 1 (owner 2026-12-06: "Option 1 for brief L.  A rectangular nut, such as those found
+// in server racks, (but smaller) would work."): "nut" = an M2 steel rectangular nut in a slot under
+// the AFT lug seat, M2 screw from above through a clearance hole (no thread in the PA); the forward
+// lug has no screw.  "pilot" = the thread-forming pilots (L0-L3).
+NSV_LUG_RETENTION = "nut";
+NSV_NUT = [3.8, 1.9, 1.9, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
+                                 // from the hole centre.  Owner 2026-12-06: "Don't overcomplicate the
+                                 // nut.  A simple steel shim with a tapped 6-32 or m2 threaded hole".
+                                 // A 3.8 x 3.8 x 1.2 steel plate, hole centred (mark by the diagonals).
+                                 // Owner 2026-12-06: SAE, hex socket cap -> #1-72 UNF SHCS, 3/16 in
+                                 // long; plate drilled #53 (0.0595 in) and tapped #1-72 (~3.4 threads
+                                 // in 1.2 mm).  Head 0.118 x 0.073 in, 1/16 in hex drive: Fastenere
+                                 // 842176101361 drawing (airframe/datasheets/).  Tap drill No. 53
+                                 // (0.0595 in): American Fastener Technologies tap & drill chart.
+                                 // 6-32 / 2-56 do not pass the dia 2.0 lug hole.  The case-side face stops 0.1 mm
+                                 // short of the case end.  Flats cannot turn; the sleeve carries the
+                                 // clamp, so bearing area no longer governs creep.
+// Compression sleeve (owner 2026-12-06): steel/brass tube through the PA ceiling from the lug
+// underside to the nut, so the clamp runs lug - sleeve - nut, steel to steel, and the PA carries no
+// preload (no creep).  [OD, ID]; length = NSV_CLR + NSV_NUT_CEIL.  ESTIMATE, source a part.
+NSV_NUT_SLEEVE = [2.8, 2.1];
+NSV_NUT_CEIL = 1.5;              // PA between the pedestal top and the nut (MATSPEC 1.5 floor)
+NSV_NUT_SLOT_CLR = 0.3;          // per face: hand-cut plate in a slot printed to +/-0.4 (Stratasys Direct)
+NSV_NUT_HOLE = 2.2;              // M2 clearance
+NSV_NUT_PED_EXT = 1.6;           // aft pedestal grown outboard so the slot's end wall is >= 1.5
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
 function nsv_lug_y1() = -(1.5 + NV_SERVO[2]) + NF1_SERVO_LUGS[2];      // lug top (toward the shaft face)
@@ -189,21 +337,46 @@ module nsv_lug_bosses() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
     y_base = -(1.5 + NV_SERVO[2]);
     y0 = nsv_lug_y1() - NF1_SERVO_LUGS[1];
-    nsv_frame() for (i = [0, 1]) if (NSV_PEDESTALS[i] == 1)
+    nsv_frame() for (i = [0, 1]) if (NSV_PEDESTALS[i] == 1) {
+        s = i == 0 ? -1 : 1;
+        ext = (NSV_LUG_RETENTION == "nut" && i == 1) ? NSV_NUT_PED_EXT : 0;   // aft, outboard only
         translate([NF1_FLOOR - 0.5, min(y_base, y0 - NSV_M2_INSERT[1] - 2.0),
-                   nsv_body_zc() + (i == 0 ? -1 : 1) * 24.5 / 2 - NSV_BOSS_D / 2])
+                   nsv_body_zc() + s * 24.5 / 2 - NSV_BOSS_D / 2 + (s < 0 ? -ext : 0)])
             cube([r0 + NV_SERVO[1] / 2 - NF1_FLOOR + 0.5,
-                  y0 - min(y_base, y0 - NSV_M2_INSERT[1] - 2.0), NSV_BOSS_D]);
+                  y0 - min(y_base, y0 - NSV_M2_INSERT[1] - 2.0), NSV_BOSS_D + ext]);
+    }
 }
 module nsv_lug_inserts() {
     r0 = norm([NV_SHAFT[0], NV_SHAFT[1]]);
-    nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
-        translate([r0, nsv_lug_y1() - NF1_SERVO_LUGS[1] + 0.01, nsv_body_zc() + dz])
+    y0 = nsv_lug_y1() - NF1_SERVO_LUGS[1];               // lug underside
+    if (NSV_LUG_RETENTION == "nut") nsv_frame() {
+        // Brief L option 1 (owner 2026-12-06): aft lug only.  The forward lug has no tool access
+        // (0.6 mm of pod over its top) and is held in its slot by the forward hold-down.
+        zh = nsv_body_zc() + 24.5 / 2;
+        ys = y0 - NSV_CLR - NSV_NUT_CEIL;                 // slot top (nut bears up on the ceiling)
+        // M2 clearance hole: lug underside through the ceiling, the nut slot and 2 mm below it
+        translate([r0, y0 + 0.01, zh]) rotate([90, 0, 0])
+            cylinder(d = NSV_NUT_HOLE, h = NSV_CLR + NSV_NUT_CEIL + NSV_NUT[3] + 2.0, $fn = 20);
+        // compression sleeve bore through the ceiling (lug underside to the nut slot)
+        translate([r0, y0 + 0.01, zh]) rotate([90, 0, 0])
+            cylinder(d = NSV_NUT_SLEEVE[0] + 0.1, h = NSV_CLR + NSV_NUT_CEIL + 0.07, $fn = 24);  // slip fit; +0.1 also stops the bore kissing the pocket face (r 1.4 = hole to face)
+        // nut slot: open on the case side (the nut slides in from the empty pocket), closed
+        // outboard, above and below
+        translate([r0 - NSV_NUT[0] / 2 - NSV_NUT_SLOT_CLR,
+                   ys - NSV_NUT[3] - 2 * NSV_NUT_SLOT_CLR,
+                   zh - NSV_NUT[1] - NSV_CLR - 0.5])
+            cube([NSV_NUT[0] + 2 * NSV_NUT_SLOT_CLR, NSV_NUT[3] + 2 * NSV_NUT_SLOT_CLR,
+                  NSV_NUT[1] + NSV_NUT[2] + NSV_NUT_SLOT_CLR + NSV_CLR + 0.5]);
+    } else nsv_frame() for (dz = [-24.5 / 2, 24.5 / 2])
+        translate([r0, y0 + 0.01, nsv_body_zc() + dz + sign(dz) * NSV_LUG_PILOT_SHIFT])
             rotate([90, 0, 0]) cylinder(d = NSV_M2_INSERT[0], h = NSV_M2_INSERT[1], $fn = 16);
 }
 
-module nsv_pod_cuts() {
-    mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) {
+// The drive's own cut set (servo pocket, sweeps, service wells, pivot bore, lug envelope and pilots),
+// without the cover opening or the cover-screw bores; drive frame (no mirror).  Split out of
+// nsv_pod_cuts() 2026-12-05 so the cover bosses and tools/servo_cover_bosses.py can be measured
+// against the drive alone; nsv_pod_cuts() renders identical.
+module nsv_drive_cuts() {
         nsv_servo_body(NSV_CLR);
         nsv_sweep(2 * NSV_CLR);
         // service wells: open the servo pocket and the bellcrank area up to
@@ -215,20 +388,66 @@ module nsv_pod_cuts() {
                          cube([4, NV_SERVO[2] + 2 * NSV_CLR, NV_SERVO[0] + 2 * NSV_CLR]); }
         translate(NV_C) rotate([0, 0, NV_C_AZ]) rotate([0, 90, 0])
             // sized from the LONGER arm: L1 had out 14.0 / in 4.5, F1-B has out 9.8 / in 10.8 (2026-11-29)
-            translate([0, 0, -1.5]) cylinder(r = max(NV_L_OUT, NV_L_IN) + 2.5, h = 12, $fn = 48);
+            translate([0, 0, -1.5]) cylinder(r = max(NV_L_OUT, NV_L_IN) + NSV_BC_END_D / 2 + 0.4, h = 12, $fn = 48);
         // pivot pin bore (radial), Ø2 press into the floor boss
         translate(NV_C) rotate([0, 0, NV_C_AZ]) translate([-6.0, 0, 0])
             rotate([0, 90, 0]) cylinder(d = 2.0, h = 6.0, $fn = 16);
-        // cover opening: skin outside (skin - cover) over the spine wedge
-        intersection() { nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], NSV_SPINE_Z[0], NSV_SPINE_Z[1]);
-                         difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
-        // M2 x 3 heat-set inserts for the captive cover screws (into the ledge)
-        nsv_cover_screw_axes(3.2, 38.6, 44.0);
         if (NSV_F1) {
             // lug envelope, opened radially out to the cover so the servo drops in from above
             hull() { nsv_lug_envelope(NSV_CLR); nsv_lug_envelope(NSV_CLR, 8); }
             nsv_lug_inserts();
         }
+}
+
+// Echo the cover opening span for the tools (tools/servo_cover_bosses.py); a 'use'd file's
+// variables are not visible to its caller, its modules are.
+module nsv_echo_span() { echo(SPAN_Z = NSV_SPINE_Z, SPAN_AZ = NSV_SPINE_AZ); }
+
+// The lug slot through the skin, widened by NSV_CLR: under F1 the lip is notched here and the cover
+// carries a tab over it (the slot itself is nsv_drive_cuts()' lug envelope hull).
+module nsv_lug_tab(clr) { hull() { nsv_lug_envelope(clr); nsv_lug_envelope(clr, 20); } }
+// F1 opening, drive frame: the skin band over the spine wedge, aft of the lip; the lug tab; and the
+// tongue slot under the lip plus the bridge well behind it.
+module nsv_f1_opening() {
+    z0 = NSV_SPINE_Z[0]; zl = z0 + NSV_LIP_L;
+    a0 = NSV_SPINE_AZ[0] + NSV_TG_E; a1 = NSV_SPINE_AZ[1] - NSV_TG_E;
+    d_slot = NSV_LIP_T + NSV_TG_T + NSV_TG_CLR;
+    intersection() { nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], zl, NSV_SPINE_Z[1]);
+                     difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+    intersection() { nsv_lug_tab(2 * NSV_CLR);
+                     nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], z0, zl + 0.01);
+                     difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+    intersection() { nsv_wedge(a0, a1, z0, zl + NSV_TG_BR); nsv_skin_band(NSV_LIP_T, d_slot); }
+    for (w = [[a0, a0 + NSV_TG_BW], [a1 - NSV_TG_BW, a1]])
+        intersection() { nsv_wedge(w[0], w[1], zl, zl + NSV_TG_BR);
+                         nsv_skin_band(NSV_COVER_T - 0.01, d_slot); }
+}
+
+// F1 cover bosses (Brief L cover option A, owner 2026-12-06): a Ø7.2 column from the pocket floor up
+// to the cover's inner face, the M2 heat-set insert bored in its top.
+module nsv_f1_cover_bosses() {
+    intersection() {
+        nsv_cover_screw_axes(NSV_F1_BOSS_D, NSV_F1_BOSS_R0, 60);
+        nsv_skin_band(NSV_COVER_T, 20);
+    }
+}
+module nsv_f1_cover_inserts() {
+    intersection() {
+        nsv_cover_screw_axes(3.2, NSV_F1_BOSS_R0, 60);
+        nsv_skin_band(NSV_COVER_T - 0.01, NSV_COVER_T + NSV_F1_INSERT_L);
+    }
+}
+
+module nsv_pod_cuts() {
+    mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) {
+        nsv_drive_cuts();
+        // cover opening: skin outside (skin - cover) over the spine wedge
+        if (NSV_F1) nsv_f1_opening();
+        else intersection() { nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], NSV_SPINE_Z[0], NSV_SPINE_Z[1]);
+                              difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+        // M2 x 3 heat-set inserts for the captive cover screws (into the ledge); F1: in the bosses,
+        // cut in nsv_pod_adds() because the bosses are added after the pod cuts
+        if (!NSV_F1) nsv_cover_screw_axes(3.2, 38.6, 44.0);
     }
 }
 
@@ -237,10 +456,9 @@ module nsv_pod_cuts() {
 // under it), the sleeve bore, the nozzle's retention-boss clearances and the
 // two captive M3 screw counterbores removed.
 module nsv_pod_adds() {
-    // F1 (2026-11-29): the shroud is generated round the L1 drive and is added AFTER the pod cuts,
-    // so it refilled 2,818 mm3 of the F1 servo pocket (89 % of the CM07 body + lugs).  Under F1
-    // the whole drive cut set comes out of it too.  F0 is unchanged.
-    difference() {
+    // F0 only: the resized shroud.  Under F1 the canonical skin covers the F1-B drive (K_H 1.000,
+    // 2026-12-06), so no shroud is added; this also ends the 2026-11-29 pocket-refill bug.
+    if (!NSV_F1) {
     mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         dorsal_shroud_64();
         translate([0, 0, P64_Z_NOZ]) cylinder(r = 42.9, h = 30, $fn = 180);
@@ -252,12 +470,18 @@ module nsv_pod_adds() {
             rotate([0, 90, 0]) { cylinder(d = 3.4, h = 12, $fn = 16);
                                  translate([0, 0, 3.6]) cylinder(d = 5.8, h = 10, $fn = 20); }
     }
-    if (NSV_F1) nsv_pod_cuts();
+    }
+    if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
+        nsv_f1_cover_bosses();
+        nsv_sweep(2 * NSV_CLR);
+        nsv_servo_body(NSV_CLR);
+        hull() { nsv_lug_envelope(NSV_CLR); nsv_lug_envelope(NSV_CLR, 8); }
+        nsv_f1_cover_inserts();
     }
     if (NSV_F1) mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
         nsv_lug_bosses();
-        nsv_sweep(2 * NSV_CLR);
-        nsv_servo_body(NSV_CLR);
+        nsv_sweep_tight(2 * NSV_CLR + 1.45);   // 1.45, not 1.4: 1.4 left a touching edge
+        nsv_servo_body(NSV_CLR, NSV_LUG_END_CLR);
         nsv_lug_envelope(NSV_CLR);
         nsv_lug_inserts();
     }
@@ -267,12 +491,41 @@ module nsv_pod_adds() {
 // with captive-screw clearance holes.
 module nsv_cover() {
     mirror([nsv_side() < 0 ? 1 : 0, 0, 0]) difference() {
-        intersection() { nsv_outer();
+        if (NSV_F1) nsv_f1_cover_body();
+        else intersection() { nsv_outer();
                          nsv_wedge(NSV_SPINE_AZ[0] + 0.3, NSV_SPINE_AZ[1] - 0.3,
                                    NSV_SPINE_Z[0] + 0.3, NSV_SPINE_Z[1] - 0.3);
                          difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
         nsv_sweep(2 * NSV_CLR);
         nsv_cover_screw_axes(2.4, 38.0, 60.0);
+    }
+}
+// F1 cover body, drive frame: the skin panel aft of the lip, a tab over the lug slot, and the
+// tongue (with its bridge) that slides under the lip.  Each piece is its pod cut less 0.3 mm
+// (the SLS tolerance) on the fitting faces; the tongue rides NSV_TG_CLR / 2 off the lip.
+module nsv_f1_cover_body() {
+    z0 = NSV_SPINE_Z[0]; zl = z0 + NSV_LIP_L;
+    a0 = NSV_SPINE_AZ[0] + NSV_TG_E + 0.3; a1 = NSV_SPINE_AZ[1] - NSV_TG_E - 0.3;
+    d_top = NSV_LIP_T + NSV_TG_CLR / 2;
+    intersection() { nsv_outer();
+                     nsv_wedge(NSV_SPINE_AZ[0] + 0.3, NSV_SPINE_AZ[1] - 0.3, zl + 0.3, NSV_SPINE_Z[1] - 0.3);
+                     difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+    intersection() { nsv_outer(); nsv_lug_tab(2 * NSV_CLR - 0.3);
+                     nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], z0 + 0.3, zl + 0.31);
+                     difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
+    difference() {
+        union() {
+            intersection() { nsv_wedge(a0, a1, z0 + NSV_TG_CLR, zl + NSV_TG_BR - 0.3);
+                             nsv_skin_band(d_top, d_top + NSV_TG_T); }
+            for (w = [[a0, a0 + NSV_TG_BW - 0.6], [a1 - NSV_TG_BW + 0.6, a1]])
+                intersection() { nsv_wedge(w[0], w[1], zl + 0.3, zl + NSV_TG_BR - 0.3);
+                                 nsv_skin_band(NSV_COVER_T - 0.01, d_top + NSV_TG_T); }
+        }
+        nsv_lug_tab(2 * NSV_CLR);
+        nsv_servo_body(NSV_CLR);
+        // clear of the cover bosses (+ NSV_TG_CLR) below the cover's own skin
+        intersection() { nsv_cover_screw_axes(NSV_F1_BOSS_D + 2 * NSV_TG_CLR, NSV_F1_BOSS_R0, 60);
+                         nsv_skin_band(NSV_COVER_T + 0.01, 20); }
     }
 }
 
@@ -295,13 +548,35 @@ module nsv_rod_slide_clearance_ring_frame(d = 4.0, z_noz = P64_Z_NOZ, travel = 1
                      translate([0, 0, -travel]) nsv_seg(tip, b - 1.8 * u, d); }
 }
 
+// F1-B versions of the two ring-frame cuts, read straight from NF1_* (S5, 2026-12-06).  A file
+// that `use`s this one (the iris) cannot set P64_NOZ_LAYOUT here -- -D reaches only the main
+// file -- so the iris selects these by its own layout switch.
+function nsv_f1_arm(phi, L) = NF1_C + L * (cos(phi) * NF1_U + sin(phi) * NF1_V);
+function nsv_f1_ball(psi) = [NF1_B_R * cos(psi), NF1_B_R * sin(psi), NF1_B_Z];
+function nsv_f1_psi(f) = NF1_PSI_CLOSED + f * (NF1_PSI_OPEN - NF1_PSI_CLOSED);
+module nsv_f1_rod_clearance_ring_frame(d = 4.0) {
+    for (k = [0 : 7]) let(f = k / 7, ps = nsv_f1_psi(f),
+                          tip = nsv_f1_arm(lookup(f, NF1_PHI_TAB), NF1_L_OUT),
+                          b = nsv_f1_ball(ps), u = (b - tip) / norm(b - tip))
+        rotate([0, 0, -(ps - NF1_PSI_CLOSED)]) translate([0, 0, -NF1_Z0N])
+            nsv_seg(tip, b - 1.8 * u, d);
+}
+module nsv_f1_rod_slide_clearance_ring_frame(d = 4.0, travel = 14) {
+    let(tip = nsv_f1_arm(lookup(1, NF1_PHI_TAB), NF1_L_OUT), b = nsv_f1_ball(nsv_f1_psi(1)),
+        u = (b - tip) / norm(b - tip))
+        rotate([0, 0, -(nsv_f1_psi(1) - NF1_PSI_CLOSED)]) translate([0, 0, -NF1_Z0N])
+            hull() { nsv_seg(tip, b - 1.8 * u, d);
+                     translate([0, 0, -travel]) nsv_seg(tip, b - 1.8 * u, d); }
+}
+
 // Printed bellcrank (CF-PETG), in its own frame: pivot at the origin, axis z.
 module nsv_bellcrank() {
     difference() {
         hull() {
-            cylinder(d = 5.0, h = 3.0, $fn = 32);
-            rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, 0]) cylinder(d = 4.2, h = 3.0, $fn = 24);
-            translate([NV_L_OUT, 0, 0]) cylinder(d = 4.2, h = 3.0, $fn = 24);
+            cylinder(d = NSV_BC_HUB_D, h = 3.0, $fn = 32);
+            rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, 0])
+                cylinder(d = NSV_BC_END_D, h = 3.0, $fn = 24);
+            translate([NV_L_OUT, 0, 0]) cylinder(d = NSV_BC_END_D, h = 3.0, $fn = 24);
         }
         translate([0, 0, -1]) cylinder(d = 2.1, h = 5, $fn = 16);                       // pin
         rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, -1]) cylinder(d = 1.8, h = 5, $fn = 12); // M2 tap

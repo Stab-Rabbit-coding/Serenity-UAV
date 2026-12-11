@@ -30,7 +30,7 @@ P64_A          = 1.13 * P64_SCALE;      // [-] axial shell scale   = 1.1978
 // pieces (pod aft trim, F1-B pocket and drive, cam, iris flaps), so the layout is a switch; it
 // stays "F0" (as built) until every piece is in, then flips once.  Render F1 with
 // -D 'P64_NOZ_LAYOUT="F1"'.
-P64_NOZ_LAYOUT = "F0";                 // "F0" as built | "F1" hinge at the canonical root
+P64_NOZ_LAYOUT = "F1";                 // "F1" hinge at the canonical root (default since the S5 flip, 2026-12-06) | "F0" as built before
 P64_Z_NOZ_F0   = 166.25 * P64_A;        // [mm] F0 nozzle-ring pocket station = 199.13
 P64_Z_NOZ_F1   = 160.25;                // [mm] F1 housing face (hinge 175.25 - 15; Brief F)
 P64_Z_NOZ      = P64_NOZ_LAYOUT == "F1" ? P64_Z_NOZ_F1 : P64_Z_NOZ_F0;  // [mm] nozzle station
@@ -45,4 +45,6 @@ P64_JOINT_SHIFT = 23.0;                 // [mm] 0.91 in; the 18 mm first propose
 // tools/nacelle_mass_cg_64.py, re-iterated to a fixed point whenever the pod changes.  Single source
 // (2026-11-21, S3 NAC-64-GEOM-05): the pod, the trunnion context, the bake and every gate read it
 // here; it was re-typed as 109.7 in six places before.  109.7 (Rev T6, x1.00 pod) -> see the value.
-PIVOT_Z_64      = 118.2;                // [mm] 4.65 in; re-converged 2026-11-22 after the hollow-cavity fix (NAC-64-HOLLOW-SKIN); was 118.9 (S3 2026-11-21)
+PIVOT_Z_64_F0   = 118.2;                // [mm] 4.65 in; re-converged 2026-11-22 after the hollow-cavity fix (NAC-64-HOLLOW-SKIN); was 118.9 (S3 2026-11-21)
+PIVOT_Z_64_F1   = 106.3;                // [mm] F1 (S5 2026-12-06): tools/nacelle_mass_cg_64.py fixed point on the F1 pod
+PIVOT_Z_64      = P64_NOZ_LAYOUT == "F1" ? PIVOT_Z_64_F1 : PIVOT_Z_64_F0;   // [mm] tilt pivot station

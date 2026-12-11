@@ -2082,7 +2082,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     gear reaction. The LG-11 coupon is **demoted here** from a gate to a
     packaging convenience (flange FOS 29.2 / 87.6 / 274.6 at 5 / 15 / 47 MPa).
     Full spec: `docs/WING_ATTACH_INTERFACE.md` §3, WA-R1/R1b/R2..R6.
-- [ ] **SPAR-20-8 (U8)** — Re-datum the nozzle drive onto the fixed trunnion
+- [x] **SPAR-20-8 (U8)** — CLOSED 2026-12-06 as SUPERSEDED: the F1-B servo nozzle drive (pod-mounted KST CM07 + bellcrank, NAC-64-SERVO-F1B) has no spar crank and no trunnion-datum drive; the S6 2026-11-28 triage marked this stale. Original: Re-datum the nozzle drive onto the fixed trunnion
     (a fixed datum is better than the retired rotating one); delete the spar
     crank; re-verify full iris travel.
 - [ ] **SPAR-20-9 (U9)** — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but
@@ -2313,7 +2313,35 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   end margins 1.80 / 2.24, 6 V stall worst 1.68. Mid-stroke continuous margin
                   stays 0.42 (unchanged; holds to ring 1.2 deg). Still open: lug envelope and
                   the two screw bosses in the pocket (SCAD pocket work).
-            - [ ] F1 build behind a switch (2026-11-29): `nacelle_64_scale.scad` P64_NOZ_LAYOUT
+            - [x] **S5 FLIP DONE 2026-12-06: F1 is the default** (`nacelle_64_scale.scad`, the iris and
+                  the Makefile `NOZ_LAYOUT ?= F1`; `make NOZ_LAYOUT=F0` rebuilds the old layout). Every
+                  64 mm nacelle part was re-rendered and hull-baked (`make -B stls`, manifold backend,
+                  --hardwarnings: all NoError; bake re-read error <= 1.53e-05 mm).
+                  - **Pivot converged:** PIVOT_Z_64_F1 4.19 in (106.3 mm), residual -0.01 mm
+                    (`nacelle_mass_cg_64.py` fixed point: 106.7 -> 106.3). F0 keeps 118.2. Rotating
+                    assembly 2.16 lbm (980.5 g). Hover arm 114.9 mm; 3.0 in gear clearance +1.26 in
+                    (+32.0 mm).
+                  - **Gates:** `nacelle64_assembly_check.py --stage all` on both renders passes. Port
+                    was checked X-mirrored into the tool's +1 frame and matches stbd. Results: pinion
+                    pocket 0; S2 `--stage wires` OK (bend R 16.5 / 22.0 mm, wire to duct
+                    3.42 / 2.24 mm, no overlaps); disconnect bay 91 % solid, mouth clear.
+                    `check_nacelle_deps --strict-parts` PASS; `check_datum_drift` PASS;
+                    `check_bom_mesh_sync` PASS after `--write` (pod 462.7 -> 328.8 g, cartridge
+                    65.1 -> 41.8 g, flaps 3.2/3.5 -> 4.1/4.4 g, ESC cover 7.4 -> 6.4 g);
+                    `auw_ledger --check` PASS: hover_twin_2200 AUW 14.64 lbm (6,642 g), T/W 1.43
+                    (was 15.28 lbm / 1.37). Brief J webs pass on both sides (>= 2.6 mm).
+                  - **Carried, identical on F0:** static pod x trunnion 28 mm3 and pod x cartridge
+                    7 mm3; trunnion x pinion 3-26 mm3 over the sweep.
+                  - **Tool version:** this OpenSCAD snapshot writes 66 zero-area faces on the throat's
+                    Z 0 face (F0 too). The throat is a valid manifold after a vertex merge (manifold3d
+                    NoError, genus 1, 23,683.92 mm3), so trimesh's "not watertight" is the slivers only.
+                  - **Fixed in passing:** the assembly check read a non-existent
+                    `nacelle_nozzle_*_64mm_stbd.stl` (now `_stbd_print.stl`); PRINT-SPAR-COLLAR was
+                    classified in the AUW ledger (issue #318 gate).
+                  - **Pre-existing, not this change:**
+                    `test_tail_strike_requirement::test_gear_tool_regression_at_13_lbm` fails at HEAD
+                    too.
+            - [x] F1 build behind a switch (2026-11-29): `nacelle_64_scale.scad` P64_NOZ_LAYOUT
                   "F0" (default, as built) | "F1" (P64_Z_NOZ 199.13 -> 160.25). F0 renders
                   identical to before (volume, bounds, facets). Done under F1: pod aft trim
                   (`f1_pod_aft_trim()`, everything aft of the housing face except the dorsal
@@ -2323,6 +2351,32 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   under F1 -- replace it with F1-B (pocket, lugs, 2 bosses, cover, screws);
                   regenerate the dorsal shroud; cam; iris flaps 46.6; tools reading
                   P64_Z_NOZ as the F0 baseline (nozzle64_hinge_root_brief) -> P64_Z_NOZ_F0.
+            - [x] Dorsal shroud regenerated for F1 (S5, 2026-12-06): `dorsal_shroud_resize_64.py --f1`
+                  sizes the canonical shroud over the F1-B envelope (3,314 points: arms, link, rod over
+                  the stroke, CM07 body + lugs) -> K_H 1.000, K_Z 1.00; least margin 0.091 in
+                  (2.32 mm) beyond CLR + SKIN at r 48.45, az 256.8, Z 141.9. So under F1 no resized
+                  shroud is added (`nsv_outer()` = canonical shell; `nsv_pod_adds()` F0-only shroud).
+                  F1 pod: watertight, 292,406 mm3 (-12,958 mm3, about 0.5 oz (14 g) PA CF); same residual
+                  0.76 mm3 void. Drive tool PASS (skin margin 3.75 mm, web margin +0.16 mm). F0
+                  unchanged.
+            - [x] P64_Z_NOZ_F0 (code review P2-2, 2026-12-06): `nozzle64_hinge_root_brief.py` and the
+                  L1 generator `nozzle_servo_linkage_64.py` read `P64_Z_NOZ_F0`, so `P64_NOZ_LAYOUT=F1`
+                  no longer shifts their F0 baseline.
+            - [x] Iris flaps 46.6 mm and F1 cam (S5, 2026-12-06): `nacelle_nozzle_iris_64mm.scad` reads
+                  P64_NOZ_LAYOUT (local default "F0", set by -D); F1 FLAP_LENGTH 46.6 (PHI 9.93 / -1.97,
+                  asserts pass). With the F0 2.0 mm follower band the tab grew to TAB_Z 9.45 and
+                  dug 115 mm3 into the unison ring face (`tools/nozzle64_iris_clash.py`); the F1 cam
+                  band is re-derived to 36.0 -> 37.5 mm (TAB_Z 7.06, F0 7.16) over the same 23.75 deg
+                  ring stroke: flap^ring 0 over the stroke, 0.27 mm3 at the open end (F0 1.05,
+                  pin at the slot end). The ring's rod-clearance cuts now follow the F1-B rod
+                  (`nsv_f1_rod_*_ring_frame`, NF1_*); a `use`d file cannot see -D. F0 ring, flap and
+                  throat unchanged (volume and bounds). Frictionless ear load unchanged (9.80 N,
+                  virtual work). ESTIMATE, bench item (KTD3 U8): the shallower spiral (lead about
+                  5.6 deg, F0 7.4) lowers the slot's friction efficiency from about 0.40 to 0.32 at
+                  mu 0.2 (ASSUMED), so friction torque rises about x1.25 -- REQUIRES the bench test.
+                  Carried, same as F0: the solid hinge knuckles overlap the throat
+                  (about 1,600-1,760 mm3, F0 1,620-1,815); at closed the master and seal shingles
+                  overlap 65 mm3 (F0 43). Both are modelling conventions to confirm before printing.
             - [ ] L1 -> F1-B swap in the servo SCAD (2026-11-29, in progress): F1-B is emitted by
                   `nozzle64_f1_drive.py --scad` (`nozzle_servo_f1b_params.scad`, NF1_*, with the
                   solved non-linear bellcrank/horn tables) and selected by P64_NOZ_LAYOUT (NV_*).
@@ -2368,6 +2422,76 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   through a 0.5 mm thermal pad (58.6-60.8 C for PA CF k 0.8-1.2; 65.6 C at k 0.45, just
                   over the 65 C rating; 74-85 C at k <= 0.25). Close by measuring PA CF through-plane k or a bench test at the hot-day
                   case; bay air (issue #23), ambient and servo heat are ESTIMATE / ASSUMED.
+            - [ ] **NAC-64-SERVO-COVER — F1 servo cover retention (owner decision 2026-11-30: forward
+                  tongue under a skin lip; every cover screw aft or on the sides, on floor-anchored
+                  bosses clear of the moving sweep).** Basis: the 2026-12-01 rim scan found no site on
+                  the cover rim with a full 2.0 mm wall round an M2 insert (J1a and J2).
+                  DONE 2026-12-05 (F1 only; F0 renders identical, surface deviation 0.0 mm):
+                  (1) TONGUE AND LIP. The lip is the skin kept over the first 2.5 mm of the opening
+                  (NSV_LIP_L), 2.0 mm thick (NSV_LIP_T, AGENTS.md sec. 7), over a 1.6 mm tongue in a
+                  slot 0.6 mm taller (2 x SLS 0.3); the tongue is set in 1.5 deg from each side so the
+                  lip has ends, and a bridge joins it to the cover panel aft of the lip. The lip lies
+                  INSIDE the opening's footprint, so the forward web to ESC A's logic-bay rebate is
+                  unchanged (Brief K K1). The lug slot runs through the lip; the cover carries a tab
+                  over it. Cover and pod overlap 0.0 mm3 (render). Fit: the cover goes in tilted
+                  about 2.5 deg (1.6 mm aft-end lift over its ~37 mm length), which moves the tongue
+                  <= 0.11 mm inside its 0.3 mm gaps (geometry, not tested on hardware).
+                  (2) BOSS-SITE SEARCH, `tools/servo_cover_bosses.py` (render, exact signed distance
+                  `tools/mesh_field.py`): boss = M2 x 3 heat-set insert Ø3.2 x 4 + 2.0 mm wall
+                  (Ø7.2), radial, from the pocket floor to the cover's inner face, clear of the drive
+                  cut set and the servo's lift-out path; insert to ESC A's cut >= 2.6 mm (K1); screw
+                  centre >= 3.6 mm from every opening edge (Brief K).
+                  FINDING: on BOTH J1a and J2 no site inside the opening passes (best -1.7 mm on the
+                  forward band, -1.9 mm aft-lower, -2.0 to -2.3 mm aft-upper). The drive fills the
+                  opening. Bosses clear the drive only (a) above the opening's upper edge, az ~297-306,
+                  Z ~117-148, and (b) at the aft-upper corner, az ~286-292, Z ~150-158, where the
+                  3.6 mm edge rule fails them. The lower side cannot take a screw: below az ~251 the
+                  insert fails the 2.6 mm web to ESC A's power bay. OPEN (owner): widening the opening's
+                  upper edge moves a visible panel line (AGENTS.md sec. 5 canon rule), and the lower
+                  edge would then be held only by the tongue and the panel. Options for the decision
+                  are in Brief J's re-issue (docs/THEME_N_DECISION_BRIEFS.md).
+                  The two forward F1 cover screws (Z 118; code review P1-1) are removed: no screw goes
+                  forward under the owner's decision. The aft one (253 / 156) stays until the boss
+                  sites are decided.
+            - [x] Aft screw: #1-72 UNF socket head cap, 3/16 in (owner 2026-12-06: SAE, hex socket); plate
+                  drilled #53 and tapped #1-72; 1/16 in short-arm key; head clears moving parts 2.21 mm.
+                  Part: Fastenere 842176101361 (1-72 x 3/16; head 0.118 x 0.073, 1/16 hex; drawing in
+                  airframe/datasheets). Tap drill No. 53 (0.0595 in) verified (American Fastener chart).
+                  Socket depth unknown: accepted by the owner 2026-12-06.
+            - [x] Socket-cap access checked (2026-12-06): 9.52 mm above the head to the pod, moving parts
+                  clear at 25-75 % stroke; 60 deg key swing out through the opening. Install at mid-
+                  stroke with a 1/16 in L-key, short arm cut to <= 9 mm. No external hex needed.
+            - [x] Cover inserts: M2 heat-set in the az 300 bosses (owner 2026-12-06); Keensert KNCA + 3M 2216
+                  is the fallback. Open: pull-out / torque-out coupon in DuraForm PA CF.
+            - [x] Aft lug nut -> shop-made steel plate 3.8 x 3.8 x 1.2, centred hole drilled 1.6 and tapped
+                  M2 x 0.4 (owner 2026-12-06); slot clearance 0.3/face; walls 1.5 / 1.55 / 1.88-2.2 mm.
+            - [x] Aft lug: M2 rectangular nut 4.2 x 4.0 x 1.2 (thread offset 1.9 from the case side;
+                  13.0 mm2 bearing vs 10.1 hex) + compression sleeve Ø2.8/Ø2.1 x 2.1 (owner
+                  2026-12-06). Pedestals cut by nsv_sweep_tight() (per-part hull, pad 2 CLR + 1.45);
+                  slot end wall 1.82-2.15 mm. Nut and sleeve dims REQUIRE VERIFICATION (source parts).
+            - [ ] Two pre-existing touching (non-manifold) edges in the pod at r ~37, az 271-276,
+                  Z 144-150 (eight in earlier renders); trace and remove.
+            - [x] Drive tool on the as-built lug scheme (2026-12-06): no forward hole; aft plate slot, sleeve
+                  and screw hole in the ESC web; aft pedestal +1.6 (trimmed samples reported). PASS,
+                  web margin +0.16 mm, pedestal violations 0.
+            - [x] Cover bosses re-checked as built (2026-12-06): boss +2.32, web +1.73, edge +1.50/+1.52 mm
+                  at az 300 Z 127.5 / 146 (servo_cover_bosses.py keep-out now uses nsv_sweep_tight()).
+            - [x] Cover option A (owner 2026-12-06, Brief L): opening upper edge az 292 -> 306; M2
+                  bosses Ø7.2 at az 300, Z 127.5 / 146 with Ø3.2 x 4.3 inserts; aft-lower screw
+                  (sealed void) removed; zero cover/pod overlap; ESC web 3.02 mm.
+            - [x] Spring tab sized (2026-12-06, tools/brief_l_spring_tab.py): 301 Full Hard (ASTM A666)
+                  0.381 x 6 mm, 20 mm free, 1.5 mm install deflection; preload 3.0 N (worst 2.2 N
+                  >= 1.94 N limit), 414 / 601 MPa at preload / design. 6 mm strip route re-checked:
+                  >= 0.66 mm clear of pod and cover, contact at Z 125.
+            - [ ] Forward-lug spring tab (0.3 mm stainless, clamped on the Z 127.5 boss, presses the lug
+                  edge at Z 124; route >= 0.79 mm clear): strip width/rate, relaxation, cover recess,
+                  and the cover aero load.
+            - [x] Tongue corner bridges 5 -> 8 deg (owner 2026-12-06), checked at 5 / 8 / 11 deg on
+                  J1a: cover one body, zero overlap, no new loose bodies; cover +14.6 mm3.
+            - [x] Tiny sealed void 0.76 mm3 in the pod at az 319, r 37, Z 148-153. FIXED 2026-12-06:
+                  `hollow_cavity()`'s 48-facet grid dips within 0.18 mm of `cavity_duct_wall()`, cutting
+                  a 0.78 mm3 lens off the cavity (a trapped-powder pocket). The sector is now kept solid,
+                  X-mirrored for port (az 215-228). Both pods watertight, no void above 0.002 mm3.
             - [ ] BRIEF J (owner 2026-11-29: "full /decision-brief, it hits multiple disciplines") --
                   aft CM07 lug retention. IN PROGRESS. Facts so far:
                   (1) BUG FIXED: under F1 the dorsal shroud (generated round L1, added after the
@@ -2387,6 +2511,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   118.4 (9 mm) margin 0.233; 117.4 (8 mm) 0.302; 116.4 (7 mm) 0.327.
                   (4) NEW FINDING: the 3 cover-screw M2 inserts render as sealed voids (bore r
                   38.6-44 ends under the ledge surface); check against the ledge radius (also F0).
+                  **CLOSED for F1 2026-12-06:** the F1 cover screws sit in the floor bosses (Brief L
+                  option A) and the default F1 pods have no void above 0.002 mm3 (both sides, after
+                  the cavity-scrap fix). F0 is the legacy layout and is not re-checked.
             - [ ] Re-check the F1 / F1-B walls against the SLS material study (owner 2026-11-22:
                   "use the thicknesses derived from the material studies"), not the 2.0 mm
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives
@@ -2416,11 +2543,72 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   (Z 160.25); B80 re-checked.
             - [ ] PIVOT_Z_64 -> 109.73 via PIVOT-RC; hull re-bake; tilt-sweep (-5..+135 deg),
                   OD-17 fairing and canonical nacelle-to-wing placement re-checks; AUW ledger.
-            - [ ] F1-B review fixes: dia 6 mm bellcrank bosses; CM07 pocket-to-liner wall
-                  (1.33 mm < 2.0 mm); cam re-derived so the F1 flaps clear the unison ring.
-            - [ ] Lateral (cross-axis) CG check added to the nacelle roll-up.
+            - [x] F1-B review fixes, 2026-12-06.
+                  - **Bellcrank bosses:** Ø5.8 arm ends round the Ø1.8 M2 taps and a Ø6.1 hub
+                    round the Ø2.1 pin, i.e. 2.0 mm walls (were Ø4.2 / Ø5.0, 1.2 / 1.45 mm). Ø6.0
+                    ends touched the lug pedestals. Drive tool PASS with arms 2.9 + 0.6 and hub
+                    3.05 + 0.6.
+                  - **Bellcrank sweep:** the pocket cuts now sweep the printed plate itself
+                    (`nsv_f1_bellcrank_at`: 3 mm thick, outboard of the r 39.3 pivot), not an
+                    isotropic sphere sweep. The sphere sweep with the bigger ends had thinned the
+                    floor to 0.93 mm.
+                  - **Pocket-to-cartridge-bore wall: CLOSED 2026-12-07** (owner: "move the bellcrank
+                    outboard but don't break the canonical mold line").
+                    - Pivot r 39.30 -> 39.80 (+0.5 mm), output phase -0.05 rad to hold the ear
+                      transmission at <= 60 deg.
+                    - Drive tool PASS: sweep 113.8 deg; dead centre >= 21.5 deg; continuous margin
+                      x1.44 closed / x2.64 open, worst 0.46; 6 V stall 1.84.
+                    - The drive tool checks the bellcrank as the printed 3 mm plate (`plate_points`).
+                      Under F1 the SCAD rod is the Ø4.6 ball link + Ø2.0 rod + Ø3.2 cup end, each
+                      swept on its own.
+                    - The whole-mechanism hull sweep is kept as service space only outboard of
+                      r 36.7 (`NSV_F1_FLOOR_R`).
+                    - Floor over the bore: 1.42 -> 1.99 mm as rendered (2.00 analytical; facet
+                      resolution).
+                    - Mould line: the moving envelope and the servo cover are 0 mm3 outside the
+                      canonical OML; moving vs pod and cover are 0 mm3.
+                    - ESC webs 3.05 / 3.05 mm. Pivot still converged at 106.3 mm.
+                  - **Cam re-derived:** done 2026-12-06 (iris item above).
+            - [x] Lateral (cross-axis) CG check, 2026-12-06: `nacelle_mass_cg_64.py` prints it.
+                  - Stbd frame: X +1.27 mm (along the tilt axis), Y -0.90 mm (lever arm).
+                  - Gravity moment on the tilt drive is at most 0.077 lbf.in (0.0086 N.m).
+                  - ESTIMATE: ESC, cover and drive rows are placed at their azimuths; harness rows
+                    are left out.
             - [ ] Await the shorter-board layout from Open-Secure-ESC issue #23.
         - [ ] **NAC-64-ESC-BAYS — G1 four-bay layout built into the pod SCAD (S4.1/S4.2, 2026-11-22).**
+            - [x] Power-bay part height 0.079 -> 0.104 in (2.0 -> 2.64 mm), owner 2026-12-06: "The ESC
+                  needs 0.104 in of height for its isolators in bay B"; ESC A follows (one board
+                  design, owner). Envelope 6.00 -> 6.64 mm in `ESC_BAYS` rows 0 and 2,
+                  `nacelle64_esc_housing.ENV` and `esc70_design_f1.json` h_outer_power. The H1 housing
+                  was regenerated and passes (wall over boards 1.9 mm). Boards clear both pods (0 mm3).
+            - [x] Outer-face part cap 0.105 in (2.67 mm) in all four bays, owner 2026-12-07, per
+                  Open-Secure-ESC #23 comment 7470992385 (RW-20 isolators ADM3057E/ADM2582E are 2.65 mm
+                  max, 0.009 mm over the 2.64 cap). Envelope 6.64/6.65 -> 6.67 mm in every `ESC_BAYS`
+                  row, `nacelle64_esc_housing.ENV` and `esc70_design_f1.json` (h_outer, h_outer_power
+                  2.667). Both H1 housings (A and B) were regenerated and pass; covers and internals
+                  references re-rendered.
+            - [x] **ESC A takes the H1 housing (owner 2026-12-06, answering the finding below).**
+                  - `nacelle64_esc_housing.py --esc A` builds `h1_esc_housing_a_64mm_solid.stl`:
+                    2,285 mm3 proud, Z 54.8-159.3 (squared one wall aft of the power board), wall
+                    over the boards 1.9 mm, boards outside 0, louvres clear. The ESC B solid is
+                    unchanged (same volume).
+                  - `ESC_BAYS` rows 0-1 cover column -> 1. The cover SCAD picks the housed pair and
+                    solid by ESC (`h1_bays()`, `H1_SOLID_A`).
+                  - All 8 covers: boards 0 mm3, servo cover 0 mm3, manifold NoError. Stbd covers vs
+                    pod 0 mm3; port 0-1.46 mm3, the same kind as the port ESC B logic cover at HEAD
+                    (1.22 mm3, mirrored stbd housing on the port scan, shells differ up to 3.8 mm).
+                  - FIXED 2026-12-06: the loose 1.4 mm3 sliver on the stbd ESC A logic cover came from
+                    an isolated 11.7 mm3 proud bump in the housing. The generator now drops proud
+                    pieces under 20 mm3 (`SPECK_MM3`); the boards stay enclosed and the wall stays 1.9 mm.
+                    The covers now subtract the pod last, so the port covers' 0.4-1.5 mm3 overlaps are
+                    gone. All 8 covers: no loose bodies, boards 0, pod 0, manifold NoError.
+            - [x] (resolved above) **FINDING 2026-12-06: the ESC A flat covers cut into the board envelope at the panel
+                  edges.** Power cover 85.5 mm3 (r 41.1-43.4, Z 133-157; was 43.2 at 2.0 mm parts);
+                  logic cover 10.5 mm3 (r 42.5-44.0, Z 80-87), unchanged. The same holds on F0, so
+                  this dates from G1, not the shroud change. Measured with the reference envelopes
+                  (`nacelle_internals_ref_64mm.scad`; flat panel corners). Owner decision: H1 housing
+                  for ESC A, a local blister on the flat cover, or confirm that parts keep clear of the
+                  panel edges.
             `nacelle_pod_64mm_tandem.scad` `ESC_BAYS` table (same rows as
             `tools/nacelle64_esc_housing.G1_BAYS`): ESC A power az 210 Z 111.1-157.4, ESC A logic
             az 268 Z 67.4-105.4 (flat covers); ESC B power az 78 Z 73.4-133.7, ESC B logic az 136
@@ -2790,7 +2978,20 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         OD-3 four-bay layout; one bay per ESC is 73 % of the outline a 70 A ESC needs).
         Related: the roll-up counts 4 covers per nacelle (70 A, two bays per ESC,
         `esc70_design.json`) while the pod cuts 2 bays (68 / 248) -- decide the bay count with it.
-    - [ ] **NAC-64-LEAD-AZ — DECIDED 2026-11-21 (owner, brief B option B1): enforce the X-mirror
+    - [x] **NAC-64-LEAD-AZ — BUILT 2026-12-06 (S5).** `bay_az()` and the signed half-angles
+        `esc_a_pow()` / `esc_a_sig()` (pod SCAD, `esc_side()` from PYLON_SIDE) give the -1 pod
+        azimuth 180 - a with every tangential offset reversed. Bays, bosses, discharge ports and
+        channel, seat keep-out, lead routes (`motor_lead_routes`, no longer -a) and
+        `edf_motor_mount_64mm.scad` `lead_az()` follow. In the covers, `cover_split()` works in the
+        +1 frame, and the H1 housing import is mirrored on -1. Result:
+        - The +1 pod is unchanged: 386,874.1 mm3 before and after.
+        - The -1 F0 pod against the X-mirror of +1 differs by 1,240 / 1,098 mm3 (shell scan
+          asymmetry). The old port differed by 44,917 / 54,128 mm3.
+        - The -1 pod is 387,015 mm3, against 377,664 published.
+        - F1 port (P2-4): watertight; differs from the mirrored stbd by 1,083 / 924 mm3, spread
+          evenly in azimuth.
+        Ports, covers and the port stage-2 cartridge re-publish at the S5 flip.
+    - [x] (was) **NAC-64-LEAD-AZ — DECIDED 2026-11-21 (owner, brief B option B1): enforce the X-mirror
         rule (port azimuth = 180 - starboard) for every ESC feature: bays, discharge slots, lead
         conduits and slots, lead vanes and covers; re-render the port stage-2 cartridge.
         Implementation open.** Original finding: port stage-1 lead conduit misses the port bay
@@ -2917,7 +3118,18 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         mm)), pivot residual +0.372 → +0.340 in (+9.45 → +8.64 mm), hover arm +0.032 in (+0.81 mm),
         nozzle tip 0.032 in (0.81 mm) lower; AUW +0.015 lbm (6.9 g) for both. The insert length itself
         moves brass by about 0.0002 lbm (0.1 g) per insert.
-    - [ ] **NAC-64-ASM-04 — assembly-check coverage gaps.** Not yet in
+    - [ ] **NAC-64-ASM-04 — assembly-check coverage gaps.** PROGRESS 2026-12-06 (S5):
+        - `nacelle64_assembly_check.py --extra NAME=STL` sweeps nacelle-local moving parts with the
+          pod. With the iris at flaps closed and open and the F1-B servo drive preview: 0 mm3
+          against the wing, spar, pinion and fairing over -5..+135 deg. The only contact is
+          trunnion|pinion, 2-26 mm3 (the gear mesh as modelled, carried).
+        - Port runs X-mirrored into the tool's +1 frame and matches stbd.
+        - Rotors, motors and ESC boards have placed reference envelopes
+          (`nacelle_internals_ref_64mm.scad`): 0 mm3 against both pods and all covers.
+        - Hover ground clearance on the 3.0 in gear is +1.26 in (`nacelle_mass_cg_64.py`).
+        - Still open: 6804 bearings, phase and nav leads, hull clearance at tilt (needs the hull
+          in the tool's frame).
+        Original: Not yet in
         `tools/nacelle64_assembly_check.py`: nozzle flaps and servo linkage
         (published placement needed), rotors, ESC boards and covers (unpublished,
         NAC-64-GEOM-03), 2 x 6804-ZZ bearings, hull and ground clearance, phase

@@ -194,7 +194,7 @@ def _scad_scalar(path, name):
 def _scad_vector(path, name):
     """Read one three-number vector assignment from a SCAD source."""
     with open(path, encoding="utf-8") as fh:
-        match = re.search(rf"^{name}\s*=\s*\[([^\]]+)\]\s*;", fh.read(), re.M)
+        match = re.search(rf"(?<![\w]){name}\s*=\s*\[([^\]]+)\]\s*;", fh.read(), re.M)
     if match is None:
         raise ValueError(f"{name} not found in {path}")
     values = tuple(float(value.strip()) for value in match.group(1).split(","))
@@ -212,10 +212,23 @@ def _rot_z(deg):
 
 _NACELLE_SCAD = os.path.join(REPO_ROOT, "airframe", "openscad", "nacelles")
 _STAGE2_Z = _scad_scalar(os.path.join(_NACELLE_SCAD, "edf_motor_mount_64mm.scad"), "Z_JOINT")
-_NOZZLE_Z = nacelle_64_scale.get("P64_Z_NOZ_F0")
-_SERVO_PARAMS = os.path.join(_NACELLE_SCAD, "nozzle_servo_linkage_64_params.scad")
-_BELLCRANK_CENTER = _scad_vector(_SERVO_PARAMS, "NSL_C")
-_BELLCRANK_PHI = _scad_scalar(_SERVO_PARAMS, "NSL_PHI_CLOSED")
+# Nozzle station and bellcrank pose follow the active nozzle layout (S5 flip 2026-12-06: F1).  Was
+# P64_Z_NOZ_F0 and the L1 (NSL_*) pose, which put the F1 nozzle 38.9 mm aft of its pocket.
+_F1 = nacelle_64_scale.layout() == "F1"
+_NOZZLE_Z = nacelle_64_scale.get("P64_Z_NOZ")
+if _F1:
+    # F1-B: radial-pin bellcrank.  The part is authored with its pivot at the origin, axis +z and
+    # the output arm along +x; in the nacelle it turns about W = U x V at NF1_C, the output arm at
+    # cos(phi) U + sin(phi) V (nozzle64_f1_drive.solve).
+    _SERVO_PARAMS = os.path.join(_NACELLE_SCAD, "nozzle_servo_f1b_params.scad")
+    _BELLCRANK_CENTER = _scad_vector(_SERVO_PARAMS, "NF1_C")
+    _BELLCRANK_PHI = _scad_scalar(_SERVO_PARAMS, "NF1_PHI_CLOSED")
+    _U = np.array(_scad_vector(_SERVO_PARAMS, "NF1_U"))
+    _V = np.array(_scad_vector(_SERVO_PARAMS, "NF1_V"))
+else:
+    _SERVO_PARAMS = os.path.join(_NACELLE_SCAD, "nozzle_servo_linkage_64_params.scad")
+    _BELLCRANK_CENTER = _scad_vector(_SERVO_PARAMS, "NSL_C")
+    _BELLCRANK_PHI = _scad_scalar(_SERVO_PARAMS, "NSL_PHI_CLOSED")
 
 # Optional transforms from each source mesh's part-local coordinates into
 # nacelle-local coordinates, applied before the shared hull-frame placement.
@@ -286,6 +299,9 @@ for _side in ("Port", "Stbd"):
         _label = ("A_Power", "A_Logic", "B_Power", "B_Logic")[_bay]
         COMPONENTS[f"EscCover64_{_side}_{_label}"] = (
             f"nacelles/esc/nacelle_esc_cover_64mm_{_s}_{_name}.stl", _pl)
+    # Reference envelopes of the bought-in internals (S5 2026-12-06), authored in the pod frame.
+    COMPONENTS[f"NacelleInternals64_{_side}"] = (
+        f"nacelles/nacelle_internals_ref_64mm_{_s}.stl", _pl)
     COMPONENTS[f"NozzleServoCover64_{_side}"] = (
         f"nacelles/servo/nacelle_nozzle_servo_cover_64mm_{_s}.stl", _pl)
     COMPONENTS[f"EDF2Cartridge64_{_side}"] = (
@@ -298,12 +314,22 @@ for _side in ("Port", "Stbd"):
         _IDENTITY3, (0.0, 0.0, _NOZZLE_Z))
     COMPONENTS[f"NozzleServoPreview64_{_side}"] = (
         f"nacelles/servo/nacelle_nozzle_servo_64mm_{_s}_preview.stl", _pl)
-    _phi = _BELLCRANK_PHI if _side == "Stbd" else -_BELLCRANK_PHI
-    _center = _BELLCRANK_CENTER if _side == "Stbd" else (
-        -_BELLCRANK_CENTER[0], _BELLCRANK_CENTER[1], _BELLCRANK_CENTER[2])
     COMPONENTS[f"NozzleServoBellcrank64_{_side}"] = (
         f"nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_{_s}.stl", _pl)
-    LOCAL_TRANSFORMS[f"NozzleServoBellcrank64_{_side}"] = (_rot_z(_phi), _center)
+    if _F1:
+        # stbd: p_n = C + M p, M = [U V W] Rz(phi).  The port part is the stbd part mirrored in
+        # local x and the port pod is the X-mirror (S = diag(-1, 1, 1)), so M_port = S M S and
+        # C_port = S C.
+        _m = np.column_stack([_U, _V, np.cross(_U, _V)]) @ _rot_z(_BELLCRANK_PHI)
+        _sx = np.diag([-1.0, 1.0, 1.0])
+        _c = np.asarray(_BELLCRANK_CENTER)
+        LOCAL_TRANSFORMS[f"NozzleServoBellcrank64_{_side}"] = (
+            (_m, tuple(_c)) if _side == "Stbd" else (_sx @ _m @ _sx, tuple(_sx @ _c)))
+    else:
+        _phi = _BELLCRANK_PHI if _side == "Stbd" else -_BELLCRANK_PHI
+        _center = _BELLCRANK_CENTER if _side == "Stbd" else (
+            -_BELLCRANK_CENTER[0], _BELLCRANK_CENTER[1], _BELLCRANK_CENTER[2])
+        LOCAL_TRANSFORMS[f"NozzleServoBellcrank64_{_side}"] = (_rot_z(_phi), _center)
 
 
 def quat_to_matrix(qx, qy, qz, qw):

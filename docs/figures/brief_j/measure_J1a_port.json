@@ -1,0 +1,19 @@
+{
+ "tag": "J1a-port",
+ "params": "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
+ "side": -1,
+ "pedestals": "1,1",
+ "wall_to_esc_bay_mm": -3.2653323915229415,
+ "wall_at": {
+  "r": 51.57087222367848,
+  "az": 235.3449508454292,
+  "z": 141.2164232379298
+ },
+ "samples_inside_oml": 24696,
+ "pedestal_mm3": 225.2337926456239,
+ "pedestal_g": 0.2432524960572738,
+ "loose_bodies_mm3": [],
+ "main_watertight": true,
+ "web_required_mm": 2.6,
+ "web_pass": false
+}

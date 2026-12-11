@@ -1,0 +1,76 @@
+# Xometry -- SLS Nylon 12, Carbon-Filled (CF) (ALM PA 602-CF) test request (draft email)
+
+Status: DRAFT, not sent (2026-12-06). Part of the coupon-request set in `docs/coupon-requests/`
+(see `README.md`). Test scope is the same as `01_3d-systems_duraform-pa-cf.md`, which holds the basis
+(MATSPEC §4 / §8, Brief L). Source facts: `docs/procurement/pa12cf_us_sources_research.md`, round 3.
+Fill the bracketed fields before sending.
+
+Author: Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner direction.
+AI note: Drafted by Claude (Claude Opus 5.5, Anthropic), 2026-12-06, per AGENTS.md sec. 3.
+License: CC BY-SA 4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
+
+---
+
+**Send via:** the online quote / contact route on
+https://www.xometry.com/capabilities/3d-printing-service/selective-laser-sintering/ (no public sales
+email found). Attach this text as the RFQ notes; upload the coupon STLs when generated.
+
+**Subject:** Test coupon RFQ: SLS Nylon 12 Carbon-Filled (CF) material qualification
+
+Hello Xometry team,
+
+We are evaluating your SLS **Nylon 12, Carbon-Filled (CF)** for flight structure on a small,
+open-source UAS (not ITAR, not electronics). Your SLS page links the ALM PA 602-CF datasheet, which
+gives XY properties only (for example 9,572 psi (66 MPa) tensile). We need build-axis (Z) and
+elevated-temperature data. Please confirm which powder and machine your supplier would use, and keep
+it the same for every coupon. If possible, use the same supplier and machine we would use for flight
+parts.
+
+## 1. Mechanical coupons
+
+At least 5 specimens per orientation per build, from **3 separate builds**, conditioned per
+**ASTM D618** before test.
+
+| Test | Standard | Orientations |
+|---|---|---|
+| Tensile strength, modulus, elongation | ASTM D638 Type I | X (recoat direction), Y, Z (built upright) |
+| Flexural strength and modulus | ASTM D790 | Flat, on edge, upright |
+| Pin bearing strength | ASTM D953 | Hole axis in Z and in XY |
+| Elevated-temperature tensile | ASTM D638 at 140 °F (60 °C) and 185 °F (85 °C) | Z |
+
+Please report individual results, means and standard deviations, and the failure mode for each
+specimen. If you cannot run a test in-house, please say so and quote the rest; we can place the
+testing with a lab and only need the as-built coupons from you.
+
+## 2. Threaded-insert coupons (M2 brass heat-set)
+
+- Bosses Ø0.283 in (7.2 mm) OD with a Ø0.126 in (3.2 mm) × 0.169 in (4.3 mm) bore, with the boss
+  axis in Z and in XY. At least 5 of each.
+- Tests: **axial pull-out** and **torque-out**, reporting peak load or torque and failure mode, and
+  any boss-wall distortion after installation. Please record the installation method.
+
+## 3. Small detail coupons (as-printed fit checks)
+
+We will supply STL files for a lug-pedestal detail (0.059 in (1.5 mm) wall, 0.012 in (0.3 mm)
+per-side slot clearance) and a cover-boss detail. Printed in the flight orientation, 3 of each;
+please measure the critical dimensions and return the parts.
+
+## 4. Process information
+
+1. Your dimensional tolerance and minimum buildable wall for this material.
+2. Any build-axis (Z) or elevated-temperature data you already hold.
+3. A process record with each build: machine model, powder lot, virgin-to-refresh ratio, layer
+   thickness and part position.
+4. Whether witness coupons can be built alongside future flight parts.
+5. Any fatigue (S-N) data; if none, a quote for a tension-tension series on Z coupons, R = 0.1,
+   10⁶ cycles, three stress levels.
+
+## 5. Quote, schedule and shipping
+
+Please quote items 1–3, and item 4.5 separately, with lead time and **domestic (US) ground
+shipping**. Electronic results (CSV or similar) plus a summary report are preferred.
+
+Thank you,
+[Name]
+[Company / project]
+[Phone / email]

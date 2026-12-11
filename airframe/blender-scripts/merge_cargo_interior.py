@@ -123,6 +123,7 @@ Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 License: CC BY 4.0 — creativecommons.org/licenses/by/4.0
 """
 
+import math
 import os
 import struct
 import sys
@@ -1769,6 +1770,88 @@ def bake(mesh):
     return symmetrize_port(baked) if SYMMETRIC_FROM_PORT else baked
 
 
+# ---------------------------------------------------------------------------
+# WA-R3 / WA-R17: INTEGRAL SPAR CLAMP in each socket boss (Brief M option M1, owner 2026-12-07;
+# docs/SPAR_COLLAR_DECISION_BRIEF.md SS6 and SS8).  The spar ends at the boss face (X +/-69.85), so
+# the boss is the only place the fuselage can grip it.  Duct requirements (Theme C, SS8.2):
+#   D1  the slit is BLIND: it runs from the bay-side face to X 79.0, short of the bonded root
+#       flange (keep-out from X 79.1) and the wall, so it opens only into the duct; the spar/bore
+#       joint at the wall is sealed on assembly (RTV, with the R25 spar-end cap).
+#   D2  captive screws: the upper-ear hole starts with a thread-forming lip (O2.6 x 1.5 mm), so a
+#       loosened screw stays in the ear and cannot fall into the tail-EDF intake.
+#   D3  ears on the downstream (aft, +Y) side, in the boss's own wake.
+#   D4  SAE: 2 x #4-40 socket-head cap screws into #4-40 brass heat-set inserts (AGENTS.md).  Only
+#       8.8 mm of boss is free between the face and the flange keep-out, so the two screws stand
+#       side by side RADIALLY (r 18.6 / 24.6) at one station, X 74.4.
+#   D5  screws vertical, heads up: 13.5-40.5 mm of driver path above (measured 2026-12-07).
+#   D6  the ear block (X 70.0-78.8, r <= 28.6) is clear of the tilt-controller board (X 52-60) and
+#       the worm wheel (X 42-47).
+# Positive gap: closure to grip the smallest tube = pi x (20.4 - 19.9) = 1.57 mm < 2.2 mm slit
+# (0.63 mm stays open, > the 0.5 mm WA-R3 margin).
+SPAR_CLAMP_SLIT_W = 2.2          # mm, as printed
+SPAR_CLAMP_SLIT_X = (69.40, 79.00)  # |X|: through the bay-side face, blind at 79.0 (D1)
+SPAR_CLAMP_EAR_X = (70.00, 78.80)   # |X|
+SPAR_CLAMP_EAR_R = (13.00, 28.60)   # radial (+Y from the spar axis), fused into the O30.1 boss
+SPAR_CLAMP_EAR_T = 8.0           # mm, each ear's thickness in Z beyond the slit half-width
+SPAR_CLAMP_SCREW_X = 74.40       # |X| of both screws
+SPAR_CLAMP_SCREW_R = (18.6, 24.6)
+# #4-40 brass heat-set insert, hole and length: ASSUMED (0.159 in / 4.0 mm hole, 0.135 in / 3.4 mm
+# long) -- VERIFY against the chosen vendor drawing before print.
+SPAR_CLAMP_INSERT_D, SPAR_CLAMP_INSERT_L = 4.0, 3.4
+SPAR_CLAMP_CLEAR_D = 3.3         # #4-40 free-fit clearance
+SPAR_CLAMP_CAPTIVE_D, SPAR_CLAMP_CAPTIVE_L = 2.6, 1.5   # D2 thread-forming lip at the ear top
+assert SPAR_CLAMP_SLIT_W - math.pi * (WING_SPAR_BORE_D - 19.9) > 0.5, "WA-R3 positive gap"
+assert SPAR_CLAMP_SCREW_R[1] - SPAR_CLAMP_SCREW_R[0] - SPAR_CLAMP_INSERT_D >= 2.0 - 1e-9, \
+    "insert-to-insert wall < 2.0 mm (AGENTS.md sec. 7)"
+assert SPAR_CLAMP_EAR_R[1] - SPAR_CLAMP_SCREW_R[1] - SPAR_CLAMP_INSERT_D / 2 >= 2.0 - 1e-9, \
+    "insert-to-edge wall < 2.0 mm"
+assert min(SPAR_CLAMP_SCREW_X - SPAR_CLAMP_EAR_X[0], SPAR_CLAMP_EAR_X[1] - SPAR_CLAMP_SCREW_X) \
+    - SPAR_CLAMP_INSERT_D / 2 >= 2.0 - 1e-9, "insert-to-ear-end wall < 2.0 mm"
+assert SPAR_CLAMP_EAR_T - SPAR_CLAMP_INSERT_L >= 2.0 - 1e-9, "insert bottom wall < 2.0 mm"
+
+
+def _clamp_sides():
+    """(sign, label): port +X, stbd mirrored about X_CL = 0."""
+    return ((1.0, "port"), (-1.0, "stbd"))
+
+
+def spar_clamp_positives():
+    """The two ears per side, as one block split later by the slit (labels, solids)."""
+    out = []
+    h = SPAR_CLAMP_SLIT_W / 2.0 + SPAR_CLAMP_EAR_T
+    for sg, lab in _clamp_sides():
+        x0, x1 = sorted((sg * SPAR_CLAMP_EAR_X[0], sg * SPAR_CLAMP_EAR_X[1]))
+        out.append((f"{lab} spar clamp ears", box(
+            x0, x1, WING_SPAR_Y + SPAR_CLAMP_EAR_R[0], WING_SPAR_Y + SPAR_CLAMP_EAR_R[1],
+            WING_SPAR_Z - h, WING_SPAR_Z + h)))
+    return out
+
+
+def spar_clamp_negatives():
+    """Slit, insert holes (lower ear), captive clearance holes (upper ear) per side."""
+    out = []
+    hs = SPAR_CLAMP_SLIT_W / 2.0
+    top = WING_SPAR_Z + hs + SPAR_CLAMP_EAR_T
+    for sg, lab in _clamp_sides():
+        x0, x1 = sorted((sg * SPAR_CLAMP_SLIT_X[0], sg * SPAR_CLAMP_SLIT_X[1]))
+        out.append((f"{lab} spar clamp slit", box(
+            x0, x1, WING_SPAR_Y + WING_SPAR_BORE_D / 2.0 - 1.0,
+            WING_SPAR_Y + SPAR_CLAMP_EAR_R[1] + 1.0, WING_SPAR_Z - hs, WING_SPAR_Z + hs)))
+        xs = sg * SPAR_CLAMP_SCREW_X
+        for r in SPAR_CLAMP_SCREW_R:
+            y = WING_SPAR_Y + r
+            out.append((f"{lab} clamp insert r{r}", z_cylinder(
+                xs, y, WING_SPAR_Z - hs - SPAR_CLAMP_INSERT_L, WING_SPAR_Z - hs + 0.1,
+                SPAR_CLAMP_INSERT_D / 2.0, sections=24)))
+            out.append((f"{lab} clamp clearance r{r}", z_cylinder(
+                xs, y, WING_SPAR_Z + hs - 0.1, top - SPAR_CLAMP_CAPTIVE_L,
+                SPAR_CLAMP_CLEAR_D / 2.0, sections=24)))
+            out.append((f"{lab} clamp captive lip r{r}", z_cylinder(
+                xs, y, top - SPAR_CLAMP_CAPTIVE_L - 0.1, top + 0.1,
+                SPAR_CLAMP_CAPTIVE_D / 2.0, sections=24)))
+    return out
+
+
 def build_negatives(shell_tm, envelope_tm=None):
     """Return (cutters, notes)."""
     cutters, notes = [], []
@@ -1780,6 +1863,10 @@ def build_negatives(shell_tm, envelope_tm=None):
     duct = to_man(box(*DUCT_CUT))
     for col in t5_gw_door_bosses()[0]:
         duct = duct - to_man(col)
+    # WA-R3 integral spar clamp (2026-12-07): the ears stand in the duct cutter's reach, so their
+    # blocks are carved out of it as the gateway bosses are (their own slit / holes still cut).
+    for _, ear in spar_clamp_positives():
+        duct = duct - to_man(ear)
     cutters.append(from_man(duct))
     notes.append("interior-wall duct removal (minus the 4 T5f gateway-boss footprints)")
     cutters.append(box(*APERTURE))
@@ -1897,6 +1984,9 @@ def build_negatives(shell_tm, envelope_tm=None):
     cutters.extend(n)
     notes.append("T5 ramp fairing panel-line grooves (5)")
 
+    clamp_cuts = spar_clamp_negatives()
+    cutters.extend(m for _, m in clamp_cuts)
+    notes.append("WA-R3 integral spar clamp: blind slit + 2 x #4-40 insert / captive holes per side")
     return cutters, notes
 
 
@@ -1972,6 +2062,8 @@ def build_positives(shell_tm, envelope_tm=None):
     # void, which the outer-skin envelope excludes, so envelope-clipping would
     # delete it.  main() unions it unclipped (build_unclipped_positives).
 
+    feats.extend(m for _, m in spar_clamp_positives())
+    notes.append("WA-R3 integral spar clamp ears (aft, +Y) on both socket bosses")
     return feats, notes
 
 
