@@ -556,27 +556,37 @@ def _to_manifold_volume(mesh):
     """
     if mesh.is_volume:
         return mesh
-    verts = mesh.vertices.astype(np.float32)
-    faces = mesh.faces.astype(np.uint32)
-    mf = _Manifold(_Mesh(vert_properties=verts, tri_verts=faces))
+    # 2026-12-12: a reloaded float32 STL arrives unwelded, so is_volume is False although the shell
+    # is closed.  Weld first; repairing an unwelded mesh through float32 manifold3d returned the
+    # FILLED solid for the 0.080 in middle (2.34e6 mm3 vs 2.36e5).
+    welded = mesh.copy()
+    welded.merge_vertices()
+    if welded.is_volume:
+        return welded
+    mf = _manifold_from_trimesh(welded)
     out = mf.to_mesh()
     repaired = trimesh.Trimesh(
         vertices=np.array(out.vert_properties, dtype=np.float64),
         faces=np.array(out.tri_verts, dtype=np.int64),
         process=False,
     )
-    repaired.fix_normals()
+    # No fix_normals(): manifold3d's output is already consistently oriented, and fix_normals turns
+    # EVERY component outward -- it flips a capped shell's separate inner cavity surface and adds the
+    # cavity to the volume (0.080 in middle: 2.34e6 mm3 instead of 2.36e5; 2026-12-12).
     return repaired
 
 
 def _manifold_from_trimesh(tm):
-    """trimesh.Trimesh -> manifold3d.Manifold (float32, as manifold3d uses)."""
-    return _Manifold(
-        _Mesh(
-            vert_properties=tm.vertices.astype(np.float32),
-            tri_verts=tm.faces.astype(np.uint32),
-        )
-    )
+    """trimesh.Trimesh -> manifold3d.Manifold, float64 and welded.
+
+    2026-12-12 (0.080 in hull rebuild): a reloaded float32 STL arrives unwelded; handed to
+    manifold3d unwelded and in float32 at hull-frame coordinates, the shell was misread and the
+    cutter subtraction returned the filled solid (middle 2.31e6 mm3 vs 2.36e5).  Weld first."""
+    import manifold3d as _m3
+    m = _m3.Mesh64(vert_properties=np.asarray(tm.vertices, dtype=np.float64),
+                   tri_verts=np.asarray(tm.faces, dtype=np.uint64))
+    m.merge()
+    return _Manifold(m)
 
 
 def _trimesh_from_manifold(man):
