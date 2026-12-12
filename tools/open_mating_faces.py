@@ -346,6 +346,14 @@ def ensure_open(mesh, name, probe=DEFAULT_PROBE):
         raise RuntimeError(f"{name}: capped, but could not locate a clean open bore")
 
     opened.merge_vertices()
+    # Drop boolean sliver bodies (tiny islands with a non-manifold seam edge each) as the rest
+    # of the hull pipeline does; seen on the 0.080 in rebuild (2026-12-12).  A real defect --
+    # more than one large body -- still fails the check below.
+    _parts = opened.split(only_watertight=False)
+    _big = [b for b in _parts if len(b.faces) > 200]
+    if len(_big) == 1 and len(_parts) > 1:
+        opened = _big[0]
+        opened.merge_vertices()
     ec = np.bincount(opened.edges_unique_inverse, minlength=len(opened.edges_unique))
     bnd, nm = int((ec == 1).sum()), int((ec > 2).sum())
     bodies = len(opened.split(only_watertight=False))
