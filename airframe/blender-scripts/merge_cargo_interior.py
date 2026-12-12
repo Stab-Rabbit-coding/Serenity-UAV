@@ -209,7 +209,7 @@ MARKER = hd.FRAME_MARKER  # single source (aircraft datum R2, 2026-10-19)
 # (single source, 2026-10-19): 180 deg about +Z, (x,y,z) -> (-x,-y,z) + T.
 BAKE_T = np.array(hd.bake_translation("Cargo_Shell"))
 
-WALL_MM = 2.0  # 2 mm foam-fill wall (Blender hollowing pitch / SCAD)
+WALL_MM = 0.080 * 25.4  # 0.080 in (2.032 mm) skin, owner 2026-12-12 (was 2.0); informational only
 
 # A boundary loop flatter than this (width away from its best-fit line) is a
 # zero-area boolean-seam slit, not a hole -- see close_zero_area_slits().
