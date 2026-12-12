@@ -226,6 +226,23 @@ Fan surge or stall with the nozzle closed at full throttle (no fan curve publish
 effects on PA CF at the nozzle (cold exhaust, electric fan); flap flutter; the open-position
 seal-flap step (U8). The pressure loss of the clevis-lobe step at the open hinge is not computed; an axisymmetric CFD (`openfoam-cfd` skill, `tools/od17_junction_cfd/` pattern) would size it.
 
+## 7. Flap thickness sizing (2026-12-12, F1 geometry)
+
+Source of load: `tools/nozzle64_flap_loads.py` re-run on the F1 render (46.4 mm wetted face). This study is one-dimensional and analytical; **no OpenFOAM case exists for the nozzle** (section 6). Governing gas case: constant thrust, V_NE, closed (12.94 deg): per flap hinge moment 1.03 lbf.in (116 N.mm), resultant 1.70 lbf (7.57 N) at s_cp 0.60 in (15.3 mm). Cantilever from the hinge, width 1.02 in (26 mm), FoS 1.5 (engineering judgment = `fastener_default`), PA CF typical 12,180 psi (84 MPa) / 1,015 ksi (7,000 MPa) XY, Z factors 0.44 / 0.35 (`docs/SLS_MIN_WALL_THICKNESS.md`; typical, not design allowables).
+
+| t, in (mm) | Gas stress, psi | MS, XY / any orient. | Tip deflection, in (mm), XY / any orient. |
+|---|---|---|---|
+| 0.059 (1.50) | 1,725 | +3.71 / +1.07 | 0.028 (0.72) / 0.081 (2.05) |
+| 0.079 (2.00) | 970 | +7.37 / +2.68 | 0.012 (0.30) / 0.034 (0.86) |
+| 0.098 (2.50, today) | 621 | +12.1 / +4.76 | 0.006 (0.16) / 0.017 (0.44) |
+| 0.110 (2.79) | 499 | +15.3 / +6.17 | 0.004 (0.11) / 0.013 (0.32) |
+
+- **Gas strength does not govern** above the 0.059 in process floor.
+- **Stiffness governs the gas case.** The limit is ASSUMED pending an owner number: tip deflection 0.010 in (0.25 mm) or less, about 1 % of the closed exit radius, so the exit area and the master/seal overlap do not wander with throttle. That needs about 0.083 in (2.1 mm) printed XY on the drawing, or about 0.110 in (2.8 mm) in any orientation.
+- **Handling governs everything if it applies.** The wall rule's 10 lbf (44.5 N) thumb press (ASSUMED) at the flap tip gives 2,065 N.mm: at 0.098 in, 11,000 psi (76 MPa), MS -0.26 against 84 MPa / 1.5. Surviving it needs 0.115 in (2.9 mm) XY, or 0.173 in (4.4 mm) in any orientation. The alternative is to keep the flap thin and protect it (nozzle plug / transport cover, no-handle marking).
+- Not checked: fan blade-pass fatigue, creep under sustained closed cruise, follower-pin bearing (section 3, still governing and unverified).
+- Also found: this run reports the closed hold need at 16.9 N at the ear against the CM07's 8.9 N stall, because the tool still carries the pre-L1 drive ratio; recheck against the adopted L1 linkage (section 4) before quoting.
+
 ## Changelog
 
 - 2026-11-21 — first issue (Claude Opus 5.5). Closed at 16.96°: flow exit 67.7 %, open 97.1 %;
