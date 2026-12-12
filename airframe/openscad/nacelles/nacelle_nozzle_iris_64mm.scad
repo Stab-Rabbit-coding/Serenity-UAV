@@ -34,7 +34,7 @@
 // RETENTION / SERVICE (WBS NAC-64-SVC-01, joint census 2026-10-03): the nozzle
 // is the AFT LOCK of the motor-mount cartridge stack — the throat's forward
 // face bears on edf_motor_mount_64mm.scad STAGE 2's aft face — and the housing
-// is held in the pocket by 3 radial #4-40 screws through the pod skin into heat-
+// is held in the pocket by 3 radial #2-56 screws through the pod skin into heat-
 // set inserts in the housing lip (pod-side holes: nacelle_pod_64mm_tandem.scad
 // nozzle_retention_holes()).  It is NOT bonded (the 50 mm lip was), so the
 // nozzle comes off for cartridge service.  The 50 mm pod's sleeve-retention
@@ -672,7 +672,7 @@ RING_LEVER_W    =  5.0;   // [mm] lever ear tangential width
 RING_LEVER_R       = 39.0;   // [mm] radial reach of the ball-cup centre on the
                            //   ear (moment arm for the push-rod) — restores the
                            //   ORIGINAL (pre-2026-09-28) pushrod geometry.
-RING_BALL_D      =  3.0;   // [mm] COTS M3 ball-stud ball (BOM BALLSTUD-M3),
+RING_BALL_D      =  3.0;   // [mm] COTS ball-stud ball: Du-Bro #2-56 threaded ball link (DUB181), ball dia VERIFY (BOM BALLSTUD-M3),
                            //   same physical part the pre-Option-A pushrod used.
 EAR_HALF_ANG     = RING_LEVER_W / 2 / (RING_OUTER_R + 0.5) * 180 / PI;
                            // [deg] = 4.26, ear flank half-angle at the housing bore
@@ -1219,15 +1219,15 @@ NZ64_STOP_TAB_R1 = 41.8;  NZ64_STOP_TAB_W = 5.0;
 NZ64_STOP_POCKET_R1 = 42.1;     // pocket floor (housing OD 42.6 - 0.5 skin)
 IRIS_NO_RENDER   = true;     // this file renders its own (modified) parts
 
-// ── Field-swap retention (2026-10-04): 2 captive #4-40 screws at the top ─────────
+// ── Field-swap retention (2026-10-04): 2 captive #2-56 screws at the top ─────────
 // Two bosses on the housing OD under the pod's fixed spine extension, at
-// az 302 / 316 (stbd), each with a radial #4-40 heat-set insert (SAE 2026-12-12; was M3 x 4); the screws are
+// az 302 / 316 (stbd), each with a radial #2-56 heat-set insert (SAE fit 2026-12-12; was M3 x 4); the screws are
 // captive in the spine.  A 3 mm throat spigot locates radially in the pod's
 // sleeve bore (the stage-2 cartridge ends 3 mm short for it) and two key lugs
 // in the pod's 30/150 key slots locate in rotation.
 NZ64_BOSS_AZ  = [302, 316];   // both beside the notch (265..296), clear of the bellcrank path
 NZ64_BOSS_R1  = 45.6;  NZ64_BOSS_W = 7.0;  NZ64_BOSS_Z = [1.0, 9.0];
-NZ64_INSERT_D = fs_insert(FS_4_40);   NZ64_INSERT_L = 4.0;   // #4-40 insert bore (ASSUMED; was M3 3.5)
+NZ64_INSERT_D = fs_insert(FS_2_56);   NZ64_INSERT_L = 4.0;   // #2-56 insert bore (ASSUMED): SAE fit 2026-12-12, keeps 1.9 mm walls in the 7.0 boss
 NZ64_SPIGOT_L = 3.0;
 NZ64_KEY_AZ   = [30, 150];  NZ64_KEY_W = 3.0;  NZ64_KEY_H = 3.0;
 NZ_SIDE       = 1;        // +1 starboard, -1 port (mirror)

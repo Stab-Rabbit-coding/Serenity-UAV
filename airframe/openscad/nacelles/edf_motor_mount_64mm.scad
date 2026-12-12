@@ -131,8 +131,9 @@ LEAD_EXIT_W = 8.6;               // [mm] wall exit, matches the pod slot
 // ── Retention (stage 2 aft face) ──────────────────────────────────────────────
 RET_R      = 34.9;               // [mm] screw / insert centre radius (1.15 mm to
                                  // the bore, 0.85 mm to the key face)
-M3_INSERT_D = 3.5;  M3_INSERT_L = 6.0;   // HELD at M3 pending owner decision (2026-12-12): a #4-40 insert
-                                 // (0.159 in bore) leaves 0.88 mm to the bore, below the 1.0 mm assert
+include <../fasteners_sae.scad>
+RET_INSERT_D = fs_insert(FS_2_56);  RET_INSERT_L = 6.0;   // #2-56 insert (SAE fit 2026-12-12): 1.3 mm to the bore
+                                 // (#4-40 would leave 0.88 < 1.0 mm). Bore ASSUMED.
 
 $fn = 96;
 
@@ -233,7 +234,7 @@ module stator_stage(stage) {
 
 module retention_inserts() {
     if (STAGE == 2) for (a = KEY_ANGLES) rotate([0, 0, a])
-        translate([RET_R, 0, L - M3_INSERT_L]) cylinder(d = M3_INSERT_D, h = M3_INSERT_L + 0.1, $fn = 20);
+        translate([RET_R, 0, L - RET_INSERT_L]) cylinder(d = RET_INSERT_D, h = RET_INSERT_L + 0.1, $fn = 20);
 }
 
 // The stage-2 cartridge, cartridge-local z (0 = its forward face, nacelle Z 103.7).
@@ -250,7 +251,7 @@ module edf_motor_mount_64mm() {
 
 assert(PLATE_R > 13.9 + 0.4, "plate must cover the can");
 assert(BOLT_R + M3_CSK_D / 2 < PLATE_R, "countersinks must stay on the plate");
-assert(RET_R - M3_INSERT_D / 2 > BORE_R + 1.0 && RET_R + M3_INSERT_D / 2 < OD_R + KEY_H - 0.8,
+assert(RET_R - RET_INSERT_D / 2 > BORE_R + 1.0 && RET_R + RET_INSERT_D / 2 < OD_R + KEY_H - 0.8,
        "retention insert must sit inside the key rib");
 
 if (is_undef(MM64_NO_RENDER)) edf_motor_mount_64mm();

@@ -794,7 +794,7 @@ ESC_DISC_Z_LO   = 40.0 * P64_A + 1.5;  // [mm] measured-depth window the bay mus
 ESC_DISC_Z_HI   = 62.0 * P64_A - 1.5;  //      asserted below; the 64 mm wrapper re-sites it
 ESC_DISC_FILLET  =   3.0;  // [mm] corner radius — a square internal corner in a
                            //      printed part is where the crack starts
-ESC_STUD_N       =   4;    // [count] M3 brass studs (one per 10 AWG feed)  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
+ESC_STUD_N       =   4;    // [count] #6-32 brass studs (one per 10 AWG feed; #6 ring terminals; SAE fit 2026-12-12)
 ESC_STUD_PITCH   =   7.5;  // [mm] stud spacing across the bay width
 // NAC-64-ASM-03 (owner 2026-11-08): the hollowed 64 mm pod had lost the bay floor, and the
 // shared 6.0 mm insert ran 0.17 mm into the flow bore at the two inner studs.  The bay gets
@@ -1381,10 +1381,10 @@ ESC_COVER_T     =   1.5;  // [mm] cover thickness (was 2.5: FDM-era repo minimum
 ESC_LEDGE_W     =   8.0;  // [mm] cover landing band around the window
 ESC_LEDGE_T     =   2.5;  // [mm] material under the cover, radially
 ESC_COVER_FIT   =   0.25; // [mm] clearance per side, cover into its rebate
-ESC_BOSS_OD     =   7.0;  // [mm] insert boss OD  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
+ESC_BOSS_OD     =   7.0;  // [mm] insert boss OD (0.276 in)  // SAE fit choice 2026-12-12 (owner): #2-56 keeps the 7.0 boss (1.9 mm wall) and the 2.6 mm ESC web
 ESC_BOSS_INSET  =   4.0;  // [mm] boss centre inset from the window edge
-ESC_SCREW_D     =   3.4;  // [mm] M3 clearance through the cover  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
-ESC_CBORE_D     =   6.2;  // [mm] counterbore for an M3 BUTTON head (Ø5.7×1.65)  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
+ESC_SCREW_D     = fs_clear(FS_2_56);  // [mm] #2-56 free clearance, 0.096 in (ASSUMED)
+ESC_CBORE_D     = fs_button_d(FS_2_56) + 0.5;  // [mm] counterbore for a #2-56 BUTTON head (0.164 x 0.046 in, ASSUMED)
 // ESC_CBORE_DEPTH (2026-11-22): 0.  A counterbore in the 1.5 mm cover would leave less than the
 // study's 1.5 mm floor under the head, so the M3 button head (1.65 mm) stands fully proud --
 // a deliberate, quantified OML deviation (was 0.65 mm proud on the 2.5 mm FDM cover).
@@ -1396,7 +1396,7 @@ ESC_CBORE_DEPTH =   0.0;  // [mm] counterbore depth (was 1.0).  An M3 button hea
                           //   the cheaper of the two, on a nacelle that already
                           //   carries a 15 mm trunnion fairing proud of the
                           //   mould line.
-ESC_INSERT_D    =   3.5;  // [mm] M3 × 6 heat-set insert bore  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
+ESC_INSERT_D    = fs_insert(FS_2_56);  // [mm] #2-56 heat-set insert bore, 0.126 in (ASSUMED)
 ESC_INSERT_L    = INS_440_L;  // [mm] insert depth              (pod INS_440_L)
 ESC_BOSS_DEPTH  = ESC_INSERT_L + 1.0;  // [mm] 6.0 of insert plus 1.0 of material
                           //   behind it, so a slightly over-driven insert does
@@ -1910,7 +1910,7 @@ module esc_disconnect_bay(pylon_side = PYLON_SIDE) {
                    (i - (ESC_STUD_N - 1) / 2) * ESC_STUD_PITCH,
                    ESC_DISC_Z])
             rotate([0, pylon_side > 0 ? -90 : 90, 0])
-                cylinder(d = 3.5, h = ESC_DISC_INSERT_L);  // M3 stud insert, HELD (owner decision pending)
+                cylinder(d = fs_insert(FS_6_32), h = ESC_DISC_INSERT_L);  // #6-32 stud insert (ASSUMED bore)
 
 }
 

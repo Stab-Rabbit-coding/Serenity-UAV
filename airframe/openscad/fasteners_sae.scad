@@ -10,13 +10,14 @@
 // NAMED EXCEPTIONS (bought parts whose own threads are metric; no SAE-threaded equivalent):
 //   * QF2822-2300KV EDF motor: 4 x M3 mount threads in the motor (pod MOTOR_CLEAR_D, motor-mount
 //     countersinks M3_CSK_D / M3_CLR_D).
-// HELD at metric pending an owner decision (2026-12-12), not exceptions:
-//   * nacelle ESC bay covers and disconnect studs (pod ESC_*): a #4-40 insert grows the boss to
-//     7.54 mm and drops the servo-pocket ESC web to 2.55 < 2.6 mm (nozzle64_f1_drive.py);
-//   * stage-2 motor-mount retention inserts (edf_motor_mount_64mm.scad RET_R): a #4-40 insert at
-//     r 34.9 leaves 0.88 mm to the flow bore, below the asserted 1.0 mm;
-//   * iris ring-lever ball stud (BALLSTUD-M3, RING_BALL_D 3.0 mm): SAE ball studs exist, but no
-//     #4-40 stud with a 3.0 mm ball has been sourced.
+// FIT CHOICES (owner 2026-12-12: best-fitting SAE size per joint, not the nearest size; bought
+// parts with metric dimensions exempt):
+//   * nacelle ESC covers: #2-56 button screws into #2-56 inserts (#4-40 grew the boss to 7.54 mm
+//     and thinned the servo-pocket ESC web to 2.55 < 2.6 mm);
+//   * ESC disconnect studs: #6-32 (the usual ring-terminal stud for 10 AWG);
+//   * stage-2 motor-mount retention and iris field-swap retention: #2-56 inserts (#4-40 left
+//     0.88 mm to the bore / 1.48 mm boss walls);
+//   * iris ring-lever ball stud: Du-Bro #2-56 threaded ball link (DUB181); ball diameter VERIFY.
 //
 // Values are in mm (the SCAD unit); the inch value is in each comment.
 // VERIFIED: #1-72 tap drill No. 53, 0.0595 in (American Fastener tap-drill chart, Brief L).
