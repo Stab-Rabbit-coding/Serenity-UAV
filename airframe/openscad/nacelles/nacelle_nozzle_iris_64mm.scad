@@ -34,7 +34,7 @@
 // RETENTION / SERVICE (WBS NAC-64-SVC-01, joint census 2026-10-03): the nozzle
 // is the AFT LOCK of the motor-mount cartridge stack — the throat's forward
 // face bears on edf_motor_mount_64mm.scad STAGE 2's aft face — and the housing
-// is held in the pocket by 3 radial M3 screws through the pod skin into heat-
+// is held in the pocket by 3 radial #4-40 screws through the pod skin into heat-
 // set inserts in the housing lip (pod-side holes: nacelle_pod_64mm_tandem.scad
 // nozzle_retention_holes()).  It is NOT bonded (the 50 mm lip was), so the
 // nozzle comes off for cartridge service.  The 50 mm pod's sleeve-retention
@@ -53,6 +53,7 @@
 // S5 (2026-12-06): nozzle layout switch, same name and values as nacelle_64_scale.scad (this
 // flattened file does not include it; the Makefile and tools pass -D P64_NOZ_LAYOUT).  Under F1
 // the hinge sits at the canonical petal root and the flaps run to the canonical tip (Brief F).
+include <../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
 P64_NOZ_LAYOUT = "F1";   // S5 flip 2026-12-06 (was "F0")
 assert(P64_NOZ_LAYOUT == "F0" || P64_NOZ_LAYOUT == "F1", "P64_NOZ_LAYOUT must be F0 or F1");
 
@@ -1218,15 +1219,15 @@ NZ64_STOP_TAB_R1 = 41.8;  NZ64_STOP_TAB_W = 5.0;
 NZ64_STOP_POCKET_R1 = 42.1;     // pocket floor (housing OD 42.6 - 0.5 skin)
 IRIS_NO_RENDER   = true;     // this file renders its own (modified) parts
 
-// ── Field-swap retention (2026-10-04): 2 captive M3 screws at the top ─────────
+// ── Field-swap retention (2026-10-04): 2 captive #4-40 screws at the top ─────────
 // Two bosses on the housing OD under the pod's fixed spine extension, at
-// az 302 / 316 (stbd), each with a radial M3 x 4 heat-set insert; the screws are
+// az 302 / 316 (stbd), each with a radial #4-40 heat-set insert (SAE 2026-12-12; was M3 x 4); the screws are
 // captive in the spine.  A 3 mm throat spigot locates radially in the pod's
 // sleeve bore (the stage-2 cartridge ends 3 mm short for it) and two key lugs
 // in the pod's 30/150 key slots locate in rotation.
 NZ64_BOSS_AZ  = [302, 316];   // both beside the notch (265..296), clear of the bellcrank path
 NZ64_BOSS_R1  = 45.6;  NZ64_BOSS_W = 7.0;  NZ64_BOSS_Z = [1.0, 9.0];
-NZ64_INSERT_D = 3.5;   NZ64_INSERT_L = 4.0;
+NZ64_INSERT_D = fs_insert(FS_4_40);   NZ64_INSERT_L = 4.0;   // #4-40 insert bore (ASSUMED; was M3 3.5)
 NZ64_SPIGOT_L = 3.0;
 NZ64_KEY_AZ   = [30, 150];  NZ64_KEY_W = 3.0;  NZ64_KEY_H = 3.0;
 NZ_SIDE       = 1;        // +1 starboard, -1 port (mirror)

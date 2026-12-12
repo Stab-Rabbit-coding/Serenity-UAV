@@ -100,6 +100,7 @@ BOLT_R     = 8.0;                // Ø16.00 bolt circle
 BOLT_ANG0  = 45;                 // bolt clocking (VERIFY against the motor)
 SHAFT_CLR_D = 6.0;               // Ø3 shaft + bearing-boss clearance
 M3_CLR_D   = 3.4;
+// NAMED EXCEPTION (AGENTS.md): the QF2822's own M3 threads -- these motor screws stay M3.
 M3_CSK_D   = 6.3;                // ISO 10642 M3 head Ø (max 6.72; seat 6.3+chamfer)
 
 // ── Stator vanes ──────────────────────────────────────────────────────────────
@@ -130,7 +131,8 @@ LEAD_EXIT_W = 8.6;               // [mm] wall exit, matches the pod slot
 // ── Retention (stage 2 aft face) ──────────────────────────────────────────────
 RET_R      = 34.9;               // [mm] screw / insert centre radius (1.15 mm to
                                  // the bore, 0.85 mm to the key face)
-M3_INSERT_D = 3.5;  M3_INSERT_L = 6.0;
+M3_INSERT_D = 3.5;  M3_INSERT_L = 6.0;   // HELD at M3 pending owner decision (2026-12-12): a #4-40 insert
+                                 // (0.159 in bore) leaves 0.88 mm to the bore, below the 1.0 mm assert
 
 $fn = 96;
 

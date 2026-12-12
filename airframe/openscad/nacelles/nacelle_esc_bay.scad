@@ -1,3 +1,4 @@
+include <../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
 // ===========================================================================
 // HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11).  See CLAUDE.md.
 //   Nacelle-local print frame: duct axis = local +Z, intake at Z = 0, azimuth
@@ -129,10 +130,10 @@ ESC_COVER_T     =   2.5;  // [mm] cover thickness — the repo minimum wall, and
 ESC_LEDGE_W     =   8.0;  // [mm] cover landing band around the window
 ESC_LEDGE_T     =   2.5;  // [mm] material under the cover, radially
 ESC_COVER_FIT   =   0.25; // [mm] clearance per side, cover into its rebate
-ESC_BOSS_OD     =   7.0;  // [mm] insert boss OD
+ESC_BOSS_OD     =   7.0;  // [mm] insert boss OD  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
 ESC_BOSS_INSET  =   4.0;  // [mm] boss centre inset from the window edge
-ESC_SCREW_D     =   3.4;  // [mm] M3 clearance through the cover
-ESC_CBORE_D     =   6.2;  // [mm] counterbore for an M3 BUTTON head (Ø5.7×1.65)
+ESC_SCREW_D     =   3.4;  // [mm] M3 clearance through the cover  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
+ESC_CBORE_D     =   6.2;  // [mm] counterbore for an M3 BUTTON head (Ø5.7×1.65)  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
 ESC_CBORE_DEPTH =   1.0;  // [mm] counterbore depth.  An M3 button head is
                           //   1.65 mm tall, so it stands 0.65 mm PROUD — a
                           //   deliberate, quantified deviation.  Sinking it
@@ -141,8 +142,8 @@ ESC_CBORE_DEPTH =   1.0;  // [mm] counterbore depth.  An M3 button head is
                           //   the cheaper of the two, on a nacelle that already
                           //   carries a 15 mm trunnion fairing proud of the
                           //   mould line.
-ESC_INSERT_D    =   3.5;  // [mm] M3 × 6 heat-set insert bore (pod M3_INSERT_D)
-ESC_INSERT_L    =   6.0;  // [mm] insert depth              (pod M3_INSERT_L)
+ESC_INSERT_D    =   3.5;  // [mm] M3 × 6 heat-set insert bore  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
+ESC_INSERT_L    =   6.0;  // [mm] insert bore depth
 ESC_BOSS_DEPTH  = ESC_INSERT_L + 1.0;  // [mm] 6.0 of insert plus 1.0 of material
                           //   behind it, so a slightly over-driven insert does
                           //   not burst through into the cavity

@@ -58,6 +58,7 @@
 
 // ── 64 mm constants — declared BEFORE the include ───────────────────────────
 include <nacelle_64_scale.scad>
+include <../fasteners_sae.scad>   // SAE fastener table (2026-12-12)
 T64_AXIS_SHIFT  = P64_AXIS_SHIFT_S;     // = 34 x P64_K - 34 (9.61 mm at x1.06; was 7.14)
 T64_STUB_EXTRA  = 7.0;    // [mm] spar stub / joint extension (owner 2026-10-03)
 
@@ -176,7 +177,7 @@ T64_STUB_EXTRA  = 7.0;    // [mm] spar stub / joint extension (owner 2026-10-03)
 // RETENTION — positive, not friction
 // ----------------------------------
 // A flange face at local z = FLANGE_Z lands on the nacelle collar rim and is
-// held by 3 × M3 SHCS into heat-set inserts in the collar (AGENTS.md forbids
+// held by 3 × #4-40 SHCS into heat-set inserts in the collar (AGENTS.md forbids
 // friction-fit-only retention).  The flange face — not the 3.5 mm register — is
 // what reacts the thrust moment: 1.02 N·m over the Ø41.5 bolt circle is 24.6 N
 // at the fasteners.  The register is a pilot, and the joint is additionally
@@ -185,7 +186,7 @@ T64_STUB_EXTRA  = 7.0;    // [mm] spar stub / joint extension (owner 2026-10-03)
 // NON-FERROUS REQUIREMENT
 // -----------------------
 // The whole part lies inside HALL_KEEPOUT_R = 10 mm of the AK7455 IC.  It is
-// CF-PETG, which is non-ferromagnetic; the 3 M3 fasteners MUST be brass, A2/A4
+// CF-PETG, which is non-ferromagnetic; the 3 #4-40 fasteners MUST be brass, A2/A4
 // stainless is NOT acceptable here (docs/TILT_ENCODER_WIRING_EMI_SPEC.md §6.2,
 // avionics/emi-hardening/WBS.md §1.4.6).  The bearings themselves ARE steel and
 // ARE inside the keep-out; that is why the in-situ zero/INL calibration is
@@ -274,10 +275,10 @@ FLANGE_Z        = 14.0;   // [mm] flange face, part-local z (= |X| 35.7)
 FLANGE_D        = 54.0;   // [mm] flange OD — also the nacelle collar OD
 FLANGE_T        =   2.5;   // [mm] flange plate thickness (4 perimeters @ 0.6)
 // [flattened] BOLT_CIRCLE_D: value from its last assignment (override), kept at the first position
-BOLT_CIRCLE_D   = 45.5;   // [mm] 3 × M3, 120°: 2.0 mm of wall each side of a
+BOLT_CIRCLE_D   = 45.5;   // [mm] 3 × #4-40, 120°: 2.0 mm of wall each side of a
                            //      Ø3.5 insert between the Ø33.9 register and
                            //      the Ø50 rim
-BOLT_CLEAR_D    =   3.3;   // [mm] M3 clearance bore (M3_CLEAR_D)
+BOLT_CLEAR_D    = fs_clear(FS_4_40);   // [mm] #4-40 free clearance, 0.1285 in (ASSUMED; was M3 3.3)
 N_BOLTS         =   3;
 
 // ── Ring magnet seat (WA-R9; the wing side is BUILT to these) ────────────────
@@ -440,7 +441,7 @@ if (TRUNNION_AUTORENDER) nacelle_trunnion();
 // shaft moves +theta: over the -5..140 deg tilt range it sweeps -1.2..143.8
 // deg, and it crosses the flange (r 23.1-28.1).  The flange therefore carries
 // an arc slot over SLOT_A0..SLOT_A1 (6 deg margin each end), and the three
-// M3 bolts move into the solid 205-deg remainder.
+// #4-40 bolts move into the solid 205-deg remainder.
 // Wing shaft relative to the spar at the tip, Rev T6 (2026-10-03): both
 // bores are LEVEL on their fuselage datums (wings_s1223_revo.scad spar_bore /
 // tilt_shaft_bore), so the shaft is 25.6 mm aft (station 53.6 - 28.0) and
@@ -495,7 +496,7 @@ module trunnion_cuts() {
             translate([0, 0, -0.01])
                 cylinder(d = MAG_ID - MAG_FIT, h = MAG_T + 0.03);
         }
-    // 3 x M3 clearance through the flange plate, clear of the shaft slot
+    // 3 x #4-40 clearance through the flange plate, clear of the shaft slot
     for (a = BOLT_ANGLES)
         rotate([0, 0, a])
             translate([BOLT_CIRCLE_D / 2, 0, FLANGE_Z - 0.01])

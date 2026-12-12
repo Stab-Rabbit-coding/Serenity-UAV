@@ -20,8 +20,8 @@
 //                     captive nozzle-screw counterbores)
 // Own parts (NSV_PART): "cover" (print), "bellcrank" (print), "asm" (preview).
 //
-// COTS: M2 threaded rod + 2 x M2 ball links (rod and link), Ø2 x 12 steel
-// dowel (pivot), 3 x M2 captive screws + inserts (cover), 2 x M3 captive
+// COTS: #2-56 threaded rod + 2 x #2-56 ball links (rod and link; SAE 2026-12-12, was M2), Ø2 x 12 steel
+// dowel (pivot), 3 x #2-56 captive screws + inserts (cover), 2 x M3 captive
 // screws (nozzle).  FORCE MARGIN IS THIN: ear holding 2.6 N vs spring 2.0 N
 // (tool output) — if the U8 flap load exceeds ~0.6 N, fit a higher-torque
 // servo in the same pocket (WBS NAC-64-SERVO-01).
@@ -31,6 +31,7 @@
 // =============================================================================
 
 include <nacelle_64_scale.scad>   // P64_K / P64_A / P64_Z_NOZ (single source)
+include <../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
 include <nozzle_servo_linkage_64_params.scad>
 include <nacelle_dorsal_shroud_64_gen.scad>   // resized canonical dorsal shroud (generated)
 include <nozzle_servo_f1b_params.scad>   // F1-B drive (tools/nozzle64_f1_drive.py --scad)
@@ -113,7 +114,7 @@ module nsv_servo_body(clr = 0, clr_z = undef) {
             cube([s[1] + 2 * clr, s[2] + 2 * clr, s[0] + 2 * cz]);
 }
 
-// Bellcrank boss sizes (F1-B review fix, 2026-12-06): Ø5.8 ends round the Ø1.8 M2 taps (2.0 mm wall; Ø6 touched the lug pedestals)
+// Bellcrank boss sizes (F1-B review fix, 2026-12-06): Ø5.8 ends round the #2-56 taps (Ø1.78) (2.0 mm wall; Ø6 touched the lug pedestals)
 // and a Ø6.1 hub round the Ø2.1 pin (2.0 mm wall) -- the AGENTS.md sec. 7 2.0 mm boss wall; the
 // printed part was Ø4.2 / Ø5.0 (1.2 / 1.45 mm).  F0 (L1) keeps the old part.
 NSV_BC_END_D = NSV_F1 ? 5.8 : 4.2;
@@ -251,7 +252,7 @@ NSV_TG_BW  = 8.0;   // [deg] bridges only at the tongue's two ends: a full-width
                     //      body, zero cover/pod overlap, no new loose bodies); 11 nears the ledge zone.
 // F1: first placement, checked against the pod render (screw inserts must land in solid ledge).
 // Third screw re-sited 289.5/155 -> 251/156 (2026-11-29), then to 253/156 with the az 251.5 edge: the old site was half in the bellcrank
-// well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert.
+// well; a scan of the F1 render found az 251 / Z 156 solid to a 2 mm wall round the M2 insert (now #2-56, same 3.2 mm bore).
 // 2026-12-05: the two forward screws (Z 118) are removed -- the owner's tongue decision (2026-11-30)
 // puts no screw forward, and they now land in the lip (code review P1-1).  The aft one stays until
 // the boss sites are decided (WBS NAC-64-SERVO-COVER; tools/servo_cover_bosses.py found none in the
@@ -262,7 +263,7 @@ NSV_TG_BW  = 8.0;   // [deg] bridges only at the tongue's two ends: a full-width
 // stainless spring tab that holds the forward CM07 lug down.  The aft-lower screw (253 / 156, a
 // sealed void) is dropped.
 NSV_F1_COVER_SCREWS = [[300.0, 127.5], [300.0, 146.0]];  // Z 124 -> 127.5: clear of the tongue's end bridge
-NSV_F1_BOSS_D = 3.2 + 2 * 2.0;        // M2 heat-set insert Ø3.2 + 2.0 mm wall (AGENTS.md sec. 7)
+NSV_F1_BOSS_D = fs_insert(FS_2_56) + 2 * 2.0;  // #2-56 heat-set insert 0.126 in (ASSUMED) + 2.0 mm wall (AGENTS.md sec. 7); was M2 3.2
 NSV_F1_BOSS_R0 = 35.5;                 // boss root, anchored in the pocket floor (tool R_ANCHOR)
 NSV_F1_INSERT_L = 4.3;                 // insert bore depth below the cover's inner face
 NSV_COVER_SCREWS = NSV_F1 ? NSV_F1_COVER_SCREWS
@@ -289,8 +290,8 @@ NSV_LUG_END_CLR = NSV_CLR;
 // hole centre.  0 = on the lug hole centre (today).
 NSV_LUG_PILOT_SHIFT = 0;
 // Brief L option 1 (owner 2026-12-06: "Option 1 for brief L.  A rectangular nut, such as those found
-// in server racks, (but smaller) would work."): "nut" = an M2 steel rectangular nut in a slot under
-// the AFT lug seat, M2 screw from above through a clearance hole (no thread in the PA); the forward
+// in server racks, (but smaller) would work."): "nut" = a steel plate tapped #1-72 (Brief L; was M2) in a slot under
+// the AFT lug seat, #1-72 screw from above through a clearance hole (no thread in the PA); the forward
 // lug has no screw.  "pilot" = the thread-forming pilots (L0-L3).
 NSV_LUG_RETENTION = "nut";
 NSV_NUT = [3.8, 1.9, 1.9, 1.2];  // [radial width, extent to the case side, extent outboard, thickness]
@@ -311,7 +312,7 @@ NSV_NUT = [3.8, 1.9, 1.9, 1.2];  // [radial width, extent to the case side, exte
 NSV_NUT_SLEEVE = [2.8, 2.1];
 NSV_NUT_CEIL = 1.5;              // PA between the pedestal top and the nut (MATSPEC 1.5 floor)
 NSV_NUT_SLOT_CLR = 0.3;          // per face: hand-cut plate in a slot printed to +/-0.4 (Stratasys Direct)
-NSV_NUT_HOLE = 2.2;              // M2 clearance
+NSV_NUT_HOLE = fs_clear(FS_1_72); // #1-72 free clearance, 0.081 in (ASSUMED): the aft lug screw is #1-72 (Brief L); was M2 2.2
 NSV_NUT_PED_EXT = 1.6;           // aft pedestal grown outboard so the slot's end wall is >= 1.5
 function nsv_body_z0() = NV_SHAFT[2] - (NV_SERVO[0] - NSV_SHAFT_STUB);   // base end (forward)
 function nsv_body_zc() = nsv_body_z0() + NV_SERVO[0] / 2;
@@ -354,7 +355,7 @@ module nsv_lug_inserts() {
         // (0.6 mm of pod over its top) and is held in its slot by the forward hold-down.
         zh = nsv_body_zc() + 24.5 / 2;
         ys = y0 - NSV_CLR - NSV_NUT_CEIL;                 // slot top (nut bears up on the ceiling)
-        // M2 clearance hole: lug underside through the ceiling, the nut slot and 2 mm below it
+        // #1-72 clearance hole: lug underside through the ceiling, the nut slot and 2 mm below it
         translate([r0, y0 + 0.01, zh]) rotate([90, 0, 0])
             cylinder(d = NSV_NUT_HOLE, h = NSV_CLR + NSV_NUT_CEIL + NSV_NUT[3] + 2.0, $fn = 20);
         // compression sleeve bore through the ceiling (lug underside to the nut slot)
@@ -424,7 +425,7 @@ module nsv_f1_opening() {
 }
 
 // F1 cover bosses (Brief L cover option A, owner 2026-12-06): a Ø7.2 column from the pocket floor up
-// to the cover's inner face, the M2 heat-set insert bored in its top.
+// to the cover's inner face, the #2-56 heat-set insert bored in its top.
 module nsv_f1_cover_bosses() {
     intersection() {
         nsv_cover_screw_axes(NSV_F1_BOSS_D, NSV_F1_BOSS_R0, 60);
@@ -445,7 +446,7 @@ module nsv_pod_cuts() {
         if (NSV_F1) nsv_f1_opening();
         else intersection() { nsv_wedge(NSV_SPINE_AZ[0], NSV_SPINE_AZ[1], NSV_SPINE_Z[0], NSV_SPINE_Z[1]);
                               difference() { cylinder(r = 80, h = 400); offset_skin_inner(); } }
-        // M2 x 3 heat-set inserts for the captive cover screws (into the ledge); F1: in the bosses,
+        // #2-56 heat-set inserts for the captive cover screws (into the ledge); F1: in the bosses,
         // cut in nsv_pod_adds() because the bosses are added after the pod cuts
         if (!NSV_F1) nsv_cover_screw_axes(3.2, 38.6, 44.0);
     }
@@ -579,8 +580,8 @@ module nsv_bellcrank() {
             translate([NV_L_OUT, 0, 0]) cylinder(d = NSV_BC_END_D, h = 3.0, $fn = 24);
         }
         translate([0, 0, -1]) cylinder(d = 2.1, h = 5, $fn = 16);                       // pin
-        rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, -1]) cylinder(d = 1.8, h = 5, $fn = 12); // M2 tap
-        translate([NV_L_OUT, 0, -1]) cylinder(d = 1.8, h = 5, $fn = 12);               // M2 tap
+        rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, -1]) cylinder(d = fs_tap(FS_2_56), h = 5, $fn = 12); // #2-56 tap, 0.070 in (ASSUMED)
+        translate([NV_L_OUT, 0, -1]) cylinder(d = fs_tap(FS_2_56), h = 5, $fn = 12);  // #2-56 tap (ASSUMED)
     }
 }
 

@@ -3135,6 +3135,29 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         NAC-64-GEOM-03), 2 x 6804-ZZ bearings, hull and ground clearance, phase
         and nav leads. Port pod differs from the X-mirror of stbd by 2.28 in³ (37,397 mm³)
         (10 %), so every check runs on both renders.
+    - [ ] **NAC-64-SAE — metric-to-SAE fastener conversion, nacelle batch (owner 2026-12-11:
+          nearest size; bought parts swapped where an SAE equivalent exists, else named exceptions).**
+        - [x] Single-source table `airframe/openscad/fasteners_sae.scad`, with a Python reader
+              `tools/fasteners_sae.py` and tests. Only the #1-72 tap drill is verified; every other
+              hole, insert and head value is ASSUMED.
+        - [x] Converted 2026-12-12:
+              - pod sleeve-retention and trunnion-collar inserts → #4-40;
+              - trunnion bolt clearance → #4-40;
+              - iris field-swap inserts and radial screws → #4-40;
+              - servo-cover inserts → #2-56;
+              - bellcrank taps → #2-56;
+              - servo linkage rod and ball links → #2-56;
+              - aft-lug screw hole → #1-72 clearance.
+        - [x] Gates re-run on the converted parts: drive tool, ESC webs both sides, housings A and
+              B; the pods, trunnions, pinions and covers were re-baked.
+        - [x] NAMED EXCEPTION: the QF2822 motor's own M3 mount threads.
+        - [ ] **Owner decision (HELD at M3):**
+              - ESC bay cover screws, inserts and disconnect studs. A #4-40 insert grows the boss to
+                7.54 mm and drops the servo-pocket ESC web to 2.55 mm, below 2.6 mm.
+              - Stage-2 motor-mount retention inserts. 0.88 mm would remain to the bore, below the
+                asserted 1.0 mm.
+              - Iris ball stud: no #4-40 stud with a 3.0 mm ball has been sourced.
+        - [ ] Fuselage batch (about 20 SCAD files, merge-script pilots) and the BOM rows.
     - [ ] **NAC-64-SVC-01 — install/remove path (owner requirement 2026-10-03:
         motors, rotors, ESCs and harnesses must be installable and removable).**
         Adopted path, analysed by Claude Opus 5.5: rotor 1 services through the

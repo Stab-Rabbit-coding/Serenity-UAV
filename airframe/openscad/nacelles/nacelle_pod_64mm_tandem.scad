@@ -105,6 +105,7 @@
 // P64_K / P64_A (and P64_SCALE, the 2026-10-05 uniform x1.06 enlargement for
 // the 70 A ESC bays) come from the single-source nacelle_64_scale.scad.
 include <nacelle_64_scale.scad>
+include <../fasteners_sae.scad>   // SAE fastener table (AGENTS.md: SAE only, 2026-12-07)
 P64_BORE_R      = 32.0;   // [mm] 64 mm (2.52 in) nominal flow diameter.  The
                           //      rotor running clearance is NOT this number —
                           //      measure the bare rotor (NAC-64-FIT-02).
@@ -511,9 +512,12 @@ SPIDER_ARM_H    =   8.0;   // [mm] arm axial thickness
 SPIDER_ARM_W    =   6.0;   // [mm] arm tangential width
 // [flattened] MOTOR_BOLT_R: value from its last assignment (override), kept at the first position
 MOTOR_BOLT_R    =  8.0;   // [mm] M3 bolt circle radius — VERIFY vs actual motor
-M3_INSERT_D     =   3.5;   // [mm] M3 × 6 mm OLF brass heat-set insert OD
-M3_INSERT_L     =   6.0;   // [mm] heat-set insert depth
-M3_CLEAR_D      =   3.3;   // [mm] M3 clearance bore diameter
+// SAE conversion 2026-12-12 (owner, nearest size): the M3 inserts and screws become #4-40.
+INS_440_D       = fs_insert(FS_4_40);  // [mm] #4-40 heat-set insert bore, 0.159 in -- ASSUMED (maker's drawing governs)
+INS_440_L       =   6.0;   // [mm] bore depth (0.236 in); the insert is no longer than this
+// NAMED EXCEPTION (AGENTS.md): the QF2822 motor carries its own M3 threads, so its four mount
+// screws stay M3 and so does this clearance bore.
+MOTOR_CLEAR_D   =   3.3;   // [mm] M3 clearance for the motor's own threads
 // [flattened] R_HUB: value from its last assignment (override), kept at the first position
 R_HUB           = 15.0;   // [mm] spider hub outer radius (16 mm OD)
 R_HUB_BORE      =   2.0;   // [mm] spider hub bore radius   ( 4 mm ID, 3 mm shaft + 1 mm)
@@ -618,7 +622,7 @@ ESC_SLOT_Z  = STATOR_SLV_Z_START - ESC_SLOT_H / 2;  // = 86.0 mm (slot bottom Z)
 // nozzle bore end through sleeve clearance bores into these inserts.
 // [flattened] SLEEVE_BOSS_R: value from its last assignment (override), kept at the first position
 SLEEVE_BOSS_R   = 28.0 * 1.21;  // [mm] boss centre radius
-SLEEVE_BOSS_OD  =   7.0;  // [mm] boss OD (M3 insert 3.5 mm OD + 2 × 1.75 mm wall)
+SLEEVE_BOSS_OD  = INS_440_D + 2 * 1.75;  // [mm] #4-40 insert + the same 1.75 mm wall as before (7.54)
 SLEEVE_BOSS_L   =   6.0;  // [mm] boss protrusion into pocket (= insert depth)
 
 SWIRL_DIR       =  +1;    // [+1 / -1] default port nacelle CW from intake
@@ -790,13 +794,13 @@ ESC_DISC_Z_LO   = 40.0 * P64_A + 1.5;  // [mm] measured-depth window the bay mus
 ESC_DISC_Z_HI   = 62.0 * P64_A - 1.5;  //      asserted below; the 64 mm wrapper re-sites it
 ESC_DISC_FILLET  =   3.0;  // [mm] corner radius — a square internal corner in a
                            //      printed part is where the crack starts
-ESC_STUD_N       =   4;    // [count] M3 brass studs (one per 10 AWG feed)
+ESC_STUD_N       =   4;    // [count] M3 brass studs (one per 10 AWG feed)  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
 ESC_STUD_PITCH   =   7.5;  // [mm] stud spacing across the bay width
 // NAC-64-ASM-03 (owner 2026-11-08): the hollowed 64 mm pod had lost the bay floor, and the
 // shared 6.0 mm insert ran 0.17 mm into the flow bore at the two inner studs.  The bay gets
 // its own insert length and a floor slab kept out of the cavity; the mouth is cut through
 // the pylon skin, which bulges up to 4.2 mm proud of NACELLE_FACE_X_PYLON at this station.
-ESC_DISC_INSERT_L = 3.5;    // [mm] 0.138 in bay stud insert (M3_INSERT_L stays 6.0 elsewhere)
+ESC_DISC_INSERT_L = 3.5;    // [mm] 0.138 in bay stud insert (INS_440_L stays 6.0 elsewhere)
 ESC_DISC_MIN_WALL = 2.0;    // [mm] 0.079 in, AGENTS.md section 7, insert bottom to flow bore
 ESC_DISC_FLOOR_M  = 2.5;    // [mm] floor slab margin around the pocket footprint (Y and Z)
 ESC_DISC_SKIN_CUT = 6.0;    // [mm] pocket cut beyond the nominal face, through the skin
@@ -1377,10 +1381,10 @@ ESC_COVER_T     =   1.5;  // [mm] cover thickness (was 2.5: FDM-era repo minimum
 ESC_LEDGE_W     =   8.0;  // [mm] cover landing band around the window
 ESC_LEDGE_T     =   2.5;  // [mm] material under the cover, radially
 ESC_COVER_FIT   =   0.25; // [mm] clearance per side, cover into its rebate
-ESC_BOSS_OD     =   7.0;  // [mm] insert boss OD
+ESC_BOSS_OD     =   7.0;  // [mm] insert boss OD  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
 ESC_BOSS_INSET  =   4.0;  // [mm] boss centre inset from the window edge
-ESC_SCREW_D     =   3.4;  // [mm] M3 clearance through the cover
-ESC_CBORE_D     =   6.2;  // [mm] counterbore for an M3 BUTTON head (Ø5.7×1.65)
+ESC_SCREW_D     =   3.4;  // [mm] M3 clearance through the cover  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
+ESC_CBORE_D     =   6.2;  // [mm] counterbore for an M3 BUTTON head (Ø5.7×1.65)  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
 // ESC_CBORE_DEPTH (2026-11-22): 0.  A counterbore in the 1.5 mm cover would leave less than the
 // study's 1.5 mm floor under the head, so the M3 button head (1.65 mm) stands fully proud --
 // a deliberate, quantified OML deviation (was 0.65 mm proud on the 2.5 mm FDM cover).
@@ -1392,8 +1396,8 @@ ESC_CBORE_DEPTH =   0.0;  // [mm] counterbore depth (was 1.0).  An M3 button hea
                           //   the cheaper of the two, on a nacelle that already
                           //   carries a 15 mm trunnion fairing proud of the
                           //   mould line.
-ESC_INSERT_D    =   3.5;  // [mm] M3 × 6 heat-set insert bore (pod M3_INSERT_D)
-ESC_INSERT_L    =   6.0;  // [mm] insert depth              (pod M3_INSERT_L)
+ESC_INSERT_D    =   3.5;  // [mm] M3 × 6 heat-set insert bore  // HELD at M3 pending owner decision (2026-12-12): #4-40 insert grows the boss to 7.54 and the servo-pocket ESC web to 2.55 < 2.6 mm
+ESC_INSERT_L    = INS_440_L;  // [mm] insert depth              (pod INS_440_L)
 ESC_BOSS_DEPTH  = ESC_INSERT_L + 1.0;  // [mm] 6.0 of insert plus 1.0 of material
                           //   behind it, so a slightly over-driven insert does
                           //   not burst through into the cavity
@@ -1906,7 +1910,7 @@ module esc_disconnect_bay(pylon_side = PYLON_SIDE) {
                    (i - (ESC_STUD_N - 1) / 2) * ESC_STUD_PITCH,
                    ESC_DISC_Z])
             rotate([0, pylon_side > 0 ? -90 : 90, 0])
-                cylinder(d = M3_INSERT_D, h = ESC_DISC_INSERT_L);
+                cylinder(d = 3.5, h = ESC_DISC_INSERT_L);  // M3 stud insert, HELD (owner decision pending)
 
 }
 
@@ -2274,8 +2278,8 @@ module esc_bay_cut() {
 
     // insert bores — opening on the rebate floor
     intersection() {
-        _esc_skin_shell(ESC_COVER_T - 0.01, ESC_COVER_T + M3_INSERT_L);
-        esc_boss_cylinders_local(M3_INSERT_D);
+        _esc_skin_shell(ESC_COVER_T - 0.01, ESC_COVER_T + INS_440_L);
+        esc_boss_cylinders_local(ESC_INSERT_D);
     }
 }
 
@@ -2396,7 +2400,7 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
     // it without importing the pod.  This is where the two are tied together.
     assert(abs(ESC_MOUNT_R - (SLEEVE_BORE_R + CAVITY_DUCT_WALL)) < 1e-9,
            "ESC seat radius has drifted from the sleeve-zone duct wall");
-    assert(ESC_INSERT_D == M3_INSERT_D && ESC_INSERT_L == M3_INSERT_L,
+    assert(ESC_INSERT_L == INS_440_L,
            "ESC insert size has drifted from the pod's M3 insert");
     assert(ESC_W_POWER + ESC_W_SIGNAL >= 32.0,
            "folded ESC width is under the 32 mm isolation floor");
@@ -3052,8 +3056,8 @@ module trunnion_collar_cut() {
         cylinder(d = TRUNNION_CAV_D, h = TRUNNION_REG_X0 - TRUNNION_CAV_X0 + 0.01);
     part_frame() for (a = T_BOLTS) rotate([0, 0, a])
         translate([COLLAR_BOLT_D / 2, 0,
-                   COLLAR_X1 - TRUNNION_X0 - M3_INSERT_L - 0.01])
-            cylinder(d = M3_INSERT_D, h = M3_INSERT_L + 0.02, $fn = 24);
+                   COLLAR_X1 - TRUNNION_X0 - INS_440_L - 0.01])
+            cylinder(d = INS_440_D, h = INS_440_L + 0.02, $fn = 24);
     // Nav 3-core crossing port: the 50 mm module drills it at azimuth 0, which
     // is INSIDE the drive shaft's sweep — the shaft would cut the nav wire.
     // Moved to T_NAV_AZ, beside the wing's own nav conduit (measured on the
@@ -3085,7 +3089,7 @@ assert(EDF2_Z_EXIT <= NOZZLE_RING_Z || r11_inner - R11_CAN_R >= R11_CLEAR_MIN,
        "motor-2 can is not clear of the closed nozzle flaps — fit gate (R11) fails");
 assert(EDF1_Z_ENTRY >= P64_LIP_A,
        "rotor 1 is inside the lip — it must run in the constant 64 mm bore");
-assert(MOTOR_BOLT_R + M3_CLEAR_D / 2 < R_HUB,
+assert(MOTOR_BOLT_R + MOTOR_CLEAR_D / 2 < R_HUB,
        "QF2822 bolt circle does not land on the stator hub");
 assert(abs(NACELLE_FACE_X_PYLON - TRUNNION_X0 + P64_JOINT_SHIFT - (34.0 - 28.2)) < 1e-9,
        "pylon-face-to-spar-tip distance (less the OD-17 joint shift) changed — sleeve bound not held");
