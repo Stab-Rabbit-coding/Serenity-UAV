@@ -109,11 +109,22 @@ M25_CLEAR, M25_INSERT, BOSS_D = 2.9, 3.6, 7.0  # insert bore: verify against the
 
 def _mesh(m, min_body_mm3=1.0):
     """Manifold -> trimesh, welded, with boolean slivers (< min_body_mm3) dropped."""
-    mm = m.to_mesh()
-    tm = trimesh.Trimesh(np.asarray(mm.vert_properties)[:, :3], np.asarray(mm.tri_verts))
-    tm.merge_vertices()
-    bodies = [b for b in tm.split(only_watertight=False) if abs(b.volume) >= min_body_mm3]
-    return trimesh.util.concatenate(bodies) if len(bodies) > 1 else bodies[0]
+    # Slivers are dropped by manifold3d's own decomposition and the result is welded with its
+    # merge map, not a positional merge_vertices(), which can fuse a sliver onto the body and
+    # break watertightness (0.080 in hull rebuild, 2026-12-12).
+    from manifold3d import Manifold as _M
+    keep = [c for c in m.decompose() if c.volume() >= min_body_mm3]
+    m = _M.compose(keep) if len(keep) > 1 else keep[0]
+    mm = m.to_mesh64()
+    faces = np.asarray(mm.tri_verts, dtype=np.int64)
+    frm = np.asarray(mm.merge_from_vert, dtype=np.int64)
+    if len(frm):
+        remap = np.arange(len(mm.vert_properties))
+        remap[frm] = np.asarray(mm.merge_to_vert, dtype=np.int64)
+        faces = remap[faces]
+    tm = trimesh.Trimesh(np.asarray(mm.vert_properties)[:, :3], faces, process=False)
+    tm.remove_unreferenced_vertices()
+    return tm
 
 
 def inner_half_width(hull, y, z):
