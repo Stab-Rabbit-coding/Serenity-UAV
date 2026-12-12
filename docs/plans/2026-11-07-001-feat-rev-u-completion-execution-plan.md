@@ -270,11 +270,30 @@ inserts, open mouth.)
   D-SV-2 (nozzle rail voltage) gate the geometry units below; its KTD4 (osc-native command path in place
   of PWM) is the proposed answer to OD-8 (gateway variant), confirmed or reopened at its U3 gate. Its U2
   (nozzle tools on a servo table) absorbs this sprint's "servo linkage + schedule tool" item.
-- Servo linkage + schedule tool (U2), ring stops/spring seat/slotted pull (U3), servo mount + pod
-  pocket + flush cover (U4), BOM + REFERENCES (U7), NAC-MOULD-01, Makefile follow-up,
-  `serenity_assembly.py` deleted-part placements, ASM-04 coverage (flaps, linkage, bearings).
-- Exit: assembly check covers flaps and linkage across the full nozzle stroke and −5…135° with 0 in³ (0 mm³);
-  `serenity_assembly.py` reports no COVERAGE GAP for the 64 mm nacelle. −7.
+- **Scope (rewritten 2026-12-11, owner-approved, plan-review items F1 to F3 of the 2026-12-05 handoff):**
+  - Servo linkage and schedule tool (U2); ring stops, spring seat and slotted pull (U3).
+  - Servo mount and pod pocket (U4), with the F1-B bellcrank drive and the CM07 lugs (Briefs J and L).
+  - The servo cover: a forward tongue under a skin lip, with option A bosses (Brief L). It replaces
+    the "flush cover" of the original scope.
+  - The `P64_NOZ_LAYOUT` flip to F1, with `P64_Z_NOZ_F0` readers kept for F0.
+  - The F1 shroud regeneration, cam and iris flaps.
+  - NAC-64-SERVO-THERMAL: closed, or carried as an ESTIMATE.
+  - The pivot re-converged and every 64 mm part re-baked.
+  - BOM and REFERENCES (U7), NAC-MOULD-01, the Makefile follow-up.
+  - `serenity_assembly.py` placements for deleted parts.
+  - ASM-04 coverage of the flaps and linkage.
+  - Tracked follow-ups (F3): the keep-out modelled as a distance (code review P1-2 and P2-1), with
+    tests for the drive tool.
+- **Exit (rewritten 2026-12-11; all must hold):**
+  1. F1 is the default nozzle layout.
+  2. `tools/nozzle64_f1_drive.py` passes at `CLR` 0.024 in (0.6 mm).
+  3. The ESC webs are ≥ 0.10 in (2.6 mm) on both sides (`web_pass`, `tools/brief_j_measure.py`).
+  4. The assembly check finds 0 in³ (0 mm³) of interference between the moving nozzle and drive
+     parts and the fixed parts, over the full nozzle stroke and tilt −5…135°, on both sides.
+  5. `serenity_assembly.py` reports no COVERAGE GAP for the 64 mm nacelle.
+  6. The pivot residual is ≤ 0.04 in (1.0 mm), and the pods are re-baked watertight.
+  7. The thermal item is closed, or carried as an ESTIMATE.
+  −7 (burndown, unchanged from the original exit line).
 - Est. 1 / 2 / 3.
 
 **S6 — Wings and spar.** Needs OD-9 (closed 2026-11-21: SPAR-25-5 superseded).
