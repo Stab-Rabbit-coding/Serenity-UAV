@@ -104,13 +104,14 @@ import os
 import bmesh
 import bpy
 
-WALL_MM = 2.0  # [mm] nominal foam-fill skin wall thickness
+WALL_MM = float(os.environ.get("HULL_WALL_MM", 0.080 * 25.4))  # [mm] skin wall: 0.080 in (2.032 mm),
+# inch value, owner 2026-12-12 (was 2.0 mm).  HULL_WALL_MM overrides it (2.0 reproduces the old build).
 SCALE = 2.9294  # uniform 24" scale from native Thingiverse model
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(BASE, "..", ".."))
-SRC = os.path.join(REPO, "archives", "thingverse-serenity", "files")
-OUT = os.path.join(BASE, "files-hollowed-24in")
+SRC = os.path.join(REPO, "docs", "references", "thingverse-serenity", "files")  # moved from archives/
+OUT = os.environ.get("HULL_OUT_DIR") or os.path.join(BASE, "files-hollowed-24in")
 # Clean manifold boolean operands (outer + eroded inner) for hollow_manifold.py.
 PARTS = os.path.join(OUT, "operands")
 os.makedirs(PARTS, exist_ok=True)

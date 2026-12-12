@@ -122,13 +122,13 @@ ESC_FIT         =   0.6;  // [mm] clearance per side around the board
 // drops into a rebate and finishes flush with the mould line.  The window is the
 // union of the two panel footprints, so it is chevron-shaped and follows the
 // fold — a rectangular window would either foul the fold or waste skin.
-ESC_COVER_T     =   2.5;  // [mm] cover thickness — the repo minimum wall, and
+ESC_COVER_T     =   0.100 * 25.4;  // inch value, owner 2026-12-12 (was 2.5 mm) --  // [mm] cover thickness — the repo minimum wall, and
                           //   every 0.5 mm above it costs ~10 mm of board
                           //   LENGTH (see the radial budget).  The M3 button
                           //   head therefore sits 0.65 mm proud rather than
                           //   flush; see ESC_CBORE_DEPTH.
 ESC_LEDGE_W     =   8.0;  // [mm] cover landing band around the window
-ESC_LEDGE_T     =   2.5;  // [mm] material under the cover, radially
+ESC_LEDGE_T     =   0.100 * 25.4;  // inch value, owner 2026-12-12 (was 2.5 mm) --  // [mm] material under the cover, radially
 ESC_COVER_FIT   =   0.25; // [mm] clearance per side, cover into its rebate
 ESC_BOSS_OD     =   7.0;  // [mm] insert boss OD  // SAE fit choice 2026-12-12 (owner): #2-56 keeps the 7.0 boss (1.9 mm wall) and the 2.6 mm ESC web
 ESC_BOSS_INSET  =   4.0;  // [mm] boss centre inset from the window edge

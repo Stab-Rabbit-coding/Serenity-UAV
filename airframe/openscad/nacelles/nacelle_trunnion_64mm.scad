@@ -301,7 +301,7 @@ MAG_FIT         =   0.2;   // [mm] diametric bond-line clearance in the seat
 // ── Pilot spigot (sets the air gap off the wing tip pad) ─────────────────────
 PILOT_OD        =  25.6;   // [mm] must clear MAG_ID (26.0) and sit inside the
                            //      wing pad disc (TIP_PAD_R 14.0 → Ø28)
-WALL_T          =   2.5;   // [mm] minimum wall — 4 perimeters at 0.6 mm
+WALL_T          =   0.100 * 25.4;  // inch value, owner 2026-12-12 (was 2.5 mm) --   // [mm] minimum wall — 4 perimeters at 0.6 mm
 
 $fn = 96;
 

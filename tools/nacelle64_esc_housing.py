@@ -90,7 +90,8 @@ def study_wall(span_mm: float) -> float:
 
 
 # Housing plate: the study wall at the widest free span (power face), rounded up to 0.05 mm.
-COVER_T = math.ceil(study_wall(W_POWER + 2 * COVER_CLR) / 0.05 - 1e-9) * 0.05  # = 1.5
+# rounded UP to a 0.005 in step (inch skin, owner 2026-12-12; was 0.05 mm steps = 1.5 mm)
+COVER_T = math.ceil(study_wall(W_POWER + 2 * COVER_CLR) / 0.127 - 1e-9) * 0.127  # = 0.060 in (1.524 mm)
 SKIN_WALL = COVER_T + COVER_CLR  # 1.9 mm side/aft wall
 GROOVE_PITCH, GROOVE_W, GROOVE_D = 20.0, 0.8, 0.45
 TOP_WALL = SKIN_WALL + GROOVE_D  # outer face: the plate is still COVER_T under a groove
