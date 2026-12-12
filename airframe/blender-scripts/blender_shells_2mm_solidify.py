@@ -140,7 +140,13 @@ def clear_scene():
 def import_stl(path):
     """Import an STL and return the imported object."""
     bpy.ops.wm.stl_import(filepath=path)
-    return bpy.context.selected_objects[0]
+    obj = bpy.context.selected_objects[0]
+    # Blender 4.0's importer can leave the mesh with more than one user, which makes
+    # transform_apply abort ("Cannot apply to a multi user"); give the object its own copy.
+    if obj.data.users > 1:
+        obj.data = obj.data.copy()
+    bpy.context.view_layer.objects.active = obj
+    return obj
 
 
 def export_stl(obj, path):
