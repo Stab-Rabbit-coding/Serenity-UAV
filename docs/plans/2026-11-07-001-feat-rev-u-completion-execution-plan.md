@@ -250,6 +250,30 @@ inserts, open mouth.)
   `docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md`. The audit's thermal estimate requires
   a CM07 heat path: a 0.020 in (0.5 mm) pad to the duct-cooled floor (NAC-64-SERVO-THERMAL, ESTIMATE).
   The S5 scope and exit below predate F1-B; their rewrite awaits the owner (handoff, plan review).
+- [x] **Status 2026-12-12: S5 COMPLETE. Every exit criterion of the 2026-12-11 rewrite is verified.**
+  Evidence (renders of the live SCAD, `Theme-N-S2-S6` @ `ed43fbe`):
+  1. F1 is the default (`P64_NOZ_LAYOUT`, `e12ce2c`).
+  2. `nozzle64_f1_drive.py` PASS at `CLR` 0.6 mm.
+     - Analytic ESC web 0.109 in (2.76 mm).
+     - Monotonic; dead-centre margins ≥ 21.5°; 0 case and boss violations.
+  3. `brief_j_measure.py` `web_pass` on both sides: starboard 0.120 in (3.06 mm), port 0.119 in
+     (3.01 mm), against 0.10 in (2.6 mm).
+  4. `nacelle64_assembly_check.py --stage sweep` with the iris (flaps closed and open) and the
+     servo drive as moving parts, −5…135° in 5° steps.
+     - 0 in³ (0 mm³) against the wing, spar, pinion and fairing, starboard and port. Port was
+       X-mirrored into the tool frame.
+     - The only contact is trunnion and pinion, 0.0001 to 0.0016 in³ (2 to 26 mm³): the gear mesh
+       as modelled, carried in ASM-04.
+  5. No COVERAGE GAP. Every 64 mm placement STL that `serenity_assembly.py` loads is published,
+     including `nacelle_internals_ref_64mm_{port,stbd}`.
+     - Checked statically: FreeCAD is not in the CI container.
+  6. Pivot: `nacelle_mass_cg_64.py` residual +0.00 mm (≤ 1.0 mm), PIVOT_Z 4.19 in (106.3 mm),
+     CONVERGED.
+     - Baked pods are closed: 0 open edges, manifold3d NoError, both sides.
+  7. Thermal carried as an ESTIMATE: a 0.020 in (0.5 mm) pad (NAC-64-SERVO-THERMAL).
+  - **Also in S5 (owner 2026-12-12):** the PA12-CF qualification coupon STLs
+    (`airframe/stls/coupons/`, `b13e656`) and the four bureau request emails
+    (`docs/coupon-requests/`, DRAFTS for the owner to send).
 - **Status 2026-12-07 (sprint close): S5 build work done; the exit stays open until the owner
   rewrites the scope.**
   - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm); every
@@ -282,6 +306,7 @@ inserts, open mouth.)
   - BOM and REFERENCES (U7), NAC-MOULD-01, the Makefile follow-up.
   - `serenity_assembly.py` placements for deleted parts.
   - ASM-04 coverage of the flaps and linkage.
+  - PA12-CF qualification coupons: STLs and bureau request emails (owner 2026-12-12).
   - Tracked follow-ups (F3): the keep-out modelled as a distance (code review P1-2 and P2-1), with
     tests for the drive tool.
 - **Exit (rewritten 2026-12-11; all must hold):**

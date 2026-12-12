@@ -5,7 +5,7 @@ title: "Theme N S5 close: F1 default, Briefs J/L decided, ESC 0.105 in cap, Brie
 summary: "S5 build work is done. F1 is the default layout; pivot 106.3 mm; all 64 mm parts re-baked; the COVERAGE GAP is closed; the ASM-04 sweep runs. Briefs J (J1a) and L (option A, #1-72 aft screw) are decided. The bellcrank moved 0.5 mm outboard with a 2.0 mm floor. ESC bays carry a 0.105 in (2.67 mm) part cap in all four bays. Brief M picked M1 (hull-integral pinch clamp) with requirements D1 to D6. The M1 build is WIP: its ears are clipped by the OML. AGENTS.md now requires SAE fasteners, and the metric-to-SAE conversion is queued. The S5 scope and exit rewrite is still owner-gated."
 keywords: ["theme-n", "s5", "f1", "esc", "0.105in", "brief-m", "spar-clamp", "m1", "sae", "sprint-close"]
 cwd: "/home/user/Serenity-UAV"
-resume_focus: "Re-site the M1 clamp ears inside the OML, build, verify and publish the hull; then the project-wide metric-to-SAE fastener conversion"
+resume_focus: "S5 COMPLETE 2026-12-12. Next: re-site the M1 clamp ears inside the OML, build, verify and publish the hull; then the project-wide metric-to-SAE fastener conversion"
 repository: "Stab-Rabbit-coding/Serenity-UAV"
 repo_root_sha: "de4afbb5"
 branch: "Theme-N-S2-S6"
@@ -63,6 +63,30 @@ branch: "Theme-N-S2-S6"
 
 The S5 build items are done. **The exit stays open:** the S5 scope and exit rewrite (2026-12-05
 handoff items F1 to F3) still waits for the owner. The plan status was updated on 2026-12-07.
+
+## S5 completion (verified 2026-12-12)
+
+**CORRECTED 2026-12-12:** the "Exit gate" above ("the exit stays open") is superseded. The owner
+approved the scope and exit rewrite on 2026-12-11 (`ed43fbe`), and every criterion was verified on
+2026-12-12. S5 is **COMPLETE**. The section above is kept as a record; do not cite it as current.
+The evidence is in the plan's S5 status (2026-12-12):
+
+| Exit criterion | Result |
+|---|---|
+| F1 default | PASS (`e12ce2c`) |
+| Drive tool at `CLR` 0.6 mm | PASS; analytic ESC web 0.109 in (2.76 mm) |
+| ESC webs ≥ 0.10 in (2.6 mm), both sides | PASS: starboard 0.120 in (3.06 mm), port 0.119 in (3.01 mm) |
+| 0 in³ moving vs fixed, −5…135°, both sides | PASS; only the trunnion and pinion gear mesh, 2 to 26 mm³, as modelled |
+| No COVERAGE GAP | PASS (all placement STLs published; checked statically, no FreeCAD) |
+| Pivot residual ≤ 0.04 in (1.0 mm); pods closed | PASS: +0.00 mm at 4.19 in (106.3 mm); 0 open edges |
+| Thermal | Carried as an ESTIMATE (0.5 mm pad) |
+
+Added to S5 by the owner (2026-12-12): the PA12-CF coupon STLs (`airframe/stls/coupons/`, `b13e656`)
+and the four bureau request emails (`docs/coupon-requests/`, drafts for the owner to send).
+- **UNVERIFIED:** the D638 and D790 nominal dimensions and the #2-56 insert bore.
+- **No STL for D953:** the bureau builds those specimens.
+
+Findings 1 to 6 below carry to S6 and the SAE conversion; none blocks S5.
 
 ## Reviewed and updated
 
