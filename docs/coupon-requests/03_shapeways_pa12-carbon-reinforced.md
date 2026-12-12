@@ -39,23 +39,29 @@ At least 5 specimens per orientation per build, from **3 separate builds**, cond
 |---|---|---|
 | Tensile strength, modulus, elongation | ASTM D638 Type I | X (recoat direction), Y, Z (built upright) |
 | Flexural strength and modulus | ASTM D790 | Flat, on edge, upright |
-| Pin bearing strength | ASTM D953 | Hole axis in Z and in XY |
+| Pin bearing strength | ASTM D953 (bureau-built specimens to the current edition; no STL supplied) | Hole axis in Z and in XY |
 | Elevated-temperature tensile | ASTM D638 at 140 °F (60 °C) and 185 °F (85 °C) | Z |
 
 Please report individual results, means and standard deviations, and the failure mode for each
 specimen. If you cannot run a test in-house, please say so and quote the rest; we can place the
 testing with a lab and only need the as-built coupons from you.
 
-## 2. Threaded-insert coupons (M2 brass heat-set)
+The D638 Type I and D790 bars are attached (`pa12cf_coupon_d638.stl`, `pa12cf_coupon_d790.stl`), modelled
+flat to nominal dimensions. Please build them in the orientations above, or substitute your own
+standard files to the current editions.
 
-- Bosses Ø0.283 in (7.2 mm) OD with a Ø0.126 in (3.2 mm) × 0.169 in (4.3 mm) bore, with the boss
-  axis in Z and in XY. At least 5 of each.
+## 2. Threaded-insert coupons (#2-56 brass heat-set)
+
+- Bosses Ø0.283 in (7.2 mm) OD with a Ø0.126 in (3.2 mm) × 0.169 in (4.3 mm) bore, on a
+  0.75 × 0.75 × 0.125 in grip plate (attached: `pa12cf_coupon_insert.stl`), built with the boss
+  axis in Z and in XY. At least 5 of each. The bore is our estimate for a #2-56 insert; if your
+  insert maker's data calls for a different bore, please tell us before building.
 - Tests: **axial pull-out** and **torque-out**, reporting peak load or torque and failure mode, and
   any boss-wall distortion after installation. Please record the installation method.
 
 ## 3. Small detail coupons (as-printed fit checks)
 
-We will supply STL files for a lug-pedestal detail (0.059 in (1.5 mm) wall, 0.012 in (0.3 mm)
+Attached are STL files (`pa12cf_coupon_lug_slot.stl`, `pa12cf_coupon_cover_boss.stl`) for a lug-pedestal detail (0.059 in (1.5 mm) wall, 0.012 in (0.3 mm)
 per-side slot clearance) and a cover-boss detail. Printed in the flight orientation, 3 of each;
 please measure the critical dimensions and return the parts.
 

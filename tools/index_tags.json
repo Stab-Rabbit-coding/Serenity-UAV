@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-12",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -1073,6 +1073,14 @@
         "landing-gear",
         "project-tracking",
         "security",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/coupons/pa12cf_qual_coupons.scad": {
+      "description": "pa12cf_qual_coupons.scad -- SLS PA12-CF material-qualification coupons for the print-bureau test",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -2346,6 +2354,54 @@
       ],
       "archived": false
     },
+    "airframe/stls/coupons/README.md": {
+      "description": "PA12-CF qualification coupons (print-bureau attachments)",
+      "tags": [
+        "documentation",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_d638.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_d790.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_insert.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/battery_tray.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -3237,7 +3293,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_A_Logic 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3257,7 +3313,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_A_Power 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3277,7 +3333,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_B_Logic 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3297,7 +3353,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_B_Power 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3317,7 +3373,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_A_Logic 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3337,7 +3393,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_A_Power 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3357,7 +3413,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_B_Logic 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3377,7 +3433,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_B_Power 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "power",
@@ -3397,7 +3453,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Port 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -3406,7 +3462,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Stbd 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -11728,6 +11784,14 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md": {
+      "description": "What changed (70354e9..HEAD)",
+      "tags": [
+        "documentation",
+        "power"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -14725,6 +14789,13 @@
     },
     "docs/solutions/design-patterns/fair-a-forced-exterior-deviation-into-the-measured-canonical-skin.md": {
       "description": "Fair a forced exterior deviation into the measured canonical skin, per azimuth, with G1 at the earliest feasi\u2026",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/design-patterns/free-space-scan-must-include-the-envelope-that-clips-positives.md": {
+      "description": "Problem",
       "tags": [
         "documentation"
       ],
@@ -18296,6 +18367,7 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/stls/coupons/README.md",
       "airframe/wings-nacelles/TODO.md",
       "airframe/wings-nacelles/WBS.md",
       "archives/MANIFEST.md",
@@ -18519,6 +18591,7 @@
       "docs/handoffs/2026-11-28-S4.5-x3-and-s5-start.md",
       "docs/handoffs/2026-12-05-I318-airframe-docs-reconciliation.md",
       "docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md",
+      "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -18898,6 +18971,7 @@
       "docs/solutions/design-patterns/decide-cape-board-size-against-every-mount-and-guard-envelope-coupling-mechanically.md",
       "docs/solutions/design-patterns/envelope-gates-pass-while-real-parts-clash.md",
       "docs/solutions/design-patterns/fair-a-forced-exterior-deviation-into-the-measured-canonical-skin.md",
+      "docs/solutions/design-patterns/free-space-scan-must-include-the-envelope-that-clips-positives.md",
       "docs/solutions/design-patterns/fuse-canonical-styling-as-skin-over-functional-hardware.md",
       "docs/solutions/design-patterns/gate-a-part-invariant-at-every-selector-value-it-is-published-at.md",
       "docs/solutions/design-patterns/one-module-is-the-single-source-of-layout-stations.md",
@@ -19632,6 +19706,7 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
       "airframe/openscad/fuselage/battery_tray.scad",
       "airframe/openscad/fuselage/belly_panel.scad",
@@ -19781,6 +19856,12 @@
       "airframe/placeholders/wiring/Wire_28AWG_STP_bundle_500mm.stl",
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
+      "airframe/stls/coupons/README.md",
+      "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
+      "airframe/stls/coupons/pa12cf_coupon_d638.stl",
+      "airframe/stls/coupons/pa12cf_coupon_d790.stl",
+      "airframe/stls/coupons/pa12cf_coupon_insert.stl",
+      "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -19999,6 +20080,7 @@
       "airframe/blender-scripts/verify_shells.py",
       "airframe/freecad/assembly/SerenityAssembly.FCStd.bak2",
       "airframe/freecad/assembly/leg_2_scaled-oriented.stl",
+      "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
       "airframe/openscad/fuselage/battery_tray.scad",
       "airframe/openscad/fuselage/belly_panel.scad",
@@ -20147,6 +20229,11 @@
       "airframe/placeholders/wiring/Wire_28AWG_STP_bundle_500mm.stl",
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
+      "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
+      "airframe/stls/coupons/pa12cf_coupon_d638.stl",
+      "airframe/stls/coupons/pa12cf_coupon_d790.stl",
+      "airframe/stls/coupons/pa12cf_coupon_insert.stl",
+      "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -20749,6 +20836,7 @@
       "docs/figures/od3_esc_thermal.png",
       "docs/handoffs/2026-10-26-split-battery-and-fe-pdb.md",
       "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md",
+      "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md",
       "docs/plans/2026-08-26-001-nacelle-esc-intake-integration-plan.md",
       "docs/plans/2026-08-29-002-nacelle-esc-power-routing-plan.md",
       "docs/plans/2026-09-17-001-feat-tilt-controller-open-secure-esc-build-plan.md",

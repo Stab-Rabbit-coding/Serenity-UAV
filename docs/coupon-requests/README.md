@@ -18,11 +18,13 @@ The vendor list is from `docs/procurement/pa12cf_us_sources_research.md`. Constr
 
 All four use the same test scope as 01:
 - tensile, flexural, pin bearing and hot tensile coupons;
-- M2 heat-set insert pull-out and torque-out;
+- #2-56 heat-set insert pull-out and torque-out (owner 2026-12-11: SAE);
 - as-printed fit coupons;
 - a process record.
 
-Results go to MATSPEC §8. The coupon STLs promised in item 3 are not yet generated. Not covered:
+Results go to MATSPEC §8. The coupon STLs are in `airframe/stls/coupons/` (2026-12-11; source
+`airframe/openscad/coupons/pa12cf_qual_coupons.scad`). Attach the five STLs to each request. D953
+pin-bearing specimens are bureau-built. Not covered:
 Stratasys Direct (Nylon 12CF is FDM), Fathom, Fictiv and Jawstec. These were not verified, because
 their sites refused automated fetches.
 

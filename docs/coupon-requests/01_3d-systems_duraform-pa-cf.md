@@ -4,7 +4,7 @@ Status: DRAFT, not sent (2026-12-06). Moved to `docs/coupon-requests/` (see `REA
 (coupon plan); Brief L open items (`docs/THEME_N_DECISION_BRIEFS.md`): insert pull-out, wall and fit
 checks. Fill the bracketed fields before sending. The 185 °F (85 °C) test point is the top of the
 servo-bay thermal estimate (WBS NAC-64-SERVO-THERMAL); replace it with a measured ESC-bay temperature
-when one exists. The two detail-coupon STLs promised in item 3 are not yet generated.
+when one exists. Coupon STLs: `airframe/stls/coupons/` (2026-12-11).
 
 Author: Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner direction.
 AI note: Drafted by Claude (Claude Opus 5.5, Anthropic), 2026-12-06, per AGENTS.md sec. 3.
@@ -30,26 +30,31 @@ conditioned per **ASTM D618** before test.
 |---|---|---|
 | Tensile strength, modulus, elongation | ASTM D638 Type I | X (recoat direction), Y, Z (built upright) |
 | Flexural strength and modulus | ASTM D790 | Flat, on edge, upright |
-| Pin bearing strength | ASTM D953 | Hole axis in Z and in XY |
+| Pin bearing strength | ASTM D953 (bureau-built specimens to the current edition; no STL supplied) | Hole axis in Z and in XY |
 | Elevated-temperature tensile | ASTM D638 at 140 °F (60 °C) and 185 °F (85 °C) | Z |
 
 Please report individual results, means and standard deviations, and the failure mode for each
 specimen.
 
-## 2. Threaded-insert coupons (#1-72 or M2 brass heat-set)
+The D638 Type I and D790 bars are attached (`pa12cf_coupon_d638.stl`, `pa12cf_coupon_d790.stl`), modelled
+flat to nominal dimensions. Please build them in the orientations above, or substitute your own
+standard files to the current editions.
 
-- Bosses Ø0.283 in (7.2 mm) OD with a Ø0.126 in (3.2 mm) × 0.169 in (4.3 mm) bore, with the boss
-  axis in Z and in XY. At least 5 of each.
+## 2. Threaded-insert coupons (#2-56 brass heat-set)
+
+- Bosses Ø0.283 in (7.2 mm) OD with a Ø0.126 in (3.2 mm) × 0.169 in (4.3 mm) bore, on a
+  0.75 × 0.75 × 0.125 in grip plate (attached: `pa12cf_coupon_insert.stl`), built with the boss
+  axis in Z and in XY. At least 5 of each. The bore is our estimate for a #2-56 insert; if your
+  insert maker's data calls for a different bore, please tell us before building.
 - Inserts installed by your standard heat-set process. Please record the tip temperature and
   installation method.
 - Tests: **axial pull-out** and **torque-out**, reporting peak load or torque and failure mode.
   Please also note any boss-wall distortion or bulging after installation.
-- Please quote your standard #1-72 (or M2)
-  heat-set insert, or we can supply one.
+- Please quote your standard #2-56 heat-set insert, or we can supply one.
 
 ## 3. Small detail coupons (as-printed fit checks)
 
-Attached are STL files for:
+Attached are STL files (`pa12cf_coupon_lug_slot.stl`, `pa12cf_coupon_cover_boss.stl`) for:
 
 - a lug-pedestal detail with a 0.059 in (1.5 mm) wall and a 0.012 in (0.3 mm) per-side slot
   clearance;
