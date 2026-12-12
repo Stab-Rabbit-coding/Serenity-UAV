@@ -960,6 +960,52 @@
         "bond resistance spec"
       ],
       "notes": "Bond resistance requirement sets minimum torque."
+    },
+    {
+      "id": "J-WING-SPAR-CLAMP",
+      "name": "Hull socket-boss pinch clamp on CF wing spar (Brief M option M1)",
+      "subsystem": "wings",
+      "bom_refs": [
+        "SCREW-440-SHCS-SPAR",
+        "INSERT-440-BRASS-SPAR"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "#4-40 SHCS",
+          "size": "#4-40",
+          "count": 4,
+          "material": "alloy steel"
+        },
+        {
+          "type": "brass heat-set insert",
+          "size": "#4-40",
+          "count": 4,
+          "material": "brass"
+        }
+      ],
+      "members": [
+        {
+          "part": "hull spar socket boss clamp ears (slit at clock 90)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "CF wing spar tube",
+          "material": "carbon fiber",
+          "process": "pultruded/rolled",
+          "orientation": "n/a"
+        }
+      ],
+      "retention": "torque + captive lip",
+      "load_case": null,
+      "unknown_fields": [
+        "screw length",
+        "clamp preload / torque",
+        "load case"
+      ],
+      "notes": "Replaces PRINT-SPAR-COLLAR (qty 0). Decision record: docs/SPAR_COLLAR_DECISION_BRIEF.md \u00a78.5 (D1-D6)."
     }
   ]
 }

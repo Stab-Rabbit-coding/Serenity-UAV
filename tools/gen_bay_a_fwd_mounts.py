@@ -112,6 +112,20 @@ M25_CLEAR, M25_INSERT, BOSS_D = _fs("2-56").clear, _fs("2-56").insert, 7.0
 
 
 def _mesh(m, min_body_mm3=1.0):
+    """Manifold -> trimesh that stays a closed solid after an STL round trip.
+
+    An STL reload welds vertices by position, which can pinch sub-0.1 mm boolean features
+    into non-manifold edges; collapse them with manifold3d's simplify() until it survives.
+    """
+    for tol in (0.0, 0.02, 0.05, 0.1):
+        tm = _mesh_once(m.simplify(tol) if tol else m, min_body_mm3)
+        rt = trimesh.Trimesh(tm.vertices.astype(np.float32), tm.faces, process=True)
+        if tm.is_watertight and rt.is_watertight:
+            return tm
+    return tm
+
+
+def _mesh_once(m, min_body_mm3=1.0):
     """Manifold -> trimesh, welded, with boolean slivers (< min_body_mm3) dropped."""
     # Slivers are dropped by manifold3d's own decomposition and the result is welded with its
     # merge map, not a positional merge_vertices(), which can fuse a sliver onto the body and
