@@ -58,6 +58,7 @@
 // License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier: CERN-OHL-W-2.0)
 // ============================================================
 
+include <../../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
 include <cargo_layout_t5_params.scad>
 
 PART = "assembly";   // ["guide", "pin", "assembly"]
@@ -89,7 +90,7 @@ SCREW_DZ    = 11.0;
 SPRING_OD   = 4.0;
 HEAD_D      = 6.0;
 HEAD_L      = 4.0;
-M25_D       = 2.7;
+M25_D       = fs_clear(FS_2_56);  // #2-56 free clearance (was M2.5 2.7)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 WALL_T      = 2.0;
 
 CY = BRAKE_Y + BRAKE_COLLAR_L / 2;        // collar aft face

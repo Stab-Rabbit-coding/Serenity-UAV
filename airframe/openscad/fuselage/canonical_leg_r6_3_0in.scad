@@ -101,6 +101,7 @@
 //   ... (same pattern for every PART above)
 // ===========================================================================
 
+include <../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
 PART = "leg_assembled";      // override with -D on the CLI
 BAY_STATION  = "aft";       // "fore" | "aft" -- selects the back-face datum, the
                             // wire-row azimuths and the stop-pin azimuth; MUST
@@ -298,7 +299,7 @@ FOOT_HEEL_AZ = 130;         // rear pads at +/-130 deg from toe
 FOOT_SPIG    = 8.0;         // square ankle spigot side ("Feet Pivot 90 deg":
                             // square socket indexes the foot at 90-deg steps)
 FOOT_SPIG_H  = 6.0;         // socket depth in the hub top face
-FOOT_M25_D   = 2.8;         // M2.5 cross-bolt clearance
+FOOT_M25_D   = fs_clear(FS_2_56);  // #2-56 cross-bolt clearance (was M2.5 2.8)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 TREAD_N      = 3;           // tread ribs per pad (canonical ribbed sole)
 TREAD_D      = 1.5;         // tread rib depth
 
@@ -431,7 +432,7 @@ BAY_BOLT_YB  = [(BAY_APER_W_BOT + BAY_FLANGE) / 2,
                             // merge_cargo_interior.py LG_BOLT_ZB / LG_BOLT_YB
                             // MUST track these pairs.
 BAY_M3_HEAD_CB = 0.0;       // (reserved) counterbore depth, frame outer face
-BAY_M3_D     = 3.4;         // 4x M3 shell through-bolts (+ internal backing)
+BAY_M3_D     = fs_clear(FS_4_40);  // 4x #4-40 shell through-bolts (+ internal backing; was M3 3.4)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 BOSS_OD      = 11.0;        // wire boss OD (bearing margin: see sizing script)
 BOSS_L       = 10.0;        // wire boss length along chord
 
@@ -489,8 +490,8 @@ BAY_GUSSET_X  = [-6.0, 3.0];    // gusset depth band, relative to BAY_BACK_X
 // vibration walk-out (~5 N) and negligible against the 4,333 N chord force.
 // Bay side only -- with the bay end captive the wire cannot leave the
 // thigh-side blind bore either (it would have to translate along its axis).
-RET_SCREW_D  = 2.0;         // M2 nylon-tipped cup-point set screw
-RET_TAP_D    = 1.6;         // M2 tap drill (printed pilot, tapped after print)
+RET_SCREW_D  = fs_major(FS_2_56);  // #2-56 nylon-tipped cup-point set screw (was M2)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
+RET_TAP_D    = fs_tap(FS_2_56);    // #2-56 tap drill (printed pilot, tapped after print; was M2 1.6)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 RET_PAD_D    = 6.5;         // local thread pad OD on the boss
 RET_PAD_H    = 3.5;         // pad height proud of the boss OD
 RET_DEPTH_D  = 4.0;         // screw axis, mm from the boss mouth (ductile)

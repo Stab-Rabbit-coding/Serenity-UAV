@@ -844,7 +844,10 @@ BAY_STANDOFF = {"fore": 12.6, "aft": 5.4}   # skin standoff, post-recess
 
 LG_SEAT_D = 8.0             # mm, collar depth inboard of the flange (bolt bite)
 LG_FIT_CLR = 0.4            # mm, assembly clearance on the rebate and aperture
-LG_M3_D = 3.4               # M3 clearance through-bore
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
+from fasteners_sae import fs as _fs  # noqa: E402  (single-source SAE table)
+LG_M3_D = _fs("4-40").clear  # #4-40 free clearance, 0.1285 in (SAE fit 2026-12-12; was M3 3.4)
 
 # Measured sponson panel (tools/landing_gear_opening_fit.py).  Retained ONLY to
 # locate/report the opening -- it no longer orients anything.
@@ -1009,11 +1012,11 @@ T5_HANGER = 10.0          # cradle hanger boss section
 # tools/assembly_integrity_check.py.
 CARGO_CRADLE = False
 T5_PEDESTAL = 10.0        # winch pedestal boss section (Phase 7 reserve)
-T5_M3_D = 4.1             # heat-set pilot (RX-M3x5.7) -- same as BOSS_BORE_D
-T5_M25_D = 3.5            # heat-set pilot (RX-M2.5) for the Observer tray bosses
+T5_M3_D = _fs("4-40").insert  # #4-40 heat-set insert bore, 0.159 in (SAE fit 2026-12-12; was M3 4.1) ASSUMED
+T5_M25_D = _fs("2-56").insert  # #2-56 heat-set insert bore, 0.126 in, Observer tray bosses (SAE fit 2026-12-12; was M2.5 3.5) ASSUMED
 T5_GPS_STATIONS = ((34.85, 397.70), (-35.15, 397.70))  # R1 ((-135, 92), (-205, 92))   # (X, Y) dorsal, port / stbd
 T5_GPS_CUP_OD, T5_GPS_RECESS_D, T5_GPS_RECESS_H = 40.0, 36.0, 6.0
-T5_GPS_SMA_D, T5_GPS_RING_PCD, T5_GPS_M2_D = 6.5, 44.0, 1.6
+T5_GPS_SMA_D, T5_GPS_RING_PCD, T5_GPS_M2_D = 6.5, 44.0, _fs("2-56").tap  # #2-56 self-tap pilot (was M2 1.6)
 T5_WINCH_PEDESTAL_X = (clf.HOIST_XS[0] - clf.DRUM_L / 2 - 5.0,
                        clf.HOIST_XS[1] + clf.DRUM_L / 2 + 5.0)
 

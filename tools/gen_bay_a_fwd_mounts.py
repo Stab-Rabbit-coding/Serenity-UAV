@@ -72,6 +72,7 @@ sys.path.insert(0, HERE)
 import head_layout_fit as h  # noqa: E402  single source of stations
 import cargo_layout_fit as clf  # noqa: E402  pouch size
 from cargo_layout_fit import box, cyl, to_man  # noqa: E402
+from fasteners_sae import fs as _fs  # noqa: E402
 
 REPO = h.REPO
 OUT_DIR = os.path.join(REPO, "airframe", "stls", "fuselage", "head")
@@ -104,7 +105,10 @@ GATE_H, GATE_T = 3.0, 2.0
 STRAP_W, SLOT_W = 16.0, 2.0  # 16 mm cam strap; 2 mm slots, 2 mm bridge between
 STRAP_X0, STRAP_X1 = 22.0, 28.0
 STRAP_Y = (h.FC1F_Y0 + 8.0, h.FC1F_Y0 + 34.0)  # strap slot starts (16 mm slots)
-M25_CLEAR, M25_INSERT, BOSS_D = 2.9, 3.6, 7.0  # insert bore: verify against the insert datasheet
+# SAE fit 2026-12-12 (owner): #2-56 replaces M2.5 (clearance 0.096 in, insert bore
+# 0.126 in, ASSUMED: verify
+# against the insert datasheet).  Names kept for the callers.
+M25_CLEAR, M25_INSERT, BOSS_D = _fs("2-56").clear, _fs("2-56").insert, 7.0
 
 
 def _mesh(m, min_body_mm3=1.0):

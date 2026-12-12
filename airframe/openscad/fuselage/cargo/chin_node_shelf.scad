@@ -48,6 +48,7 @@
 // License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier: CERN-OHL-W-2.0)
 // ============================================================
 
+include <../../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
 include <cargo_layout_t5_params.scad>
 
 $fn = 48;
@@ -55,7 +56,7 @@ EPS = 0.01;
 
 LIP_H      = 4.0;                  // pocket lip above the plate
 LIP_T      = 1.6;
-M3_CLR     = 3.4;
+M3_CLR     = fs_clear(FS_4_40);  // #4-40 free clearance (was M3 3.4)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 STRAP_SLOT = [4.0, 20.0];          // Y x X through-slots for the 16 mm cam straps
 STRAP_Y    = [SHELF_Y0 + 8.0, N_CHIN_Y1 - 12.0];
 
