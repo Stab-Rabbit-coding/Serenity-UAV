@@ -408,6 +408,14 @@ the lowest.
 
 ##### 1.1.4.3 *Bay Integration (replaces the R5 "16 hull boss sockets")*
 
+- [ ] **LG-BAYGEN-01 (open 2026-12-12, Theme H; owner: get it right with rigor and hold mass)
+      — `tools/generate_lg_bays.py` fails** (also at the session-start commit `70354e9`).
+    - **Fore:** a 5.9 mm³ chip counts as a second body; a 10 mm³ speck threshold would clear it.
+    - **Aft upper bolt:** blocked by the port wing root (979 mm³). Sliding it 34 mm gives bearing
+      FoS 3.48 against the 4.0 gate. Treating the wing as removable clears the driver path, but the
+      hardware then overlaps the wing root by 697 mm³.
+    - The plan's Theme H open item has the full measurements. Published bays unchanged; their
+      3.4 mm holes pass the SAE #4-40 bolt.
 - [ ] **LG-02 Bay mounting integration** — 4 bay plates (2 fore + 2 aft,
     mirrored cant) onto the cargo-shell flanks: 4× M3 through-bolts + printed
     internal backing plates on the 2 mm wall, flank-conforming spacer or

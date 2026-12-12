@@ -365,6 +365,22 @@ GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY.
   COVERED −1 (node saddle). −12.
 - Est. 1 / 2 / 2.
 
+- **Open item 2026-12-12 (owner: hull and cargo theme; get it right with rigor, and watch mass
+  creep). The landing-gear bay generator (`tools/generate_lg_bays.py`) fails at HEAD and at the
+  session-start commit `70354e9`, so this predates the Theme N work.** Measured findings:
+  1. **Fore bays:** a 5.9 mm³ (5 × 5 × 1 mm) flange chip, cut off by a keep-out, counts as a second
+     body. A 10 mm³ speck threshold clears it (fore bays then PASS, bearing FoS 4.14).
+  2. **Aft bays, upper bolt:** the driver keep-out meets the current port wing root (979 mm³ at
+     nominal) and clears only after 35 mm of slide (limit 30).
+     - **Slid 34 mm:** peak bolt tension 646 N (145 lbf); bearing FoS 3.48 against the 4.0 gate,
+       on the owner's 2,310 N cap (wall + 5 mm boss + 4 mm backing plate).
+     - **Wing treated as removable:** the driver path clears, but the bolt hardware (plate, washer
+       and nut under the skin) overlaps the installed wing root by 697 mm³.
+     - **Option not adopted (mass):** a thicker backing plate (6 mm gives about FoS 4.1, ESTIMATE
+       from the 3 / 4 mm caps).
+  3. **Published bays are unchanged:** their 0.134 in (3.4 mm) bolt holes pass the SAE #4-40 bolt
+     (0.112 in).
+  Tracked with LG-AFT-BOLT-01 below and WBS LG-02.
 **S10 — Middle/rear bays.** *Changed 2026-11-16 (Theme C): COOL-01 is superseded by S42–S54; the Flight Engineer box moves forward into the cargo duct (S44), so its room mount is re-scoped there.* FE room PDB mount, Simon bay, CF skid channels, COOL-01, HULL-FUSE-02,
 LG-AFT-BOLT-01, light mounts, `flight_engineer_{battery,pdb}_tray.scad`, battery boss pattern +
 swap hatch (emi-hardening items), retire or regenerate the legacy `head_shell24`/`cargo_sect_shell24`
