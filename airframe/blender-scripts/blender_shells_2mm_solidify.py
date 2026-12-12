@@ -154,7 +154,10 @@ def export_stl(obj, path):
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
-    bpy.ops.wm.stl_export(filepath=path, export_selected_objects=True)
+    if hasattr(bpy.ops.wm, "stl_export") and "stl_export" in dir(bpy.ops.wm):
+        bpy.ops.wm.stl_export(filepath=path, export_selected_objects=True)
+    else:  # Blender 4.0 and older: the legacy exporter (binary)
+        bpy.ops.export_mesh.stl(filepath=path, use_selection=True, ascii=False)
 
 
 def voxel_remesh(obj, pitch_mm):
