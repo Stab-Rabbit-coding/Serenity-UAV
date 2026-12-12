@@ -338,6 +338,13 @@ inserts, open mouth.)
     conflicts with SPAR-02's "DS3225 stands".
   - **Stale.** SPAR-20-8 (re-datum the nozzle drive on the trunnion, delete the spar crank) predates
     the servo nozzle drive (F1-B), and F1-B supersedes it.
+- **Theme N closeout checks 2026-12-12.**
+  - S2 wires (`nacelle64_assembly_check.py --stage wires`): both pods PASS; 10 AWG bend R ≥ 0.650 in (16.5 mm), wire to duct wall ≥ 0.088 in (2.24 mm), sweep interference 0 in³. Tool fix: degenerate faces dropped before the non-manifold split.
+  - S3 datum drift PASS; S4 `check_nacelle_deps --strict-parts` PASS.
+  - pytest 296 pass, 1 fail: `test_gear_tool_regression_at_13_lbm` (pre-existing, landing-gear theme).
+  - Joint register gains J-WING-SPAR-CLAMP (#4-40 SHCS + inserts, M1). Bay A parts now survive an STL round trip.
+  - SPAR-20-8 closed as superseded in all rollups.
+  - Open for owner: S6 exit text (collar → M1 clamp), SPAR-25-6 vs SPAR-02 actuator, OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO, SPAR-02.
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
 - Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.

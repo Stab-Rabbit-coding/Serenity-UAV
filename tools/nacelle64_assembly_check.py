@@ -90,6 +90,9 @@ def fix_nonmanifold(x: trimesh.Trimesh) -> trimesh.Trimesh:
     """Split the few non-manifold edges where two shell sheets touch along a line (CGAL output)."""
     x = x.copy()
     x.merge_vertices()
+    # the weld can collapse a sliver face to two distinct vertices; it has no area, drop it
+    x.update_faces(x.nondegenerate_faces())
+    x.remove_unreferenced_vertices()
     faces = x.faces.copy()
     verts = np.asarray(x.vertices)
     ed: dict = collections.defaultdict(list)
