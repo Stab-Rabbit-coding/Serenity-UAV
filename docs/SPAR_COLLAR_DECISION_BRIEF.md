@@ -168,9 +168,9 @@ corroboration.
 |---|---|---|
 | D1 | **The slit shall not open a path from the duct to outside air.** Make it blind at its outboard end (stopping inside the boss, short of the hull wall and flange), and seal the spar to the bore at the wall. The seal is the same cap or seal R25 already needs. | A 2 mm positive split gap runs along the spar. Outboard, the bore annulus leads to the wing root, which is an opening R25 does not allow. |
 | D2 | **Clamp screws captive** (retained in the upper ear when loosened). No loose washers. The ear inserts are pull-out-checked. | The ears are in the tail EDF's intake stream; a dropped or backed-out screw is ingested foreign object damage (FOD). |
-| D3 | **Ears on the downstream (aft, clock 0) side**, in the boss's own wake. Frontal area about 112 mm² behind the boss's about 480 mm², under 1 % of the 16,300 mm² station area. | Keeps the stream free area at its present margin (about 2x the floor) and keeps clamp hardware out of the boss's upstream face. |
+| D3 | **SUPERSEDED 2026-12-12 (§8.5): ears on top, clock 90.** Was: **ears on the downstream (aft, clock 0) side**, in the boss's own wake. Frontal area about 112 mm² behind the boss's about 480 mm², under 1 % of the 16,300 mm² station area. | Keeps the stream free area at its present margin (about 2x the floor) and keeps clamp hardware out of the boss's upstream face. |
 | D4 | **SAE fasteners (AGENTS.md, 2026-12-07):** 2 × #4-40 socket-head cap screws into #4-40 brass heat-set inserts, in place of M3. #4-40 major diameter 0.112 in (2.84 mm) is close to M3, so the grip estimate in §3 stands (T ≈ 115 lbf (510 N) per screw at 2.7 lbf·in (0.3 N·m), K 0.2, ASSUMED). Medium threadlocker (ASSUMED compatible with the insert, verify). | House rule; threadlocker because of the duct vibration and FOD (D2). |
-| D5 | **Service access from the belly service panel.** The panel is X ±42.5, Y 298–424, so the screws at X 72–80 need about a 1.2–1.5 in (30–38 mm) lateral reach, then a driver from above: 0.53–1.59 in (13.5–40.5 mm) of clear path measured. Specify a ball-end hex driver; **verify on the printed hull** before release. | The wing-removal task now goes through the sealed duct, not an open cargo bay. |
+| D5 | **Driver direction SUPERSEDED 2026-12-12 (§8.5): screws fore-aft, driven from forward.** **Service access from the belly service panel.** The panel is X ±42.5, Y 298–424, so the screws at X 72–80 need about a 1.2–1.5 in (30–38 mm) lateral reach, then a driver from above: 0.53–1.59 in (13.5–40.5 mm) of clear path measured. Specify a ball-end hex driver; **verify on the printed hull** before release. | The wing-removal task now goes through the sealed duct, not an open cargo bay. |
 | D6 | **The clamp must not shift the tilt-controller PCB or the worm wheel.** The ear block is clear of both (§8.1); keep a ≥ 0.12 in (3 mm) gap in the hull edit. | That board and the drive are the nearest duct equipment. |
 
 ### 8.3 What the duct does not change
@@ -190,3 +190,76 @@ Still UNVERIFIED:
 - the spar-bore cap / seal design (R25), which D1 depends on;
 - driver access on a physical hull (D5);
 - threadlocker compatibility with brass inserts in PA CF.
+
+## 8.5 Addendum 2026-12-12: ears re-sited to clock 90 (built)
+
+**Why.** The first M1 build put the ear block at clock 0 (aft). The cargo merge clips every added
+solid to the outer-skin envelope. Aft of the spar, the envelope has a pocket at X 71 to 78 mm, aft
+offset +16 to +28 mm, Z offset −6 to +2 mm. The clip deleted most of the ears. The rebuild still
+passed watertight and one-body, so those gates could not see it (learning:
+`docs/solutions/design-patterns/free-space-scan-must-include-the-envelope-that-clips-positives.md`).
+
+**Scan** (`merge_cargo_interior.py` meshes, port side, X 70.0 to 78.8, r 13.0 to 28.6 mm, every 15°).
+Clock 0 is aft (+Y) and clock 90 is up (+Z). "Hull in block" is hull material inside the ear block
+but outside the boss.
+
+| Clock (deg) | Inside envelope | Hull in block (mm³) | Free driver path, inner / outer screw (mm) |
+|---|---|---|---|
+| 0 | 0.44 | 540 | (not run) |
+| 45 | 0.99 | 109 | 12 / 6 |
+| 60 | 1.00 | 0.9 | 14 / 4 |
+| **90** | **1.00** | **4.8** | **33 / 24** (from forward) |
+| 120 | 1.00 | 2.1 | 11 / 9 |
+| 135 | 1.00 | 0.2 | 10 / 3 |
+| 180 | 1.00 | 27 | 23 / 14 |
+| 225 | 1.00 | 0.2 | 7 / 4 |
+
+The driver path is a 0.24 in (6 mm) cylinder along the screw axis, free of hull material and inside
+the envelope.
+
+**Choice: clock 90** (`SPAR_CLAMP_CLOCK_DEG`).
+- **Geometry:** the slit is vertical, above the spar. The ears stand on top of the boss. The two
+  #4-40 screws run fore-aft at X 74.4, r 18.6 and 24.6 mm. The heads face forward and the inserts
+  sit in the aft ear.
+- **Why 90:** it is the only angle with more than 0.79 in (20 mm) of driver path at both screws.
+  The path is 1.30 in (33 mm) and 0.94 in (24 mm), against about 0.6 in (15 mm) for a hex key's
+  short arm.
+- **Why not 180:** clock 180 keeps the screws vertical (the old D5) but gives at most 0.71 in
+  (18 mm) of path, and its slit would cut 27 mm³ of other hull.
+
+**Effect on D1 to D6.**
+- **D1 (blind slit and seal):** unchanged. The slit stops at |X| 79.0, and a probe at 79.5 is solid.
+- **D2 (captive screws):** unchanged. The thread-forming lip is now at the forward face of the
+  forward ear.
+- **D3 (ear location):** superseded.
+  - The ears now stand above the boss's shadow and face the stream.
+  - Frontal area normal to the flow (Y) is 8.8 mm × (28.6 − 15.05) mm ≈ 119 mm² (0.18 in²),
+    computed. That is under 1 % of the 16,300 mm² station area, the same order as the
+    112 mm² of D3.
+  - The screw heads face upstream; D2's captive lip covers the FOD case.
+- **D4 (SAE fasteners):** unchanged. The BOM now carries 4 × `SCREW-440-SHCS-SPAR`
+  (#4-40 × 1/2 in) and 4 × `INSERT-440-BRASS-SPAR`. `PRINT-SPAR-COLLAR` is retired (qty 0).
+- **D5 (service access):** the driver direction is superseded, from above to from forward. Reach
+  is still from the belly panel, and **still to be verified on a printed hull**.
+- **D6 (clear of the PCB and worm):** unchanged. The block at X 70 to 78.8 is clear of the
+  tilt-controller board (X 52 to 60) and the worm wheel (X 42 to 47).
+
+**Build and checks (2026-12-12).**
+- **Publish is HELD for an owner decision.** The published cargo STL (`16f73d0`, 2026-11-01) is
+  older than its own merge script. The script's 2026-11-01 fore-landing-gear yaw change
+  (−22.4° → −65.0°, `32c6138`) was never republished. A rebuild from source therefore also changes
+  the fore gear-bay region, by +9.6 / −7.0 cm³ per side, as well as adding the clamp. On that
+  rebuild, `gen_bay_a_fwd_mounts.py` also refused to write its hatch variant, which was not
+  watertight.
+- **Rebuild:** `CARGO_MERGE_OUT=… python3 merge_cargo_interior.py` gives a watertight, one-body
+  hull of 19.50 in³ (319,540 mm³), up by 0.183 in³ (2,993 mm³).
+- **Probes (both sides):**
+  - solid: both ears, the wall between the holes, and the blind slit end;
+  - void: the slit, both insert holes and both clearance holes.
+
+**Still UNVERIFIED.**
+- The #4-40 insert hole, 0.159 × 0.135 in (4.0 × 3.4 mm). Thread engagement with the
+  1/2 in screw is about 0.10 in (2.5 mm).
+- Screw and insert unit masses.
+- Driver reach on a printed hull.
+- The R25 seal.

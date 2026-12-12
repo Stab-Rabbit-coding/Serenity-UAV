@@ -114,7 +114,10 @@ all legal/regulatory matters are US jurisdiction.
   **lbf** for force, never bare "lb". Thrust, lift, and aerodynamic loads are forces; component
   weight and payload are masses. Airspeed and wind speed are always **kt**. All fasteners shall
   be **SAE (inch) sizes** (UNC/UNF screws, nuts and inserts, e.g. #1-72, #4-40, 6-32), never
-  metric.
+  metric. Hole, insert and head sizes come from `airframe/openscad/fasteners_sae.scad` (Python:
+  `tools/fasteners_sae.py`). A bought part with metric threads is swapped for an SAE-threaded
+  equivalent where one exists. Otherwise it is a **named exception** listed in that file's header
+  (for example, the QF2822 motor's own M3 mount threads).
 - **Part selection gate:** every IC, discrete semiconductor, and module shall pass
   `docs/SOURCING_POLICY.md` (no restricted-country silicon by manufacturer domicile/control;
   public, NDA-free datasheets) before it enters a schematic or BOM.

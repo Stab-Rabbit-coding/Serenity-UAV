@@ -1779,11 +1779,13 @@ def bake(mesh):
 #       joint at the wall is sealed on assembly (RTV, with the R25 spar-end cap).
 #   D2  captive screws: the upper-ear hole starts with a thread-forming lip (O2.6 x 1.5 mm), so a
 #       loosened screw stays in the ear and cannot fall into the tail-EDF intake.
-#   D3  ears on the downstream (aft, +Y) side, in the boss's own wake.
+#   D3  ears on the downstream (aft, +Y) side -- SUPERSEDED 2026-12-12: the aft site is 56 % outside
+#       the OML envelope; the ears are on top (clock 90). Duct blockage: Brief M SS8.4.
 #   D4  SAE: 2 x #4-40 socket-head cap screws into #4-40 brass heat-set inserts (AGENTS.md).  Only
 #       8.8 mm of boss is free between the face and the flange keep-out, so the two screws stand
 #       side by side RADIALLY (r 18.6 / 24.6) at one station, X 74.4.
-#   D5  screws vertical, heads up: 13.5-40.5 mm of driver path above (measured 2026-12-07).
+#   D5  driver access: SUPERSEDED 2026-12-12 by the clock-90 re-site (SPAR_CLAMP_CLOCK_DEG below):
+#       screws fore-aft, heads forward, 33 / 24 mm of free driver path (measured).
 #   D6  the ear block (X 70.0-78.8, r <= 28.6) is clear of the tilt-controller board (X 52-60) and
 #       the worm wheel (X 42-47).
 # Positive gap: closure to grip the smallest tube = pi x (20.4 - 19.9) = 1.57 mm < 2.2 mm slit
@@ -1810,9 +1812,41 @@ assert min(SPAR_CLAMP_SCREW_X - SPAR_CLAMP_EAR_X[0], SPAR_CLAMP_EAR_X[1] - SPAR_
 assert SPAR_CLAMP_EAR_T - SPAR_CLAMP_INSERT_L >= 2.0 - 1e-9, "insert bottom wall < 2.0 mm"
 
 
+# Clock angle of the slit and ears about the spar axis (0 = aft +Y, 90 = up +Z), re-sited 2026-12-12.
+# Clock 0 (the first build) put the ears 56 % outside the outer-skin envelope (an OML pocket aft of
+# the spar at dZ -6..+2 mm), so the envelope clip deleted them.  A scan of every 15 deg
+# (docs/SPAR_COLLAR_DECISION_BRIEF.md SS8.4) found clock 90 best: 100 % inside the envelope, 4.8 mm3 of
+# other hull material in the slit's reach, and a free driver path of 33 / 24 mm (inner / outer
+# screw) along the screw axis.  The screws then run fore-aft (heads forward, driven from forward);
+# D5's "vertical, heads up" is superseded by that measured path.
+SPAR_CLAMP_CLOCK_DEG = 90.0
+
+
 def _clamp_sides():
     """(sign, label): port +X, stbd mirrored about X_CL = 0."""
     return ((1.0, "port"), (-1.0, "stbd"))
+
+
+def _clamp_xform(mesh):
+    """Map a clamp-local mesh (x, r radial, t tangential; t > 0 = driver / head side) to the hull."""
+    th = math.radians(SPAR_CLAMP_CLOCK_DEG)
+    c, s = math.cos(th), math.sin(th)
+    mat = np.array([[1, 0, 0, 0],
+                    [0, c, -s, WING_SPAR_Y],
+                    [0, s, c, WING_SPAR_Z],
+                    [0, 0, 0, 1]], dtype=float)
+    mesh.apply_transform(mat)
+    return mesh
+
+
+def _local_box(x0, x1, r0, r1, t0, t1):
+    return _clamp_xform(box(x0, x1, r0, r1, t0, t1))
+
+
+def _local_t_cyl(x, r, t0, t1, rad):
+    """Cylinder along the clamp's tangential (screw) axis."""
+    cyl = trimesh.creation.cylinder(radius=rad, segment=[[x, r, t0], [x, r, t1]], sections=24)
+    return _clamp_xform(cyl)
 
 
 def spar_clamp_positives():
@@ -1821,34 +1855,28 @@ def spar_clamp_positives():
     h = SPAR_CLAMP_SLIT_W / 2.0 + SPAR_CLAMP_EAR_T
     for sg, lab in _clamp_sides():
         x0, x1 = sorted((sg * SPAR_CLAMP_EAR_X[0], sg * SPAR_CLAMP_EAR_X[1]))
-        out.append((f"{lab} spar clamp ears", box(
-            x0, x1, WING_SPAR_Y + SPAR_CLAMP_EAR_R[0], WING_SPAR_Y + SPAR_CLAMP_EAR_R[1],
-            WING_SPAR_Z - h, WING_SPAR_Z + h)))
+        out.append((f"{lab} spar clamp ears", _local_box(
+            x0, x1, SPAR_CLAMP_EAR_R[0], SPAR_CLAMP_EAR_R[1], -h, h)))
     return out
 
 
 def spar_clamp_negatives():
-    """Slit, insert holes (lower ear), captive clearance holes (upper ear) per side."""
+    """Slit, insert holes (far ear), captive clearance holes (driver-side ear) per side."""
     out = []
     hs = SPAR_CLAMP_SLIT_W / 2.0
-    top = WING_SPAR_Z + hs + SPAR_CLAMP_EAR_T
+    top = hs + SPAR_CLAMP_EAR_T
     for sg, lab in _clamp_sides():
         x0, x1 = sorted((sg * SPAR_CLAMP_SLIT_X[0], sg * SPAR_CLAMP_SLIT_X[1]))
-        out.append((f"{lab} spar clamp slit", box(
-            x0, x1, WING_SPAR_Y + WING_SPAR_BORE_D / 2.0 - 1.0,
-            WING_SPAR_Y + SPAR_CLAMP_EAR_R[1] + 1.0, WING_SPAR_Z - hs, WING_SPAR_Z + hs)))
+        out.append((f"{lab} spar clamp slit", _local_box(
+            x0, x1, WING_SPAR_BORE_D / 2.0 - 1.0, SPAR_CLAMP_EAR_R[1] + 1.0, -hs, hs)))
         xs = sg * SPAR_CLAMP_SCREW_X
         for r in SPAR_CLAMP_SCREW_R:
-            y = WING_SPAR_Y + r
-            out.append((f"{lab} clamp insert r{r}", z_cylinder(
-                xs, y, WING_SPAR_Z - hs - SPAR_CLAMP_INSERT_L, WING_SPAR_Z - hs + 0.1,
-                SPAR_CLAMP_INSERT_D / 2.0, sections=24)))
-            out.append((f"{lab} clamp clearance r{r}", z_cylinder(
-                xs, y, WING_SPAR_Z + hs - 0.1, top - SPAR_CLAMP_CAPTIVE_L,
-                SPAR_CLAMP_CLEAR_D / 2.0, sections=24)))
-            out.append((f"{lab} clamp captive lip r{r}", z_cylinder(
-                xs, y, top - SPAR_CLAMP_CAPTIVE_L - 0.1, top + 0.1,
-                SPAR_CLAMP_CAPTIVE_D / 2.0, sections=24)))
+            out.append((f"{lab} clamp insert r{r}", _local_t_cyl(
+                xs, r, -hs - SPAR_CLAMP_INSERT_L, -hs + 0.1, SPAR_CLAMP_INSERT_D / 2.0)))
+            out.append((f"{lab} clamp clearance r{r}", _local_t_cyl(
+                xs, r, hs - 0.1, top - SPAR_CLAMP_CAPTIVE_L, SPAR_CLAMP_CLEAR_D / 2.0)))
+            out.append((f"{lab} clamp captive lip r{r}", _local_t_cyl(
+                xs, r, top - SPAR_CLAMP_CAPTIVE_L - 0.1, top + 0.1, SPAR_CLAMP_CAPTIVE_D / 2.0)))
     return out
 
 
@@ -2063,7 +2091,7 @@ def build_positives(shell_tm, envelope_tm=None):
     # delete it.  main() unions it unclipped (build_unclipped_positives).
 
     feats.extend(m for _, m in spar_clamp_positives())
-    notes.append("WA-R3 integral spar clamp ears (aft, +Y) on both socket bosses")
+    notes.append(f"WA-R3 integral spar clamp ears (clock {SPAR_CLAMP_CLOCK_DEG:.0f}) on both socket bosses")
     return feats, notes
 
 

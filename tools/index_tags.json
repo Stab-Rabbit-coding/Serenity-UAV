@@ -1085,6 +1085,14 @@
       ],
       "archived": false
     },
+    "airframe/openscad/fasteners_sae.scad": {
+      "description": "fasteners_sae.scad -- single-source SAE (inch) fastener table for every printed part.",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/fuselage/access_panels_24in.scad": {
       "description": "access_panels_24in.scad",
       "tags": [
@@ -3293,7 +3301,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_A_Logic 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3313,7 +3321,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_A_Power 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3333,7 +3341,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_B_Logic 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3353,7 +3361,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Port_B_Power 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3373,7 +3381,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_A_Logic 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3393,7 +3401,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_A_Power 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3413,7 +3421,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_B_Logic 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3433,7 +3441,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 EscCover64_Stbd_B_Power 2026-06-11",
       "tags": [
         "cad-mesh",
         "power",
@@ -3453,7 +3461,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Port 2026-06-11",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -3462,7 +3470,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Stbd 2026-06-11",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -10311,7 +10319,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (232 items)",
+      "description": "Bill of materials, CSV (234 items)",
       "tags": [
         "bom",
         "specification"
@@ -10319,7 +10327,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (232 items)",
+      "description": "Bill of materials, JSON (234 items)",
       "tags": [
         "bom",
         "specification"
@@ -17032,6 +17040,13 @@
       ],
       "archived": false
     },
+    "tools/fasteners_sae.py": {
+      "description": "fasteners_sae.py -- Python view of airframe/openscad/fasteners_sae.scad (the single source).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/flight_envelope_endurance.py": {
       "description": "Flight-envelope and hover-endurance recompute for the split-battery aircraft.",
       "tags": [
@@ -18002,6 +18017,14 @@
       ],
       "archived": false
     },
+    "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py": {
+      "description": "Tests for tools/brief_l_spring_tab.py, and a pin that the ESC bay envelope agrees across its sources.",
+      "tags": [
+        "build-tooling",
+        "power"
+      ],
+      "archived": false
+    },
     "tools/tests/test_cargo_duct_layout_fit.py": {
       "description": "Tests for tools/cargo_duct_layout_fit.py (plan 002 U6, TEDF-06).",
       "tags": [
@@ -18023,6 +18046,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_cover_bosses_and_lug_wall.py": {
+      "description": "Tests for tools/servo_cover_bosses.py (zone pick) and tools/brief_l_lug_wall.py (hole rays).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_esc80_cooptimize.py": {
       "description": "Tests for tools/esc80_cooptimize.py (WBS NAC-64-ESC-80A).",
       "tags": [
@@ -18032,6 +18062,13 @@
     },
     "tools/tests/test_export_pcb_step.py": {
       "description": "Tests for tools/export_pcb_step.py (plan 2026-11-02-001 U12).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_fasteners_sae.py": {
+      "description": "Tests for tools/fasteners_sae.py, the Python view of airframe/openscad/fasteners_sae.scad.",
       "tags": [
         "build-tooling"
       ],
@@ -19707,6 +19744,7 @@
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
       "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
+      "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
       "airframe/openscad/fuselage/battery_tray.scad",
       "airframe/openscad/fuselage/belly_panel.scad",
@@ -20081,6 +20119,7 @@
       "airframe/freecad/assembly/SerenityAssembly.FCStd.bak2",
       "airframe/freecad/assembly/leg_2_scaled-oriented.stl",
       "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
+      "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
       "airframe/openscad/fuselage/battery_tray.scad",
       "airframe/openscad/fuselage/belly_panel.scad",
@@ -20862,6 +20901,7 @@
       "tools/plot_battery_bay.py",
       "tools/tests/fixtures/open_secure_esc/README.md",
       "tools/tests/fixtures/open_secure_esc/open_secure_esc_6s_50a_can485_faraday.kicad_pcb",
+      "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_nacelle64_esc_housing.py",
       "tools/tests/test_nacelle64_esc_outline.py",
       "tools/tests/test_nacelle_esc_service.py"
@@ -22606,6 +22646,7 @@
       "tools/export_assembly_meshes.py",
       "tools/export_landing_gear_stls.py",
       "tools/export_pcb_step.py",
+      "tools/fasteners_sae.py",
       "tools/flight_envelope_endurance.py",
       "tools/frame_inventory.py",
       "tools/gear_box_concept_fit.py",
@@ -22735,11 +22776,14 @@
       "tools/tests/test_bay_a_fwd_mounts.py",
       "tools/tests/test_bay_a_fwd_routes.py",
       "tools/tests/test_bay_a_thermal_budget.py",
+      "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_cargo_duct_layout_fit.py",
       "tools/tests/test_check_agents_size.py",
       "tools/tests/test_check_hull_tarballs.py",
+      "tools/tests/test_cover_bosses_and_lug_wall.py",
       "tools/tests/test_esc80_cooptimize.py",
       "tools/tests/test_export_pcb_step.py",
+      "tools/tests/test_fasteners_sae.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",
       "tools/tests/test_mesh_field.py",

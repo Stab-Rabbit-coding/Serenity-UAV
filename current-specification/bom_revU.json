@@ -2997,14 +2997,40 @@
       "Ref": "PRINT-SPAR-COLLAR",
       "Description": "spar_split_collar.stl — WA-R3/R17 split-collar pinch clamp for the Ø20 CF spar (fuselage-wall root clamp), 2 per aircraft",
       "Category": "Printed Part",
-      "Qty": "2",
+      "Qty": "0",
       "Unit_Mass_g": "11.1",
-      "Total_Mass_g": "22.2",
+      "Total_Mass_g": "0.0",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "NEW 2026-11-28 (S6). SCAD airframe/openscad/wings/spar_split_collar.scad: Ø30.2 OD x 20 mm, 5 mm wall, 2.0 mm split (1.06 mm still open on a 19.9 mm tube), 2 x M3 socket-head screws into 2 x M3x6 OLF heat-set inserts per collar (hardware from the existing M3 kit), no set screws. Mass = STL at the SLS PA CF density. Station on the spar placed by the fuselage-mid assembly (open)."
+      "Notes": "RETIRED 2026-12-12 (owner, Brief M option M1): the clamp is integral to the hull socket bosses (merge_cargo_interior.py SPAR_CLAMP_*, clock 90 deg). Kept at qty 0 for traceability; SCAD airframe/openscad/wings/spar_split_collar.scad is superseded. NEW 2026-11-28 (S6). SCAD airframe/openscad/wings/spar_split_collar.scad: Ø30.2 OD x 20 mm, 5 mm wall, 2.0 mm split (1.06 mm still open on a 19.9 mm tube), 2 x M3 socket-head screws into 2 x M3x6 OLF heat-set inserts per collar (hardware from the existing M3 kit), no set screws. Mass = STL at the SLS PA CF density. Station on the spar placed by the fuselage-mid assembly (open)."
+    },
+    {
+      "Ref": "SCREW-440-SHCS-SPAR",
+      "Description": "#4-40 UNC x 1/2 in socket-head cap screw, alloy steel - WA-R3 integral spar clamp (2 per side), driven from forward",
+      "Category": "Fastener",
+      "Qty": "4",
+      "Unit_Mass_g": "0.6",
+      "Total_Mass_g": "2.4",
+      "Supplier": "McMaster-Carr (part not yet selected)",
+      "Supplier_PN_or_Search": "#4-40 x 1/2 socket head cap screw",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "NEW 2026-12-12 (Brief M D4, SAE per AGENTS.md). Grip: 8.0 mm ear + 2.2 mm slit, leaving about 2.5 mm (0.10 in) in the 3.4 mm insert: VERIFY thread engagement against the chosen insert's length. Unit mass ASSUMED (no vendor drawing yet)."
+    },
+    {
+      "Ref": "INSERT-440-BRASS-SPAR",
+      "Description": "#4-40 brass heat-set insert - WA-R3 integral spar clamp (2 per side)",
+      "Category": "Fastener",
+      "Qty": "4",
+      "Unit_Mass_g": "0.3",
+      "Total_Mass_g": "1.2",
+      "Supplier": "McMaster-Carr (part not yet selected)",
+      "Supplier_PN_or_Search": "#4-40 heat-set insert for plastic",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "NEW 2026-12-12 (Brief M D4). Hole 0.159 in (4.0 mm) x 0.135 in (3.4 mm) is ASSUMED in merge_cargo_interior.py (SPAR_CLAMP_INSERT_D/L): VERIFY against the vendor drawing before print. Unit mass ASSUMED."
     },
     {
       "Ref": "CELL-6S-2200",

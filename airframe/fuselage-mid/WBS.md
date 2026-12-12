@@ -1656,6 +1656,20 @@ reported an 8.60 mm/side mortise foul against a correctly-sized mortise. See
     **BLOCKS flight release.**
 
 - [ ] **WA-R17 — Split-collar pinch clamp (WA-R3) — PART MADE 2026-11-28 (S6); placement open.**
+    - [x] **2026-12-12: superseded by Brief M option M1 (owner): the clamp is now integral to the
+          hull socket bosses** (`merge_cargo_interior.py` `SPAR_CLAMP_*`, clock 90).
+          - Slit 2.2 mm, blind at |X| 79.0.
+          - 2 × #4-40 SHCS into brass heat-set inserts per side.
+          - Hull rebuilt (scratch) and probed on both sides: ears, slit and holes as designed.
+          - [ ] **PUBLISH HELD (owner decision).** The published cargo STL (`16f73d0`, 2026-11-01)
+            predates the script's 2026-11-01 fore-landing-gear yaw change (−22.4° → −65.0°,
+            `32c6138`). A rebuild from source also changes the gear-bay region by +9.6 / −7.0 cm³
+            per side, besides the clamp.
+          - [ ] The Bay A hatch variant failed watertight on that rebuild.
+          - BOM: `PRINT-SPAR-COLLAR` retired (qty 0); `SCREW-440-SHCS-SPAR` and
+            `INSERT-440-BRASS-SPAR` added (4 each).
+          - The separate collar part below is kept for traceability.
+          - Brief M §8.5.
     - [x] `airframe/openscad/wings/spar_split_collar.scad` -> `airframe/stls/wings/spar_split_collar.stl`:
           - Ø1.19 in (30.2 mm) OD x 0.79 in (20 mm); 5 mm wall over a 20.2 mm slide-on bore.
           - 2.0 mm split. 1.06 mm stays open after closing on a 19.9 mm tube (asserted).
