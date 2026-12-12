@@ -866,26 +866,26 @@
       "Description": "head_cargo_shell24_2mm_merged.stl — One-piece head+cargo hull (SLS) with fused canonical gear box",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "653.3",
-      "Total_Mass_g": "653.3",
+      "Unit_Mass_g": "673.4",
+      "Total_Mass_g": "673.4",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (plan 2026-10-31-001 R2; REF-MAT-011..013)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-03). One-piece SLS forward hull (head+cargo) with the canonical Henning gear box fused in as 2 mm skin (PR 276). PRINT FROM: airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl, shipped as head_cargo_shell24_2mm_merged.stl.tar.gz (unpack: tar -xzf airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz -C airframe/stls/fuselage). Watertight, one body, volume 588.54 cc. Mass 653.3 g is STL volume x 1.11 g/cc (DuraForm PA CF datasheet solid density, 3DS-30108A [REF-MAT-015]); it was 618.0 g on the old FDM 1.05 g/cc basis (PR 276 reports the gear box alone at about +117 g). Built by tools/merge_head_cargo_shell.py. Replaces PRINT-HEAD-SHELL, PRINT-CARGO-SECT, PRINT-HEAD-CARGO-COLLAR and PRINT-BATT-CRADLE. Nose electronics are serviced through the cargo bay (owner, 2026-10-31). OPEN: vendor and build-machine agreement (docs/SLS_PRINT_ORIENTATION.md), bolted gear-bay parts not regenerated for the box (PR 276)."
+      "Notes": "Rev U (2026-11-03). One-piece SLS forward hull (head+cargo) with the canonical Henning gear box fused in as 2 mm skin (PR 276). PRINT FROM: airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl, shipped as head_cargo_shell24_2mm_merged.stl.tar.gz (unpack: tar -xzf airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz -C airframe/stls/fuselage). Watertight, one body, volume 588.54 cc. Mass 653.3 g is STL volume x 1.11 g/cc (DuraForm PA CF datasheet solid density, 3DS-30108A [REF-MAT-015]); it was 618.0 g on the old FDM 1.05 g/cc basis (PR 276 reports the gear box alone at about +117 g). Built by tools/merge_head_cargo_shell.py. Replaces PRINT-HEAD-SHELL, PRINT-CARGO-SECT, PRINT-HEAD-CARGO-COLLAR and PRINT-BATT-CRADLE. Nose electronics are serviced through the cargo bay (owner, 2026-10-31). OPEN: vendor and build-machine agreement (docs/SLS_PRINT_ORIENTATION.md), bolted gear-bay parts not regenerated for the box (PR 276). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 653.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-MIDDLE-REAR-ONEPIECE",
       "Description": "middle_rear_shell24_2mm_merged.stl — One-piece middle+rear hull (SLS)",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "431.5",
-      "Total_Mass_g": "431.5",
+      "Unit_Mass_g": "437.7",
+      "Total_Mass_g": "437.7",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (plan 2026-10-31-001 R2)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-03). One-piece SLS aft hull (middle horseshoe ring + inner neck + rear), blended loft Y 501-530.5 (WBS 0.13). PRINT FROM: airframe/stls/fuselage/middle_rear_shell24_2mm_merged.stl, shipped as middle_rear_shell24_2mm_merged.stl.tar.gz (unpack with tar -xzf into airframe/stls/fuselage). Watertight; volume 388.71 cc. Mass 431.5 g is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); it was 408.1 g on the old FDM 1.05 g/cc basis. Built by tools/merge_middle_rear_shell.py. Replaces PRINT-MIDDLE-CANONICAL (190.9 g), PRINT-REAR-NECK-INTAKE (243.2 g) and PRINT-MIDDLE-REAR-COLLAR (16 g) = 450.1 g on the FDM basis (475.8 g at 1.11 g/cc). The plan 2026-10-31-001 mass target of 333 g (0.80 of 417.9 g, FDM basis) is NOT met (431.5 g at 1.11 g/cc); gates G1-G3 stay open (weigh a printed shell, wall stiffness/drop check, trim band). The cargo/middle splice collar stays."
+      "Notes": "Rev U (2026-11-03). One-piece SLS aft hull (middle horseshoe ring + inner neck + rear), blended loft Y 501-530.5 (WBS 0.13). PRINT FROM: airframe/stls/fuselage/middle_rear_shell24_2mm_merged.stl, shipped as middle_rear_shell24_2mm_merged.stl.tar.gz (unpack with tar -xzf into airframe/stls/fuselage). Watertight; volume 388.71 cc. Mass 431.5 g is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); it was 408.1 g on the old FDM 1.05 g/cc basis. Built by tools/merge_middle_rear_shell.py. Replaces PRINT-MIDDLE-CANONICAL (190.9 g), PRINT-REAR-NECK-INTAKE (243.2 g) and PRINT-MIDDLE-REAR-COLLAR (16 g) = 450.1 g on the FDM basis (475.8 g at 1.11 g/cc). The plan 2026-10-31-001 mass target of 333 g (0.80 of 417.9 g, FDM basis) is NOT met (431.5 g at 1.11 g/cc); gates G1-G3 stay open (weigh a printed shell, wall stiffness/drop check, trim band). The cargo/middle splice collar stays. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 431.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TWIN-PACK-TRAY",
@@ -2738,13 +2738,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "328.5",
-      "Total_Mass_g": "657",
+      "Unit_Mass_g": "330.2",
+      "Total_Mass_g": "660.4",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 328.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 328.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",
@@ -2842,13 +2842,13 @@
       "Description": "nacelle_esc_cover_64mm_{port,stbd}_{a,b}.stl — hinged-ESC bay access cover, four distinct parts",
       "Category": "Printed Part",
       "Qty": "4",
-      "Unit_Mass_g": "7.2",
-      "Total_Mass_g": "28.8",
+      "Unit_Mass_g": "7.4",
+      "Total_Mass_g": "29.6",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW, NO MESH: NOT PUBLISHED. Required before flight; blocked on the ESC part selection (WBS NAC-64-ESC-80A), which sets the bay. Mass is the roll-up estimate (50 mm covers x K), 4 x 9.5 g = 37.9 g with SLS density. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 6.6 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW, NO MESH: NOT PUBLISHED. Required before flight; blocked on the ESC part selection (WBS NAC-64-ESC-80A), which sets the bay. Mass is the roll-up estimate (50 mm covers x K), 4 x 9.5 g = 37.9 g with SLS density. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 7.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "MOTOR-QF2822-2300KV",

@@ -3171,7 +3171,24 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
               - Housing plate: 0.060 in.
               - Gates: pivot residual −0.08 mm (CONVERGED, 106.2 mm); drive PASS; ESC webs
                 3.17 / 3.18 mm; tilt sweep 0 in³ on both sides (trunnion and pinion mesh only).
-        - [ ] Fuselage batch (about 20 SCAD files, merge-script pilots) and the BOM rows.
+        - [x] **Fuselage batch, 2026-12-12 (`f8fd0b1`, `b525bb4`).** An inventory of live
+              joints found most fuselage SCADs legacy or retired. Live joints converted by fit (every
+              hole equal or smaller, so no wall thins):
+              - **#4-40:** hull-boss inserts (tilt feet, chin shelf, gateway tray, winch pedestal);
+                tilt-bracket feet; chin and gateway trays; worm and wheel set screws; LG bay-plate
+                bolts in the hull.
+              - **#2-56:** Observer tray and Bay A inserts and clearances; brake guide; GPS ring and
+                pilots; LG foot cross-bolt and retention set screw.
+              - **Named exception:** the Pololu 20D gearmotor face is tapped M2.5. The M3 hip pin is
+                a pin, not a thread.
+              - **Republished:** cargo parts (the tilt bracket was stale against its SCAD since
+                2026-10-26) and the hull with the new bores (M1 clamp re-probed 14/14). BOM text
+                converted (Ref ids kept); BOM mesh sync PASS; AUW 6,661 g.
+              - **Not regenerated:** the LG bays. Their generator fails independently of this work;
+                see LG-BAYGEN-01 (Theme H). Their 3.4 mm holes pass a #4-40 bolt.
+              - **VERIFY, not converted (live status unclear):** bow sensor faceplate (M2 flat
+                heads), access panels (M3 / M2.5 pilot), the Observer standoff, the wing pylon bolt
+                circle (pylon retired).
     - [ ] **NAC-64-SVC-01 — install/remove path (owner requirement 2026-10-03:
         motors, rotors, ESCs and harnesses must be installable and removable).**
         Adopted path, analysed by Claude Opus 5.5: rotor 1 services through the
