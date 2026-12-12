@@ -209,9 +209,8 @@ PRINTED = [
     # WA-R17 split-collar pinch clamp (S6 part 2026-11-28), one per side on the spar at the
     # fuselage wall; classified 2026-12-06 (issue #318 gate).  The pair is symmetric about the
     # centreline, so it sits at the spar station; its exact Y on the spar is still open.
-    ("PRINT-SPAR-COLLAR", "wings/spar_split_collar.stl", 2,
-     ("st", (X_CL, hd.SPAR_Y, hd.SPAR_Z),
-      "ESTIMATE: one per side at the fuselage wall on the spar (WA-R17 station open)")),
+    # PRINT-SPAR-COLLAR retired 2026-12-12 (Brief M option M1): the clamp is integral to the hull
+    # socket bosses, so its mass is in the cargo shell mesh; the #4-40 hardware is classified below.
     ("PRINT-CARGO-DOOR-PORT", "fuselage/cargo/cargo_door_port.stl", 1, "hull"),
     ("PRINT-CARGO-DOOR-STBD", "fuselage/cargo/cargo_door_stbd.stl", 1, "hull"),
     ("(hinge retention, merged-in part)", "fuselage/cargo/cargo_hinge_retention.stl", 1, "hull"),
@@ -320,6 +319,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "CONDUIT-PTFE": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-hull-length conduit")),
     "LED-WS2812C-NAC": (4, "pivot"),
     "INSERT-M3-WING": (8, SPAR_ST),
+    "SCREW-440-SHCS-SPAR": (4, SPAR_ST),    # M1 integral spar clamp, 2 per side (Brief M D4)
+    "INSERT-440-BRASS-SPAR": (4, SPAR_ST),
     "LG-SPRING-WIRE": (8, ((X_CL, 355.7, 110.0), "gear bays, 4 corners (sym)")),
     # LG-DUCTILE-WIRE retired 2026-10-27 (LG-LOADPATH-A1B): Qty 0
     "LG-DUCTILE-WIRE": (0, ((X_CL, 355.7, 110.0), "gear bays, 4 corners (sym)")),

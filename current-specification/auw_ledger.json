@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 74732025.459697,
-   "T_W": 1.402815,
+   "I_pitch_gmm2": 75189035.599145,
+   "T_W": 1.400179,
    "cg": [
-    -0.110703,
-    347.91752,
-    157.461241
+    -0.110597,
+    347.94066,
+    157.472289
    ],
-   "k_pitch_mm": 105.159711,
-   "mass_g": 6757.841215
+   "k_pitch_mm": 105.381612,
+   "mass_g": 6770.563853
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 75090636.791539,
-   "T_W": 1.382561,
+   "I_pitch_gmm2": 75547715.824579,
+   "T_W": 1.38,
    "cg": [
-    -0.109104,
-    347.495674,
-    157.916602
+    -0.109003,
+    347.519262,
+    157.926647
    ],
-   "k_pitch_mm": 104.647979,
-   "mass_g": 6856.841215
+   "k_pitch_mm": 104.868749,
+   "mass_g": 6869.563853
   },
   "hover_4000": {
-   "I_pitch_gmm2": 74876842.849709,
-   "T_W": 1.429855,
+   "I_pitch_gmm2": 75333899.106327,
+   "T_W": 1.427117,
    "cg": [
-    -0.112837,
-    347.187655,
-    158.902358
+    -0.112724,
+    347.212637,
+    158.910859
    ],
-   "k_pitch_mm": 106.271216,
-   "mass_g": 6630.041215
+   "k_pitch_mm": 106.49294,
+   "mass_g": 6642.763853
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 83465649.62457,
-   "T_W": 1.425984,
+   "I_pitch_gmm2": 83926865.758704,
+   "T_W": 1.42326,
    "cg": [
-    -0.112531,
-    337.868793,
-    159.176989
+    -0.11242,
+    337.911508,
+    159.184942
    ],
-   "k_pitch_mm": 112.048756,
-   "mass_g": 6648.041215
+   "k_pitch_mm": 112.250552,
+   "mass_g": 6660.763853
   }
  },
  "cooling_airflow": {
@@ -83,30 +83,30 @@
   "status": "PROVISIONAL -- ASSUMED heat loads, film coefficients and fan model"
  },
  "nacelle_printed_unit_g": {
-  "PRINT-NAC64-CARTRIDGE": 41.81,
-  "PRINT-NAC64-ESC-COVER": 7.18,
-  "PRINT-NAC64-POD": 328.49,
-  "PRINT-NAC64-TRUNNION": 9.84,
+  "PRINT-NAC64-CARTRIDGE": 41.83,
+  "PRINT-NAC64-ESC-COVER": 7.38,
+  "PRINT-NAC64-POD": 330.17,
+  "PRINT-NAC64-TRUNNION": 9.85,
   "PRINT-NOZ64-FLAP": 4.06,
   "PRINT-NOZ64-FLAP-SEAL": 4.37,
   "PRINT-NOZ64-RING": 8.29,
-  "PRINT-NOZ64-THROAT": 26.29
+  "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.083466,
-  "I_lbm_in2": 285.216705,
+  "I_kg_m2": 0.083927,
+  "I_lbm_in2": 286.792761,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.411368
+  "k_pitch_in": 4.419313
  },
  "rows_hover": [
   {
    "cg": [
     -1.0,
-    280.1,
-    167.3
+    280.5,
+    166.9
    ],
    "kind": "PRINT",
-   "mass_g": 653.28,
+   "mass_g": 673.4,
    "name": "head_cargo_shell24_2mm_merged",
    "ref": "PRINT-HEAD-CARGO-ONEPIECE",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -118,7 +118,7 @@
     158.8
    ],
    "kind": "PRINT",
-   "mass_g": 431.47,
+   "mass_g": 437.71,
    "name": "middle_rear_shell24_2mm_merged",
    "ref": "PRINT-MIDDLE-REAR-ONEPIECE",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -150,11 +150,11 @@
   {
    "cg": [
     0.0,
-    96.6,
+    96.7,
     210.5
    ],
    "kind": "PRINT",
-   "mass_g": 25.54,
+   "mass_g": 25.48,
    "name": "bay_a_cn1_drawer",
    "ref": "PRINT-BAY-A-DRAWER",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -173,12 +173,12 @@
   },
   {
    "cg": [
-    -0.0,
+    0.0,
     117.7,
     229.5
    ],
    "kind": "PRINT",
-   "mass_g": 10.14,
+   "mass_g": 10.13,
    "name": "bay_a_fc1_shelf",
    "ref": "PRINT-BAY-A-SHELF",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -190,7 +190,7 @@
     255.1
    ],
    "kind": "PRINT",
-   "mass_g": 6.97,
+   "mass_g": 7.0,
    "name": "bay_a_hatch_flange",
    "ref": "PRINT-BAY-A-HATCH-FLANGE",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -266,18 +266,6 @@
    "name": "wing_root_flange_stbd",
    "ref": "PRINT-WING-ROOT-FLANGE",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    0.0,
-    339.4,
-    146.9
-   ],
-   "kind": "PRINT",
-   "mass_g": 22.21,
-   "name": "spar_split_collar",
-   "ref": "PRINT-SPAR-COLLAR",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: one per side at the fuselage wall on the spar (WA-R17 station open)"
   },
   {
    "cg": [
@@ -706,7 +694,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 982.12,
+   "mass_g": 984.62,
    "name": "Nacelle port rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -718,7 +706,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 982.12,
+   "mass_g": 984.62,
    "name": "Nacelle stbd rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -1566,6 +1554,30 @@
   {
    "cg": [
     0.0,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 2.4,
+   "name": "SCREW-440-SHCS-SPAR",
+   "ref": "SCREW-440-SHCS-SPAR",
+   "source": "BOM Unit_Mass_g; wing spar station, both sides (sym)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 1.2,
+   "name": "INSERT-440-BRASS-SPAR",
+   "ref": "INSERT-440-BRASS-SPAR",
+   "source": "BOM Unit_Mass_g; wing spar station, both sides (sym)"
+  },
+  {
+   "cg": [
+    0.0,
     355.7,
     110.0
    ],
@@ -2189,7 +2201,7 @@
   },
   {
    "cg": [
-    0.0,
+    -0.0,
     59.8,
     237.4
    ],
@@ -2297,10 +2309,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2386.904,
+  "BOM": 2390.504,
   "GAP": 295.9714,
-  "NACELLE": 1972.038432,
-  "PRINT": 1975.127383
+  "NACELLE": 1977.044126,
+  "PRINT": 1979.244327
  },
  "thrust_gf": 9480.0,
  "unclassified": []

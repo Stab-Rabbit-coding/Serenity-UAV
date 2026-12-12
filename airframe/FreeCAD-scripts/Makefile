@@ -54,6 +54,7 @@ FUSELAGE_HULLS := \
     $(FUSELAGE)/head_cargo_shell24_2mm_merged_hatch.stl \
     $(FUSELAGE)/middle_rear_shell24_2mm_merged.stl
 MIDDLE_REAR_HULL_TARBALL := $(FUSELAGE)/middle_rear_shell24_2mm_merged.stl.tar.gz
+FWD_HATCH_HULL_TARBALL := $(FUSELAGE)/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz
 
 # ---- OpenSCAD flags -------------------------------------------
 # --hardwarnings: treat parameter warnings as errors
@@ -162,6 +163,9 @@ assembly: stls $(FUSELAGE_HULLS)
 
 $(FUSELAGE)/middle_rear_shell24_2mm_merged.stl: $(MIDDLE_REAR_HULL_TARBALL)
 	tar -xzf $< -C $(FUSELAGE) middle_rear_shell24_2mm_merged.stl
+
+$(FUSELAGE)/head_cargo_shell24_2mm_merged_hatch.stl: $(FWD_HATCH_HULL_TARBALL)
+	tar -xzf $< -C $(FUSELAGE) head_cargo_shell24_2mm_merged_hatch.stl
 
 # ============================================================
 # Fuselage accessory rules

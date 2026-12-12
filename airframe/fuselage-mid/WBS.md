@@ -1661,11 +1661,26 @@ reported an 8.60 mm/side mortise foul against a correctly-sized mortise. See
           - Slit 2.2 mm, blind at |X| 79.0.
           - 2 × #4-40 SHCS into brass heat-set inserts per side.
           - Hull rebuilt (scratch) and probed on both sides: ears, slit and holes as designed.
-          - [ ] **PUBLISH HELD (owner decision).** The published cargo STL (`16f73d0`, 2026-11-01)
+          - [x] **PUBLISHED 2026-12-12 (owner: rebuild from source).** Was: PUBLISH HELD (owner decision). The published cargo STL (`16f73d0`, 2026-11-01)
             predates the script's 2026-11-01 fore-landing-gear yaw change (−22.4° → −65.0°,
             `32c6138`). A rebuild from source also changes the gear-bay region by +9.6 / −7.0 cm³
             per side, besides the clamp.
-          - [ ] The Bay A hatch variant failed watertight on that rebuild.
+          - [x] The Bay A hatch variant failed watertight on that rebuild; fixed 2026-12-12 in `_mesh`
+            (manifold decomposition and merge map), and the hatch hull now includes the gear box.
+    - [x] **2026-12-12: hull skin 0.080 in (2.032 mm), owner (was 2.0 mm).** All four sections were
+          rebuilt from source on Blender 4.2.23 LTS (download.blender.org; Ubuntu's 4.0 breaks the
+          scripts), through to publish.
+          - Fore gear yaw −65.0° (from the script; never published before).
+          - Interior lettering archived.
+          - Pipeline fixes: float64 welded manifold conversion, manifold merge maps, and no
+            `fix_normals` on capped shells (it flipped the middle cavity: 2.34e6 instead of 2.36e5 mm³).
+          - Published: head 10.37 in³ (169,857 mm³); middle 10.80 in³ (177,039 mm³); rear
+            13.63 in³ (223,320 mm³); cargo 19.67 in³ (322,294 mm³), with the M1 clamp probed on
+            both sides; head+cargo 37.01 in³ (606.5 cm³); middle+rear 24.06 in³ (394.3 cm³),
+            loft wall 0.083 in (2.12 mm).
+          - `verify_shells --published` ALL PASS; tarballs current.
+          - AUW hover_twin_2200 14.68 lbm (6,661 g), T/W 1.42; `auw_ledger --check` PASS.
+
           - BOM: `PRINT-SPAR-COLLAR` retired (qty 0); `SCREW-440-SHCS-SPAR` and
             `INSERT-440-BRASS-SPAR` added (4 each).
           - The separate collar part below is kept for traceability.

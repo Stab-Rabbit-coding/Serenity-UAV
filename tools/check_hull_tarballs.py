@@ -40,7 +40,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HULL_DIR = Path("airframe/stls/fuselage")
-HULL_PIECES = ["head_cargo_shell24_2mm_merged", "middle_rear_shell24_2mm_merged"]
+HULL_PIECES = ["head_cargo_shell24_2mm_merged", "middle_rear_shell24_2mm_merged",
+               "head_cargo_shell24_2mm_merged_hatch"]  # hatch variant: 111 MB with the gear box (2026-12-12)
 BLOB_LIMIT = 95 * 1024 * 1024  # GitHub rejects 100 MiB; fail before that
 
 

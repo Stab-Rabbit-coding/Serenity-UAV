@@ -356,7 +356,7 @@
       "archived": false
     },
     "airframe/blender-scripts/add_structural_features.py": {
-      "description": "Python script",
+      "description": "add_structural_features.py \u2014 add structural features to the four baked fuselage shells.",
       "tags": [
         "cad-mesh",
         "structural"
@@ -456,7 +456,7 @@
       "archived": false
     },
     "airframe/blender-scripts/engrave_plaques.py": {
-      "description": "engrave_plaques.py \u2014 engrave flat recessed name plaques into the interior",
+      "description": "RETIRED 2026-12-12 (owner): the interior-mark requirement is archived (airframe/fuselage-mid/WBS.md); this",
       "tags": [
         "cad-mesh",
         "structural"
@@ -464,7 +464,7 @@
       "archived": false
     },
     "airframe/blender-scripts/engrave_shuttles.py": {
-      "description": "engrave_shuttles.py \u2014 engrave the INARA / RIVER avionics-bay marks into the",
+      "description": "RETIRED 2026-12-12 (owner): the interior-mark requirement is archived (airframe/fuselage-mid/WBS.md); this",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2865,16 +2865,15 @@
       "archived": false
     },
     "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz": {
-      "description": "q_ \u01e8\u0010Gv\u07a6\u001aZxrx[\u0000e\u0016\u0019\"x\u0019\u0649&fVZ\u001bY~*\u0019:5<\u99a5 ;\u0013\u0014|e",
+      "description": "\u8b19:''E\u01e1(8nu\\\u028a",
       "tags": [
         "structural"
       ],
       "archived": false
     },
-    "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl": {
-      "description": "STL mesh (binary)",
+    "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz": {
+      "description": "B wV\u03fa)#[\u0018|\u0013\u02c1",
       "tags": [
-        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -3172,7 +3171,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/middle_rear_shell24_2mm_merged.stl.tar.gz": {
-      "description": "]|n",
+      "description": "k\u0002middle_rear_shell24_2mm_merged.stl.tar\u0000uTU[\u0014li(\u0015,",
       "tags": [
         "structural"
       ],
@@ -3187,7 +3186,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/middle_shell24_2mm_repaired.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 middle_shell24_2mm_repaired",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 Middle_Shell structural-features 2026-06-14",
       "tags": [
         "cad-mesh",
         "structural"
@@ -16693,7 +16692,7 @@
       "archived": false
     },
     "tools/auw_ledger.py": {
-      "description": "Python script",
+      "description": "Serenity UAV -- bottom-up all-up-weight, CG, pitch inertia and hover T/W.",
       "tags": [
         "build-tooling"
       ],
@@ -16845,7 +16844,7 @@
       "archived": false
     },
     "tools/cargo_layout_fit.py": {
-      "description": "Python script",
+      "description": "cargo_layout_fit.py -- measure a proposed cargo-section equipment layout",
       "tags": [
         "build-tooling"
       ],
@@ -19958,7 +19957,7 @@
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
       "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz",
-      "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl",
+      "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz",
       "airframe/stls/fuselage/head_cargo_splice_collar.stl",
       "airframe/stls/fuselage/head_shell24.stl",
       "airframe/stls/fuselage/head_shell24_2mm_repaired.stl",
@@ -20323,7 +20322,6 @@
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
-      "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl",
       "airframe/stls/fuselage/head_cargo_splice_collar.stl",
       "airframe/stls/fuselage/head_shell24.stl",
       "airframe/stls/fuselage/head_shell24_2mm_repaired.stl",

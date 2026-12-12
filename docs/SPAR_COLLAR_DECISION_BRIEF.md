@@ -245,7 +245,7 @@ the envelope.
   tilt-controller board (X 52 to 60) and the worm wheel (X 42 to 47).
 
 **Build and checks (2026-12-12).**
-- **Publish is HELD for an owner decision.** The published cargo STL (`16f73d0`, 2026-11-01) is
+- **PUBLISHED 2026-12-12** (owner: rebuild from source), at the 0.080 in hull skin. The clamp was probed on the published cargo, both sides, all 14 probes as designed. Earlier note, kept as record: **Publish is HELD for an owner decision.** The published cargo STL (`16f73d0`, 2026-11-01) is
   older than its own merge script. The script's 2026-11-01 fore-landing-gear yaw change
   (−22.4° → −65.0°, `32c6138`) was never republished. A rebuild from source therefore also changes
   the fore gear-bay region, by +9.6 / −7.0 cm³ per side, as well as adding the clamp. On that
