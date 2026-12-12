@@ -141,10 +141,10 @@ def engrave(shell, label, anchor, wall_dir, read_dir):
     # keep only the letter slab within the allowed depth band
     band = trimesh.creation.box(extents=(W, H, POCKET_D + LETTER_D + 2.0))
     band.apply_transform(Tl)
-    letters = trimesh.boolean.intersection([letters, band], engine=ENG)
+    letters = trimesh.boolean.intersection([letters, band], engine=ENG, check_volume=False)
 
-    shell = trimesh.boolean.difference([shell, pocket], engine=ENG)
-    shell = trimesh.boolean.difference([shell, letters], engine=ENG)
+    shell = trimesh.boolean.difference([shell, pocket], engine=ENG, check_volume=False)
+    shell = trimesh.boolean.difference([shell, letters], engine=ENG, check_volume=False)
     print(f"  {label}: S={S.round(1).tolist()} plaque {W:.0f}x{H:.0f} mm engraved")
     return shell
 

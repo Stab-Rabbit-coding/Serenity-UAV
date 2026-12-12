@@ -71,16 +71,16 @@ def main():
     opened = load(os.path.join(PARTS, "cargo_inner_opened.stl"))
     orig = load(os.path.join(PARTS, "cargo_sect_shell24_2mm_repaired__inner.stl"))
 
-    void = trimesh.boolean.intersection([opened, orig], engine=ENG)
+    void = trimesh.boolean.intersection([opened, orig], engine=ENG, check_volume=False)
     void_dil = dilate_void(void, LAYER_MM, PITCH)
-    layer = trimesh.boolean.intersection([shell, void_dil], engine=ENG)
+    layer = trimesh.boolean.intersection([shell, void_dil], engine=ENG, check_volume=False)
     print(f"cavity-adjacent layer: facets={len(layer.faces)} vol={layer.volume:.0f}")
 
     for stem in ("inara", "river"):
         text = load(os.path.join(PARTS, f"text_{stem}.stl"))
-        cut = trimesh.boolean.intersection([text, layer], engine=ENG)
+        cut = trimesh.boolean.intersection([text, layer], engine=ENG, check_volume=False)
         print(f"  {stem}: recess facets={len(cut.faces)} vol={cut.volume:.0f}")
-        shell = trimesh.boolean.difference([shell, cut], engine=ENG)
+        shell = trimesh.boolean.difference([shell, cut], engine=ENG, check_volume=False)
 
     # Drop tiny sliver islands the recess booleans can shed.
     comps = shell.split(only_watertight=False)
