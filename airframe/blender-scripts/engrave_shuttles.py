@@ -32,7 +32,21 @@ PITCH = 1.0
 
 
 def load(p):
-    return trimesh.load(p, process=True)
+    return _weld(trimesh.load(p, process=True))
+
+def _weld(m):
+    """Weld a reloaded STL through manifold3d.  A float32 STL round trip can leave a few
+    edges shared by more than two faces, so trimesh calls the mesh "not a volume" although
+    manifold3d reads it as a valid solid (Blender 4.0 rebuild, 2026-12-12)."""
+    import manifold3d as m3
+    import numpy as np
+    if m.is_volume:
+        return m
+    q = m3.Mesh(m.vertices.astype(np.float32), m.faces.astype(np.uint32))
+    q.merge()
+    r = m3.Manifold(q).to_mesh()
+    return trimesh.Trimesh(np.asarray(r.vert_properties)[:, :3], np.asarray(r.tri_verts))
+
 
 
 def dilate_void(void, layer_mm, pitch):
