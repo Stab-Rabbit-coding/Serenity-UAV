@@ -1159,7 +1159,7 @@ were **DEFERRED to former Phase 11** — do not cut or modify the inner neck bef
     ventral region (the open −Z side of the horseshoe). Define the mounting bay / strap points there;
     keep mass low and central for CG. Coordinate with §1.4.5 (power distribution).
 
-- [ ] **Avionics-bay interior name marks (DEFERRED, 2026-06-13).** Engrave/emboss bay identifiers
+- [x] (ARCHIVED 2026-12-12, owner: "Discard the engraving, archive the requirement." Not built. The 0.080 in (2.032 mm) hull rebuild under Blender 4.0 produced empty shuttle recesses and non-watertight head and cargo plaques, and the marks are cosmetic only. The hull now publishes with no interior lettering. `make_bay_text.py`, `make_shuttle_text.py`, `engrave_plaques.py` and `engrave_shuttles.py` are kept for reference but are no longer in the hull pipeline.) **Avionics-bay interior name marks (DEFERRED, 2026-06-13).** Engrave/emboss bay identifiers
     (INARA port shuttle, RIVER stbd shuttle, SHEPHERD head fwd, SIMON middle dorsal, FLIGHT ENGINEER middle
     ventral) on each bay interior. First attempt (flat recessed plaque via `engrave_plaques.py`) did
     not read cleanly on the morph-opened organic cavity walls; pending a method decision (raised letters

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+RETIRED 2026-12-12 (owner): the interior-mark requirement is archived (airframe/fuselage-mid/WBS.md); this
+script is no longer part of the hull pipeline and is kept for reference only.
+
 engrave_shuttles.py  —  engrave the INARA / RIVER avionics-bay marks into the
 interior walls of the cargo shuttle cavities.
 
