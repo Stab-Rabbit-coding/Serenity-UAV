@@ -3157,6 +3157,20 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
               - Stage-2 motor-mount retention inserts. 0.88 mm would remain to the bore, below the
                 asserted 1.0 mm.
               - Iris ball stud: no #4-40 stud with a 3.0 mm ball has been sourced.
+        - [x] 2026-12-12: fit choices replace the HELD items (owner: the best-fitting SAE size per
+              joint, not the nearest size; bought parts with metric dimensions exempt).
+              - ESC covers: #2-56 into a 7.0 mm boss.
+              - ESC disconnect studs: #6-32.
+              - Stage-2 retention and iris field-swap retention: #2-56.
+              - Iris ball stud: Du-Bro #2-56 (DUB181); the ball diameter is unverified.
+        - [x] 2026-12-12: inch skins (owner).
+              - Pod, duct, lip-ring, ledge and trunnion walls: 0.100 in (2.54 mm).
+              - ESC cover and OD-17 pad: 0.060 in (1.52 mm).
+              - Servo cover: 1/16 in (1.59 mm).
+              - Hollow cavity regenerated at 0.100 in forward, ramping to 0.315 in aft.
+              - Housing plate: 0.060 in.
+              - Gates: pivot residual −0.08 mm (CONVERGED, 106.2 mm); drive PASS; ESC webs
+                3.17 / 3.18 mm; tilt sweep 0 in³ on both sides (trunnion and pinion mesh only).
         - [ ] Fuselage batch (about 20 SCAD files, merge-script pilots) and the BOM rows.
     - [ ] **NAC-64-SVC-01 — install/remove path (owner requirement 2026-10-03:
         motors, rotors, ESCs and harnesses must be installable and removable).**
