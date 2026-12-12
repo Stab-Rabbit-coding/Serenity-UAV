@@ -345,6 +345,11 @@ inserts, open mouth.)
   - Joint register gains J-WING-SPAR-CLAMP (#4-40 SHCS + inserts, M1). Bay A parts now survive an STL round trip.
   - SPAR-20-8 closed as superseded in all rollups.
   - Open for owner: S6 exit text (collar → M1 clamp), SPAR-25-6 vs SPAR-02 actuator, OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO, SPAR-02.
+- **Nacelle hardware-swap optimization 2026-12-12 (adversarial, `tools/nacelle_hw_mass_harness.py`).**
+  - No safe cut. Rejected: 6704 bearings (89 % of C0 before the 6804 upsize), thinner ring magnet (already thinned; flux margin unproven), thinner ESC covers (at the 0.059 in floor), aluminum studs (57 A feed, galvanic), lighter flaps (already under the wall row). Blocked: cartridge sleeve pocketing (no load case).
+  - SAE-truth correction kept: +1.74 g per nacelle (986.4 g); pivot residual -0.17 mm; T/W 1.4225.
+  - Standalone roll-up "residual +23.6 mm" was a frame artifact (hull-frame pod into a local-Z roll-up); the harness un-bakes first.
+  - Owner flags: flaps 2.5 mm under the 0.110 in load-bearing row; BOM STUD-M3-BRASS text still M3.
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
 - Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.

@@ -105,10 +105,17 @@ def scaled_sleeve(rel: str, z0_50: float, l_50: float,
 # 2 x 6704-ZZ (9.8 g) -> 2 x 6804-ZZ, 18 g each [REF-BRG-002]; the trunnion is
 # nacelle_trunnion_64mm.stl measured (9.1 g at RHO_PRINT, 2026-10-03).
 ON_AXIS_64 = [
-    ("Trunnion 64 mm (printed, measured)", sls.sls_from_fdm_mass(9.1),
-     "nacelle_trunnion_64mm.scad render, 2026-10-03: 9.1 g at FDM 1.05 g/cc, x PA CF 1.11/1.05"),
+    # Re-measured 2026-12-12 from the published 0.100 in wall trunnion (SAE skin conversion).
+    ("Trunnion 64 mm (printed, measured)",
+     base.trimesh.load_mesh(base.REPO / "airframe/stls/nacelles/nacelle_trunnion_64mm_stbd.stl",
+                            force="mesh").volume * base.RHO_PRINT,
+     "published nacelle_trunnion_64mm_stbd.stl x PA CF density (0.100 in wall, 2026-12-12)"),
     ("2 x 6804-ZZ trunnion bearing", 2 * 18.0, "JTEKT 6804-ZZ [REF-BRG-002]"),
-    *[r for r in base.ON_AXIS if not r[0].startswith(("Trunnion", "2 x 6704"))],
+    *[r for r in base.ON_AXIS if not r[0].startswith(("Trunnion", "2 x 6704", "3 x M3"))],
+    # SAE fit 2026-12-12: the sleeve/trunnion joint is #4-40.  ESTIMATE: the M3 row's 2.4 g scaled
+    # by thread major-diameter area (0.112 in / 3.0 mm)^2 = 0.90; weigh the purchased parts.
+    ("3 x #4-40 brass screw + inserts", 2.4 * (2.845 / 3.0) ** 2,
+     "ESTIMATE: M3 row 2.4 g x (2.845/3.0)^2, SAE fit 2026-12-12"),
 ]
 
 
@@ -216,9 +223,10 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
          0.5 * (PIVOT_Z_SET + DISC_BAY_Z),
          ("SCALED est.: 50 mm row (4 x 0.060 m x 40 g/m, 29.5 mm route) "
           "lengthened by the trunnion-to-bay run; CG midway")),
-        ("4 x M3 brass stud + nut + insert (disconnect bay)", 4 * 1.2, DISC_BAY_Z,
-         ("BOM STUD-M3-BRASS 1.2 g each, 4 per nacelle, at the bay (NAC-64-ASM-03, "
-          "2026-11-08; was counted at the pivot by the AUW ledger)")),
+        ("4 x #6-32 brass stud + nut + insert (disconnect bay)", 4 * 1.2 * (3.505 / 3.0) ** 2,
+         DISC_BAY_Z,
+         ("ESTIMATE: BOM STUD-M3-BRASS 1.2 g x (3.505/3.0)^2 for the #6-32 SAE fit "
+          "(2026-12-12), 4 per nacelle, at the bay (NAC-64-ASM-03); weigh the purchased parts")),
         ("6 x 14 AWG phase leads", phase[1] * 2.08 / 1.31,
          0.5 * (ESC_BAY_CG + 0.5 * (mid(MOTOR1) + mid(MOTOR2))),
          ("SCALED est.: 16 AWG row x copper-area ratio 14/16 AWG for 57 A "
