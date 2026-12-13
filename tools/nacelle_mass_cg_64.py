@@ -220,7 +220,8 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
         ("Unison ring", noz["ring"], NOZ_Z + 3.65,
          "MEASURED nacelle_nozzle_ring_64mm_stbd_print.stl (Rev U)"),
         # Brief N option N1 (owner 2026-12-13): bronze cam-slot wear plate on the ring's cam face
-        # (Z 6.41..8.0 in the ring frame, centroid ~7.2), plus 3 x #0-80 SHCS and 2 dowels (ESTIMATE).
+        # (Z 6.41..8.0 in the ring frame, centroid ~7.2), plus 3 x #0-80 SHCS and 2 dowels
+        # (ESTIMATE).
         ("Cam-slot wear plate, C510 bronze (Brief N1)", wear_plate_g(), NOZ_Z + 7.2,
          "MEASURED nacelle_nozzle_wear_plate_64mm_stbd.stl x C510 8.86 g/cm3 [REF-MAT-018]"),
         ("3 x #0-80 SHCS + 2 x 1/16 in dowel (wear plate)", 3 * 0.1 + 2 * 0.1, NOZ_Z + 4.0,

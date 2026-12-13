@@ -594,7 +594,8 @@ CARDS = [
             ),
             (
                 "NOTE",
-                "Flaps printed flat only. Plate: port = stbd turned over. Life 100,000 strokes (OWNER SPEC).",
+                "Flaps printed flat only. Plate: port = stbd turned over. "
+                "Life 100,000 strokes (OWNER SPEC).",
             ),
         ],
         source="Brief N (N1); NOZZLE_64MM_LOAD_STUDY s8; REVN_BUILD_GUIDE_24IN.md 2B-1 to 2C",
