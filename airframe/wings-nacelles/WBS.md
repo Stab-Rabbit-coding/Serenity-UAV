@@ -2277,6 +2277,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         - [ ] **NAC-64-NOZ-LIFE — nozzle actuation life 100,000 full strokes per nozzle.** OWNER SPECIFICATION
             (2026-12-13), not from any standard. Drives the cam-slot wear choice (Brief N, N1 vs N2) and a
             flight-software stroke counter. Verify by bench wear test before release.
+        - [x] **NAC-64-NOZ-WEARPLATE — Brief N option N1, screwed (owner 2026-12-13): BUILT.** 1/16 in C51000
+            bronze plate on the unison ring's cam face carries the 8 spiral slots; the printed slot is
+            relieved 0.4 mm per side below it. 2 x 1/16 in dowels + 3 x #0-80 SHCS from the inboard face
+            into tapped bronze. +0.31 oz (8.7 g) per nozzle. Pivot re-converged to 107.25 mm, all 64 mm
+            parts re-baked. Open: bench wear test (pin on C510, 22 N, 0.08 m/s, 1.53 km), screw torque,
+            dowel press bore.
         - [ ] **NAC-64-NOZ-FATIGUE — CF-PA12 flexural fatigue coupons (ASTM D7774-22, flap depth, built flat)
             commissioned 2026-12-13** (`docs/coupon-requests/` section 3a). Closes the "no CF-PA12 S-N data" gap.
         - [x] **NAC-64-NOZ-BALANCE — REJECTED 2026-11-21 (owner): "keep the nozzle hinges aligned to the

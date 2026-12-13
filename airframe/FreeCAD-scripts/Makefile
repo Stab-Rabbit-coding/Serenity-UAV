@@ -86,6 +86,10 @@ NACELLE_STLS := \
     $(STLS)/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl \
     $(STLS)/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl \
     $(STLS)/nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.stl \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.dxf \
+    $(STLS)/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.dxf \
     $(STLS)/nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl \
     $(STLS)/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl \
     $(STLS)/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl \
@@ -291,6 +295,30 @@ $(NOZZLE_STL)/nacelle_nozzle_ring_64mm_stbd_print.stl: $(NOZZLE_DEPS)
 	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="ring"' -D NZ_SIDE=1 \
 	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
 	@echo "[stl] $@"
+
+$(NOZZLE_STL)/nacelle_nozzle_wear_plate_64mm_stbd.stl: $(NOZZLE_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="wear_plate"' -D NZ_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	@echo "[stl] $@ (Brief N1 C510 bronze wear plate; cut from the DXF)"
+
+$(NOZZLE_STL)/nacelle_nozzle_wear_plate_64mm_stbd.dxf: $(NOZZLE_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="wear_plate_dxf"' -D NZ_SIDE=1 \
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	@echo "[dxf] $@ (Brief N1 C510 bronze wear plate; cut from the DXF)"
+
+$(NOZZLE_STL)/nacelle_nozzle_wear_plate_64mm_port.stl: $(NOZZLE_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="wear_plate"' -D NZ_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	@echo "[stl] $@ (Brief N1 C510 bronze wear plate; cut from the DXF)"
+
+$(NOZZLE_STL)/nacelle_nozzle_wear_plate_64mm_port.dxf: $(NOZZLE_DEPS)
+	@mkdir -p $(dir $@)
+	$(OPENSCAD) $(SCAD_FLAGS) -D 'NZ_PART="wear_plate_dxf"' -D NZ_SIDE=-1 \
+	    -D 'P64_NOZ_LAYOUT="$(NOZ_LAYOUT)"' $(NAC)/nacelle_nozzle_iris_64mm.scad -o $@
+	@echo "[dxf] $@ (Brief N1 C510 bronze wear plate; cut from the DXF)"
 
 $(NOZZLE_STL)/nacelle_nozzle_ring_64mm_port_print.stl: $(NOZZLE_DEPS)
 	@mkdir -p $(dir $@)

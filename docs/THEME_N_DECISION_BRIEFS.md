@@ -1646,7 +1646,11 @@ Checks on the render:
 > A worn cam slot lets the flaps rattle and drift from the commanded exit area. A badly worn or
 > broken slot can leave a flap free to swing, with loss of nozzle control.
 
-**Status: OPEN — owner decision between N1 and N2.** Life requirement set (below).
+**Status: DECIDED — N1, screwed** (owner, 2026-12-13: "Go with N1 screwed. Rebake the cg."). Built
+2026-12-13: a 1/16 in C51000 plate (`nacelle_nozzle_wear_plate_64mm_{stbd,port}.{stl,dxf}`) with
+2 × 1/16 in dowels and 3 × #0-80 SHCS inserted from the ring's inboard face into threads tapped in
+the bronze. Heat-set inserts were not used: the 0.18 in (4.6 mm) ring band cannot hold a 2.0 mm boss
+wall. The pivot was re-converged and every 64 mm part re-baked. The bench wear test remains open.
 
 > **Nozzle actuation life: 100,000 full strokes per nozzle. OWNER SPECIFICATION (2026-12-13).**
 > This number is the owner's requirement for this aircraft. It is **not** taken from any standard,

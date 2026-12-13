@@ -2738,13 +2738,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "330.2",
-      "Total_Mass_g": "660.4",
+      "Unit_Mass_g": "330.1",
+      "Total_Mass_g": "660.2",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 328.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 330.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",
@@ -2914,6 +2914,45 @@
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
       "Notes": "Rev U NEW. 3.5 g ASSUMED (link 1 + spring 1 + bellcrank/pins 1.5 g); see tools/nozzle_servo_linkage.py. "
+    },
+    {
+      "Ref": "HW-NOZ64-WEARPLATE",
+      "Description": "Cam-slot wear plate, C51000 phosphor bronze 1/16 in, 8 spiral slots, laser or waterjet cut (Brief N option N1), handed port/stbd",
+      "Category": "Hardware",
+      "Qty": "2",
+      "Unit_Mass_g": "10.3",
+      "Total_Mass_g": "20.6",
+      "Supplier": "Any laser / waterjet shop; C51000 sheet",
+      "Supplier_PN_or_Search": "C51000 phosphor bronze sheet 0.0625 in; cut from nacelle_nozzle_wear_plate_64mm_{stbd,port}.dxf",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "Owner 2026-12-13: Brief N option N1, screwed. 1 per nozzle. Slots sized to 0.094 +0.001/-0 in with a go/no-go pin after cutting; tap 3 x #0-80 UNF. Mass MEASURED from the STL x 8.86 g/cm3 [REF-MAT-018]. Price not recorded. Life: 100,000 strokes per nozzle, OWNER SPECIFICATION (not a standard)."
+    },
+    {
+      "Ref": "SCREW-080-SHCS-WP",
+      "Description": "#0-80 socket head cap screw, alloy steel, wear plate to unison ring (from the ring's inboard face)",
+      "Category": "Hardware",
+      "Qty": "6",
+      "Unit_Mass_g": "0.1",
+      "Total_Mass_g": "0.6",
+      "Supplier": "McMaster-Carr",
+      "Supplier_PN_or_Search": "#0-80 SHCS, length to suit the 8.0 mm ring (VERIFY)",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "3 per nozzle. Threads into the bronze plate; no insert in the nylon (4.6 mm band cannot meet the 2.0 mm boss-wall rule). Mass ESTIMATE. Torque to be set by test."
+    },
+    {
+      "Ref": "DOWEL-062-SS-WP",
+      "Description": "1/16 in stainless dowel pin, wear plate locator",
+      "Category": "Hardware",
+      "Qty": "4",
+      "Unit_Mass_g": "0.1",
+      "Total_Mass_g": "0.4",
+      "Supplier": "McMaster-Carr",
+      "Supplier_PN_or_Search": "1/16 in 316 stainless dowel pin, 3/16 in long (VERIFY length)",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "2 per nozzle: press in the printed ring (bore ASSUMED, trial-fit), slip in the plate; unequal spacing keys the plate. Mass ESTIMATE."
     },
     {
       "Ref": "BRG-6804ZZ",

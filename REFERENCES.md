@@ -2071,6 +2071,20 @@ which prints that caveat on every run.
 
 ---
 
+### REF-MAT-018: Copper Development Association — C51000 (Phosphor Bronze, 5 % A) alloy data page
+
+| Field | Value |
+| --- | --- |
+| **Issuing body** | Copper Development Association (CDA), alloys.copper.org |
+| **Source** | <https://alloys.copper.org/alloy/C51000> |
+| **Verified** | 2026-12-13: fetched (HTTP 200, text/html). The domain soft-404s (a bogus slug also returns 200), so verification rests on the content grep: the page names "Phosphor Bronze, 5% A" and gives the values below. |
+| **Values applied** | Density 0.32 lb/in³ at 68 °F, specific gravity 8.86; modulus of elasticity in tension 16,000 ksi; thermal expansion 9.9 × 10⁻⁶ /°F (68–572 °F). |
+| **Not provided** | No dry sliding wear rate or PV limit against stainless steel (Brief N bench test). |
+
+**Used in:** `tools/nacelle_mass_cg_64.py` (cam-slot wear plate mass), `docs/THEME_N_DECISION_BRIEFS.md` Brief N.
+
+---
+
 ### REF-MFG-001: 3D Systems — SLS Design Guide: Application and Design Tips (June 2019)
 
 | Field | Value |

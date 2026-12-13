@@ -1006,6 +1006,53 @@
         "load case"
       ],
       "notes": "Replaces PRINT-SPAR-COLLAR (qty 0). Decision record: docs/SPAR_COLLAR_DECISION_BRIEF.md \u00a78.5 (D1-D6)."
+    },
+    {
+      "id": "J-NOZ64-WEARPLATE",
+      "name": "Bronze cam-slot wear plate screwed to the nozzle unison ring (Brief N1)",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "HW-NOZ64-WEARPLATE",
+        "SCREW-080-SHCS-WP",
+        "DOWEL-062-SS-WP"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "#0-80 SHCS",
+          "size": "#0-80",
+          "count": 3,
+          "material": "alloy steel"
+        },
+        {
+          "type": "dowel pin",
+          "size": "1/16 in",
+          "count": 2,
+          "material": "316 stainless"
+        }
+      ],
+      "members": [
+        {
+          "part": "unison ring",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "axis Z"
+        },
+        {
+          "part": "wear plate",
+          "material": "C51000 phosphor bronze",
+          "process": "laser or waterjet cut, tapped #0-80",
+          "orientation": "n/a"
+        }
+      ],
+      "retention": "torque + dowels; threads in bronze, no insert in the nylon",
+      "load_case": null,
+      "unknown_fields": [
+        "screw torque",
+        "screw length",
+        "clamp creep in PA CF under the screw heads"
+      ],
+      "notes": "Per nozzle. Pins bear on the bronze; the printed slot is relieved 0.4 mm per side. docs/THEME_N_DECISION_BRIEFS.md Brief N."
     }
   ]
 }

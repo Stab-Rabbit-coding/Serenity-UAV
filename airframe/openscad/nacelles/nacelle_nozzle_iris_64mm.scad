@@ -525,6 +525,28 @@ SPIRAL_R_HI = pin_r_at_theta(SPIRAL_ANG_HI);   // [mm] follower-pin radius at th
 SPIRAL_SLOT_W = FOLLOWER_PIN_D + 0.4;          // [mm] slot width, 0.2 mm/side clearance
 SPIRAL_SLOT_DEPTH = 3.0;                       // [mm] pocket depth cut into ring face
 
+// ── Brief N option N1: screwed bronze cam-slot wear plate (owner 2026-12-13) ───
+// The follower pins bear on a C510 phosphor-bronze plate, not on the printed PA CF.
+// The ring's cam face is lowered by the plate thickness; the plate (same annulus, the
+// same eight spirals from pin_r_at_theta) restores it.  Below the plate the printed slot
+// is widened WP_RELIEF per side so a pin never touches the nylon.  Attachment, owner
+// "N1 screwed": 2 x 1/16 in stainless dowels (press in the ring, slip in the plate) and
+// 3 x #0-80 SHCS inserted from the ring's INBOARD face, through clearance holes, into
+// threads tapped in the bronze.  Heat-set inserts were rejected: the 4.6 mm radial band
+// leaves no room for the 2.0 mm boss-wall rule; no threaded boss sits in the nylon.
+// Life: 100,000 strokes per nozzle, OWNER SPECIFICATION (Brief N, WBS NAC-64-NOZ-LIFE).
+WEAR_PLATE    = true;
+WP_T          = 0.0625 * 25.4;    // [mm] 1/16 in C510 sheet (stock gauge, 1.5875 mm)
+WP_FIT        = 0.1;              // [mm] radial clearance, plate to bore / rim
+WP_RELIEF     = 0.4;              // [mm] per-side slot widening in the ring below the plate
+function wp_hole_r() = (CAM_FLANGE_INNER_R + RING_OUTER_R) / 2;   // [mm] hole circle, mid-band
+WP_SCREW_AZ   = [34.4, 169.4, 259.4];   // [deg] mid-gap between slots (i*45 + 34.4)
+WP_DOWEL_AZ   = [79.4, 304.4];          // [deg] two more gaps, unequal spacing keys the plate
+WP_DOWEL_D    = 0.0625 * 25.4;    // [mm] 1/16 in stainless dowel
+WP_DOWEL_PRESS = WP_DOWEL_D - 0.05;     // [mm] press bore in the printed ring (ASSUMED; trial-fit)
+WP_DOWEL_SLIP = WP_DOWEL_D + 0.05;      // [mm] slip hole in the bronze (cut to size)
+WP_DOWEL_DEPTH = 3.0;             // [mm] dowel depth into the ring below the plate
+
 // ── Flap Geometry ──────────────────────────────────────────────────────────────
 
 N_FLAPS         =  8;       // [count] number of nozzle flaps
@@ -986,14 +1008,25 @@ module unison_ring() {
                     cube([RING_BALL_D + 4.0, RING_BALL_D + 0.4, RING_BALL_D + 0.4]);
             }
 
-        // ── Spiral cam slots (×N_FLAPS) ──────────────────────────────────────
+        // ── Spiral cam slots (×N_FLAPS); N1: widened by WP_RELIEF under the plate ──
         for (i = [0 : N_FLAPS - 1]) {
             rotate([0, 0, i * 360 / N_FLAPS]) {
                 translate([0, 0, RING_H - SPIRAL_SLOT_DEPTH])
                     linear_extrude(height = SPIRAL_SLOT_DEPTH + 0.1)
                         polygon(spiral_pts(SPIRAL_R_LO, SPIRAL_R_HI,
                                             SPIRAL_ANG_LO, SPIRAL_ANG_HI,
-                                            SPIRAL_SLOT_W / 2, 24));
+                                            SPIRAL_SLOT_W / 2 + (WEAR_PLATE ? WP_RELIEF : 0), 24));
+            }
+        }
+        if (WEAR_PLATE) {
+            // cam face lowered by the plate thickness (the plate restores it)
+            translate([0, 0, RING_H - WP_T]) cylinder(h = WP_T + 0.1, r = RING_OUTER_R + 0.1);
+            for (a = WP_DOWEL_AZ) rotate([0, 0, a]) translate([wp_hole_r(), 0, RING_H - WP_T - WP_DOWEL_DEPTH])
+                cylinder(h = WP_DOWEL_DEPTH + 0.2, d = WP_DOWEL_PRESS, $fn = 24);
+            // #0-80 SHCS from the inboard face: clearance through, head counterbored flush
+            for (a = WP_SCREW_AZ) rotate([0, 0, a]) translate([wp_hole_r(), 0, -0.1]) {
+                cylinder(h = RING_H + 0.2, d = fs_clear(FS_0_80), $fn = 24);
+                cylinder(h = fs_shcs_h(FS_0_80) + 0.3, d = fs_shcs_d(FS_0_80) + 0.5, $fn = 24);
             }
         }
 
@@ -1015,6 +1048,20 @@ module unison_ring() {
                 }
     }
 }
+
+// ── Module: wear_plate_2d() / wear_plate() — Brief N option N1 (owner 2026-12-13) ──
+// C510 phosphor bronze, 1/16 in, laser- or waterjet-cut from the DXF (NZ_PART "wear_plate_dxf").
+// Slots: the ring's own spirals at the true SPIRAL_SLOT_W (size to a go/no-go pin, 0.094 +0.001/-0 in).
+module wear_plate_2d() {
+    difference() {
+        difference() { circle(r = RING_OUTER_R - WP_FIT, $fn = 240); circle(r = CAM_FLANGE_INNER_R + WP_FIT, $fn = 240); }
+        for (i = [0 : N_FLAPS - 1]) rotate([0, 0, i * 360 / N_FLAPS])
+            polygon(spiral_pts(SPIRAL_R_LO, SPIRAL_R_HI, SPIRAL_ANG_LO, SPIRAL_ANG_HI, SPIRAL_SLOT_W / 2, 24));
+        for (a = WP_DOWEL_AZ) rotate([0, 0, a]) translate([wp_hole_r(), 0]) circle(d = WP_DOWEL_SLIP, $fn = 24);
+        for (a = WP_SCREW_AZ) rotate([0, 0, a]) translate([wp_hole_r(), 0]) circle(d = fs_tap(FS_0_80), $fn = 24);  // tap #0-80 UNF
+    }
+}
+module wear_plate() { translate([0, 0, RING_H - WP_T]) linear_extrude(WP_T) wear_plate_2d(); }
 
 // ── Module: nozzle_flap() ──────────────────────────────────────────────────────
 //
@@ -1315,6 +1362,7 @@ module nz64_ring() {
 module nz64_asm() {
     nz64_throat();
     nz64_ring();
+    if (WEAR_PLATE) wear_plate();
     for (i = [0 : N_FLAPS - 1]) rotate([0, 0, i * 360 / N_FLAPS])
         translate([R_HINGE, 0, HINGE_Z]) rotate([0, -FLAP_PHI, 0])
             nozzle_flap(seal = (i % 2) == 1);
@@ -1325,6 +1373,8 @@ mirror([NZ_SIDE < 0 ? 1 : 0, 0, 0]) {
     else if (NZ_PART == "ring") nz64_ring();
     else if (NZ_PART == "flap") nozzle_flap(seal = false);
     else if (NZ_PART == "flap_seal") nozzle_flap(seal = true);
+    else if (NZ_PART == "wear_plate") wear_plate();
+    else if (NZ_PART == "wear_plate_dxf") wear_plate_2d();
     else nz64_asm();
 }
 
