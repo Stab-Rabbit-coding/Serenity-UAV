@@ -23,7 +23,7 @@ All four use the same test scope as 01:
 - a process record.
 
 Results go to MATSPEC §8. The coupon STLs are in `airframe/stls/coupons/` (2026-12-11; source
-`airframe/openscad/coupons/pa12cf_qual_coupons.scad`). Attach the five STLs to each request. D953
+`airframe/openscad/coupons/pa12cf_qual_coupons.scad`). Attach the seven STLs to each request (the flap-fatigue bar and flight flap added 2026-12-13 for the commissioned section 3a series). D953
 pin-bearing specimens are bureau-built. Not covered:
 Stratasys Direct (Nylon 12CF is FDM), Fathom, Fictiv and Jawstec. These were not verified, because
 their sites refused automated fetches.

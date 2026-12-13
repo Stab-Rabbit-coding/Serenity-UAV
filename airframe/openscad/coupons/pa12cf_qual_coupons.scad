@@ -18,6 +18,10 @@
 //              (nacelle_nozzle_servo_64mm.scad NSV_NUT, NSV_NUT_SLOT_CLR, NSV_NUT_CEIL).
 //   "cover_boss" as-printed fit detail of a servo-cover insert boss rising from a 0.079 in (2.0 mm)
 //              floor (NSV_F1_BOSS_D wall rule), with the #2-56 bore of "insert".
+//   "d7774"    flexural-fatigue bar for the nozzle flaps (owner 2026-12-13): ASTM D7774-22 bar at the
+//              flap's own depth, 5.0 x 0.50 x 0.115 in (127 x 12.7 x 2.921 mm), printed FLAT like the
+//              flap (nacelle_nozzle_iris_64mm.scad FLAP_THICKNESS; NOZZLE_64MM_LOAD_STUDY.md sec. 8).
+//              Bar size follows the D790 bar; REQUIRES VERIFICATION against the D7774-22 specimen clause.
 // ASTM D953 pin-bearing specimens are NOT modelled: the bureau builds them to the standard
 // (owner 2026-12-11).
 //
@@ -79,6 +83,10 @@ module d638() {
 
 module d790() { cube([D790_L, D790_W, D790_T]); }
 
+// ---- ASTM D7774-22 flexural fatigue, nozzle-flap depth (REQUIRES VERIFICATION) ----
+D7774_T = 0.115 * IN;    // = flap FLAP_THICKNESS (owner 2026-12-13)
+module d7774() { cube([D790_L, D790_W, D7774_T]); }
+
 module insert_bore() { translate([0, 0, -0.01]) cylinder(d = INSERT_BORE_D, h = INSERT_DEPTH + 0.01); }
 
 module insert_coupon() {
@@ -116,6 +124,7 @@ module cover_boss() {
 
 if (COUPON == "d638") d638();
 else if (COUPON == "d790") d790();
+else if (COUPON == "d7774") d7774();
 else if (COUPON == "insert") insert_coupon();
 else if (COUPON == "lug_slot") lug_slot();
 else if (COUPON == "cover_boss") cover_boss();
