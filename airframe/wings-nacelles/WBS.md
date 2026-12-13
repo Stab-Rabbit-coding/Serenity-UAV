@@ -2286,6 +2286,15 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             parts re-baked; pivot now 107.25 mm after the close-out review fixes (stop tab, cord groove,
             dowel and screw lengths). Open, UNVERIFIED: bench wear test (pin on C51000, 5.0 lbf (22 N),
             0.26 ft/s (0.08 m/s), 0.95 mi (1.53 km)), screw torque, dowel press bore.
+        - [ ] **NAC-64-NOZ-WEARTEST — Brief N1 bench wear test (plan drafted 2026-12-13, not run).**
+            `docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md`: production stainless follower pin (`PIN-2X4`) on
+            a straight slot flank in 1/16 in C51000 cut with the flight plates, PA CF printed slot as the
+            baseline, n = 3 each; reciprocating 0.60 in (15.3 mm) stroke, 5.0 lbf (22 N), 0.26 ft/s
+            (0.08 m/s), 2.6 Hz, checkpoints to 200,000 strokes (1.90 mi, 3.06 km). Accept at
+            100,000 strokes: combined loss of clearance <= 0.008 in (0.2 mm), steady mu <= 0.2 (else
+            feed back into the drive check), no galling, bronze below the PA CF baseline. Open: owner
+            scatter factor on life and who runs it (plan section 8); ASTM G133 / G99 references require
+            verification (REF-ASTM-004/005). Closes the wear entry of NAC-64-NOZ-WEARPLATE.
         - [ ] **NAC-64-NOZ-FATIGUE — CF-PA12 flexural fatigue coupons (ASTM D7774-22, flap depth, built flat)
             commissioned 2026-12-13** (`docs/coupon-requests/` section 3a). Closes the "no CF-PA12 S-N data" gap.
         - [x] **NAC-64-NOZ-BALANCE — REJECTED 2026-11-21 (owner): "keep the nozzle hinges aligned to the

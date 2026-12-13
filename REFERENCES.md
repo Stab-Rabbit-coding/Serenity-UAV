@@ -1511,6 +1511,32 @@ consistent with F3269's RTA framework.
 
 ---
 
+### REF-ASTM-004: ASTM G133 — Linearly Reciprocating Ball-on-Flat Sliding Wear (edition requires verification)
+
+| Field | Value |
+| --- | --- |
+| **Issuing authority** | ASTM International, Committee G02 (Wear and Erosion) — **requires verification** |
+| **Edition** | **Requires verification.** Designation and title from working knowledge only; no edition year is cited |
+| **Official URL** | **Requires verification.** astm.org was not reachable from the 2026-12-13 session (proxy refused the host; the fetch agent could not resolve it). No URL is recorded until one is fetched and content-checked |
+| **Sections applied** | **None.** Named as the method model for a reciprocating pin-on-slot wear test; the plan does not claim compliance (its contact is a cylinder side on a flat flank, not ball-on-flat) |
+
+**Used in:** `docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md` section 3.
+
+---
+
+### REF-ASTM-005: ASTM G99 — Wear Testing with a Pin-on-Disk Apparatus (edition requires verification)
+
+| Field | Value |
+| --- | --- |
+| **Issuing authority** | ASTM International, Committee G02 (Wear and Erosion) — **requires verification** |
+| **Edition** | **Requires verification.** Designation and title from working knowledge only; no edition year is cited |
+| **Official URL** | **Requires verification** (astm.org not reachable 2026-12-13, as REF-ASTM-004) |
+| **Sections applied** | **None.** Named as the reporting model (wear volume, friction) if only a rotary machine is available |
+
+**Used in:** `docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md` section 3.
+
+---
+
 ### Evaluated and rejected — ASTM F3003 (withdrawn)
 
 ASTM F3003-14, *Standard Specification for Quality Assurance of a Small Unmanned Aircraft
@@ -4073,6 +4099,7 @@ Add verified section numbers to the relevant files and update this table.
 |---|---|---|---|
 | REF-FAA-005 (AC 43.13-1B) page URL | `REFERENCES.md` REF-FAA-005 | **Sections verified 2026-11-02 against the local PDF** (¶7-40, Table 7-1); only the faa.gov page URL is still unverified (403) | Re-fetch the page when reachable |
 | REF-NASA-004 (NASA-STD-5020B) Appendix A.2, A.3, A.10 | `REFERENCES.md` REF-NASA-004 | §4 requirements verified 2026-11-02; Appendix A (preload variation example, relaxation, joint slip) not yet read | Read A.2/A.3/A.10 before U4 |
+| REF-ASTM-004 (ASTM G133) and REF-ASTM-005 (ASTM G99): edition, committee and URL | `REFERENCES.md`, `docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md` | **Open (2026-12-13).** Named from working knowledge; astm.org blocked from the session | Fetch both catalogue pages, content-check designation and title, record edition and URL (`airframe/wings-nacelles/WBS.md` NAC-64-NOZ-WEARTEST; `docs/WBS.md` §0.5) |
 | REF-STD-BOLT-001 (ISO 898-1:2013) property-class tables and URL | `REFERENCES.md` REF-STD-BOLT-001 | URL unverified (403); paywalled | Obtain the standard; record clause and table |
 | REF-STD-BOLT-002 (VDI 2230-1:2015) clauses for preload, load factor, embedding | `REFERENCES.md` REF-STD-BOLT-002 | Sections pending; paywalled | Obtain the guideline; record clauses |
 | [REF-STR-002] Brazier 1927 DOI/pages; ring-crush formula case in [REF-STR-001] | `tools/skid_failure_mode_study.py`, `docs/SKID_FAILURE_MODE_STUDY.md` | **Open (2026-10-31).** Applied from established practice; not fetched. | Fetch the paper and the Roark case; record them (WBS §0.12). |

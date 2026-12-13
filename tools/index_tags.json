@@ -10901,6 +10901,14 @@
       ],
       "archived": false
     },
+    "docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md": {
+      "description": "64 mm Nozzle Cam-Slot Wear Plate \u2014 Bench Wear Test Plan (Brief N1) \u2014 DRAFT, not run",
+      "tags": [
+        "documentation",
+        "propulsion"
+      ],
+      "archived": false
+    },
     "docs/NOZZLE_DRIVE_TRADE.md": {
       "description": "Nozzle-Drive Mechanism Trade Study (Rev S2, 2026-07-19; decided 2026-09-28)",
       "tags": [
@@ -18643,6 +18651,7 @@
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
       "docs/NACELLE_64MM_VERIFICATION.md",
       "docs/NOZZLE_64MM_LOAD_STUDY.md",
+      "docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md",
       "docs/NOZZLE_DRIVE_TRADE.md",
       "docs/OBSERVER_LASER_ANALYSIS.md",
       "docs/OBSERVER_MANUFACTURING_READINESS.md",
@@ -20746,6 +20755,7 @@
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
       "docs/NACELLE_64MM_VERIFICATION.md",
       "docs/NOZZLE_64MM_LOAD_STUDY.md",
+      "docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md",
       "docs/NOZZLE_DRIVE_TRADE.md",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
