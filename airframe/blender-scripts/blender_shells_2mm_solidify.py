@@ -104,13 +104,14 @@ import os
 import bmesh
 import bpy
 
-WALL_MM = 2.0  # [mm] nominal foam-fill skin wall thickness
+WALL_MM = float(os.environ.get("HULL_WALL_MM", 0.080 * 25.4))  # [mm] skin wall: 0.080 in (2.032 mm),
+# inch value, owner 2026-12-12 (was 2.0 mm).  HULL_WALL_MM overrides it (2.0 reproduces the old build).
 SCALE = 2.9294  # uniform 24" scale from native Thingiverse model
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(BASE, "..", ".."))
-SRC = os.path.join(REPO, "archives", "thingverse-serenity", "files")
-OUT = os.path.join(BASE, "files-hollowed-24in")
+SRC = os.path.join(REPO, "docs", "references", "thingverse-serenity", "files")  # moved from archives/
+OUT = os.environ.get("HULL_OUT_DIR") or os.path.join(BASE, "files-hollowed-24in")
 # Clean manifold boolean operands (outer + eroded inner) for hollow_manifold.py.
 PARTS = os.path.join(OUT, "operands")
 os.makedirs(PARTS, exist_ok=True)
@@ -139,7 +140,13 @@ def clear_scene():
 def import_stl(path):
     """Import an STL and return the imported object."""
     bpy.ops.wm.stl_import(filepath=path)
-    return bpy.context.selected_objects[0]
+    obj = bpy.context.selected_objects[0]
+    # Blender 4.0's importer can leave the mesh with more than one user, which makes
+    # transform_apply abort ("Cannot apply to a multi user"); give the object its own copy.
+    if obj.data.users > 1:
+        obj.data = obj.data.copy()
+    bpy.context.view_layer.objects.active = obj
+    return obj
 
 
 def export_stl(obj, path):
@@ -147,7 +154,10 @@ def export_stl(obj, path):
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
-    bpy.ops.wm.stl_export(filepath=path, export_selected_objects=True)
+    if hasattr(bpy.ops.wm, "stl_export") and "stl_export" in dir(bpy.ops.wm):
+        bpy.ops.wm.stl_export(filepath=path, export_selected_objects=True)
+    else:  # Blender 4.0 and older: the legacy exporter (binary)
+        bpy.ops.export_mesh.stl(filepath=path, use_selection=True, ascii=False)
 
 
 def voxel_remesh(obj, pitch_mm):

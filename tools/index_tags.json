@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -2865,14 +2865,14 @@
       "archived": false
     },
     "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz": {
-      "description": "\u8b19:''E\u01e1(8nu\\\u028a",
+      "description": "k\u0002head_cargo_shell24_2mm_merged.stl.tar\u0000wT\u0015I\u0017[3d\u0003",
       "tags": [
         "structural"
       ],
       "archived": false
     },
     "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz": {
-      "description": "B wV\u03fa)#[\u0018|\u0013\u02c1",
+      "description": "\b\bW",
       "tags": [
         "structural"
       ],
@@ -11001,14 +11001,6 @@
       ],
       "archived": false
     },
-    "docs/SPAR_COLLAR_DECISION_BRIEF.md": {
-      "description": "Brief M: Where the spar clamp goes (WA-R3 / WA-R17)",
-      "tags": [
-        "documentation",
-        "security"
-      ],
-      "archived": false
-    },
     "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md": {
       "description": "Tail Strike on the Aft Skids (4 ft Drop) and Landing-Gear Materials in SLS",
       "tags": [
@@ -11167,41 +11159,6 @@
       ],
       "archived": false
     },
-    "docs/coupon-requests/01_3d-systems_duraform-pa-cf.md": {
-      "description": "DuraForm PA CF test request (draft email)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/coupon-requests/02_xometry_nylon-12-cf.md": {
-      "description": "Xometry -- SLS Nylon 12, Carbon-Filled (CF) (ALM PA 602-CF) test request (draft email)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/coupon-requests/03_shapeways_pa12-carbon-reinforced.md": {
-      "description": "Shapeways -- SLS Nylon PA12 Carbon-Reinforced (ALM PA 640-GSL) test request (draft email)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/coupon-requests/04_crp-usa_windform-xt-2-0.md": {
-      "description": "CRP USA -- Windform XT 2.0 (SLS carbon-fibre polyamide) test request (draft email)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/coupon-requests/README.md": {
-      "description": "Coupon request drafts (PA12-CF materials)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
     "docs/electrical_fault_margins.md": {
       "description": "Serenity UAV \u2014 Electrical Fault Margin Validation",
       "tags": [
@@ -11271,35 +11228,7 @@
       ],
       "archived": false
     },
-    "docs/figures/brief_j/drive_J1a.json": {
-      "description": "JSON data (20 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_j/drive_J2.json": {
-      "description": "JSON data (20 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
     "docs/figures/brief_j/measure_J1a.json": {
-      "description": "JSON data (12 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_j/measure_J1a_port.json": {
-      "description": "JSON data (13 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_j/measure_J1a_port_b1proxy.json": {
       "description": "JSON data (10 top-level keys)",
       "tags": [
         "documentation"
@@ -11307,7 +11236,7 @@
       "archived": false
     },
     "docs/figures/brief_j/measure_J2.json": {
-      "description": "JSON data (12 top-level keys)",
+      "description": "JSON data (10 top-level keys)",
       "tags": [
         "documentation"
       ],
@@ -11348,83 +11277,6 @@
       "archived": false
     },
     "docs/figures/brief_k_buffer.png": {
-      "description": "Rendered image / reference photo",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l/cover_bosses_optionA.json": {
-      "description": "JSON data (11 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l/cover_options.json": {
-      "description": "JSON data (2 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l/drive_nut.json": {
-      "description": "JSON data (20 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l/lug_wall.json": {
-      "description": "JSON data (4 entries)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l/measure_cover_optionA.json": {
-      "description": "JSON data (13 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l/measure_nut_sleeve.json": {
-      "description": "JSON data (13 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l/measure_option1_nut.json": {
-      "description": "JSON data (13 top-level keys)",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l_cover_options_A.png": {
-      "description": "Rendered image / reference photo",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l_cover_options_B.png": {
-      "description": "Rendered image / reference photo",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l_cover_options_C.png": {
-      "description": "Rendered image / reference photo",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/figures/brief_l_lug_wall.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -11791,14 +11643,6 @@
       ],
       "archived": false
     },
-    "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md": {
-      "description": "What changed (70354e9..HEAD)",
-      "tags": [
-        "documentation",
-        "power"
-      ],
-      "archived": false
-    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -11826,13 +11670,6 @@
       "tags": [
         "documentation",
         "redundancy-failover"
-      ],
-      "archived": false
-    },
-    "docs/ideation/2026-12-06-cm07-lug-retention-ideation.md": {
-      "description": "CM07 lug retention \u2014 ideation (2026-12-06)",
-      "tags": [
-        "documentation"
       ],
       "archived": false
     },
@@ -12990,13 +12827,6 @@
     },
     "docs/plans/feedback-sweep-plan.md": {
       "description": "Goal Capsule",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/procurement/pa12cf_us_sources_research.md": {
-      "description": "PA12-CF (carbon-filled nylon 12) US print-service sources",
       "tags": [
         "documentation"
       ],
@@ -14796,13 +14626,6 @@
     },
     "docs/solutions/design-patterns/fair-a-forced-exterior-deviation-into-the-measured-canonical-skin.md": {
       "description": "Fair a forced exterior deviation into the measured canonical skin, per azimuth, with G1 at the earliest feasi\u2026",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
-    "docs/solutions/design-patterns/free-space-scan-must-include-the-envelope-that-clips-positives.md": {
-      "description": "Problem",
       "tags": [
         "documentation"
       ],
@@ -17400,7 +17223,7 @@
       "archived": false
     },
     "tools/nacelle64_assembly_check.py": {
-      "description": "nacelle64_assembly_check.py -- assemble the 64 mm nacelle and check fit, tilt sweep and cable.",
+      "description": "4 x 10 AWG circumscribed (WING_ATTACH_INTERFACE 2.3)",
       "tags": [
         "build-tooling",
         "security"
@@ -17555,6 +17378,14 @@
       ],
       "archived": false
     },
+    "tools/nacelle_hw_mass_harness.py": {
+      "description": "Measurement harness for the nacelle hardware-swap mass optimization (Theme N, S6).",
+      "tags": [
+        "build-tooling",
+        "propulsion"
+      ],
+      "archived": false
+    },
     "tools/nacelle_intake_cfd.py": {
       "description": "nacelle_intake_cfd.py \u2014 axisymmetric OpenFOAM screen of the 64 mm intake bell.",
       "tags": [
@@ -17602,6 +17433,34 @@
       ],
       "archived": false
     },
+    "tools/nozzle64_cfd/beam.py": {
+      "description": "nozzle64_cfd/beam.py -- flap bending from a distributed wall pressure (CFD or 1-D).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nozzle64_cfd/mkcase.py": {
+      "description": "nozzle64_cfd/mkcase.py -- axisymmetric (5 deg wedge) simpleFoam case of the 64 mm iris nozzle.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nozzle64_cfd/post.py": {
+      "description": "nozzle64_cfd/post.py -- flap wall pressure from a solved case vs the 1-D model.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nozzle64_cfd/run.sh": {
+      "description": "!/bin/bash",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nozzle64_f1_drive.py": {
       "description": "Python script",
       "tags": [
@@ -17618,6 +17477,13 @@
     },
     "tools/nozzle64_flap_loads.py": {
       "description": "nozzle64_flap_loads.py -- exhaust gas load on the 64 mm iris nozzle flaps, carried to the servo.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nozzle64_flap_sizing.py": {
+      "description": "nozzle64_flap_sizing.py -- iris-nozzle flap thickness by material: stiffness, strength,",
       "tags": [
         "build-tooling"
       ],
@@ -18017,7 +17883,7 @@
       "archived": false
     },
     "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py": {
-      "description": "Tests for tools/brief_l_spring_tab.py, and a pin that the ESC bay envelope agrees across its sources.",
+      "description": "Tests for tools/brief_l_spring_tab.py, and a pin that the ESC bay envelope agrees.",
       "tags": [
         "build-tooling",
         "power"
@@ -18520,7 +18386,6 @@
       "docs/SLS_MIN_WALL_THICKNESS.md",
       "docs/SLS_PRINT_ORIENTATION.md",
       "docs/SOURCING_POLICY.md",
-      "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md",
       "docs/THEME_N_DECISION_BRIEFS.md",
       "docs/TILT_ACTUATOR_OPTIONS.md",
@@ -18541,11 +18406,6 @@
       "docs/brainstorms/2026-09-29-commo-49mhz-single-chip-search.md",
       "docs/brainstorms/2026-09-29-commo-standalone-node-requirements.md",
       "docs/conversation histories/2026-10-17-103355-this-session-is-being-continued-from-a-previous-c.txt",
-      "docs/coupon-requests/01_3d-systems_duraform-pa-cf.md",
-      "docs/coupon-requests/02_xometry_nylon-12-cf.md",
-      "docs/coupon-requests/03_shapeways_pa12-carbon-reinforced.md",
-      "docs/coupon-requests/04_crp-usa_windform-xt-2-0.md",
-      "docs/coupon-requests/README.md",
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
@@ -18555,28 +18415,13 @@
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
       "docs/figures/brief_j/design_J1c.json",
-      "docs/figures/brief_j/drive_J1a.json",
-      "docs/figures/brief_j/drive_J2.json",
       "docs/figures/brief_j/measure_J1a.json",
-      "docs/figures/brief_j/measure_J1a_port.json",
-      "docs/figures/brief_j/measure_J1a_port_b1proxy.json",
       "docs/figures/brief_j/measure_J2.json",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1c.scad",
       "docs/figures/brief_j_aft_lug.png",
       "docs/figures/brief_k_buffer.png",
-      "docs/figures/brief_l/cover_bosses_optionA.json",
-      "docs/figures/brief_l/cover_options.json",
-      "docs/figures/brief_l/drive_nut.json",
-      "docs/figures/brief_l/lug_wall.json",
-      "docs/figures/brief_l/measure_cover_optionA.json",
-      "docs/figures/brief_l/measure_nut_sleeve.json",
-      "docs/figures/brief_l/measure_option1_nut.json",
-      "docs/figures/brief_l_cover_options_A.png",
-      "docs/figures/brief_l_cover_options_B.png",
-      "docs/figures/brief_l_cover_options_C.png",
-      "docs/figures/brief_l_lug_wall.png",
       "docs/figures/brief_od17_breach_six_checks.png",
       "docs/figures/brief_od17_breach_skin.png",
       "docs/figures/brief_od17_breach_xray.png",
@@ -18627,12 +18472,10 @@
       "docs/handoffs/2026-11-28-S4.5-x3-and-s5-start.md",
       "docs/handoffs/2026-12-05-I318-airframe-docs-reconciliation.md",
       "docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md",
-      "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
       "docs/ideation/2026-10-31-forward-trim-relocation-ideation.md",
-      "docs/ideation/2026-12-06-cm07-lug-retention-ideation.md",
       "docs/ideation/7-2.webp",
       "docs/images/EngineerByFF.png",
       "docs/images/bhd02/A_flange_cut_port.png",
@@ -18788,7 +18631,6 @@
       "docs/plans/2026-11-19-001-feat-flight-engineer-split-relayout-plan.md",
       "docs/plans/2026-12-04-1553-airframe-docs-sync-plan.md",
       "docs/plans/feedback-sweep-plan.md",
-      "docs/procurement/pa12cf_us_sources_research.md",
       "docs/references/108090023_STS3215-C001_Datasheet.pdf",
       "docs/references/AC_43.13-1B_w-chg1.pdf",
       "docs/references/Bus_servo_control_circuit.pdf",
@@ -19007,7 +18849,6 @@
       "docs/solutions/design-patterns/decide-cape-board-size-against-every-mount-and-guard-envelope-coupling-mechanically.md",
       "docs/solutions/design-patterns/envelope-gates-pass-while-real-parts-clash.md",
       "docs/solutions/design-patterns/fair-a-forced-exterior-deviation-into-the-measured-canonical-skin.md",
-      "docs/solutions/design-patterns/free-space-scan-must-include-the-envelope-that-clips-positives.md",
       "docs/solutions/design-patterns/fuse-canonical-styling-as-skin-over-functional-hardware.md",
       "docs/solutions/design-patterns/gate-a-part-invariant-at-every-selector-value-it-is-published-at.md",
       "docs/solutions/design-patterns/one-module-is-the-single-source-of-layout-stations.md",
@@ -19327,7 +19168,6 @@
       "docs/PHASED_BUILD_GUIDE.md",
       "docs/POWER_DISTRIBUTION.md",
       "docs/README.md",
-      "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/TILT_DRIVE_CONTROL_SPEC.md",
       "docs/VERIFY_PLACEMENT_WORKFLOW.md",
       "docs/WBS.md",
@@ -20678,6 +20518,7 @@
       "tools/nacelle_esc_thermal.py",
       "tools/nacelle_hollow_profile.py",
       "tools/nacelle_hub_transition_cfd.py",
+      "tools/nacelle_hw_mass_harness.py",
       "tools/nacelle_intake_cfd.py",
       "tools/nacelle_mass_cg.py",
       "tools/nacelle_mass_cg_64.py",
@@ -20873,7 +20714,6 @@
       "docs/figures/od3_esc_thermal.png",
       "docs/handoffs/2026-10-26-split-battery-and-fe-pdb.md",
       "docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md",
-      "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md",
       "docs/plans/2026-08-26-001-nacelle-esc-intake-integration-plan.md",
       "docs/plans/2026-08-29-002-nacelle-esc-power-routing-plan.md",
       "docs/plans/2026-09-17-001-feat-tilt-controller-open-secure-esc-build-plan.md",
@@ -22712,15 +22552,21 @@
       "tools/nacelle_esc_thermal.py",
       "tools/nacelle_hollow_profile.py",
       "tools/nacelle_hub_transition_cfd.py",
+      "tools/nacelle_hw_mass_harness.py",
       "tools/nacelle_intake_cfd.py",
       "tools/nacelle_mass_cg.py",
       "tools/nacelle_mass_cg_64.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/node_thermal_forced_air.py",
       "tools/nonfo_simon_fit.py",
+      "tools/nozzle64_cfd/beam.py",
+      "tools/nozzle64_cfd/mkcase.py",
+      "tools/nozzle64_cfd/post.py",
+      "tools/nozzle64_cfd/run.sh",
       "tools/nozzle64_f1_drive.py",
       "tools/nozzle64_f1b_search.py",
       "tools/nozzle64_flap_loads.py",
+      "tools/nozzle64_flap_sizing.py",
       "tools/nozzle64_hinge_root_brief.py",
       "tools/nozzle64_iris_clash.py",
       "tools/nozzle64_linkage_ma.py",

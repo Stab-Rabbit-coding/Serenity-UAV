@@ -67,12 +67,13 @@
 // License: CC BY 4.0 -- creativecommons.org/licenses/by/4.0
 // ============================================================
 
+include <../../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
 include <cargo_layout_t5_params.scad>
 
 $fn = 48;
 EPS = 0.01;
 
-M3_CLR     = 3.4;                  // M3 clearance through the base
+M3_CLR     = fs_clear(FS_4_40);    // #4-40 free clearance through the base (was M3 3.4)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 LIP_IN     = 2.0;                  // rail lip reach over the board's short edges (X)
 LIP_H      = 1.2;                  // block-top lip height fore/aft of the bottom edge
 TIE_SLOT   = [3.2, 1.6];           // cable-tie through-slot (long x short)
