@@ -350,6 +350,7 @@ inserts, open mouth.)
   - SAE-truth correction kept: +1.74 g per nacelle (986.4 g); pivot residual -0.17 mm; T/W 1.4225.
   - Standalone roll-up "residual +23.6 mm" was a frame artifact (hull-frame pod into a local-Z roll-up); the harness un-bakes first.
   - Owner flags: flaps 2.5 mm under the 0.110 in load-bearing row; BOM STUD-M3-BRASS text still M3.
+- **Nozzle flaps 0.115 in, pivot re-converged 2026-12-13 (owner).** Flaps 0.115 in (2.921 mm) PA CF printed flat (load study section 8). PIVOT_Z_64_F1 106.3 -> 106.65 mm; every 64 mm part re-rendered and re-baked; residual +0.014 mm both sides. Gates: datum drift PASS, nacelle deps PASS, BOM mesh sync PASS, assembly static (no overlaps), tilt sweep clear at 29 angles, wires OK, both sides. AUW 14.69 lbm (6,664 g), T/W 1.42. Nozzle life 100,000 strokes per nozzle set as an OWNER SPECIFICATION (not a standard); Brief N compares N1 (bronze plate) and N2 (tribo SLS ring).
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
 - Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.

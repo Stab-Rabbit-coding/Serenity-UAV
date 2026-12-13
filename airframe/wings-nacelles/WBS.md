@@ -2270,6 +2270,15 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                 hinge boss intersect by ~1,600-1,800 mm3 (0.10-0.11 in3) at every angle; predates
                 the exit change.  Resolve the modelling interference (relieve the boss or route the
                 tab) before print; check with a flap x housing boolean at open, mid and closed.
+        - [x] **NAC-64-NOZ-FLAP-T — flaps 0.115 in (2.921 mm), DuraForm PA CF, printed FLAT (owner 2026-12-13).**
+            Stiffness-sized to a 0.0067 in (0.17 mm) tip deflection under the refined-CFD load
+            (`docs/NOZZLE_64MM_LOAD_STUDY.md` section 8). Flaps and previews re-published; pivot
+            re-converged 106.3 -> 106.65 mm (residual +0.014 mm) and every 64 mm part re-baked.
+        - [ ] **NAC-64-NOZ-LIFE — nozzle actuation life 100,000 full strokes per nozzle.** OWNER SPECIFICATION
+            (2026-12-13), not from any standard. Drives the cam-slot wear choice (Brief N, N1 vs N2) and a
+            flight-software stroke counter. Verify by bench wear test before release.
+        - [ ] **NAC-64-NOZ-FATIGUE — CF-PA12 flexural fatigue coupons (ASTM D7774-22, flap depth, built flat)
+            commissioned 2026-12-13** (`docs/coupon-requests/` section 3a). Closes the "no CF-PA12 S-N data" gap.
         - [x] **NAC-64-NOZ-BALANCE — REJECTED 2026-11-21 (owner): "keep the nozzle hinges aligned to the
             root of the canonical nozzle petals".  Moving the hinge aft goes away from the canonical
             root; the owner wants it moved FORWARD to the root with longer petals (NAC-64-NOZ-ROOT,
