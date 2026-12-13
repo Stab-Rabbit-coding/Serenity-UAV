@@ -1,8 +1,8 @@
 # WBS.md / TODO.md Federation Inventory (Rev S2)
 
 Governing file: the root `AGENTS.md` §10 "WBS.md / TODO.md Federation" — that section states
-the two-file rule and the governance policy; this document holds the per-subsystem inventory it
-points to. Split detail files are governed by their parent folder's `AGENTS.md` (no separate
+the two-file rule and the governance policy; this document holds the per-subsystem inventory
+and the procedure it points to. Split detail files are governed by their parent folder's `AGENTS.md` (no separate
 federated `AGENTS.md` per split — e.g. `avionics/observer/` follows `avionics/AGENTS.md`).
 
 Several subsystems keep `WBS.md` detail split across more than one file so none exceeds ~500
@@ -24,3 +24,12 @@ one):
 - **tools/**, **current-specification/** — reference-index `TODO.md` files only, no `WBS.md`
   (own no WBS branch and no checkboxes of their own; pointer views into the owning
   subsystem's `WBS.md`/`TODO.md`)
+
+## Procedure
+
+- **Open an item:** find the owning file in the inventory above; take the next ID in that
+  branch's existing scheme; add a `- [ ]` entry with full notes there and a ≤70-char line under
+  the matching root `WBS.md` heading; then run `python3 tools/gen_todo_from_wbs.py`.
+- **Finished work:** check the item off in the owning `WBS.md` first, then regenerate every
+  `TODO.md` (`--check` reports drift and exits non-zero; it runs in the hook and CI). A
+  `TODO.md` line with no `WBS.md` home is a defect: move it into `WBS.md`, then regenerate.

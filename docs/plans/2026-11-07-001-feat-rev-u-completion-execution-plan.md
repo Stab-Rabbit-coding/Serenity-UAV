@@ -250,16 +250,75 @@ inserts, open mouth.)
   `docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md`. The audit's thermal estimate requires
   a CM07 heat path: a 0.020 in (0.5 mm) pad to the duct-cooled floor (NAC-64-SERVO-THERMAL, ESTIMATE).
   The S5 scope and exit below predate F1-B; their rewrite awaits the owner (handoff, plan review).
+- [x] **Status 2026-12-12: S5 COMPLETE. Every exit criterion of the 2026-12-11 rewrite is verified.**
+  Evidence (renders of the live SCAD, `Theme-N-S2-S6` @ `ed43fbe`):
+  1. F1 is the default (`P64_NOZ_LAYOUT`, `e12ce2c`).
+  2. `nozzle64_f1_drive.py` PASS at `CLR` 0.6 mm.
+     - Analytic ESC web 0.109 in (2.76 mm).
+     - Monotonic; dead-centre margins ≥ 21.5°; 0 case and boss violations.
+  3. `brief_j_measure.py` `web_pass` on both sides: starboard 0.120 in (3.06 mm), port 0.119 in
+     (3.01 mm), against 0.10 in (2.6 mm).
+  4. `nacelle64_assembly_check.py --stage sweep` with the iris (flaps closed and open) and the
+     servo drive as moving parts, −5…135° in 5° steps.
+     - 0 in³ (0 mm³) against the wing, spar, pinion and fairing, starboard and port. Port was
+       X-mirrored into the tool frame.
+     - The only contact is trunnion and pinion, 0.0001 to 0.0016 in³ (2 to 26 mm³): the gear mesh
+       as modelled, carried in ASM-04.
+  5. No COVERAGE GAP. Every 64 mm placement STL that `serenity_assembly.py` loads is published,
+     including `nacelle_internals_ref_64mm_{port,stbd}`.
+     - Checked statically: FreeCAD is not in the CI container.
+  6. Pivot: `nacelle_mass_cg_64.py` residual +0.00 mm (≤ 1.0 mm), PIVOT_Z 4.19 in (106.3 mm),
+     CONVERGED.
+     - Baked pods are closed: 0 open edges, manifold3d NoError, both sides.
+  7. Thermal carried as an ESTIMATE: a 0.020 in (0.5 mm) pad (NAC-64-SERVO-THERMAL).
+  - **Also in S5 (owner 2026-12-12):** the PA12-CF qualification coupon STLs
+    (`airframe/stls/coupons/`, `b13e656`) and the four bureau request emails
+    (`docs/coupon-requests/`, DRAFTS for the owner to send).
+- **Status 2026-12-07 (sprint close): S5 build work done; the exit stays open until the owner
+  rewrites the scope.**
+  - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm); every
+    64 mm part was re-baked; the assembly check passes on both sides.
+  - **Internals references** close the 64 mm COVERAGE GAP (`a69af05`).
+  - **ASM-04:** the nozzle and drive tilt sweep runs (`4be5a93`).
+  - **Briefs:** J (J1a) and L (cover option A; aft lug #1-72 SHCS) were decided by the owner.
+  - **Bellcrank** pivot moved +0.020 in (+0.5 mm) outboard, with a 0.079 in (2.0 mm) pocket floor
+    (`8d9a84a`).
+  - **ESC bays:** 0.105 in (2.67 mm) part cap in all four bays, per Open-Secure-ESC #23 (`d78f608`).
+  - **Carried to S6 (WA-R3/R17):** the Brief M spar clamp M1 is in progress (`de4afbb`, WIP). Its
+    ears must be re-sited inside the OML.
+  - **Carried, owner direction 2026-12-07:** convert all fasteners from metric to SAE.
+  - **Still owner-gated:** the S5 scope and exit rewrite (plan-review items F1 to F3 in the
+    2026-12-05 handoff). Handoff: `docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md`.
 - **Indexed 2026-11-16 (owner):** `docs/plans/2026-11-16-001-feat-nozzle-servo-selection-osc-integration-plan.md`
   runs as S5's sub-sprints **S5.0–S5.6** (its U1–U7, Sprints 0–6) and goes first. Its D-SV-1 (servo) and
   D-SV-2 (nozzle rail voltage) gate the geometry units below; its KTD4 (osc-native command path in place
   of PWM) is the proposed answer to OD-8 (gateway variant), confirmed or reopened at its U3 gate. Its U2
   (nozzle tools on a servo table) absorbs this sprint's "servo linkage + schedule tool" item.
-- Servo linkage + schedule tool (U2), ring stops/spring seat/slotted pull (U3), servo mount + pod
-  pocket + flush cover (U4), BOM + REFERENCES (U7), NAC-MOULD-01, Makefile follow-up,
-  `serenity_assembly.py` deleted-part placements, ASM-04 coverage (flaps, linkage, bearings).
-- Exit: assembly check covers flaps and linkage across the full nozzle stroke and −5…135° with 0 in³ (0 mm³);
-  `serenity_assembly.py` reports no COVERAGE GAP for the 64 mm nacelle. −7.
+- **Scope (rewritten 2026-12-11, owner-approved, plan-review items F1 to F3 of the 2026-12-05 handoff):**
+  - Servo linkage and schedule tool (U2); ring stops, spring seat and slotted pull (U3).
+  - Servo mount and pod pocket (U4), with the F1-B bellcrank drive and the CM07 lugs (Briefs J and L).
+  - The servo cover: a forward tongue under a skin lip, with option A bosses (Brief L). It replaces
+    the "flush cover" of the original scope.
+  - The `P64_NOZ_LAYOUT` flip to F1, with `P64_Z_NOZ_F0` readers kept for F0.
+  - The F1 shroud regeneration, cam and iris flaps.
+  - NAC-64-SERVO-THERMAL: closed, or carried as an ESTIMATE.
+  - The pivot re-converged and every 64 mm part re-baked.
+  - BOM and REFERENCES (U7), NAC-MOULD-01, the Makefile follow-up.
+  - `serenity_assembly.py` placements for deleted parts.
+  - ASM-04 coverage of the flaps and linkage.
+  - PA12-CF qualification coupons: STLs and bureau request emails (owner 2026-12-12).
+  - Tracked follow-ups (F3): the keep-out modelled as a distance (code review P1-2 and P2-1), with
+    tests for the drive tool.
+- **Exit (rewritten 2026-12-11; all must hold):**
+  1. F1 is the default nozzle layout.
+  2. `tools/nozzle64_f1_drive.py` passes at `CLR` 0.024 in (0.6 mm).
+  3. The ESC webs are ≥ 0.10 in (2.6 mm) on both sides (`web_pass`, `tools/brief_j_measure.py`).
+  4. The assembly check finds 0 in³ (0 mm³) of interference between the moving nozzle and drive
+     parts and the fixed parts, over the full nozzle stroke and tilt −5…135°, on both sides.
+  5. `serenity_assembly.py` reports no COVERAGE GAP for the 64 mm nacelle.
+  6. The pivot residual is ≤ 0.04 in (1.0 mm), and the pods are re-baked watertight.
+  7. The thermal item is closed, or carried as an ESTIMATE.
+  −7 (burndown, unchanged from the original exit line).
 - Est. 1 / 2 / 3.
 
 **S6 — Wings and spar.** Needs OD-9 (closed 2026-11-21: SPAR-25-5 superseded).
@@ -279,6 +338,18 @@ inserts, open mouth.)
     conflicts with SPAR-02's "DS3225 stands".
   - **Stale.** SPAR-20-8 (re-datum the nozzle drive on the trunnion, delete the spar crank) predates
     the servo nozzle drive (F1-B), and F1-B supersedes it.
+- **Theme N closeout checks 2026-12-12.**
+  - S2 wires (`nacelle64_assembly_check.py --stage wires`): both pods PASS; 10 AWG bend R ≥ 0.650 in (16.5 mm), wire to duct wall ≥ 0.088 in (2.24 mm), sweep interference 0 in³. Tool fix: degenerate faces dropped before the non-manifold split.
+  - S3 datum drift PASS; S4 `check_nacelle_deps --strict-parts` PASS.
+  - pytest 296 pass, 1 fail: `test_gear_tool_regression_at_13_lbm` (pre-existing, landing-gear theme).
+  - Joint register gains J-WING-SPAR-CLAMP (#4-40 SHCS + inserts, M1). Bay A parts now survive an STL round trip.
+  - SPAR-20-8 closed as superseded in all rollups.
+  - Open for owner: S6 exit text (collar → M1 clamp), SPAR-25-6 vs SPAR-02 actuator, OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO, SPAR-02.
+- **Nacelle hardware-swap optimization 2026-12-12 (adversarial, `tools/nacelle_hw_mass_harness.py`).**
+  - No safe cut. Rejected: 6704 bearings (89 % of C0 before the 6804 upsize), thinner ring magnet (already thinned; flux margin unproven), thinner ESC covers (at the 0.059 in floor), aluminum studs (57 A feed, galvanic), lighter flaps (already under the wall row). Blocked: cartridge sleeve pocketing (no load case).
+  - SAE-truth correction kept: +1.74 g per nacelle (986.4 g); pivot residual -0.17 mm; T/W 1.4225.
+  - Standalone roll-up "residual +23.6 mm" was a frame artifact (hull-frame pod into a local-Z roll-up); the harness un-bakes first.
+  - Owner flags: flaps 2.5 mm under the 0.110 in load-bearing row; BOM STUD-M3-BRASS text still M3.
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
 - Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.
@@ -306,6 +377,22 @@ GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY.
   COVERED −1 (node saddle). −12.
 - Est. 1 / 2 / 2.
 
+- **Open item 2026-12-12 (owner: hull and cargo theme; get it right with rigor, and watch mass
+  creep). The landing-gear bay generator (`tools/generate_lg_bays.py`) fails at HEAD and at the
+  session-start commit `70354e9`, so this predates the Theme N work.** Measured findings:
+  1. **Fore bays:** a 5.9 mm³ (5 × 5 × 1 mm) flange chip, cut off by a keep-out, counts as a second
+     body. A 10 mm³ speck threshold clears it (fore bays then PASS, bearing FoS 4.14).
+  2. **Aft bays, upper bolt:** the driver keep-out meets the current port wing root (979 mm³ at
+     nominal) and clears only after 35 mm of slide (limit 30).
+     - **Slid 34 mm:** peak bolt tension 646 N (145 lbf); bearing FoS 3.48 against the 4.0 gate,
+       on the owner's 2,310 N cap (wall + 5 mm boss + 4 mm backing plate).
+     - **Wing treated as removable:** the driver path clears, but the bolt hardware (plate, washer
+       and nut under the skin) overlaps the installed wing root by 697 mm³.
+     - **Option not adopted (mass):** a thicker backing plate (6 mm gives about FoS 4.1, ESTIMATE
+       from the 3 / 4 mm caps).
+  3. **Published bays are unchanged:** their 0.134 in (3.4 mm) bolt holes pass the SAE #4-40 bolt
+     (0.112 in).
+  Tracked with LG-AFT-BOLT-01 below and WBS LG-02.
 **S10 — Middle/rear bays.** *Changed 2026-11-16 (Theme C): COOL-01 is superseded by S42–S54; the Flight Engineer box moves forward into the cargo duct (S44), so its room mount is re-scoped there.* FE room PDB mount, Simon bay, CF skid channels, COOL-01, HULL-FUSE-02,
 LG-AFT-BOLT-01, light mounts, `flight_engineer_{battery,pdb}_tray.scad`, battery boss pattern +
 swap hatch (emi-hardening items), retire or regenerate the legacy `head_shell24`/`cargo_sect_shell24`

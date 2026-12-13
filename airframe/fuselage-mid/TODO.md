@@ -96,7 +96,6 @@
 - [ ] CF skid rod channels — add 4.2 mm bore channel along each…
 - [ ] Simon bay — define avionics bay in the MIDDLE section (moved here…
 - [ ] Flight Engineer room — PDB + battery bay, middle VENTRAL (2026-06-13)
-- [ ] Avionics-bay interior name marks (DEFERRED, 2026-06-13)
 
 ###### 1.1.1.3.1 *Anti-Collision Strobe*
 → full detail: `WBS.md` §1.1.1.3.1

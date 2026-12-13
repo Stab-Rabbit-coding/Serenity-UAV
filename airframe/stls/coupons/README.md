@@ -11,6 +11,8 @@ All are modelled flat on Z = 0 in mm. The bureau sets the build orientation give
 | `pa12cf_coupon_insert.stl` | #2-56 heat-set insert boss on a grip plate (pull-out, torque-out) | plate 0.75 × 0.75 × 0.125 (19.05 × 19.05 × 3.18); boss Ø0.283 (7.2) | Bore Ø0.126 × 0.169 (3.2 × 4.3) is **ASSUMED**: set it from the chosen insert maker's data |
 | `pa12cf_coupon_lug_slot.stl` | Aft CM07 lug nut-plate slot (fit) | 0.291 × 0.189 × 0.220 (7.4 × 4.8 × 5.6) | Slot 0.012 (0.3) per face, walls 0.059 (1.5). Screw hole Ø0.087 (2.2) is as built; the SAE conversion is pending |
 | `pa12cf_coupon_cover_boss.stl` | Servo-cover insert boss on a 0.079 (2.0) floor (fit) | 0.591 × 0.591 × 0.315 (15 × 15 × 8) | Same #2-56 bore as the insert coupon (**ASSUMED**) |
+| `pa12cf_coupon_d7774_flap_fatigue.stl` | ASTM D7774-22 flexural-fatigue bar at the nozzle-flap depth (owner 2026-12-13) | 5.0 × 0.50 × 0.115 (127 × 12.7 × 2.92) | **Build flat** like the flight flap. Size follows the D790 bar; **REQUIRES VERIFICATION** against the D7774-22 specimen clause |
+| `pa12cf_coupon_flap_component_fatigue.stl` | Flight master flap, for the optional component fatigue test | 0.41 × 1.15 × 2.11 (10.4 × 29.2 × 53.7) | Copy of `nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl` (0.115 in shell); build flat |
 
 - **D953 pin bearing:** no STL. The bureau builds the specimens to the current D953 edition (owner,
   2026-12-11).

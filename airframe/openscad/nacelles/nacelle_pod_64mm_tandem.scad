@@ -3077,8 +3077,8 @@ T_NAV_AZ = 210;   // [deg] part frame; 35 deg from the 175 bolt, 45 from 255
 // long as the closed flaps' inner face clears the can radially.  Copies of the iris values (keep in
 // step with nacelle_nozzle_iris_64mm.scad's echo NZ64 = [R_HINGE, PHI_CLOSED, ...] and FLAP_THICKNESS):
 R11_R_HINGE    = 34.5;    // [mm] hinge circle radius (iris R_HINGE, 64 mm)
-R11_PHI_CLOSED = 9.93;    // [deg] closed flap angle at FLAP_LENGTH 46.6 (F1); 12.95 at 36.0 (F0)
-R11_FLAP_T     = 2.5;     // [mm] iris FLAP_THICKNESS
+R11_PHI_CLOSED = 9.41;    // [deg] closed flap angle at FLAP_LENGTH 46.6, t 0.115 in (F1, 2026-12-13); 12.95 at 36.0 (F0)
+R11_FLAP_T     = 0.115 * 25.4;  // [mm] iris FLAP_THICKNESS (0.115 in, 2026-12-13)
 R11_HINGE_DZ   = 15.0;    // [mm] iris HINGE_Z = THROAT_LEN, from the ring pocket face
 R11_CAN_R      = 27.80 / 2;  // [mm] QF2822 can Ø27.80 (REF-EDF-003 8-4.jpg, VERIFY)
 R11_CLEAR_MIN  = 2.0;     // [mm] radial clearance required

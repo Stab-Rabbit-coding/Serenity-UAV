@@ -1,0 +1,96 @@
+{
+ "design": {
+  "pivot_az_deg": 270.129282,
+  "pivot_z_mm": 150.603384,
+  "pivot_r_mm": 39.297887,
+  "out_arm_mm": 7.889546,
+  "out_phase_rad": 4.176947,
+  "in_arm_mm": 7.881164,
+  "in_offset_rad": -1.190575,
+  "horn_mm": 7.120044,
+  "horn_closed_rad": -0.855057,
+  "servo_az_deg": 281.833605,
+  "servo_shaft_z_mm": 136.911031
+ },
+ "rod_mm": 13.211973728856362,
+ "link_mm": 18.474355170495688,
+ "servo_sweep_deg": 108.87630847342781,
+ "bellcrank_sweep_deg": 104.31007437682888,
+ "monotonic": true,
+ "MA_closed": 522.8412514551436,
+ "MA_min": 48.056438188732784,
+ "MA_open": 48.056438188732784,
+ "cont_margin_closed": 1.3033338277269861,
+ "cont_margin_open": 2.3172626798401312,
+ "cont_margin_min": 0.4516305087541919,
+ "stall6_margin_min": 1.8065220350167677,
+ "continuous_hold_to_ring_deg": 0.7421875,
+ "continuous_window_servo_deg": 12.84452774268209,
+ "dead_centre_margin_deg": {
+  "output arm": 26.054782085003666,
+  "input arm": 26.069790330393047,
+  "horn": 26.064945702923644
+ },
+ "ear_transmission_max_deg": 59.92150932465896,
+ "forces_closed": {
+  "F_ear": 11.802013535222894,
+  "F_rod": 13.879717838206856,
+  "F_link": 6.468439507234375,
+  "M_bc_Nmm": 48.09777098808734,
+  "T_Nm": 0.022572843099843722
+ },
+ "forces_peak": {
+  "F_ear": 11.802013535222894,
+  "F_rod": 13.879717838206856,
+  "F_link": 9.73968697176087,
+  "M_bc_Nmm": 69.5928411210931,
+  "T_Nm": 0.06514163553997708
+ },
+ "checks": {
+  "inside_skin_and_cover": true,
+  "outside_pocket_floor": true,
+  "forward_of_housing": true,
+  "rod_only_in_ear_window": true,
+  "servo_aft_face_to_housing_mm": 14.348969000000011,
+  "aft_pedestal_extension_trimmed_samples": {
+   "link rod (r 0.8 + 0.6)": 0,
+   "input ball link (2.3 + 0.6)": 0,
+   "output ball link (2.3 + 0.6)": 0,
+   "push rod (1.0 + 0.6)": 0,
+   "bellcrank arms (2.1 + 0.6)": 231,
+   "pivot boss (2.5 + 0.6)": 1
+  },
+  "esc_web_mm": {
+   "servo pocket (case + CLR)": 2.760013262844329,
+   "lug envelope (+ CLR)": 3.149254304703352,
+   "lug pedestals (material)": 2.949254304703349,
+   "aft plate slot": null,
+   "aft sleeve bore (dia 2.9)": null,
+   "aft screw hole (dia 2.2)": null,
+   "horn sweep": null,
+   "link sweep": null,
+   "bellcrank arms sweep": null,
+   "push rod sweep": null,
+   "bellcrank well": 4.881597639795492
+  },
+  "esc_web_margin_mm": 0.1600132628443287,
+  "case_clearance_violations": {
+   "link rod (r 0.8 + 0.6)": 0,
+   "input ball link (2.3 + 0.6)": 0,
+   "output ball link (2.3 + 0.6)": 0,
+   "push rod (1.0 + 0.6)": 0,
+   "bellcrank arms (2.1 + 0.6)": 0,
+   "pivot boss (2.5 + 0.6)": 0
+  },
+  "boss_clearance_violations": {
+   "link rod (r 0.8 + 0.6)": 0,
+   "input ball link (2.3 + 0.6)": 0,
+   "output ball link (2.3 + 0.6)": 0,
+   "push rod (1.0 + 0.6)": 0,
+   "bellcrank arms (2.1 + 0.6)": 0,
+   "pivot boss (2.5 + 0.6)": 0
+  },
+  "push_only": true,
+  "min_skin_margin_mm": 3.75105788931792
+ }
+}

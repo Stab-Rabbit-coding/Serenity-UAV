@@ -565,15 +565,15 @@ ORIENT = {
     "nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl": (
         "X",
         "PA CF",
-        "flap cantilever bending along its 36 mm length (Z)",
-        "R-BEAM: flap length in plane",
+        "flap cantilever bending along its 46.6 mm length (Z); 0.115 in shell sized on XY modulus",
+        "R-PLATE: REQUIRED flat, panel normal -> build Z (NOZZLE_64MM_LOAD_STUDY s8)",
         "M",
     ),
     "nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl": (
         "X",
         "PA CF",
-        "flap cantilever bending along its 36 mm length (Z)",
-        "R-BEAM: flap length in plane",
+        "flap cantilever bending along its 46.6 mm length (Z); 0.115 in shell sized on XY modulus",
+        "R-PLATE: REQUIRED flat, panel normal -> build Z (NOZZLE_64MM_LOAD_STUDY s8)",
         "M",
     ),
 }

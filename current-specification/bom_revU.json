@@ -2816,26 +2816,26 @@
       "Description": "nacelle_nozzle_flap_64mm.stl — nozzle flap, master (4 per nozzle)",
       "Category": "Printed Part",
       "Qty": "8",
-      "Unit_Mass_g": "4.1",
-      "Total_Mass_g": "32.8",
+      "Unit_Mass_g": "4.7",
+      "Total_Mass_g": "37.6",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW. Export: NZ_PART=flap. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 3.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "2026-12-13 (owner): 0.115 in (2.921 mm) shell, DuraForm PA CF, PRINT FLAT (panel normal = build Z) -- required by the stiffness sizing, docs/NOZZLE_64MM_LOAD_STUDY.md section 8. Rev U NEW. Export: NZ_PART=flap. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 4.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NOZ64-FLAP-SEAL",
       "Description": "nacelle_nozzle_flap_seal_64mm.stl — nozzle flap, seal (4 per nozzle)",
       "Category": "Printed Part",
       "Qty": "8",
-      "Unit_Mass_g": "4.4",
-      "Total_Mass_g": "35.2",
+      "Unit_Mass_g": "5.1",
+      "Total_Mass_g": "40.8",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW. Export: NZ_PART=flap_seal; lapped 0.2 mm radially outboard of the master. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 3.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "2026-12-13 (owner): 0.115 in (2.921 mm) shell, DuraForm PA CF, PRINT FLAT (panel normal = build Z) -- required by the stiffness sizing, docs/NOZZLE_64MM_LOAD_STUDY.md section 8. Rev U NEW. Export: NZ_PART=flap_seal; lapped 0.2 mm radially outboard of the master. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 4.4 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-ESC-COVER",
