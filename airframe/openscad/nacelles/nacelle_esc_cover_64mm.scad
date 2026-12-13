@@ -51,13 +51,17 @@ RENDER_BAY     = 0;       // index into ESC_BAYS: 0 / 1 = ESC A power / logic (f
 // 2026-11-22: ~200 mm3 of board interference along every direction tried).  Each cover lifts
 // along its own bay's panel bisector, which carries it AWAY from the split plane, so either can
 // come off first.
+// ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm (now 2.67) power
+// board envelope); its solid is tools/nacelle64_esc_housing.py --esc A.
+H1_SOLID_A     = "../../stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl";
 H1_SOLID       = "../../stls/nacelles/esc/h1_esc_housing_64mm_solid.stl";  // reference input,
                           //   tools/nacelle64_esc_housing.py --out (regenerate, never hand-edit)
 ESC_COVER_CLR  = 0.4;     // [mm] running clearance board -> cover (as the housing generator)
-H1_BAYS        = [for (b = ESC_BAYS) if (bay_is_housed(b)) b];
+// the housed bays of the ESC this render's cover belongs to (column 4: 0 = ESC A, 1 = ESC B)
+function h1_bays(e) = [for (b = ESC_BAYS) if (bay_is_housed(b) && b[4] == e) b];
+H1_BAYS        = h1_bays(ESC_BAYS[RENDER_BAY][4]);
 H1_LIFT_T      = 15.0;    // [mm] removal stroke the hollow is swept along
 // split: midway between the power bay's far panel edge and the logic bay's near one (seat radius)
-H1_SPLIT_AZ    = (bay_az(H1_BAYS[0]) + 2 * esc_a_pow() + bay_az(H1_BAYS[1]) - 2 * esc_a_sig()) / 2;
 
 COVER_BAY = ESC_BAYS[RENDER_BAY];
 COVER_AZ  = bay_az(COVER_BAY);
@@ -106,10 +110,12 @@ module half_plane_az(lo) {             // the 180 deg wedge [lo, lo + 180]
 // one the H1 halves need: a Z-plane between ESC B's bays handed the logic housing's forward
 // ramp to the power cover as a loose piece); a Z-plane only when they do.
 function cover_split(b, o) =
-    let(d = wrap180(bay_az(o) - bay_az(b)),
-        edge_b = d > 0 ? bay_az(b) + 2 * esc_a_pow() : bay_az(b) - 2 * esc_a_sig(),
-        edge_o = d > 0 ? bay_az(o) - 2 * esc_a_sig() : bay_az(o) + 2 * esc_a_pow(),
-        gap = d > 0 ? wrap180(edge_o - edge_b) : wrap180(edge_b - edge_o))
+    // B1: dd is d in the +1 frame (the -1 pod is the X-mirror), so the edge choice and the gap
+    // sign follow the mirror; the half-plane below still uses the raw d.
+    let(d = wrap180(bay_az(o) - bay_az(b)), dd = esc_side() * d,
+        edge_b = dd > 0 ? bay_az(b) + 2 * esc_a_pow() : bay_az(b) - 2 * esc_a_sig(),
+        edge_o = dd > 0 ? bay_az(o) - 2 * esc_a_sig() : bay_az(o) + 2 * esc_a_pow(),
+        gap = esc_side() * (dd > 0 ? wrap180(edge_o - edge_b) : wrap180(edge_b - edge_o)))
     [d, gap, edge_b + wrap180(edge_o - edge_b) / 2];
 module cover_side_of(b, o) {
     c = cover_split(b, o);
@@ -193,7 +199,7 @@ module h1_hollow(b) {
 }
 
 module nacelle_esc_housing_cover_64mm(b) {
-    assert(len(H1_BAYS) == 2, "ESC B should have exactly two housed bays");
+    assert(len(H1_BAYS) == 2, "each housed ESC should have exactly two housed bays");
     assert(bay_is_housed(b), "not a housed bay");
     intersection() { difference() {
         union() {
@@ -207,7 +213,7 @@ module nacelle_esc_housing_cover_64mm(b) {
             // forward feather edge starts at the doubler band, ahead of which the 0.25 mm
             // stand-off left loose slivers (Z 57-62, 2026-11-22)
             intersection() {
-                import(H1_SOLID, convexity = 10);
+                mirror([esc_side() < 0 ? 1 : 0, 0, 0]) import(b[4] == 0 ? H1_SOLID_A : H1_SOLID, convexity = 10);  // B1
                 translate([0, 0, bay_z0(b) - ESC_LEDGE_W - 3.0]) cylinder(r = 90, h = 200);
             }
         }
@@ -226,5 +232,10 @@ module nacelle_esc_housing_cover_64mm(b) {
     cover_region(b); }
 }
 
-if (bay_is_housed(COVER_BAY)) nacelle_esc_housing_cover_64mm(COVER_BAY);
-else nacelle_esc_cover_64mm();
+// The pod is subtracted last (2026-12-06): the H1 solid is built on the stbd scan and mirrored, and
+// the port scan differs by up to 3.8 mm, which left 0.4-1.5 mm3 of port cover inside the pod.
+difference() {
+    if (bay_is_housed(COVER_BAY)) nacelle_esc_housing_cover_64mm(COVER_BAY);
+    else nacelle_esc_cover_64mm();
+    nacelle_pod(swirl_dir = SWIRL_DIR);
+}

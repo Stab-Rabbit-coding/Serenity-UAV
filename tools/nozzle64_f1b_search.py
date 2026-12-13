@@ -15,7 +15,9 @@ METHOD
   joint, ear transmission <= 60 deg, continuous and 6 V stall margins >= 1 at the stroke ends,
   inside skin and cover, outside the pocket floor, forward of the housing, rod only in the ear
   window, push only, monotonic, servo body and lugs >= 2 mm from the housing, zero body or lug
-  clearance violations, servo and chain inside the 244-298 deg keep-out band), plus the layout
+  clearance violations, every servo-to-ESC web >= 2.6 mm as a distance on the rendered ESC
+  bay cut (nozzle64_f1_drive.esc_webs, Brief K K1; was a 244/249-298 deg azimuth band until
+  2026-12-05, code review P1-2 / P2-1), plus the layout
   limit: the forward lug end at or aft of --lug-z-min (default 116.6: the Brief K stack, see
   main()), so the G1 ESC bays and Open-Secure-ESC issue #23 stand.  Among feasible designs it
   maximises the smallest normalised margin.  The winner is re-checked by nozzle64_f1_drive.main().
@@ -44,7 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nozzle64_f1_drive as f  # noqa: E402
 
 KEYS = list(f.DESIGN)
-KO_EXTRA = 0.0  # extra keep-out margin (deg) beyond the drive tool's KEEPOUT_AZ (--keepout-extra)
+WEB_EXTRA = 0.0  # extra web (mm) beyond the drive tool's WEB_ESC (--web-extra; default 0)
 BOUNDS = {
     "pivot_az_deg": (252.0, 292.0),
     "pivot_z_mm": (138.0, 158.0),
@@ -97,7 +99,7 @@ def evaluate(d: dict[str, float], grid, lug_z_min: float) -> tuple[float, float,
         "case": 0.05 * viol,
         "boss": 0.05 * sum(ck["boss_clearance_violations"].values()),
         "lug_z": max(0.0, lug_z_min - lug_fwd_z(d)),
-        "keepout_az": max(0.0, KO_EXTRA - ck["keepout_az_margin_deg"]) / 2,
+        "esc_web": max(0.0, WEB_EXTRA - ck["esc_web_margin_mm"]),
     }
     margin = min(
         (dc - 20.0) / 20.0,
@@ -106,10 +108,11 @@ def evaluate(d: dict[str, float], grid, lug_z_min: float) -> tuple[float, float,
         float(cont[-1]) - 1.0,
         float(stall.min()) - 1.0,
         ck["min_skin_margin_mm"] / 3.0,
+        ck["esc_web_margin_mm"] / 2.0,
     )
     detail = {"terms": terms, "violations": viol, "dc": dc, "sweep": k["servo_sweep_deg"],
               "lug_fwd_z": lug_fwd_z(d), "cont_ends": [float(cont[0]), float(cont[-1])],
-              "stall_min": float(stall.min()), "keepout_az_margin": ck["keepout_az_margin_deg"],
+              "stall_min": float(stall.min()), "esc_web_margin_mm": ck["esc_web_margin_mm"],
               "aft_face": ck["servo_aft_face_to_housing_mm"]}
     return sum(terms.values()), margin, detail
 
@@ -124,11 +127,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--maxiter", type=int, default=300)
     ap.add_argument("--json", type=Path)
-    ap.add_argument("--keepout-extra", type=float, default=0.0,
-                    help="extra keep-out margin (deg); the wall to ESC A is measured on the render")
+    ap.add_argument("--web-extra", type=float, default=0.0,
+                    help="extra servo-to-ESC web (mm) over WEB_ESC; brief_j_measure re-measures it")
     a = ap.parse_args(argv)
-    global KO_EXTRA
-    KO_EXTRA = a.keepout_extra
+    global WEB_EXTRA
+    WEB_EXTRA = a.web_extra
     grid = f.oml_grid()
 
     def cost(x):

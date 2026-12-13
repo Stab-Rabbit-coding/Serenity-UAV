@@ -119,6 +119,7 @@
 //   REF-STD-GEAR-002 (worm self-locking condition), REF-SENSOR-008 (AK7455).
 // ============================================================
 
+include <../../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
 include <cargo_layout_t5_params.scad>
 
 PART = "assembly";   // ["bracket", "worm", "wheel", "motor", "assembly"]
@@ -141,7 +142,7 @@ WEB_Z0        = 150.0;                   // foot 2 pad bottom (151) sits on it; 
 WEB_Z1        = 213.0;                   // R2 (R1 133.0)
 FOOT_PAD      = 12.0;                    // square foot pad, matches shell boss
 FOOT_T        = 3.0;                     // pad thickness (outboard of the web)
-M3_CLR        = 3.4;                     // ISO 273 medium
+M3_CLR        = fs_clear(FS_4_40);       // #4-40 free clearance (was M3 3.4)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 M3_SLOT       = 0.6;                     // +/- shim travel in Z for centre-distance set-up
 MOTOR_R       = MOTOR_D / 2;
 CRADLE_R_IN   = MOTOR_R + 0.3;           // slip fit over the 20.0 body (0.3 radial)
@@ -151,7 +152,7 @@ FACE_T        = 2.5;                     // face plate thickness (aft of the gea
 FACE_R        = MOTOR_D / 2 + 3.5;       // face plate radius
 MOTOR_BOSS_D  = 7.0 + 0.4;               // O7.0 gearbox boss (REF-ACT-001) + clearance (the hub bore below supersedes it)
 HUB_BORE_D    = 10.0 + 0.4;              // worm hub (O10) turns inside the face plate; the hub's forward face bears on the gearbox boss
-M25_CLR       = 2.7;                     // M2.5 clearance (20D: 2 x M2.5 on MOTOR_HOLE_S, REF-ACT-001)
+M25_CLR       = 2.7;                     // M2.5 clearance (20D: 2 x M2.5 on MOTOR_HOLE_S, REF-ACT-001) -- NAMED EXCEPTION: the gearmotor face is tapped M2.5
 TIE_SLOT      = [1.6, 4.5];              // cable-tie slot (thickness x width)
 // Tilt controller board: Open-Secure-ESC build 6s/10A/BRUSHED_CAN_485_isolation
 // (REF-ESC-001, 2026-09-17), which carries this 36.5 x 42.9 mm envelope and
@@ -183,7 +184,7 @@ WHEEL_ROOT_R  = WHEEL_PD / 2 - 1.25 * GEAR_MODULE;
 WHEEL_HUB_D   = 10.0;
 WHEEL_HUB_L   = 8.0;                     // hub extends INBOARD of the rim (away from the wall)
 WHEEL_BORE_D  = 4.0 + 0.1;               // O4 AISI 4130 drive shaft
-GRUB_D        = 2.5;                     // M3 tap drill
+GRUB_D        = fs_tap(FS_4_40);         // #4-40 set-screw tap drill (was M3 2.5)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 
 // ---------------------------------------------------------------------------
 module mirror_side() {

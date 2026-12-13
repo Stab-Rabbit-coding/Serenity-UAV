@@ -100,6 +100,7 @@ BOLT_R     = 8.0;                // Ø16.00 bolt circle
 BOLT_ANG0  = 45;                 // bolt clocking (VERIFY against the motor)
 SHAFT_CLR_D = 6.0;               // Ø3 shaft + bearing-boss clearance
 M3_CLR_D   = 3.4;
+// NAMED EXCEPTION (AGENTS.md): the QF2822's own M3 threads -- these motor screws stay M3.
 M3_CSK_D   = 6.3;                // ISO 10642 M3 head Ø (max 6.72; seat 6.3+chamfer)
 
 // ── Stator vanes ──────────────────────────────────────────────────────────────
@@ -122,13 +123,17 @@ LEAD_SLOT_T = 4.4;               // [mm] channel: passes a 4 mm bullet pin
 // Mirrored with the pod.  $mm_side lets the pod pass its own PYLON_SIDE.
 function mm_side()  = is_undef($mm_side) ? PYLON_SIDE : $mm_side;
 function mm_swirl() = is_undef($mm_swirl) ? SWIRL_DIR : $mm_swirl;
-function lead_az(stage) = mm_side() * (stage == 1 ? 78 : 210);
+// B1 (NAC-64-LEAD-AZ, 2026-12-06): X-mirror, port azimuth = 180 - stbd (was -a, a Y-mirror that
+// put the port leads 44 deg from their bays).
+function lead_az(stage) = let(a = stage == 1 ? 78 : 210) mm_side() < 0 ? 180 - a : a;
 LEAD_EXIT_W = 8.6;               // [mm] wall exit, matches the pod slot
 
 // ── Retention (stage 2 aft face) ──────────────────────────────────────────────
 RET_R      = 34.9;               // [mm] screw / insert centre radius (1.15 mm to
                                  // the bore, 0.85 mm to the key face)
-M3_INSERT_D = 3.5;  M3_INSERT_L = 6.0;
+include <../fasteners_sae.scad>
+RET_INSERT_D = fs_insert(FS_2_56);  RET_INSERT_L = 6.0;   // #2-56 insert (SAE fit 2026-12-12): 1.3 mm to the bore
+                                 // (#4-40 would leave 0.88 < 1.0 mm). Bore ASSUMED.
 
 $fn = 96;
 
@@ -229,7 +234,7 @@ module stator_stage(stage) {
 
 module retention_inserts() {
     if (STAGE == 2) for (a = KEY_ANGLES) rotate([0, 0, a])
-        translate([RET_R, 0, L - M3_INSERT_L]) cylinder(d = M3_INSERT_D, h = M3_INSERT_L + 0.1, $fn = 20);
+        translate([RET_R, 0, L - RET_INSERT_L]) cylinder(d = RET_INSERT_D, h = RET_INSERT_L + 0.1, $fn = 20);
 }
 
 // The stage-2 cartridge, cartridge-local z (0 = its forward face, nacelle Z 103.7).
@@ -246,7 +251,7 @@ module edf_motor_mount_64mm() {
 
 assert(PLATE_R > 13.9 + 0.4, "plate must cover the can");
 assert(BOLT_R + M3_CSK_D / 2 < PLATE_R, "countersinks must stay on the plate");
-assert(RET_R - M3_INSERT_D / 2 > BORE_R + 1.0 && RET_R + M3_INSERT_D / 2 < OD_R + KEY_H - 0.8,
+assert(RET_R - RET_INSERT_D / 2 > BORE_R + 1.0 && RET_R + RET_INSERT_D / 2 < OD_R + KEY_H - 0.8,
        "retention insert must sit inside the key rib");
 
 if (is_undef(MM64_NO_RENDER)) edf_motor_mount_64mm();

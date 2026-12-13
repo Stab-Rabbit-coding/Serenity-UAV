@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-13",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -356,7 +356,7 @@
       "archived": false
     },
     "airframe/blender-scripts/add_structural_features.py": {
-      "description": "Python script",
+      "description": "add_structural_features.py \u2014 add structural features to the four baked fuselage shells.",
       "tags": [
         "cad-mesh",
         "structural"
@@ -456,7 +456,7 @@
       "archived": false
     },
     "airframe/blender-scripts/engrave_plaques.py": {
-      "description": "engrave_plaques.py \u2014 engrave flat recessed name plaques into the interior",
+      "description": "RETIRED 2026-12-12 (owner): the interior-mark requirement is archived (airframe/fuselage-mid/WBS.md); this",
       "tags": [
         "cad-mesh",
         "structural"
@@ -464,7 +464,7 @@
       "archived": false
     },
     "airframe/blender-scripts/engrave_shuttles.py": {
-      "description": "engrave_shuttles.py \u2014 engrave the INARA / RIVER avionics-bay marks into the",
+      "description": "RETIRED 2026-12-12 (owner): the interior-mark requirement is archived (airframe/fuselage-mid/WBS.md); this",
       "tags": [
         "cad-mesh",
         "structural"
@@ -783,6 +783,34 @@
       ],
       "archived": false
     },
+    "airframe/datasheets/AtlasSteels-301-301L-301LN-Grade-Data-Sheet-2021.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/Fastenere-842176101354-SHCS-1-72x0.125.jpg": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/Fastenere-842176101361-SHCS-1-72x0.188.jpg": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/Fastenere-842176101378-SHCS-1-72x0.250.jpg": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/datasheets/PA-602-CF-Data-Sheet-2021.pdf": {
       "description": "PDF document",
       "tags": [
@@ -798,6 +826,13 @@
       "archived": false
     },
     "airframe/datasheets/Rhino-1411-4111-Infusion-Resin-TDS.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/StratasysDirect-LS-Nylon-12-CF-Datasheet-0317.pdf": {
       "description": "PDF document",
       "tags": [
         "structural"
@@ -1038,6 +1073,22 @@
         "landing-gear",
         "project-tracking",
         "security",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/coupons/pa12cf_qual_coupons.scad": {
+      "description": "pa12cf_qual_coupons.scad -- SLS PA12-CF material-qualification coupons for the print-bureau test",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/fasteners_sae.scad": {
+      "description": "fasteners_sae.scad -- single-source SAE (inch) fastener table for every printed part.",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -1436,12 +1487,22 @@
         "cad-mesh",
         "power",
         "propulsion",
+        "security",
         "structural"
       ],
       "archived": false
     },
     "airframe/openscad/nacelles/nacelle_hollow_profile.scad": {
       "description": "nacelle_hollow_profile.scad \u2014 GENERATED FILE, DO NOT EDIT BY HAND",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad": {
+      "description": "nacelle_internals_ref_64mm.scad -- REFERENCE envelopes (not printed parts) of the 64 mm",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -2301,6 +2362,54 @@
       ],
       "archived": false
     },
+    "airframe/stls/coupons/README.md": {
+      "description": "PA12-CF qualification coupons (print-bureau attachments)",
+      "tags": [
+        "documentation",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_d638.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_d790.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_insert.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/battery_tray.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -2756,16 +2865,15 @@
       "archived": false
     },
     "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz": {
-      "description": "q_ \u01e8\u0010Gv\u07a6\u001aZxrx[\u0000e\u0016\u0019\"x\u0019\u0649&fVZ\u001bY~*\u0019:5<\u99a5 ;\u0013\u0014|e",
+      "description": "k\u0002head_cargo_shell24_2mm_merged.stl.tar\u0000wT\u0015I\u0017[3d\u0003",
       "tags": [
         "structural"
       ],
       "archived": false
     },
-    "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl": {
-      "description": "STL mesh (binary)",
+    "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz": {
+      "description": "\b\bW",
       "tags": [
-        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -3063,7 +3171,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/middle_rear_shell24_2mm_merged.stl.tar.gz": {
-      "description": "]|n",
+      "description": "k\u0002middle_rear_shell24_2mm_merged.stl.tar\u0000uTU[\u0014li(\u0015,",
       "tags": [
         "structural"
       ],
@@ -3078,7 +3186,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/middle_shell24_2mm_repaired.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 middle_shell24_2mm_repaired",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 Middle_Shell structural-features 2026-06-14",
       "tags": [
         "cad-mesh",
         "structural"
@@ -3172,6 +3280,16 @@
       "archived": false
     },
     "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -3336,6 +3454,24 @@
       "tags": [
         "cad-mesh",
         "power",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Port 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Stbd 2026-06-11",
+      "tags": [
+        "cad-mesh",
         "propulsion",
         "structural"
       ],
@@ -10182,7 +10318,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (232 items)",
+      "description": "Bill of materials, CSV (234 items)",
       "tags": [
         "bom",
         "specification"
@@ -10190,7 +10326,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (232 items)",
+      "description": "Bill of materials, JSON (234 items)",
       "tags": [
         "bom",
         "specification"
@@ -16379,7 +16515,7 @@
       "archived": false
     },
     "tools/auw_ledger.py": {
-      "description": "Python script",
+      "description": "Serenity UAV -- bottom-up all-up-weight, CG, pitch inertia and hover T/W.",
       "tags": [
         "build-tooling"
       ],
@@ -16443,8 +16579,43 @@
       ],
       "archived": false
     },
+    "tools/brief_j_port_b1_proxy.py": {
+      "description": "Brief J port-side web with the ESC bays X-mirrored per Brief B (B1).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_k_buffer_fig.py": {
       "description": "brief_k_buffer_fig.py -- Brief K figure: grounding the servo-cover-to-ESC-A standoff.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_l_cover_options_fig.py": {
+      "description": "brief_l_cover_options_fig.py -- renderings of the three cover / forward-lug hold-down options.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_l_fig.py": {
+      "description": "brief_l_fig.py -- Brief L figure: the wall between each CM07 lug hole and the servo case pocket.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_l_lug_wall.py": {
+      "description": "brief_l_lug_wall.py -- Brief L: the wall between each CM07 lug hole and the servo case pocket.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_l_spring_tab.py": {
+      "description": "brief_l_spring_tab.py -- Brief L forward-lug hold-down: size the 301 stainless spring tab.",
       "tags": [
         "build-tooling"
       ],
@@ -16496,7 +16667,7 @@
       "archived": false
     },
     "tools/cargo_layout_fit.py": {
-      "description": "Python script",
+      "description": "cargo_layout_fit.py -- measure a proposed cargo-section equipment layout",
       "tags": [
         "build-tooling"
       ],
@@ -16686,6 +16857,13 @@
     },
     "tools/export_pcb_step.py": {
       "description": "Export a STEP model of every KiCad board for the build-guide renders.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/fasteners_sae.py": {
+      "description": "fasteners_sae.py -- Python view of airframe/openscad/fasteners_sae.scad (the single source).",
       "tags": [
         "build-tooling"
       ],
@@ -17008,6 +17186,14 @@
       ],
       "archived": false
     },
+    "tools/mesh_field.py": {
+      "description": "mesh_field.py -- fast signed distance from points to a closed mesh, for search loops.",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/middle_layout_fit.py": {
       "description": "middle_layout_fit.py -- Rev U (carried forward from Rev T6) middle-section equipment layout and",
       "tags": [
@@ -17037,7 +17223,7 @@
       "archived": false
     },
     "tools/nacelle64_assembly_check.py": {
-      "description": "nacelle64_assembly_check.py -- assemble the 64 mm nacelle and check fit, tilt sweep and cable.",
+      "description": "4 x 10 AWG circumscribed (WING_ATTACH_INTERFACE 2.3)",
       "tags": [
         "build-tooling",
         "security"
@@ -17192,6 +17378,14 @@
       ],
       "archived": false
     },
+    "tools/nacelle_hw_mass_harness.py": {
+      "description": "Measurement harness for the nacelle hardware-swap mass optimization (Theme N, S6).",
+      "tags": [
+        "build-tooling",
+        "propulsion"
+      ],
+      "archived": false
+    },
     "tools/nacelle_intake_cfd.py": {
       "description": "nacelle_intake_cfd.py \u2014 axisymmetric OpenFOAM screen of the 64 mm intake bell.",
       "tags": [
@@ -17239,8 +17433,36 @@
       ],
       "archived": false
     },
+    "tools/nozzle64_cfd/beam.py": {
+      "description": "nozzle64_cfd/beam.py -- flap bending from a distributed wall pressure (CFD or 1-D).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nozzle64_cfd/mkcase.py": {
+      "description": "nozzle64_cfd/mkcase.py -- axisymmetric (5 deg wedge) simpleFoam case of the 64 mm iris nozzle.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nozzle64_cfd/post.py": {
+      "description": "nozzle64_cfd/post.py -- flap wall pressure from a solved case vs the 1-D model.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nozzle64_cfd/run.sh": {
+      "description": "!/bin/bash",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nozzle64_f1_drive.py": {
-      "description": "nozzle64_f1_drive.py -- F1 nozzle drive: CM07, horn, link, bellcrank, push rod, ring ear.",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -17260,8 +17482,22 @@
       ],
       "archived": false
     },
+    "tools/nozzle64_flap_sizing.py": {
+      "description": "nozzle64_flap_sizing.py -- iris-nozzle flap thickness by material: stiffness, strength,",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nozzle64_hinge_root_brief.py": {
       "description": "Python script",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nozzle64_iris_clash.py": {
+      "description": "Flap vs unison ring / throat / neighbour-flap interference over the nozzle stroke.",
       "tags": [
         "build-tooling"
       ],
@@ -17448,6 +17684,13 @@
       "tags": [
         "build-tooling",
         "cad-mesh"
+      ],
+      "archived": false
+    },
+    "tools/servo_cover_bosses.py": {
+      "description": "servo_cover_bosses.py -- find floor-anchored screw-boss sites for the F1 servo cover.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -17639,6 +17882,14 @@
       ],
       "archived": false
     },
+    "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py": {
+      "description": "Tests for tools/brief_l_spring_tab.py, and a pin that the ESC bay envelope agrees.",
+      "tags": [
+        "build-tooling",
+        "power"
+      ],
+      "archived": false
+    },
     "tools/tests/test_cargo_duct_layout_fit.py": {
       "description": "Tests for tools/cargo_duct_layout_fit.py (plan 002 U6, TEDF-06).",
       "tags": [
@@ -17660,6 +17911,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_cover_bosses_and_lug_wall.py": {
+      "description": "Tests for tools/servo_cover_bosses.py (zone pick) and tools/brief_l_lug_wall.py (hole rays).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_esc80_cooptimize.py": {
       "description": "Tests for tools/esc80_cooptimize.py (WBS NAC-64-ESC-80A).",
       "tags": [
@@ -17669,6 +17927,13 @@
     },
     "tools/tests/test_export_pcb_step.py": {
       "description": "Tests for tools/export_pcb_step.py (plan 2026-11-02-001 U12).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_fasteners_sae.py": {
+      "description": "Tests for tools/fasteners_sae.py, the Python view of airframe/openscad/fasteners_sae.scad.",
       "tags": [
         "build-tooling"
       ],
@@ -17685,6 +17950,14 @@
       "description": "Tests for tools/joint_register.py (plan 2026-11-02-001 U1).",
       "tags": [
         "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_mesh_field.py": {
+      "description": "Tests for tools/mesh_field.py and the drive tool's web sampling.",
+      "tags": [
+        "build-tooling",
+        "security"
       ],
       "archived": false
     },
@@ -17745,6 +18018,13 @@
     },
     "tools/tests/test_nonfo_simon_fit.py": {
       "description": "Mesh-free tests for tools/nonfo_simon_fit.py (the hull fit itself runs as a tool).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_nozzle64_f1_drive.py": {
+      "description": "Regression tests for the F1-B nozzle drive tools (code review test gaps, S5 2026-12-06).",
       "tags": [
         "build-tooling"
       ],
@@ -17989,6 +18269,7 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/stls/coupons/README.md",
       "airframe/wings-nacelles/TODO.md",
       "airframe/wings-nacelles/WBS.md",
       "archives/MANIFEST.md",
@@ -18784,6 +19065,7 @@
       "airframe/openscad/fuselage/cargo/cargo_spar_drive.scad",
       "airframe/openscad/fuselage/landing_leg_assy.scad",
       "airframe/openscad/nacelles/nacelle_esc_bay.scad",
+      "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/placeholders/generate_placeholders.py",
       "airframe/stls/fuselage/cargo/generate_cargo_hinge_retention.py",
@@ -18940,12 +19222,14 @@
       "tools/landing_gear_bay_pad_fit.py",
       "tools/lg_bellcrank_fbd.py",
       "tools/lg_side_hit_study.py",
+      "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
       "tools/nozzle_servo_linkage_64.py",
       "tools/open_mating_faces.py",
       "tools/precommit_index.py",
+      "tools/tests/test_mesh_field.py",
       "tools/tests/test_tail_strike_requirement.py",
       "tools/wing_internal_clearance.py"
     ],
@@ -19260,9 +19544,14 @@
       "airframe/blender-scripts/serenity_render_views.py",
       "airframe/blender-scripts/verify_shells.py",
       "airframe/datasheets/3D-Systems_SLS_Design_Guide_en_final.pdf",
+      "airframe/datasheets/AtlasSteels-301-301L-301LN-Grade-Data-Sheet-2021.pdf",
+      "airframe/datasheets/Fastenere-842176101354-SHCS-1-72x0.125.jpg",
+      "airframe/datasheets/Fastenere-842176101361-SHCS-1-72x0.188.jpg",
+      "airframe/datasheets/Fastenere-842176101378-SHCS-1-72x0.250.jpg",
       "airframe/datasheets/PA-602-CF-Data-Sheet-2021.pdf",
       "airframe/datasheets/RW-PS-070-Stock-Plate-Panel-Angle-Tolerance-Sheet.pdf",
       "airframe/datasheets/Rhino-1411-4111-Infusion-Resin-TDS.pdf",
+      "airframe/datasheets/StratasysDirect-LS-Nylon-12-CF-Datasheet-0317.pdf",
       "airframe/datasheets/T700GDataSheet.pdf",
       "airframe/diagrams/cargo-rear.png",
       "airframe/diagrams/cargo-ringframe-fit1.png",
@@ -19293,6 +19582,8 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
+      "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
       "airframe/openscad/fuselage/battery_tray.scad",
       "airframe/openscad/fuselage/belly_panel.scad",
@@ -19341,6 +19632,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
@@ -19441,6 +19733,12 @@
       "airframe/placeholders/wiring/Wire_28AWG_STP_bundle_500mm.stl",
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
+      "airframe/stls/coupons/README.md",
+      "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
+      "airframe/stls/coupons/pa12cf_coupon_d638.stl",
+      "airframe/stls/coupons/pa12cf_coupon_d790.stl",
+      "airframe/stls/coupons/pa12cf_coupon_insert.stl",
+      "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -19499,7 +19797,7 @@
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
       "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz",
-      "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl",
+      "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz",
       "airframe/stls/fuselage/head_cargo_splice_collar.stl",
       "airframe/stls/fuselage/head_shell24.stl",
       "airframe/stls/fuselage/head_shell24_2mm_repaired.stl",
@@ -19547,6 +19845,7 @@
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
+      "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
@@ -19563,6 +19862,8 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
@@ -19656,6 +19957,8 @@
       "airframe/blender-scripts/verify_shells.py",
       "airframe/freecad/assembly/SerenityAssembly.FCStd.bak2",
       "airframe/freecad/assembly/leg_2_scaled-oriented.stl",
+      "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
+      "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
       "airframe/openscad/fuselage/battery_tray.scad",
       "airframe/openscad/fuselage/belly_panel.scad",
@@ -19704,6 +20007,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
@@ -19803,6 +20107,11 @@
       "airframe/placeholders/wiring/Wire_28AWG_STP_bundle_500mm.stl",
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
+      "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
+      "airframe/stls/coupons/pa12cf_coupon_d638.stl",
+      "airframe/stls/coupons/pa12cf_coupon_d790.stl",
+      "airframe/stls/coupons/pa12cf_coupon_insert.stl",
+      "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -19853,7 +20162,6 @@
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
-      "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl",
       "airframe/stls/fuselage/head_cargo_splice_collar.stl",
       "airframe/stls/fuselage/head_shell24.stl",
       "airframe/stls/fuselage/head_shell24_2mm_repaired.stl",
@@ -19900,6 +20208,7 @@
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
+      "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
@@ -19916,6 +20225,8 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
@@ -20011,6 +20322,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
@@ -20034,6 +20346,7 @@
       "airframe/stls/nacelles/eng_left_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/eng_right_shell24_50mm_repaired.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
+      "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
@@ -20050,6 +20363,8 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
       "airframe/stls/nacelles/nacelle_stbd_64mm.stl",
       "airframe/stls/nacelles/nacelle_trunnion_64mm_port.stl",
@@ -20203,6 +20518,7 @@
       "tools/nacelle_esc_thermal.py",
       "tools/nacelle_hollow_profile.py",
       "tools/nacelle_hub_transition_cfd.py",
+      "tools/nacelle_hw_mass_harness.py",
       "tools/nacelle_intake_cfd.py",
       "tools/nacelle_mass_cg.py",
       "tools/nacelle_mass_cg_64.py",
@@ -20362,6 +20678,7 @@
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/cargo/battery_cradle.stl",
       "airframe/stls/nacelles/esc/h1_esc_housing_64mm_solid.stl",
+      "airframe/stls/nacelles/esc/h1_esc_housing_a_64mm_solid.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
@@ -20422,6 +20739,7 @@
       "tools/plot_battery_bay.py",
       "tools/tests/fixtures/open_secure_esc/README.md",
       "tools/tests/fixtures/open_secure_esc/open_secure_esc_6s_50a_can485_faraday.kicad_pcb",
+      "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_nacelle64_esc_housing.py",
       "tools/tests/test_nacelle64_esc_outline.py",
       "tools/tests/test_nacelle_esc_service.py"
@@ -22127,7 +22445,12 @@
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
+      "tools/brief_j_port_b1_proxy.py",
       "tools/brief_k_buffer_fig.py",
+      "tools/brief_l_cover_options_fig.py",
+      "tools/brief_l_fig.py",
+      "tools/brief_l_lug_wall.py",
+      "tools/brief_l_spring_tab.py",
       "tools/brief_od17_breach_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
@@ -22161,6 +22484,7 @@
       "tools/export_assembly_meshes.py",
       "tools/export_landing_gear_stls.py",
       "tools/export_pcb_step.py",
+      "tools/fasteners_sae.py",
       "tools/flight_envelope_endurance.py",
       "tools/frame_inventory.py",
       "tools/gear_box_concept_fit.py",
@@ -22203,6 +22527,7 @@
       "tools/lg_wire_layout_study.py",
       "tools/merge_head_cargo_shell.py",
       "tools/merge_middle_rear_shell.py",
+      "tools/mesh_field.py",
       "tools/middle_layout_fit.py",
       "tools/migrate_stl_r2.py",
       "tools/min_stretch_relocation.py",
@@ -22227,16 +22552,23 @@
       "tools/nacelle_esc_thermal.py",
       "tools/nacelle_hollow_profile.py",
       "tools/nacelle_hub_transition_cfd.py",
+      "tools/nacelle_hw_mass_harness.py",
       "tools/nacelle_intake_cfd.py",
       "tools/nacelle_mass_cg.py",
       "tools/nacelle_mass_cg_64.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/node_thermal_forced_air.py",
       "tools/nonfo_simon_fit.py",
+      "tools/nozzle64_cfd/beam.py",
+      "tools/nozzle64_cfd/mkcase.py",
+      "tools/nozzle64_cfd/post.py",
+      "tools/nozzle64_cfd/run.sh",
       "tools/nozzle64_f1_drive.py",
       "tools/nozzle64_f1b_search.py",
       "tools/nozzle64_flap_loads.py",
+      "tools/nozzle64_flap_sizing.py",
       "tools/nozzle64_hinge_root_brief.py",
+      "tools/nozzle64_iris_clash.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
       "tools/nozzle_servo_linkage_64.py",
@@ -22261,6 +22593,7 @@
       "tools/rcs_jets.py",
       "tools/rear_cone_layout_fit.py",
       "tools/scad_flatten.py",
+      "tools/servo_cover_bosses.py",
       "tools/servo_thermal_standoff.py",
       "tools/shift_baked_stl.py",
       "tools/skid_failure_mode_study.py",
@@ -22287,13 +22620,17 @@
       "tools/tests/test_bay_a_fwd_mounts.py",
       "tools/tests/test_bay_a_fwd_routes.py",
       "tools/tests/test_bay_a_thermal_budget.py",
+      "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_cargo_duct_layout_fit.py",
       "tools/tests/test_check_agents_size.py",
       "tools/tests/test_check_hull_tarballs.py",
+      "tools/tests/test_cover_bosses_and_lug_wall.py",
       "tools/tests/test_esc80_cooptimize.py",
       "tools/tests/test_export_pcb_step.py",
+      "tools/tests/test_fasteners_sae.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",
+      "tools/tests/test_mesh_field.py",
       "tools/tests/test_nacelle64_assembly_check.py",
       "tools/tests/test_nacelle64_esc_housing.py",
       "tools/tests/test_nacelle64_esc_outline.py",
@@ -22302,6 +22639,7 @@
       "tools/tests/test_nacelle_esc_service.py",
       "tools/tests/test_nacelle_hollow_profile.py",
       "tools/tests/test_nonfo_simon_fit.py",
+      "tools/tests/test_nozzle64_f1_drive.py",
       "tools/tests/test_nozzle_servo_linkage.py",
       "tools/tests/test_pace_balance.py",
       "tools/tests/test_rear_cone_layout_fit.py",

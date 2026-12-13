@@ -62,7 +62,7 @@ import hull_datums as hd  # noqa: E402
 
 OPS = os.path.join(REPO, "airframe", "blender-scripts", "files-hollowed-24in", "operands")
 FSTL = os.path.join(REPO, "airframe", "stls", "fuselage")
-WALL = 2.0          # mm, box skin = the hull's 2 mm skin
+WALL = 0.080 * 25.4  # mm, box skin = the hull skin, 0.080 in (2.032 mm), owner 2026-12-12 (was 2.0)
 PROTECT_CLR = 1.0   # mm, flange / penetration protection for the opening and leg path
 # The bolted Rev R6/A1B bay parts carry the hip pins and the CF backbone and
 # STAY as internal structure inside the box (plan U3).  The old flank skin

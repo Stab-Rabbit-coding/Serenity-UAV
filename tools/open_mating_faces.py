@@ -95,7 +95,7 @@ import sys
 
 import numpy as np
 import trimesh
-from manifold3d import Manifold, Mesh
+from manifold3d import Manifold, Mesh64
 from shapely.geometry import Polygon
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -166,16 +166,27 @@ APERTURES = {
 
 
 def to_man(tm):
-    return Manifold(Mesh(vert_properties=tm.vertices.astype(np.float32),
-                         tri_verts=tm.faces.astype(np.uint32)))
+    # float64 (Mesh64): at hull-frame coordinates (|Y| ~ 500 mm) float32 rounding can merge vertices
+    # microns apart and make a valid mesh NotManifold, which empties every boolean (2026-12-12).
+    m = Mesh64(vert_properties=np.asarray(tm.vertices, dtype=np.float64),
+               tri_verts=np.asarray(tm.faces, dtype=np.uint64))
+    m.merge()
+    return Manifold(m)
 
 
 def from_man(m):
-    mm = m.to_mesh()
+    mm = m.to_mesh64()
     out = trimesh.Trimesh(
         vertices=np.asarray(mm.vert_properties)[:, :3].astype(np.float64),
         faces=np.asarray(mm.tri_verts), process=False)
-    out.merge_vertices()
+    # Weld with manifold3d's OWN merge map, not a positional merge_vertices(): a positional merge
+    # can fuse a boolean sliver to the body at a shared point (non-orientable seam, 2026-12-12).
+    frm = np.asarray(mm.merge_from_vert, dtype=np.int64)
+    if len(frm):
+        remap = np.arange(len(out.vertices))
+        remap[frm] = np.asarray(mm.merge_to_vert, dtype=np.int64)
+        out = trimesh.Trimesh(vertices=out.vertices, faces=remap[out.faces], process=False)
+        out.remove_unreferenced_vertices()
     return out
 
 
@@ -345,7 +356,14 @@ def ensure_open(mesh, name, probe=DEFAULT_PROBE):
     if opened is None:
         raise RuntimeError(f"{name}: capped, but could not locate a clean open bore")
 
-    opened.merge_vertices()
+    # Drop boolean sliver bodies (tiny islands with a non-manifold seam edge each) as the rest
+    # of the hull pipeline does; seen on the 0.080 in rebuild (2026-12-12).  A real defect --
+    # more than one large body -- still fails the check below.
+    _parts = opened.split(only_watertight=False)
+    _big = [b for b in _parts if len(b.faces) > 200]
+    if len(_big) == 1 and len(_parts) > 1:
+        opened = trimesh.Trimesh(vertices=np.array(_big[0].vertices), faces=np.array(_big[0].faces),
+                                 process=False)
     ec = np.bincount(opened.edges_unique_inverse, minlength=len(opened.edges_unique))
     bnd, nm = int((ec == 1).sum()), int((ec > 2).sum())
     bodies = len(opened.split(only_watertight=False))

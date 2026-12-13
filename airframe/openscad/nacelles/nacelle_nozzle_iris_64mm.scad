@@ -34,7 +34,7 @@
 // RETENTION / SERVICE (WBS NAC-64-SVC-01, joint census 2026-10-03): the nozzle
 // is the AFT LOCK of the motor-mount cartridge stack — the throat's forward
 // face bears on edf_motor_mount_64mm.scad STAGE 2's aft face — and the housing
-// is held in the pocket by 3 radial M3 screws through the pod skin into heat-
+// is held in the pocket by 3 radial #2-56 screws through the pod skin into heat-
 // set inserts in the housing lip (pod-side holes: nacelle_pod_64mm_tandem.scad
 // nozzle_retention_holes()).  It is NOT bonded (the 50 mm lip was), so the
 // nozzle comes off for cartridge service.  The 50 mm pod's sleeve-retention
@@ -49,6 +49,13 @@
 // AGENTS.md AI attribution.  Derivative of nacelle_nozzle_iris.scad (same
 // author chain).  License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier: CERN-OHL-W-2.0)
 // =============================================================================
+
+// S5 (2026-12-06): nozzle layout switch, same name and values as nacelle_64_scale.scad (this
+// flattened file does not include it; the Makefile and tools pass -D P64_NOZ_LAYOUT).  Under F1
+// the hinge sits at the canonical petal root and the flaps run to the canonical tip (Brief F).
+include <../fasteners_sae.scad>   // SAE fastener table (AGENTS.md, 2026-12-12)
+P64_NOZ_LAYOUT = "F1";   // S5 flip 2026-12-06 (was "F0")
+assert(P64_NOZ_LAYOUT == "F0" || P64_NOZ_LAYOUT == "F1", "P64_NOZ_LAYOUT must be F0 or F1");
 
 // ---- begin include <nacelle_nozzle_iris.scad> (inlined by scad_flatten.py) ----
 // ===========================================================================
@@ -387,7 +394,9 @@ THROAT_LEN       = 15.0;   // [mm] axial length, inboard face (Z=0) to hinge lin
 
 R_HINGE      = THROAT_OUTER_R;   // [mm] = 27.5, tangential hinge circle radius
 // [flattened] FLAP_LENGTH: value from its last assignment (override), kept at the first position
-FLAP_LENGTH        = 36.0;             // [mm] hinge to trailing edge, axial-ish length
+FLAP_LENGTH        = P64_NOZ_LAYOUT == "F1" ? 46.6 : 36.0;  // [mm] hinge to trailing edge
+                                 //   F1 (Brief F, owner 2026-11-22): 46.6 mm, flaps to the
+                                 //   canonical petal tip; PHI 9.93 / -1.97 deg.  F0: 36.0.
                                  //   Rev T2 (2026-07-18): doubled 20 -> 40 per
                                  //   user direction — a longer flap sweeps the
                                  //   same exit-radius range over a smaller swing
@@ -462,7 +471,11 @@ PHI_OPEN   = asin((R_HINGE - NOZZLE_OPEN_R)   / sqrt(FLAP_LENGTH * FLAP_LENGTH +
 // [flattened] PIN_R_REF_CLOSED: value from its last assignment (override), kept at the first position
 PIN_R_REF_CLOSED   = 36.0;   // [mm] follower-pin radius at theta_ring = 0 (closed)
 // [flattened] PIN_R_REF_OPEN: value from its last assignment (override), kept at the first position
-PIN_R_REF_OPEN     = 38.0;   // [mm] follower-pin radius at theta_ring = full stroke (open)
+PIN_R_REF_OPEN     = P64_NOZ_LAYOUT == "F1" ? 37.5 : 38.0;   // [mm] follower-pin radius, full stroke (open)
+// F1 cam (S5, 2026-12-06): the 46.6 mm flaps swing 11.9 deg (9.93 -> -1.97) instead of 15.5, so a
+// 2.0 mm follower band needed TAB_Z 9.45 mm and the tab dug 115 mm3 into the ring face.  A 1.5 mm
+// band (36.0 -> 37.5) gives TAB_Z 7.06 mm (F0: 7.16) over the same 23.75 deg ring stroke; the
+// spiral slot re-derives from pin_r_at_theta().  F0 unchanged.
 
 TAB_Z = ((PIN_R_REF_OPEN - R_HINGE) - (PIN_R_REF_CLOSED - R_HINGE) * cos(PHI_OPEN) / cos(PHI_CLOSED))
         / (sin(PHI_CLOSED) * cos(PHI_OPEN) / cos(PHI_CLOSED) - sin(PHI_OPEN));
@@ -659,7 +672,7 @@ RING_LEVER_W    =  5.0;   // [mm] lever ear tangential width
 RING_LEVER_R       = 39.0;   // [mm] radial reach of the ball-cup centre on the
                            //   ear (moment arm for the push-rod) — restores the
                            //   ORIGINAL (pre-2026-09-28) pushrod geometry.
-RING_BALL_D      =  3.0;   // [mm] COTS M3 ball-stud ball (BOM BALLSTUD-M3),
+RING_BALL_D      =  3.0;   // [mm] COTS ball-stud ball: Du-Bro #2-56 threaded ball link (DUB181), ball dia VERIFY (BOM BALLSTUD-M3),
                            //   same physical part the pre-Option-A pushrod used.
 EAR_HALF_ANG     = RING_LEVER_W / 2 / (RING_OUTER_R + 0.5) * 180 / PI;
                            // [deg] = 4.26, ear flank half-angle at the housing bore
@@ -1206,15 +1219,15 @@ NZ64_STOP_TAB_R1 = 41.8;  NZ64_STOP_TAB_W = 5.0;
 NZ64_STOP_POCKET_R1 = 42.1;     // pocket floor (housing OD 42.6 - 0.5 skin)
 IRIS_NO_RENDER   = true;     // this file renders its own (modified) parts
 
-// ── Field-swap retention (2026-10-04): 2 captive M3 screws at the top ─────────
+// ── Field-swap retention (2026-10-04): 2 captive #2-56 screws at the top ─────────
 // Two bosses on the housing OD under the pod's fixed spine extension, at
-// az 302 / 316 (stbd), each with a radial M3 x 4 heat-set insert; the screws are
+// az 302 / 316 (stbd), each with a radial #2-56 heat-set insert (SAE fit 2026-12-12; was M3 x 4); the screws are
 // captive in the spine.  A 3 mm throat spigot locates radially in the pod's
 // sleeve bore (the stage-2 cartridge ends 3 mm short for it) and two key lugs
 // in the pod's 30/150 key slots locate in rotation.
 NZ64_BOSS_AZ  = [302, 316];   // both beside the notch (265..296), clear of the bellcrank path
 NZ64_BOSS_R1  = 45.6;  NZ64_BOSS_W = 7.0;  NZ64_BOSS_Z = [1.0, 9.0];
-NZ64_INSERT_D = 3.5;   NZ64_INSERT_L = 4.0;
+NZ64_INSERT_D = fs_insert(FS_2_56);   NZ64_INSERT_L = 4.0;   // #2-56 insert bore (ASSUMED): SAE fit 2026-12-12, keeps 1.9 mm walls in the 7.0 boss
 NZ64_SPIGOT_L = 3.0;
 NZ64_KEY_AZ   = [30, 150];  NZ64_KEY_W = 3.0;  NZ64_KEY_H = 3.0;
 NZ_SIDE       = 1;        // +1 starboard, -1 port (mirror)
@@ -1285,10 +1298,13 @@ module nz64_ring() {
             translate([RING_LEVER_R - (RING_BALL_D + 0.4) / 2, -(RING_BALL_D + 0.4) / 2, -0.1])
                 cube([RING_BALL_D + 0.4, RING_BALL_D + 0.4, RING_H / 2 + 0.1]);
         // rod-body clearance over the stroke (pod linkage, single-sourced)
-        nsv_rod_clearance_ring_frame();
+        // (F1: the F1-B rod, NF1_*; see nsv_f1_rod_clearance_ring_frame)
+        if (P64_NOZ_LAYOUT == "F1") nsv_f1_rod_clearance_ring_frame();
+        else nsv_rod_clearance_ring_frame();
         // slide-off: at the open pose the rod body sweeps forward through the
         // ear as the nozzle moves aft — clear that whole axial path
-        nsv_rod_slide_clearance_ring_frame();
+        if (P64_NOZ_LAYOUT == "F1") nsv_f1_rod_slide_clearance_ring_frame();
+        else nsv_rod_slide_clearance_ring_frame();
     }
 }
 
@@ -1317,3 +1333,4 @@ assert(abs(R_HINGE - FLAP_LENGTH * sin(PHI_CLOSED) - FLAP_THICKNESS * cos(PHI_CL
 assert(abs(R_HINGE - FLAP_LENGTH * sin(PHI_OPEN) - FLAP_THICKNESS * cos(PHI_OPEN)
            - NOZZLE_OPEN_R) < 0.01, "open flow exit is not 105 % of the bore");
 echo(NZ64 = [R_HINGE, PHI_CLOSED, PHI_OPEN, RING_OUTER_R, HOUSING_OUTER_R, RING_LEVER_AZ]);
+echo(NZ64_TAB = [TAB_X, TAB_Z, HINGE_Z, PIN_R_REF_CLOSED, PIN_R_REF_OPEN, THETA_RING_REF_OPEN]);
