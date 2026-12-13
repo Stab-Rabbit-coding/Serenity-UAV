@@ -57,9 +57,10 @@ SPAN_A = (251.5, 306.0)        # option A: upper edge widened
 # Boss margin to the servo/drive keep-out (lift-out hulls, sweep, ESC web), from
 # tools/servo_cover_bosses.py on J1a (2026-12-05): above the upper edge the zone az 297-306 /
 # Z 117-148 passes; the aft-upper corner (az 291, Z 146.5) fails by 2.56 mm.
-KEEPOUT: dict[str, dict[str, float]] = {"A": {"bosses az 300 vs drive keep-out (boss search)": 0.0},
-           "B": {"boss aft-upper vs drive keep-out (boss search)": -2.56},
-           "C": {}}
+KEEPOUT: dict[str, dict[str, float]] = {
+    "A": {"bosses az 300 vs drive keep-out (boss search)": 0.0},
+    "B": {"boss aft-upper vs drive keep-out (boss search)": -2.56},
+    "C": {}}
 
 
 def lbf(n: float) -> str:
