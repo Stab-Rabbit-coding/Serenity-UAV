@@ -3530,7 +3530,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleAssembly64_Port 2026-06-11",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -3539,7 +3539,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleAssembly64_Stbd 2026-06-11",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -3593,6 +3593,40 @@
       "archived": false
     },
     "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.dxf": {
+      "description": "2D DXF drawing",
+      "tags": [
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.dxf": {
+      "description": "2D DXF drawing",
+      "tags": [
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
@@ -10334,7 +10368,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (234 items)",
+      "description": "Bill of materials, CSV (237 items)",
       "tags": [
         "bom",
         "specification"
@@ -10342,7 +10376,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (234 items)",
+      "description": "Bill of materials, JSON (237 items)",
       "tags": [
         "bom",
         "specification"
@@ -11826,6 +11860,13 @@
       "tags": [
         "documentation",
         "power"
+      ],
+      "archived": false
+    },
+    "docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md": {
+      "description": "What changed (since the #322-#324 split, PR #326)",
+      "tags": [
+        "documentation"
       ],
       "archived": false
     },
@@ -14805,6 +14846,13 @@
     },
     "docs/solutions/design-patterns/coaxial-worm-motor-clearance-is-set-by-worm-diameter-not-placement.md": {
       "description": "A motor coaxial with its worm clears the wheel by WORM_PD/2 \u2212 MOTOR_D/2 \u2212 m, whatever you do with C or the wo\u2026",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/design-patterns/cut-mating-pockets-in-the-outermost-part-module.md": {
+      "description": "Context",
       "tags": [
         "documentation"
       ],
@@ -18710,6 +18758,7 @@
       "docs/handoffs/2026-12-05-I318-airframe-docs-reconciliation.md",
       "docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md",
       "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md",
+      "docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -19086,6 +19135,7 @@
       "docs/solutions/design-patterns/build-every-joint-in-context-through-its-full-motion.md",
       "docs/solutions/design-patterns/check-a-drawn-wire-path-for-kinks-and-wire-to-wire-overlap.md",
       "docs/solutions/design-patterns/coaxial-worm-motor-clearance-is-set-by-worm-diameter-not-placement.md",
+      "docs/solutions/design-patterns/cut-mating-pockets-in-the-outermost-part-module.md",
       "docs/solutions/design-patterns/cut-the-local-solid-with-a-true-offset-and-gate-the-joint.md",
       "docs/solutions/design-patterns/decide-cape-board-size-against-every-mount-and-guard-envelope-coupling-mechanically.md",
       "docs/solutions/design-patterns/envelope-gates-pass-while-real-parts-clash.md",
@@ -20121,6 +20171,10 @@
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.dxf",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.dxf",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl",
@@ -20486,6 +20540,8 @@
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl",
@@ -20624,6 +20680,10 @@
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl",
       "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.dxf",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.stl",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.dxf",
+      "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_port_preview.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_64mm_stbd_preview.stl",
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl",
