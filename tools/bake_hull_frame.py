@@ -323,8 +323,10 @@ for _side in ("Port", "Stbd"):
         _m = np.column_stack([_U, _V, np.cross(_U, _V)]) @ _rot_z(_BELLCRANK_PHI)
         _sx = np.diag([-1.0, 1.0, 1.0])
         _c = np.asarray(_BELLCRANK_CENTER)
+        _cp = _c if _side == "Stbd" else _sx @ _c
         LOCAL_TRANSFORMS[f"NozzleServoBellcrank64_{_side}"] = (
-            (_m, tuple(_c)) if _side == "Stbd" else (_sx @ _m @ _sx, tuple(_sx @ _c)))
+            _m if _side == "Stbd" else _sx @ _m @ _sx,
+            (float(_cp[0]), float(_cp[1]), float(_cp[2])))
     else:
         _phi = _BELLCRANK_PHI if _side == "Stbd" else -_BELLCRANK_PHI
         _center = _BELLCRANK_CENTER if _side == "Stbd" else (

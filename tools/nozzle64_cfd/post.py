@@ -42,10 +42,18 @@ def _list(path):
     return txt, i
 
 
+def _grab(pattern, text):
+    """First capture group of pattern in text; a miss means the case files are malformed."""
+    m = re.search(pattern, text)
+    if m is None:
+        raise SystemExit(f"post.py: pattern {pattern!r} not found in the case files")
+    return m.group(1)
+
+
 bnd = open(os.path.join(pm, "boundary")).read()
 fb = bnd[bnd.index("flap"):]
-nF = int(re.search(r"nFaces\s+(\d+)", fb).group(1))
-s0 = int(re.search(r"startFace\s+(\d+)", fb).group(1))
+nF = int(_grab(r"nFaces\s+(\d+)", fb))
+s0 = int(_grab(r"startFace\s+(\d+)", fb))
 pt = open(os.path.join(pm, "points")).read()
 NUM = r"([-\d.eE+]+)"
 pts = np.array([[float(a) for a in v] for v in re.findall(rf"\({NUM} {NUM} {NUM}\)", pt)])
@@ -57,7 +65,7 @@ ow = ow[ow.index("(", ow.index("\n", ow.rindex("}"))) + 1:]
 owner = np.array(ow.split(")")[0].split(), dtype=int)
 pt_txt = open(os.path.join(case, t, "p")).read()
 pi = pt_txt[pt_txt.index("internalField"):]
-n_c = int(re.search(r"List<scalar>\s*\n?(\d+)", pi).group(1))
+n_c = int(_grab(r"List<scalar>\s*\n?(\d+)", pi))
 pv = np.array(pi[pi.index("(") + 1:].split(")")[0].split()[:n_c], dtype=float)
 p = pv[owner[s0:s0 + nF]] * RHO   # wall-adjacent cell pressure (zeroGradient wall)
 x = C[:, 0]

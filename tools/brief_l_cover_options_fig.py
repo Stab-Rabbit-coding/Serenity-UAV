@@ -296,7 +296,7 @@ def main(argv=None) -> int:
                 dmin = min(dmin, float(np.min(MeshField(cov_mesh, box=bx, max_edge=0.3)(pts))
                                        - rad))
             inter[name] = round(dmin, 2)
-        inter.update(KEEPOUT[opt])
+        inter.update(dict(KEEPOUT[opt]))
         report["options"][opt] = {"interference_mm (negative = clash with pod)": inter}
         ext = work / f"ext_{opt}.scad"
         ext.write_text(f'color("#d0d3d4") import("{crop}");\n'
