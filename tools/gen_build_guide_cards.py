@@ -569,13 +569,15 @@ CARDS = [
             margin=1.3,
         ),
         parts=[
-            ("2", "nozzle throat", "PRINT-NACELLE-THROAT"),
-            ("2", "unison ring", "PRINT-NACELLE-RING"),
-            ("8+8", "master + seal flaps", "PRINT-NACELLE-FLAP-*"),
-            ("2", "sub-micro nozzle servo", "plan 2026-09-28-001"),
-            ("2", "torsion return spring + hard 105 % stop", ""),
+            ("2", "nozzle throat", "PRINT-NOZ64-THROAT"),
+            ("2", "unison ring", "PRINT-NOZ64-RING"),
+            ("2", "bronze cam-slot wear plate (handed)", "HW-NOZ64-WEARPLATE"),
+            ("6 + 4", "#0-80 SHCS + 1/16 in dowels", "SCREW-080-SHCS-WP / DOWEL-062-SS-WP"),
+            ("8+8", "master + seal flaps, 0.115 in, printed flat", "PRINT-NOZ64-FLAP*"),
+            ("2", "nozzle servo + return spring + 105 % stop", "SERVO-KST-CM07"),
         ],
         steps=[
+            "Screw the bronze wear plate to the ring; pins bear on bronze only (guide 2B-1).",
             "Press the throat onto the pod exit; fit the unison ring over the throat housing.",
             "Hang 8 flaps alternating master and seal; each seal laps 0.2 mm outboard.",
             "Mount the servo forward of the ring; fit the pull-only slotted link (slot >= full "
@@ -592,11 +594,10 @@ CARDS = [
             ),
             (
                 "NOTE",
-                "The nozzle is not yet a placed part in the assembly (coverage gap); "
-                "the render shows the hover-attitude starboard pod exit.",
+                "Flaps printed flat only. Plates handed. Life 100,000 strokes (OWNER SPEC, not a standard).",
             ),
         ],
-        source="docs/NOZZLE_DRIVE_TRADE.md (2026-09-28); REVN_BUILD_GUIDE_24IN.md 2B-2C",
+        source="Brief N (N1); NOZZLE_64MM_LOAD_STUDY s8; REVN_BUILD_GUIDE_24IN.md 2B-1 to 2C",
     ),
     dict(
         slug="power_routing",

@@ -440,10 +440,84 @@ and rotor stations are **VERIFY** until NAC-64-FIT-02 measures a physical QF2822
 
 ### 2B — Shingled Nozzle Assembly (Rev T3) — DRAFT, not bench-verified
 
+#### Step 2B-1: Fit the cam-slot wear plate to the unison ring (Brief N option N1, owner 2026-12-13) — DRAFT, not bench-verified
+
+**Objective.** Make the eight flap follower pins run on bronze, not on the printed ring. The plate
+carries the spiral cam slots; the printed slot below it is relieved 0.016 in (0.4 mm) per side so a
+pin never touches the nylon. One plate per nozzle. The plates are **handed**: starboard and port
+mirror.
+
+**Materials and tools** (per nozzle)
+
+| Qty | Item | BOM ref | Notes |
+|---|---|---|---|
+| 1 | Unison ring, DuraForm PA CF | PRINT-NOZ64-RING | `airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_{stbd,port}_print.stl` |
+| 1 | Wear plate, C51000 phosphor bronze, 1/16 in (0.0625 in) | HW-NOZ64-WEARPLATE | Cut from `nacelle_nozzle_wear_plate_64mm_{stbd,port}.dxf` by laser or waterjet [REF-MAT-018] |
+| 3 | #0-80 socket head cap screw, alloy steel | SCREW-080-SHCS-WP | Length to suit the 0.315 in (8.0 mm) ring: VERIFY |
+| 2 | 1/16 in stainless dowel pin | DOWEL-062-SS-WP | Press in the ring, slip in the plate |
+| — | #0-80 UNF tap and tap handle; #0-80 hex key; deburring tool; fine file or lapping stick; 0.094 in and 0.095 in gauge pins; 0.008 in feeler gauge; isopropyl alcohol; small arbor press or vise | | Gauge sizes from the slot drawing (SPIRAL_SLOT_W 2.4 mm) |
+
+**Instructions**
+
+1. **Check the plate's hand.** Lay the plate on the ring's cam face. The eight slots must sit
+   exactly over the eight relieved slots in the ring, and the two dowel holes over the two dowel
+   bores. The unequal dowel spacing means it fits only one way. A starboard plate will not fit a
+   port ring.
+2. **Deburr both faces** of the plate, and the edges of every slot.
+3. **Size each slot** to 0.094 +0.001/−0 in (2.4 mm). The 0.094 in pin must slide the full slot
+   length; the 0.095 in pin must not enter. Lap or file any tight spot; stop as soon as the go pin
+   runs.
+4. **Tap the three screw holes** #0-80 UNF through the plate (they are cut at the #0-80 tap-drill
+   size). Clear the chips, then deburr.
+5. **Press the two dowels** into the ring's cam face until they stand 1/16 in proud. The press bore
+   size is not yet proven: trial-fit on a scrap print first.
+6. **Clean both mating faces** with isopropyl alcohol. The plate runs dry: no grease or oil.
+7. **Seat the plate** over the dowels and press it flat into the lowered cam face.
+8. **Fit the three #0-80 SHCS from the ring's inboard face**, through the ring, into the plate's
+   tapped holes. Tighten evenly until the heads sit flush in their counterbores. **No torque value
+   exists yet** (WBS NAC-64-NOZ-WEARPLATE): snug only, and do not crush the counterbore.
+
+**Illustrations.** Card 13 (`build_guide_13_nozzle_servo.svg`); the plate profile is the DXF
+itself.
+
+**Verification checkpoint**
+
+- [ ] Plate flush with the ring's rim: no step you can feel at the outer edge
+- [ ] All three screw heads flush or below the ring's inboard face (it runs against the housing floor)
+- [ ] Each follower pin (or a 0.079 in gauge pin) slides the full slot with no bind, and a 0.008 in
+      (0.2 mm) feeler fits beside it on each side
+- [ ] With a light, look down each slot: the pin bears on bronze only, never on the nylon below
+- [ ] Record the plate's starting slot widths, so later wear checks have a baseline
+
+**Common mistakes**
+
+- Fitting a starboard plate to a port ring. It will not seat on the dowels; do not force it or
+  open the holes.
+- Leaving a burr in a slot: it scores the pin and sets the wear rate from the first stroke.
+- Over-tightening: the screw heads bear on printed nylon, which creeps under heavy clamp load.
+- Lubricating the slots: dust sticks to grease and turns it into lapping paste.
+
+**Troubleshooting**
+
+| Symptom | Likely cause | Action |
+|---|---|---|
+| Plate rocks or stands proud | Dowel not fully home, or print warp in the lowered face | Re-press the dowel; check face flatness to 0.004 in; reprint if warped |
+| Pin binds at one end of a slot | Laser taper or burr | Re-gauge and lap that slot only |
+| Screw spins without clamping | Stripped thread in the bronze | Replace the plate; do not oversize the screw |
+
+**In service.** The nozzle life is **100,000 full strokes per nozzle: an OWNER SPECIFICATION
+(2026-12-13), not taken from any standard.** The flight software counts strokes. Re-gauge the
+slots at the inspection interval, and **replace the plate when any slot reaches 0.102 in (2.6 mm)**,
+twice the as-built clearance (proposed limit, pending the bench wear test).
+
+#### Step 2B-2: Assemble the nozzle
+
 1. **Press the throat** (`nacelle_nozzle_throat.stl`) onto the nacelle exit and confirm it seats flush.
 2. **Fit the unison ring** (`nacelle_nozzle_ring.stl`) over the throat housing.
 3. **Hang the 8 flaps** by alternating **master** and **seal** flaps. Each seal flap laps 0.2 mm
-   outboard of its neighbors, so the band closes without interpenetration.
+   outboard of its neighbors, so the band closes without interpenetration. The flaps are 0.115 in
+   (2.92 mm) DuraForm PA CF and **must be printed flat** (panel normal on the build axis); do not
+   fit flaps printed in any other orientation (`docs/NOZZLE_64MM_LOAD_STUDY.md` section 8).
 4. **Dry test by hand:** rotate the ring through its full stroke. The exit shall open smoothly from
    75 % to 105 % of bore with no flap binding.
 

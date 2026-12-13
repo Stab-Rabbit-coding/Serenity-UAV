@@ -54,7 +54,7 @@
 <text x="32" y="777" font-size="12" font-weight="bold" fill="#b3261e">WARNING</text>
 <text x="110" y="777" font-size="12" fill="#222">The gear is not flight-cleared. Do not fly until the gear analysis closes (docs/LANDING_GEAR_ANALYSIS.md).</text>
 <line x1="20" y1="848" x2="1180" y2="848" stroke="#c9c4b8"/>
-<text x="28" y="862" font-size="11" fill="#555">SOURCE: docs/LANDING_GEAR_ANALYSIS.md; tools/generate_lg_bays.py; bom_revT.csv LG-*</text>
+<text x="28" y="862" font-size="11" fill="#555">SOURCE: docs/LANDING_GEAR_ANALYSIS.md; tools/generate_lg_bays.py; bom_revU.csv LG-*</text>
 <text x="28" y="877" font-size="10" fill="#777">Hull: misubisu CC BY-SA 4.0 · Iris-nozzle concept: BamJr CC BY 4.0 · Fan work inspired by Firefly/Serenity © Joss Whedon / Mutant Enemy / Universal — not licensed</text>
 <text x="28" y="891" font-size="10" fill="#777">© 2026 Steve Griffing (Stab-Rabbit-coding) · CC BY-SA 4.0 · card art: Claude (Opus 5.5) from the master assembly</text>
 </svg>

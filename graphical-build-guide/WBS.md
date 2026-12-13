@@ -438,3 +438,4 @@ guide, not the operator's manual, carries how it was built.)*
 - [ ] **QA: STL coordinate check** — Ensure alignment with Hull-Frame Coordinate Standard.
 - [ ] **QA: Geometry validation** — Run `validate_stls.py` on source files to prevent mesh defect propagation.
 
+- [x] **2026-12-13 — Brief N1 wear plate build step.** `REVN_BUILD_GUIDE_24IN.md` step 2B-1 (template format: objective, materials, instructions, verification, mistakes, troubleshooting, in-service limit) and card 13 parts/steps. DRAFT, not bench-verified: screw torque and dowel press bore still open.
