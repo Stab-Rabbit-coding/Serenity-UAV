@@ -1740,6 +1740,167 @@ confirmed from the makers' datasheets before either option is released.
 3. If N1: phosphor bronze C51000 (the default here) or another plate alloy, and bonded-and-pinned or
    screwed (#0-80 SAE) attachment.
 
+## Brief O — The wing spar's open items: actuator record, CF allowable, airfoil data (2026-12-13)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation here must be independently reviewed and accepted by a
+> properly qualified individual before it is applied to any system carrying risk to life or safety.
+
+<!-- -->
+
+> [!CAUTION]
+> The spar carries the whole wing and nacelle load. A spar failure in flight drops a wing, and the
+> aircraft is lost. Do not release the spar for flight on the 300 MPa stand-in allowable below.
+
+**Status: OPEN — owner decision on O-1; outside data on O-2 and O-3.**
+
+**Question.** Four spar items keep S6 open. Which can close now, and what does each remaining one
+need?
+
+**Trigger.** The S6 exit review on 2026-12-13 found that two of the four items disagree with each
+other, and that the disagreement was already settled in another document.
+
+### What we know (spars)
+
+| Item | What the WBS says | What is actually built | Finding |
+| --- | --- | --- | --- |
+| **SPAR-02** (bulkhead servo mounts) | "DS3225 stands"; bolt pattern open (DS3218MG + LibreServo_v4, Rev S1d) | BOM `SERVO-TILT` quantity **0**; `GM-TILT-20D` quantity 2 | **Stale.** The servo it sizes a pad for is not on the aircraft. |
+| **SPAR-25-6** (actuator re-select) | "Continuous-rotation gearmotor or stepper closed on the AK7455" | Decision D5, `docs/TILT_ACTUATOR_SELECTION.md`, owner 2026-09-15, re-cut 2026-09-16 (Option 4): Pololu 20D 25:1 gearmotor, six-start m1 worm, 40T wheel, 14T/50T tip stage, 23.8:1 overall, spring-applied pin brake; AK7455 feedback | **The re-select is done.** The WBS line was never closed against D5. The trunnion is now in `serenity_assembly.py` (line ~801, `Nacelle_*_Trunnion`). |
+| **SPAR-20-ALLOW** | No verified CF tube flexural allowable; FOS 9.1 uses a 300 MPa cross-ply stand-in | `SPAR-CF-20X16`, 0.787 × 0.642 in (20 × 16.3 mm) roll-wrapped CF tube, no named maker | **Open; needs data.** No REFERENCES.md entry exists for this tube. |
+| **SPAR-20-AERO** | Section is no longer S1223 (t/c 17.6 % root, 25.5 % tip) | Re-lofted wing; `tools/wing_airfoil_integrity.py` PASS (sections valid and closed) | **Open; needs data.** Geometry is valid; lift and drag of the thickened section are not known. |
+
+The D5 actuator still drives the same spar kinematics (SPAR-25-1, frozen 2026-08-29). The 17×
+oversize note against the DS3225 no longer applies: the 20D's torque limit at the nacelle is
+1.81 N·m (16.0 in·lbf) against the 0.143 N·m (1.27 in·lbf) shaft demand, D5 §1.
+
+### Spar options
+
+| Option | O-1: close the actuator conflict | O-2: CF allowable | O-3: airfoil data |
+| --- | --- | --- | --- |
+| **a** | **Close SPAR-25-6 and SPAR-02 by reference to D5.** Retire the DS3225 pad and bolt-pattern task. Carry D5's own open items (brake BRK-1..3, TILT-CTL-06 aero moment) in D5, not here. | **Name the tube and cite its maker's data.** Buy from a maker who publishes flexural strength and modulus for the exact layup. Add a REF-MAT entry. | **Run the existing CFD chain** (`tools/nozzle64_cfd` pattern, OpenFOAM v1912) on the root and tip sections at the cruise Reynolds number. |
+| **b** | Keep both items open until the tilt bracket is bench-fit. | **Coupon test**: three-point bend (ASTM D7264) on cut lengths of the procured tube. Gives a lot-specific value. | Wind-tunnel or flight-derived lift curve. Slower; needs a flying airframe. |
+| **c** | Re-open the actuator choice (servo again). Not supported: D5 §1a shows the alternatives cannot be built. | Keep the 300 MPa stand-in and accept the risk. **Not recommended** (see CAUTION). | Use S1223 data with a thickness correction. **Not recommended:** S1223 data does not cover 25 % t/c. |
+
+| Criterion | O-1 a | O-2 a | O-2 b | O-3 a |
+| --- | --- | --- | --- | --- |
+| Cost | none | tube price difference | about 3 tube lengths plus lab time | compute time only |
+| Time | today | one order | weeks | about a day per section |
+| Evidence quality | decision already made | maker's typical value | measured, this lot | model; needs bench check |
+
+### Spar recommendation
+
+1. **O-1 a.** Close SPAR-25-6 and SPAR-02 against D5 today; it is bookkeeping, not a design change.
+2. **O-2 a, then O-2 b before flight.** A named tube with published data removes the stand-in. The
+   bend coupon confirms the lot.
+3. **O-3 a.** Run 2-D CFD on both sections and mark every lift figure for this wing
+   requires-verification until it is done.
+
+S6's exit then depends only on O-2 and O-3, both of which need data from outside this session.
+
+**Owner decides:** O-1 (close by reference: yes or no); the tube maker for O-2; whether O-3 CFD is
+run in Theme N or moved to the aero theme.
+
+---
+
+## Brief P — Tear-out risk at the wear-plate screw counterbores in the unison ring (2026-12-13)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation here must be independently reviewed and accepted by a
+> properly qualified individual before it is applied to any system carrying risk to life or safety.
+
+<!-- -->
+
+> [!CAUTION]
+> If the ring cracks at a screw or dowel, the bronze plate can shift or lift. A shifted plate
+> binds the flap pins, and the nozzle can jam at one exit area. A loose screw sits downstream of the
+> fan, but it can still foul the flaps.
+
+**Status: OPEN — owner decision.** Builds on Brief N (N1, screwed).
+
+**Question.** Can the three #0-80 counterbores and the two dowel bores in the printed DuraForm
+PA CF ring tear out or crack in service or at assembly?
+
+**Trigger.** Owner request 2026-12-13. The counterbore leaves a thin wall, and the cord groove sits
+in the same band.
+
+### Geometry (measured on `nacelle_nozzle_ring_64mm_stbd_print.stl`)
+
+All holes are on r 1.488 in (37.8 mm), mid-way across the cam flange (r 35.5 to 40.1 mm).
+
+| Feature | Z (mm above inboard face) | Size | Thinnest wall | To what |
+| --- | --- | --- | --- | --- |
+| Counterbore (screw head) | 0 to 1.6 | Ø0.116 in (2.94 mm) | **0.032 in (0.81 mm)** | inner flange face; 0.84 mm to the rim |
+| Screw clearance hole | 1.6 to 6.4 | Ø0.069 in (1.76 mm) | **0.016 in (0.40 mm)** | cord groove root, Z 2.4 to 3.6 |
+| Dowel press bore | 3.1 to 6.4 | Ø0.060 in (1.52 mm) | **0.021 in (0.54 mm)** | cord groove root, Z 3.1 to 3.6 |
+| Floor under screw head | 1.6 to 6.4 | 0.189 in (4.81 mm) thick | — | plate pocket |
+
+SLS PA walls under about 0.03 in (0.8 mm) are commonly treated as minimum printable; the provider's
+figure is UNVERIFIED.
+
+### Loads
+
+- **In plane, service.** The flap-pin forces are mostly radial and cancel by symmetry. The
+  tangential part is about 0.47 lbf (2.1 N) per pin, ring torque about 5.8 in·lbf (650 N·mm). The
+  two dowels carry it: about 1.9 lbf (8.6 N) each, bearing stress about 240 psi (1.65 MPa). If the
+  dowels were absent the screws would carry about 1.3 lbf (5.7 N) each; shear-out of the 0.81 mm
+  wall at that load is about 100 psi (0.7 MPa). **Not a concern.**
+- **Axial, service.** Only the plate's own mass under vibration: 0.31 oz (8.7 g). **Negligible.**
+- **Assembly preload (governs).** Preload F = T / (K d), with d = 0.060 in and nut factor
+  K = 0.2 (ASSUMED; `allowables.json` K is requires_verification). Head bearing annulus 0.0034 in²
+  (2.19 mm²).
+
+| Torque | Preload | Head bearing stress on PA CF |
+| --- | --- | --- |
+| 0.25 in·lbf (0.028 N·m) | 21 lbf (93 N) | 6,150 psi (42 MPa) |
+| 0.5 in·lbf (0.056 N·m) | 42 lbf (185 N) | 12,300 psi (85 MPa) |
+| 1.0 in·lbf (0.113 N·m) | 83 lbf (371 N) | 24,600 psi (170 MPa) |
+
+Allowable used: 84 MPa tensile (DuraForm PA CF datasheet, XY) / 1.5 FoS / 1.15 fitting factor =
+7,060 psi (48.7 MPa). The compressive bearing value is **requires_verification**; the tensile value
+is a stand-in. That limits torque to **about 0.29 in·lbf (0.032 N·m)**. Punch-through of the 4.81 mm
+floor is not a concern: 83 lbf over 0.057 in² (36.9 mm²) is about 1,450 psi (10 MPa) in shear.
+
+- **Thermal mismatch.** C51000 bronze 17.8 × 10⁻⁶ /K (REF-MAT-018); PA CF CTE **UNVERIFIED**. For a
+  CTE difference of 40 × 10⁻⁶ /K (ASSUMED) and a 90 °F (50 K) swing from assembly temperature, the
+  distance between the two dowels (2.75 in / 69.8 mm apart) changes by **0.0055 in (0.14 mm)**. The
+  bronze slip holes allow 0.001 in (0.025 mm) per side. The dowels must then push on their press
+  bores, which have the 0.54 mm wall next to the groove.
+
+### Failure modes
+
+| Mode | Where | Driver | Rating |
+| --- | --- | --- | --- |
+| Head crush and creep (preload lost) | counterbore floor | over-torque; sustained preload | **High** above 0.5 in·lbf; medium at 0.25 (PA creeps) |
+| Wall split from the counterbore | 0.81 mm walls | head bearing pushes material out sideways at high torque | Medium; follows from head crush |
+| **Wall split into the cord groove** | 0.40 mm next to the clearance hole | screw shank pressed sideways by thermal mismatch; print porosity | **Medium-high** |
+| **Dowel bore split into the groove** | 0.54 mm next to the press bore | press-fit hoop stress plus thermal push | **High** |
+| Shear-out by service load | all walls | 0.47 lbf per pin | Low |
+| Thread strip in bronze | plate | about 4.9 engaged threads in 1/16 in C51000 | Low; the screw yields first |
+| Screw backs out | — | low preload plus vibration | Medium without a locker |
+
+### Counterbore options
+
+| Option | What changes | Effect | Cost |
+| --- | --- | --- | --- |
+| **P1** Torque limit + threadlocker | Specify 0.25 in·lbf (0.028 N·m) max, a calibrated micro-driver, and medium-strength threadlocker in the bronze threads | Keeps head stress at 42 MPa, under the 48.7 MPa limit; the locker holds the screw without preload | none; check the locker is compatible with PA (UNVERIFIED) |
+| **P2** Slot both dowel holes radially in the bronze | DXF change: each slip hole becomes a 0.010 in (0.25 mm) radial slot | Thermal growth goes radial and free; the dowels only key rotation. The plate stays centred by its 0.004 in (0.1 mm) pocket fit | none (laser/waterjet) |
+| **P3** Dowel slip fit in the ring, not press | Ring bore = dowel + 0.002 in (0.05 mm); retain the dowel by the plate | Removes press-fit hoop stress from the 0.54 mm wall | none; the dowel can fall out before the plate goes on |
+| **P4** Move the cord groove to Z 5.0 or narrow it | Re-cut groove; re-check flap-spring cord travel | Restores a full wall beside the holes | re-bake; cord path re-check |
+| **P5** Smaller counterbore (+0.25 mm, not +0.5) | Wall 0.81 → 0.96 mm | Small gain; SLS hole tolerance may stop the head seating (UNVERIFIED) | re-bake |
+
+### Counterbore recommendation
+
+**P1 + P2 + P3 now; P4 at the next ring re-bake.** P1 removes the governing assembly mode. P2 and P3
+remove the thermal and press-fit loads from the two thinnest walls, at no cost. P4 removes the
+0.40 mm and 0.54 mm ligaments themselves. Hold P5: it gains little and may cause a fit problem.
+
+Bench check before release: torque three ring coupons to 0.25, 0.5 and 1.0 in·lbf and section
+them; hold one at 0.25 in·lbf for 48 h at 140 °F (60 °C) and re-check breakaway torque.
+
+**Owner decides:** adopt P1–P3 (yes or no); move or narrow the cord groove (P4); the torque value.
+
 ## Brief K — The servo-cover-to-ESC-A standoff: what the 10 mm buffer was, and what replaces it (2026-11-30)
 
 > [!WARNING]

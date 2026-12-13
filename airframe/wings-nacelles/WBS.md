@@ -167,6 +167,8 @@
         conservative 300 MPa stand-in, not a certified figure.
 
 - [ ] **SPAR-02 — bulkhead servo mounts: deconflicted, but the pad is undersized.**
+    **2026-12-13: stale; proposed for closure against D5 (`docs/TILT_ACTUATOR_SELECTION.md`;
+    BOM `SERVO-TILT` quantity 0). See `docs/THEME_N_DECISION_BRIEFS.md` Brief O, O-1 (owner).**
     **2026-08-25 status: torque re-derivation and current-rail resizing sub-items
     are CLOSED (see item 1/2 below) — DS3225 stands, no part change; remaining
     open work is the mounting bolt-pattern verification (item further below),
@@ -3530,6 +3532,10 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         at chord station 60.0 runs into the wing root tenon (58.5). Needs an
         owner decision on the relief geometry before any variant is built
         (image: docs/images/nacelle_64mm_tilt_joint_in_position.png).
+    **2026-12-13 tear-out review (Brief P):** cord groove leaves 0.40 mm beside the screw clearance
+    holes and 0.54 mm beside the press-fit dowel bores. Recommended: torque limit 0.25 in·lbf
+    (0.028 N·m) + threadlocker, radially slotted dowel holes in the bronze, slip-fit dowels; move the
+    groove at the next re-bake. Owner decision open.
 - [x] **LG-HOVER-01 — hover ground clearance — RESOLVED 2026-08-29.** Closed by
     NAC-MOULD-01 + the station/pivot move: **+9.8 mm on the existing 1.5 in
     gear**, owner-accepted. No landing-gear change is forced; the 3.0 in variant
@@ -3686,6 +3692,8 @@ DS3225's 2.402 N·m — the servo is ~17× oversized (see SPAR-25-6).
     stepper closed on the AK7455, not a limited-rotation servo; root `TODO.md`
     §0.8). The servo down-select (0.143 N·m vs 2.402 N·m) is folded into it.
     Trunnion still not registered in `serenity_assembly.py` (§1.1.3.7 VERIFY).
+    **2026-12-13:** the re-select was made by D5 (Pololu 20D + worm + brake, owner 2026-09-15/16), and
+    the trunnion is now in `serenity_assembly.py`. Proposed for closure: Brief O, O-1 (owner).
 
 **Blocking cross-item:** §1.1.4's reopened OQ5 (nacelle canonical offset vs
 decoupling the tilt axis from the spar axis) **changes SPAR-25-2's trunnion

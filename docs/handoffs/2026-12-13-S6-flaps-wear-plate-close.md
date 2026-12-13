@@ -84,3 +84,15 @@ the WBS and plan carry "superseded" pointers. `docs/solutions/` refresh: 4 learn
 1. `docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md`, Theme N S6 (the open-exit note).
 2. `docs/THEME_N_DECISION_BRIEFS.md` Brief N; `airframe/wings-nacelles/WBS.md` NAC-64-NOZ-*.
 3. This handoff's open findings. Resume with `/ce-handoff resume docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md`.
+
+## Addendum 2026-12-13 (same session, owner close-out items)
+
+- **S6 exit reworded** in the execution plan: the split collar is replaced by the M1 clamp (Brief M
+  §8.5, BOM SCREW-440-SHCS-SPAR / INSERT-440-BRASS-SPAR, joint J-WING-SPAR-CLAMP). **S6 stays open:**
+  SPAR-02 and SPAR-25-6 await the owner's close-by-reference to D5; SPAR-20-ALLOW and SPAR-20-AERO need
+  outside data.
+- **Brief O** (spars): the actuator conflict was already settled by D5
+  (`docs/TILT_ACTUATOR_SELECTION.md`); the WBS lines were never closed against it.
+- **Brief P** (counterbore tear-out): assembly torque governs, at about 0.29 in·lbf (0.032 N·m) max on
+  a stand-in allowable. New finding: the cord groove leaves 0.40 mm and 0.54 mm walls beside the screw
+  and dowel bores. Recommended P1 + P2 + P3 now, P4 (move the groove) at the next re-bake.

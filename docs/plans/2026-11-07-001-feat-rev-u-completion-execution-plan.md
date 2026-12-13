@@ -344,7 +344,7 @@ inserts, open mouth.)
   - pytest 296 pass, 1 fail: `test_gear_tool_regression_at_13_lbm` (pre-existing, landing-gear theme).
   - Joint register gains J-WING-SPAR-CLAMP (#4-40 SHCS + inserts, M1). Bay A parts now survive an STL round trip.
   - SPAR-20-8 closed as superseded in all rollups.
-  - Open for owner: S6 exit text (collar → M1 clamp), SPAR-25-6 vs SPAR-02 actuator, OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO, SPAR-02.
+  - Open for owner: S6 exit reworded 2026-12-13; SPAR-25-6/SPAR-02 close against D5 (Brief O); OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO (Brief O).
 - **Nacelle hardware-swap optimization 2026-12-12 (adversarial, `tools/nacelle_hw_mass_harness.py`).**
   - No safe cut. Rejected: 6704 bearings (89 % of C0 before the 6804 upsize), thinner ring magnet (already thinned; flux margin unproven), thinner ESC covers (at the 0.059 in floor), aluminum studs (57 A feed, galvanic), lighter flaps (already under the wall row). Blocked: cartridge sleeve pocketing (no load case).
   - SAE-truth correction kept: +1.74 g per nacelle (986.4 g); pivot residual -0.17 mm; T/W 1.4225.
@@ -365,10 +365,16 @@ inserts, open mouth.)
   (displays 1.42).
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
-- Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.
+- Exit (reworded 2026-12-13, owner request): wings watertight; the M1 hull-integral spar clamp (Brief M
+  §8.5) is in the hull mesh with BOM rows SCREW-440-SHCS-SPAR and INSERT-440-BRASS-SPAR and joint
+  J-WING-SPAR-CLAMP; SPAR-02 and SPAR-25-6 closed against decision D5 (Brief O, O-1); the spar has a
+  cited CF allowable (SPAR-20-ALLOW) and section aero data (SPAR-20-AERO), or the owner moves those two
+  to a later theme; ledger T/W recomputed and recorded. −10.
+  - **Was:** "wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded."
+    The separate split collar was replaced by M1 (`PRINT-SPAR-COLLAR` quantity 0).
   - **Open, 2026-12-13 sprint close (`docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md`).** Wings watertight and ledger
-    recorded (T/W 1.419); the split collar is replaced by M1 (Brief M), so this exit text needs the owner's
-    rewrite. Also blocking: SPAR-25-6 vs SPAR-02 actuator (owner); SPAR-20-ALLOW, SPAR-20-AERO, SPAR-02
+    recorded (T/W 1.419); the exit text was reworded the same day (above). Also blocking: SPAR-25-6 and SPAR-02 (close
+    against D5, Brief O; owner); SPAR-20-ALLOW, SPAR-20-AERO
     (outside data); Brief N1 bench wear test, screw torque and dowel press bore (UNVERIFIED, NAC-64-NOZ-WEARPLATE).
 - Est. 1 / 2 / 3.
 
