@@ -95,7 +95,7 @@ import sys
 
 import numpy as np
 import trimesh
-from manifold3d import Manifold, Mesh, Mesh64
+from manifold3d import Manifold, Mesh64
 from shapely.geometry import Polygon
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))

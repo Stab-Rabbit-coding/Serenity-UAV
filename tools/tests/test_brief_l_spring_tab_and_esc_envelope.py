@@ -1,4 +1,4 @@
-"""Tests for tools/brief_l_spring_tab.py, and a pin that the ESC bay envelope agrees across its sources.
+"""Tests for tools/brief_l_spring_tab.py, and a pin that the ESC bay envelope agrees.
 
 Added 2026-12-12 (S5 close-out review: brief_l_spring_tab had no tests, and nothing pinned the
 2.67 mm (0.105 in) part cap across ESC_BAYS, nacelle64_esc_housing.ENV and esc70_design_f1.json).

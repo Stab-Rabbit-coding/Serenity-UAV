@@ -91,11 +91,13 @@ def study_wall(span_mm: float) -> float:
 
 # Housing plate: the study wall at the widest free span (power face), rounded up to 0.05 mm.
 # rounded UP to a 0.005 in step (inch skin, owner 2026-12-12; was 0.05 mm steps = 1.5 mm)
-COVER_T = math.ceil(study_wall(W_POWER + 2 * COVER_CLR) / 0.127 - 1e-9) * 0.127  # = 0.060 in (1.524 mm)
+# = 0.060 in (1.524 mm)
+COVER_T = math.ceil(study_wall(W_POWER + 2 * COVER_CLR) / 0.127 - 1e-9) * 0.127
 SKIN_WALL = COVER_T + COVER_CLR  # 1.9 mm side/aft wall
 GROOVE_PITCH, GROOVE_W, GROOVE_D = 20.0, 0.8, 0.45
 TOP_WALL = SKIN_WALL + GROOVE_D  # outer face: the plate is still COVER_T under a groove
-ENV = {"power": 6.67, "logic": 6.67}  # stack + lane; parts 2.67 mm (0.105 in) all bays, owner 2026-12-07 (OSE #23)
+# stack + lane; parts 2.67 mm (0.105 in) all bays, owner 2026-12-07 (OSE #23)
+ENV = {"power": 6.67, "logic": 6.67}
 Z_F1_HOUSING = 160.25  # F1 nozzle housing forward face
 # Louvre slot = the flat covers' (pod ESC_LOUVRE_W / _L / _P; tests assert equality).
 LOUVRE_W, LOUVRE_L, LOUVRE_P = 1.2, 18.0, 3.0  # Z width, circumferential length, pitch (mm)
@@ -114,9 +116,9 @@ G1_BAYS: dict[str, list[dict[str, Any]]] = {
 }
 Z_LOGIC_AFT = G1_BAYS["B"][1]["z"][1] + SKIN_WALL  # 159.3: one full wall aft of the logic board
 assert Z_LOGIC_AFT <= Z_F1_HOUSING - 0.4, "logic housing would reach the F1 nozzle housing"
-# ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm (now 2.67) power
-# board envelope).  --esc selects the pair; the aft-most board's housing is squared off one wall
-# aft of it (ESC B: the logic board; ESC A: the power board, Z 157.4 -> 159.3).
+# ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm (now
+# 2.67) power board envelope).  --esc selects the pair; the aft-most board's housing is squared
+# off one wall aft of it (ESC B: the logic board; ESC A: the power board, Z 157.4 -> 159.3).
 ESC = "B"
 
 

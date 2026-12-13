@@ -30,7 +30,8 @@ def unbake(mesh, component):
 def main():
     out = {}
     for side, comp in (("stbd", "Nacelle64_Stbd"), ("port", "Nacelle64_Port")):
-        raw = trimesh.load_mesh(REPO / f"airframe/stls/nacelles/nacelle_{side}_64mm.stl", force="mesh")
+        stl = REPO / f"airframe/stls/nacelles/nacelle_{side}_64mm.stl"
+        raw = trimesh.load_mesh(stl, force="mesh")
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "pod_local.stl"
             unbake(raw, comp).export(p)
@@ -38,7 +39,8 @@ def main():
         out[f"nacelle_g_{side}"] = round(r["total_g"], 2)
         out[f"pivot_residual_mm_{side}"] = round(r["cg_z"] - nac.PIVOT_Z_SET, 3)
     out["nacelle_g"] = out["nacelle_g_stbd"]
-    out["pivot_residual_mm"] = max(abs(out["pivot_residual_mm_stbd"]), abs(out["pivot_residual_mm_port"]))
+    out["pivot_residual_mm"] = max(abs(out["pivot_residual_mm_stbd"]),
+                                   abs(out["pivot_residual_mm_port"]))
     led = auw_ledger.build()["configs"]["hover_twin_2200"]
     out["auw_g"] = round(led["mass_g"], 1)
     out["tw_hover_twin"] = round(led["T_W"], 4)

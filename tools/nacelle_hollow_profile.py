@@ -232,8 +232,8 @@ def emit(zs, az, grids, skins) -> str:
         "//",
         "// The internal cavity surface of the nacelle pod, measured off the canonical",
         "// shell by ray-casting and offset inward by a FORWARD-BIASED wall schedule:",
-        (f"//     wall = {WALL_FWD / 25.4:.3f} in ({WALL_FWD:.2f} mm) for Z <= {RAMP_Z0:.0f}, ramping to "
-         f"{WALL_AFT / 25.4:.3f} in ({WALL_AFT:.2f} mm) by Z {RAMP_Z1:.0f}"),
+        (f"//     wall = {WALL_FWD / 25.4:.3f} in ({WALL_FWD:.2f} mm) for Z <= {RAMP_Z0:.0f}, "
+         f"ramping to {WALL_AFT / 25.4:.3f} in ({WALL_AFT:.2f} mm) by Z {RAMP_Z1:.0f}"),
         "// Removing more from the forward end moves the rotating-assembly CG AFT, which",
         "// is where the tilt pivot sits, which shortens the pivot-to-nozzle arm and",
         "// lifts the nozzle in hover.  See the tool's header for the measured trade.",

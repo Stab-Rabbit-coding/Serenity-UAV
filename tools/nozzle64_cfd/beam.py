@@ -14,7 +14,6 @@ import numpy as np
 
 
 def bend(s, q):
-    L = s[-1]
     M = np.array([np.trapezoid(q[i:] * (s[i:] - s[i]), s[i:]) if i < len(s) - 1 else 0.0
                   for i in range(len(s))])
     th = np.concatenate([[0.0], np.cumsum(0.5 * (M[1:] + M[:-1]) * np.diff(s))])
@@ -31,5 +30,6 @@ for f in sys.argv[1:]:
         M, w = bend(s, q)          # w in m * (N m^2)/EI -> divide by EI later
         i = int(np.argmax(np.abs(w)))
         print(json.dumps({"case": f.split("/")[-1], "load": key, "M_root_Nmm": M[0] * 1000,
-                          "w_tip_per_EI": w[-1], "w_maxabs_per_EI": w[i], "s_at_max_mm": s[i] * 1000,
+                          "w_tip_per_EI": w[-1], "w_maxabs_per_EI": w[i],
+                          "s_at_max_mm": s[i] * 1000,
                           "M_maxabs_Nmm": float(M[np.argmax(np.abs(M))] * 1000)}))

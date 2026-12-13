@@ -47,7 +47,8 @@ fb = bnd[bnd.index("flap"):]
 nF = int(re.search(r"nFaces\s+(\d+)", fb).group(1))
 s0 = int(re.search(r"startFace\s+(\d+)", fb).group(1))
 pt = open(os.path.join(pm, "points")).read()
-pts = np.array([[float(a) for a in v] for v in re.findall(r"\(([-\d.eE+]+) ([-\d.eE+]+) ([-\d.eE+]+)\)", pt)])
+NUM = r"([-\d.eE+]+)"
+pts = np.array([[float(a) for a in v] for v in re.findall(rf"\({NUM} {NUM} {NUM}\)", pt)])
 ft = open(os.path.join(pm, "faces")).read()
 faces = re.findall(r"\d+\(([\d ]+)\)", ft)
 C = np.array([pts[[int(k) for k in faces[s0 + j].split()]].mean(axis=0) for j in range(nF)])
@@ -74,7 +75,8 @@ f1 = dp1 * 2 * math.pi * r * ds
 out = {"time": t, "F_flap_N": F, "M_flap_Nmm": M * 1000, "s_cp_mm": (f * s).sum() / f.sum() * 1000,
        "F_1D_N": f1.sum() / 8, "M_1D_Nmm": (f1 * s).sum() / 8 * 1000,
        "p_hinge_Pa": float(p[0]), "p_1D_hinge_Pa": float(dp1[0]), "p_max_Pa": float(p.max()),
-       "s_mm": [round(float(v) * 1000, 4) for v in s], "r_mm": [round(float(v) * 1000, 4) for v in r],
+       "s_mm": [round(float(v) * 1000, 4) for v in s],
+       "r_mm": [round(float(v) * 1000, 4) for v in r],
        "p_cfd_Pa": [round(float(v), 2) for v in p], "p_1d_Pa": [round(float(v), 2) for v in dp1],
        "profile": [[round(float(a) * 1000, 2), round(float(b), 1), round(float(c), 1)]
                    for a, b, c in zip(s[::6], p[::6], dp1[::6])]}

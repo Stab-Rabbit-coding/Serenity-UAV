@@ -51,7 +51,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nacelle_mass_cg as base  # noqa: E402 sibling tool; path set above
 
 import nacelle_64_scale  # noqa: E402  single-source shell scale (x1.06 on 2026-10-05)
-import sls_materials as sls  # noqa: E402  datasheet densities; converts FDM-basis constants
 K = nacelle_64_scale.get("P64_K")    # radial scale
 A = nacelle_64_scale.get("P64_A")    # axial scale
 ROTOR_Z = 30.5           # rotor-1 hub face, behind the elliptical lip + duct

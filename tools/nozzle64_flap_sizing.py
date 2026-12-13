@@ -7,25 +7,33 @@ Load: per-flap hinge moment M and resultant F at s_cp from tools/nozzle64_flap_l
 tools/nozzle64_cfd/post.py).  Flap: cantilever from the hinge, width 26 mm, length L.
 Stiffness limit: tip deflection <= 0.17 mm (0.0067 in), the exit-radius error that
 docs/NOZZLE_64MM_LOAD_STUDY.md section 3 Finding 2 accepted as negligible.
-Usage: python3 tools/nozzle64_flap_sizing.py --M 116.0 --F 7.57 --scp 15.3 --L 46.4 [--cfd-ratio R] [--json OUT]
-License: MIT (SPDX-License-Identifier: MIT).  Author: Claude (Anthropic) for Stab-Rabbit-coding, 2026-12-13.
+Usage: python3 tools/nozzle64_flap_sizing.py --M 116.0 --F 7.57 --scp 15.3 --L 46.4
+       [--cfd-ratio R] [--json OUT]
+License: MIT (SPDX-License-Identifier: MIT).
+Author: Claude (Anthropic) for Stab-Rabbit-coding, 2026-12-13.
 """
 import argparse
 import json
 import math
 
 # name: (rho g/cc, E_bend MPa, E basis, strength MPa, strength basis, HDT@1.82 C, source)
+_SEL = "docs/SLS_MATERIAL_SELECTION_3DSYSTEMS.md"
 MATS = {
     "PA12 (DuraForm PA12 Black)": (1.00, 1500, "flex", 39, "tensile XY column", 84, "REF-MAT-017"),
     "PA11 (DuraForm PA11 Black)": (1.03, 1500, "flex", 51, "tensile", 58, "REF-MAT-016"),
-    "PA12-HST (DuraForm HST, sPro)": (1.20, 5475, "tensile, low end", None, "not in repo", 179, "3DS-30101D via docs/SLS_MATERIAL_SELECTION_3DSYSTEMS.md"),
-    "PA12-GF (DuraForm ProX GF)": (1.33, 3720, "tensile", None, "not in repo", 129, "3DS-30101D via docs/SLS_MATERIAL_SELECTION_3DSYSTEMS.md"),
-    "PA12-AF (DuraForm ProX AF+)": (1.31, 3710, "flex", 37, "tensile", 174, "docs/SLS_MATERIAL_SELECTION_3DSYSTEMS.md (AF+ sheet 10-17)"),
+    "PA12-HST (DuraForm HST, sPro)": (1.20, 5475, "tensile, low end", None, "not in repo", 179,
+                                      _SEL + " (3DS-30101D)"),
+    "PA12-GF (DuraForm ProX GF)": (1.33, 3720, "tensile", None, "not in repo", 129,
+                                   _SEL + " (3DS-30101D)"),
+    "PA12-AF (DuraForm ProX AF+)": (1.31, 3710, "flex", 37, "tensile", 174,
+                                    _SEL + " (AF+ sheet 10-17)"),
     "PA12-CF (DuraForm PA CF)": (1.11, 7000, "flex", 84, "tensile", 177, "REF-MAT-015"),
-    "PEEK (EOS PEEK HP3)": (1.315, 4250, "tensile", 90, "tensile", 165, "UNVERIFIED: EOS datasheet, host blocked here"),
+    "PEEK (EOS PEEK HP3)": (1.315, 4250, "tensile", 90, "tensile", 165,
+                            "UNVERIFIED: EOS datasheet, host blocked here"),
 }
 B, DLIM, FOS = 26.0, 0.17, 1.5
-Z_E, Z_S = 0.35, 0.44           # Z/XY modulus and strength factors, docs/SLS_MIN_WALL_THICKNESS.md (CF proxy)
+# Z/XY modulus and strength factors, docs/SLS_MIN_WALL_THICKNESS.md (CF proxy)
+Z_E, Z_S = 0.35, 0.44
 FLOOR = 1.5                      # mm, process floor, docs/SLS_MIN_WALL_THICKNESS.md
 
 
