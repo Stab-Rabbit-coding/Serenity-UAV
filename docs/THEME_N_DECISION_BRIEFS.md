@@ -1635,6 +1635,66 @@ Checks on the render:
    needs updating to the nut scheme.
 5. **Port side,** after NAC-64-LEAD-AZ.
 
+## Brief N — Wear of the unison-ring cam slot under the nozzle flap pins (2026-12-13)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation here must be independently reviewed and accepted by a
+> properly qualified individual before it is applied to any system carrying risk to life or safety.
+
+> [!CAUTION]
+> A worn cam slot lets the flaps rattle and drift from the commanded exit area. A badly worn or
+> broken slot can leave a flap free to swing, with loss of nozzle control.
+
+**Status: OPEN — owner decision.**
+
+**Question.** Each flap's 0.079 in (2.0 mm) stainless follower pin slides in a spiral slot cut into
+the printed DuraForm PA CF unison ring. How should the slot be protected against wear?
+
+**Trigger.** `docs/NOZZLE_64MM_LOAD_STUDY.md` section 8 (refined CFD). The slot carries 5.0 lbf (22 N) per pin at the design
+load, after the 2.0 N return spring. That is 1.65 times the earlier 1-D estimate. Owner, 2026-12-13:
+"Give me a /decision-brief for the cam slot."
+
+**What we know.**
+
+| Item | Value | Basis |
+|---|---|---|
+| Pin / slot | Pin Ø0.079 in (2.0 mm), slot 0.094 in (2.4 mm): 0.008 in (0.2 mm) clearance per side, slot depth 0.118 in (3.0 mm) | `nacelle_nozzle_iris_64mm.scad` (FOLLOWER_PIN_D, SPIRAL_SLOT_W, SPIRAL_SLOT_DEPTH) |
+| Pin force, design | 5.0 lbf (22 N) per pin | Section 8: (189 - 15.5) N·mm / 7.84 mm lever |
+| Contact pressure | about 530 psi (3.7 MPa), projected over 0.079 × 0.118 in | Calculated |
+| Slide per stroke | about 0.60 in (15.3 mm): 23.75° of ring rotation at about 1.46 in (37 mm) radius | SCAD THETA_RING_REF_OPEN, PIN_R |
+| Wear rate, neat SLS PA12 on stainless, dry | 3.2 to 4.8 × 10⁻⁴ mm³/N·m | Nar, Majewski, Lewis, Wear 522 (2023) 204873, Table 5 (content-checked) |
+| Wear rate, CF-PA12 | 15 to 40 % lower than neat PA12 (relative only) | Gadelmoula and Aldahash, Polymers 15(15):3187 (2023) |
+| Estimated wear, ring slot, no fix | about 0.010 in (0.26 mm) per 100,000 strokes, against 0.008 in (0.2 mm) clearance | Neat-PA12 bound spread over the slot face. **Stroke count ASSUMED** |
+| Life requirement | **None exists.** No stroke count or overhaul interval is set anywhere in the repo | Gap |
+
+The estimate is a bound: it uses the neat PA12 rate, the design (V_NE, full-thrust) load on every
+stroke, and a guessed stroke count. It could be 3 to 10 times pessimistic. Even so, it lands at the
+clearance budget, so doing nothing is not a safe default.
+
+**Options.**
+
+| | N0 Leave as is, inspect | **N1 Bronze wear plate** | N2 Tribo-grade ring material | N3 Rolling follower | N4 Lower the pin load |
+|---|---|---|---|---|---|
+| What | PA CF slot as drawn; measure slot width at a set interval; replace the ring when worn | Laser-cut phosphor-bronze plate, about 0.040 in (1.0 mm), carrying the spiral slots, bonded and pinned to the ring's cam face; the printed slot widened as relief | Print the ring in a self-lubricating SLS powder (MoS2- or PTFE-filled PA12) | A miniature ball bearing on each flap pin runs in a wider slot | Lengthen the flap lever tab or re-phase the cam, so each pin carries less |
+| Wear | Bound 0.26 mm per 1e5 strokes | Metal pair; no polymer wear in the slot | Lab blends cut wear 42–78 % (Nar 2023), **but no commercial SLS grade is verified** | Rolling: sliding wear removed | Wear falls with load; even halving it leaves 0.13 mm per 1e5 strokes |
+| Mass, per nozzle | 0 | About +0.1 oz (+3 g) ESTIMATE | About 0 | About +0.2 oz (+5 g), and a larger ring | About 0 |
+| Change | None | Ring cam face recess; one new flat part (cheap to cut) | Second material and machine; supplier unknown | Ring and flap tab redesign; slot width 0.20 in (5 mm) for an MR52-size bearing (ASSUMED) | Kinematics, clash and servo travel all re-run |
+| Risk | Unknown life; relies on inspection discipline | Bond line under impact; galling if the pin is also bronze (use stainless pin on bronze) | Unverified material; stiffness unknown | Most redesign, envelope growth | Biggest analysis load; the servo already lacks hold margin (section 8) |
+| Evidence needed | Stroke count | Bench wear run against the PA CF baseline | Datasheet and coupon | Fit study | Full kinematics re-run |
+
+**Recommendation: N1, with N0's inspection kept until a bench test runs.** It moves sliding wear off
+the polymer for about 0.1 oz per nozzle, as a flat laser-cut part that any sheet-metal shop can make.
+It leaves the flap, cam law and servo travel unchanged. Pair it with a flight-software stroke counter,
+so that a real life requirement replaces the assumed 100,000 strokes.
+
+**What the owner decides.**
+1. Option N0–N4.
+2. A nozzle-actuation life requirement (strokes, or flight hours with a stroke rate), so the slot can
+   be sized against something real.
+3. If N1: phosphor bronze C510 (the default here) or another plate alloy, and bonded-and-pinned or
+   screwed (#0-80 SAE) attachment.
+
 ## Brief K — The servo-cover-to-ESC-A standoff: what the 10 mm buffer was, and what replaces it (2026-11-30)
 
 > [!WARNING]

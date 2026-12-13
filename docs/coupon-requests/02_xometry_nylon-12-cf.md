@@ -1,6 +1,6 @@
 # Xometry -- SLS Nylon 12, Carbon-Filled (CF) (ALM PA 602-CF) test request (draft email)
 
-Status: DRAFT, not sent (2026-12-06). Part of the coupon-request set in `docs/coupon-requests/`
+Status: DRAFT, not sent (2026-12-06; flap fatigue series added 2026-12-13, owner). Part of the coupon-request set in `docs/coupon-requests/`
 (see `README.md`). Test scope is the same as `01_3d-systems_duraform-pa-cf.md`, which holds the basis
 (MATSPEC §4 / §8, Brief L). Source facts: `docs/procurement/pa12cf_us_sources_research.md`, round 3.
 Fill the bracketed fields before sending.
@@ -55,6 +55,18 @@ standard files to the current editions.
 - Tests: **axial pull-out** and **torque-out**, reporting peak load or torque and failure mode, and
   any boss-wall distortion after installation. Please record the installation method.
 
+## 3a. Flexural fatigue coupons (nozzle flaps)
+
+The nozzle flaps are thin 0.115 in (2.92 mm) plates in cyclic bending, printed flat. No fatigue data exist for this material, so we are commissioning this series (not only a quote):
+
+- **Specimen:** `pa12cf_coupon_d7774_flap_fatigue.stl`, a 5.0 × 0.50 × 0.115 in (127 × 12.7 × 2.92 mm) bar at the flap's own thickness. **Build it flat** (thickness along the build axis, Z), exactly as the flight flaps will be built. If your ASTM D7774-22 specimen clause calls for different dimensions, please tell us before building.
+- **Method:** ASTM D7774-22, Procedure A (three-point bending), load-controlled, R = 0.1, at **5 Hz or less**. Please log the specimen surface temperature and stop the test if it rises more than 18 °F (10 °C).
+- **Static reference first:** five bars to ASTM D790 at the same depth, to set the flexural strength S_f.
+- **Fatigue series:** at least three stress levels, about 60 %, 45 % and 30 % of S_f, with three specimens per level, run to failure or to a run-out of **10⁷ cycles**.
+- **Proof level:** three specimens at a maximum outer-fibre stress of **2,400 psi (16.5 MPa)**, three times our design stress, to 10⁷ cycles.
+- **Report:** cycles to failure, failure location and mode, stiffness drop over the test, temperature log and the build record.
+- **Optional, please quote separately:** a component test on the attached flight flap (`pa12cf_coupon_flap_component_fatigue.stl`, built flat). It would be clamped at the hinge knuckle, with the load applied 0.60 in (15.3 mm) along the panel. We would supply the fixture drawing.
+
 ## 3. Small detail coupons (as-printed fit checks)
 
 Attached are STL files (`pa12cf_coupon_lug_slot.stl`, `pa12cf_coupon_cover_boss.stl`) for a lug-pedestal detail (0.059 in (1.5 mm) wall, 0.012 in (0.3 mm)
@@ -68,12 +80,11 @@ please measure the critical dimensions and return the parts.
 3. A process record with each build: machine model, powder lot, virgin-to-refresh ratio, layer
    thickness and part position.
 4. Whether witness coupons can be built alongside future flight parts.
-5. Any fatigue (S-N) data; if none, a quote for a tension-tension series on Z coupons, R = 0.1,
-   10⁶ cycles, three stress levels.
+5. Any fatigue (S-N) data you already hold for this powder (the flap series in section 3a is commissioned regardless).
 
 ## 5. Quote, schedule and shipping
 
-Please quote items 1–3, and item 4.5 separately, with lead time and **domestic (US) ground
+Please quote items 1–3, and the section 3a fatigue series and the optional flap component test separately, with lead time and **domestic (US) ground
 shipping**. Electronic results (CSV or similar) plus a summary report are preferred.
 
 Thank you,
