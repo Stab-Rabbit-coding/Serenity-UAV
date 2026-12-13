@@ -31,7 +31,7 @@ EDF. The tail EDF is part of the first build and flight-critical in hover: it dr
 through the fuselage interior to cool the avionics, feeds the **fixed** canonical elliptical
 tail nozzle (**never** an iris) plus RCS bleed-air thrusters for pitch/yaw, is the only hover
 pitch trim, and its remainder is forward thrust that shall not be counted toward hover lift.
-Its interior air path keeps at least 12.4 in² (8,000 mm²) of free area at every bay station, and no PCB stands across it as an air dam (owner, 2026-11-19; rules in `airframe/AGENTS.md` "Interior Air Path").
+Its interior air-path floor and no-air-dam rules (owner, 2026-11-19): `airframe/AGENTS.md` "Interior Air Path".
 Basis: `airframe/fuselage-mid/WBS.md` §1.1.1.4.0 and
 `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`. Values for calculations come
 from `current-specification/bom_revU.json` and `airframe/README.md`, never from this file.
@@ -113,6 +113,8 @@ all legal/regulatory matters are US jurisdiction.
   `4.8 lbf (21.4 N)`, `25 kt (12.8 m/s)`, `25 lbf·in (2.8 N·m)`. Use **lbm** for mass and
   **lbf** for force, never bare "lb". Thrust, lift, and aerodynamic loads are forces; component
   weight and payload are masses. Airspeed and wind speed are always **kt**.
+- **Fasteners: SAE (inch) only, never metric** (owner, 2026-12-07). Sizes, fits and named
+  exceptions: `airframe/openscad/fasteners_sae.scad`, `tools/fasteners_sae.py`; ADR 0002.
 - **Part selection gate:** every IC, discrete semiconductor, and module shall pass
   `docs/SOURCING_POLICY.md` (no restricted-country silicon by manufacturer domicile/control;
   public, NDA-free datasheets) before it enters a schematic or BOM.
@@ -249,18 +251,13 @@ work (record: `docs/attribution_and_licensing.md` §6).
 
 ### WBS.md / TODO.md federation
 
-Each subsystem keeps a **`WBS.md`** (the full record: every task, done or open, with notes and
-rationale) and a generated **`TODO.md`** (open top-level items only, one ≤70-char line each,
-pointing back to `WBS.md`). Root `WBS.md` is a compact index into the subsystem files. Large
-subsystems split `WBS.md` detail across files (new file past ~500 lines); the inventory is in
-`docs/WBS_FEDERATION.md`, and split files are governed by their parent folder's `AGENTS.md`.
+Each subsystem keeps a **`WBS.md`** (the full record: every task, done or open) and a generated
+**`TODO.md`** (open top-level items, one ≤70-char line each). Root `WBS.md` is a compact index;
+split files (new file past ~500 lines) are governed by their parent folder's `AGENTS.md`.
 
-- **Open an item:** find the owning file in `docs/WBS_FEDERATION.md`; take the next ID in that
-  branch's existing scheme; add a `- [ ]` entry with full notes there and a ≤70-char line under
-  the matching root `WBS.md` heading; then run `python3 tools/gen_todo_from_wbs.py`.
-- **Finished work:** check the item off in the owning `WBS.md` first, then regenerate every
-  `TODO.md` (`--check` reports drift and exits non-zero; it runs in the hook and CI). A
-  `TODO.md` line with no `WBS.md` home is a defect: move it into `WBS.md`, then regenerate.
+- Record work in the owning `WBS.md` first, then run `python3 tools/gen_todo_from_wbs.py`
+  (`--check` in the hook and CI); a `TODO.md` line with no `WBS.md` home is a defect.
+  Inventory and the open-an-item and finished-work steps: `docs/WBS_FEDERATION.md`.
 
 ### Design-shift gate (mandatory, before implementation)
 

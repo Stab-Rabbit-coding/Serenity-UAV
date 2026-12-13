@@ -150,11 +150,42 @@ the XY mean; set the interim design value to the Z mean minus three standard dev
 builds exist for a basis value. The ASTM standards above are not yet catalogued in `REFERENCES.md`;
 catalogue them, with editions, before the plan is issued.
 
+## 8a. Print-shop data for other SLS PA12-CF powders (owner-supplied, 2026-12-06)
+
+The owner supplied these three documents on 2026-12-06. The values below were read from each
+document directly. **None of them is DuraForm PA CF**, so they inform the §2 proxies and the
+geometry rules but do not replace REF-MAT-015 or the §8 coupons.
+
+| Source | What it gives |
+|---|---|
+| Stratasys Direct, *Nylon 12 CF Laser Sintering Material Specifications* (2017), stored as `airframe/datasheets/StratasysDirect-LS-Nylon-12-CF-Datasheet-0317.pdf` | XY / ZX ("upright"), ASTM:<br>• tensile 8,750 / 7,500 psi (60 / 51 MPa), **ZX/XY 0.85**<br>• flexural 16,400 / 10,200 psi (113 / 70 MPa), **0.62**<br>• tensile modulus 530 / 357 ksi (3,654 / 2,461 MPa), **0.67**<br>• flexural modulus 880 / 360 ksi (6,067 / 2,482 MPa), 0.41<br>• elongation 5.7 / 5.3 %<br>• HDT at 264 psi 341 / 260 °F (172 / 127 °C)<br>• density 0.0387 lbm/in³ (1.07 g/cm³)<br>The sheet calls these "typical values ... should not be used for design specifications". |
+| Stratasys Direct, *Selective Laser Sintering Design Guidelines*, DG_SLS_Stratasys_Direct_04192023 (owner's saved Showpad page; not stored: 24 MB, vendor guide) | • Tolerance ±0.015 in (0.4 mm) or ±0.003 in/in, whichever is greater<br>• Minimum wall 0.040 in (1.0 mm); walls 1.0–3.0 mm<br>• Minimum feature 0.030 in (0.8 mm); natural edge radius 0.4 mm<br>• Boss diameter 2–3 × the insert diameter<br>• Holes in thick material print small ("hoop shrink")<br>• Inserts are a secondary operation: stainless Keensert KNCA miniature non-locking inserts bonded with 3M Scotch-Weld 2216 gray epoxy<br>• Tolerance and wall figures are for the bureau's process, not this powder |
+| Additive Plus, *PA12-CF Carbon-Filled Nylon Technical Data Sheet* (owner's saved page) | Tensile ~72 MPa, tensile modulus ~5,000 MPa, elongation ~4 %, flexural modulus ~4,000 MPa, HDT (0.45 MPa) ~170 °C, density ~1.05 g/cm³. "Indicative"; **no build orientation given**. |
+| 3D Systems, *SLS Design Guide* (June 2019), already in the repo at `airframe/datasheets/3D-Systems_SLS_Design_Guide_en_final.pdf` | • ≥ 0.3 mm clearance between printed parts to prevent fusing (0.2 mm minimum for a sphere hinge)<br>• Blind bosses need a ≥ 2 mm hole at the base for powder removal<br>• Self-tapping plastic screws: apply conventional boss practice |
+
+**What this changes.**
+
+1. **§2 Z factors stay.** This is the first published build-axis data for an SLS PA12-CF, and it
+   gives ZX/XY = 0.85 for tensile strength and 0.62 for flexural strength. That is less severe than
+   the §2 proxies (0.44 strength, 0.35 modulus) taken from ALM PA 603-CF and Protolabs. The §2
+   factors stay, because they are the conservative bound until the §8 coupons. The 0.62 flexural
+   ratio supports keeping a Z knockdown at all.
+2. **Tolerance.** The ±0.3 mm in §5 is uncited. Stratasys Direct states ±0.4 mm (±0.003 in/in) for
+   its process. Fits that rely on less than 0.4 mm per side may need fitting by hand. Ask the flight
+   bureau for its own figure.
+3. **Minimum wall.** Both bureaus build 1.0 mm walls (Stratasys Direct 1.0 mm; 3D Systems tanks
+   > 1 mm). The 1.5 mm interim floor in §5 is the project's choice for this filled powder and stays.
+   A wall between 1.0 and 1.5 mm is buildable but needs an owner waiver.
+4. **Inserts.** Stratasys Direct recommends bonded stainless key-locking inserts (Keensert KNCA +
+   3M 2216), not heat-set inserts, for SLS production parts. Cover bosses Ø7.2 for an insert of
+   about Ø3.2 sit at 2.25 ×, inside the 2–3 × rule.
+
 ## 9. Open items
 
 - PA CF build-axis data: none published by 3D Systems (checked 2026-11-11). Proxy factors in §2 from
   `reports/SLS Z axis strength.md`; production-machine coupons (§8) replace them.
-- Minimum wall for this powder: ask the bureau (SLS-WALL-FLOOR).
+- Minimum wall for this powder: ask the bureau (SLS-WALL-FLOOR). Two other bureaus state 1.0 mm (§8a).
+- Bureau tolerance for the flight build: §5 assumes ±0.3 mm; Stratasys Direct states ±0.4 mm (§8a).
 - Foam-core properties for foam-filled parts: no datasheet for FOAM-PU-2LB.
 - Elevated-temperature and fatigue data: none.
 - Textbook methods used by the minimum-wall study (Roark, Timoshenko, Allen) and the ASTM methods

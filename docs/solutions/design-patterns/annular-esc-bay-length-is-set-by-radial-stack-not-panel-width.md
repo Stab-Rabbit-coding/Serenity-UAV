@@ -62,6 +62,11 @@ the skin-thin rings beyond the board. Result: +0.13 in (+3.2 mm) and
 +0.12 in (+2.96 mm) margin, T_ch 76.6 °C, with packing 0.75 counting 80 A pours
 and thermal-via keep-outs (WBS NAC-64-ESC-80A.i).
 
+**Superseded 2026-12-07:** the 2.0 mm power-bay cap above no longer holds. The power bays now
+carry isolators too: 0.104 in (2.64 mm) from 2026-12-06, then 0.105 in (2.67 mm) in all four bays
+from 2026-12-07 (owner, Open-Secure-ESC #23). Each bay's radial envelope is now 0.262 in (6.67 mm)
+(`ESC_BAYS`, WBS NAC-64-ESC-BAYS). The lesson stands: bay length follows the radial stack.
+
 ## Why This Matters
 
 An ESC that fits only on paper turns into an airframe respin. Following

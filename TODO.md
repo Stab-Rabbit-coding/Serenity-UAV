@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP  
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Last updated:** 2026-12-05
+**Last updated:** 2026-12-07
 
 > **This file lists only currently-open (unchecked) tasks — one line each,
 > <=70 chars, no prose — for a fast "what's actually left" view.** Every
@@ -121,7 +121,6 @@
 - [ ] Brass thermal conductivity — the 70 Btu/(hr ft F) (121.2 W/m-K)…
 - [ ] RCS jets (TEDF-05, owner/G1): ventral azimuth DECIDED 2026-11-18…
 - [ ] GW-RCS servo path (issue #318 review; owner decision 2026-12-05)
-- [ ] AUW ledger gate (found 2026-12-05, issue #318)
 - [ ] [CAUTION] RCS valves are not specified (found 2026-11-19, owner flag
 - [ ] Tail EDF de-swirl (owner direction 2026-11-18
 - [ ] EDF first critical speed (TEDF-05, also the nacelle units)
@@ -300,7 +299,7 @@
 - [ ] Window structural allowance
 - [ ] [OPEN — cross-subsystem, rescoped 2026-07-26] `Pilot.md` §13 /…
 - [ ] AK7455 off-axis bench validation
-- [ ] SPAR-20-8 (U8) — Re-datum the nozzle drive onto the fixed trunnion…
+- [x] SPAR-20-8 (U8) — CLOSED 2026-12-06 SUPERSEDED by F1-B servo nozzle drive (see airframe/wings-nacelles/WBS.md). Re-datum the nozzle drive onto the fixed trunnion…
 - [ ] SPAR-20-9 (U9) — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but…
 - [ ] NAC-MOULD-01 — nacelle mould-line conformance + nozzle shortening
 - [ ] EDF-DATA-01 — datasheet or measured source for every EDF figure

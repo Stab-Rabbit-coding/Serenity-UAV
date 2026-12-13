@@ -1159,7 +1159,7 @@ were **DEFERRED to former Phase 11** — do not cut or modify the inner neck bef
     ventral region (the open −Z side of the horseshoe). Define the mounting bay / strap points there;
     keep mass low and central for CG. Coordinate with §1.4.5 (power distribution).
 
-- [ ] **Avionics-bay interior name marks (DEFERRED, 2026-06-13).** Engrave/emboss bay identifiers
+- [x] (ARCHIVED 2026-12-12, owner: "Discard the engraving, archive the requirement." Not built. The 0.080 in (2.032 mm) hull rebuild under Blender 4.0 produced empty shuttle recesses and non-watertight head and cargo plaques, and the marks are cosmetic only. The hull now publishes with no interior lettering. `make_bay_text.py`, `make_shuttle_text.py`, `engrave_plaques.py` and `engrave_shuttles.py` are kept for reference but are no longer in the hull pipeline.) **Avionics-bay interior name marks (DEFERRED, 2026-06-13).** Engrave/emboss bay identifiers
     (INARA port shuttle, RIVER stbd shuttle, SHEPHERD head fwd, SIMON middle dorsal, FLIGHT ENGINEER middle
     ventral) on each bay interior. First attempt (flat recessed plaque via `engrave_plaques.py`) did
     not read cleanly on the morph-opened organic cavity walls; pending a method decision (raised letters
@@ -1656,6 +1656,35 @@ reported an 8.60 mm/side mortise foul against a correctly-sized mortise. See
     **BLOCKS flight release.**
 
 - [ ] **WA-R17 — Split-collar pinch clamp (WA-R3) — PART MADE 2026-11-28 (S6); placement open.**
+    - [x] **2026-12-12: superseded by Brief M option M1 (owner): the clamp is now integral to the
+          hull socket bosses** (`merge_cargo_interior.py` `SPAR_CLAMP_*`, clock 90).
+          - Slit 2.2 mm, blind at |X| 79.0.
+          - 2 × #4-40 SHCS into brass heat-set inserts per side.
+          - Hull rebuilt (scratch) and probed on both sides: ears, slit and holes as designed.
+          - [x] **PUBLISHED 2026-12-12 (owner: rebuild from source).** Was: PUBLISH HELD (owner decision). The published cargo STL (`16f73d0`, 2026-11-01)
+            predates the script's 2026-11-01 fore-landing-gear yaw change (−22.4° → −65.0°,
+            `32c6138`). A rebuild from source also changes the gear-bay region by +9.6 / −7.0 cm³
+            per side, besides the clamp.
+          - [x] The Bay A hatch variant failed watertight on that rebuild; fixed 2026-12-12 in `_mesh`
+            (manifold decomposition and merge map), and the hatch hull now includes the gear box.
+    - [x] **2026-12-12: hull skin 0.080 in (2.032 mm), owner (was 2.0 mm).** All four sections were
+          rebuilt from source on Blender 4.2.23 LTS (download.blender.org; Ubuntu's 4.0 breaks the
+          scripts), through to publish.
+          - Fore gear yaw −65.0° (from the script; never published before).
+          - Interior lettering archived.
+          - Pipeline fixes: float64 welded manifold conversion, manifold merge maps, and no
+            `fix_normals` on capped shells (it flipped the middle cavity: 2.34e6 instead of 2.36e5 mm³).
+          - Published: head 10.37 in³ (169,857 mm³); middle 10.80 in³ (177,039 mm³); rear
+            13.63 in³ (223,320 mm³); cargo 19.67 in³ (322,294 mm³), with the M1 clamp probed on
+            both sides; head+cargo 37.01 in³ (606.5 cm³); middle+rear 24.06 in³ (394.3 cm³),
+            loft wall 0.083 in (2.12 mm).
+          - `verify_shells --published` ALL PASS; tarballs current.
+          - AUW hover_twin_2200 14.68 lbm (6,661 g), T/W 1.42; `auw_ledger --check` PASS.
+
+          - BOM: `PRINT-SPAR-COLLAR` retired (qty 0); `SCREW-440-SHCS-SPAR` and
+            `INSERT-440-BRASS-SPAR` added (4 each).
+          - The separate collar part below is kept for traceability.
+          - Brief M §8.5.
     - [x] `airframe/openscad/wings/spar_split_collar.scad` -> `airframe/stls/wings/spar_split_collar.stl`:
           - Ø1.19 in (30.2 mm) OD x 0.79 in (20 mm); 5 mm wall over a 20.2 mm slide-on bore.
           - 2.0 mm split. 1.06 mm stays open after closing on a 19.9 mm tube (asserted).
@@ -1665,6 +1694,16 @@ reported an 8.60 mm/side mortise foul against a correctly-sized mortise. See
     - [ ] Its station on the spar at the fuselage wall (against the root flange / Ø30.1 socket boss)
           in the fuselage-mid assembly, with a clash check. Screw torque and insert pull-out on the
           bench.
+          - **Clash check 2026-12-06 (port, hull frame, spar line Y 339.4 / Z 146.85).** No clear
+            station.
+            - The socket boss runs inboard from the wall (X about 86.2) to X 69.85.
+            - Against the flange face (X 79.1): 3,500-3,900 mm3 in the hull and boss.
+            - Against the boss face (collar X 49.85-69.85): 382 mm3 in internal hull structure,
+              314-536 mm3 in `tilt_actuator_bracket_port` at every clock angle, and 4-167 mm3 in
+              the 3.0 in gear legs depending on the lug's clock angle.
+            - OWNER DECISION: Brief M, `docs/SPAR_COLLAR_DECISION_BRIEF.md` (2026-12-07). It
+              recommends M1, an integral pinch-boss (slit the Ø30.1 socket boss, ears on the aft
+              side), gated on a coupon; M2 (short collar + aft web notch) is the fallback.
     Original:
     Ø30.1 socket boss now matches the ~Ø30 clamp envelope WA-R3 specifies, but
     the clamp itself has no SCAD, no STL and no BOM row. ≥ 5 mm wall over Ø20,
