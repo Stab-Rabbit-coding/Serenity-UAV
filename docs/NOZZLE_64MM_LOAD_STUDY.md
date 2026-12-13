@@ -243,6 +243,47 @@ Source of load: `tools/nozzle64_flap_loads.py` re-run on the F1 render (46.4 mm 
 - Not checked: fan blade-pass fatigue, creep under sustained closed cruise, follower-pin bearing (section 3, still governing and unverified).
 - Also found: this run reports the closed hold need at 16.9 N at the ear against the CM07's 8.9 N stall, because the tool still carries the pre-L1 drive ratio; recheck against the adopted L1 linkage (section 4) before quoting.
 
+## 8. Flap sizing with CFD loads, fatigue and wear (2026-12-13; supersedes the section 7 assumptions)
+
+**CFD.** Axisymmetric 5 deg wedge, simpleFoam k-omega SST, OpenFOAM v1912 (`tools/nozzle64_cfd/`: `mkcase.py`, `run.sh`, `post.py`, `beam.py`). Geometry: the F1 flap inner face measured by `nozzle64_flap_loads.flap_profile()`. Inlet mass flow set to the 1-D design case (constant thrust, V_NE, closed, q_e 16,168 Pa).
+- Coarse mesh (16,480 cells): **not grid-converged**. It showed lip suction and a hinge pressure below the 1-D value (an implied discharge coefficient above 1, which is unphysical). Rejected.
+- Refined mesh (65,920 cells, 6,000 iterations, steady from iteration 3,500): a smooth profile about 4.5 kPa (0.65 psi) above the 1-D model along the whole face; hinge 16.4 kPa (2.38 psi) against 12.0 kPa (1.74 psi). This is consistent with a contracting jet (discharge coefficient about 0.86).
+  - Per flap: resultant 2.59 lbf (11.5 N) against 1.69 lbf (7.53 N); hinge moment 1.67 lbf.in (189 N.mm) against 1.02 (115).
+  - Tip deflection is 1.74 times the 1-D value (distributed load, clamped at the hinge).
+- Limits: a third mesh is needed for a formal grid-convergence index; axisymmetric (the 8 flaps, seal steps and hinge lobes are smoothed); steady RANS; exit Mach about 0.47 treated as incompressible. The fixed mass flow is the const-thrust upper bound, so a real fan delivers less flow at this back-pressure.
+
+**Stiffness limit (from the repo, not assumed).** Tip deflection 0.0067 in (0.17 mm) or less: the exit-radius error that section 3 Finding 2 accepted as negligible.
+
+**Thickness by material** (`tools/nozzle64_flap_sizing.py --cfd-ratio 1.74`; plain plate, 8 flaps per nozzle, FoS 1.5):
+
+| Material | Printed flat (XY) | Any orientation | Mass, 8 flaps (XY) | Peak stress (XY) | f1 (XY) | HDT, 1.82 MPa |
+|---|---|---|---|---|---|---|
+| **PA12-CF (DuraForm PA CF)** | **0.115 in (2.91 mm)** | 0.163 in (4.13 mm) | **1.10 oz (31.2 g)** | 800 psi (5.5 MPa) | 549 Hz | 351 F (177 C) |
+| PA12-HST (DuraForm HST) | 0.124 in (3.16 mm) | 0.177 in (4.48 mm) | 1.29 oz (36.6 g) | 680 psi (4.7 MPa) | 506 Hz | 354 F (179 C) |
+| PEEK HP3 (UNVERIFIED data) | 0.135 in (3.44 mm) | 0.192 in (4.88 mm) | 1.54 oz (43.6 g) | 570 psi (3.9 MPa) | 464 Hz | 329 F (165 C) |
+| PA12-AF (ProX AF+) | 0.142 in (3.60 mm) | 0.201 in (5.11 mm) | 1.61 oz (45.5 g) | 520 psi (3.6 MPa) | 454 Hz | 345 F (174 C) |
+| PA12-GF (ProX GF) | 0.142 in (3.60 mm) | 0.201 in (5.10 mm) | 1.63 oz (46.1 g) | 520 psi (3.6 MPa) | 451 Hz | 264 F (129 C) |
+| PA12 (PA12 Black) | 0.192 in (4.87 mm) | 0.272 in (6.91 mm) | 1.66 oz (47.0 g) | 290 psi (2.0 MPa) | 447 Hz | 183 F (84 C) |
+| PA11 (PA11 Black) | 0.192 in (4.87 mm) | 0.272 in (6.91 mm) | 1.71 oz (48.4 g) | 290 psi (2.0 MPa) | 441 Hz | 136 F (58 C) |
+
+Sources: REF-MAT-015/016/017, 3DS-30101D via `docs/SLS_MATERIAL_SELECTION_3DSYSTEMS.md`; PEEK HP3 from search summaries only (`reports/SLS flap material data.md`). Z factors 0.35 / 0.44 (CF proxy) applied to every material for "any orientation".
+- **PA12-CF printed flat stays the lightest and stiffest.** Today's 0.098 in (2.5 mm) flap is 15 % short of the stiffness limit under the CFD load; 0.115 in (2.91 mm) adds about 0.15 oz (4.4 g) per nozzle.
+- PEEK buys nothing here: lower stiffness per weight than PA12-CF, and no verified data.
+- PA11 and PA12 are excluded by stiffness and by HDT (58 C / 84 C under load).
+
+**Fatigue.**
+- Strength: peak 800 psi (5.5 MPa) against content-checked PA12 data: 4,020 psi (27.7 MPa) peak at 1e6 cycles smooth, 2,770 psi (19.1 MPa) V-notched (MJF PA12, R about 0.05, 5 Hz; Avanzini, Battini, Pandini, Int. J. Fatigue, Univ. Brescia IRIS 11379/556537), and at least 2,610 psi (18 MPa) amplitude at 1e6 cycles for SLS PA12 at R = -1 (cited there). Margin is about 3.5x on the notched value. **No CF-PA12 S-N data exist in any source reached**, so the carbon grade needs a coupon.
+- Blade pass: 12 blades at up to about 55,000 rpm (KV 2300 x 24 V, ESTIMATE) gives about 11 kHz, 20x the flap's first mode, so the response is attenuated by about 1/400. Not governing.
+- **1/rev resonance:** f1 549 Hz is crossed by the shaft rate at about 33,000 rpm (roughly 35 % thrust), below hover. Do not set ground idle within about +/-15 % of that speed. A tap test of a printed flap confirms f1.
+- Throttle cycles (R about 0) at 5.5 MPa: well inside the data above.
+
+**Hinge and cam-pin wear.**
+- Design cam-pin force: (189 - 15.5 spring) N.mm / 7.84 mm lever = about 5.0 lbf (22 N) on the 0.079 in (2.0 mm) steel pin in the 0.094 in (2.4 mm) printed slot; about 2.7 lbf (12 N) at the hinge pin (0.12 in (3 mm), 0.47 in (12 mm) of knuckle, about 45 psi (0.3 MPa)).
+- Wear rate (content-checked, Nar, Majewski, Lewis, Wear 522 (2023) 204873): neat SLS PA12 against a stainless ball, dry, 0.35 m/s: 4.78e-4 mm3/N.m (10 N) and 3.20e-4 (30 N); friction 0.305 / 0.261. Graphite or MoS2 fill cut wear 42-78 %. CF-PA12: 15-40 % better than neat PA12 (Gadelmoula and Aldahash, Polymers 2023, 15(15):3187; relative only).
+- Estimate, using the neat-PA12 bound: 1.6e-4 mm3 per stroke spread over about 0.094 in2 (61 mm2) of slot face; **about 0.010 in (0.26 mm) of wear in 100,000 strokes (stroke count ASSUMED)**. That exceeds the 0.008 in (0.2 mm) per-side slot clearance. Recommended: a steel or bronze slot insert in the unison ring, or an MoS2-filled ring, plus a stroke-count requirement from the flight software. Hinge wear is not governing.
+
+**Also found.** The CFD moment is 1.65 times the 1-D value, which raises the servo closed-hold requirement in Finding 1 by the same factor. `tools/nozzle64_flap_loads.py` still carries F0 constants (R_HINGE 34.5, FLAP_L 36, PIN_O 38.0) and reports the F1 closed exit at 69.5 % of bore against the 75 % target; re-check both before the next drive sizing.
+
 ## Changelog
 
 - 2026-11-21 — first issue (Claude Opus 5.5). Closed at 16.96°: flow exit 67.7 %, open 97.1 %;
