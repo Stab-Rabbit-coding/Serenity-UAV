@@ -114,7 +114,7 @@ blender --background --python airframe/blender-scripts/serenity_render_views.py 
 6. **Bond the wing-root flanges, and keep the spar passage clear, before the foam pour.** The flange carries the root moment through a bond to the inner sidewall, and foam seals it in. The spar is **not** bonded into the hull. It bonds into the wing, and the wing + spar assembly clamps into the fuselage so the joint stays releasable (`docs/WING_ATTACH_INTERFACE.md` §3.3–3.4). Foam in the spar passage makes the wing unremovable.
 7. **FAA registration on airframe before first untethered flight.** Replace placeholder with your issued number.
 8. **TPM 2.0 provisioning is non-reversible.** Provision all 8 nodes before first flight.
-9. **Prove the nozzle fail-safe before closing the nacelle covers.** With the nozzle servo unpowered, the torsion spring shall drive the unison ring to the hard 105 % stop from any position.
+9. **Prove the nozzle fail-safe before closing the nacelle covers.** With the nozzle servo unpowered, the spring cord shall drive the unison ring to the hard 105 % stop from any position.
 
 ---
 
@@ -380,8 +380,8 @@ shingled nozzle fitted, nozzle servo installed and its spring fail-safe proven.
 | Tandem EDF stages | 4 | 2 per nacelle. The BOM row is still 50 mm (`EDF-50-6S`); the 64 mm unit enters after the NAC-64 gates |
 | ESC | 4 | 1 per EDF, in the hinged nacelle ESC bays behind the four covers. ESC rating is held pending the NAC-64 power gate |
 | 6704ZZ bearing | 4 | 2 per trunnion |
-| Nozzle servo, sub-micro | 2 | 1 per nacelle, inside the pod forward of the unison ring (`docs/plans/2026-09-28-001-feat-nacelle-nozzle-servo-drive-plan.md`) |
-| Nozzle return torsion spring | 2 | Drives the ring to the 105 % stop whenever the servo stops pulling |
+| Nozzle servo, KST CM07 (`SERVO-KST-CM07`) | 2 | 1 per nacelle, in the dorsal-spine pocket forward of the unison ring, with its F1-B horn, link, bellcrank and push rod (section 2C) |
+| Nozzle opening spring cord (Dyneema) | 2 | Drives the ring to the 105 % stop whenever the servo stops pushing |
 | Structural epoxy (slow cure) | — | EDF casing bonding |
 | Wire sleeve 8 mm | ~500 mm | Bundle ESC + motor leads |
 
@@ -528,19 +528,28 @@ pin still never reaches the nylon.
 4. **Dry test by hand:** rotate the ring through its full stroke. The exit shall open smoothly from
    75 % to 105 % of bore with no flap binding.
 
-### 2C — Nozzle Servo Drive (owner decision 2026-09-28) — DRAFT, not bench-verified
+### 2C — Nozzle Servo Drive (F1-B bellcrank, owner decisions 2026-09-28 and 2026-11-22) — DRAFT, not bench-verified
 
-The nozzle is **not** geared to the tilt pivot; that passive drive is retired. One sub-micro servo
-per nacelle pulls the unison ring toward 75 % through a pull-only slotted link. A torsion spring
-returns the ring to a hard 105 % stop. The gateway that reads the AK7455 schedules the servo on
-measured tilt angle (`docs/NOZZLE_DRIVE_TRADE.md`).
+The nozzle is **not** geared to the tilt pivot; that passive drive is retired. One KST CM07 servo
+per nacelle sits in the dorsal-spine pocket forward of the nozzle housing and **pushes** the unison
+ring toward 75 % through the F1-B chain: a 0.28 in (7.1 mm) horn, a 0.71 in (18.0 mm) link, a
+bellcrank on a radial pivot pin, and a 0.52 in (13.2 mm) push rod whose ball sits in the ring
+ear's **open cup** (`tools/nozzle64_f1_drive.py`, `nozzle_servo_f1b_params.scad`). The open cup can
+only be pushed; nothing holds the ball in it, so a dead or seized servo cannot hold the nozzle
+closed. A Dyneema spring cord in the ring's rim groove returns the ring to the 105 % stop
+(plan 2026-09-28-001 KTD3). The gateway that reads the AK7455 schedules the servo on measured tilt
+angle (`docs/NOZZLE_DRIVE_TRADE.md`). The pull-only slotted link and torsion spring of earlier
+drafts are retired: a seized pull link can block the ring from opening.
 
-1. Mount the servo in the pod annulus forward of the unison ring.
-2. Fit the slotted pull link. The slot shall be at least as long as the full ring stroke.
-3. Fit the torsion spring and the hard 105 % stop.
-4. **Fail-safe check:** with the servo unpowered, move the ring to 75 % by hand and release it.
-   The spring shall return the ring to the 105 % stop every time.
-5. Route the servo lead to the nacelle harness port.
+1. **Seat the servo** in the dorsal-spine pocket with its lugs on the pocket's inserts.
+2. **Fit the drive chain:** horn at its closed index, link, bellcrank on its radial pin, push rod.
+   Every joint shall move freely through the full servo sweep.
+3. **Set the rod ball in the ring ear's open cup.** The rod pushes the ring toward 75 % only.
+4. **Fit the spring cord** in the rim groove, knotted at the ear and looped round the housing's
+   anchor rib. Turn the ring by hand to each end and confirm the ear meets both housing stop lugs.
+5. **Fail-safe check:** with the servo unpowered, move the ring to 75 % by hand and release it.
+   The cord shall lift the ball out of the cup and return the ring to the 105 % stop every time.
+6. Route the servo lead to the nacelle harness port, then fit the spine cover.
 
 > **CAUTION:** Never test the nozzle schedule with the EDFs spinning until the gateway's fault
 > logic (105 % command, then load-switch trip) has been verified on the bench.

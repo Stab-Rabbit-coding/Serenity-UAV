@@ -574,17 +574,18 @@ CARDS = [
             ("2", "bronze cam-slot wear plate", "HW-NOZ64-WEARPLATE"),
             ("6 + 4", "#0-80 SHCS + 1/16 in dowels", "SCREW-080-SHCS-WP / DOWEL-062-SS-WP"),
             ("8+8", "master + seal flaps, 0.115 in, printed flat", "PRINT-NOZ64-FLAP*"),
-            ("2", "nozzle servo + return spring + 105 % stop", "SERVO-KST-CM07"),
+            ("2", "CM07 servo, bellcrank, push rod, spring cord", "SERVO-KST-CM07"),
         ],
         steps=[
             "Screw the bronze wear plate to the ring; pins bear on bronze only (guide 2B-1).",
             "Press the throat onto the pod exit; fit the unison ring over the throat housing.",
             "Hang 8 flaps alternating master and seal; each seal laps 0.2 mm outboard.",
-            "Mount the servo forward of the ring; fit the pull-only slotted link (slot >= full "
-            "stroke).",
-            "Fit the torsion spring and the hard 105 % stop.",
-            "Fail-safe: servo unpowered, push the ring to 75 % and release; it returns to 105 % "
-            "every time.",
+            "Seat the KST CM07 in the dorsal-spine pocket; fit horn, link, bellcrank on its "
+            "radial pin, and push rod.",
+            "Set the rod ball in the ring ear's OPEN cup (push-only, toward 75 %); fit the "
+            "spring cord; check both stop lugs.",
+            "Fail-safe: servo unpowered, push the ring to 75 % and release; the cord returns it "
+            "to the 105 % stop every time.",
         ],
         warn=[
             (
@@ -598,7 +599,7 @@ CARDS = [
                 "Life 100,000 strokes (OWNER SPEC).",
             ),
         ],
-        source="Brief N (N1); NOZZLE_64MM_LOAD_STUDY s8; REVN_BUILD_GUIDE_24IN.md 2B-1 to 2C",
+        source="Brief N (N1); F1-B drive (nozzle64_f1_drive.py); REVN_BUILD_GUIDE 2B-1 to 2C",
     ),
     dict(
         slug="power_routing",

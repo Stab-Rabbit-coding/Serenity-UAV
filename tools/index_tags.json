@@ -11693,6 +11693,20 @@
       ],
       "archived": false
     },
+    "docs/figures/nozzle64_flap_loads_f1.json": {
+      "description": "JSON data (12 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/nozzle64_flap_loads_f1.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/nozzle64_flap_sizing_cfd.json": {
       "description": "JSON data (3 top-level keys)",
       "tags": [
@@ -18735,6 +18749,8 @@
       "docs/figures/nozzle64_f1_drive.png",
       "docs/figures/nozzle64_flap_loads.json",
       "docs/figures/nozzle64_flap_loads.png",
+      "docs/figures/nozzle64_flap_loads_f1.json",
+      "docs/figures/nozzle64_flap_loads_f1.png",
       "docs/figures/nozzle64_flap_sizing_cfd.json",
       "docs/figures/nozzle64_linkage_ma.png",
       "docs/figures/od3_esc_current.png",
