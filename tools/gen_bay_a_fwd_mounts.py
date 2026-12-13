@@ -72,6 +72,7 @@ sys.path.insert(0, HERE)
 import head_layout_fit as h  # noqa: E402  single source of stations
 import cargo_layout_fit as clf  # noqa: E402  pouch size
 from cargo_layout_fit import box, cyl, to_man  # noqa: E402
+from fasteners_sae import fs as _fs  # noqa: E402
 
 REPO = h.REPO
 OUT_DIR = os.path.join(REPO, "airframe", "stls", "fuselage", "head")
@@ -104,16 +105,44 @@ GATE_H, GATE_T = 3.0, 2.0
 STRAP_W, SLOT_W = 16.0, 2.0  # 16 mm cam strap; 2 mm slots, 2 mm bridge between
 STRAP_X0, STRAP_X1 = 22.0, 28.0
 STRAP_Y = (h.FC1F_Y0 + 8.0, h.FC1F_Y0 + 34.0)  # strap slot starts (16 mm slots)
-M25_CLEAR, M25_INSERT, BOSS_D = 2.9, 3.6, 7.0  # insert bore: verify against the insert datasheet
+# SAE fit 2026-12-12 (owner): #2-56 replaces M2.5 (clearance 0.096 in, insert bore
+# 0.126 in, ASSUMED: verify
+# against the insert datasheet).  Names kept for the callers.
+M25_CLEAR, M25_INSERT, BOSS_D = _fs("2-56").clear, _fs("2-56").insert, 7.0
 
 
 def _mesh(m, min_body_mm3=1.0):
+    """Manifold -> trimesh that stays a closed solid after an STL round trip.
+
+    An STL reload welds vertices by position, which can pinch sub-0.1 mm boolean features
+    into non-manifold edges; collapse them with manifold3d's simplify() until it survives.
+    """
+    for tol in (0.0, 0.02, 0.05, 0.1):
+        tm = _mesh_once(m.simplify(tol) if tol else m, min_body_mm3)
+        rt = trimesh.Trimesh(tm.vertices.astype(np.float32), tm.faces, process=True)
+        if tm.is_watertight and rt.is_watertight:
+            return tm
+    return tm
+
+
+def _mesh_once(m, min_body_mm3=1.0):
     """Manifold -> trimesh, welded, with boolean slivers (< min_body_mm3) dropped."""
-    mm = m.to_mesh()
-    tm = trimesh.Trimesh(np.asarray(mm.vert_properties)[:, :3], np.asarray(mm.tri_verts))
-    tm.merge_vertices()
-    bodies = [b for b in tm.split(only_watertight=False) if abs(b.volume) >= min_body_mm3]
-    return trimesh.util.concatenate(bodies) if len(bodies) > 1 else bodies[0]
+    # Slivers are dropped by manifold3d's own decomposition and the result is welded with its
+    # merge map, not a positional merge_vertices(), which can fuse a sliver onto the body and
+    # break watertightness (0.080 in hull rebuild, 2026-12-12).
+    from manifold3d import Manifold as _M
+    keep = [c for c in m.decompose() if c.volume() >= min_body_mm3]
+    m = _M.compose(keep) if len(keep) > 1 else keep[0]
+    mm = m.to_mesh64()
+    faces = np.asarray(mm.tri_verts, dtype=np.int64)
+    frm = np.asarray(mm.merge_from_vert, dtype=np.int64)
+    if len(frm):
+        remap = np.arange(len(mm.vert_properties))
+        remap[frm] = np.asarray(mm.merge_to_vert, dtype=np.int64)
+        faces = remap[faces]
+    tm = trimesh.Trimesh(np.asarray(mm.vert_properties)[:, :3], faces, process=False)
+    tm.remove_unreferenced_vertices()
+    return tm
 
 
 def inner_half_width(hull, y, z):

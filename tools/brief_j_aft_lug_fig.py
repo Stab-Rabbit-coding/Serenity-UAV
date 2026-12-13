@@ -4,14 +4,16 @@
 Six-check sheet for docs/THEME_N_DECISION_BRIEFS.md Brief J (owner request 2026-11-29).  Every
 input below is a measured or computed value with its source; nothing is typed from memory.
 
-Options (re-issue 2026-11-29 after adversarial review cycle 1)
+Options (re-issued 2026-12-05 under Brief K K1, CLR 0.6, with the distance web gate)
   J1a  Re-solved F1-B with floor pedestals under both lugs (tools/nozzle64_f1b_search.py
-       --lug-z-min 117.4 --keepout-extra 2.5 --seed 2); the owner's 10 mm buffer holds (11.4 mm).
+       --lug-z-min 117.4 --keepout-extra 2.5 --seed 2, the 2026-11-29 search); forward land
+       3.4 mm under K1.
   J2   Keep the committed F1-B (b55ce29c); pedestal under the forward lug only; a pad on the inside
        of the servo cover holds the aft end down.
 
 Sources
-  Drive figures: tools/nozzle64_f1_drive.py solve()/checks()/forces() on each design (2026-11-29).
+  Drive figures: docs/figures/brief_j/drive_<option>.json, written by tools/nozzle64_f1_drive.py
+    --json (J1a: --design design_J1a.json; J2: committed DESIGN, --pedestals 1,0), read below.
   Walls and pedestal volume: docs/figures/brief_j/measure_<option>.json, written by
     tools/brief_j_measure.py on the F1 pod render (read below, not typed).
   CM07: stall 1.80 kgf.cm at 6.0 V, holes on 24.5 mm, mass 7 g +/-10 % (KST sheet 2026-05,
@@ -52,15 +54,21 @@ MEAS = {o: json.loads((REPO / f"docs/figures/brief_j/measure_{o}.json").read_tex
 # ── computed inputs (see the docstring) ─────────────────────────────────────────────────────────
 T_STALL = 1.80 * 0.0980665          # N.m, 6.0 V
 HOLE_S = 24.5e-3                    # m, lug hole spacing
-F_LINK = {"J1a": 9.74, "J2": 10.10}           # N, peak link force at the horn (forces())
-DC = {"J1a": 26.1, "J2": 25.9}                # deg from dead centre, worst joint
-SWEEP = {"J1a": 108.9, "J2": 109.1}           # deg servo sweep (gate 115)
-CONT_CLOSED = {"J1a": 1.30, "J2": 1.30}       # continuous margin at closed (gate 1)
-STALL = {"J1a": 1.81, "J2": 1.78}             # 6 V stall margin, worst (gate 1)
+DRV = {o: json.loads((REPO / f"docs/figures/brief_j/drive_{o}.json").read_text()) for o in OPTS}
+F_LINK = {o: DRV[o]["forces_peak"]["F_link"] for o in OPTS}          # N, peak link force at horn
+DC = {o: min(DRV[o]["dead_centre_margin_deg"].values()) for o in OPTS}  # deg, worst joint
+SWEEP = {o: DRV[o]["servo_sweep_deg"] for o in OPTS}                 # deg servo sweep (gate 115)
+CONT_CLOSED = {o: DRV[o]["cont_margin_closed"] for o in OPTS}        # continuous at closed (gate 1)
+STALL = {o: DRV[o]["stall6_margin_min"] for o in OPTS}               # 6 V stall, worst (gate 1)
 WALL_BAY = {o: MEAS[o]["wall_to_esc_bay_mm"] for o in OPTS}
 PED_G = {o: MEAS[o]["pedestal_g"] for o in OPTS}
 PAD_G = {"J1a": 0.0, "J2": 0.10}              # g, ESTIMATE (cover pad)
-BUFFER = {"J1a": 11.4, "J2": 13.4}            # mm, cover opening (lug - 0.6) to ESC A logic board
+# Brief K K1 (2026-11-30): forward land = servo opening edge (forward lug - NSV_CLR 0.6) to ESC A's
+# logic-bay cover rebate edge, Z 113.4; forward lug = shaft Z - (L - stub) + L / 2 - lugs / 2.
+LUG_FWD = {o: DRV[o]["design"]["servo_shaft_z_mm"] - (20.5 - 4.99) + 20.5 / 2 - 28.5 / 2
+           for o in OPTS}
+LAND = {o: LUG_FWD[o] - 0.6 - 113.4 for o in OPTS}
+WEB_K1 = 2.0 + 2 * 0.3                        # mm, Brief K K1 web (land + 2 x SLS tolerance)
 RING_ERR = {"J1a": 0.0, "J2": 1.29}           # deg of ring at open if the body shifts wall to wall
 ESC_A = {"power": 1440 - 1198, "logic": 1035 - 1282}   # mm2 per face
 
@@ -128,8 +136,8 @@ def main(argv=None) -> int:
          fmt="{:.1f}")
 
     # 3 Structural: wall from the servo pocket to ESC A's bay cut
-    bars(ax[0, 2], WALL_BAY, 2.0, "mm", "3 Structural -- measured wall, servo pocket to\n"
-         "ESC A bay cut (AGENTS.md sec. 7: 2.0 mm)")
+    bars(ax[0, 2], WALL_BAY, WEB_K1, "mm", "3 Structural -- measured web, servo cuts to\n"
+         "ESC A bay cut (Brief K K1: 2.0 land + 2 x 0.3 = 2.6 mm)")
     ax[0, 2].text(0.02, -0.85, "Both: dia 1.6 pilots for a thread-forming M2 (a dia 3.2\n"
                   "heat-set insert breaks 0.2 mm into the case pocket)", fontsize=8,
                   transform=ax[0, 2].get_yaxis_transform())
@@ -149,9 +157,10 @@ def main(argv=None) -> int:
     e = ax[1, 2]
     esc = {o: ESC_A["power"] + ESC_A["logic"] for o in OPTS}
     bars(e, esc, 0.0, "mm2", "6 Canonical shape / ESC fit -- OML unchanged in all;\n"
-         "ESC A area margin per face (70 A, bus wire), buffer", fmt="{:+.0f}")
+         "ESC A area margin per face (70 A, bus wire); forward land (K1 >= 2.6)",
+         fmt="{:+.0f}")
     for i, o in enumerate(OPTS):
-        e.text(e.get_xlim()[0], i - 0.3, f"  buffer {BUFFER[o]:.0f} mm", fontsize=8)
+        e.text(e.get_xlim()[0], i - 0.3, f"  forward land {LAND[o]:.1f} mm", fontsize=8)
 
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     a.out.parent.mkdir(parents=True, exist_ok=True)
@@ -159,7 +168,7 @@ def main(argv=None) -> int:
     print(f"wrote {a.out}")
     for o in OPTS:
         print(o, f"screw {screw_force(o):.1f} N, esc {esc[o]:+.0f} mm2, mass {wb[o]:.2f} g, "
-              f"wall {WALL_BAY[o]:.2f} mm, ring {RING_ERR[o]:.2f} deg")
+              f"wall {WALL_BAY[o]:.2f} mm, land {LAND[o]:.1f} mm, ring {RING_ERR[o]:.2f} deg")
     return 0
 
 

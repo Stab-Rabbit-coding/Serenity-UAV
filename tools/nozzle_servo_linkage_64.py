@@ -65,7 +65,7 @@ def _scale_param(name):
 # x1.06 enlargement moves the ring aft; the whole drive moves RIGIDLY with it
 # (DZ), so every lever length and angle is unchanged.
 Z_NOZ0 = 187.86
-Z_NOZ = _scale_param("P64_Z_NOZ")
+Z_NOZ = _scale_param("P64_Z_NOZ_F0")  # L1 drive is F0-only (P2-2, 2026-12-06)
 DZ = Z_NOZ - Z_NOZ0
 B_R, B_Z = 39.0, Z_NOZ + 4.0
 PSI_CLOSED, PSI_OPEN = 292.5, 268.75

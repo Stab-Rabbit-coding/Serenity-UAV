@@ -102,14 +102,14 @@ Z_END = 163.0     # aft end - clear of the nozzle ring pocket at 166.25
 
 #: Wall schedule (owner-directed forward bias).  Skin thickness in mm vs the
 #: nacelle-local Z station.
-WALL_FWD = 2.5    # 4 perimeters at a 0.6 mm nozzle - the repo minimum wall
-WALL_AFT = 8.0
+WALL_FWD = 0.100 * 25.4   # 0.100 in (2.54 mm); inch skin, owner 2026-12-12 (was 2.5 mm)
+WALL_AFT = 0.315 * 25.4   # 0.315 in (8.00 mm); inch value, owner 2026-12-12 (was 8.0 mm)
 RAMP_Z0 = 100.0
 RAMP_Z1 = 140.0
 
 #: Inner bound of the cavity: the duct wall.  Mirrors the pod's own bore
 #: schedule plus one minimum wall.
-DUCT_WALL = 2.5
+DUCT_WALL = 0.100 * 25.4  # 0.100 in (2.54 mm); inch value, owner 2026-12-12 (was 2.5 mm)
 RHO_PRINT = 1.05e-3
 
 
@@ -232,8 +232,8 @@ def emit(zs, az, grids, skins) -> str:
         "//",
         "// The internal cavity surface of the nacelle pod, measured off the canonical",
         "// shell by ray-casting and offset inward by a FORWARD-BIASED wall schedule:",
-        (f"//     wall = {WALL_FWD} mm for Z <= {RAMP_Z0:.0f}, ramping to "
-         f"{WALL_AFT} mm by Z {RAMP_Z1:.0f}"),
+        (f"//     wall = {WALL_FWD / 25.4:.3f} in ({WALL_FWD:.2f} mm) for Z <= {RAMP_Z0:.0f}, "
+         f"ramping to {WALL_AFT / 25.4:.3f} in ({WALL_AFT:.2f} mm) by Z {RAMP_Z1:.0f}"),
         "// Removing more from the forward end moves the rotating-assembly CG AFT, which",
         "// is where the tilt pivot sits, which shortens the pivot-to-nozzle arm and",
         "// lifts the nozzle in hover.  See the tool's header for the measured trade.",

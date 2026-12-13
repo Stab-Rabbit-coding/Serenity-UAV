@@ -514,9 +514,11 @@ def make_gps_retention_ring():
     RING_T = 2.5  # ring thickness
 
     BC_R = 22.0  # bolt circle radius (GPS_M2_BC_R from shell SCAD)
-    M2_R = 2.4 / 2  # M2 clearance hole radius (GPS_M2_D from shell SCAD)
-    CSK_R = 4.5 / 2  # DIN 7991 M2 flathead countersink radius (90 deg)
-    CSK_D = 1.2  # countersink depth
+    M2_R = 2.44 / 2  # #2-56 free clearance radius, 0.096 in (SAE fit 2026-12-12; was M2 2.4)
+    # #2-56 82-deg flat head, 0.172 in head + clearance
+    # (ASSUMED; SAE fit 2026-12-12; was M2 DIN 7991 4.5)
+    CSK_R = 4.6 / 2
+    CSK_D = 1.3  # 0.051 in head height (ASSUMED; was 1.2)
 
     # Annular ring body
     outer_disk = cyl(RING_OD / 2, RING_T)
