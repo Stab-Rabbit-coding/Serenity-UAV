@@ -123,6 +123,7 @@ Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 License: CC BY 4.0 — creativecommons.org/licenses/by/4.0
 """
 
+import math
 import os
 import struct
 import sys
@@ -208,7 +209,7 @@ MARKER = hd.FRAME_MARKER  # single source (aircraft datum R2, 2026-10-19)
 # (single source, 2026-10-19): 180 deg about +Z, (x,y,z) -> (-x,-y,z) + T.
 BAKE_T = np.array(hd.bake_translation("Cargo_Shell"))
 
-WALL_MM = 2.0  # 2 mm foam-fill wall (Blender hollowing pitch / SCAD)
+WALL_MM = 0.080 * 25.4  # 0.080 in (2.032 mm) skin, owner 2026-12-12 (was 2.0); informational only
 
 # A boundary loop flatter than this (width away from its best-fit line) is a
 # zero-area boolean-seam slit, not a hole -- see close_zero_area_slits().
@@ -843,7 +844,10 @@ BAY_STANDOFF = {"fore": 12.6, "aft": 5.4}   # skin standoff, post-recess
 
 LG_SEAT_D = 8.0             # mm, collar depth inboard of the flange (bolt bite)
 LG_FIT_CLR = 0.4            # mm, assembly clearance on the rebate and aperture
-LG_M3_D = 3.4               # M3 clearance through-bore
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
+from fasteners_sae import fs as _fs  # noqa: E402  (single-source SAE table)
+LG_M3_D = _fs("4-40").clear  # #4-40 free clearance, 0.1285 in (SAE fit 2026-12-12; was M3 3.4)
 
 # Measured sponson panel (tools/landing_gear_opening_fit.py).  Retained ONLY to
 # locate/report the opening -- it no longer orients anything.
@@ -1008,11 +1012,11 @@ T5_HANGER = 10.0          # cradle hanger boss section
 # tools/assembly_integrity_check.py.
 CARGO_CRADLE = False
 T5_PEDESTAL = 10.0        # winch pedestal boss section (Phase 7 reserve)
-T5_M3_D = 4.1             # heat-set pilot (RX-M3x5.7) -- same as BOSS_BORE_D
-T5_M25_D = 3.5            # heat-set pilot (RX-M2.5) for the Observer tray bosses
+T5_M3_D = _fs("4-40").insert  # #4-40 heat-set insert bore, 0.159 in (SAE fit 2026-12-12; was M3 4.1) ASSUMED
+T5_M25_D = _fs("2-56").insert  # #2-56 heat-set insert bore, 0.126 in, Observer tray bosses (SAE fit 2026-12-12; was M2.5 3.5) ASSUMED
 T5_GPS_STATIONS = ((34.85, 397.70), (-35.15, 397.70))  # R1 ((-135, 92), (-205, 92))   # (X, Y) dorsal, port / stbd
 T5_GPS_CUP_OD, T5_GPS_RECESS_D, T5_GPS_RECESS_H = 40.0, 36.0, 6.0
-T5_GPS_SMA_D, T5_GPS_RING_PCD, T5_GPS_M2_D = 6.5, 44.0, 1.6
+T5_GPS_SMA_D, T5_GPS_RING_PCD, T5_GPS_M2_D = 6.5, 44.0, _fs("2-56").tap  # #2-56 self-tap pilot (was M2 1.6)
 T5_WINCH_PEDESTAL_X = (clf.HOIST_XS[0] - clf.DRUM_L / 2 - 5.0,
                        clf.HOIST_XS[1] + clf.DRUM_L / 2 + 5.0)
 
@@ -1769,6 +1773,116 @@ def bake(mesh):
     return symmetrize_port(baked) if SYMMETRIC_FROM_PORT else baked
 
 
+# ---------------------------------------------------------------------------
+# WA-R3 / WA-R17: INTEGRAL SPAR CLAMP in each socket boss (Brief M option M1, owner 2026-12-07;
+# docs/SPAR_COLLAR_DECISION_BRIEF.md SS6 and SS8).  The spar ends at the boss face (X +/-69.85), so
+# the boss is the only place the fuselage can grip it.  Duct requirements (Theme C, SS8.2):
+#   D1  the slit is BLIND: it runs from the bay-side face to X 79.0, short of the bonded root
+#       flange (keep-out from X 79.1) and the wall, so it opens only into the duct; the spar/bore
+#       joint at the wall is sealed on assembly (RTV, with the R25 spar-end cap).
+#   D2  captive screws: the upper-ear hole starts with a thread-forming lip (O2.6 x 1.5 mm), so a
+#       loosened screw stays in the ear and cannot fall into the tail-EDF intake.
+#   D3  ears on the downstream (aft, +Y) side -- SUPERSEDED 2026-12-12: the aft site is 56 % outside
+#       the OML envelope; the ears are on top (clock 90). Duct blockage: Brief M SS8.4.
+#   D4  SAE: 2 x #4-40 socket-head cap screws into #4-40 brass heat-set inserts (AGENTS.md).  Only
+#       8.8 mm of boss is free between the face and the flange keep-out, so the two screws stand
+#       side by side RADIALLY (r 18.6 / 24.6) at one station, X 74.4.
+#   D5  driver access: SUPERSEDED 2026-12-12 by the clock-90 re-site (SPAR_CLAMP_CLOCK_DEG below):
+#       screws fore-aft, heads forward, 33 / 24 mm of free driver path (measured).
+#   D6  the ear block (X 70.0-78.8, r <= 28.6) is clear of the tilt-controller board (X 52-60) and
+#       the worm wheel (X 42-47).
+# Positive gap: closure to grip the smallest tube = pi x (20.4 - 19.9) = 1.57 mm < 2.2 mm slit
+# (0.63 mm stays open, > the 0.5 mm WA-R3 margin).
+SPAR_CLAMP_SLIT_W = 2.2          # mm, as printed
+SPAR_CLAMP_SLIT_X = (69.40, 79.00)  # |X|: through the bay-side face, blind at 79.0 (D1)
+SPAR_CLAMP_EAR_X = (70.00, 78.80)   # |X|
+SPAR_CLAMP_EAR_R = (13.00, 28.60)   # radial (+Y from the spar axis), fused into the O30.1 boss
+SPAR_CLAMP_EAR_T = 8.0           # mm, each ear's thickness in Z beyond the slit half-width
+SPAR_CLAMP_SCREW_X = 74.40       # |X| of both screws
+SPAR_CLAMP_SCREW_R = (18.6, 24.6)
+# #4-40 brass heat-set insert, hole and length: ASSUMED (0.159 in / 4.0 mm hole, 0.135 in / 3.4 mm
+# long) -- VERIFY against the chosen vendor drawing before print.
+SPAR_CLAMP_INSERT_D, SPAR_CLAMP_INSERT_L = 4.0, 3.4
+SPAR_CLAMP_CLEAR_D = 3.3         # #4-40 free-fit clearance
+SPAR_CLAMP_CAPTIVE_D, SPAR_CLAMP_CAPTIVE_L = 2.6, 1.5   # D2 thread-forming lip at the ear top
+assert SPAR_CLAMP_SLIT_W - math.pi * (WING_SPAR_BORE_D - 19.9) > 0.5, "WA-R3 positive gap"
+assert SPAR_CLAMP_SCREW_R[1] - SPAR_CLAMP_SCREW_R[0] - SPAR_CLAMP_INSERT_D >= 2.0 - 1e-9, \
+    "insert-to-insert wall < 2.0 mm (AGENTS.md sec. 7)"
+assert SPAR_CLAMP_EAR_R[1] - SPAR_CLAMP_SCREW_R[1] - SPAR_CLAMP_INSERT_D / 2 >= 2.0 - 1e-9, \
+    "insert-to-edge wall < 2.0 mm"
+assert min(SPAR_CLAMP_SCREW_X - SPAR_CLAMP_EAR_X[0], SPAR_CLAMP_EAR_X[1] - SPAR_CLAMP_SCREW_X) \
+    - SPAR_CLAMP_INSERT_D / 2 >= 2.0 - 1e-9, "insert-to-ear-end wall < 2.0 mm"
+assert SPAR_CLAMP_EAR_T - SPAR_CLAMP_INSERT_L >= 2.0 - 1e-9, "insert bottom wall < 2.0 mm"
+
+
+# Clock angle of the slit and ears about the spar axis (0 = aft +Y, 90 = up +Z), re-sited 2026-12-12.
+# Clock 0 (the first build) put the ears 56 % outside the outer-skin envelope (an OML pocket aft of
+# the spar at dZ -6..+2 mm), so the envelope clip deleted them.  A scan of every 15 deg
+# (docs/SPAR_COLLAR_DECISION_BRIEF.md SS8.4) found clock 90 best: 100 % inside the envelope, 4.8 mm3 of
+# other hull material in the slit's reach, and a free driver path of 33 / 24 mm (inner / outer
+# screw) along the screw axis.  The screws then run fore-aft (heads forward, driven from forward);
+# D5's "vertical, heads up" is superseded by that measured path.
+SPAR_CLAMP_CLOCK_DEG = 90.0
+
+
+def _clamp_sides():
+    """(sign, label): port +X, stbd mirrored about X_CL = 0."""
+    return ((1.0, "port"), (-1.0, "stbd"))
+
+
+def _clamp_xform(mesh):
+    """Map a clamp-local mesh (x, r radial, t tangential; t > 0 = driver / head side) to the hull."""
+    th = math.radians(SPAR_CLAMP_CLOCK_DEG)
+    c, s = math.cos(th), math.sin(th)
+    mat = np.array([[1, 0, 0, 0],
+                    [0, c, -s, WING_SPAR_Y],
+                    [0, s, c, WING_SPAR_Z],
+                    [0, 0, 0, 1]], dtype=float)
+    mesh.apply_transform(mat)
+    return mesh
+
+
+def _local_box(x0, x1, r0, r1, t0, t1):
+    return _clamp_xform(box(x0, x1, r0, r1, t0, t1))
+
+
+def _local_t_cyl(x, r, t0, t1, rad):
+    """Cylinder along the clamp's tangential (screw) axis."""
+    cyl = trimesh.creation.cylinder(radius=rad, segment=[[x, r, t0], [x, r, t1]], sections=24)
+    return _clamp_xform(cyl)
+
+
+def spar_clamp_positives():
+    """The two ears per side, as one block split later by the slit (labels, solids)."""
+    out = []
+    h = SPAR_CLAMP_SLIT_W / 2.0 + SPAR_CLAMP_EAR_T
+    for sg, lab in _clamp_sides():
+        x0, x1 = sorted((sg * SPAR_CLAMP_EAR_X[0], sg * SPAR_CLAMP_EAR_X[1]))
+        out.append((f"{lab} spar clamp ears", _local_box(
+            x0, x1, SPAR_CLAMP_EAR_R[0], SPAR_CLAMP_EAR_R[1], -h, h)))
+    return out
+
+
+def spar_clamp_negatives():
+    """Slit, insert holes (far ear), captive clearance holes (driver-side ear) per side."""
+    out = []
+    hs = SPAR_CLAMP_SLIT_W / 2.0
+    top = hs + SPAR_CLAMP_EAR_T
+    for sg, lab in _clamp_sides():
+        x0, x1 = sorted((sg * SPAR_CLAMP_SLIT_X[0], sg * SPAR_CLAMP_SLIT_X[1]))
+        out.append((f"{lab} spar clamp slit", _local_box(
+            x0, x1, WING_SPAR_BORE_D / 2.0 - 1.0, SPAR_CLAMP_EAR_R[1] + 1.0, -hs, hs)))
+        xs = sg * SPAR_CLAMP_SCREW_X
+        for r in SPAR_CLAMP_SCREW_R:
+            out.append((f"{lab} clamp insert r{r}", _local_t_cyl(
+                xs, r, -hs - SPAR_CLAMP_INSERT_L, -hs + 0.1, SPAR_CLAMP_INSERT_D / 2.0)))
+            out.append((f"{lab} clamp clearance r{r}", _local_t_cyl(
+                xs, r, hs - 0.1, top - SPAR_CLAMP_CAPTIVE_L, SPAR_CLAMP_CLEAR_D / 2.0)))
+            out.append((f"{lab} clamp captive lip r{r}", _local_t_cyl(
+                xs, r, top - SPAR_CLAMP_CAPTIVE_L - 0.1, top + 0.1, SPAR_CLAMP_CAPTIVE_D / 2.0)))
+    return out
+
+
 def build_negatives(shell_tm, envelope_tm=None):
     """Return (cutters, notes)."""
     cutters, notes = [], []
@@ -1780,6 +1894,10 @@ def build_negatives(shell_tm, envelope_tm=None):
     duct = to_man(box(*DUCT_CUT))
     for col in t5_gw_door_bosses()[0]:
         duct = duct - to_man(col)
+    # WA-R3 integral spar clamp (2026-12-07): the ears stand in the duct cutter's reach, so their
+    # blocks are carved out of it as the gateway bosses are (their own slit / holes still cut).
+    for _, ear in spar_clamp_positives():
+        duct = duct - to_man(ear)
     cutters.append(from_man(duct))
     notes.append("interior-wall duct removal (minus the 4 T5f gateway-boss footprints)")
     cutters.append(box(*APERTURE))
@@ -1897,6 +2015,9 @@ def build_negatives(shell_tm, envelope_tm=None):
     cutters.extend(n)
     notes.append("T5 ramp fairing panel-line grooves (5)")
 
+    clamp_cuts = spar_clamp_negatives()
+    cutters.extend(m for _, m in clamp_cuts)
+    notes.append("WA-R3 integral spar clamp: blind slit + 2 x #4-40 insert / captive holes per side")
     return cutters, notes
 
 
@@ -1972,6 +2093,8 @@ def build_positives(shell_tm, envelope_tm=None):
     # void, which the outer-skin envelope excludes, so envelope-clipping would
     # delete it.  main() unions it unclipped (build_unclipped_positives).
 
+    feats.extend(m for _, m in spar_clamp_positives())
+    notes.append(f"WA-R3 integral spar clamp ears (clock {SPAR_CLAMP_CLOCK_DEG:.0f}) on both socket bosses")
     return feats, notes
 
 

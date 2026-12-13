@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+RETIRED 2026-12-12 (owner): the interior-mark requirement is archived (airframe/fuselage-mid/WBS.md); this
+script is no longer part of the hull pipeline and is kept for reference only.
+
 engrave_plaques.py  —  engrave flat recessed name plaques into the interior
 walls of the avionics / power bays.
 
@@ -62,6 +65,20 @@ PLAQUES = {
     ],
 }
 
+
+
+def _weld(m):
+    """Weld a reloaded STL through manifold3d.  A float32 STL round trip can leave a few
+    edges shared by more than two faces, so trimesh calls the mesh "not a volume" although
+    manifold3d reads it as a valid solid (Blender 4.0 rebuild, 2026-12-12)."""
+    import manifold3d as m3
+    import numpy as np
+    if m.is_volume:
+        return m
+    q = m3.Mesh(m.vertices.astype(np.float32), m.faces.astype(np.uint32))
+    q.merge()
+    r = m3.Manifold(q).to_mesh()
+    return trimesh.Trimesh(np.asarray(r.vert_properties)[:, :3], np.asarray(r.tri_verts))
 
 def unit(v):
     v = np.asarray(v, float)
@@ -127,10 +144,10 @@ def engrave(shell, label, anchor, wall_dir, read_dir):
     # keep only the letter slab within the allowed depth band
     band = trimesh.creation.box(extents=(W, H, POCKET_D + LETTER_D + 2.0))
     band.apply_transform(Tl)
-    letters = trimesh.boolean.intersection([letters, band], engine=ENG)
+    letters = trimesh.boolean.intersection([letters, band], engine=ENG, check_volume=False)
 
-    shell = trimesh.boolean.difference([shell, pocket], engine=ENG)
-    shell = trimesh.boolean.difference([shell, letters], engine=ENG)
+    shell = trimesh.boolean.difference([shell, pocket], engine=ENG, check_volume=False)
+    shell = trimesh.boolean.difference([shell, letters], engine=ENG, check_volume=False)
     print(f"  {label}: S={S.round(1).tolist()} plaque {W:.0f}x{H:.0f} mm engraved")
     return shell
 
@@ -151,7 +168,7 @@ def main():
     for s in sel:
         part = name[s]
         path = os.path.join(OUT, part + ".stl")
-        shell = trimesh.load(path, process=True)
+        shell = _weld(trimesh.load(path, process=True))
         print(f"{part}:")
         for label, anchor, wd, rd in PLAQUES[part]:
             shell = engrave(shell, label, anchor, wd, rd)
