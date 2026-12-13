@@ -32,12 +32,25 @@ and the servos do as well")
   4. Through the spiral cam (pin radius linear in ring angle, SCAD PIN_R_REF_*, TAB_X/TAB_Z) by
      virtual work:  T_ring = M * |d phi / d theta|,  and at the ring ear (ball, r 39.0 mm):
      F_ear = T_ring / r_ear.  Frictionless mechanism: friction is a bench item (KTD3 U8).
-  5. Servo capability at the ear: tools/nozzle_servo_linkage_64.py force chain at its WORST
-     transmission point, 50.4 N per N.m of servo torque (CM07 linkage re-solve 2026-11-21).
+  5. Servo capability at the ear: the ADOPTED F1-B bellcrank drive's mechanical advantage along
+     the stroke, by virtual work (tools/nozzle64_f1_drive.py solve(DESIGN), N per N.m of servo
+     torque).  Until 2026-12-13 this step used the retired generator force chain (50.4 N per N.m,
+     worst cosine product), which understated the drive.  The hold check is made twice: on the
+     1-D gas load, and on the 1-D load times the CFD/1-D hinge-moment ratio (--cfd-ratio, default
+     1.65 from docs/NOZZLE_64MM_LOAD_STUDY.md section 8).
   6. Balanced-hinge study: moving the hinge aft by s_h along the flap turns M into
      sum( dp * 2 pi r * (s - s_h) * ds ); the centre of pressure is where it reaches zero.
 
-Usage:  /usr/bin/python3 tools/nozzle64_flap_loads.py [--json PATH] [--fig PATH]
+GEOMETRY SOURCE (2026-12-13)
+  Every iris constant (R_HINGE, HINGE_Z, FLAP_LENGTH, BORE_R, exit targets, cam band, ring stroke,
+  flap thickness, PHI_*, TAB_*) is read from nacelle_nozzle_iris_64mm.scad by an OpenSCAD echo, so
+  the tool follows the SCAD's P64_NOZ_LAYOUT (F1 since 2026-12-06).  The tool carried hand-copied
+  F0 constants (FLAP_L 36, PIN_O 38.0) until 2026-12-13 and rendered F1 flaps at F0 angles,
+  which read the closed exit as 69.5 % of the bore.  docs/figures/nozzle64_flap_loads.json is the
+  F0 record (tools/nozzle64_hinge_root_brief.py calibrates against it): do not overwrite it with
+  an F1 run; F1 output goes to nozzle64_flap_loads_f1.json / .png.
+
+Usage:  /usr/bin/python3 tools/nozzle64_flap_loads.py [--json PATH] [--fig PATH] [--cfd-ratio R]
 
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner direction.
 AI note: Analysis and tool by Claude (Claude Opus 5.5, Anthropic), 2026-11-21, per AGENTS.md
@@ -65,24 +78,68 @@ RHO = 1.225                    # kg/m3, ISA sea level
 LBF = 4.448222
 IN = 25.4
 G = 9.80665
-# Iris geometry (nacelle_nozzle_iris_64mm.scad, values in effect)
-R_HINGE, HINGE_Z, FLAP_L, BORE_R = 34.5, 15.0, 36.0, 32.0
-CLOSED_R, OPEN_R = 24.0, 33.6
-PIN_C, PIN_O, THETA_OPEN = 36.0, 38.0, 23.75
-R_EAR = 39.0                   # ring ear / ball cup radius (nozzle_servo_linkage_64.py B_R)
-SPRING_EAR_N = 2.0             # KTD3 fail-open spring at the ball (nozzle_servo_linkage_64.py)
+IRIS_SCAD = SCAD_DIR / "nacelle_nozzle_iris_64mm.scad"
+
+
+def scad_geometry() -> dict[str, Any]:
+    """Iris constants as the SCAD evaluates them (echo export: no geometry is rendered)."""
+    names = {"R_HINGE": "R_HINGE", "HINGE_Z": "HINGE_Z", "FLAP_L": "FLAP_LENGTH",
+             "BORE_R": "BORE_R", "CLOSED_R": "NOZZLE_CLOSED_R", "OPEN_R": "NOZZLE_OPEN_R",
+             "PIN_C": "PIN_R_REF_CLOSED", "PIN_O": "PIN_R_REF_OPEN",
+             "THETA_OPEN": "THETA_RING_REF_OPEN", "FLAP_T": "FLAP_THICKNESS",
+             "PHI_C": "PHI_CLOSED", "PHI_O": "PHI_OPEN", "TAB_X": "TAB_X", "TAB_Z": "TAB_Z"}
+    body = "include <nacelle_nozzle_iris_64mm.scad>\n" + "".join(
+        f'echo(NZG = ["{k}", {v}]);\n' for k, v in names.items()) + \
+        'echo(NZG = ["LAYOUT", P64_NOZ_LAYOUT]);\n'
+    with tempfile.TemporaryDirectory() as td:
+        scad = SCAD_DIR / f"_nzg_tmp_{Path(td).name}.scad"
+        out = Path(td) / "g.echo"
+        scad.write_text(body)
+        try:
+            subprocess.run(["openscad", "-o", str(out), str(scad)], check=True,
+                           capture_output=True)
+        finally:
+            scad.unlink(missing_ok=True)
+        g: dict[str, Any] = {}
+        for line in out.read_text().splitlines():
+            if "NZG = [" in line:
+                k, v = line.split("[", 1)[1].rsplit("]", 1)[0].split(",", 1)
+                v = v.strip()
+                g[k.strip().strip('"')] = v.strip('"') if v.startswith('"') else float(v)
+    missing = set(names) - set(g)
+    if missing:
+        raise SystemExit(f"iris SCAD echo is missing {sorted(missing)}")
+    return g
+
+
+GEOM = scad_geometry()
+R_HINGE, HINGE_Z, FLAP_L, BORE_R = GEOM["R_HINGE"], GEOM["HINGE_Z"], GEOM["FLAP_L"], GEOM["BORE_R"]
+CLOSED_R, OPEN_R = GEOM["CLOSED_R"], GEOM["OPEN_R"]
+PIN_C, PIN_O, THETA_OPEN = GEOM["PIN_C"], GEOM["PIN_O"], GEOM["THETA_OPEN"]
+FLAP_T = GEOM["FLAP_T"]        # master flap thickness (SCAD FLAP_THICKNESS = PHI_FLOW_T)
+LAYOUT = GEOM["LAYOUT"]
+R_EAR = 39.0                   # ring ear / ball cup radius (nozzle64_f1_drive.py BR)
+SPRING_EAR_N = 2.0             # KTD3 fail-open spring at the ball (nozzle64_f1_drive.py SPRING)
+FS = 1.5                       # factor on the hold requirement (load study section 4)
+CFD_RATIO = 1.65               # CFD / 1-D hinge moment, refined mesh (load study section 8)
 # Fan: QX QF2822-2300KV, 23.24 N (2,370 gf) per fan at full throttle, 24 V (REF-EDF-003);
 # two fans in series per nacelle.  Stock exit area ASSUMED equal to the 64 mm bore.
 T0 = 2 * 2370.0 * G / 1000.0
 A0 = math.pi * (BORE_R / 1000.0) ** 2
 V_NE = 87.0 * 0.514444         # m/s, current-specification/flight_limits.json v_ne_kt
-EAR_PER_NM = 8.9 / 0.1765      # N at the ear per N.m of servo torque (linkage tool, CM07, worst pt)
 KGFCM = 0.0980665
 # KST CM07 Technical Specification 2026-05 (continuous zone read off its 7.4 V chart)
 CM07: dict[str, Any] = {"stall_kgfcm": {6.0: 1.80, 7.4: 2.10, 8.4: 2.40}, "cont_kgfcm": 0.45}
 
 
-FLAP_T = 0.115 * 25.4          # master flap thickness, 0.115 in (SCAD FLAP_THICKNESS / PHI_FLOW_T)
+def f1b_advantage() -> tuple[np.ndarray, np.ndarray]:
+    """Adopted F1-B drive: ring angle (deg from closed) and N at the ear per N.m of servo torque."""
+    sys.path.insert(0, str(REPO / "tools"))
+    import nozzle64_f1_drive as f1d  # noqa: E402  (heavy imports; only when needed)
+    k = f1d.solve(f1d.DESIGN)
+    if abs(f1d.BR - R_EAR) > 1e-9:
+        raise SystemExit(f"F1-B ear radius {f1d.BR} != {R_EAR}")
+    return np.asarray(k["ring"], float), np.asarray(k["MA"], float)
 
 
 def _phi_flow(r_exit: float) -> float:
@@ -100,11 +157,15 @@ def phi_open() -> float:
 
 
 def tab() -> tuple[float, float]:
-    """TAB_X, TAB_Z exactly as the SCAD derives them (pin radius at both reference points)."""
+    """TAB_X, TAB_Z re-derived as the SCAD does (pin radius at both reference points), and
+    checked against the SCAD's own echo."""
     pc, po = math.radians(phi_closed()), math.radians(phi_open())
     tz = ((PIN_O - R_HINGE) - (PIN_C - R_HINGE) * math.cos(po) / math.cos(pc)) / (
         math.sin(pc) * math.cos(po) / math.cos(pc) - math.sin(po))
     tx = ((PIN_C - R_HINGE) + tz * math.sin(pc)) / math.cos(pc)
+    if abs(tx - GEOM["TAB_X"]) > 1e-3 or abs(tz - GEOM["TAB_Z"]) > 1e-3:
+        raise SystemExit(f"tab ({tx:.4f}, {tz:.4f}) disagrees with the SCAD "
+                         f"({GEOM['TAB_X']}, {GEOM['TAB_Z']})")
     return tx, tz
 
 
@@ -126,7 +187,8 @@ def theta_of_phi(phi_deg: float) -> float:
 
 def flap_profile(phi_deg: float, cache: Path) -> dict:
     """Render the eight flaps at phi and slice the wetted inner radius r(z)."""
-    stl = cache / f"flaps_{phi_deg:.3f}.stl"
+    # cache key carries the geometry, so an F0 or thinner-flap render is never reused
+    stl = cache / f"flaps_{LAYOUT}_L{FLAP_L:.2f}_t{FLAP_T:.3f}_{phi_deg:.3f}.stl"
     if not stl.exists():
         scad = SCAD_DIR / f"_flaps_tmp_{phi_deg:.3f}.scad"
         scad.write_text("use <nacelle_nozzle_iris_64mm.scad>\n"
@@ -193,13 +255,23 @@ def hinge_moment(prof: dict, q_e: float, s_hinge: float = 0.0) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--json", type=Path)
-    ap.add_argument("--fig", type=Path, default=REPO / "docs/figures/nozzle64_flap_loads.png")
+    ap.add_argument("--fig", type=Path,
+                    default=REPO / f"docs/figures/nozzle64_flap_loads_{LAYOUT.lower()}.png")
+    ap.add_argument("--cfd-ratio", type=float, default=CFD_RATIO,
+                    help="CFD / 1-D hinge-moment ratio for the CFD-corrected hold case")
     a = ap.parse_args(argv)
+    if a.json and a.json.resolve() == (REPO / "docs/figures/nozzle64_flap_loads.json").resolve():
+        raise SystemExit("nozzle64_flap_loads.json is the F0 calibration record; write elsewhere")
+    if abs(phi_closed() - GEOM["PHI_C"]) > 1e-3 or abs(phi_open() - GEOM["PHI_O"]) > 1e-3:
+        raise SystemExit("phi solve disagrees with the SCAD PHI_CLOSED / PHI_OPEN")
     cache = Path(tempfile.gettempdir()) / "nozzle64_flap_loads"
     cache.mkdir(exist_ok=True)
     pc, po = phi_closed(), phi_open()
     phis = list(np.linspace(po, pc, 7))
-    res: dict[str, Any] = {"phi_closed": pc, "phi_open": po, "tab": tab(), "cases": {}}
+    res: dict[str, Any] = {"layout": LAYOUT, "geometry": GEOM, "phi_closed": pc, "phi_open": po,
+                           "tab": tab(), "cases": {}}
+    print(f"iris layout {LAYOUT}: R_HINGE {R_HINGE} mm, flap {FLAP_L} x {FLAP_T:.3f} mm, cam band "
+          f"{PIN_C} -> {PIN_O} mm over {THETA_OPEN} deg (read from {IRIS_SCAD.name})")
     print(f"flap angle open {po:.2f} deg .. closed {pc:.2f} deg; cam tab X/Z {tab()[0]:.3f}/"
           f"{tab()[1]:.3f} mm")
     print(f"per-nacelle static thrust {T0 / LBF:.2f} lbf ({T0:.1f} N); "
@@ -231,19 +303,50 @@ def main(argv: list[str] | None = None) -> int:
     openr = [r for r in rows if abs(r["phi"] - po) < 1e-6]
     print("OPEN (hover): flow exit r %.2f mm = %.1f %% of bore (target 105 %%)"
           % (openr[0]["r_exit_mm"], openr[0]["exit_pct_bore"]))
-    # servo capability at the ear
-    cap = {v: {"stall_N": s * KGFCM * EAR_PER_NM, "cont_N": CM07["cont_kgfcm"] * KGFCM * EAR_PER_NM}
+    # servo capability at the ear: adopted F1-B drive, virtual work
+    ring_ma, ma = f1b_advantage()
+    ma_c = float(np.interp(0.0, ring_ma, ma))
+    cap = {v: {"stall_N": s * KGFCM * ma_c, "cont_N": CM07["cont_kgfcm"] * KGFCM * ma_c}
            for v, s in CM07["stall_kgfcm"].items()}
     res["cm07_at_ear"] = cap
+    res["f1b_MA_closed"] = ma_c
     design = max((r for r in closed if r["model"] == "const_thrust"), key=lambda r: r["F_ear_N"])
     nominal = [r for r in closed if r["model"] == "const_power" and r["flight"] == "V_NE"][0]
     need_hold = SPRING_EAR_N + design["F_ear_N"]
-    res["need"] = {"hold_design_N": need_hold, "hold_nominal_N": SPRING_EAR_N + nominal["F_ear_N"],
-                   "gas_design_N": design["F_ear_N"], "gas_nominal_N": nominal["F_ear_N"]}
-    print(f"\nservo must HOLD closed (continuous), design: spring {SPRING_EAR_N} + gas "
-          f"{design['F_ear_N']:.1f} = {need_hold:.1f} N ({need_hold / LBF:.2f} lbf) at the ear")
+    need_cfd = SPRING_EAR_N + a.cfd_ratio * design["F_ear_N"]
+    cont = CM07["cont_kgfcm"] * KGFCM
+    # continuous margin along the stroke (design const-thrust V_NE gas, 1-D and CFD-corrected)
+    dz = sorted((r for r in rows if r["model"] == "const_thrust" and r["flight"] == "V_NE"),
+                key=lambda r: r["theta_ring"])
+    th_d = np.array([r["theta_ring"] for r in dz])
+    g_d = np.array([r["F_ear_N"] for r in dz])
+    gas_s = np.interp(ring_ma, th_d, g_d)
+    stroke = {}
+    for tag, kf in (("1d", 1.0), ("cfd", a.cfd_ratio)):
+        req = FS * (SPRING_EAR_N + kf * np.maximum(gas_s, 0.0))
+        m = ma * cont / req
+        j = int(np.argmax(m < 1.0)) if np.any(m < 1.0) else len(m) - 1
+        stroke[tag] = {"cont_margin_closed": float(m[0]), "cont_margin_open": float(m[-1]),
+                       "cont_margin_min": float(m.min()),
+                       "stall6_margin_min": float((ma * CM07["stall_kgfcm"][6.0] * KGFCM
+                                                   / req).min()),
+                       "continuous_hold_to_ring_deg": float(ring_ma[j])}
+    res["need"] = {"hold_design_N": need_hold, "hold_design_cfd_N": need_cfd,
+                   "hold_nominal_N": SPRING_EAR_N + nominal["F_ear_N"],
+                   "gas_design_N": design["F_ear_N"], "gas_nominal_N": nominal["F_ear_N"],
+                   "cfd_ratio": a.cfd_ratio, "fs": FS, "stroke": stroke}
+    print(f"\nF1-B drive (adopted, virtual work): {ma_c:.0f} N at the ear per N.m at closed, "
+          f"{ma.min():.0f} minimum")
+    for tag, nh in (("1-D", need_hold), (f"CFD x{a.cfd_ratio:.2f}", need_cfd)):
+        st = stroke["1d" if tag == "1-D" else "cfd"]
+        print(f"  hold closed, {tag}: spring {SPRING_EAR_N} + gas "
+              f"{(nh - SPRING_EAR_N):.1f} = {nh:.1f} N ({nh / LBF:.2f} lbf); x{FS} = "
+              f"{FS * nh:.1f} N vs CM07 continuous {cap[7.4]['cont_N']:.1f} N -> margin "
+              f"x{st['cont_margin_closed']:.2f} (holds to ring "
+              f"{st['continuous_hold_to_ring_deg']:.2f} deg; 6 V stall worst "
+              f"x{st['stall6_margin_min']:.2f})")
     for v, c in cap.items():
-        print(f"  CM07 {v} V: stall {c['stall_N']:.1f} N, "
+        print(f"  CM07 {v} V at closed: stall {c['stall_N']:.1f} N, "
               f"continuous {c['cont_N']:.2f} N at the ear")
     # balanced hinge
     prof_c = flap_profile(pc, cache)
@@ -300,11 +403,13 @@ def figure(res: dict, path: Path, prof_c: dict, cache: Path) -> None:
                 label=model)
     for v, cc in res["cm07_at_ear"].items():
         ax.axhline(cc["stall_N"] / LBF, color="k", lw=0.6, ls=":")
-        ax.text(1.5, cc["stall_N"] / LBF, f"CM07 stall {v} V", fontsize=7, va="bottom")
+        ax.text(res["phi_open"], cc["stall_N"] / LBF, f"CM07 stall {v} V (F1-B, closed)",
+                fontsize=7, va="bottom")
     cont = list(res["cm07_at_ear"].values())[0]["cont_N"]
     ax.axhline((cont - SPRING_EAR_N) / LBF, color="C1", ls="--",
                label="CM07 continuous less spring")
-    ax.set_xlabel("flap angle phi, deg (open 1.4 .. closed 17.0)")
+    ax.set_xlabel(f"flap angle phi, deg (open {res['phi_open']:.2f} .. closed "
+                  f"{res['phi_closed']:.2f})")
     ax.set_ylabel("gas load at the ring ear, lbf")
     ax.set_title("Function: gas load the servo must overcome, full throttle at V_NE", fontsize=9)
     ax.legend(fontsize=7)
@@ -320,13 +425,13 @@ def figure(res: dict, path: Path, prof_c: dict, cache: Path) -> None:
     ax.set_ylabel("closed-position gas load at the ear, lbf (+ opens)")
     ax.set_title("Balanced-hinge study (design load, closed)", fontsize=9)
     ax.legend(fontsize=7)
-    # 4 requirement vs capability per resolution path (continuous hold, closed, design load)
+    # 4 requirement vs capability (continuous hold, closed, design load, F1-B drive)
     ax = axs[1, 0]
-    bal = {round(x["s_hinge_mm"]): x["F_ear_N"] for x in res["balance"]}
-    fs = 1.5
-    paths = [("as designed\n(hinge at 0)", SPRING_EAR_N, bal[0]),
-             ("R1 balanced\nhinge 10 mm", SPRING_EAR_N, bal[10]),
-             ("R2 balanced 11 mm\n+ spring 0.75 N", 0.75, bal[11])]
+    fs = FS
+    gd = res["need"]["gas_design_N"]
+    kc = res["need"]["cfd_ratio"]
+    paths = [("F1-B, 1-D gas", SPRING_EAR_N, gd),
+             (f"F1-B, CFD x{kc:.2f} gas", SPRING_EAR_N, kc * gd)]
     xs = np.arange(len(paths))
     ax.bar(xs, [fs * (sp + g) / LBF for _, sp, g in paths], color="C3", alpha=0.7,
            label="required x 1.5 (spring + gas)")
@@ -336,7 +441,8 @@ def figure(res: dict, path: Path, prof_c: dict, cache: Path) -> None:
                label="CM07 stall at 6 V")
     ax.set_xticks(xs, [p_[0] for p_ in paths], fontsize=8)
     ax.set_ylabel("continuous force at the ear, lbf")
-    ax.set_title("Servo: continuous hold required (x1.5) vs CM07, closed, design load", fontsize=9)
+    ax.set_title("Servo: continuous hold required (x1.5) vs CM07 through F1-B, closed",
+                 fontsize=9)
     ax.legend(fontsize=7)
     # 5 flap structural FBD: one flap, pressure resultant, hinge and cam-pin reactions
     ax = axs[1, 1]
@@ -344,20 +450,23 @@ def figure(res: dict, path: Path, prof_c: dict, cache: Path) -> None:
     tx, tz = res["tab"]
     arm = math.hypot(tx, tz)
     f_pin = m1 / (arm / 1000.0)
-    ax.plot([0, 36], [0, -10.5], "k", lw=4)
+    pcr = math.radians(res["phi_closed"])
+    ax.plot([0, FLAP_L * math.cos(pcr)], [0, -FLAP_L * math.sin(pcr)], "k", lw=4)
     ax.plot([0], [0], "o", color="C3", ms=9)
-    ax.annotate("", xy=(12.6, -3.7 + 6), xytext=(12.6, -3.7),
+    scp = res["s_cp_mm_closed_design"]
+    xcp, ycp = scp * math.cos(pcr), -scp * math.sin(pcr)
+    ax.annotate("", xy=(xcp, ycp + 6), xytext=(xcp, ycp),
                 arrowprops=dict(arrowstyle="-|>", color="C0", lw=2))
     f_flap = max(r["F_N"] for r in res["rows"]) / 8 / LBF
-    ax.text(13, 2.5, f"gas resultant {f_flap:.2f} lbf / flap\n"
-            f"at s_cp 12.6 mm", fontsize=7, color="C0")
+    ax.text(xcp + 0.5, ycp + 6, f"gas resultant {f_flap:.2f} lbf / flap\n"
+            f"at s_cp {scp:.1f} mm", fontsize=7, color="C0")
     ax.annotate("", xy=(-6.9, -3.7 - 5), xytext=(-6.9, -3.7),
                 arrowprops=dict(arrowstyle="-|>", color="C3", lw=2))
     ax.text(-14, -11, f"cam pin {f_pin / LBF:.2f} lbf\n({f_pin:.1f} N)", fontsize=7, color="C3")
-    ax.set_xlim(-16, 40)
+    ax.set_xlim(-16, FLAP_L + 4)
     ax.set_ylim(-14, 8)
     ax.set_aspect("equal")
-    sig = m1 * 1000 / (26.0 * 2.5 ** 2 / 6.0)
+    sig = m1 * 1000 / (26.0 * FLAP_T ** 2 / 6.0)
     ax.set_title(f"Structural: one flap, design load. Root bending {sig:.1f} MPa "
                  f"({sig * 145.04:.0f} psi)\nvs 84 MPa (12,180 psi) PA CF; pin bearing UNVERIFIED",
                  fontsize=9)
@@ -368,14 +477,15 @@ def figure(res: dict, path: Path, prof_c: dict, cache: Path) -> None:
     ax.plot([x["phi"] for x in rr], [x["exit_pct_bore"] for x in rr], "ko-",
             label="measured flow exit (inner face)")
     hl = [100 * (R_HINGE - FLAP_L * math.sin(math.radians(x["phi"]))) / BORE_R for x in rr]
-    ax.plot([x["phi"] for x in rr], hl, "C0--", label="hinge-line radius (what the SCAD targets)")
+    ax.plot([x["phi"] for x in rr], hl, "C0--",
+            label="hinge-line radius (outer face; SCAD targets the inner face)")
     ax.axhline(75, color="C2", lw=0.8)
     ax.axhline(105, color="C1", lw=0.8)
     ax.text(10, 75.5, "75 % requirement", fontsize=7, color="C2")
     ax.text(2, 105.5, "105 % requirement", fontsize=7, color="C1")
     ax.set_xlabel("flap angle phi, deg")
     ax.set_ylabel("exit radius, % of the 2.52 in (64 mm) bore")
-    ax.set_title("Nozzle function: the flow exit misses both targets by the flap thickness",
+    ax.set_title(f"Nozzle function: measured flow exit vs the 75 / 105 % targets ({LAYOUT})",
                  fontsize=9)
     ax.legend(fontsize=7)
     fig.suptitle("64 mm iris nozzle: gas load on the flaps at full throttle, carried to the servo "
