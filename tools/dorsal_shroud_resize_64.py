@@ -185,6 +185,38 @@ def mech_points(p: dict) -> np.ndarray:
     return np.array(pts)
 
 
+def mech_points_f1() -> np.ndarray:
+    """F1-B drive envelope (nozzle64_f1_drive.DESIGN): bellcrank arms, horn-to-input link, push
+    rod over the full stroke, and the CM07 body and lug-plate corners (S5, 2026-12-06)."""
+    import nozzle64_f1_drive as fd
+
+    d = fd.DESIGN
+    k = fd.solve(d)
+    c = np.repeat(k["C"][None], fd.N, 0)
+    body = np.concatenate([fd.seg(c, k["O"]), fd.seg(c, k["I"]), fd.seg(k["H"], k["I"])])
+    rod = fd.seg(k["O"], k["B"] - 1.8 * k["ur"], 10)
+    return np.concatenate([body, rod, fd.servo_corners(k["S0"], d["servo_az_deg"])])
+
+
+def f1_eval(skin) -> int:
+    """F1: smallest K_H for the canonical shroud over the F1-B drive (K_Z = 1: the F1 drive ends
+    forward of the housing face, Z 160.25, so no tail stretch applies).  K_H = 1 means the
+    canonical skin already covers the drive by CLR + SKIN and no resized shroud is added."""
+    p = mech_points_f1()
+    r = np.hypot(p[:, 0], p[:, 1])
+    az = np.degrees(np.arctan2(p[:, 1], p[:, 0])) % 360
+    m = skin(np.c_[p[:, 2], az]) - (r + CLR + SKIN)
+    i = int(np.argmin(m))
+    print(f"F1-B drive: {len(p)} envelope points; least margin to the canonical skin "
+          f"{m[i]:.2f} mm (need >= 0) at r {r[i]:.2f}, az {az[i]:.1f}, Z {p[i, 2]:.1f}")
+    if m[i] >= 0:
+        print("F1: K_H 1.000, K_Z 1.00 -- the canonical skin encloses the drive; "
+              "no resized shroud (nsv_outer() = canonical shell under F1)")
+        return 0
+    print("F1: the canonical skin does NOT enclose the F1-B drive -- a resize is needed")
+    return 2
+
+
 def main() -> int:
     import argparse
 
@@ -193,6 +225,8 @@ def main() -> int:
     ap.add_argument("--params", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--eval-only", action="store_true")
+    ap.add_argument("--f1", action="store_true",
+                    help="evaluate the canonical shroud over the F1-B drive (S5) and exit")
     ap.add_argument(
         "--z0",
         type=float,
@@ -204,9 +238,11 @@ def main() -> int:
         PARAMS = a.params
     if a.out:
         OUT = a.out
-    p = params()
     R = skin_grid()
     skin = RGI((ZG, AZ), R, bounds_error=False, fill_value=None)
+    if a.f1:
+        return f1_eval(skin)
+    p = params()
 
     def base(az, z):
         w = (np.asarray(az) - AZ_L) / (AZ_R - AZ_L)

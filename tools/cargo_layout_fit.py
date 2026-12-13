@@ -46,7 +46,7 @@ import sys
 
 import numpy as np
 import trimesh
-from manifold3d import Manifold, Mesh
+from manifold3d import Manifold
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, ".."))
@@ -68,9 +68,13 @@ X_CL = hd.X_CL  # centreline = 0 in the aircraft datum
 # geometry helpers
 # ---------------------------------------------------------------------------
 def to_man(tm):
-    return Manifold(
-        Mesh(vert_properties=tm.vertices.astype(np.float32), tri_verts=tm.faces.astype(np.uint32))
-    )
+    # float64 and welded (2026-12-12): an unwelded float32 STL reload at hull-frame coordinates
+    # can be misread by manifold3d (empty or filled booleans).
+    from manifold3d import Mesh64
+    m = Mesh64(vert_properties=np.asarray(tm.vertices, dtype=np.float64),
+               tri_verts=np.asarray(tm.faces, dtype=np.uint64))
+    m.merge()
+    return Manifold(m)
 
 
 def box(x0, x1, y0, y1, z0, z1):
