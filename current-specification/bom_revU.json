@@ -2243,14 +2243,14 @@
       "Ref": "PUSHROD-BALL-M3",
       "Description": "M3 ball-link pushrod ~45mm (threaded rod + 2 ball cups) — nozzle drive",
       "Category": "Hardware",
-      "Qty": "2",
+      "Qty": "0",
       "Unit_Mass_g": "3",
-      "Total_Mass_g": "6",
+      "Total_Mass_g": "0",
       "Supplier": "Amazon / AliExpress",
       "Supplier_PN_or_Search": "M3 ball link pushrod RC 45mm",
       "Est_Unit_Price_USD": "2.00",
-      "Est_Total_Price_USD": "4.00",
-      "Notes": "Rev T: 1 per nacelle; connects the spar crank ball stud to the nozzle unison-ring lever ball stud (PUSHROD_LEN 45mm; ball-cup OD 7mm). Length trim at assembly for the -5deg..140 deg sweep."
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "SUPERSEDED 2026-12-13 - QTY 0: the spar-crank pushrod belongs to the retired Option B drive; the F1-B servo drive uses HW-NOZ64-LINKAGE (auw_ledger excludes this row). Rev T: 1 per nacelle; connects the spar crank ball stud to the nozzle unison-ring lever ball stud (PUSHROD_LEN 45mm; ball-cup OD 7mm). Length trim at assembly for the -5deg..140 deg sweep."
     },
     {
       "Ref": "BALLSTUD-M3",
@@ -2683,16 +2683,16 @@
     },
     {
       "Ref": "STUD-M3-BRASS",
-      "Description": "M3 brass stud + nut + heat-set insert (insert L 3.5 mm (0.138 in)) - 10 AWG ring-terminal disconnect, nacelle bay",
+      "Description": "#6-32 brass stud + nut + heat-set insert (insert L 3.5 mm (0.138 in)) - 10 AWG ring-terminal disconnect, nacelle bay (Ref id kept)",
       "Category": "Electrical Hardware",
       "Qty": "8",
-      "Unit_Mass_g": "1.2",
-      "Total_Mass_g": "9.6",
+      "Unit_Mass_g": "1.64",
+      "Total_Mass_g": "13.1",
       "Supplier": "McMaster-Carr / Amazon",
-      "Supplier_PN_or_Search": "M3 brass threaded stud + brass hex nut + M3 brass heat-set insert, L 3.5 mm (0.138 in), OD 3.5 mm",
+      "Supplier_PN_or_Search": "#6-32 brass threaded stud + #6-32 brass hex nut + #6-32 brass heat-set insert, L 0.138 in",
       "Est_Unit_Price_USD": "0.60",
       "Est_Total_Price_USD": "4.80",
-      "Notes": "Rev U (2026-11-08, NAC-64-ASM-03, owner): insert length 3.5 mm (0.138 in), bay-specific (ESC_DISC_INSERT_L), leaves >= 2.0 mm (0.079 in) to the flow bore at the inner studs; the previous 6.0 mm insert breached it by 0.17 mm. 4 per nacelle on a 7.5 mm pitch in esc_disconnect_bay (nacelle_pod_64mm_tandem.scad, bay centre Z 61.1 mm (2.41 in), 30 x 14 x 6.0 mm). Counted at the bay in the nacelle roll-up. Pull-out not established (allowables insert_pullout requires verification). History: Rev T4 (2026-08-31). 4 per nacelle on a 7.5 mm pitch in the esc_disconnect_bay pocket (nacelle_pod_50mm_tandem.scad, Z 82, 30 x 14 x 6.0 mm). Ring terminals rather than bullets BECAUSE OF A MEASUREMENT: the inboard flank has at most 7.10 mm of usable depth and only over Z 75-88, so no 10 AWG bullet fits lengthwise anywhere on it (docs/WING_ATTACH_INTERFACE.md S4.4). BRASS, not steel - 21 mm from the AK7455 keep-out. ** WA-R10 IS ONLY PARTLY SATISFIED: ** the bay exists and serves the EDF1 ESC pair, but there is no compliant route for the wing's 4 x 10 AWG bundle from the trunnion to this bay in a SOLID pod. Blocked on hollowing the pod (weight plan W0), which opens a 5-17 mm annulus and settles both at once."
+      "Notes": "SAE fit 2026-12-12 (owner): #6-32 for #6 ring terminals (nacelle_pod_64mm_tandem.scad ESC_STUD_N, fs_insert(FS_6_32)); unit mass ESTIMATE = M3 1.2 g x (3.505/3.0)^2, weigh the purchased parts. Rev U (2026-11-08, NAC-64-ASM-03, owner): insert length 3.5 mm (0.138 in), bay-specific (ESC_DISC_INSERT_L), leaves >= 2.0 mm (0.079 in) to the flow bore at the inner studs; the previous 6.0 mm insert breached it by 0.17 mm. 4 per nacelle on a 7.5 mm pitch in esc_disconnect_bay (nacelle_pod_64mm_tandem.scad, bay centre Z 61.1 mm (2.41 in), 30 x 14 x 6.0 mm). Counted at the bay in the nacelle roll-up. Pull-out not established (allowables insert_pullout requires verification). History: Rev T4 (2026-08-31). 4 per nacelle on a 7.5 mm pitch in the esc_disconnect_bay pocket (nacelle_pod_50mm_tandem.scad, Z 82, 30 x 14 x 6.0 mm). Ring terminals rather than bullets BECAUSE OF A MEASUREMENT: the inboard flank has at most 7.10 mm of usable depth and only over Z 75-88, so no 10 AWG bullet fits lengthwise anywhere on it (docs/WING_ATTACH_INTERFACE.md S4.4). BRASS, not steel - 21 mm from the AK7455 keep-out. ** WA-R10 IS ONLY PARTLY SATISFIED: ** the bay exists and serves the EDF1 ESC pair, but there is no compliant route for the wing's 4 x 10 AWG bundle from the trunnion to this bay in a SOLID pod. Blocked on hollowing the pod (weight plan W0), which opens a 5-17 mm annulus and settles both at once."
     },
     {
       "Ref": "PRINT-NACELLE-ESC-COVER",
@@ -2709,16 +2709,16 @@
     },
     {
       "Ref": "SCREW-M3-BUTTON-8",
-      "Description": "M3 x 8 mm button-head screw - ESC bay access covers",
+      "Description": "#2-56 button-head screw - ESC bay access covers (Ref id kept)",
       "Category": "Fastener",
-      "Qty": "24",
-      "Unit_Mass_g": "0.9",
-      "Total_Mass_g": "21.6",
+      "Qty": "44",
+      "Unit_Mass_g": "0.47",
+      "Total_Mass_g": "20.7",
       "Supplier": "McMaster-Carr / Amazon",
-      "Supplier_PN_or_Search": "M3x8 button head socket cap screw A2 stainless",
+      "Supplier_PN_or_Search": "#2-56 button-head socket cap screw, alloy steel; length VERIFY against the cover + boss stack",
       "Est_Unit_Price_USD": "0.10",
-      "Est_Total_Price_USD": "2.40",
-      "Notes": "Rev T4e (2026-09-07). 6 per cover x 4 covers = 24. Button head (O5.7 x 1.65) in a 1.0 mm counterbore of a 2.5 mm cover, so the head stands 0.65 mm PROUD - deliberate. Sinking it flush needs a 3.0 mm cover and that costs ~10 mm of ESC board length out of the same radial budget; 0.65 mm of screw head is the cheaper of the two. Threads into M3 x 6 heat-set inserts in the pod's cover bosses - the same insert used throughout the pod, so no new fastener family. Stainless is acceptable HERE, unlike the trunnion screws: the nearest cover boss is ~60 mm from the AK7455, well outside HALL_KEEPOUT_R."
+      "Est_Total_Price_USD": "4.40",
+      "Notes": "SAE fit 2026-12-12 (owner): #2-56 into #2-56 inserts on the 7.0 mm bosses (ESC_SCREW_D, ESC_INSERT_D). Count from esc_boss_z(): bays 6+6+6+4 = 22 per nacelle x 2 = 44 (was 24, a 4-cover count). Unit mass ESTIMATE = M3x8 0.9 g x (2.184/3.0)^2 x 0.99. Rev T4e (2026-09-07). 6 per cover x 4 covers = 24. Button head (O5.7 x 1.65) in a 1.0 mm counterbore of a 2.5 mm cover, so the head stands 0.65 mm PROUD - deliberate. Sinking it flush needs a 3.0 mm cover and that costs ~10 mm of ESC board length out of the same radial budget; 0.65 mm of screw head is the cheaper of the two. Threads into M3 x 6 heat-set inserts in the pod's cover bosses - the same insert used throughout the pod, so no new fastener family. Stainless is acceptable HERE, unlike the trunnion screws: the nearest cover boss is ~60 mm from the AK7455, well outside HALL_KEEPOUT_R."
     },
     {
       "Ref": "MESH-FOD-NOSEEUM",
