@@ -57,7 +57,7 @@ SPAN_A = (251.5, 306.0)        # option A: upper edge widened
 # Boss margin to the servo/drive keep-out (lift-out hulls, sweep, ESC web), from
 # tools/servo_cover_bosses.py on J1a (2026-12-05): above the upper edge the zone az 297-306 /
 # Z 117-148 passes; the aft-upper corner (az 291, Z 146.5) fails by 2.56 mm.
-KEEPOUT = {"A": {"bosses az 300 vs drive keep-out (boss search)": 0.0},
+KEEPOUT: dict[str, dict[str, float]] = {"A": {"bosses az 300 vs drive keep-out (boss search)": 0.0},
            "B": {"boss aft-upper vs drive keep-out (boss search)": -2.56},
            "C": {}}
 
@@ -296,7 +296,7 @@ def main(argv=None) -> int:
                 dmin = min(dmin, float(np.min(MeshField(cov_mesh, box=bx, max_edge=0.3)(pts))
                                        - rad))
             inter[name] = round(dmin, 2)
-        inter.update(dict(KEEPOUT[opt]))
+        inter.update(KEEPOUT[opt])
         report["options"][opt] = {"interference_mm (negative = clash with pod)": inter}
         ext = work / f"ext_{opt}.scad"
         ext.write_text(f'color("#d0d3d4") import("{crop}");\n'
