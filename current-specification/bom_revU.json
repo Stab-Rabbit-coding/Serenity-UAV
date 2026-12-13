@@ -866,13 +866,13 @@
       "Description": "head_cargo_shell24_2mm_merged.stl — One-piece head+cargo hull (SLS) with fused canonical gear box",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "673.4",
-      "Total_Mass_g": "673.4",
+      "Unit_Mass_g": "673.6",
+      "Total_Mass_g": "673.6",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (plan 2026-10-31-001 R2; REF-MAT-011..013)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-03). One-piece SLS forward hull (head+cargo) with the canonical Henning gear box fused in as 2 mm skin (PR 276). PRINT FROM: airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl, shipped as head_cargo_shell24_2mm_merged.stl.tar.gz (unpack: tar -xzf airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz -C airframe/stls/fuselage). Watertight, one body, volume 588.54 cc. Mass 653.3 g is STL volume x 1.11 g/cc (DuraForm PA CF datasheet solid density, 3DS-30108A [REF-MAT-015]); it was 618.0 g on the old FDM 1.05 g/cc basis (PR 276 reports the gear box alone at about +117 g). Built by tools/merge_head_cargo_shell.py. Replaces PRINT-HEAD-SHELL, PRINT-CARGO-SECT, PRINT-HEAD-CARGO-COLLAR and PRINT-BATT-CRADLE. Nose electronics are serviced through the cargo bay (owner, 2026-10-31). OPEN: vendor and build-machine agreement (docs/SLS_PRINT_ORIENTATION.md), bolted gear-bay parts not regenerated for the box (PR 276). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 653.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-03). One-piece SLS forward hull (head+cargo) with the canonical Henning gear box fused in as 2 mm skin (PR 276). PRINT FROM: airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl, shipped as head_cargo_shell24_2mm_merged.stl.tar.gz (unpack: tar -xzf airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz -C airframe/stls/fuselage). Watertight, one body, volume 588.54 cc. Mass 653.3 g is STL volume x 1.11 g/cc (DuraForm PA CF datasheet solid density, 3DS-30108A [REF-MAT-015]); it was 618.0 g on the old FDM 1.05 g/cc basis (PR 276 reports the gear box alone at about +117 g). Built by tools/merge_head_cargo_shell.py. Replaces PRINT-HEAD-SHELL, PRINT-CARGO-SECT, PRINT-HEAD-CARGO-COLLAR and PRINT-BATT-CRADLE. Nose electronics are serviced through the cargo bay (owner, 2026-10-31). OPEN: vendor and build-machine agreement (docs/SLS_PRINT_ORIENTATION.md), bolted gear-bay parts not regenerated for the box (PR 276). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 673.4 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-MIDDLE-REAR-ONEPIECE",
@@ -1659,13 +1659,13 @@
       "Description": "cargo_gps_retention_ring.stl — GPS patch antenna retention ring, PETG",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "2.7",
-      "Total_Mass_g": "2.7",
+      "Unit_Mass_g": "2.6",
+      "Total_Mass_g": "2.6",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "PETG — see FIL-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev P new (PR #21 2026-05-30); 25mm dia opening; 3mm lip catches GPS PCB edge; bonds to door inner face; 0.20mm / 20% gyroid Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 5.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev P new (PR #21 2026-05-30); 25mm dia opening; 3mm lip catches GPS PCB edge; bonds to door inner face; 0.20mm / 20% gyroid Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 2.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-FPV-BEZEL",
@@ -2374,13 +2374,13 @@
       "Description": "tilt_actuator_bracket_{port,stbd}.stl -- worm-drive actuator bracket, CF-PETG (3 feet to shell bosses, O20 motor cradle, worm slot, controller-board rails on the OUTBOARD face)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "18.3",
-      "Total_Mass_g": "36.6",
+      "Unit_Mass_g": "18.2",
+      "Total_Mass_g": "36.4",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): web Y 4..97.5, feet (10.6/124.09), (40/124.09), (64/77); board rails outboard of the web at Y 55..97.9 / Z 83..119.5 (T5d-2: the T5b rails ran through the worm); worm/collar slot (T5d-3); face plate flat-bottomed at the motor underside. Exported volume x 1.05 g/cm3. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad PART=bracket SIDE=+/-1; mass = STL volume 18,291 mm3 x 1.05 g/cm3 as-printed. 3 x M3 heat-set + M3x8 SHCS per side (into the shell's T5 foot bosses), 2 x M3x6 to the gearmotor face. Print web DOWN, 4 perimeters, 40% gyroid. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 17.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): web Y 4..97.5, feet (10.6/124.09), (40/124.09), (64/77); board rails outboard of the web at Y 55..97.9 / Z 83..119.5 (T5d-2: the T5b rails ran through the worm); worm/collar slot (T5d-3); face plate flat-bottomed at the motor underside. Exported volume x 1.05 g/cm3. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad PART=bracket SIDE=+/-1; mass = STL volume 18,291 mm3 x 1.05 g/cm3 as-printed. 3 x M3 heat-set + M3x8 SHCS per side (into the shell's T5 foot bosses), 2 x M3x6 to the gearmotor face. Print web DOWN, 4 perimeters, 40% gyroid. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 18.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TILT-WORM",
@@ -2413,13 +2413,13 @@
       "Description": "tilt_brake_guide.stl -- pin-brake guide block + solenoid saddle, CF-PETG, 2 x #2-56 THROUGH the bracket web (Z +/-11)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "2.2",
-      "Total_Mass_g": "4.4",
+      "Unit_Mass_g": "2.3",
+      "Total_Mass_g": "4.6",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): block X -134.25..-119.75 (outboard face on the web), Y 57.1..62.1; solenoid axis 1.5 mm inboard of the worm axis. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD tilt_brake.scad PART=guide. BRK-1..3 (TILT_DRIVE_CONTROL_SPEC.md 5.2). Rev U SLS density norm (2026-11-07): Unit_Mass_g re-priced from STL volume x datasheet solid density (DuraForm PA CF 1.11 g/cc, 3DS-30108A [REF-MAT-015]; PA11 1.03 g/cc, 3DS-30109A [REF-MAT-016] for gear feet); was 2.1 g on the FDM 1.05 g/cc basis (converted by the density ratio only).  SAE 2026-12-12 (owner, AGENTS.md): best-fit SAE size; hole sizes in airframe/openscad/fasteners_sae.scad are ASSUMED until checked against the vendor part."
+      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): block X -134.25..-119.75 (outboard face on the web), Y 57.1..62.1; solenoid axis 1.5 mm inboard of the worm axis. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD tilt_brake.scad PART=guide. BRK-1..3 (TILT_DRIVE_CONTROL_SPEC.md 5.2).  SAE 2026-12-12 (owner, AGENTS.md): best-fit SAE size; hole sizes in airframe/openscad/fasteners_sae.scad are ASSUMED until checked against the vendor part. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 2.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "SOL-TILT-BRAKE",
@@ -2530,13 +2530,13 @@
       "Description": "gateway_door_tray.stl -- card-edge tray for the cargo-door servo gateway (CAN-PERIPH-GW-DOOR), CF-PETG, 4 x #4-40 to belly-slab bosses, keeper + pigtail tie slots",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "5.2",
-      "Total_Mass_g": "5.2",
+      "Unit_Mass_g": "5.3",
+      "Total_Mass_g": "5.3",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5f 2026-09-21 (docs/CARGO_DOOR_GATEWAY_SPEC.md section 5; airframe/openscad/fuselage/cargo/gateway_door_tray.scad): 5.4 mm base slab 52.2 x 15.25 mm on four 7 x 7 mm bosses (rear row counterbored under the board, front row exposed), side rails 1.6 mm + 2 mm lips, board drops in from above; exported volume 4 729 mm3 x 1.05 g/cm3. Print slab flat, rails up, 4 perimeters, 30% gyroid. Hardware: 4 x RX-M3x5.7 inserts + 4 x M3x8 SHCS (add to those rows at order); 3 cable ties. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 5.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history.  SAE 2026-12-12 (owner, AGENTS.md): best-fit SAE size; hole sizes in airframe/openscad/fasteners_sae.scad are ASSUMED until checked against the vendor part."
+      "Notes": "Rev T5f 2026-09-21 (docs/CARGO_DOOR_GATEWAY_SPEC.md section 5; airframe/openscad/fuselage/cargo/gateway_door_tray.scad): 5.4 mm base slab 52.2 x 15.25 mm on four 7 x 7 mm bosses (rear row counterbored under the board, front row exposed), side rails 1.6 mm + 2 mm lips, board drops in from above; exported volume 4 729 mm3 x 1.05 g/cm3. Print slab flat, rails up, 4 perimeters, 30% gyroid. Hardware: 4 x RX-M3x5.7 inserts + 4 x M3x8 SHCS (add to those rows at order); 3 cable ties.  SAE 2026-12-12 (owner, AGENTS.md): best-fit SAE size; hole sizes in airframe/openscad/fasteners_sae.scad are ASSUMED until checked against the vendor part. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 5.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-DOOR-LATCH-BRACKET",
@@ -2816,26 +2816,26 @@
       "Description": "nacelle_nozzle_flap_64mm.stl — nozzle flap, master (4 per nozzle)",
       "Category": "Printed Part",
       "Qty": "8",
-      "Unit_Mass_g": "4.1",
-      "Total_Mass_g": "32.8",
+      "Unit_Mass_g": "4.7",
+      "Total_Mass_g": "37.6",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW. Export: NZ_PART=flap. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 3.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "2026-12-13 (owner): 0.115 in (2.921 mm) shell, DuraForm PA CF, PRINT FLAT (panel normal = build Z) -- required by the stiffness sizing, docs/NOZZLE_64MM_LOAD_STUDY.md section 8. Rev U NEW. Export: NZ_PART=flap. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 4.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NOZ64-FLAP-SEAL",
       "Description": "nacelle_nozzle_flap_seal_64mm.stl — nozzle flap, seal (4 per nozzle)",
       "Category": "Printed Part",
       "Qty": "8",
-      "Unit_Mass_g": "4.4",
-      "Total_Mass_g": "35.2",
+      "Unit_Mass_g": "5.1",
+      "Total_Mass_g": "40.8",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW. Export: NZ_PART=flap_seal; lapped 0.2 mm radially outboard of the master. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 3.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "2026-12-13 (owner): 0.115 in (2.921 mm) shell, DuraForm PA CF, PRINT FLAT (panel normal = build Z) -- required by the stiffness sizing, docs/NOZZLE_64MM_LOAD_STUDY.md section 8. Rev U NEW. Export: NZ_PART=flap_seal; lapped 0.2 mm radially outboard of the master. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 4.4 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-ESC-COVER",
@@ -2959,13 +2959,13 @@
       "Description": "bay_a_fc1_shelf.stl — Bay A FC1 shelf (SLS), floor under FC1, screwed to the drawer wall tops",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "10.1",
-      "Total_Mass_g": "10.1",
+      "Unit_Mass_g": "10.2",
+      "Total_Mass_g": "10.2",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_fc1_shelf.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. REMOVABLE, 4 x M2.5. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 0 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_fc1_shelf.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. REMOVABLE, 4 x M2.5. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 10.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-BAY-A-HATCH-COVER",
@@ -2985,13 +2985,13 @@
       "Description": "bay_a_hatch_flange.stl — Bay A hatch landing flange (SLS), 6 mm flange under the roof cut",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "7",
-      "Total_Mass_g": "7",
+      "Unit_Mass_g": "7.1",
+      "Total_Mass_g": "7.1",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_hatch_flange.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. BONDED to the skin seat. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 0 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_hatch_flange.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. BONDED to the skin seat. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-SPAR-COLLAR",

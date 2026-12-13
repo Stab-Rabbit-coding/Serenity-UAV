@@ -225,9 +225,11 @@ assert(P64_NOZ_LAYOUT == "F0" || P64_NOZ_LAYOUT == "F1", "P64_NOZ_LAYOUT must be
 //   Nozzle:      Hardened steel
 //
 // Print specification — Flaps (Rev T3: master x 4 AND seal x 4):
-//   Material:    PETG (non-structural aerodynamic surface; slight flex OK)
-//   Layers:      0.15 mm, 3 perimeters, 25 % gyroid infill
-//   Orient:      Print flat (concave/flow face down)
+//   Material:    DuraForm PA CF (SLS), 0.115 in (2.921 mm) shell (owner 2026-12-13)
+//   Orient:      REQUIRED: print FLAT -- panel normal = build Z, so the flap's span and
+//                width lie in the build plane (concave/flow face down).  The thickness is
+//                sized on XY modulus; any other orientation needs 0.163 in (4.13 mm)
+//                (docs/NOZZLE_64MM_LOAD_STUDY.md section 8, tools/sls_print_orientation.py).
 //   Quantity:    RENDER_PART "flap" x 4 (master) + "flap_seal" x 4 (seal).
 //                The two differ ONLY in the panel's radial band; clevis, lever
 //                tab and follower pin are identical, so they share hardware.
@@ -425,7 +427,7 @@ HINGE_Z      = THROAT_LEN;       // [mm] = 15.0, hinge line Z station
 // Closed 75 % -> 12.95 deg; open 105 % -> -2.54 deg: the open flap diverges slightly, as an exit
 // larger than the 64 mm bore must.  The cam (PIN_R_REF_*, THETA_RING_REF_OPEN) is unchanged; the
 // flap lever tab (TAB_X / TAB_Z below) re-derives from these angles.
-PHI_FLOW_T = 2.5;   // [mm] = FLAP_THICKNESS (master flap band), asserted equal at the end of file
+PHI_FLOW_T = 0.115 * 25.4;   // [mm] = FLAP_THICKNESS (master flap band, 0.115 in), asserted equal at the end of file
 PHI_CLOSED = asin((R_HINGE - NOZZLE_CLOSED_R) / sqrt(FLAP_LENGTH * FLAP_LENGTH + PHI_FLOW_T * PHI_FLOW_T))
              - atan(PHI_FLOW_T / FLAP_LENGTH);                    // = 12.95 deg (64 mm)
 PHI_OPEN   = asin((R_HINGE - NOZZLE_OPEN_R)   / sqrt(FLAP_LENGTH * FLAP_LENGTH + PHI_FLOW_T * PHI_FLOW_T))
@@ -527,7 +529,9 @@ SPIRAL_SLOT_DEPTH = 3.0;                       // [mm] pocket depth cut into rin
 
 N_FLAPS         =  8;       // [count] number of nozzle flaps
 FLAP_SPAN_DEG   = 50.0;     // [deg] angular span per flap (45 deg + 5 deg overlap)
-FLAP_THICKNESS  =  2.5;     // [mm] flap shell thickness
+FLAP_THICKNESS  =  0.115 * 25.4;  // [mm] 0.115 in (2.921 mm) flap shell, owner 2026-12-13: stiffness-sized to
+                            // a 0.0067 in (0.17 mm) tip deflection under the refined-CFD load,
+                            // PA CF printed FLAT (docs/NOZZLE_64MM_LOAD_STUDY.md section 8); was 2.5
 HINGE_PIN_D     =  3.0;     // [mm] stainless steel hinge pin OD (tangential)
 HINGE_BORE_D    =  3.2;     // [mm] clearance bore for 3 mm hinge pin (0.2 mm clr)
 HINGE_KNUCKLE_W =  6.0;     // [mm] width (tangential) of each hinge knuckle half

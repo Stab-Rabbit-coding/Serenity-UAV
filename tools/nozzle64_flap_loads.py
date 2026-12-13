@@ -82,7 +82,7 @@ KGFCM = 0.0980665
 CM07: dict[str, Any] = {"stall_kgfcm": {6.0: 1.80, 7.4: 2.10, 8.4: 2.40}, "cont_kgfcm": 0.45}
 
 
-FLAP_T = 2.5                   # master flap thickness (SCAD FLAP_THICKNESS / PHI_FLOW_T)
+FLAP_T = 0.115 * 25.4          # master flap thickness, 0.115 in (SCAD FLAP_THICKNESS / PHI_FLOW_T)
 
 
 def _phi_flow(r_exit: float) -> float:
