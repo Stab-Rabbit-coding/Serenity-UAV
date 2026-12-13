@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-13",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -356,7 +356,7 @@
       "archived": false
     },
     "airframe/blender-scripts/add_structural_features.py": {
-      "description": "Python script",
+      "description": "add_structural_features.py \u2014 add structural features to the four baked fuselage shells.",
       "tags": [
         "cad-mesh",
         "structural"
@@ -456,7 +456,7 @@
       "archived": false
     },
     "airframe/blender-scripts/engrave_plaques.py": {
-      "description": "engrave_plaques.py \u2014 engrave flat recessed name plaques into the interior",
+      "description": "RETIRED 2026-12-12 (owner): the interior-mark requirement is archived (airframe/fuselage-mid/WBS.md); this",
       "tags": [
         "cad-mesh",
         "structural"
@@ -464,7 +464,7 @@
       "archived": false
     },
     "airframe/blender-scripts/engrave_shuttles.py": {
-      "description": "engrave_shuttles.py \u2014 engrave the INARA / RIVER avionics-bay marks into the",
+      "description": "RETIRED 2026-12-12 (owner): the interior-mark requirement is archived (airframe/fuselage-mid/WBS.md); this",
       "tags": [
         "cad-mesh",
         "structural"
@@ -783,6 +783,34 @@
       ],
       "archived": false
     },
+    "airframe/datasheets/AtlasSteels-301-301L-301LN-Grade-Data-Sheet-2021.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/Fastenere-842176101354-SHCS-1-72x0.125.jpg": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/Fastenere-842176101361-SHCS-1-72x0.188.jpg": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/Fastenere-842176101378-SHCS-1-72x0.250.jpg": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/datasheets/PA-602-CF-Data-Sheet-2021.pdf": {
       "description": "PDF document",
       "tags": [
@@ -798,6 +826,13 @@
       "archived": false
     },
     "airframe/datasheets/Rhino-1411-4111-Infusion-Resin-TDS.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/StratasysDirect-LS-Nylon-12-CF-Datasheet-0317.pdf": {
       "description": "PDF document",
       "tags": [
         "structural"
@@ -1038,6 +1073,22 @@
         "landing-gear",
         "project-tracking",
         "security",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/coupons/pa12cf_qual_coupons.scad": {
+      "description": "pa12cf_qual_coupons.scad -- SLS PA12-CF material-qualification coupons for the print-bureau test",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/fasteners_sae.scad": {
+      "description": "fasteners_sae.scad -- single-source SAE (inch) fastener table for every printed part.",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -1436,12 +1487,22 @@
         "cad-mesh",
         "power",
         "propulsion",
+        "security",
         "structural"
       ],
       "archived": false
     },
     "airframe/openscad/nacelles/nacelle_hollow_profile.scad": {
       "description": "nacelle_hollow_profile.scad \u2014 GENERATED FILE, DO NOT EDIT BY HAND",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad": {
+      "description": "nacelle_internals_ref_64mm.scad -- REFERENCE envelopes (not printed parts) of the 64 mm",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -18784,6 +18845,7 @@
       "airframe/openscad/fuselage/cargo/cargo_spar_drive.scad",
       "airframe/openscad/fuselage/landing_leg_assy.scad",
       "airframe/openscad/nacelles/nacelle_esc_bay.scad",
+      "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/placeholders/generate_placeholders.py",
       "airframe/stls/fuselage/cargo/generate_cargo_hinge_retention.py",
@@ -19260,9 +19322,14 @@
       "airframe/blender-scripts/serenity_render_views.py",
       "airframe/blender-scripts/verify_shells.py",
       "airframe/datasheets/3D-Systems_SLS_Design_Guide_en_final.pdf",
+      "airframe/datasheets/AtlasSteels-301-301L-301LN-Grade-Data-Sheet-2021.pdf",
+      "airframe/datasheets/Fastenere-842176101354-SHCS-1-72x0.125.jpg",
+      "airframe/datasheets/Fastenere-842176101361-SHCS-1-72x0.188.jpg",
+      "airframe/datasheets/Fastenere-842176101378-SHCS-1-72x0.250.jpg",
       "airframe/datasheets/PA-602-CF-Data-Sheet-2021.pdf",
       "airframe/datasheets/RW-PS-070-Stock-Plate-Panel-Angle-Tolerance-Sheet.pdf",
       "airframe/datasheets/Rhino-1411-4111-Infusion-Resin-TDS.pdf",
+      "airframe/datasheets/StratasysDirect-LS-Nylon-12-CF-Datasheet-0317.pdf",
       "airframe/datasheets/T700GDataSheet.pdf",
       "airframe/diagrams/cargo-rear.png",
       "airframe/diagrams/cargo-ringframe-fit1.png",
@@ -19293,6 +19360,8 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
+      "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
       "airframe/openscad/fuselage/battery_tray.scad",
       "airframe/openscad/fuselage/belly_panel.scad",
@@ -19341,6 +19410,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
@@ -19656,6 +19726,8 @@
       "airframe/blender-scripts/verify_shells.py",
       "airframe/freecad/assembly/SerenityAssembly.FCStd.bak2",
       "airframe/freecad/assembly/leg_2_scaled-oriented.stl",
+      "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
+      "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
       "airframe/openscad/fuselage/battery_tray.scad",
       "airframe/openscad/fuselage/belly_panel.scad",
@@ -19704,6 +19776,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
@@ -20011,6 +20084,7 @@
       "airframe/openscad/nacelles/nacelle_esc_cover.scad",
       "airframe/openscad/nacelles/nacelle_esc_cover_64mm.scad",
       "airframe/openscad/nacelles/nacelle_hollow_profile.scad",
+      "airframe/openscad/nacelles/nacelle_internals_ref_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_64mm.scad",
       "airframe/openscad/nacelles/nacelle_nozzle_servo_options_context.scad",
