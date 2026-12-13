@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP  
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-13
 
 > **This file lists only currently-open (unchecked) tasks — one line each,
 > <=70 chars, no prose — for a fast "what's actually left" view.** Every
@@ -299,7 +299,6 @@
 - [ ] Window structural allowance
 - [ ] [OPEN — cross-subsystem, rescoped 2026-07-26] `Pilot.md` §13 /…
 - [ ] AK7455 off-axis bench validation
-- [x] SPAR-20-8 (U8) — CLOSED 2026-12-06 SUPERSEDED by F1-B servo nozzle drive (see airframe/wings-nacelles/WBS.md). Re-datum the nozzle drive onto the fixed trunnion…
 - [ ] SPAR-20-9 (U9) — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but…
 - [ ] NAC-MOULD-01 — nacelle mould-line conformance + nozzle shortening
 - [ ] EDF-DATA-01 — datasheet or measured source for every EDF figure

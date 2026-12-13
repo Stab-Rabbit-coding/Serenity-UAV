@@ -23,6 +23,7 @@
 ##### 1.1.4.3 *Bay Integration (replaces the R5 "16 hull boss sockets")*
 → full detail: `WBS.md` §1.1.4.3
 
+- [ ] LG-BAYGEN-01 (open 2026-12-12, Theme H; owner
 - [ ] LG-02 Bay mounting integration — 4 bay plates (2 fore + 2 aft…
 
 ##### 1.1.4.4 *Canonical Foot*
