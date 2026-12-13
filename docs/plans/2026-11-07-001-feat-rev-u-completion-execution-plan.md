@@ -276,7 +276,7 @@ inserts, open mouth.)
     (`docs/coupon-requests/`, DRAFTS for the owner to send).
 - **Status 2026-12-07 (sprint close): S5 build work done; the exit stays open until the owner
   rewrites the scope.**
-  - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm); every
+  - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm) (S5 record; now 4.22 in (107.25 mm), 2026-12-13); every
     64 mm part was re-baked; the assembly check passes on both sides.
   - **Internals references** close the 64 mm COVERAGE GAP (`a69af05`).
   - **ASM-04:** the nozzle and drive tilt sweep runs (`4be5a93`).
@@ -350,11 +350,26 @@ inserts, open mouth.)
   - SAE-truth correction kept: +1.74 g per nacelle (986.4 g); pivot residual -0.17 mm; T/W 1.4225.
   - Standalone roll-up "residual +23.6 mm" was a frame artifact (hull-frame pod into a local-Z roll-up); the harness un-bakes first.
   - Owner flags: flaps 2.5 mm under the 0.110 in load-bearing row; BOM STUD-M3-BRASS text still M3.
-- **Nozzle flaps 0.115 in, pivot re-converged 2026-12-13 (owner).** Flaps 0.115 in (2.921 mm) PA CF printed flat (load study section 8). PIVOT_Z_64_F1 106.3 -> 106.65 mm; every 64 mm part re-rendered and re-baked; residual +0.014 mm both sides. Gates: datum drift PASS, nacelle deps PASS, BOM mesh sync PASS, assembly static (no overlaps), tilt sweep clear at 29 angles, wires OK, both sides. AUW 14.69 lbm (6,664 g), T/W 1.42. Nozzle life 100,000 strokes per nozzle set as an OWNER SPECIFICATION (not a standard); Brief N compares N1 (bronze plate) and N2 (tribo SLS ring).
-- **Brief N1 built, screwed (owner 2026-12-13).** 1/16 in C51000 bronze cam-slot wear plate on the unison ring (+0.31 oz / 8.7 g per nozzle); 3 x #0-80 SHCS from the inboard face into tapped bronze, 2 x 1/16 in dowels. PIVOT_Z_64_F1 106.65 -> 107.25 mm; all 64 mm parts re-baked; residual +0.027 mm both sides. Gates: datum drift, nacelle deps, BOM mesh sync, joint register, 80 tests, static (no overlaps), sweep clear at 29 angles, wires OK. AUW 14.73 lbm (6,682 g), T/W 1.419 (displays 1.42).
+- **Nozzle flaps 0.115 in, pivot re-converged 2026-12-13 (owner).** Flaps 0.115 in (2.921 mm) PA CF
+  printed flat (load study section 8). PIVOT_Z_64_F1 106.3 -> 106.65 mm; every 64 mm part
+  re-rendered and re-baked; residual +0.014 mm both sides. Gates: datum drift PASS, nacelle deps
+  PASS, BOM mesh sync PASS, assembly static (no overlaps), tilt sweep clear at 29 angles, wires OK,
+  both sides. AUW 14.69 lbm (6,664 g), T/W 1.42. Nozzle life 100,000 strokes per nozzle, set as an
+  OWNER SPECIFICATION (not a standard); Brief N decided N1 (bronze plate) the same day (next
+  bullet).
+- **Brief N1 built, screwed (owner 2026-12-13).** 1/16 in C51000 bronze cam-slot wear plate on the
+  unison ring (+0.31 oz / 8.7 g per nozzle); 3 x #0-80 SHCS from the inboard face into tapped
+  bronze, 2 x 1/16 in dowels. PIVOT_Z_64_F1 106.65 -> 107.25 mm; all 64 mm parts re-baked; residual
+  +0.027 mm both sides. Gates: datum drift, nacelle deps, BOM mesh sync, joint register, 80 tests,
+  static (no overlaps), sweep clear at 29 angles, wires OK. AUW 14.73 lbm (6,682 g), T/W 1.419
+  (displays 1.42).
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
 - Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.
+  - **Open, 2026-12-13 sprint close (`docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md`).** Wings watertight and ledger
+    recorded (T/W 1.419); the split collar is replaced by M1 (Brief M), so this exit text needs the owner's
+    rewrite. Also blocking: SPAR-25-6 vs SPAR-02 actuator (owner); SPAR-20-ALLOW, SPAR-20-AERO, SPAR-02
+    (outside data); Brief N1 bench wear test, screw torque and dowel press bore (UNVERIFIED, NAC-64-NOZ-WEARPLATE).
 - Est. 1 / 2 / 3.
 
 ### Theme H — Hull and cargo (`airframe/fuselage-mid`, `fuselage-joints`, `airframe/`)

@@ -532,20 +532,24 @@ SPIRAL_SLOT_DEPTH = 3.0;                       // [mm] pocket depth cut into rin
 // is widened WP_RELIEF per side so a pin never touches the nylon.  Attachment, owner
 // "N1 screwed": 2 x 1/16 in stainless dowels (press in the ring, slip in the plate) and
 // 3 x #0-80 SHCS inserted from the ring's INBOARD face, through clearance holes, into
-// threads tapped in the bronze.  Heat-set inserts were rejected: the 4.6 mm radial band
-// leaves no room for the 2.0 mm boss-wall rule; no threaded boss sits in the nylon.
+// threads tapped in the bronze.  Heat-set inserts were rejected: the 0.181 in (4.6 mm) radial band
+// leaves no room for the 0.079 in (2.0 mm) boss-wall rule; no threaded boss sits in the nylon.
 // Life: 100,000 strokes per nozzle, OWNER SPECIFICATION (Brief N, WBS NAC-64-NOZ-LIFE).
 WEAR_PLATE    = true;
 WP_T          = 0.0625 * 25.4;    // [mm] 1/16 in C510 sheet (stock gauge, 1.5875 mm)
-WP_FIT        = 0.1;              // [mm] radial clearance, plate to bore / rim
-WP_RELIEF     = 0.4;              // [mm] per-side slot widening in the ring below the plate
+WP_FIT        = 0.1;              // [mm] radial clearance, plate to bore / rim. Basis: assembly fit, 0.004 in per side
+                                  // between a laser-cut bronze edge and an SLS face (ESTIMATE; trim at fit-up if tight)
+WP_RELIEF     = 0.4;              // [mm] per-side slot widening in the ring below the plate. Basis: larger than the
+                                  // 0.3 mm per-side slop at the 0.102 in replacement limit, so a worn pin never bears on nylon
 function wp_hole_r() = (CAM_FLANGE_INNER_R + RING_OUTER_R) / 2;   // [mm] hole circle, mid-band
 WP_SCREW_AZ   = [34.4, 169.4, 259.4];   // [deg] mid-gap between slots (i*45 + 34.4)
 WP_DOWEL_AZ   = [79.4, 304.4];          // [deg] two more gaps, unequal spacing keys the plate
 WP_DOWEL_D    = 0.0625 * 25.4;    // [mm] 1/16 in stainless dowel
-WP_DOWEL_PRESS = WP_DOWEL_D - 0.05;     // [mm] press bore in the printed ring (ASSUMED; trial-fit)
+WP_DOWEL_PRESS = WP_DOWEL_D - 0.05;     // [mm] press bore in the printed ring: UNVERIFIED — trial-fit, see WBS NAC-64-NOZ-WEARPLATE
 WP_DOWEL_SLIP = WP_DOWEL_D + 0.05;      // [mm] slip hole in the bronze (cut to size)
-WP_DOWEL_DEPTH = 3.0;             // [mm] dowel depth into the ring below the plate
+WP_CB_FLOOR   = 1.60;             // [mm] SHCS counterbore floor above the inboard face (see unison_ring)
+WP_DOWEL_DEPTH = 3.3;             // [mm] dowel depth below the plate: a 3/16 in (4.76 mm) dowel bottomed in the bore
+                                  // ends 0.005 in (0.13 mm) below the cam face (4.76 - 1.59 = 3.18 + 0.13)
 
 // ── Flap Geometry ──────────────────────────────────────────────────────────────
 
@@ -719,7 +723,10 @@ WIN_AZ_OPEN_EDGE   = AZ_OPEN   - EAR_HALF_ANG;              // [deg] 129.49, 105
 // [flattened] SPRING_GROOVE_R: value from its last assignment (override), kept at the first position
 SPRING_GROOVE_R    = 39.1;   // [mm] groove root radius (rim 33.1, depth 1.0)
 SPRING_GROOVE_W  =  1.2;   // [mm] groove axial width
-SPRING_GROOVE_Z  =  1.5;   // [mm] groove centre (cam slots occupy Z 5..8)
+SPRING_GROOVE_Z  =  3.0;   // [mm] groove centre, 0.118 in. Was 1.5: moved 2026-12-13 (Brief N1 close-out review) so the
+                           // wear-plate SHCS counterbores (Z 0..1.6) no longer break into the cord groove; the
+                           // housing anchor rib follows this value.  Cam slots occupy Z 5..8; dowel bores stay
+                           // inside r 38.6, clear of the groove root r 39.1.
 SPRING_CORD_D    =  0.5;   // [mm] cord diameter
 SPRING_CORD_R    = SPRING_GROOVE_R + SPRING_CORD_D / 2;   // [mm] cord centre
 // [flattened] SPRING_ANCHOR_AZ: value from its last assignment (override), kept at the first position
@@ -1026,7 +1033,10 @@ module unison_ring() {
             // #0-80 SHCS from the inboard face: clearance through, head counterbored flush
             for (a = WP_SCREW_AZ) rotate([0, 0, a]) translate([wp_hole_r(), 0, -0.1]) {
                 cylinder(h = RING_H + 0.2, d = fs_clear(FS_0_80), $fn = 24);
-                cylinder(h = fs_shcs_h(FS_0_80) + 0.3, d = fs_shcs_d(FS_0_80) + 0.5, $fn = 24);
+                // floor at WP_CB_FLOOR: head recessed 0.003 in, and a 1/4 in screw's tip ends
+                // 0.002 in below the cam face (1.60 + 6.35 = 7.95 < 8.0); dress any proud tip
+                // +0.5 mm diametral: head running clearance plus SLS hole undersize (ESTIMATE, as ESC_CBORE_D)
+                cylinder(h = WP_CB_FLOOR + 0.1, d = fs_shcs_d(FS_0_80) + 0.5, $fn = 24);
             }
         }
 
@@ -1343,7 +1353,9 @@ module nz64_ring() {
             // stop tab (runs in the housing's blind stop pocket)
             rotate([0, 0, NZ64_STOP_TAB_AZ])
                 translate([RING_OUTER_R - 1.0, -NZ64_STOP_TAB_W / 2, 1.0])
-                    cube([NZ64_STOP_TAB_R1 - (RING_OUTER_R - 1.0), NZ64_STOP_TAB_W, RING_H - 2.0]);
+                    // top held below the wear-plate pocket (Brief N1 close-out review, 2026-12-13)
+                    cube([NZ64_STOP_TAB_R1 - (RING_OUTER_R - 1.0), NZ64_STOP_TAB_W,
+                          (WEAR_PLATE ? RING_H - WP_T : RING_H - 1.0) - 1.0]);
         }
         rotate([0, 0, RING_LEVER_AZ])
             translate([RING_LEVER_R - (RING_BALL_D + 0.4) / 2, -(RING_BALL_D + 0.4) / 2, -0.1])

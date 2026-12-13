@@ -2275,14 +2275,15 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             (`docs/NOZZLE_64MM_LOAD_STUDY.md` section 8). Flaps and previews re-published; pivot
             re-converged 106.3 -> 106.65 mm (residual +0.014 mm) and every 64 mm part re-baked.
         - [ ] **NAC-64-NOZ-LIFE — nozzle actuation life 100,000 full strokes per nozzle.** OWNER SPECIFICATION
-            (2026-12-13), not from any standard. Drives the cam-slot wear choice (Brief N, N1 vs N2) and a
+            (2026-12-13), not from any standard. Drove the cam-slot wear choice (Brief N, decided N1, see NAC-64-NOZ-WEARPLATE) and a
             flight-software stroke counter. Verify by bench wear test before release.
         - [x] **NAC-64-NOZ-WEARPLATE — Brief N option N1, screwed (owner 2026-12-13): BUILT.** 1/16 in C51000
             bronze plate on the unison ring's cam face carries the 8 spiral slots; the printed slot is
-            relieved 0.4 mm per side below it. 2 x 1/16 in dowels + 3 x #0-80 SHCS from the inboard face
+            relieved 0.016 in (0.4 mm) per side below it. 2 x 1/16 in dowels + 3 x #0-80 SHCS from the inboard face
             into tapped bronze. +0.31 oz (8.7 g) per nozzle. Pivot re-converged to 107.25 mm, all 64 mm
-            parts re-baked. Open: bench wear test (pin on C510, 22 N, 0.08 m/s, 1.53 km), screw torque,
-            dowel press bore.
+            parts re-baked; pivot now 107.25 mm after the close-out review fixes (stop tab, cord groove,
+            dowel and screw lengths). Open, UNVERIFIED: bench wear test (pin on C51000, 5.0 lbf (22 N),
+            0.26 ft/s (0.08 m/s), 0.95 mi (1.53 km)), screw torque, dowel press bore.
         - [ ] **NAC-64-NOZ-FATIGUE — CF-PA12 flexural fatigue coupons (ASTM D7774-22, flap depth, built flat)
             commissioned 2026-12-13** (`docs/coupon-requests/` section 3a). Closes the "no CF-PA12 S-N data" gap.
         - [x] **NAC-64-NOZ-BALANCE — REJECTED 2026-11-21 (owner): "keep the nozzle hinges aligned to the
@@ -2333,6 +2334,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   64 mm nacelle part was re-rendered and hull-baked (`make -B stls`, manifold backend,
                   --hardwarnings: all NoError; bake re-read error <= 1.53e-05 mm).
                   - **Pivot converged:** PIVOT_Z_64_F1 4.19 in (106.3 mm), residual -0.01 mm
+                    (S5 record; superseded 2026-12-13: 4.22 in (107.25 mm) after the 0.115 in flaps and the
+                    N1 wear plate, NAC-64-NOZ-WEARPLATE)
                     (`nacelle_mass_cg_64.py` fixed point: 106.7 -> 106.3). F0 keeps 118.2. Rotating
                     assembly 2.16 lbm (980.5 g). Hover arm 114.9 mm; 3.0 in gear clearance +1.26 in
                     (+32.0 mm).
@@ -2534,7 +2537,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   fallback used in brief G panel 3: docs/SLS_MIN_WALL_THICKNESS.md gives
                   LOAD-BEARING free-standing PA CF 0.110 in (2.8 mm) any orientation, 0.077 in
                   (2.0 mm) with XY fixed on the drawing (stiffness parity), before each part's own
-                  load check.  The 2.5 mm gas-loaded flaps pass only if the drawing fixes XY;
+                  load check.  The 2.5 mm gas-loaded flaps pass only if the drawing fixes XY (superseded 2026-12-13: flaps
+                  0.115 in, printed flat, NAC-64-NOZ-FLAP-T);
                   bellcrank bosses and the CM07 pocket-to-liner wall are joint/boss walls (the
                   study excludes them: insert wall >= 2.0 mm rule).
         - [ ] **NAC-64-NOZ-ROOT-ESC — F1 x A1: the 70 A ESC does not fit the OD-3 bays under F1

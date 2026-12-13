@@ -2917,42 +2917,42 @@
     },
     {
       "Ref": "HW-NOZ64-WEARPLATE",
-      "Description": "Cam-slot wear plate, C51000 phosphor bronze 1/16 in, 8 spiral slots, laser or waterjet cut (Brief N option N1), handed port/stbd",
+      "Description": "Cam-slot wear plate, C51000 phosphor bronze 1/16 in, 8 spiral slots, laser or waterjet cut (Brief N option N1); one design, port = starboard turned over",
       "Category": "Hardware",
       "Qty": "2",
       "Unit_Mass_g": "10.3",
       "Total_Mass_g": "20.6",
       "Supplier": "Any laser / waterjet shop; C51000 sheet",
-      "Supplier_PN_or_Search": "C51000 phosphor bronze sheet 0.0625 in; cut from nacelle_nozzle_wear_plate_64mm_{stbd,port}.dxf",
+      "Supplier_PN_or_Search": "C51000 phosphor bronze sheet 0.0625 in; cut from nacelle_nozzle_wear_plate_64mm_stbd.dxf; small holes cut undersize and finish-drilled",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
       "Notes": "Owner 2026-12-13: Brief N option N1, screwed. 1 per nozzle. Slots sized to 0.094 +0.001/-0 in with a go/no-go pin after cutting; tap 3 x #0-80 UNF. Mass MEASURED from the STL x 8.86 g/cm3 [REF-MAT-018]. Price not recorded. Life: 100,000 strokes per nozzle, OWNER SPECIFICATION (not a standard)."
     },
     {
       "Ref": "SCREW-080-SHCS-WP",
-      "Description": "#0-80 socket head cap screw, alloy steel, wear plate to unison ring (from the ring's inboard face)",
+      "Description": "#0-80 x 1/4 in socket head cap screw, alloy steel, wear plate to unison ring (from the ring's inboard face)",
       "Category": "Hardware",
       "Qty": "6",
       "Unit_Mass_g": "0.1",
       "Total_Mass_g": "0.6",
       "Supplier": "McMaster-Carr",
-      "Supplier_PN_or_Search": "#0-80 SHCS, length to suit the 8.0 mm ring (VERIFY)",
+      "Supplier_PN_or_Search": "#0-80 x 1/4 in SHCS",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "3 per nozzle. Threads into the bronze plate; no insert in the nylon (4.6 mm band cannot meet the 2.0 mm boss-wall rule). Mass ESTIMATE. Torque to be set by test."
+      "Notes": "3 per nozzle. Threads into the bronze plate; no insert in the nylon (the 0.181 in (4.6 mm) radial band cannot meet the 0.079 in (2.0 mm) boss-wall rule). Tip ends 0.002 in below the cam face (counterbore floor WP_CB_FLOOR). Mass UNVERIFIED — scaled estimate, see WBS NAC-64-NOZ-WEARPLATE. Torque UNVERIFIED — set by test, see WBS NAC-64-NOZ-WEARPLATE."
     },
     {
       "Ref": "DOWEL-062-SS-WP",
-      "Description": "1/16 in stainless dowel pin, wear plate locator",
+      "Description": "1/16 in x 3/16 in stainless dowel pin, wear plate locator",
       "Category": "Hardware",
       "Qty": "4",
       "Unit_Mass_g": "0.1",
       "Total_Mass_g": "0.4",
       "Supplier": "McMaster-Carr",
-      "Supplier_PN_or_Search": "1/16 in 316 stainless dowel pin, 3/16 in long (VERIFY length)",
+      "Supplier_PN_or_Search": "1/16 in x 3/16 in 316 stainless dowel pin",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "2 per nozzle: press in the printed ring (bore ASSUMED, trial-fit), slip in the plate; unequal spacing keys the plate. Mass ESTIMATE."
+      "Notes": "2 per nozzle: press to the bottom of the ring bore (WP_DOWEL_DEPTH 0.130 in (3.3 mm)), slip in the plate; ends 0.005 in below the cam face; unequal spacing keys the plate. Press bore UNVERIFIED — drawing value, trial-fit, see WBS NAC-64-NOZ-WEARPLATE. Mass UNVERIFIED — estimate, see WBS NAC-64-NOZ-WEARPLATE."
     },
     {
       "Ref": "BRG-6804ZZ",

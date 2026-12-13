@@ -143,6 +143,8 @@ RHO_C510 = 8.86e-3   # g/mm3, C51000 phosphor bronze [REF-MAT-018]
 def wear_plate_g() -> float:
     """Brief N1 bronze cam-slot wear plate, g, from the published STL."""
     p = base.REPO / "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.stl"
+    if NOZ_DIR is not None:   # pivot iteration: same render set as the other nozzle parts
+        p = NOZ_DIR / f"nz_{'F1' if F1 else 'F0'}_wear_plate.stl"
     return float(base.trimesh.load_mesh(p, force="mesh").volume * RHO_C510)
 
 
@@ -221,7 +223,7 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
         # (Z 6.41..8.0 in the ring frame, centroid ~7.2), plus 3 x #0-80 SHCS and 2 dowels (ESTIMATE).
         ("Cam-slot wear plate, C510 bronze (Brief N1)", wear_plate_g(), NOZ_Z + 7.2,
          "MEASURED nacelle_nozzle_wear_plate_64mm_stbd.stl x C510 8.86 g/cm3 [REF-MAT-018]"),
-        ("3 x #0-80 SHCS + 2 x 1/16 in dowel (wear plate)", 0.4, NOZ_Z + 4.0,
+        ("3 x #0-80 SHCS + 2 x 1/16 in dowel (wear plate)", 3 * 0.1 + 2 * 0.1, NOZ_Z + 4.0,
          "ESTIMATE: steel, not weighed"),
         ("8 x nozzle flap (46.6 mm)" if F1 else "8 x nozzle flap (40 mm)",
          4 * noz["flap"] + 4 * noz["flap_seal"], NOZ_Z + FLAP_DZ,

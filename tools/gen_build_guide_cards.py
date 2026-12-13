@@ -571,7 +571,7 @@ CARDS = [
         parts=[
             ("2", "nozzle throat", "PRINT-NOZ64-THROAT"),
             ("2", "unison ring", "PRINT-NOZ64-RING"),
-            ("2", "bronze cam-slot wear plate (handed)", "HW-NOZ64-WEARPLATE"),
+            ("2", "bronze cam-slot wear plate", "HW-NOZ64-WEARPLATE"),
             ("6 + 4", "#0-80 SHCS + 1/16 in dowels", "SCREW-080-SHCS-WP / DOWEL-062-SS-WP"),
             ("8+8", "master + seal flaps, 0.115 in, printed flat", "PRINT-NOZ64-FLAP*"),
             ("2", "nozzle servo + return spring + 105 % stop", "SERVO-KST-CM07"),
@@ -594,7 +594,7 @@ CARDS = [
             ),
             (
                 "NOTE",
-                "Flaps printed flat only. Plates handed. Life 100,000 strokes (OWNER SPEC, not a standard).",
+                "Flaps printed flat only. Plate: port = stbd turned over. Life 100,000 strokes (OWNER SPEC).",
             ),
         ],
         source="Brief N (N1); NOZZLE_64MM_LOAD_STUDY s8; REVN_BUILD_GUIDE_24IN.md 2B-1 to 2C",

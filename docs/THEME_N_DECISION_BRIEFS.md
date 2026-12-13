@@ -1649,7 +1649,7 @@ Checks on the render:
 **Status: DECIDED — N1, screwed** (owner, 2026-12-13: "Go with N1 screwed. Rebake the cg."). Built
 2026-12-13: a 1/16 in C51000 plate (`nacelle_nozzle_wear_plate_64mm_{stbd,port}.{stl,dxf}`) with
 2 × 1/16 in dowels and 3 × #0-80 SHCS inserted from the ring's inboard face into threads tapped in
-the bronze. Heat-set inserts were not used: the 0.18 in (4.6 mm) ring band cannot hold a 2.0 mm boss
+the bronze. Heat-set inserts were not used: the 0.18 in (4.6 mm) radial band of the ring cannot hold a 0.079 in (2.0 mm) boss
 wall. The pivot was re-converged and every 64 mm part re-baked. The bench wear test remains open.
 
 > **Nozzle actuation life: 100,000 full strokes per nozzle. OWNER SPECIFICATION (2026-12-13).**
@@ -1661,7 +1661,7 @@ wall. The pivot was re-converged and every 64 mm part re-baked. The bench wear t
 the printed DuraForm PA CF unison ring. How should the slot be protected against wear?
 
 **Trigger.** `docs/NOZZLE_64MM_LOAD_STUDY.md` section 8 (refined CFD). The slot carries 5.0 lbf (22 N) per pin at the design
-load, after the 2.0 N return spring. That is 1.65 times the earlier 1-D estimate. Owner, 2026-12-13:
+load, after the 2.0 N return spring. The hinge moment is 1.65 times the earlier 1-D estimate; the pin force after the spring is about 1.74 times. Owner, 2026-12-13:
 "Give me a /decision-brief for the cam slot."
 
 **What we know.**
@@ -1704,25 +1704,25 @@ Sliding speed about 0.25 ft/s (0.08 m/s), from a 0.2 s full stroke (ESTIMATE: th
 is not measured).
 
 | Item | **N1 — bronze wear plate** | **N2 — tribo-grade SLS ring (igus iglidur i3)** |
-|---|---|---|
-| What changes | A laser-cut C510 phosphor-bronze plate carries the eight spiral slots and is bonded and dowelled into a recess in the ring's cam face. The pins run on bronze. **The plate must be as thick as the pin's engagement**, or the pin still bears on the polymer below it: 0.040 in (1.0 mm) with engagement cut to match, or 0.060 in (1.5 mm) | The whole unison ring is printed in a self-lubricating SLS powder instead of DuraForm PA CF. Geometry unchanged |
-| Bearing pressure on the slot | 1.0 mm plate: 1,600 psi (11 MPa); 1.5 mm: 1,060 psi (7.3 MPa) | 530 psi (3.7 MPa), the 3.0 mm slot depth unchanged |
-| PV at the slot | 0.9 / 0.6 MPa·m/s | 0.3 MPa·m/s |
-| Dry-wear data | **None found for C510 against stainless.** The nearest dry figure is ToughMet, a Cu-Ni-Sn alloy, dry PV limit 0.56–0.63 MPa·m/s (search result, not fetched). On that guide the 1.0 mm plate is over the limit and the 1.5 mm plate at it | **Manufacturer claims only:** "at least 3 times" the wear resistance of conventional SLS materials in igus's own tests (igus.com product 719 and blog, search results, not fetched; igus.com is not reachable from this session). No independent wear rate |
+| --- | --- | --- |
+| What changes | A laser-cut C51000 phosphor-bronze plate carries the eight spiral slots and is bonded and dowelled into a recess in the ring's cam face. The pins run on bronze. The plate takes the bearing over its thickness; the printed slot below it is relieved so the pin's extra length runs in clearance. Options considered: 0.040 in (1.0 mm) or 0.060 in (1.5 mm); **built at 1/16 in (1.59 mm)**, relieved 0.016 in (0.4 mm) per side | The whole unison ring is printed in a self-lubricating SLS powder instead of DuraForm PA CF. Geometry unchanged |
+| Bearing pressure on the slot | 1.0 mm plate: 1,600 psi (11 MPa); 1.5 mm: 1,060 psi (7.3 MPa); **as built, 1/16 in: 1,000 psi (6.9 MPa)** | 530 psi (3.7 MPa), the 3.0 mm slot depth unchanged |
+| PV at the slot | 0.9 / 0.6 MPa·m/s; as built 0.55 MPa·m/s | 0.3 MPa·m/s |
+| Dry-wear data | **None found for C51000 against stainless.** The nearest dry figure is ToughMet, a Cu-Ni-Sn alloy, dry PV limit 0.56–0.63 MPa·m/s (search result, not fetched). On that guide the 1.0 mm plate is over the limit and the 1.5 mm plate at it | **Manufacturer claims only:** "at least 3 times" the wear resistance of conventional SLS materials in igus's own tests (igus.com product 719 and blog, search results, not fetched; igus.com is not reachable from this session). No independent wear rate |
 | Predicted wear over 100,000 strokes | Cannot be computed without a wear rate; low if the PV guide holds | About 0.0034 in (0.087 mm), if the 3× claim holds against the neat-PA12 bound: inside the 0.008 in (0.2 mm) clearance |
-| Mass, per nozzle | +0.27 oz (+7.7 g) at 1.0 mm, +0.41 oz (+11.5 g) at 1.5 mm (annulus about 1,000 mm² × 8.8 g/cm³, less the PA CF removed). About 0.5–0.8 oz per aircraft | About 0 (ring density not verified) |
+| Mass, per nozzle | Pre-build estimate +0.27 to +0.41 oz (annulus about 1,000 mm², slots not deducted). **As built: +0.31 oz (8.7 g)**, measured: the slots and holes remove about 30 % of the annulus (`tools/nacelle_mass_cg_64.py`) | About 0 (ring density not verified) |
 | Ring stiffness | Unchanged PA CF ring (1,230 ksi / 8,500 MPa), plus the plate | **Unknown.** Tribo powders are usually unfilled polyamide, so expect PA12-class stiffness, about 1/5 of PA CF (inferred, not sourced). The ring also carries the servo ear load and the stop lugs |
 | Temperature | PA CF ring: HDT 351 °F (177 °C) at 1.82 MPa | 230 °F (110 °C) stated by igus (not fetched) |
-| Supply | Any laser or waterjet shop; C510 sheet is a common stock | igus print service or a bureau licensed for the powder; US source not confirmed |
+| Supply | Any laser or waterjet shop; C51000 sheet is a common stock | igus print service or a bureau licensed for the powder; US source not confirmed |
 | New risks | Bond line under impact and thermal cycling (bronze vs PA CF expansion mismatch); galvanic couple bronze / stainless in salt air (small) | Ring creep and cam accuracy if the modulus is low; a second material and supplier; the claims are unverified |
-| Evidence needed before flight | A bench wear run: stainless pin on C510 at 22 N, 0.08 m/s, 1.5 km | A datasheet (modulus, strength, density), a ring stiffness check, and the same bench wear run |
+| Evidence needed before flight | A bench wear run: stainless pin on C5100000 at 22 N, 0.08 m/s, 1.5 km | A datasheet (modulus, strength, density), a ring stiffness check, and the same bench wear run |
 
 **Verdict.** On data alone, neither option is proven. N1 keeps the stiff, hot-rated PA CF ring and
 turns the slot into a metal bearing, at a 0.5–0.8 oz aircraft mass cost and with no dry wear rate for
 the pair. N2 costs no mass and, if igus's claim holds, meets the life with margin, but it trades the
 ring's stiffness and temperature rating for a material nobody has verified.
 
-**Recommendation: N1 at 0.060 in (1.5 mm), stainless pin on C510**, because a stiffness or creep
+**Recommendation (pre-decision): N1 at 0.060 in (1.5 mm), stainless pin on C51000.** Decided as N1, screwed, at 1/16 in (see Status); N0, N2, N3 and N4 were not selected, because a stiffness or creep
 shortfall in the ring (N2's risk) moves every flap at once, while a wear shortfall in N1 is a
 replaceable plate that inspection catches. Run the same bench wear test on both before committing,
 which also gives N2 a fair hearing. Keep a stroke counter in the flight software either way, so the
@@ -1730,14 +1730,14 @@ which also gives N2 a fair hearing. Keep a stroke counter in the flight software
 
 **Sources and status.** Nar, Majewski, Lewis, Wear 522 (2023) 204873, Table 5 (content-checked:
 neat SLS PA12 3.2–4.8 × 10⁻⁴ mm³/N·m on stainless). igus iglidur i3 claims: search results only,
-UNVERIFIED. ToughMet dry PV: search result only, UNVERIFIED. Bronze, igus and ToughMet values must be
+UNVERIFIED. ToughMet dry PV: search result only, UNVERIFIED. C51000 density, modulus and expansion: REF-MAT-018 (verified 2026-12-13); it gives no dry wear rate. Bronze, igus and ToughMet values must be
 confirmed from the makers' datasheets before either option is released.
 
-**What the owner decides.**
+**What the owner decided (2026-12-13):** N1, C51000, 1/16 in, screwed; life 100,000 strokes per nozzle (owner specification). The questions as originally posed:
 1. Option N0–N4.
 2. A nozzle-actuation life requirement (strokes, or flight hours with a stroke rate), so the slot can
    be sized against something real.
-3. If N1: phosphor bronze C510 (the default here) or another plate alloy, and bonded-and-pinned or
+3. If N1: phosphor bronze C51000 (the default here) or another plate alloy, and bonded-and-pinned or
    screwed (#0-80 SAE) attachment.
 
 ## Brief K — The servo-cover-to-ESC-A standoff: what the 10 mm buffer was, and what replaces it (2026-11-30)
