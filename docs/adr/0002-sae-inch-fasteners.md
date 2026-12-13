@@ -3,7 +3,7 @@
 **Status:** accepted (owner, 2026-12-07; fit rule amended 2026-12-12)
 **License:** CC BY-SA 4.0 — see LICENSES/CC-BY-SA-4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
 **AI note:** Drafted by Claude (Sonnet 5.5, Anthropic), 2026-12-13, from the commit trail of
-PR #321. The commits record what the owner decided and when, not why.
+PR #321. The commits record what the owner decided and when; the owner supplied the reason (Why) on 2026-12-13.
 
 Fasteners were metric (M2 DIN 7991 countersinks, M2/M3 inserts and screws) until the owner
 directed on 2026-12-07 that all fasteners shall be SAE (inch) sizes, never metric (root
@@ -13,7 +13,10 @@ whose own threads are metric and that have no SAE-threaded equivalent stay as **
 exceptions** listed in that file's header (today: the QF2822-2300KV motor's 4 × M3 mount
 threads).
 
-**Why:** `UNVERIFIED — the owner's reason is not recorded in the repository; owner to supply.`
+**Why:** The owner prefers base-12 divisions (feet, inches, twelfths) to base-10 ones. The
+airframe was already imperial-primary, so moving the fasteners to SAE brings the remaining
+hardware into the same system; the owner wants everything standardized on one system.
+(Owner's statement to the drafting agent, 2026-12-13.)
 
 **Considered options:**
 
