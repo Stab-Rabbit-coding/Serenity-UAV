@@ -3,9 +3,9 @@
 
 Why this exists: in the Debian OpenFOAM v1912 package used here, every function object
 (forceCoeffs, wallShearStress, yPlus, even residuals) aborts at start-up with
-'error in IOstream "sha1" ... operator<<(Ostream&, const word&)', in the solver and in
-postProcess alike.  The solver itself runs.  So the wall integrals are done here from the
-written mesh and fields:
+an IOstream error in its digest (hash) stream (operator<<(Ostream&, const word&)), in the
+solver and in postProcess alike.  The solver itself runs.  So the wall integrals are done here
+from the written mesh and fields:
 
   pressure  p_face = p of the owner cell (the airfoil patch is zeroGradient for p);
   shear     tau = nu * U_t / d, U_t the owner-cell velocity tangent to the face, d the

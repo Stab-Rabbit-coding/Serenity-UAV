@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """post.py -- lift, drag, pitching moment, wall shear and y+ for a wing-section RANS case.
 
-The Ubuntu OpenFOAM v1912 build aborts every function object with a "sha1" IOstream error
+The Ubuntu OpenFOAM v1912 build aborts every function object with an IOstream error in its digest
+(hash) stream
 (docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md), so
 mkcase.py writes `functions { }` and this script integrates the forces itself from the written
 ASCII fields, using numpy only:

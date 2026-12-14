@@ -19,7 +19,7 @@ thickness is therefore set explicitly (BL_THICK below).  Diagnosis, 2026-12-14:
 docs/solutions/runtime-errors/gmsh-boundary-layer-thickness-ignores-nblayers.md.
 
 Function objects: none.  Every function object (forceCoeffs, wallShearStress, yPlus, and the
--postProcess route) aborts with a "sha1" IOstream error in the Ubuntu OpenFOAM v1912 build
+-postProcess route) aborts with an IOstream error in its digest (hash) stream in the Ubuntu OpenFOAM v1912 build
 (docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md), so
 lift, drag, moment, wall shear and y+ come from post.py, which reads the written fields.
 
