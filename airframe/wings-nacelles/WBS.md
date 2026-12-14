@@ -1807,7 +1807,8 @@ analysis by Claude (Claude Opus 5, Anthropic) under the author's direction, per
     so the blocker recorded at Rev S4 is lifted. What remains is to route and
     strain-relieve it from the disconnect bay to each ESC, which needs the
     conductor OD that `WING_ATTACH_INTERFACE.md` OI-1 still does not record.
-- [ ] **[OPEN] Window structural allowance.** Two 62 × 35 mm windows 180° apart
+- [x] **[OPEN] Window structural allowance.** Two 62 × 35 mm windows 180° apart
+    **CLOSED 2026-12-14 (Theme N sweep, group A; ENGINEERING REVIEW REQUIRED):** computed on the published 64 mm stbd pod (G1 bays; the 62 x 35 mm two-window layout is superseded), sections rasterised at 0.1 mm, covers off (open) and on (doubler). I_min open / covered: 0.98e6 / 1.32e6 mm4 at Z 70, 1.35e6 / 1.64e6 at Z 115, 1.03e6 / 1.53e6 at Z 130 (windows cost 18-33 %). Bending from the roll-up masses about the pivot at an ASSUMED ultimate n = 5.7 (14 CFR 23 normal-category limit 3.8 x FoS 1.5, self-adopted; Part 107 sets no structural basis): M <= 0.65 N.m (5.7 lbf.in), plus the 0.39 N.m ultimate gyroscopic moment of NAC-64-TILT-01, gives <= 0.05 MPa (7 psi). Torsion, the open-window case: both stages' reaction 0.47 N.m x 1.5 as an open section (b 250 mm, t 3 mm ASSUMED) gives ~0.95 MPa (138 psi). Allowable: PA CF 84 MPa XY tensile (datasheet; Z and shear requires_verification). Margins are two orders of magnitude; the windows do not govern. Script in the sweep commit message; re-run if the bays move.
     in the pod's principal bending section, closed by bolted covers acting as
     doublers. Section modulus with and without the windows is not yet computed.
 
