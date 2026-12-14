@@ -376,6 +376,9 @@ inserts, open mouth.)
     recorded (T/W 1.419); the exit text was reworded the same day (above). SPAR-25-6 and SPAR-02 closed against D5
     2026-12-14 (owner, Brief O). Still blocking: SPAR-20-ALLOW, SPAR-20-AERO
     (outside data); Brief N1 bench wear test and the Brief P bench check (ring coupons at 0.25 / 0.5 / 1.0 in·lbf, 48 h at 140 °F (60 °C)); P1-P3 decided and built 2026-12-14 (0.25 in·lbf + threadlocker, slotted bronze dowel holes, slip-fit ring dowel bores).
+  - **Open, 2026-12-14 sprint close (`docs/handoffs/2026-12-14-S6-sweep-close.md`).** Briefs O/P built; sweep
+    groups B and A worked. Exit still blocked by SPAR-20-ALLOW (procurement) and SPAR-20-AERO (owner: O-3 by
+    XFOIL or RANS). All open findings turned over to the child session.
   - **2026-12-14:** the owner set a 0.9 tandem factor (NAC-64-TANDEM-FACTOR): ledger hover_twin_2200 AUW 14.84 lbm (6,732 g), T/W 1.27; heaviest_4000_payload 1.23 (floor 1.2). The T/W 1.419 above is superseded. SPAR-20-AERO: XFOIL section polars done (`docs/WING_SECTION_XFOIL_2026-12-14.md`); whether they meet Brief O-3 or a RANS run is owed is an owner question.
 - Est. 1 / 2 / 3.
 

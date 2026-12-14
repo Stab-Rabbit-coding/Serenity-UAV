@@ -12027,6 +12027,13 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-12-14-S6-sweep-close.md": {
+      "description": "What changed (PR #326, since the 2026-12-13 S6 close)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -15175,6 +15182,13 @@
     },
     "docs/solutions/logic-errors/mesh-skin-check-exclusion-mask-hid-the-breach.md": {
       "description": "A skin-thickness tool's exclusion mask hid the worst breach",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/logic-errors/move-a-derate-to-the-source-then-delete-every-downstream-copy.md": {
+      "description": "Context",
       "tags": [
         "documentation"
       ],
@@ -18976,6 +18990,7 @@
       "docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md",
       "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md",
       "docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md",
+      "docs/handoffs/2026-12-14-S6-sweep-close.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -19376,6 +19391,7 @@
       "docs/solutions/logic-errors/mating-face-aperture-allowlist.md",
       "docs/solutions/logic-errors/mesh-boolean-layout-proofs-silent-zero-volumes-and-shared-profiles.md",
       "docs/solutions/logic-errors/mesh-skin-check-exclusion-mask-hid-the-breach.md",
+      "docs/solutions/logic-errors/move-a-derate-to-the-source-then-delete-every-downstream-copy.md",
       "docs/solutions/logic-errors/twisted-extrusion-worm-thread-needs-a-transverse-section-from-the-lead.md",
       "docs/solutions/runtime-errors/autopep8-splits-fstrings-that-only-python312-can-parse.md",
       "docs/solutions/runtime-errors/curaengine-hangs-on-overlapping-mesh-faces.md",
