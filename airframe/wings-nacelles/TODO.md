@@ -18,22 +18,11 @@
 
 - [ ] ASTM D3039/D695 coupon test for the CF-PLATE-2MM bending allowable…
 
-##### 1.1.2.1 *Rev R1a — spar straightened + camber-centered + EDF cableway (2026-07-07)*
-→ full detail: `WBS.md` §1.1.2.1
-
-- [ ] Re-render and re-bake both wings (Rev S1b OML change)
-
 ##### 1.1.3.1 *Nozzle*
 → full detail: `WBS.md` §1.1.3.1
 
-- [ ] [OPEN — IMPLEMENT] Servo linkage + schedule tool (plan U2)
-- [ ] [OPEN — IMPLEMENT] Ring stops, spring seat, full-stroke slotted pull…
-- [ ] [OPEN — IMPLEMENT] Servo mount, pod pocket, flush cover + fit check…
-- [ ] [OPEN — DECISION D-NZ-1] Gateway variant (plan U6) — V1
-- [ ] [OPEN — IMPLEMENT] BOM + REFERENCES (plan U7)
 - [ ] [OPEN — BENCH] Servo-drive verification (plan U8)
 - [ ] [OPEN — FOLLOW-UP] `airframe/FreeCAD-scripts/Makefile` still has a…
-- [ ] [OPEN — VERIFY] Mass/CG impact of the shingle
 - [ ] [OPEN — VERIFY] Seal-flap aerodynamic step
 
 ##### 1.1.3.7 *Rev S4 — fixed-spar trunnion, skewer removal, print readiness*
@@ -47,7 +36,6 @@
 
 - [ ] [OPEN — NEW, and it is a safety item] The bay is now an unfiltered…
 - [ ] [OPEN — the flow, not the geometry] Bay velocity is not verified
-- [ ] 50 A sustained is not survivable on any path evaluated
 - [ ] Window structural allowance
 
 ##### 1.1.3.6 *Tilt-Angle Feedback — Hall Sensor at the Wing/Nacelle Joint*

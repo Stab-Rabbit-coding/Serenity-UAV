@@ -612,7 +612,8 @@
     **Still gated on the re-bake — do not print either wing or cargo shell yet.**
     See the two open items directly below.
 
-- [ ] **[OPEN] Re-render and re-bake both wings (Rev S1b OML change).** The tip
+- [x] **[OPEN] Re-render and re-bake both wings (Rev S1b OML change).** The tip
+    **CLOSED 2026-12-14 (Theme N sweep, group B):** the wing STLs were exported 2026-10-31 after the last geometry change; the only later source commit (80dd1a8) changed comments. The tip is now THICKNESS_SCALE_TIP 2.20, checked by SPAR-20-TSCALE (closed 2026-11-28). The 1.45 envelope figures below are history.
     OML changed twice over: `THICKNESS_SCALE_TIP` 1.25 → 1.45, and
     `s1223_section()` now scales **thickness only** about the camber line instead
     of scaling all of y (see §1.1.2 note below). The baked wing STLs and
@@ -826,18 +827,23 @@
         `airframe/AGENTS.md` requirement reworded ("scheduled on measured nacelle tilt",
         105 % from 90° to 135°, fail to 105 %), sync-gear/pushrod SCADs + gear-compare WIP
         archived, Makefile targets and overlay §6 retired.
-    - [ ] **[OPEN — IMPLEMENT] Servo linkage + schedule tool (plan U2)** —
+    - [x] **[OPEN — IMPLEMENT] Servo linkage + schedule tool (plan U2)** —
+        **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded by the 64 mm nozzle drive (KST CM07, F1-B bellcrank; `tools/nozzle64_f1_drive.py`, `tools/nozzle_servo_linkage_64.py`).
         `tools/nozzle_servo_linkage.py`: ring angle vs servo angle, spring/servo margins, and a
         tilt→ring→PWM table held flat from 90° to 135°.
-    - [ ] **[OPEN — IMPLEMENT] Ring stops, spring seat, full-stroke slotted pull ear (plan U3)**
+    - [x] **[OPEN — IMPLEMENT] Ring stops, spring seat, full-stroke slotted pull ear (plan U3)**
+        **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded: the 50 mm iris is retired; the 64 mm ring (`nacelle_nozzle_iris_64mm.scad`) carries its own stops, spring groove and drive.
         in `nacelle_nozzle_iris.scad`.
-    - [ ] **[OPEN — IMPLEMENT] Servo mount, pod pocket, flush cover + fit check (plan U4)** —
+    - [x] **[OPEN — IMPLEMENT] Servo mount, pod pocket, flush cover + fit check (plan U4)** —
+        **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded: BMS-101DMG replaced by the KST CM07 (D-SV-1); pocket and cover built under F1 (NAC-64-SERVO-COVER).
         BMS-101DMG (8 mm case) forward of the ring inside the canonical shell; faired blister
         only with owner sign-off.
-    - [ ] **[OPEN — DECISION D-NZ-1] Gateway variant (plan U6)** — V1: the AK7455 encoder lane's
+    - [x] **[OPEN — DECISION D-NZ-1] Gateway variant (plan U6)** — V1: the AK7455 encoder lane's
+        **CLOSED 2026-12-14 (Theme N sweep, group B):** decided V2 by the owner 2026-10-03; tracked as NAC-64-GW-V2.
         spare `FLEX_PWM_IO`. V2: a dedicated N_STACKS=1 gateway. Mounting, wiring, weight and
         CG are compared in `docs/NACELLE_NOZZLE_SERVO_SPEC.md` (to be written).
-    - [ ] **[OPEN — IMPLEMENT] BOM + REFERENCES (plan U7)** — `SERVO-NOZZLE`, spring, pull link,
+    - [x] **[OPEN — IMPLEMENT] BOM + REFERENCES (plan U7)** — `SERVO-NOZZLE`, spring, pull link,
+        **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded: BOM carries SERVO-KST-CM07 and its #1-72 screws, nut plates and tab; PUSHROD-BALL-M3 and PRINT-PUSHROD-CRANK are quantity 0. BALLSTUD-M3 stays (iris ball stud, held at M3 by the owner, NAC-64-SAE). F_NOZ fusing is NAC-64-SERVO-RAIL.
         mount, `FUSE-F_NOZ`, `SW-F_NOZ`, contingent level shifter. Retire `PUSHROD-BALL-M3`,
         `BALLSTUD-M3`, `PRINT-PUSHROD-CRANK`.
     - [ ] **[OPEN — BENCH] Servo-drive verification (plan U8)**:
@@ -895,7 +901,8 @@
         2.874 cm³ → 3.7 g at 1.27 g/cm³ PETG); at 2.5 mm wall with 3 × 0.4 mm
         perimeters the section is effectively solid, so the previous 2 g/flap
         figure was an under-estimate.
-    - [ ] **[OPEN — VERIFY] Mass/CG impact of the shingle.** Flap-set mass rises
+    - [x] **[OPEN — VERIFY] Mass/CG impact of the shingle.** Flap-set mass rises
+        **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded by the 64 mm roll-up (`tools/nacelle_mass_cg_64.py`): flaps 0.115 in, pivot re-converged 2026-12-13 (residual +0.03 mm).
         32.0 g → 56.8 g (1.13 oz → 2.00 oz), i.e. **+24.8 g (+0.87 oz) total,
         +12.4 g (+0.44 oz) per nacelle**, all of it aft of and outboard of the
         tilt pivot. Re-check the Rev S2 CG band (≈109–112 mm) and the tilt-servo
@@ -1779,7 +1786,8 @@ analysis by Claude (Claude Opus 5, Anthropic) under the author's direction, per
     by which `nacelle_esc_thermal.py` scales the board's natural-convection
     resistance for forced flow, are the two weakest numbers in the analysis.
     Needs CFD or a bench flow test.
-- [ ] **[OPEN] 50 A sustained is not survivable on any path evaluated.** All
+- [x] **[OPEN] 50 A sustained is not survivable on any path evaluated.** All
+    **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded: the 50 A board is replaced by the 70 A Open-Secure-ESC (OD-3, 2026-11-12); its thermal qualification is NAC-64-ESC70-QUAL.
     three options exceed 125 °C at 50 A. Bleed air reaches **≈ 45 A continuous**
     at the limit, against a 28 A hover and a 50 A board rating. Two omissions
     make even that optimistic: switching loss is not in the 21.72 W (those are
@@ -2094,6 +2102,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
 **Standing flags (do not lose):**
 
 - [ ] **NAC-MOULD-01 — nacelle mould-line conformance + nozzle shortening.**
+    **2026-12-14 sweep:** (a) superseded by F1 (hinge at the canonical root, flaps 46.6 mm); (c) done by
+    NAC-64-CANON-01.a (cowl faired into the canon). Still open: (b) the housing ovalising at the aft end.
     Owning plan: `docs/plans/2026-08-29-005-nacelle-mould-line-conformance-plan.md`
     (requirements-only). Three deviations from the canonical shell, one of them
     a flight-safety item: (a) flaps 40 → **30 mm** to cut the aft overhang
@@ -2342,7 +2352,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             aft cuts the closed design load at the ear 10.8 -> 2.2 N and keeps the gas opening
             (fail-open) at every angle with 2.3 mm to the c.p.  Confirm the c.p. by axisymmetric
             CFD (openfoam-cfd) before moving the hinge; >= 13 mm the gas closes the nozzle.
-        - [ ] **NAC-64-NOZ-ROOT — nozzle hinge at the canonical petal root, petals to the canonical
+        - [x] **NAC-64-NOZ-ROOT — nozzle hinge at the canonical petal root, petals to the canonical
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** built: P64_NOZ_LAYOUT "F1" is the default since the S5 flip (2026-12-06; `nacelle_64_scale.scad`). Open follow-ons stay in their own items (ROOT-ESC, SERVO-HOLD).
             tip (owner direction 2026-11-21; brief first: `docs/THEME_N_DECISION_BRIEFS.md` brief F,
             `tools/nozzle64_hinge_root_brief.py`; DECIDED F1, owner 2026-11-22: bellcrank drive first, then
             the B80 and lead-slot clashes).** Canonical root
@@ -2353,7 +2364,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             the new housing zone (4,060 mm3); also A324 0.40 mm, CM07 0.48 mm, motor-2 lead slot,
             brief E's cover-screw site, R11 assert.  Supersedes the drive geometry of
             NAC-64-SERVO-L1 if adopted.
-        - [ ] **NAC-64-SERVO-F1B — F1 nozzle drive: bellcrank design done 2026-11-22 (owner direction:
+        - [x] **NAC-64-SERVO-F1B — F1 nozzle drive: bellcrank design done 2026-11-22 (owner direction:
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** built: F1-B is in the servo SCAD and selected by P64_NOZ_LAYOUT; the hold re-check is load study sections 9-10 (NAC-64-SERVO-HOLD).
             add a bellcrank for mechanical advantage); build it into the tools and SCAD.**
             `tools/nozzle64_f1_drive.py` (PASS): CM07 shaft az 275.9 deg, Z 137.35 (17.9 mm
             forward); 7.5 mm horn, 13.9 mm link, radial-pin bellcrank at az 268.2, Z 146.0,
@@ -2363,7 +2375,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             (`nozzle_servo_linkage_64.py`) and SCAD with the F1 station, pocket / cover / screw 1
             moved forward, ring rod-clearance cut re-made, horn standoff confirmed on hardware.
             Supersedes NAC-64-SERVO-L1.
-            - [ ] S5 build start (2026-11-28): the iris renders with FLAP_LENGTH 46.6 (solve 9.93 /
+            - [x] S5 build start (2026-11-28): the iris renders with FLAP_LENGTH 46.6 (solve 9.93 /
+                **CLOSED 2026-12-14 (Theme N sweep, group B):** done in S5: cam re-derived, pocket/cover moved, generator run; pivot re-converged (107.25 mm, 2026-12-13).
                   -1.97 deg, no asserts). The pod at P64_Z_NOZ 160.25 fails R11
                   (EDF2_Z_EXIT <= NOZZLE_RING_Z) as Brief F predicted. R11 RESTATED 2026-11-28 as a
                   radial gate: at F1 the can tail is 1.65 mm aft of the hinge and the closed flaps'
@@ -2443,7 +2456,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   Carried, same as F0: the solid hinge knuckles overlap the throat
                   (about 1,600-1,760 mm3, F0 1,620-1,815); at closed the master and seal shingles
                   overlap 65 mm3 (F0 43). Both are modelling conventions to confirm before printing.
-            - [ ] L1 -> F1-B swap in the servo SCAD (2026-11-29, in progress): F1-B is emitted by
+            - [x] L1 -> F1-B swap in the servo SCAD (2026-11-29, in progress): F1-B is emitted by
+                **CLOSED 2026-12-14 (Theme N sweep, group B):** done: F1-B is the built drive (S5).
                   `nozzle64_f1_drive.py --scad` (`nozzle_servo_f1b_params.scad`, NF1_*, with the
                   solved non-linear bellcrank/horn tables) and selected by P64_NOZ_LAYOUT (NV_*).
                   Under F1: CM07 lug envelope cut + 2 M2 heat-set inserts; cover span Z 115-158.25;
@@ -2475,7 +2489,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   (at the limit), end margins 1.30 / 2.55, stall 1.78, mid-stroke continuous 0.44.
                   SCAD measured: pocket -> ESC A bay wall 2.24 mm; cover screws re-sited
                   (252.5/118, 289.5/118, 251/156) all solid to 2 mm; forward lug insert solid.
-            - [ ] OPEN (owner): the AFT CM07 lug hole lands in the moving link/bellcrank sweep
+            - [x] OPEN (owner): the AFT CM07 lug hole lands in the moving link/bellcrank sweep
+                **CLOSED 2026-12-14 (Theme N sweep, group B):** decided by Brief J: J1a (owner 2026-12-06).
                   (35 % of the 2 mm boss ring inside the 0.6 mm-clearance sweep; 64 % solid). The
                   CM07 holes sit 2 mm past each body end, so the boss also meets the case pocket.
                   Options: retain the aft lug by the cover (pad), a short screw with less engagement,
@@ -2488,7 +2503,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   through a 0.5 mm thermal pad (58.6-60.8 C for PA CF k 0.8-1.2; 65.6 C at k 0.45, just
                   over the 65 C rating; 74-85 C at k <= 0.25). Close by measuring PA CF through-plane k or a bench test at the hot-day
                   case; bay air (issue #23), ambient and servo heat are ESTIMATE / ASSUMED.
-            - [ ] **NAC-64-SERVO-COVER — F1 servo cover retention (owner decision 2026-11-30: forward
+            - [x] **NAC-64-SERVO-COVER — F1 servo cover retention (owner decision 2026-11-30: forward
+                **CLOSED 2026-12-14 (Theme N sweep, group B):** the item's own text records it DONE 2026-12-05.
                   tongue under a skin lip; every cover screw aft or on the sides, on floor-anchored
                   bosses clear of the moving sweep).** Basis: the 2026-12-01 rim scan found no site on
                   the cover rim with a full 2.0 mm wall round an M2 insert (J1a and J2).
@@ -2558,7 +2574,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   `hollow_cavity()`'s 48-facet grid dips within 0.18 mm of `cavity_duct_wall()`, cutting
                   a 0.78 mm3 lens off the cavity (a trapped-powder pocket). The sector is now kept solid,
                   X-mirrored for port (az 215-228). Both pods watertight, no void above 0.002 mm3.
-            - [ ] BRIEF J (owner 2026-11-29: "full /decision-brief, it hits multiple disciplines") --
+            - [x] BRIEF J (owner 2026-11-29: "full /decision-brief, it hits multiple disciplines") --
+                **CLOSED 2026-12-14 (Theme N sweep, group B):** Brief J DECIDED J1a (owner 2026-12-06), `docs/THEME_N_DECISION_BRIEFS.md`.
                   aft CM07 lug retention. IN PROGRESS. Facts so far:
                   (1) BUG FIXED: under F1 the dorsal shroud (generated round L1, added after the
                   pod cuts) refilled 2,818 mm3 = 89 % of the F1 servo pocket; it now has the drive
@@ -2608,7 +2625,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             Z 109.73.  Issue #23 updated to the G1 per-bay envelope (2026-11-22).
             - [ ] Lead slot re-sited to the ESC-B bay azimuth, ending at the F1 pocket face
                   (Z 160.25); B80 re-checked.
-            - [ ] PIVOT_Z_64 -> 109.73 via PIVOT-RC; hull re-bake; tilt-sweep (-5..+135 deg),
+            - [x] PIVOT_Z_64 -> 109.73 via PIVOT-RC; hull re-bake; tilt-sweep (-5..+135 deg),
+                **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded: the pivot was re-converged on the built F1 design (PIVOT_Z_64_F1 107.25 mm, 2026-12-13; residual +0.03 mm), with tilt sweep and ledger.
                   OD-17 fairing and canonical nacelle-to-wing placement re-checks; AUW ledger.
             - [x] F1-B review fixes, 2026-12-06.
                   - **Bellcrank bosses:** Ø5.8 arm ends round the Ø1.8 M2 taps and a Ø6.1 hub
@@ -2786,7 +2804,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   `esc_f1_pivot_iter.G1_ESC_Z` updated.
             - [ ] ESC A's logic shortfall grows from 0.94 to 1.78 mm: carry into the issue #23
                   envelope re-issue (S4).
-            - [ ] `tools/esc70_design.json` (OD-3, brief A) carries the same mirrored keep-outs;
+            - [x] `tools/esc70_design.json` (OD-3, brief A) carries the same mirrored keep-outs;
+                **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded for bay positions by G1, as the item says; brief A is not re-cited.
                   brief A's bay figures were computed with them.  Superseded for bay positions by
                   G1; re-run brief A only if OD-3 numbers are cited again.
         - [ ] **NAC-64-ESC-SKIN-RAY — BLOCKER (found 2026-11-22): the ESC bay tools read the
@@ -2971,7 +2990,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         +2.02 mm), chosen by /ce-optimize run nds-1 (14 experiments). Fit
         (manifold3d): drive inside OML 0, shroud vs housing 0, drive vs housing
         0, ring vs linkage 0/0, stops engage, nozzle slide-off 0.
-        - [ ] **SERVO-01.a** — pod + nozzle + cover + bellcrank re-render, bake,
+        - [x] **SERVO-01.a** — pod + nozzle + cover + bellcrank re-render, bake,
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** done in S5/S6: every 64 mm part re-rendered and re-baked, pivot re-converged, census and gates re-run (2026-12-13).
             mass/CG (PIVOT_Z re-converge), census re-run.
         - [x] **SERVO-01.b** — CLOSED 2026-11-28 by the published KST CM07 sheet (owner direction: use
               the published specifications; sheet 2026-05, `avionics/datasheets/kst/`, extraction
@@ -3316,7 +3336,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         branch current at the ESC input wherever it fits the board (44 x 33 mm, OSESC-NAC; and
         OSESC-TAIL-1); the per-branch chokes leave the Flight Engineer, and the bulk ripple
         capacitance of item (4) is the ESC's own (`docs/plans/2026-11-19-001-feat-flight-engineer-split-relayout-plan.md`).
-    - [ ] **NAC-64-ESC-80A — 80 A Open-Secure-ESC builds (owner 2026-10-03,
+    - [x] **NAC-64-ESC-80A — 80 A Open-Secure-ESC builds (owner 2026-10-03,
+        **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded by OD-3 (owner 2026-11-12: 70 A accepted, 80 A builds not pursued). Sub-items closed with it, except 80A.h (Open-Secure-ESC repo follow-ups).
         Stab-Rabbit-coding: two 80 A 6S ESCs that fit against the 64 mm thrust
         tube; supersedes NAC-64-ESC-70A, the earlier 70 A placeholder).** The
         ESCs are Open-Secure-ESC builds, not purchased parts. Their other axes
@@ -3326,10 +3347,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         Mass rows in `tools/nacelle_mass_cg_64.py` stay at 42 g (0.093 lbm)
         ASSUMED until a placed board is weighed. Feeds plan U10 (PDB, fusing,
         conductors).
-        - [ ] **NAC-64-ESC-80A.a — variant A, all wires leave one end** (Open-
+        - [x] **NAC-64-ESC-80A.a — variant A, all wires leave one end** (Open-
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded by OD-3.
             Secure-ESC "Same-end, opposite faces" egress row; that row is still
             Open/unresolved and needs a stackup plus an inner-plane shield fix).
-        - [ ] **NAC-64-ESC-80A.b — variant B, phase leads leave the opposite
+        - [x] **NAC-64-ESC-80A.b — variant B, phase leads leave the opposite
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded by OD-3.
             end from pack + signal** (the "Opposite-end" row, with the signal
             connector moved to the pack end).
         - [x] **NAC-64-ESC-80A.c — fit conflict to resolve** (RESOLVED by .i, 2026-10-03). The current bay
@@ -3373,7 +3396,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             [REF-NASA-001 Table 7-1] live in the skin-thin rings beyond the
             board where possible. Rejected: WE-SHC 3670110 (2.8 mm ref breaks
             the 2.0 mm power-bay cap), 4 mm in-layout lane (T_ch 379 °C).
-        - [ ] **NAC-64-ESC-80A.j — open items behind that result:** (1) re-site
+        - [x] **NAC-64-ESC-80A.j — open items behind that result:** (1) re-site
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded by OD-3 (the 70 A bay work is NAC-64-ESC-BAYS / ESC-OUTLINE).
             the bay-tied webs (Z 74.35 / 139.85) and the cooling ports to the
             four new bays; (2) 1210 bulk caps sourced ≤ 2.0 mm tall (power-bay
             cap); (3) phase/pack/signal lead ODs and bullet length measured
@@ -3385,7 +3409,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             0.76 in (19.4 mm) pack terminal row — 0.2 mm egress margin, confirm
             in placement. Review 2026-10-03 (ce-code-review) moved thermal to
             per-ESC fitted area: T_ch 76.6 °C (hotter ESC, B), still ≤ 125.
-        - [ ] **NAC-64-ESC-80A.k — RE-OPENED 2026-10-04: the dorsal nozzle servo
+        - [x] **NAC-64-ESC-80A.k — RE-OPENED 2026-10-04: the dorsal nozzle servo
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded by OD-3 and the G1 bay layout.
             and shroud took variant A's space (Claude Opus 5.5).** The owner's
             spine servo (`nacelle_nozzle_servo_64mm.scad`, pocket az 250–292,
             Z 138–187, starboard frame) and the resized dorsal shroud
@@ -3430,7 +3455,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             **RESOLVED 2026-11-12: owner accepted the 70 A ESC (OD-3, NAC-64-ESC70-QUAL);**
             (d) PWR-CONN-01 / fuse sizing against 57.0 A per fan; (e) the 2135 gf record below
             is historical.
-        - [ ] **NAC-64-ESC-80A.m — SUPERSEDED 2026-11-02 by NAC-64-EDF-2300KV (the 2400 KV basis
+        - [x] **NAC-64-ESC-80A.m — SUPERSEDED 2026-11-02 by NAC-64-EDF-2300KV (the 2400 KV basis
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** closed as marked.
             below was never specified or authorized). The 70 A conclusion was re-derived for the
             2300 KV and accepted by the owner on 2026-11-12 (OD-3, above). Historical:
             70 A is sufficient (2026-10-05, Claude Opus
@@ -3459,7 +3485,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             `nacelle_mass_cg_64.py` (K/A) and the shroud generator are absolute
             and in active work. The CG shown by the harness for scaled pods is not
             valid until `nacelle_mass_cg_64.py` is re-run on a re-rendered pod.
-        - [ ] **NAC-64-ESC-80A.l — existing pod conflict, independent of the 80 A
+        - [x] **NAC-64-ESC-80A.l — existing pod conflict, independent of the 80 A
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** resolved: the pod SCAD no longer has ESC_BAY_AZ; bays follow G1.
             boards:** `nacelle_pod_64mm_tandem.scad` still cuts an ESC bay at
             `ESC_BAY_AZ` 248 (port 292) and the stage-2 motor-lead slot at az
             248, Z 119→nozzle ring. Both lie inside the new dorsal shroud, and the
@@ -3469,7 +3496,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             faceted PCB carries an LQFP-64 MCU while the schematic is RHB
             VQFN-32; the decision-matrix Amperage sheet still lists IRFB4110
             TO-220 although every build uses TPHR8504PL [OSE 49].
-        - [ ] **NAC-64-ESC-80A.e — re-run `tools/nacelle_esc_bay_fit.py` and the
+        - [x] **NAC-64-ESC-80A.e — re-run `tools/nacelle_esc_bay_fit.py` and the
+            **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded: the bay fit is G1 (NAC-64-ESC-OUTLINE).
             cooling ports (NAC-64-GEOM-02)** against the chosen bay.
         - [x] **NAC-64-ESC-80A.f — record lessons learned** (ce-compound): `docs/solutions/design-patterns/annular-esc-bay-length-is-set-by-radial-stack-not-panel-width.md`.
     - [x] **NAC-64-PROP-01 — proportions optimised (owner 2026-10-03: "minimum
