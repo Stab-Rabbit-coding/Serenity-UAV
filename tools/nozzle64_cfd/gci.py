@@ -49,7 +49,8 @@ def gci(n, phi):
     s = math.copysign(1.0, e32 / e21)
     p = 1.0
     for _ in range(500):
-        p = abs(math.log(abs(e32 / e21)) + math.log((r21 ** p - s) / (r32 ** p - s))) / math.log(r21)
+        q = math.log((r21 ** p - s) / (r32 ** p - s))
+        p = abs(math.log(abs(e32 / e21)) + q) / math.log(r21)
     e_a = abs(e21 / phi[0])
     out.update({"oscillatory": s < 0, "p": p,
                 "phi_ext": (r21 ** p * phi[0] - phi[1]) / (r21 ** p - 1),
