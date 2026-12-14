@@ -10889,6 +10889,13 @@
       ],
       "archived": false
     },
+    "docs/MASS01_THEME_N_REVIEW_2026-12-14.md": {
+      "description": "MASS-01 retroactive review: Theme N mass growth (2026-12-14)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/MASS_AUDIT_CARGO_WING_ROOT.md": {
       "description": "Mass Audit \u2014 Cargo Section and Wing Roots (Rev S1g)",
       "tags": [
@@ -18837,6 +18844,7 @@
       "docs/LG_SIDE_HIT_FAILURE_MODES.md",
       "docs/LICENSE",
       "docs/MANIFEST.json",
+      "docs/MASS01_THEME_N_REVIEW_2026-12-14.md",
       "docs/MASS_AUDIT_CARGO_WING_ROOT.md",
       "docs/MASS_AUDIT_MIDDLE_REAR_SECTIONS.md",
       "docs/MATSPEC_SLS_PA_CF.md",
