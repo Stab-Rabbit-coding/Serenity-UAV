@@ -25,6 +25,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from typing import Any
 
 import matplotlib
 
@@ -111,9 +112,17 @@ def axial_section(m: trimesh.Trimesh, az: float):
         s = (c[:, 1:3] - np.array([0.0, PZ])) @ d[1:]
         if len(u) > 3:
             polys.append(Polygon(np.c_[u, s]).buffer(0))
-    solid = None
-    for p in sorted(polys, key=lambda p: -p.area):
-        solid = p if solid is None else solid.symmetric_difference(p)
+    return _even_odd(polys)
+
+
+def _even_odd(polys: list) -> Any:
+    """Even-odd union of section loops (outer skin minus bores), largest first."""
+    if not polys:
+        return None
+    ordered = sorted(polys, key=lambda p: -p.area)
+    solid: Any = ordered[0]
+    for p in ordered[1:]:
+        solid = solid.symmetric_difference(p)
     return solid
 
 
@@ -126,10 +135,7 @@ def radial_section(m: trimesh.Trimesh, u: float):
     for c in sec.discrete:
         yl, zl = c[:, 1], c[:, 2] - PZ
         polys.append(Polygon(np.c_[zl, -yl]).buffer(0))   # part x = z_l - PZ, part y = -y_l
-    solid = None
-    for p in sorted(polys, key=lambda p: -p.area):
-        solid = p if solid is None else solid.symmetric_difference(p)
-    return solid
+    return _even_odd(polys)
 
 
 def clear_radius(solid, about=(0.0, 0.0)) -> float:
@@ -197,16 +203,16 @@ def head_sweep(wing: trimesh.Trimesh) -> dict:
             "I-C #2-56": (bolt_layout(F256)["bolt_r"], BOLT_ANGLES_NEW["I-C #2-56"], F256)}
     pq = trimesh.proximity.ProximityQuery(wing)
     for nm, (rb, angs, f) in lays.items():
-        pts = []
+        pl: list[list[float]] = []
         for a in angs:
             for t in np.linspace(0, 2 * math.pi, 24, endpoint=False):
                 for h in (0.0, f["head_h"]):
                     cx = rb * math.cos(math.radians(a)) + f["head_d"] / 2 * math.cos(t)
                     cy = rb * math.sin(math.radians(a)) + f["head_d"] / 2 * math.sin(t)
                     u = FLANGE_Z + FLANGE_T + h
-                    pts.append([u + X0, -cy, cx + PZ])
-        pts = np.asarray(pts)
-        best = (1e9, None)
+                    pl.append([u + X0, -cy, cx + PZ])
+        pts = np.asarray(pl)
+        best: tuple[float, float] = (1e9, float("nan"))
         for deg in np.arange(-6.0, 141.01, 1.0):
             p = trimesh.transform_points(pts, asm.tilt_matrix(deg))
             d = -pq.signed_distance(p)          # trimesh: positive inside -> flip
