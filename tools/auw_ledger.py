@@ -358,6 +358,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "TAB-SS-CM07": (2, "pivot"),
     "SCREW-256-COVER-NSV": (4, "pivot"),
     "INSERT-256-BRASS-NSV": (4, "pivot"),
+    "SCREW-256-BH-NOZ64": (4, "pivot"),     # NAC-64-NOZ-RET-F1 pod ears
+    "INSERT-256-BRASS-NOZ64": (4, "pivot"),
     "PRINT-NOZ64-SERVO-COVER": (2, "pivot"),   # not yet in the roll-up: fold in at the next re-bake
     "PINION-TILT-14T": (2, "pivot"),
     "PIN-SPRING-15X8": (2, "pivot"),

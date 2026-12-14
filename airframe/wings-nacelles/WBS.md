@@ -2316,10 +2316,14 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             (`graphical-build-guide/REVN_BUILD_GUIDE_24IN.md` Phases 0-3) was rewritten so each printed
             part, fit and fastener is named. These gaps were found in the DESIGN, not the guide; each is an
             OPEN step in the guide:
-            - [ ] **NAC-64-NOZ-RET-F1 — nozzle-to-pod retention under F1.** The housing's two radial #2-56
+            - [x] **NAC-64-NOZ-RET-F1 — nozzle-to-pod retention under F1.** The housing's two radial #2-56
                   inserts (az 302/316) were reached by captive screws through the F0 spine extension, which
-                  F1 removed (`nsv_pod_adds()` builds it only `if (!NSV_F1)`). Nothing now holds the nozzle,
-                  or the stage-2 cartridge it locks, aft. Owner 2026-12-14: design it now.
+                  F1 removed. DONE 2026-12-14 (owner: pod ears + #2-56): `f1_nozzle_ears()` in
+                  `nacelle_pod_64mm_tandem.scad` adds two 9 mm ears on the pod's aft rim over the bosses
+                  (0 mm3 overlap with the housing, 0.48 mm minimum clearance, 0.48 g per pod); 2 x #2-56 x
+                  3/16 in button-head (`SCREW-256-BH-NOZ64`) into `INSERT-256-BRASS-NOZ64`; joint
+                  J-NOZ64-POD-EARS; guide 2B-2 step 6, card 13. Pods re-baked; pivot residual +0.058 mm
+                  (was +0.031). OPEN: screw torque and insert pull-out (UNVERIFIED), first fit check.
             - [ ] **NAC-64-TRUN-AXIAL — axial retention of the nacelle on the spar stub.** Nothing holds the
                   6804ZZ stack (and so the nacelle) on the 20.5 mm stub (J-NAC-TRUNNION-BRG "retention:
                   unknown"). Owner 2026-12-14: design it now.

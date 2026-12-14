@@ -2577,6 +2577,52 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
         // S5 / F1: the pod ends at the nozzle housing face (P64_Z_NOZ); nothing is cut under F0.
         if (P64_NOZ_LAYOUT == "F1") f1_pod_aft_trim();
     } // end F1 aft trim
+    // NAC-64-NOZ-RET-F1 (owner 2026-12-14): retention ears for the nozzle module, added after the
+    // trim so the trim cannot remove them.
+    if (P64_NOZ_LAYOUT == "F1") f1_nozzle_ears();
+}
+
+// ── F1 nozzle retention ears (WBS NAC-64-NOZ-RET-F1; owner 2026-12-14, Theme N guide review) ──────
+// Under F0 the nozzle housing's two radial #2-56 inserts (nacelle_nozzle_iris_64mm.scad NZ64_BOSS_*,
+// az 302 / 316 stbd, housing-local Z 1..9) took captive screws through the resized dorsal shroud.
+// F1 deleted that shroud and trims the pod at the housing face, so nothing held the nozzle (and the
+// stage-2 cartridge it locks) aft.  Each ear grows aft from the pod face over one boss:
+//   * radially from the boss top (NZ64_BOSS_R1 45.6) + 0.3 mm running clearance, so the nozzle still
+//     slides off aft under the ears for cartridge service;
+//   * outward to the CANONICAL skin (nsv_outer(), the same shell the pod skin is cut from), so the
+//     ear restores the canonical outline over the boss; where that leaves less than the 2.0 mm
+//     default wall (AGENTS.md section 7), a 2.0 mm cylindrical band stands proud instead (at most
+//     about 0.85 mm, aft edge of the 302 ear, measured from the nsv_outer() ray grid);
+//   * one #2-56 button-head screw per ear, radial, through a clearance hole on a spotface into the
+//     boss insert at the boss mid-station (housing Z 5.0).  Screw length 3/16 in (ear 1.2-3.1 mm +
+//     0.3 gap + about 2.4-3.4 mm in the 4.0 mm insert); UNVERIFIED until the parts are in hand.
+F1_EAR_AZ     = [302, 316];             // [deg] stbd = NZ64_BOSS_AZ (iris); port mirrors
+F1_EAR_W      = 9.0;                    // [mm] tangential width: the 7.0 mm boss + 1.0 mm each side
+F1_EAR_R0     = 45.6 + 0.3;             // [mm] NZ64_BOSS_R1 + running clearance (MATSPEC 0.3 mm)
+F1_EAR_T_MIN  = 2.0;                    // [mm] minimum wall
+F1_EAR_Z      = [NOZZLE_RING_Z - 1.0, NOZZLE_RING_Z + 10.0];   // [mm] 1 mm into the pod face; 1 mm past
+                                        // the boss's aft end (housing Z 9.0)
+F1_EAR_SCREW_Z = NOZZLE_RING_Z + 5.0;   // [mm] boss mid-station, on the insert axis
+module f1_nozzle_ears() {
+    mirror([PYLON_SIDE < 0 ? 1 : 0, 0, 0]) for (az = F1_EAR_AZ) {
+        half = F1_EAR_W / 2 / F1_EAR_R0 * 180 / PI;
+        difference() {
+            intersection() {
+                nsv_wedge(az - half, az + half, F1_EAR_Z[0], F1_EAR_Z[1]);
+                union() {
+                    nsv_outer();
+                    cylinder(r = F1_EAR_R0 + F1_EAR_T_MIN, h = 400, $fn = 180);
+                }
+            }
+            translate([0, 0, F1_EAR_Z[0] - 1]) cylinder(r = F1_EAR_R0, h = 30, $fn = 180);
+            rotate([0, 0, az]) translate([F1_EAR_R0 - 1, 0, F1_EAR_SCREW_Z]) rotate([0, 90, 0]) {
+                cylinder(d = fs_clear(FS_2_56), h = 12, $fn = 20);
+                // spotface for the button head, from 0.3 mm outside the ear's thinnest wall
+                translate([0, 0, 1 + F1_EAR_T_MIN - 0.3])
+                    cylinder(d = fs_button_d(FS_2_56) + 0.5, h = 10, $fn = 24);
+            }
+        }
+    }
 }
 
 // S5 / F1 (Brief F): everything aft of the housing face goes, except the canonical dorsal cowl
