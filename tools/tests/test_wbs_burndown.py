@@ -81,3 +81,36 @@ def test_baseline_from_another_counting_rule_is_rejected(tmp_path):
     f.write_text(json.dumps(snap), encoding="utf-8")
     with pytest.raises(ValueError):
         wb.load_baseline(f)
+
+
+def test_archiving_a_finished_section_is_not_negative_burndown(tmp_path):
+    pairs = _tree(tmp_path, WBS_A)
+    base = wb.snapshot(tmp_path, pairs)
+    archived = "\n".join(ln for ln in WBS_A.splitlines() if "closed under" not in ln) + "\n"
+    (tmp_path / "a" / "WBS.md").write_text(archived, encoding="utf-8")
+    total = next(ln for ln in wb.report(wb.snapshot(tmp_path, pairs), base)
+                 if ln.startswith("TOTAL"))
+    assert total.split()[-1] == "+0"
+
+
+def test_new_file_with_checked_boxes_counts_no_closures(tmp_path):
+    pairs = _tree(tmp_path, WBS_A)
+    base = wb.snapshot(tmp_path, pairs)
+    (tmp_path / "gone").mkdir()
+    (tmp_path / "gone" / "WBS.md").write_text("- [x] **NEW-01** done\n- [x] **NEW-02** done\n",
+                                              encoding="utf-8")
+    total = next(ln for ln in wb.report(wb.snapshot(tmp_path, pairs), base)
+                 if ln.startswith("TOTAL"))
+    assert total.split()[-1] == "+0"
+
+
+def test_item_moved_to_another_file_and_closed_counts_once(tmp_path):
+    pairs = _tree(tmp_path, WBS_A + "- [ ] **MOV-01** moves\n")
+    base = wb.snapshot(tmp_path, pairs)
+    (tmp_path / "a" / "WBS.md").write_text(WBS_A, encoding="utf-8")
+    (tmp_path / "gone").mkdir()
+    (tmp_path / "gone" / "WBS.md").write_text("- [x] **MOV-01** moved and closed\n",
+                                              encoding="utf-8")
+    total = next(ln for ln in wb.report(wb.snapshot(tmp_path, pairs), base)
+                 if ln.startswith("TOTAL"))
+    assert total.split()[-1] == "+1"

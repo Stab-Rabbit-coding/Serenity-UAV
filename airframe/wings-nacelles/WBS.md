@@ -3063,6 +3063,11 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         4 times, 1 used 6 times) and `..._stbd_b_logic_print.stl` (2 used 4 times), in float64 before
         any bake: solids meeting along an edge in `nacelle_esc_cover_64mm.scad`. Both pass the CI rule
         body by body; fix the touching geometry (overlap or gap the solids) at the next cover change.
+    **2026-12-14 sweep (isolated):** removing the bosses, counterbores, bay footprint, cover partition
+    or the shroud union leaves the same 7 edges, so they come from `cover64_shell()` itself: the
+    offset skin grid (`offset_grid(ESC_SKIN, d)` / `grid_solid`) self-touches near port r 46 mm,
+    Z 72-75 and stbd r 39.5 mm, Z 140. Fix in the shared grid code with the pod (a 0.02 mm
+    shroud-clip shift was tried and changed nothing).
     - [ ] **★ NAC-64-BAYB-SHROUD — DECIDED 2026-11-21 (owner, brief A option A1): build the pod to
         the 70 A ESC requirements, i.e. the OD-3 four-bay layout (two hinged bays per ESC) from
         `tools/esc80_cooptimize.py` on `tools/esc70_design.json`; implementation open (bays,
