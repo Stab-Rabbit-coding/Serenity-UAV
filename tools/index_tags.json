@@ -18690,6 +18690,13 @@
       ],
       "archived": false
     },
+    "tools/wing_section_rans/forces.py": {
+      "description": "forces.py -- section Cl, Cd, Cm and wall y+ from a finished mkcase.py run (ascii fields).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/wing_section_rans/mkcase.py": {
       "description": "mkcase.py -- 2-D RANS case for a wing section (Brief O, O-3; WBS SPAR-20-AERO).",
       "tags": [
@@ -23255,6 +23262,7 @@
       "tools/wing_polar_compare.py",
       "tools/wing_root_deconflict.py",
       "tools/wing_section_figure.py",
+      "tools/wing_section_rans/forces.py",
       "tools/wing_section_rans/mkcase.py",
       "tools/wing_section_rans/post.py",
       "tools/wing_section_rans/run.sh",
