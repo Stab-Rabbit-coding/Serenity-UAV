@@ -188,7 +188,7 @@ CARDS = [
         slug="print_nacelle",
         phase="PHASE 0 - PRINT",
         title="PRINT NACELLES, TRUNNIONS, NOZZLES",
-        sub="64 mm pods, 6704ZZ trunnions, Rev T3 shingled nozzle, ESC covers",
+        sub="64 mm pods, stage-2 cartridges, trunnions, F1 nozzles, servo parts, 8 ESC covers",
         view=dict(
             highlight=["Nacelle_Port", "Nacelle_Stbd"],
             hide=UNPLACED,
@@ -196,26 +196,29 @@ CARDS = [
             margin=1.1,
         ),
         parts=[
-            ("2", "nacelle_{port,stbd}_64mm.stl", "PRINT-NACELLE-PORT/STBD"),
-            ("2", "nacelle_trunnion_64mm_{port,stbd}.stl", "PRINT-NACELLE-TRUNNION"),
-            ("8+8", "nozzle flaps: 4 master + 4 seal per nacelle", "PRINT-NACELLE-FLAP-*"),
-            ("2+2", "nozzle throat, unison ring", "-THROAT, -RING"),
-            ("4", "ESC covers {port,stbd}_{a,b}, all distinct", "PRINT-NACELLE-ESC-COVER"),
+            ("2", "64 mm pod, port + stbd (mirror parts)", "PRINT-NAC64-POD"),
+            ("2", "stage-2 motor cartridge, handed", "PRINT-NAC64-CARTRIDGE"),
+            ("2", "tilt trunnion, port + stbd", "PRINT-NAC64-TRUNNION"),
+            ("8+8", "nozzle flaps 64mm: 4 master + 4 seal per nacelle", "PRINT-NOZ64-FLAP*"),
+            ("2+2", "nozzle throat + ring 64mm, handed", "PRINT-NOZ64-THROAT / -RING"),
+            ("2+2", "servo bellcrank + spine cover, handed", "PRINT-NOZ64-BELLCRANK / -COVER"),
+            ("8", "ESC covers, 4 per nacelle, all distinct", "PRINT-NAC64-ESC-COVER"),
         ],
         steps=[
-            "Order both pods in PA CF; they are mirror parts, not copies.",
-            "Print the trunnions; check that each 6704ZZ seat accepts its bearing.",
-            "Print 4 master + 4 seal flaps per nacelle; dry-lap all 8 on the ring.",
-            "Print the four ESC covers; each fits one bay only.",
+            "Order every Theme N part in PA CF; port and starboard are mirror parts, not copies.",
+            "Order the _print files; order the bellcrank, not the _prototype file.",
+            "Check each trunnion seat takes a 6804ZZ (32 mm H7; ream or scrape, never heat).",
+            "Pass a 1.10 in (27.9 mm) gauge rod aft-to-fore through the stage-1 vane roots.",
+            "Dry-lap all 8 flaps on the ring; each ESC cover fits one bay only.",
         ],
         warn=[
             (
                 "NOTE",
-                "The BOM still carries 50 mm EDF rows until the NAC-64 gates close; "
-                "the assembly and these cards show the 64 mm pod.",
+                "The split collar (spar_split_collar.stl) is retired: the spar clamp is built "
+                "into the hull. Do not order it.",
             )
         ],
-        source="REVN_BUILD_GUIDE_24IN.md Phase 0; docs/NACELLE_64MM_VERIFICATION.md",
+        source="REVN_BUILD_GUIDE_24IN.md Phase 0 Print Schedule",
     ),
     dict(
         slug="print_cargo_gear",
@@ -279,12 +282,13 @@ CARDS = [
         parts=[
             ("2", "CF tube 20 mm OD x 16.3 mm ID", "SPAR-CF-20X16"),
             ("2", "Steel tube 4 mm OD x 0.5 mm wall, ~9.8 in (250 mm)", "SHAFT-TILT-4MM"),
-            ("2", "14T tilt pinion, BRASS or STEEL, machined", "no BOM row yet"),
+            ("2", "14T tilt pinion, BRASS or STEEL, machined", "PINION-TILT-14T"),
             ("8", "CF 1/8 in (3.2 mm) quasi-iso cheeks, waterjet", "LG-A1B-CF-CHEEK"),
             ("1", "CF flat bar 6 x 3 mm keel, 2 segments", ""),
         ],
         steps=[
-            "Cut both wing spars per docs/TILT_SPAR_ANALYSIS.md; deburr the ends.",
+            "Cut both spars so the stub stands 0.81 in (20.5 mm) proud of the wing tip "
+            "(overall length UNVERIFIED, NAC-64-SPAR-LEN).",
             "Cut the two 4 mm tilt shafts; they run in BUSH-TILT-4MM bronze bushings.",
             "Machine the 14T pinions in brass or steel from wing_tilt_pinion.scad.",
             "Waterjet the 8 A1b backbone cheeks (2 per leg).",
@@ -341,8 +345,8 @@ CARDS = [
     dict(
         slug="wing_root",
         phase="PHASE 1 - HULL",
-        title="WING ROOT: BONDED FLANGE, RELEASABLE SPAR",
-        sub="Flange bonds to the hull; spar bonds to the wing",
+        title="WING ROOT: FLANGE, SPAR CLAMP, WING + SPAR",
+        sub="Flange bonds to the hull; spar bonds to the wing; clamp is built into the hull boss",
         view=dict(
             highlight=["Wing_Root_Flange"],
             hide=UNPLACED
@@ -358,15 +362,18 @@ CARDS = [
         parts=[
             ("2", "wing_root_flange_{port,stbd}.stl", "PRINT-WING-ROOT-FLANGE"),
             ("2", "CF spar 20 mm (card 05)", "SPAR-CF-20X16"),
+            ("4", "#4-40 brass insert, clamp aft ear", "INSERT-440-BRASS-SPAR"),
+            ("4", "#4-40 x 1/2 in SHCS, clamp (Phase 3)", "SCREW-440-SHCS-SPAR"),
             ("1", "West System 105/206", ""),
-            ("2", "WA-R3 split collar", "NOT YET A PART (WA-R17)"),
         ],
         steps=[
             "Bond each flange to the inner cargo sidewall per the adhesive maker's cure schedule.",
-            "DRY-FIT the spar through flange and hull with NO adhesive, then withdraw it.",
-            "Cap the spar passage so foam cannot enter it.",
-            "Bond the spar into the wing root as a separate wing + spar sub-assembly.",
-            "Hold final wing fit until the WA-R3 split collar exists.",
+            "Heat-set 2 #4-40 brass inserts per side in the clamp's AFT ear (top of the boss).",
+            "DRY-FIT the bare spar with NO adhesive, withdraw it, and seal the spar passage.",
+            "Bond the spar into the wing, stub 0.81 in (20.5 mm) proud; dry-fit a trunnion "
+            "while wet.",
+            "Phase 3: clamp the wing in, 2 #4-40 per side from forward, threadlocker, "
+            "2.7 lbf.in ASSUMED.",
         ],
         warn=[
             (
@@ -375,7 +382,7 @@ CARDS = [
                 "passage: the wing would become unremovable.",
             )
         ],
-        source="REVN_BUILD_GUIDE_24IN.md Phase 1 step 5; docs/WING_ATTACH_INTERFACE.md 3.3-3.4",
+        source="REVN_BUILD_GUIDE_24IN.md Phase 1 step 5, Phase 3 step 1; SPAR_COLLAR brief 8.5",
     ),
     dict(
         slug="landing_gear",
@@ -457,21 +464,22 @@ CARDS = [
     dict(
         slug="tilt_drive",
         phase="PHASE 3 - TILT",
-        title="TILT DRIVE: WORM, WHEEL, PIN BRAKE",
-        sub="Cargo-bay actuator, one per side (shells hidden)",
+        title="TILT DRIVE: GEARMOTOR, WORM, WHEEL, BRAKE",
+        sub="Cargo-bay actuator, one per side; brackets fitted in Phase 1 (shells hidden)",
         view=dict(highlight=["Tilt_"], hide=UNPLACED + SHELLS, dir=(0.8, -1.0, 0.9), margin=1.8),
         parts=[
             ("2", "Pololu 20D 25:1 CB 6 V gearmotor", "GM-TILT-20D"),
+            ("4", "M2.5 x 6 mm, gearmotor face (named exception)", "SCREW-M25-GM-TILT"),
+            ("4", "#4-40 set screw, worm + wheel", "SETSCREW-440-TILT"),
             ("2", "tilt controller (Open-Secure-ESC brushed)", "OSESC-TILT-TC"),
-            ("2", "pull solenoid brake", "SOL-TILT-BRAKE"),
-            ("2", "3 A mini blade fuse", "FUSE-TILT-3A"),
-            ("2+2+2", "bracket, six-start worm, 40T wheel", "PRINT-TILT-*"),
+            ("2", "pull solenoid brake + 3 A fuse", "SOL-TILT-BRAKE / FUSE-TILT-3A"),
         ],
         steps=[
-            "Mount each bracket on its three shell feet.",
-            "Fit the worm, mesh the 40T wheel, and grub-screw the wheel to the 4 mm shaft.",
-            "Mount the gearmotor; wire it through its own fused feed to the tilt controller.",
-            "Fit the brake solenoid on its guide (mirrored guide on starboard).",
+            "Phase 1 already fitted the brackets (3 #4-40), brake guides, pins and magnets.",
+            "Slide the 40T wheel onto the 4 mm shaft and lock it with its #4-40 set screw.",
+            "Fit the worm on the gearmotor D-shaft with its #4-40 set screw on the flat.",
+            "Mount the gearmotor with 2 M2.5 x 6 mm screws; mesh the worm with the wheel.",
+            "Wire motor and brake through the 3 A fuse to the tilt controller.",
             "Brake check: motor unpowered, the pin locks the worm collar against hand load.",
         ],
         warn=[
@@ -481,13 +489,13 @@ CARDS = [
                 "and unpowered under load: it will back-drive.",
             )
         ],
-        source="REVN_BUILD_GUIDE_24IN.md Phase 3; docs/TILT_ACTUATOR_SELECTION.md",
+        source="REVN_BUILD_GUIDE_24IN.md Phase 1 step 6, Phase 3; TILT_ACTUATOR_SELECTION.md",
     ),
     dict(
         slug="trunnion",
         phase="PHASE 3 - TILT",
-        title="TRUNNION + PINION: HANG THE NACELLE",
-        sub="2 x 6704ZZ on the fixed spar, 14T into the 50T ring gear (port pod hidden)",
+        title="ENCODER, PINION, HANG THE NACELLE",
+        sub="2 x 6804ZZ on the fixed spar stub, 14T into the 50T ring gear (port pod hidden)",
         view=dict(
             highlight=["Nacelle_Port_Trunnion", "Wing_Port_Tilt"],
             hide=UNPLACED + ["Nacelle_Port"],
@@ -495,33 +503,34 @@ CARDS = [
             margin=3.2,
         ),
         parts=[
-            ("4", "6704ZZ bearings, 2 per trunnion", "PRINT-NACELLE-TRUNNION"),
-            ("2", "14T machined pinion (card 05)", ""),
-            ("4", "bronze bushing 4 x 8 x 5 mm", "BUSH-TILT-4MM"),
             ("2", "AK7455 tilt-encoder PCB", "SKIPPER-TILT-ENC-PCB"),
+            ("4", "M2 x 6 mm BRASS screw, encoder", "HALL-SCR-M2-BRASS"),
+            ("2", "14T machined pinion (card 05)", "PINION-TILT-14T"),
+            ("2", "ISO 8752 1.5 x 8 mm spring pin", "PIN-SPRING-15X8"),
+            ("2", "wing_tip_fairing_{port,stbd}.stl", "PRINT-WING-TIP-FAIRING"),
         ],
         steps=[
-            "Seat the trunnion with its 6704ZZ pair on the fixed spar at the wing tip.",
-            "Run the 4 mm shaft out through its bushings; mesh the 14T pinion with the 50T ring "
-            "gear.",
-            "Fit the AK7455 at the trunnion ring magnet.",
-            "Fit the hard stops at -5 and 140 deg.",
-            "Command -5 -> 90 -> 135 deg and back; set soft limits to -5 and 135 deg.",
+            "Fit the encoder PCB in the wing-tip pad with 2 BRASS M2 screws BEFORE the nacelle.",
+            "Run the 4 mm shaft to the tip; bushing seats are OPEN (NAC-64-TILT-BUSH).",
+            "Fit the 14T pinion; cross-drill it with the shaft and drive the spring pin.",
+            "Slide the nacelle and trunnion onto the stub, meshing pinion and 50T ring.",
+            "Axial retention and hard stops are OPEN: do not fly or tilt under power yet.",
+            "Bond the tip fairing; sweep -5 -> 90 -> 135 deg inside the soft limits.",
         ],
         warn=[
             (
-                "NOTE",
-                "Open owner decision: the 6704ZZ pair runs at 89 % of C0 under "
-                "ultimate load (NACELLE_64MM_VERIFICATION 5b).",
+                "CAUTION",
+                "Brass or other non-ferrous screws only near the encoder: steel corrupts "
+                "the tilt angle.",
             )
         ],
-        source="REVN_BUILD_GUIDE_24IN.md Phase 3; owner ruling 2026-10-31 (tilt range)",
+        source="REVN_BUILD_GUIDE_24IN.md Phase 3; nacelle_trunnion_64mm.scad; owner 2026-10-31",
     ),
     dict(
         slug="edf_install",
         phase="PHASE 2 - NACELLE",
-        title="EDF INSTALL: 64 MM TANDEM STAGES",
-        sub="Stator-as-mount, Z measured aft from the pod nose",
+        title="TRUNNION + EDF INSTALL: 64 MM TANDEM",
+        sub="Motor 1 in from the exhaust, screwed from the intake; motor 2 on the keyed cartridge",
         view=dict(
             highlight=["Nacelle_Port"],
             hide=UNPLACED + ["Nacelle_Port_Trunnion"],
@@ -529,20 +538,20 @@ CARDS = [
             margin=1.3,
         ),
         parts=[
-            ("4", "tandem EDF stages, 2 per nacelle", "EDF-50-6S row until NAC-64"),
-            ("4", "ESC in hinged nacelle bays", "rating held for NAC-64 power gate"),
-            ("", "slow-cure structural epoxy", ""),
-            ("", "8 mm wire sleeve ~20 in (500 mm)", ""),
+            ("4", "QF2822 2300KV motor", "MOTOR-QF2822-2300KV"),
+            ("4", "QX 64 mm 12-blade rotor", "ROTOR-QX64-12B"),
+            ("16", "M3 countersunk, motor (named exception)", "SCREW-M3-CSK-MOTOR"),
+            ("4", "6804ZZ bearing, 2 per trunnion", "BRG-6804ZZ"),
+            ("6+6", "#4-40 BRASS SHCS + inserts, trunnion", "SCREW-440-BRASS-TRUN"),
+            ("2", "ring magnet 41.2 x 26 x 2.0 mm", "HALL-RING-MAG"),
         ],
         steps=[
-            "Bench-test rotation: port CW from the intake, starboard CCW; swap two phases to "
-            "reverse.",
-            "Stage 1 (fore): pod Z 1.20-4.06 in (30.5-103.2 mm); stator/mount 1.66-4.06 in "
-            "(42.2-103.2 mm).",
-            "Stage 2 (aft): pod Z 4.10-6.96 in (104.2-176.9 mm); hold the 0.04 in (1.0 mm) "
-            "interstage gap.",
-            "Bolt each motor to its stator (4 x M3 on O16 mm, VERIFY); fit stage 2 first.",
-            "Route phase leads along the vanes to the ESC bays (from Z 3.40 in / 86.35 mm aft).",
+            "Trunnion: press 2 6804ZZ, bond magnet, 3 BRASS #4-40 into the collar, bond.",
+            "Bench-test rotation: port CCW, starboard CW from the intake.",
+            "Cartridge out: feed motor 1 in from the exhaust; leads forward through the lead vane.",
+            "Screw motor 1 from the intake (4 M3 countersunk, 2 mm key); fit rotor 1.",
+            "Motor 2 + rotor 2 on the cartridge; slide it in on its keys to the bore step.",
+            "NO adhesive: the nozzle spigot locks the cartridge; spin-check both stages.",
         ],
         warn=[
             (
@@ -555,7 +564,7 @@ CARDS = [
                 "Motor and rotor stations are VERIFY until NAC-64-FIT-02 measures a real QF2822.",
             ),
         ],
-        source="nacelle_pod_64mm_tandem.scad; REVN_BUILD_GUIDE_24IN.md Phase 2A",
+        source="nacelle_pod_64mm_tandem.scad; edf_motor_mount_64mm.scad; GUIDE 2A-1 to 2A-4",
     ),
     dict(
         slug="nozzle_servo",
@@ -574,16 +583,15 @@ CARDS = [
             ("2", "bronze cam-slot wear plate", "HW-NOZ64-WEARPLATE"),
             ("6 + 4", "#0-80 SHCS + 1/16 in dowels", "SCREW-080-SHCS-WP / DOWEL-062-SS-WP"),
             ("8+8", "master + seal flaps, 0.115 in, printed flat", "PRINT-NOZ64-FLAP*"),
+            ("16+16", "3 x 18 hinge + 2 x 4 follower dowels", "PIN-3X18 / PIN-2X4"),
             ("2", "CM07 servo, bellcrank, push rod, spring cord", "SERVO-KST-CM07"),
         ],
         steps=[
-            "Screw the bronze wear plate to the ring; pins bear on bronze only (guide 2B-1).",
-            "Press the throat onto the pod exit; fit the unison ring over the throat housing.",
-            "Hang 8 flaps alternating master and seal; each seal laps 0.2 mm outboard.",
-            "Seat the KST CM07 in the dorsal-spine pocket; fit horn, link, bellcrank on its "
-            "radial pin, and push rod.",
-            "Set the rod ball in the ring ear's OPEN cup (push-only, toward 75 %); fit the "
-            "spring cord; check both stop lugs.",
+            "Screw the bronze wear plate to the ring; ring over the throat housing (2B-1).",
+            "Hang 8 flaps, master/seal alternating: 3 x 18 hinge pin + 2 x 4 follower pin each.",
+            "Spigot + key lugs into the pod bore; nozzle RETENTION is OPEN (NAC-64-NOZ-RET-F1).",
+            "CM07: aft lug #1-72 into the nut plate, forward lug under the spring tab.",
+            "Horn, link, bellcrank, rod ball in the OPEN cup; spring cord; stop tab both ends.",
             "Fail-safe: servo unpowered, push the ring to 75 % and release; the cord returns it "
             "to the 105 % stop every time.",
         ],
@@ -605,7 +613,7 @@ CARDS = [
         slug="power_routing",
         phase="PHASE 2 - NACELLE",
         title="POWER: PDB TO NACELLE ESCs",
-        sub="10 AWG through the fixed spar to the disconnect bay",
+        sub="4 x 10 AWG per side through the fixed spar to the disconnect bay",
         view=dict(
             highlight=["Twin_Pack", "Wing_Root_Flange", "Nacelle_Port", "Nacelle_Stbd"],
             hide=UNPLACED + SHELLS + ["Nacelle_Port_Trunnion", "Nacelle_Stbd_Trunnion"],
@@ -613,28 +621,29 @@ CARDS = [
             margin=1.08,
         ),
         parts=[
-            ("1", "Flight Engineer PDB, J_ESCn per ESC", "FlightEngineer.md"),
             ("4", "40 A mini blade fuse, 1 per ESC", "FUSE-ESC-40A"),
-            ("", "10 AWG silicone, 11.8 in (300 mm) max per branch", ""),
-            ("4", "ESC in hinged nacelle bay", "PRINT-NACELLE-ESC-COVER"),
+            ("4/side", "10 AWG Daburn 2617/10, 0.207 in OD", "WIRE-10AWG"),
+            ("8", "#6-32 brass stud + nut + insert", "STUD-M3-BRASS"),
+            ("4", "Open-Secure-ESC nacelle controller", "OSESC-NAC"),
+            ("44+44", "#2-56 button screws + inserts, covers", "SCREW-M3-BUTTON-8"),
         ],
         steps=[
-            "Leg 1: PDB J_ESCn in the fuselage to the wing root.",
-            "Leg 2: through the FIXED 20 mm spar bore; the 4-wire bundle twists freely through "
-            "tilt.",
-            "Leg 3: spar bore to the nacelle 10 AWG disconnect bay (pod Z 2.27 in / 57.6 mm).",
-            "Leg 4: disconnect bay to each ESC, strain-relieved: ROUTE NOT YET DRAWN (WA-R10).",
-            "Close each ESC bay with its own cover (4 distinct).",
+            "Leg 1: PDB J_ESCn to the wing root and spar mouth: ROUTE NOT YET DRAWN (WA-R10).",
+            "Leg 2: through the FIXED spar bore; the 4-wire bundle twists freely through tilt.",
+            "Leg 3: spar tip to the disconnect bay (Z 57.6 mm) in the drawn pod wire channels.",
+            "Land each ring terminal on a #6-32 brass stud under a brass nut.",
+            "Fit each ESC board pair (retention OPEN, NAC-64-ESC-RETAIN) and connect it.",
+            "Close all 8 bays (4 per nacelle), each with its own cover and #2-56 screws.",
         ],
         warn=[
             (
                 "CAUTION",
                 "Before cutting leads, measure the real run from PDB to each ESC, "
                 "confirm it is within 11.8 in (300 mm), and check that nothing chafes at the "
-                "trunnion through the full -5 to 140 deg travel.",
+                "trunnion through the full -5 to 135 deg commanded travel.",
             )
         ],
-        source="FlightEngineer.md; wings-nacelles WBS SPAR-20-1/-2; NACELLE_64MM_VERIFICATION 5",
+        source="FlightEngineer.md; wings-nacelles WBS WA-R10; REVN_BUILD_GUIDE_24IN.md 2A-5, 2A-6",
     ),
     dict(
         slug="void_formers",
