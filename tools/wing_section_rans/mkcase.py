@@ -211,9 +211,9 @@ wallDist { method meshWave; }""")
 solvers {{ p {{ solver GAMG; smoother GaussSeidel; tolerance 1e-8; relTol 0.05; }}
   "(U|k|omega|ReThetat|gammaInt)" {{ solver smoothSolver; smoother symGaussSeidel; tolerance 1e-9;
   relTol 0.1; }} }}
-SIMPLE {{ nNonOrthogonalCorrectors 1; consistent yes;
+SIMPLE {{ nNonOrthogonalCorrectors 2; consistent no;
   residualControl {{ p 1e-6; U 1e-7; "(k|omega|{turb.strip().replace(' ', '|') or 'k'})" 1e-6; }} }}
-relaxationFactors {{ equations {{ U 0.7; ".*" 0.6; }} fields {{ p 0.5; }} }}""")
+relaxationFactors {{ equations {{ U 0.5; ".*" 0.5; }} fields {{ p 0.3; }} }}""")
     lift = [-math.sin(a), math.cos(a), 0.0]
     drag = [math.cos(a), math.sin(a), 0.0]
     w(case, "system/controlDict", "dictionary", "controlDict", f"""
