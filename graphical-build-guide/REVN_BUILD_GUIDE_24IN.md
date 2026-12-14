@@ -461,8 +461,11 @@ Motor and rotor stations are **VERIFY** until NAC-64-FIT-02 measures a physical 
    105/206.
 4. Set 3 × #4-40 brass heat-set inserts in the pod's collar bores, on the Ø45.5 mm circle at 175°,
    255° and 335°.
-5. Enter the trunnion into the collar from inside the nacelle, register first; the ring gear stays
-   outboard. Butter the flange face with West System 105/206, seat it on the collar rim, and fit
+5. **OPEN — this step cannot be done as designed (WBS NAC-64-TRUN-INSTALL, NAC-64-TRUN-BOLTS;
+   `docs/TRUNNION_POD_INTERFACE_BRIEF.md`).** The ring gear is larger than the pod's register
+   opening, and the magnet carrier roofs the three screw holes. The text below is the intent until
+   the owner picks a fix. Enter the trunnion into the collar from inside the nacelle, register
+   first; the ring gear stays outboard. Butter the flange face with West System 105/206, seat it on the collar rim, and fit
    3 × #4-40 **brass** SHCS into the inserts. Tighten evenly by hand (torque UNVERIFIED).
 6. **Check with a magnet** that no fastener on the trunnion is ferrous. A steel screw here corrupts
    the tilt angle (`docs/TILT_ENCODER_WIRING_EMI_SPEC.md` §6.2).
@@ -768,8 +771,9 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
 5. **Hang the nacelle.** Slide the nacelle (with its trunnion, Phase 2) onto the wing's spar stub,
    meshing the pinion with the trunnion's 50T ring gear. The trunnion's pilot spigot lands 0.012 in
    (0.3 mm) off the wing-tip pad, which sets the 0.06 in (1.5 mm) encoder air gap.
-6. **Retain the nacelle on the stub.** **OPEN (WBS NAC-64-TRUN-AXIAL):** no part yet holds the
-   bearing stack, and so the nacelle, axially on the stub. It is being designed. **Do not fly, and
+6. **Retain the nacelle on the stub.** **OPEN (WBS NAC-64-TRUN-AXIAL; options in
+   `docs/TRUNNION_POD_INTERFACE_BRIEF.md` Part 2, awaiting the owner):** no part yet holds the
+   bearing stack, and so the nacelle, axially on the stub. **Do not fly, and
    do not tilt under power, until it is fitted.**
 7. **Bond the wing-tip fairing** (`wing_tip_fairing_<side>.stl`) to the wing tip behind the tilt
    collar. It is fixed to the wing and does not tilt; keep it clear of the trunnion through the full

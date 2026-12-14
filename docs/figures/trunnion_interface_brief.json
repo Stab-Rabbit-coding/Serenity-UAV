@@ -1,0 +1,127 @@
+{
+  "install": {
+    "pod_register_r": 19.03,
+    "pod_cavity_r": 21.28,
+    "gear_tip_r": 20.8,
+    "interference_r": 1.77,
+    "flange_r": 27.0,
+    "verdict": "cannot be installed in either direction"
+  },
+  "bolts_now": {
+    "bolt_r": 22.75,
+    "carrier_r": 23.14,
+    "shank_roofed_pct": [
+      66.3,
+      66.3,
+      66.3
+    ],
+    "head_overlaps_carrier_mm": 2.71
+  },
+  "fairing_bore_r": 27.99,
+  "collar_relief": {
+    "I-A #4-40": {
+      "radius": 25.71,
+      "collar_solid_arc_deg": [
+        167.25,
+        337.75
+      ],
+      "insert_half_angle_deg": 8.96,
+      "bolt_angles_deg": [
+        176.2,
+        252.5,
+        328.8
+      ]
+    },
+    "I-C #2-56": {
+      "radius": 25.17,
+      "collar_solid_arc_deg": [
+        167.25,
+        337.75
+      ],
+      "insert_half_angle_deg": 8.2,
+      "bolt_angles_deg": [
+        175.4,
+        252.5,
+        329.6
+      ]
+    }
+  },
+  "sweep": {
+    "now #4-40 r22.75": {
+      "min_gap_mm": -0.84,
+      "at_tilt_deg": -6.0
+    },
+    "I-A #4-40": {
+      "min_gap_mm": 1.16,
+      "at_tilt_deg": -6.0
+    },
+    "I-C #2-56": {
+      "min_gap_mm": 1.82,
+      "at_tilt_deg": -6.0
+    }
+  },
+  "layouts": {
+    "I-A #4-40": {
+      "bolt_r": 25.71,
+      "insert_wall_to_bore": 2.49,
+      "collar_od": 59.5,
+      "flange_od": 59.5
+    },
+    "I-C #2-56": {
+      "bolt_r": 25.17,
+      "insert_wall_to_bore": 2.37,
+      "collar_od": 57.6,
+      "flange_od": 57.6
+    }
+  },
+  "sweep_fairing_needed_r": {
+    "I-A": 30.75,
+    "I-C": 29.8
+  },
+  "loads_N": {
+    "limit 4 g": 39.3,
+    "ultimate 4 g x 1.5": 58.9,
+    "crash ultimate 9 g x 1.5": 132.5
+  },
+  "stress": {
+    "design_load_N": 132.5,
+    "design_load_lbf": 29.8,
+    "R-A thread strip (external, Le 0.16 in)": {
+      "area_mm2": 318.0,
+      "mpa": 0.417,
+      "psi": 60.4
+    },
+    "R-A thread strip (internal, Le 0.16 in)": {
+      "area_mm2": 390.2,
+      "mpa": 0.34,
+      "psi": 49.3
+    },
+    "R-B groove shoulder shear": {
+      "area_mm2": 148.7,
+      "mpa": 0.891,
+      "psi": 129.3
+    },
+    "R-C bond": {
+      "area_mm2": 508.6,
+      "mpa": 0.261,
+      "psi": 37.8
+    },
+    "inner-race compound (2 x 6804 bores)": {
+      "area_mm2": 879.6,
+      "mpa": 0.151,
+      "psi": 21.9
+    },
+    "flange screws, per screw (3), N": 44.2,
+    "fraction of 6804 C0r 2.45 kN": 0.0541,
+    "PA-CF tensile, MPa (only cited strength)": 84
+  },
+  "mass_g_per_side": {
+    "I-A": 4.53,
+    "I-B": 0.2,
+    "I-C": 2.88,
+    "R-A": 4.25,
+    "R-B": 1.06,
+    "R-C": 2.38,
+    "R-E": 7.75
+  }
+}
