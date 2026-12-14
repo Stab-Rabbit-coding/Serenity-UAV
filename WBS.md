@@ -407,7 +407,9 @@ The planning hover endurance is 57 s.
     - **Related:** NAC-64-TANDEM-FACTOR. A measured tandem factor above 0.9 would return margin
       without a mass change.
     - **Target: WEIGHT-13LB** (owner, 2026-10-19), 13.0 lbm in the heaviest configuration. At
-      2026-12-14 the heaviest_4000_payload case is 15.34 lbm (6,952.7 g): **2.34 lbm over**.
+      the S6 close (2026-12-14) the heaviest_4000_payload case is 15.34 lbm (6,957.5 g): **2.34 lbm
+      over**; 15.33 lbm (6,954.6 g) after the MASS-01 keeper-wire cut (was misquoted as 6,952.7 g,
+      the pre-I-C value; `docs/MASS01_THEME_N_REVIEW_2026-12-14.md` §0).
     - **Growth record** (`current-specification/auw_ledger.json` history, heaviest configuration):
       13.75 lbm on 2026-10-27; 14.62 lbm at the Theme N start (2026-11-07); a 15.78 lbm peak on
       2026-11-22; 15.34 lbm on 2026-12-14.
