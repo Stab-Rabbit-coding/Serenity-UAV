@@ -95,14 +95,21 @@ def test_ring_width_is_zero_when_nothing_fits():
     assert h.ring_width_fit(skin, 0, 90.0, h.MOUNT_R, 5.0, 23.0, +1) == pytest.approx(0.0, abs=1e-3)
 
 
-def test_ring_width_bisection_matches_corner_limit():
-    """Corner radius sqrt(d_out^2 + (w/2)^2) must equal skin - wall at the result."""
-    r_skin, wall, env = 46.0, 1.9, 5.0
-    skin = _uniform_skin(1, r_skin)
+def test_ring_width_rigid_panel_cuts_back_the_far_edge():
+    """Rigid model: the panel keeps its nominal tilt, the hinge corner stays put and the far
+    corner comes in until its radius equals skin - wall (skin lower on the far side)."""
+    wall, env, w_nom = 1.9, 5.0, 23.0
+    d_out = h.MOUNT_R + env
+    skin = _uniform_skin(1, 60.0)
+    c_nom = 90.0 + np.degrees(np.arctan2(w_nom / 2, h.MOUNT_R))
+    skin[0, int(np.ceil(c_nom)) + 1:] = 45.0          # far side of the nominal centre: low skin
     h.bay.SKIN_WALL = wall
-    w = h.ring_width_fit(skin, 0, 90.0, h.MOUNT_R, env, 40.0, +1)
-    expected = 2 * np.sqrt((r_skin - wall) ** 2 - (h.MOUNT_R + env) ** 2)
-    assert w == pytest.approx(expected, abs=1e-3)
+    h.bay.duct_r = lambda z: h.DUCT_R_64
+    h.bay.DUCT_WALL = h.MOUNT_R - h.DUCT_R_64
+    w = h.ring_width_fit(skin, 0, 90.0, h.MOUNT_R, env, w_nom, +1)
+    t_far = np.sqrt((45.0 - wall) ** 2 - d_out ** 2)   # far-corner limit along the nominal plane
+    assert 0 < w < w_nom
+    assert w <= w_nom / 2 + t_far + 1e-3     # the far corner is the limit, never past it
 
 
 # ── golden end-to-end runs ───────────────────────────────────────────────────

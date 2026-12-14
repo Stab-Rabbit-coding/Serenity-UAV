@@ -2770,7 +2770,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             1,035.  In its margin units that moves ESC A from power -0.65 / logic -1.78 mm to about
             **-2.4 / -7.3 mm** (ESTIMATE: area change x 2 faces / 2 (w_power + w_signal)).  ESC B
             unchanged.  The optimiser now also reports each bay's per-ring "profile".
-            - [ ] Fix `ring_width_fit` to the rigid-panel model (or retire it for this tool's
+            - [x] Fix `ring_width_fit` to the rigid-panel model (or retire it for this tool's
+                **CLOSED 2026-12-14 (Theme N sweep, group A):** `ring_width_fit` now keeps the nominal tilt and cuts back the far edge (hinge corner fixed); test replaced with a rigid-panel case. Re-run on `esc70_design_f1.json`: "no usable bay span" before and after (the ESC-SKIN-RAY result stands); the as-built per-face outlines stay those of `nacelle64_esc_outline.py`, which already used the rigid model.
                   outline) and re-run the margins.
             - [ ] Re-issue Open-Secure-ESC issue #23's envelope: ESC A outline (this table), ESC B
                   full rectangles under the H1 housings, the key-rib keep-out, and the shortfall.
