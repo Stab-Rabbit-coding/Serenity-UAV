@@ -62,10 +62,10 @@ recompute closes, so this guide does not restate them. Read them in `docs/WBS.md
 | Hull | 24.00 in (609.6 mm) SLS DuraForm PA CF shell in **two sections**: forward (head+cargo) and aft (middle horseshoe ring + inner neck + rear), joined by one internal cargo/middle splice collar. Foam-filled. | `docs/SLS_PRINT_ORIENTATION.md` §3, §6 |
 | Datum | Aircraft datum R2: nose tip at Y 0, centerline at X 0, 3.0 in gear ground plane at Z 0 | `tools/hull_datums.py` |
 | Wing | S1223-derived section (t17.7 root / t26.7 tip) on a **fixed, bonded** 20 mm CF spar (`SPAR-CF-20X16`). The root moment goes to the hull through a bonded root flange (`PRINT-WING-ROOT-FLANGE`). | Rev T1 / T1c |
-| Nacelle | Tandem-EDF pod on a trunnion with 2 × 6704ZZ bearings (**open owner decision:** the pair runs at 89 % of C0 under ultimate load, `docs/NACELLE_64MM_VERIFICATION.md` §5b). The master assembly carries the **64 mm** pod. The procurement BOM keeps the 50 mm EDF rows until the NAC-64 gates close. | `docs/NACELLE_64MM_VERIFICATION.md` |
-| Tilt drive | Per side: Pololu 20D 25:1 gearmotor driving a six-start worm and 40T wheel in the cargo bay, with a solenoid pin brake. Drives a 4 mm shaft to a 14T pinion on the trunnion's 50T ring gear. Hard stops at −5° and 140° (0° = cruise, 90° = hover); commanded range −5° to 135°. | `docs/TILT_ACTUATOR_SELECTION.md` |
+| Nacelle | 64 mm tandem-EDF pod (QX QF2822 2300KV, two stages in series) on a trunnion with 2 × 6804ZZ bearings (20 × 32 × 7 mm, `BRG-6804ZZ`; owner 2026-10-03, `nacelle_trunnion_64mm.scad`). Stage 1 is integral to the pod; stage 2 is a removable keyed cartridge. | `docs/NACELLE_64MM_VERIFICATION.md` |
+| Tilt drive | Per side: Pololu 20D 25:1 gearmotor driving a six-start worm and 40T wheel in the cargo bay, with a solenoid pin brake. Drives a 4 mm shaft to a 14T pinion on the trunnion's 50T ring gear. Commanded range −5° to 135° (0° = cruise, 90° = hover). Mechanical hard stops at −5° and 140° are required but **not yet designed** (WBS NAC-64-TILT-STOPS). | `docs/TILT_ACTUATOR_SELECTION.md` |
 | Tilt sensing | AKM AK7455 off-axis encoder per nacelle, published on the bus | `docs/TILT_ENCODER_WIRING_EMI_SPEC.md` |
-| Nozzle | Rev T3 shingled 8-flap nozzle (4 master + 4 seal flaps). One sub-micro servo per nacelle, scheduled on measured tilt: 75 % of bore at 0°, 105 % from 90° to 140°. A spring returns it to 105 % on any fault. | `docs/NOZZLE_DRIVE_TRADE.md` (2026-09-28) |
+| Nozzle | Rev T3 shingled 8-flap nozzle (4 master + 4 seal flaps), F1 layout (hinge at the canonical petal root), bronze cam-slot wear plate (Brief N1). One KST CM07 servo per nacelle drives the ring through the F1-B bellcrank, scheduled on measured tilt: 75 % of bore at 0°, 105 % from 90° to 140°. A Dyneema spring cord returns it to 105 % on any fault. | `docs/NOZZLE_DRIVE_TRADE.md` (2026-09-28), `docs/NOZZLE_64MM_LOAD_STUDY.md` |
 | Landing gear | 3.0 in (76 mm) R6 leg frames with the A1b balanced-couple absorber, in four conforming bays (port/stbd distinct mirror prints) | `docs/LANDING_GEAR_ANALYSIS.md` |
 | Cargo | Clamshell doors with one bell-crank latch; SG90 door/release servos on their own door gateway; SPT5425LV + LibreServo winch | `docs/CARGO_WINCH_SPECIFICATION.md` |
 | Avionics | 8-node baseline (4 Pilot + 4 TACCO) plus Observer, Flight Engineer, and Commo | `avionics/AGENTS.md` |
@@ -110,7 +110,7 @@ blender --background --python airframe/blender-scripts/serenity_render_views.py 
 2. **Install every conduit, standoff, void former, and sensor mount before the foam pour.** Once foam cures these cannot be added.
 3. **The foam pour is the point of no return.** Do a full dry-fit with all wiring and components before mixing.
 4. **Do NOT foam the nacelle interior.** Nacelles are SLS PA CF structural shells — foam in the bore traps EDF heat and ruins the press-fit.
-5. **Verify EDF rotation direction before nacelle installation.** Port EDFs shall rotate CW from the intake end; starboard CCW. Swap any two motor leads to reverse if wrong. Once nacelle is sealed and fiberglassed, this is a full disassembly.
+5. **Verify EDF rotation direction before nacelle installation.** Port EDFs shall rotate **CCW** from the intake end; starboard **CW**. The printed stator vanes are handed to these directions (`nacelle_pod_64mm_tandem.scad`, port `SWIRL_DIR` −1). Swap any two motor leads to reverse if wrong. Once nacelle is sealed and fiberglassed, this is a full disassembly.
 6. **Bond the wing-root flanges, and keep the spar passage clear, before the foam pour.** The flange carries the root moment through a bond to the inner sidewall, and foam seals it in. The spar is **not** bonded into the hull. It bonds into the wing, and the wing + spar assembly clamps into the fuselage so the joint stays releasable (`docs/WING_ATTACH_INTERFACE.md` §3.3–3.4). Foam in the spar passage makes the wing unremovable.
 7. **FAA registration on airframe before first untethered flight.** Replace placeholder with your issued number.
 8. **TPM 2.0 provisioning is non-reversible.** Provision all 8 nodes before first flight.
@@ -179,10 +179,13 @@ wherever one exists; it is the same part in its leg-local frame.
 | Main battery | `fuselage/head/twin_pack_tray.stl`, `twin_pack_sled.stl` ×2, `twin_pack_gate.stl` | as listed | `PRINT-TWIN-PACK-TRAY`, `-SLED`, `-GATE` |
 | Wing | `wings/wing_port_s1223_revo.stl`, `wings/wing_stbd_s1223_revo.stl` | 1 each | `PRINT-WINGS-S1223` |
 | Wing root | `fuselage/wing_root_flange_port.stl`, `fuselage/wing_root_flange_stbd.stl` (PA CF, essentially solid at 5 mm) | 1 each | `PRINT-WING-ROOT-FLANGE` |
-| Nacelle | `nacelles/nacelle_port_64mm.stl`, `nacelles/nacelle_stbd_64mm.stl` (master-assembly pods; see the 64 mm note in the configuration table) | 1 each | `PRINT-NACELLE-PORT/STBD` |
-| Trunnion | `nacelles/nacelle_trunnion_64mm_port.stl`, `nacelles/nacelle_trunnion_64mm_stbd.stl` | 1 each | `PRINT-NACELLE-TRUNNION` |
-| Nozzle | `nacelles/nozzles/nacelle_nozzle_flap.stl` (master) + `nacelle_nozzle_flap_seal.stl` (seal), `nacelle_nozzle_throat.stl`, `nacelle_nozzle_ring.stl` | 4 + 4 per nacelle; 1 each per nacelle | `PRINT-NACELLE-FLAP-*`, `-THROAT`, `-RING` |
-| ESC bay covers | `nacelles/esc/nacelle_esc_cover_{port,stbd}_{a,b}.stl`, four distinct parts | 1 each | `PRINT-NACELLE-ESC-COVER` |
+| Nacelle | `nacelles/nacelle_port_64mm.stl`, `nacelles/nacelle_stbd_64mm.stl` (master-assembly pods; see the 64 mm note in the configuration table) | 1 each | `PRINT-NAC64-POD` |
+| Stage-2 cartridge | `nacelles/edf_motor_mount_64mm_stage2_{port,stbd}_print.stl` (handed: the stator vanes follow the rotation) | 1 each | `PRINT-NAC64-CARTRIDGE` |
+| Trunnion | `nacelles/nacelle_trunnion_64mm_port.stl`, `nacelles/nacelle_trunnion_64mm_stbd.stl` | 1 each | `PRINT-NAC64-TRUNNION` |
+| Nozzle | `nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl` (master) + `nacelle_nozzle_flap_seal_64mm_print.stl` (seal); `nacelle_nozzle_throat_64mm_{port,stbd}_print.stl` and `nacelle_nozzle_ring_64mm_{port,stbd}_print.stl` (handed) | 4 + 4 per nacelle; 1 throat and 1 ring per side | `PRINT-NOZ64-FLAP`, `PRINT-NOZ64-FLAP-SEAL`, `PRINT-NOZ64-THROAT`, `PRINT-NOZ64-RING` |
+| Nozzle servo | `nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_{port,stbd}.stl` (order this, not the `_prototype` CF-PETG test file) and `nacelles/servo/nacelle_nozzle_servo_cover_64mm_{port,stbd}_print.stl` | 1 each | `PRINT-NOZ64-BELLCRANK`, `PRINT-NOZ64-SERVO-COVER` |
+| ESC bay covers | `nacelles/esc/nacelle_esc_cover_64mm_{port,stbd}_{a,b}_{power,logic}_print.stl`: **eight** distinct parts, 4 per nacelle (A power, A logic, B power, B logic) | 1 each | `PRINT-NAC64-ESC-COVER` |
+| Wing-tip fairing | `wings/wing_tip_fairing_{port,stbd}.stl` (wing-fixed, behind the tilt collar) | 1 each | `PRINT-WING-TIP-FAIRING` |
 | Tilt drive (cargo) | `fuselage/cargo/tilt_actuator_bracket_{port,stbd}.stl`, `tilt_actuator_worm.stl` ×2, `tilt_actuator_wheel.stl` ×2, `tilt_brake_guide.stl` + `tilt_brake_guide_stbd.stl` (stbd is a **mirrored** print, not a copy) | as listed | `PRINT-TILT-*` |
 | Landing gear | `fuselage/landing-gear/lg_r6_3_0in_leg_frame.stl` (aft) and `lg_r6_3_0in_leg_frame_fore.stl` (fore); `lg_r6_common_foot.stl` ×4; bays `lg_r6_3_0in_bay_{fore,aft}-{port,stbd}_print.stl`, four distinct mirror parts | as listed | `PRINT-LG-*` |
 | Cargo | `fuselage/cargo/cargo_door_{port,stbd}.stl`, `fuselage/cargo/cargo_hinge_retention.stl`, `fuselage/cargo/door_latch_bracket_{port,stbd}.stl`, `fuselage/cargo/door_latch_crank_{port,stbd}.stl`, `fuselage/cargo/door_horn.stl` ×2, `fuselage/cargo/gateway_door_tray.stl`, `fuselage/cargo/cargo_door_servo_bracket.stl`, `fuselage/cargo/cargo_release_servo_bracket.stl`, `fuselage/cargo/cargo_fpv_bezel.stl`, `fuselage/cargo/cargo_gps_retention_ring.stl`, `fuselage/cargo/chin_node_shelf.stl` | as listed | `PRINT-CARGO-*`, `PRINT-DOOR-*`, `PRINT-GW-DOOR-TRAY`, `PRINT-CHIN-SHELF` |
@@ -193,7 +196,7 @@ wherever one exists; it is the same part in its leg-local frame.
 > master assembly or the renders. Order its parts from the `PRINT-CARGO-WINCH-*` rows.
 > The two cargo node saddles (`PRINT-NODE-SADDLE`) bolted to the retired battery cradle;
 > their mount is OPEN (WBS 0.13). Don't install them yet.
-> Retired parts are **not** ordered: everything in `tools/sls_retired_parts.py` (separate
+> Retired parts are **not** ordered: `wings/spar_split_collar.stl` (`PRINT-SPAR-COLLAR`, replaced by the clamp built into the hull socket boss, Brief M option M1); everything in `tools/sls_retired_parts.py` (separate
 > head/cargo/middle/rear shells, head/cargo and middle/rear collars, battery cradle,
 > head-cell rail/sled/catch, belly panel, keel battery tray), the Thingiverse feet/legs, the MF104ZZ pivot housing and
 > pins, the sector-gear tilt bracket, the bevel/crown nozzle gear train, the N20 winch mount and
@@ -204,9 +207,9 @@ wherever one exists; it is the same part in its leg-local frame.
 | Part | Material | Dimension | Notes |
 |------|----------|-----------|-------|
 | Keel | CF flat bar 6×3 mm, 2 lap-spliced segments | See Phase 1 step 1 | Bar oriented 3 mm lateral (X) × 6 mm vertical (Z) |
-| Wing spars | Roll-wrapped CF tube 20 mm OD × 16.3 mm ID (`SPAR-CF-20X16`) | 2, cut per `docs/TILT_SPAR_ANALYSIS.md` | **Fixed, bonded wing member**, not a rotating shaft (Rev T1) |
+| Wing spars | Roll-wrapped CF tube 20 mm OD × 16.3 mm ID (`SPAR-CF-20X16`) | 2. The stub shall stand **0.81 in (20.5 mm)** proud of the wing-tip face (`SPAR_TIP_PROTRUSION_64N`, `wings_s1223_revo.scad`). Overall cut length: **UNVERIFIED** (the OD-17 joint shift lengthened it; derive it from the baked assembly, WBS NAC-64-SPAR-LEN) | **Fixed, bonded wing member**, not a rotating shaft (Rev T1) |
 | Tilt drive shafts | Steel tube 4 mm OD × 0.5 mm wall (`SHAFT-TILT-4MM`) | 2 × ~250 mm (9.8 in) | Fuselage worm wheel to the trunnion pinion; runs in bronze bushings (`BUSH-TILT-4MM`) |
-| Tilt pinions, 14T | **Brass or steel, machined, NOT printed** (`airframe/openscad/wings/wing_tilt_pinion.scad`; geometry in `wings/wing_tilt_pinion_{port,stbd}.stl`) | 1 per side | A printed pinion falls short of the ≥ 76 MPa allowable (`docs/NACELLE_64MM_VERIFICATION.md` §5c). **No BOM row yet.** |
+| Tilt pinions, 14T | **Brass or steel, machined, NOT printed** (`airframe/openscad/wings/wing_tilt_pinion.scad`; geometry in `wings/wing_tilt_pinion_{port,stbd}.stl`) | 1 per side | A printed pinion falls short of the ≥ 76 MPa allowable (`docs/NACELLE_64MM_VERIFICATION.md` §5c). `PINION-TILT-14T`. Cross-drill for its retaining spring pin (Phase 3). |
 | A1b backbone cheeks | CF quasi-isotropic plate 1/8 in (3.2 mm) (`LG-A1B-CF-CHEEK`) | 8, waterjet | 2 per leg |
 | Ring frames | CF plate 2 mm | 2 profiles | See `airframe/diagrams/ring_frames/*.dxf` |
 
@@ -215,8 +218,9 @@ wherever one exists; it is the same part in its leg-local frame.
 ### Phase 0 Checks
 
 - [ ] Every STL in the print schedule sliced from the current `main` checkout (not from a stale branch)
-- [ ] Port and starboard mirror parts (gear bays, brake guide, ESC covers) are the correct hand
-- [ ] Trunnion bearing seats accept 6704ZZ with the specified fit
+- [ ] Port and starboard mirror parts (gear bays, brake guide, all eight ESC covers, stage-2 cartridges, nozzle throats and rings, servo covers and bellcranks) are the correct hand
+- [ ] A 1.10 in (27.9 mm) gauge rod passes aft-to-fore through each pod's stage-1 stator vane roots to the motor plate (the motor can has 0.4 mm of clearance there)
+- [ ] Trunnion bearing seats accept 6804ZZ (Ø32 mm H7; ream or scrape, do not heat)
 - [ ] Nozzle master and seal flaps lap without interference on the ring (dry fit, 8 flaps)
 - [ ] Worm turns the 40T wheel freely by hand on the bracket; brake pin enters a collar slot
 - [ ] Wing-root flange back face matches the inner cargo sidewall (dry fit, no rocking)
@@ -286,17 +290,45 @@ pre-Rev N ring-plate layout). Cure 2 h minimum.
 - Inter-cape standoffs (20mm): Pilot (55×35mm) hole pattern above TACCO
 - Verify 44mm total stack height clears bay void former
 
-**5. Bond the wing-root flanges** (port and starboard) to the inner cargo sidewall with West
-System 105/206, following the adhesive maker's cure schedule. Then **dry-fit** the fixed 20 mm CF
-spar through the flange and hull with **no adhesive**. Withdraw it, and cap the spar passage
-against foam. Bond the spar into the wing root as a separate wing + spar sub-assembly
-(`docs/WING_ATTACH_INTERFACE.md` §3.3–3.4). **DRAFT — not bench-verified.** The spar clamp at the
-wall (WA-R3 split collar) is not yet a part (fuselage-mid WBS WA-R17). Hold final wing fit until it is.
+**5. Wing root, spar clamp inserts, and the wing + spar sub-assembly.** **DRAFT — not bench-verified.**
 
-**6. Mount the tilt-drive brackets** (`tilt_actuator_bracket_port/stbd`) in the cargo bay on
-their three shell feet. Fit each worm, wheel, and brake guide, and use the mirrored brake guide
-on the starboard side. Then install the four conforming landing-gear bays in their sponson
-rebates (port and starboard are distinct mirror prints). **DRAFT — not bench-verified.**
+1. **Bond the wing-root flanges** (`wing_root_flange_{port,stbd}.stl`) to the inner cargo sidewall with
+   West System 105/206, following the adhesive maker's cure schedule.
+2. **Install the spar-clamp inserts.** The clamp is built into the hull's spar socket boss (Brief M
+   option M1, `docs/SPAR_COLLAR_DECISION_BRIEF.md` §8.5): a blind slit on top of the boss (clock 90)
+   with two ears. Heat-set 2 × #4-40 brass inserts (`INSERT-440-BRASS-SPAR`) per side into the
+   **aft** ear. Pull-test each insert by hand.
+3. **Dry-fit the bare spar** through the flange and the socket boss with **no adhesive**, then withdraw
+   it. Fit the bore seal or cap that keeps foam and duct air out of the spar passage (clamp
+   decision D1). Its design is OPEN: requirement R25 of
+   `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`, listed as open in
+   `docs/SPAR_COLLAR_DECISION_BRIEF.md` §8.
+4. **Bond the spar into the wing** as a separate wing + spar sub-assembly
+   (`docs/WING_ATTACH_INTERFACE.md` §3.3–3.4). Set the stub **0.81 in (20.5 mm)** proud of the
+   wing-tip face, and slide a trunnion with its two bearings (step 2A-1) onto the stub while the
+   bond is still wet: it shall seat fully and turn freely. Let the bond cure with the spar square to
+   the tip face.
+
+The wing is fitted to the hull in Phase 3 step 1, after the foam pour region is sealed.
+
+**6. Tilt drive in the cargo bay.** **DRAFT — not bench-verified.**
+
+1. **Mount each tilt bracket** (`tilt_actuator_bracket_{port,stbd}.stl`) on its three shell feet:
+   3 × #4-40 screws per side into #4-40 brass heat-set inserts (`INSERT-M3-WING`) in the shell
+   bosses. Screw length and torque UNVERIFIED (joint J-TILT-BRACKET-MOUNT).
+2. **Fit each brake guide** (`tilt_brake_guide.stl` port, `tilt_brake_guide_stbd.stl` starboard,
+   a **mirrored** print) with 2 × #2-56 screws through the bracket web at Z ±0.43 in (±11 mm).
+   Put the brake pin (`PIN-2X22`, Ø2 × 22 mm hardened) in the guide and the brake solenoid
+   (`SOL-TILT-BRAKE`) in its saddle.
+3. **Press the diametric magnet** (`MAG-6X2.5-DIA`) into the worm's brake-collar pocket. The worm
+   itself goes on the gearmotor in Phase 3, and the 40T wheel goes on the tilt shaft in Phase 3.
+4. **Tilt-shaft bushings** (`BUSH-TILT-4MM`, 4 × 8 × 5 mm flanged bronze, 2 per side): their seats
+   are **not yet drawn** in the wing or the hull (OPEN, WBS NAC-64-TILT-BUSH; the wing has only a
+   0.17 in (4.4 mm) running bore). When the seats exist, press the inboard bushings **before the
+   foam pour**, because foam closes their access.
+
+Then install the four conforming landing-gear bays in their sponson rebates (port and starboard are
+distinct mirror prints).
 
 **7. Install M3 heat-set inserts ×4** at belly cargo hard-point locations.
 
@@ -370,73 +402,131 @@ rebates (port and starboard are distinct mirror prints). **DRAFT — not bench-v
 
 ## Phase 2 — Nacelle Assembly
 
-**Goal:** Both nacelles fully assembled: EDFs installed, stators integral, trunnion seated,
-shingled nozzle fitted, nozzle servo installed and its spring fail-safe proven.
+**Goal:** Both nacelles fully assembled: trunnion built and fastened to the pod, both EDF stages
+installed and spin-checked, ESCs in their bays with the eight covers closed, shingled nozzle fitted,
+nozzle servo installed and its spring fail-safe proven. The nacelle goes onto the wing in Phase 3.
 
 ### Materials Needed — Phase 2
 
-| Item | Qty | Notes |
-|------|-----|-------|
-| Tandem EDF stages | 4 | 2 per nacelle. The BOM row is still 50 mm (`EDF-50-6S`); the 64 mm unit enters after the NAC-64 gates |
-| ESC | 4 | 1 per EDF, in the hinged nacelle ESC bays behind the four covers. ESC rating is held pending the NAC-64 power gate |
-| 6704ZZ bearing | 4 | 2 per trunnion |
-| Nozzle servo, KST CM07 (`SERVO-KST-CM07`) | 2 | 1 per nacelle, in the dorsal-spine pocket forward of the unison ring, with its F1-B horn, link, bellcrank and push rod (section 2C) |
-| Nozzle opening spring cord (Dyneema) | 2 | Drives the ring to the 105 % stop whenever the servo stops pushing |
-| Structural epoxy (slow cure) | — | EDF casing bonding |
-| Wire sleeve 8 mm | ~500 mm | Bundle ESC + motor leads |
+Printed parts are listed in the Phase 0 Print Schedule. Per aircraft:
 
-### 2A — EDF Installation
+| Item | Qty | BOM ref | Notes |
+| --- | --- | --- | --- |
+| QF2822 2300KV motor | 4 | `MOTOR-QF2822-2300KV` | 2 per nacelle |
+| QX 64 mm 12-blade rotor with spinner | 4 | `ROTOR-QX64-12B` | 2 per nacelle |
+| M3 countersunk screw (ISO 10642), motor to plate | 16 | `SCREW-M3-CSK-MOTOR` | Named metric exception: the motor's own M3 threads. Length UNVERIFIED (NAC-64-FIT-02) |
+| Open-Secure-ESC nacelle controller | 4 | `OSESC-NAC` | 1 per motor, hinged board pair in its bay |
+| 6804ZZ bearing, 20 × 32 × 7 mm | 4 | `BRG-6804ZZ` | 2 per trunnion |
+| Diametric ring magnet, 41.2 OD × 26 ID × 2.0 mm | 2 | `HALL-RING-MAG` | 1 per trunnion; tilt encoder target |
+| #4-40 brass SHCS, trunnion flange | 6 | `SCREW-440-BRASS-TRUN` | 3 per side. **Brass only** (inside the encoder's non-ferrous zone). Length UNVERIFIED |
+| #4-40 brass heat-set insert, pod collar | 6 | `INSERT-440-BRASS-TRUN` | 3 per side |
+| #6-32 brass stud + nut + heat-set insert | 8 | `STUD-M3-BRASS` | 10 AWG disconnect, 4 per nacelle |
+| #2-56 button-head screw, ESC covers | 44 | `SCREW-M3-BUTTON-8` | 22 per nacelle; length VERIFY against the cover + boss stack |
+| #2-56 brass heat-set insert, ESC cover bosses | 44 | `INSERT-256-BRASS-ESC` | Into the 0.276 in (7.0 mm) bosses |
+| FOD screen, no-see-um mesh | 4 | `MESH-FOD-NOSEEUM` | 1 per power-bay cooling inlet (A power and B power, 2 per nacelle), bonded at the rim only; inlet location on the H1 housings UNVERIFIED |
+| 10 AWG feed wire, Daburn 2617/10 | 4 conductors per side | `WIRE-10AWG` | 0.207 in (5.30 mm) OD |
+| West System 105/206 epoxy | — | — | Trunnion flange bond and ring magnet |
+| Wire sleeve 8 mm | ~500 mm | — | Bundle ESC + motor leads |
 
-**For each nacelle** (port first, then starboard — VERIFY ROTATION DIRECTION DIFFERS):
+Nozzle and servo hardware is listed in 2B and 2C.
+
+### 2A — Trunnion, EDFs and ESCs
 
 > **WARNING:** The EDF spins at high speed on bench power. Keep hands, tools, and loose
 > clothing clear of the duct during the rotation-direction test.
 
 Stations below are pod Z, measured aft from the nacelle nose, from
-`airframe/openscad/nacelles/nacelle_pod_64mm_tandem.scad`. The pod uses **stator-as-mount**:
-each stage's motor bolts to the integral stator, so there are no separate spider sleeves. Motor
-and rotor stations are **VERIFY** until NAC-64-FIT-02 measures a physical QF2822 and rotor.
+`airframe/openscad/nacelles/nacelle_pod_64mm_tandem.scad`. Stage 1's motor plate and stator are
+**printed with the pod**; stage 2's are in the removable cartridge (`edf_motor_mount_64mm.scad`).
+Motor and rotor stations are **VERIFY** until NAC-64-FIT-02 measures a physical QF2822 and rotor.
 **DRAFT — not bench-verified.**
 
 | Station | Pod Z |
-|---------|-------|
-| Stage 1 (fore) rotor + motor | 1.20–4.06 in (30.5–103.2 mm) |
-| Stage 1 stator / motor mount | 1.66–4.06 in (42.2–103.2 mm) |
+| --- | --- |
+| Stage 1 motor plate (front face) and stator vanes | 1.66 in (42.2 mm); vanes 0.71 in (18 mm) long |
+| Stage 1 rotor + motor | 1.20–4.06 in (30.5–103.2 mm) |
 | Interstage running gap | 0.04 in (1.0 mm) |
-| Stage 2 (aft) rotor + motor | 4.10–6.96 in (104.2–176.9 mm) |
+| Cartridge forward stop (bore step) | 4.08 in (103.7 mm) |
+| Stage 2 rotor + motor | 4.10–6.96 in (104.2–176.9 mm) |
 | Bulkheads (10 AWG disconnect bay between them, at Z 57.6) | 1.78 in (45.2 mm) and 2.76 in (70.1 mm) |
 | ESC bays (hinged, behind the covers) | from 3.40 in (86.35 mm) aft |
 
-1. **Test EDF rotation direction before installation.** Connect to bench ESC + power supply (safe prop/duct test only).
-   - Port EDF shall spin **CW viewed from intake** (fore end).
-   - Starboard EDF shall spin **CCW viewed from intake**.
-   - To reverse: swap any two motor phase wires at the ESC.
+**2A-1. Build the trunnion and fasten it to the pod** (per side; `nacelle_trunnion_64mm.scad`
+"Retention").
 
-2. **Mount each stage's motor on its stator** (4 × M3 on Ø16.00 mm, VERIFY). Fit stage 2 first,
-   from the aft (nozzle) end, then stage 1 from the intake end. Hold the 1.0 mm running gap at the
-   interstage, and keep rotor-to-bore clearance even all around.
-3. **Route the motor phase leads** forward along the stator vanes to that stage's ESC bay. Keep
-   them clear of the trunnion cavity and the disconnect bay.
-4. **Spin-check both stages by hand**: no rub at the bore or the interstage.
+1. Ream or scrape the trunnion's Ø32 mm seat to an H7 fit. Do not heat the part.
+2. Press 2 × 6804ZZ into the seat, outboard bearing first, until the stack lands on the flange-base
+   shoulder. Press on the outer race only.
+3. Bond the ring magnet flush (0 to 0.004 in (0.1 mm) proud) in the flange seat with West System
+   105/206.
+4. Set 3 × #4-40 brass heat-set inserts in the pod's collar bores, on the Ø45.5 mm circle at 175°,
+   255° and 335°.
+5. Enter the trunnion into the collar from inside the nacelle, register first; the ring gear stays
+   outboard. Butter the flange face with West System 105/206, seat it on the collar rim, and fit
+   3 × #4-40 **brass** SHCS into the inserts. Tighten evenly by hand (torque UNVERIFIED).
+6. **Check with a magnet** that no fastener on the trunnion is ferrous. A steel screw here corrupts
+   the tilt angle (`docs/TILT_ENCODER_WIRING_EMI_SPEC.md` §6.2).
+7. Let the bond cure. The trunnion shall spin freely on its bearings with no grit or drag.
 
-5. **Power routing, PDB to ESC.** The ESCs live **in the nacelle**, on hinges in the two ESC bays
-   behind the four covers (Rev T4c). They are not in the fuselage. Each ESC's feed is one 10 AWG
-   silicone branch from the Flight Engineer PDB `J_ESCn` connector (fused per ESC by
-   `FUSE-ESC-40A`; `avionics/kicad/FlightEngineer/FlightEngineer.md`, 10 AWG branch, 300 mm
-   [11.8 in] max). The trace:
+**2A-2. Test EDF rotation direction before installation.** Connect each motor to a bench ESC and power
+supply (safe prop and duct test only).
+- Port EDFs shall spin **CCW viewed from the intake** (fore end).
+- Starboard EDFs shall spin **CW viewed from the intake**.
+- The stator vanes are printed for these directions. To reverse a motor, swap any two phase wires at
+  the ESC.
 
-   | Leg | Path | Authority |
-   |-----|------|-----------|
-   | 1 | PDB `J_ESCn` in the fuselage → wing root | `FlightEngineer.md` |
-   | 2 | Through the bore of the **fixed** 20 mm CF spar. All four 10 AWG feeds per side ride the bore; it is sized at 16.3 mm ID so the bundle (13.28 mm circumscribed) twists freely through the tilt sweep instead of flexing across an arc | `airframe/wings-nacelles/WBS.md` SPAR-20-1/-2 |
-   | 3 | Spar bore → nacelle **10 AWG disconnect bay** (pod Z 57.6 mm, between the Z 45.2/70.1 bulkheads). The nacelle is the cover; there is no hatch | `docs/NACELLE_64MM_VERIFICATION.md` §5; WA-R10 |
-   | 4 | Disconnect bay → each ESC in its hinged bay, strain-relieved | **OPEN, WA-R10: route not yet drawn**; conductor OD still unrecorded (`docs/WING_ATTACH_INTERFACE.md` OI-1) |
+**2A-3. Fit motor 1 (stage 1)**, with the stage-2 cartridge out of the pod.
+1. Pass the 1.10 in (27.9 mm) gauge rod check (Phase 0). Scrape any vane root that binds.
+2. Feed motor 1 forward from the **exhaust (aft) end** through the Ø64 mm bore, can first, until its
+   boss seats on the aft face of the stage-1 plate. Clock it to the four screw holes.
+3. Draw its three phase leads forward along the can, one lead at a time, through the hollow lead vane
+   and out to the ESC B power bay. The vane passes a 4 mm bullet connector.
+4. From the **intake end**, drive 4 × M3 countersunk screws through the plate into the motor with a
+   2 mm hex key. The heads sit flush: the rotor hub runs only 0.04 in (1.0 mm) ahead of the plate.
+5. Fit rotor 1 on the shaft from the intake end.
 
-   > **CAUTION:** Leg 4 has no drawn route. Before you cut leads, measure the actual run from the
-   > PDB through the spar to each ESC and confirm it is within the 300 mm (11.8 in) branch
-   > limit, and that nothing chafes at the trunnion through the full −5° to 140° travel.
+**2A-4. Build and fit the stage-2 cartridge.**
+1. Fit motor 2 to the cartridge plate the same way: boss on the aft face, 4 × M3 countersunk from the
+   front, leads forward through the cartridge's lead vane to the wall exit.
+2. Fit rotor 2 from the cartridge's forward face.
+3. Slide the cartridge into the pod from the **aft end**, on its keys at 30° and 150°, until it seats
+   on the bore step at Z 103.7 mm. Lay the motor-2 leads in the pod's axial lead slot; they run to the
+   ESC A power bay.
+4. **No adhesive.** The cartridge comes out for service (WBS NAC-64-SVC-01). It is held aft by the
+   nozzle throat's spigot (2B-2).
+5. **Spin-check both stages by hand:** no rub at the bore, the stator roots or the 1.0 mm interstage
+   gap.
 
-6. **Cure 2h minimum** before proceeding.
+**2A-5. Power routing, PDB to ESC.** Each ESC's feed is one 10 AWG branch (+ and −) from the Flight
+Engineer PDB `J_ESCn` connector, fused per ESC by `FUSE-ESC-40A`
+(`avionics/kicad/FlightEngineer/FlightEngineer.md`), 300 mm (11.8 in) maximum per branch. Each
+nacelle carries **4 conductors** (2 ESCs × + and −) of `WIRE-10AWG`.
+
+| Leg | Path | Status |
+| --- | --- | --- |
+| 1 | PDB `J_ESCn` in the fuselage → wing root → spar mouth | **OPEN: wing-side route not yet drawn** (WBS WA-R10 wing side) |
+| 2 | Through the bore of the **fixed** 20 mm CF spar. The 16.3 mm ID bore lets the 4-wire bundle (0.52 in (13.28 mm) circumscribed) twist through the tilt sweep instead of flexing across an arc | `airframe/wings-nacelles/WBS.md` SPAR-20-1/-2 |
+| 3 | Spar tip → the trunnion's bend chamber → the nacelle **10 AWG disconnect bay** (pod Z 57.6 mm) through the four drawn pod wire channels | Drawn, WA-R10 closed 2026-11-11 |
+| 4 | Disconnect bay → each ESC bay, strain-relieved | Pod channels drawn; lengths per build |
+
+In the disconnect bay, heat-set 4 × #6-32 brass inserts, fit the 4 brass studs, and land each 10 AWG
+ring terminal under a brass nut (torque UNVERIFIED: contact resistance sets the minimum).
+
+> **CAUTION:** Leg 1 has no drawn route. Before you cut leads, measure the actual run from the PDB
+> through the spar to each ESC and confirm it is within the 300 mm (11.8 in) branch limit, and that
+> nothing chafes at the trunnion through the full −5° to 135° commanded travel.
+
+**2A-6. Install the ESCs and close the bays.** Each pod has four bays: ESC A power, ESC A logic,
+ESC B power and ESC B logic, each closed by its own printed cover (all four are H1 canonical-styled
+housings since 2026-12-06).
+1. Heat-set the #2-56 brass inserts in every cover boss (22 per nacelle).
+2. Fit each `OSESC-NAC` hinged board pair in its bay and connect the motor leads and the 10 AWG feed.
+   **How the board pair is held in the bay is not yet specified** (OPEN, WBS NAC-64-ESC-RETAIN).
+3. Bond a no-see-um FOD screen into each power bay's cooling inlet (A power and B power), at the rim
+   only.
+4. Close each bay with its own cover (`nacelle_esc_cover_64mm_<side>_<bay>_print.stl`; the bay name
+   is printed in the file name) and #2-56 button-head screws, 22 per nacelle. The per-cover screw
+   count follows the cover's holes (6, 6, 6 and 4; UNVERIFIED split). Torque UNVERIFIED.
 
 ### 2B — Shingled Nozzle Assembly (Rev T3) — DRAFT, not bench-verified
 
@@ -522,16 +612,34 @@ slots at the inspection interval, and **replace the plate when any slot reaches 
 proposed limit, pending the bench wear test; it stays inside the 0.016 in (0.4 mm) relief, so a worn
 pin still never reaches the nylon.
 
-#### Step 2B-2: Assemble the nozzle
+#### Step 2B-2: Assemble the nozzle module and fit it to the pod
 
-1. **Press the throat** (`nacelle_nozzle_throat_64mm_{stbd,port}_print.stl`) onto the nacelle exit and confirm it seats flush.
-2. **Fit the unison ring** (`nacelle_nozzle_ring_64mm_{stbd,port}_print.stl`, with its wear plate) over the throat housing.
-3. **Hang the 8 flaps** by alternating **master** and **seal** flaps. Each seal flap laps 0.2 mm
-   outboard of its neighbors, so the band closes without interpenetration. The flaps are 0.115 in
-   (2.92 mm) DuraForm PA CF and **must be printed flat** (panel normal on the build axis); do not
-   fit flaps printed in any other orientation (`docs/NOZZLE_64MM_LOAD_STUDY.md` section 8).
+**Parts** (per nozzle): throat and housing (`nacelle_nozzle_throat_64mm_<side>_print.stl`), unison ring
+with its wear plate (2B-1), 4 master flaps (`nacelle_nozzle_flap_64mm_print.stl`), 4 seal flaps
+(`nacelle_nozzle_flap_seal_64mm_print.stl`), 8 hinge pins (`PIN-3X18`, 3 × 18 mm stainless dowel),
+8 follower pins (`PIN-2X4`, 2 × 4 mm stainless dowel).
+
+1. **Fit the unison ring** (with its wear plate) over the throat housing, wear plate toward the flaps.
+   Its stop tab enters the blind stop pocket in the housing wall.
+2. **Press a follower pin** into each flap's lever tab, so 0.16 in (4 mm) of pin engages the ring's
+   cam slot.
+3. **Hang the 8 flaps**, alternating **master** and **seal**. Push a hinge pin tangentially through
+   each flap's clevis and the housing's hinge boss, and enter each follower pin in its cam slot. Each
+   seal flap laps 0.2 mm outboard of its neighbors, so the band closes without interpenetration.
+   Hinge-pin retention is UNVERIFIED (joint J-NOZ-FLAP-HINGE). The flaps are 0.115 in (2.92 mm)
+   DuraForm PA CF and **must be printed flat** (panel normal on the build axis); do not fit flaps
+   printed in any other orientation (`docs/NOZZLE_64MM_LOAD_STUDY.md` section 8).
 4. **Dry test by hand:** rotate the ring through its full stroke. The exit shall open smoothly from
-   75 % to 105 % of bore with no flap binding.
+   75 % to 105 % of bore with no flap binding, and the ring's stop tab shall reach both ends of its
+   pocket (75 % closed stop, 105 % open stop).
+5. **Fit the module to the pod** (stage-2 cartridge already in, 2A-4). Enter the throat's 0.12 in
+   (3 mm) spigot into the pod's sleeve bore with its two key lugs in the 30° and 150° slots, until the
+   spigot bears on the cartridge's aft face. **Do not bond it:** the nozzle comes off for cartridge
+   service.
+6. **Retain the module.** **OPEN (WBS NAC-64-NOZ-RET-F1):** the housing carries two radial #2-56
+   inserts at az 302° and 316°, but under the F1 layout the pod has no part for their captive screws
+   to pass through (the F0 spine extension that held them is gone). The retention is being designed.
+   **Do not run the EDFs until the nozzle is retained:** the nozzle is also the cartridge's aft lock.
 
 ### 2C — Nozzle Servo Drive (F1-B bellcrank, owner decisions 2026-09-28 and 2026-11-22) — DRAFT, not bench-verified
 
@@ -546,75 +654,148 @@ closed. A Dyneema spring cord in the ring's rim groove returns the ring to the 1
 angle (`docs/NOZZLE_DRIVE_TRADE.md`). The pull-only slotted link and torsion spring of earlier
 drafts are retired: a seized pull link can block the ring from opening.
 
-1. **Seat the servo** in the dorsal-spine pocket with its lugs on the pocket's inserts.
-2. **Fit the drive chain:** horn at its closed index, link, bellcrank on its radial pin, push rod.
+**Parts** (per nacelle): KST CM07 (`SERVO-KST-CM07`); printed bellcrank and spine cover (Phase 0);
+bellcrank pivot, Ø2 × 12 mm steel dowel (`PIN-2X12-BELLCRANK`); #2-56 threaded rod with 2 × #2-56
+ball links for the link and the push rod (`HW-NOZ64-LINKAGE`); #1-72 UNF × 3/16 in SHCS and a
+0.15 × 0.15 × 0.047 in (3.8 × 3.8 × 1.2 mm) steel nut plate, drilled #53 and tapped #1-72
+(`SCREW-172-SHCS-CM07`, `NUTPLATE-172-CM07`); 301 stainless spring tab, 0.015 × 0.24 in
+(0.381 × 6 mm) (`TAB-SS-CM07`); 2 × #2-56 cover screws and 2 × #2-56 brass heat-set inserts
+(`SCREW-256-COVER-NSV`, `INSERT-256-BRASS-NSV`); 0.5 mm Dyneema SK75 spring cord (`CORD-NOZ64-SPRING`).
+
+1. **Prepare the pocket.** Heat-set the two #2-56 cover inserts in the two cover bosses at az 300°.
+   Set the tapped nut plate in the slot under the **aft** lug seat. Press the bellcrank pivot dowel
+   into its floor boss.
+2. **Seat the servo.** Lay the CM07 in the dorsal-spine pocket. Aft lug: one #1-72 SHCS from above
+   through the lug and the clearance hole into the nut plate (no thread in the printed part).
+   Forward lug: held down by the stainless spring tab, which is clamped under the forward cover screw
+   at step 7. Lengths and torques UNVERIFIED.
+3. **Fit the drive chain:** horn at its closed index, link, bellcrank on its pivot dowel, push rod.
    Every joint shall move freely through the full servo sweep.
-3. **Set the rod ball in the ring ear's open cup.** The rod pushes the ring toward 75 % only.
-4. **Fit the spring cord** in the rim groove, knotted at the ear and looped round the housing's
-   anchor rib. Turn the ring by hand to each end and confirm the ear meets both housing stop lugs.
-5. **Fail-safe check:** with the servo unpowered, move the ring to 75 % by hand and release it.
+4. **Set the rod ball in the ring ear's open cup.** The rod pushes the ring toward 75 % only.
+5. **Fit the spring cord** in the ring's rim groove, knotted at the ear and looped round the
+   housing's anchor rib. Turn the ring by hand to each end and confirm the ring's stop tab meets both
+   ends of its pocket.
+6. **Fail-safe check:** with the servo unpowered, move the ring to 75 % by hand and release it.
    The cord shall lift the ball out of the cup and return the ring to the 105 % stop every time.
-6. Route the servo lead to the nacelle harness port, then fit the spine cover.
+7. Route the servo lead to the nacelle harness port. Fit the spine cover: slide its forward tongue
+   under the skin lip, then fit the 2 × #2-56 screws into the inserts, the forward one through the
+   spring tab.
 
 > **CAUTION:** Never test the nozzle schedule with the EDFs spinning until the gateway's fault
 > logic (105 % command, then load-switch trip) has been verified on the bench.
 
+Metric parts in Theme N:
+
+> **NOTE:** These Theme N parts are metric while the project rule is SAE (AGENTS.md §5): the hinge
+> and follower dowels (`PIN-3X18`, `PIN-2X4`), the bellcrank and brake dowels, the encoder's M2 brass
+> screws and the pinion's ISO 8752 spring pin. Only the QF2822 and gearmotor screws are named
+> exceptions. An SAE substitution review is open (WBS NAC-64-SAE-PINS).
+
 ### 2D — Nacelle Final Check
 
-- [ ] Both EDF stages bonded and leads routed to the ESC bays
-- [ ] Port nacelle EDF rotation: CW from intake
-- [ ] Starboard nacelle EDF rotation: CCW from intake
-- [ ] Trunnion turns freely on both 6704ZZ bearings
-- [ ] Nozzle opens and closes smoothly between 75 % and 105 %; flaps lap evenly
-- [ ] Spring returns the unpowered nozzle to the 105 % stop
-- [ ] All four ESC covers seat flush
+- [ ] Trunnion bearings spin freely; 3 brass screws fitted, magnet check passed; flange bond cured
+- [ ] Port nacelle EDF rotation: **CCW** from intake; starboard: **CW** from intake
+- [ ] Both stages spin by hand with no rub; stage-2 cartridge seated on its bore step, **not bonded**
+- [ ] All four ESCs connected; all eight covers (4 per nacelle) seated flush with every screw fitted
+- [ ] Nozzle opens and closes smoothly between 75 % and 105 %; flaps lap evenly; stop tab reaches both pocket ends
+- [ ] Spring cord returns the unpowered nozzle to the 105 % stop
+- [ ] Nozzle module retained (blocked until NAC-64-NOZ-RET-F1 is designed)
 
 ---
 
 ## Phase 3 — Tilt Mechanism
 
-**Goal:** Both nacelles on their trunnions, turning on the fixed spar, driven through the
-cargo-bay worm drive. Pin brakes engage, and both sides track to the encoder.
+**Goal:** Both wings clamped into the hull, the encoder and tilt shaft fitted, both nacelles hung on
+their spar stubs and driven through the cargo-bay worm drive. Pin brakes engage, and both sides
+track to the encoder.
 
 **DRAFT — not bench-verified.** Sources: `docs/TILT_ACTUATOR_SELECTION.md`,
-`docs/TILT_DRIVE_CONTROL_SPEC.md`, `docs/TILT_SPAR_ANALYSIS.md`.
+`docs/TILT_DRIVE_CONTROL_SPEC.md`, `docs/TILT_SPAR_ANALYSIS.md`,
+`docs/SPAR_COLLAR_DECISION_BRIEF.md` §8.5, `nacelle_trunnion_64mm.scad` (assembly order).
 
 ### Materials Needed — Phase 3
 
+The printed tilt-drive parts were fitted in Phase 1 step 6.
+
 | Item | Qty | BOM ref |
-|------|-----|---------|
+| --- | --- | --- |
+| #4-40 UNC × 1/2 in SHCS, alloy steel, spar clamp | 4 | `SCREW-440-SHCS-SPAR` |
 | Pololu 20D 25:1 CB 6 V gearmotor | 2 | `GM-TILT-20D` |
+| M2.5 × 6 mm screw, gearmotor face (named exception: the gearmotor's own M2.5 threads) | 4 | `SCREW-M25-GM-TILT` |
+| #4-40 set screw (worm on the gearmotor shaft, wheel on the tilt shaft) | 4 | `SETSCREW-440-TILT` |
 | Tilt controller (Open-Secure-ESC brushed build) | 2 | `OSESC-TILT-TC` |
 | Pull solenoid, brake | 2 | `SOL-TILT-BRAKE` |
 | 3 A mini blade fuse (one per tilt path) | 2 | `FUSE-TILT-3A` |
 | 4 mm steel tilt shaft | 2 | `SHAFT-TILT-4MM` |
-| Flanged bronze bushing 4 × 8 × 5 mm | 4 | `BUSH-TILT-4MM` |
+| Flanged bronze bushing 4 × 8 × 5 mm | 4 | `BUSH-TILT-4MM` (seats OPEN, Phase 1 step 6) |
+| Machined 14T tilt pinion | 2 | `PINION-TILT-14T` |
+| ISO 8752 Ø1.5 × 8 mm slotted spring pin, pinion to shaft | 2 | `PIN-SPRING-15X8` |
 | AK7455 tilt-encoder PCB | 2 | `SKIPPER-TILT-ENC-PCB` |
+| M2 × 6 mm **brass** pan-head screw, encoder PCB | 4 | `HALL-SCR-M2-BRASS` |
+| Medium-strength threadlocker; ball-end hex driver for #4-40 | — | — |
 
 ### Installation
 
-1. **Seat the trunnion** (with its 6704ZZ pair) on the fixed CF spar at the wing tip.
-   Check the nacelle rotates freely with no perceptible axial play.
-2. **Run the 4 mm tilt shaft** from the cargo-bay worm wheel out through its bushings to the
-   wing tilt pinion (14T), and mesh the pinion with the trunnion's 50T ring gear.
-3. **Mount the gearmotor** on the worm and wire it through its own fused feed to the tilt
-   controller. Fit the brake solenoid on its guide.
-4. **Fit the AK7455 encoder** at the trunnion ring magnet and route its harness per
+1. **Clamp each wing into the hull.** Enter the wing + spar sub-assembly (Phase 1 step 5) through the
+   wing-root flange into the hull's spar socket boss until the wing root seats on the flange. From
+   forward, reaching in through the belly service panel with a ball-end hex driver, fit 2 × #4-40 ×
+   1/2 in SHCS per side through the forward clamp ear into the brass inserts in the aft ear. Put
+   medium threadlocker on the threads. Tighten evenly to **2.7 lbf·in (0.3 N·m), ASSUMED**
+   (`docs/SPAR_COLLAR_DECISION_BRIEF.md` D4; the slip and torque coupon has not been run). The screws
+   are captive in the forward ear: when loosened they stay in the ear and do not fall into the duct.
+   Confirm the spar-passage seal (Phase 1 step 5) is in place.
+2. **Fit the tilt encoder** before the nacelle goes on: the board sits in the wing-tip pad, 0.06 in
+   (1.5 mm) from the trunnion magnet, and is reachable only with the nacelle off. Screw the
+   `SKIPPER-TILT-ENC-PCB` into the pad pocket with 2 × M2 **brass** screws (never steel: ferrous
+   fasteners corrupt the angle) and route its lead through the wing's encoder conduit per
    `docs/TILT_ENCODER_WIRING_EMI_SPEC.md`.
-5. **Brake check:** with the motor unpowered, the brake pin shall lock the worm collar, and the
+3. **Run the tilt shaft.** Press the bushings into their seats (**seats OPEN**, WBS
+   NAC-64-TILT-BUSH). Run each 4 mm shaft from the cargo bay out through the hull and wing bores to the
+   wing tip. Slide the 40T wheel (`tilt_actuator_wheel.stl`) onto the inboard end, meshing it with
+   the worm position, and lock it with its #4-40 set screw.
+4. **Fit the 14T pinion** on the outboard end of the shaft. Cross-drill pinion and shaft together
+   for one ISO 8752 Ø1.5 × 8 mm slotted spring pin at mid-face (`wing_tilt_pinion.scad`
+   "Retention"), and drive the pin.
+5. **Hang the nacelle.** Slide the nacelle (with its trunnion, Phase 2) onto the wing's spar stub,
+   meshing the pinion with the trunnion's 50T ring gear. The trunnion's pilot spigot lands 0.012 in
+   (0.3 mm) off the wing-tip pad, which sets the 0.06 in (1.5 mm) encoder air gap.
+6. **Retain the nacelle on the stub.** **OPEN (WBS NAC-64-TRUN-AXIAL):** no part yet holds the
+   bearing stack, and so the nacelle, axially on the stub. It is being designed. **Do not fly, and
+   do not tilt under power, until it is fitted.**
+7. **Bond the wing-tip fairing** (`wing_tip_fairing_<side>.stl`) to the wing tip behind the tilt
+   collar. It is fixed to the wing and does not tilt; keep it clear of the trunnion through the full
+   sweep. Adhesive UNVERIFIED (BOM note: "bonds to the wing tip").
+8. **Mount the gearmotor.** Fit the worm (`tilt_actuator_worm.stl`) on the gearmotor's D-shaft with
+   its #4-40 set screw on the flat. Mount the gearmotor on the bracket with 2 × M2.5 × 6 mm screws
+   through the face plate, meshing the worm with the wheel. Wire the motor and the brake solenoid
+   through the tilt path's 3 A fuse to its tilt controller.
+9. **Brake check:** with the motor unpowered, the brake pin shall lock the worm collar, and the
    nacelle shall not back-drive under hand load. The train is **not** self-locking, so the brake
    is what holds attitude.
-6. **Sweep and calibrate:** fit the hard stops at −5° and 140°, then command −5° → 90° → 135° and
-   back. Set the controller's soft limits to −5° and 135°, inside the mechanical travel, and record the encoder zero at 0° (cruise).
+10. **Sweep and calibrate.** Mechanical hard stops at −5° and 140° are required
+    (`docs/TILT_DRIVE_CONTROL_SPEC.md`) but **not yet designed** (OPEN, WBS NAC-64-TILT-STOPS).
+    Until they exist, sweep only inside the controller's soft limits: command −5° → 90° → 135° and
+    back, with soft limits set to −5° and 135°. Record the encoder zero at 0° (cruise), and run the
+    in-situ zero and INL calibration with the bearings, shaft and pinion installed
+    (`docs/TILT_DRIVE_CONTROL_SPEC.md` §7.5).
 
 > **CAUTION:** The worm train is not self-locking. Never leave a nacelle unbraked and unpowered
 > with a load on it. It will back-drive.
 
+Before Phase 4:
+
+> **CAUTION:** Phase 4 foam must not reach the spar passage, the clamp, the tilt-shaft bores or the
+> bushings. Confirm every seal before the pour.
+
 ### Phase 3 Checks
 
+- [ ] Both spar clamps tightened with threadlocker; screws captive in the forward ear
+- [ ] Encoder boards fitted with brass screws; leads routed
+- [ ] Pinion pinned to the shaft; wheel set screw tight on the shaft
 - [ ] Both nacelles rotate freely on their trunnions with no grinding or wobble
+- [ ] Nacelle axial retention fitted (blocked until NAC-64-TRUN-AXIAL is designed)
 - [ ] Pin brake holds each nacelle against hand load with the motor unpowered
-- [ ] Hard stops engage at −5° and 140° on both nacelles
+- [ ] Hard stops engage at −5° and 140° (blocked until NAC-64-TILT-STOPS is designed)
 - [ ] Encoder reads 0° at cruise and tracks through the commanded −5° to 135° range
 - [ ] Both nacelles synchronize to within 2° at 0° and 90°
 - [ ] Nozzle schedule follows measured tilt (75 % at 0°, 105 % from 90° to 140°)
@@ -796,7 +977,7 @@ Install clamshell cargo door hinges and latch. Bond cargo bay walls (per cargo_s
 |-----------|------|----------|
 | Wing spar | Fixed, bonded CF tube 20 mm OD × 16.3 mm ID (`SPAR-CF-20X16`, Rev T1) | `docs/TILT_SPAR_ANALYSIS.md` §3.6; root joint splits shear (socket) and moment (bonded root flange), `docs/structural_analysis.md` §7.3 |
 | Keel | CF flat bar 6×3mm | Carries fuselage bending; adequate for 24-inch hull at <5g maneuver |
-| Tilt bearings | 2 × 6704ZZ per trunnion, concentric with the spar | 653 N (147 lbf) per bearing = 89 % of C0 under ultimate load: **open owner decision** (`docs/NACELLE_64MM_VERIFICATION.md` §5b) |
+| Tilt bearings | 2 × 6804ZZ per trunnion (20 × 32 × 7 mm, C0r 2.45 kN [REF-BRG-002]), concentric with the spar | The load per bearing in `docs/NACELLE_64MM_VERIFICATION.md` §5b was computed for the retired 6704ZZ pair; re-run it for the 6804ZZ stack (WBS NAC-64-TRUN-C0) |
 | Foam fill | 2 lb/ft³ closed-cell PU | Provides hull rigidity, crash absorption; adds ~0.397 lbm (~180 g) to total AUW |
 | Tilt drive | Pololu 20D 25:1 + six-start worm / 40T wheel + 14T/50T trunnion stage, solenoid pin brake | Train is **not** self-locking; the brake holds attitude. Sizing: `docs/TILT_ACTUATOR_SELECTION.md`, `docs/NACELLE_64MM_VERIFICATION.md` §5b |
 | Nacelle shell | SLS DuraForm PA CF, fully dense (REF-MAT-015) | Margins re-pointed to PA CF design values (`tools/sls_materials.py`, 0.5 Z knockdown ASSUMED) |

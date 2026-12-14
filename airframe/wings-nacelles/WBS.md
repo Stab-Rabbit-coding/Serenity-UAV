@@ -2302,6 +2302,36 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             feed back into the drive check), no galling, bronze below the PA CF baseline. Open: owner
             scatter factor on life and who runs it (plan section 8); ASTM G133 / G99 references require
             verification (REF-ASTM-004/005). Closes the wear entry of NAC-64-NOZ-WEARPLATE.
+        - [ ] **Theme N build-guide review (2026-12-14, ce-doc-review; owner walk-through).** The guide
+            (`graphical-build-guide/REVN_BUILD_GUIDE_24IN.md` Phases 0-3) was rewritten so each printed
+            part, fit and fastener is named. These gaps were found in the DESIGN, not the guide; each is an
+            OPEN step in the guide:
+            - [ ] **NAC-64-NOZ-RET-F1 — nozzle-to-pod retention under F1.** The housing's two radial #2-56
+                  inserts (az 302/316) were reached by captive screws through the F0 spine extension, which
+                  F1 removed (`nsv_pod_adds()` builds it only `if (!NSV_F1)`). Nothing now holds the nozzle,
+                  or the stage-2 cartridge it locks, aft. Owner 2026-12-14: design it now.
+            - [ ] **NAC-64-TRUN-AXIAL — axial retention of the nacelle on the spar stub.** Nothing holds the
+                  6804ZZ stack (and so the nacelle) on the 20.5 mm stub (J-NAC-TRUNNION-BRG "retention:
+                  unknown"). Owner 2026-12-14: design it now.
+            - [ ] **NAC-64-TILT-STOPS — mechanical tilt hard stops at -5 and 140 deg.** Required by
+                  `docs/TILT_DRIVE_CONTROL_SPEC.md`; no part, SCAD or BOM row exists. Owner 2026-12-14: design
+                  it now.
+            - [ ] **NAC-64-TILT-BUSH — seats for the 4 x BUSH-TILT-4MM (4 x 8 x 5 mm) bushings.** The wing and
+                  hull carry only the 4.4 mm running bore; the tip-pad boss (r 5 mm) cannot hold an 8 mm
+                  flanged bushing with a 2.0 mm wall.
+            - [ ] **NAC-64-ESC-RETAIN — how each OSESC-NAC hinged board pair is held in its bay.** Bays and
+                  covers exist; board retention is not specified.
+            - [ ] **NAC-64-SPAR-LEN — overall spar cut length.** Stub protrusion is set (20.5 mm,
+                  `SPAR_TIP_PROTRUSION_64N`); the overall length after the OD-17 joint shift is not stated.
+            - [ ] **NAC-64-TRUN-C0 — re-run the trunnion bearing load for the 6804ZZ stack.**
+                  `docs/NACELLE_64MM_VERIFICATION.md` §5b still carries the retired 6704ZZ pair (653 N per
+                  bearing, 89 % of C0).
+            - [ ] **NAC-64-SAE-PINS — SAE substitution review for the remaining metric pins and screws:**
+                  PIN-3X18, PIN-2X4, the bellcrank and brake dowels, HALL-SCR-M2-BRASS and the pinion's
+                  ISO 8752 spring pin (AGENTS.md section 5; only the QF2822 M3 and gearmotor M2.5 screws are
+                  named exceptions).
+            - [ ] **Stale servo item:** confirm the 2026-11-29 "AFT CM07 lug hole lands in the bellcrank
+                  sweep" item (NAC-64-SERVO-F1B) is closed by Brief L option 1 (#1-72 nut plate, 2026-12-06).
         - [ ] **NAC-64-NOZ-FATIGUE — CF-PA12 flexural fatigue coupons (ASTM D7774-22, flap depth, built flat)
             commissioned 2026-12-13** (`docs/coupon-requests/` section 3a). Closes the "no CF-PA12 S-N data" gap.
         - [x] **NAC-64-NOZ-BALANCE — REJECTED 2026-11-21 (owner): "keep the nozzle hinges aligned to the
