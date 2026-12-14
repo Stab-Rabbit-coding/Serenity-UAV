@@ -33,16 +33,10 @@ NECK = 28.0
 PZ = a.PIVOT_Z
 
 
-def _z_te(x):
-    return 176.0 + 0.42 * (x - 84.3)
+import od17_fairing_section as fsec  # noqa: E402  one fairing module (OD17-TOOLS-01)
 
 
-def _naca_half(xc, t):
-    return 5 * t * (0.2969 * np.sqrt(xc) - 0.1260 * xc - 0.3516 *
-                    xc ** 2 + 0.2843 * xc ** 3 - 0.1036 * xc ** 4)
-
-
-ns = {'z_te': _z_te, 'naca_half': _naca_half}
+ns = {'z_te': fsec.te_line_baseline, 'naca_half': fsec.naca_half}
 parts, boss = d.build(23.0, POD, TRN)
 wing = a.to_man(parts['wing'])
 yz = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]], float)
@@ -51,15 +45,7 @@ s = 0.5 * (1 - np.cos(np.linspace(0, np.pi, NS)))          # cosine spacing LE->
 
 
 def fairing_outline(x, r=28.0):
-    zte = ns['z_te'](x)
-    c = (zte - PZ) / 0.70
-    t = 2 * r / c / (2 * ns['naca_half'](0.30, 1.0))
-    zle = PZ - r
-    z = zle + s * (zte - zle)
-    yh = np.where(z < PZ, np.sqrt(np.clip(r ** 2 - (z - PZ) ** 2, 0, None)),
-                  ns['naca_half'](np.clip((z - PZ) / c + 0.30, 0, 1), t) * c)
-    yh = np.maximum(yh, 1.0)
-    return z, -yh, yh                                     # Z, upper (Y<0 is up), lower
+    return fsec.fair_outline(x, fsec.te_line_baseline, PZ, s, r)
 
 
 def wing_outline(x):

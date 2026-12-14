@@ -34,7 +34,7 @@ Peak ear force is energy-limited: F = T sin(th) cos(th) / (L_out sin(beta))
 
 Checks (exit 2 on failure): every joint centre inside the canonical shell
 with cover, monotonic ring vs servo, transmission angles, horn/arm/rod
-clearances, and the force chain against the KTD3 spring.
+clearances, and the ear force (virtual work, CM07 continuous) against the KTD3 spring.
 
 Author: Claude (Claude Opus 5.5, Anthropic) under the direction of
 Stab-Rabbit-coding, per AGENTS.md AI attribution.  License: MIT —
@@ -78,6 +78,7 @@ L_OUT = 14.0
 HORN, SERVO_SWEEP = 4.0, 90.0  # mm, deg (+/-45: maximises T sin cos)
 SERVO_TORQUE = 0.1765  # N.m, 1.80 kgf.cm at 6.0 V, KST CM07 [REF-ACT-006] (owner 2026-11-19)
 SERVO_DIMS = (20.5, 7.5, 19.0)  # L x W x H mm, KST CM07 case [REF-ACT-006]
+SERVO_TORQUE_CONT = 0.45 * 0.0980665  # N.m, continuous 0.45 kgf.cm (KST chart, 7.4 V) [REF-ACT-006]
 SPRING_N = 2.0  # KTD3 spring at the ball (plan U2)
 
 
@@ -216,12 +217,14 @@ def main() -> int:
         f"servo loop: servo sweep {srv_sweep:.1f} deg (monotonic {mono}), worst "
         f"link-to-horn-motion angle {lw:.1f} deg"
     )
-    # 4. force chain at the worst point
-    # worst-case chain: horn force x cos(link angle) x arm ratio x cos(rod angle)
-    f_horn = SERVO_TORQUE / (HORN / 1000)
-    f_out = f_horn * math.cos(math.radians(lw)) * L_in / L_OUT
-    f_ear = f_out * math.cos(math.radians(worst))
-    hold = 0.5 * f_ear
+    # 4. force at the ear by virtual work (NAC-64-SERVO-VW, 2026-12-14), as nozzle64_linkage_ma.py:
+    #    F_ear / T_servo = |d theta_servo / d psi_ring| / r_ear, exact for the rigid chain.  The
+    #    worst cosine of each joint taken at different stroke points (the old chain) understated the
+    #    drive 1.7-2.5 x, and "half of stall" was not a holding rating: hold on the CM07's
+    #    continuous torque instead.
+    ma = np.abs(np.gradient(np.asarray(ths), np.radians(psis))) / (B_R / 1000)   # N per N.m
+    f_ear = float(ma.min()) * SERVO_TORQUE
+    hold = float(ma.min()) * SERVO_TORQUE_CONT
     print(
         f"bellcrank: pivot az {C_AZ} z {C_Z} r {C_R}; output {L_OUT} mm, rod "
         f"{L_rod:.2f} mm, sweep {bc_sweep:.1f} deg, worst rod-to-ear angle {worst:.1f} deg"
@@ -232,7 +235,8 @@ def main() -> int:
         f"horn {HORN} mm, sweep {SERVO_SWEEP} deg"
     )
     print(
-        f"force at ear: stall {f_ear:.1f} N ({f_ear/4.448:.2f} lbf), holding "
+        f"force at ear (virtual work, least along the stroke; MA {ma.min():.0f}-{ma.max():.0f} "
+        f"N/N.m): stall {f_ear:.1f} N ({f_ear/4.448:.2f} lbf), continuous hold "
         f"{hold:.1f} N vs spring {SPRING_N} N -> allowable flap load at ball "
         f"{hold - SPRING_N:.1f} N  (PENDING-U8 bench load)"
     )

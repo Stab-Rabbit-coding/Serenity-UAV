@@ -13,6 +13,7 @@ related_components:
   - tools/wbs_burndown.py
   - tools/gen_todo_from_wbs.py
 tags: [burndown, sprint, metrics, wbs, federation, goodhart]
+last_updated: 2026-12-14
 ---
 
 # Measure a sprint by closures, not the net open count
@@ -30,6 +31,10 @@ pays agents to hold findings back.
   rule (top level only). Closures must not, though: many real entries, e.g. NAC-64-ASM-01, are
   sub-items of a still-open parent. The first version applied the open rule to closures as well, and
   the OD-1 closure measured +0. Report `d_open` next to `closed+`, and list new findings in the PR.
+- Count closures **by identity**, not by the change in checked-box count (WBS-BURNDOWN-01,
+  2026-12-14): `closed+` is the number of items, keyed by bold ID or else text, that were open in the
+  baseline and are checked now. A count difference goes negative when finished sections are archived,
+  and credits every checked box in a newly added file as a closure.
 - Reuse the federation's own file list (`gen_todo_from_wbs.PAIRS`) and open-item rule. A second glob
   drifts. The first version counted `tools/TODO.md` and `current-specification/TODO.md`, which are not
   WBS-generated.

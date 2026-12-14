@@ -111,7 +111,7 @@ def compute(lim: dict, E) -> dict[str, str]:
         lim["ops"],
     )
     n_fans = fan["n_per_nacelle"] * fan["n_nacelles"]
-    t_total_gf = fan["thrust_gf"] * n_fans
+    t_total_gf = fan["thrust_gf"] * n_fans * fan.get("tandem_factor", 1.0)
     t_n = t_total_gf / 1000 * G0
     v: dict[str, str] = {}
     v["tilt_min"] = f"{tilt['min_deg']:+.0f}".replace("-", "−")
@@ -202,7 +202,7 @@ def blocks(v: dict[str, str]) -> dict[str, str]:
             "| Height | 7.93 in (201.5 mm) | same |",
             f"| Propulsion | 4 × 64 mm EDF, {v['fan_model']}, two per nacelle in tandem, co-rotating; {v['esc_a']} A ESCs | `current-specification/flight_limits.json`; [REF-EDF-003] |",
             f"| Rated thrust per fan | {v['fan_lbf']} lbf ({v['fan_ozf']} ozf, {v['fan_gf']} gf, {v['fan_n']} N) at {v['fan_a']} A, {v['fan_w']} W, {v['fan_v']} V, 100 % throttle | [REF-EDF-003] second sheet |",
-            f"| Total nacelle thrust | {v['tot_lbf']} lbf ({v['tot_gf']} gf, {v['tot_n']} N) — **no tandem stacking loss applied** | `docs/flight_envelope.md` |",
+            f"| Total nacelle thrust | {v['tot_lbf']} lbf ({v['tot_gf']} gf, {v['tot_n']} N) — includes the 0.9 tandem factor (ASSUMED until a thrust-stand test) | `current-specification/flight_limits.json` |",
             "| Battery | 6S, two cells (4.4 Ah pair) on a payload mission | `docs/flight_envelope.md`; `docs/BATTERY_SPLIT_OPTIONS.md` |",
             f"| AUW, two cells + {v['payload_oz']} oz payload | {v['auw_pl_lbm']} lbm ({v['auw_pl_g']} g) — **provisional** | `docs/flight_envelope.md` |",
             f"| T/W, two cells + payload | {v['tw_pl']} (design floor {v['tw_floor']}) | computed |",
@@ -343,11 +343,19 @@ def verify(lim: dict) -> tuple[list[str], list[str]]:
             f"tools/auw_ledger.py THRUST_PER_FAN_GF ({m.group(1) if m else '?'}) != "
             f"flight_limits.json fan.thrust_gf ({fan['thrust_gf']})"
         )
+    k = fan.get("tandem_factor", 1.0)
+    m = re.search(r"^TANDEM_FACTOR\s*=\s*([\d.]+)", ledger, re.M)
+    ledger_k = float(m.group(1)) if m else 1.0
+    if abs(ledger_k - k) > 1e-9:
+        errs.append(
+            f"tools/auw_ledger.py TANDEM_FACTOR ({m.group(1) if m else '?'}) != "
+            f"flight_limits.json fan.tandem_factor ({k})"
+        )
     lj = json.loads((ROOT / "current-specification" / "auw_ledger.json").read_text())
-    if abs(lj.get("thrust_gf", 0) - fan["thrust_gf"] * n) > 0.5:
+    if abs(lj.get("thrust_gf", 0) - fan["thrust_gf"] * n * k) > 0.5:
         errs.append(
             f"current-specification/auw_ledger.json thrust_gf ({lj.get('thrust_gf')}) is "
-            f"stale vs {fan['thrust_gf'] * n:g}: rerun tools/auw_ledger.py --write"
+            f"stale vs {fan['thrust_gf'] * n * k:g}: rerun tools/auw_ledger.py --write"
         )
     nl = (ROOT / "tools" / "nozzle_servo_linkage.py").read_text()
     m = re.search(r"^TILT_LIMIT_DEG\s*=\s*([\d.]+)", nl, re.M)

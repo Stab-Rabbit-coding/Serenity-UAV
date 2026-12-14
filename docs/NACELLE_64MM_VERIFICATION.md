@@ -51,13 +51,13 @@ comes from the drawing; NAC-64-FIT-02 measures a physical motor and rotor.
 
 **Inputs:**
 
-- Thrust T = 5.23 lbf (23.2 N; 83.60 ozf, 2,370 gf) per fan [REF-EDF-003, QF2822-2300KV, 24 V row; owner correction 2026-11-02]. **Figures in this section derived from the former 20.9 N (2400 KV) are not yet recomputed** (WBS NAC-64-EDF-2300KV); bore velocity at 23.2 N is about 77 m/s (149 kt), M 0.22.
+- Thrust T = 5.23 lbf (23.2 N; 83.60 ozf, 2,370 gf) per fan [REF-EDF-003, QF2822-2300KV, 24 V row; owner correction 2026-11-02]. Recomputed 2026-12-14 for 23.2 N (WBS NAC-64-EDF-2300KV); the 20.9 N (2400 KV) figures are superseded.
 - Air density ρ = 1.225 kg/m³ (ISA sea level), ASSUMED.
 - Disc area A = π (0.032 m)² = 32.2 cm².
 
-**Regime:** bore velocity √(T/ρA) = 142 kt (72.8 m/s), M 0.21, so incompressible treatment is
-valid in the duct. Tip speed at an ASSUMED 45,000 rpm is about 151 m/s (M 0.44), and blade Re is
-about 1.0 × 10⁵ (10 mm chord ASSUMED).
+**Regime:** bore velocity √(T/ρA) = 149 kt (76.8 m/s), M 0.23, so incompressible treatment is
+valid in the duct. Tip speed at an ASSUMED 46,920 rpm (0.85 × KV × V = 0.85 × 2300 × 24) is about
+157 m/s (M 0.46), and blade Re is about 1.0 × 10⁵ (10 mm chord ASSUMED).
 
 **Tip clearance:** in the final design the rotor sits in the constant 64 mm bore behind the lip,
 so the bell adds no tip gap. The earlier rotor-in-bell option would have added up to 0.1 mm
@@ -97,6 +97,12 @@ post-processes raw fields.
 | F: 13 × 6.5 mm, ring 42.5 | 1.45 | 3.25 / 3.25 | 0 %, 16 % | 8.6 % / 67 % |
 | G: 3:1, 19.5 × 6.5 mm | 1.45 | 2.17 / 2.17 | 0 %, 4 % | 25.3 % / 80 % |
 | H: 3:1, 24 × 8 mm | 1.56 | 2.67 / 2.67 | 0 %, 4 % | 5.5 % / 50 % |
+
+**Re-run 2026-12-14 at 23.24 N (2300 KV, bore 76.8 m/s), coarse mesh:** adopted lip E unchanged in
+kind: reversed near-wall flow 0 % on the bell, 4 % on the duct; deficit at r/R 0.95 / 0.98 = 4.2 % /
+37.8 % of q_bore (was 4.2 % / 38 %); cowl azimuths 310 and 115 deg: 4.2 % / 37.8 % and 4.0 % / 37.5 %.
+These are ratios to the bore dynamic pressure, so the 11 % rise in thrust barely moves them. Every case
+converged except the rejected lip B (residual 1.1e-4). Cruise spillage is still not modelled (NAC-64-LIP-02).
 
 **Findings:**
 

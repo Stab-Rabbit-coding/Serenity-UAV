@@ -178,8 +178,9 @@ margin and worsens single-fault brown-out) — not the flight configuration.
 | RCS proportional valve servos (SG90 class + OpenServoCore, former Phase 11) | 4 | 700 | 70 | 280 |
 | Cargo door servos (SG90 + OpenServoCore) — **2 since 2026-09-21** (one per independent clamshell half, `docs/CARGO_DOOR_GATEWAY_SPEC.md` D-GW-2); driven by `CAN-PERIPH-GW-DOOR` (0.10 A on RAIL-2, §11.1), fed from this rail through a fused branch `F_DOOR` (3 A placeholder — size to the measured three-servo stall; REF-ACT-003 gives 0.5–2 A "operation current" only) | 2 | 700 | 70 | 140 |
 | Cargo release servo (SG90 + OpenServoCore) — same gateway and branch | 1 | 700 | 70 | 70 |
-| **6 V subtotal (running)** | — | — | — | **790** |
-| **6 V subtotal (all stalled simultaneously)** | — | — | — | **9 500** |
+| **Nacelle nozzle servos, KST CM07 (D-SV-1, owner 2026-11-21; 6.0 V rail per Brief D)**, one per nacelle on its own fused branch `F_NOZ_P` / `F_NOZ_S` behind the per-nacelle high-side switch. Stall and holding from the KST sheet's chart [REF-ACT-006]; holding current is a bench item | 2 | 670 | 150 | 300 |
+| **6 V subtotal (running, loads on the rail today: RCS 280 + door 140 + release 70 + nozzle 300)** | — | — | — | **790** |
+| **6 V subtotal (all stalled simultaneously, tilt servos off the rail, §3.3a)** | — | — | — | **6 240** |
 
 **2026-08-25 (SPAR-02 re-derivation, `docs/TILT_SPAR_ANALYSIS.md` §2.1):** the
 tilt-servo stall figure above is resized from the DS3218MG-era 1.5 A placeholder
@@ -200,6 +201,16 @@ Standards Verification Items; bench current may come in under the datasheet's
 At 6 V / 22.2 V: 8.8 A × 6 V / 22.2 V ≈ **2.4 A from VBAT** at all-servo stall
 (was 1.4 A before this resizing).
 
+**2026-12-14 (WBS NAC-64-SERVO-RAIL, Theme N sweep):** with the tilt servos moved off this rail
+(§3.3a), the all-stalled total is 4 × 0.7 + 3 × 0.7 A = 4.9 A, plus 2 × 0.67 A = **6.24 A**. That is
+over the BEC's 5 A continuous rating and inside its 7 A / ≤ 100 ms burst by 0.76 A. (The 4.2 A in
+§3.3a and Brief D predates the third cargo SG90 of 2026-09-21; Brief D's 5.53 A is low by 0.7 A.) Every servo stalled at once for longer than 100 ms is
+therefore outside the BEC rating; the servo firmware's stall timeout must end a stall inside the
+burst window (OpenServoCore setting on the seven SG90s, to be set and bench-checked); after it the
+stock CM07 pair stalls at 1.34 A, inside the 5 A continuous rating. `F_NOZ` sizing (ESTIMATE):
+continuous at or above 1.25 × 0.67 A = 0.84 A, so a 1 A slow-blow fuse per branch, on wire rated
+above it; the fuse part is not chosen yet (no BOM row).
+
 ### 3.3a Tilt actuator branches (VBAT, per path) — Rev T5b, re-rated Rev T5e (2026-09-16)
 
 | Branch | Load | Stall (transient) | Running | Fuse |
@@ -208,8 +219,8 @@ At 6 V / 22.2 V: 8.8 A × 6 V / 22.2 V ≈ **2.4 A from VBAT** at all-servo stal
 | F_TILT_S | starboard, identical | 0.9 A | 0.5 A | 3 A mini blade |
 
 The 6 V servo bus (§3.3) loses the 2 × 2.3 A DS3225 stall contribution: its
-all-stall total falls from 8.8 A to **4.2 A**, back inside the 5 A continuous /
-7 A burst BEC rating. The tilt controllers take VBAT directly (22.2 V nominal,
+all-stall total falls from 8.8 A to 4.9 A (6.24 A with the two CM07 nozzle
+servos, §3.3 2026-12-14 note: over 5 A continuous, inside the 7 A / ≤ 100 ms burst). The tilt controllers take VBAT directly (22.2 V nominal,
 25.2 V at full charge) into a TPS54560B buck (4.5–60 V input) that makes the
 6.5 V motor/solenoid rail; the buck's current limit and soft-start, not the
 branch fuse, bound the rail (REF-ESC-001; `docs/TILT_ACTUATOR_SELECTION.md` §4).
@@ -531,8 +542,13 @@ Shedding is additive: each higher level includes all lower-level sheds.
 | 6 (EMERGENCY) | EDF throttle cap at 70 % | ~22 A | 0 |
 
 At 70 % throttle cap: thrust ≈ 49 % (thrust ∝ RPM² ∝ throttle²) — T/W drops from
-1.61 to ~0.79. This is insufficient for hover, but firmware switches to a fixed-wing
-glide descent profile and activates RTH / controlled descent algorithm.
+1.223 (two cells + payload; 1.264 without, `docs/flight_envelope.md`, 0.9 tandem factor) to
+~0.60 (~0.62). This is insufficient for hover. **Flagged 2026-12-14:** the earlier text (T/W
+1.61, from the retired 50 mm-fan baseline) said firmware then switches to a fixed-wing glide.
+No wing-borne glide is available: V_min at 0° tilt is about 105 kt, above the 87 kt V_NE
+(`docs/flight_envelope.md` §1). The 70 % cap is a controlled-descent-only state, and both
+the EMERGENCY shed and its "~22 A" VBAT saving (50 mm basis) need re-deriving at the 64 mm
+hover current (186–194 A, `docs/flight_envelope.md` §6.1). WBS NAC-64-TANDEM-FACTOR.
 
 ### 8.4 Battery Hardware Protection (BQ76930)
 

@@ -10,7 +10,10 @@ dynamic pressure q_e (const_thrust bound).  Incompressible, k-omega SST, wall fu
 Limits: axisymmetric (the 8 discrete flaps, seal-flap steps and hinge lobes are smoothed), steady
 RANS (no blade-pass unsteadiness), exit Mach ~0.47 treated incompressible.
 
-Usage: python3 mkcase.py PROFILE_JSON OUT_DIR closed|open Q_E_PA
+Usage: python3 mkcase.py PROFILE_JSON OUT_DIR closed|open Q_E_PA [REFINE] [END_TIME]
+  REFINE (default 1) scales the cell count in both directions (1 -> 16,480 cells, 2 -> 65,920,
+  the 2026-12-13 'refined' mesh); END_TIME (default 3000) is the SIMPLE iteration limit.
+  The grid-convergence study (2026-12-13, load study section 8) runs REFINE 2, 2.828, 4.
 Author: Claude (Anthropic) under the direction of Stab-Rabbit-coding, 2026-12-13.
 License: MIT -- see LICENSES/MIT (SPDX-License-Identifier: MIT)
 """
@@ -21,6 +24,8 @@ import shutil
 import sys
 
 prof_path, out, which, q_e = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
+REFINE = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
+END_TIME = int(sys.argv[6]) if len(sys.argv) > 6 else 3000
 P = json.load(open(prof_path))[which]
 z = [v / 1000 for v in P["z"]]
 r = [v / 1000 for v in P["r"]]
@@ -62,7 +67,7 @@ def hexb(a0, a1, b1, b0):
     return f"{a0} {a1} {b1} {b0} {a0 + n} {a1 + n} {b1 + n} {b0 + n}"
 
 
-NR, NB1, NB2, NJ, NT, NO = 40, 40, 90, 120, 4, 50
+NR, NB1, NB2, NJ, NT, NO = (max(1, round(n * REFINE)) for n in (40, 40, 90, 120, 4, 50))
 blocks = f"""
   hex ({hexb(0, 1, 5, 4)}) ({NB1} {NR} 1) simpleGrading (1 0.25 1)
   hex ({hexb(1, 2, 6, 5)}) ({NB2} {NR} 1) simpleGrading (1 0.25 1)
@@ -135,9 +140,9 @@ boundaryField {{
 w("constant/transportProperties", "transportProperties", f"transportModel Newtonian; nu {NU};\n")
 w("constant/turbulenceProperties", "turbulenceProperties", "simulationType RAS; RAS { RASModel kOmegaSST; turbulence on; printCoeffs off; }\n")
 w("system/controlDict", "controlDict", """application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime;
-endTime 3000; deltaT 1; writeControl timeStep; writeInterval 500; purgeWrite 1; writeFormat ascii;
+endTime %d; deltaT 1; writeControl timeStep; writeInterval 500; purgeWrite 1; writeFormat ascii;
 writePrecision 8; timeFormat general; runTimeModifiable true;
-""")
+""" % END_TIME)
 w("system/fvSchemes", "fvSchemes", """ddtSchemes { default steadyState; }
 gradSchemes { default cellLimited Gauss linear 1; }
 divSchemes { default none; div(phi,U) bounded Gauss linearUpwind grad(U); div(phi,k) bounded Gauss upwind;
@@ -154,6 +159,6 @@ w("system/fvSolution", "fvSolution", """solvers {
 SIMPLE { nNonOrthogonalCorrectors 1; consistent yes; residualControl { p 1e-5; U 1e-6; "(k|omega)" 1e-6; } }
 relaxationFactors { equations { U 0.7; ".*" 0.7; } fields { p 0.5; } }
 """)
-json.dump({"u_in": u_in, "ve": ve, "q_e": q_e, "re": re, "rh": rh, "xe": xe, "x1": x1},
+json.dump({"refine": REFINE, "cells": NR * (NB1 + NB2 + NJ) + NJ * (NT + NO), "u_in": u_in, "ve": ve, "q_e": q_e, "re": re, "rh": rh, "xe": xe, "x1": x1},
           open(os.path.join(case, "case.json"), "w"))
 print(case, f"u_in {u_in:.2f} m/s  ve {ve:.1f} m/s  re {re * 1000:.2f} mm")

@@ -42,6 +42,12 @@ The nacelle EDFs (2× 50 mm tandem per nacelle) provide the primary propulsion. 
 (source: xfly-model.eu/en/edf-units/4833-…).  Per nacelle (2× tandem, 90% additive via stator):
 1240 × 2 × 0.90 = **2232 g**.  Total nacelles (2×): **4464 g**.
 
+> **EDF-DATA-01 audit (2026-12-14):** historical. The 50 mm XFly unit is superseded by the QX
+> QF2822-2300KV (2,370 gf per fan, [REF-EDF-003]). The 1240 g figure is a **seller listing**
+> ([REF-EDF-001], not a maker datasheet), and the 90 % tandem factor is **ASSUMED** (no test or
+> source); neither is to be cited for the current aircraft. A thrust-stand measurement of the
+> tandem pair is the way to establish the factor for the QX stack.
+
 **Aft EDF system deferred mass: ~840 g** (120mm EDF ~400g + 80A ESC ~130g + CF-PETG intake frame
 ~90g + PETG plenum ~80g + nozzle frame ~50g + 8 petals ~40g + servo/wiring/hardware ~50g).
 

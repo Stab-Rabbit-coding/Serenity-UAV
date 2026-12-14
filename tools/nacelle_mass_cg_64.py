@@ -110,11 +110,17 @@ ON_AXIS_64 = [
                             force="mesh").volume * base.RHO_PRINT,
      "published nacelle_trunnion_64mm_stbd.stl x PA CF density (0.100 in wall, 2026-12-12)"),
     ("2 x 6804-ZZ trunnion bearing", 2 * 18.0, "JTEKT 6804-ZZ [REF-BRG-002]"),
+    # I-A + R-E (owner 2026-12-14): the printed outer-race retaining ring, on the tilt axis.
+    ("Trunnion retaining ring (printed, measured)",
+     base.trimesh.load_mesh(
+         base.REPO / "airframe/stls/nacelles/nacelle_trunnion_retainer_64mm_stbd.stl",
+         force="mesh").volume * base.RHO_PRINT,
+     "published nacelle_trunnion_retainer_64mm_stbd.stl x PA CF density"),
     *[r for r in base.ON_AXIS if not r[0].startswith(("Trunnion", "2 x 6704", "3 x M3"))],
-    # SAE fit 2026-12-12: the sleeve/trunnion joint is #4-40.  ESTIMATE: the M3 row's 2.4 g scaled
-    # by thread major-diameter area (0.112 in / 3.0 mm)^2 = 0.90; weigh the purchased parts.
-    ("3 x #4-40 brass screw + inserts", 2.4 * (2.845 / 3.0) ** 2,
-     "ESTIMATE: M3 row 2.4 g x (2.845/3.0)^2, SAE fit 2026-12-12"),
+    # I-C (owner 2026-12-14): the flange joint is 3 x #2-56 brass SHCS + inserts.  ESTIMATE from
+    # the BOM rows SCREW-440-BRASS-TRUN (0.25 g) and INSERT-440-BRASS-TRUN (0.2 g); weigh them.
+    ("3 x #2-56 brass screw + inserts", 3 * (0.25 + 0.2),
+     "ESTIMATE: BOM SCREW-440-BRASS-TRUN + INSERT-440-BRASS-TRUN, I-C 2026-12-14"),
 ]
 
 
@@ -135,6 +141,17 @@ def nozzle_masses() -> dict[str, float]:
              "flap_seal": "nacelle_nozzle_flap_seal_64mm_print.stl"}
     return {k: float(base.trimesh.load_mesh(d / v, force="mesh").volume * base.RHO_PRINT)
             for k, v in names.items()}
+
+
+RHO_C510 = 8.86e-3   # g/mm3, C51000 phosphor bronze [REF-MAT-018]
+
+
+def wear_plate_g() -> float:
+    """Brief N1 bronze cam-slot wear plate, g, from the published STL."""
+    p = base.REPO / "airframe/stls/nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.stl"
+    if NOZ_DIR is not None:   # pivot iteration: same render set as the other nozzle parts
+        p = NOZ_DIR / f"nz_{'F1' if F1 else 'F0'}_wear_plate.stl"
+    return float(base.trimesh.load_mesh(p, force="mesh").volume * RHO_C510)
 
 
 def printed_by_ref() -> dict[str, float]:
@@ -158,10 +175,18 @@ def printed_by_ref() -> dict[str, float]:
         ),
         "PRINT-NAC64-TRUNNION": 0.5 * (g("nacelle_trunnion_64mm_port.stl")
                                        + g("nacelle_trunnion_64mm_stbd.stl")),
+        "PRINT-NAC64-TRUN-RETAINER": 0.5 * (g("nacelle_trunnion_retainer_64mm_port.stl")
+                                            + g("nacelle_trunnion_retainer_64mm_stbd.stl")),
         "PRINT-NOZ64-THROAT": noz["throat"],
         "PRINT-NOZ64-RING": noz["ring"],
         "PRINT-NOZ64-FLAP": noz["flap"],
         "PRINT-NOZ64-FLAP-SEAL": noz["flap_seal"],
+        "PRINT-NOZ64-BELLCRANK": 0.5 * (g("servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl")
+                                        + g("servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl")),
+        "PRINT-NOZ64-SERVO-COVER": 0.5 * (
+            g("servo/nacelle_nozzle_servo_cover_64mm_port_print.stl")
+            + g("servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl")
+        ),
         "PRINT-NAC64-ESC-COVER": 0.125 * sum(
             g(f"esc/nacelle_esc_cover_64mm_{s}_{b}_print.stl")
             for s in ("port", "stbd")
@@ -208,6 +233,13 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
          "MEASURED nacelle_nozzle_throat_64mm_stbd_print.stl (Rev U); station from the iris frame"),
         ("Unison ring", noz["ring"], NOZ_Z + 3.65,
          "MEASURED nacelle_nozzle_ring_64mm_stbd_print.stl (Rev U)"),
+        # Brief N option N1 (owner 2026-12-13): bronze cam-slot wear plate on the ring's cam face
+        # (Z 6.41..8.0 in the ring frame, centroid ~7.2), plus 3 x #0-80 SHCS and 2 dowels
+        # (ESTIMATE).
+        ("Cam-slot wear plate, C510 bronze (Brief N1)", wear_plate_g(), NOZ_Z + 7.2,
+         "MEASURED nacelle_nozzle_wear_plate_64mm_stbd.stl x C510 8.86 g/cm3 [REF-MAT-018]"),
+        ("3 x #0-80 SHCS + 2 x 1/16 in dowel (wear plate)", 3 * 0.1 + 2 * 0.1, NOZ_Z + 4.0,
+         "ESTIMATE: steel, not weighed"),
         ("8 x nozzle flap (46.6 mm)" if F1 else "8 x nozzle flap (40 mm)",
          4 * noz["flap"] + 4 * noz["flap_seal"], NOZ_Z + FLAP_DZ,
          "MEASURED 4 x nacelle_nozzle_flap_64mm_print.stl "

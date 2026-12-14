@@ -45,7 +45,13 @@
 //   torque 0.227 N·m from 1265.4 W (REF-EDF-003 2400 KV row — SUPERSEDED 2026-11-02 by the 2300 KV row, 1368 W / 2370 gf at 24 V; vane swirl/torque below NOT yet recomputed, WBS NAC-64-EDF-2300KV) x 0.85 motor
 //   efficiency ASSUMED at 45 288 rpm (the tilt tool's 0.85 x KV x V rule,
 //   ASSUMED): V_theta = 25.7 m/s at r_m = 22.95 mm -> 12.0 deg swirl at r_m.
-//   Free vortex (V_theta ∝ 1/r): 18.2 deg at the hub, 8.7 deg at the tip.  The
+//   Free vortex (V_theta ∝ 1/r): 18.2 deg at the hub, 8.7 deg at the tip.
+//   RE-CHECK 2026-12-14 at the 2300 KV row (WBS NAC-64-EDF-2300KV): tandem 41.8 N (2 x 23.24 N x 0.9,
+//   the same 0.9 tandem factor as 37.6 N), 1368 W, 46,920 rpm.  By ratio (mdot ~ sqrt T, torque ~
+//   P / n): tan(alpha) x 0.939, so ~11.3 deg at r_m (hub ~17.2, tip ~8.2), 0.7 deg under the 12.0 deg
+//   built.  Inside this first pass's uncertainty; vanes NOT changed.  Note: the mdot above is not
+//   reproducible from its own inputs (sqrt(T rho A) gives 0.347 kg/s, not 0.385); the stator
+//   angle is to be confirmed by measurement (NAC-64-VANE-CFD).  The
 //   vane surface is built point-by-point to that law (a linear_extrude twist —
 //   as the 50 mm sleeve used — gives tan(alpha) ∝ r, the wrong radial trend),
 //   with parabolic camber from the inlet angle at the LE to axial at the TE.

@@ -1646,13 +1646,22 @@ Checks on the render:
 > A worn cam slot lets the flaps rattle and drift from the commanded exit area. A badly worn or
 > broken slot can leave a flap free to swing, with loss of nozzle control.
 
-**Status: OPEN — owner decision.**
+**Status: DECIDED — N1, screwed** (owner, 2026-12-13: "Go with N1 screwed. Rebake the cg."). Built
+2026-12-13: a 1/16 in C51000 plate (`nacelle_nozzle_wear_plate_64mm_{stbd,port}.{stl,dxf}`) with
+2 × 1/16 in dowels and 3 × #0-80 SHCS inserted from the ring's inboard face into threads tapped in
+the bronze. Heat-set inserts were not used: the 0.18 in (4.6 mm) radial band of the ring cannot hold a 0.079 in (2.0 mm) boss
+wall. The pivot was re-converged and every 64 mm part re-baked. The bench wear test remains open.
+
+> **Nozzle actuation life: 100,000 full strokes per nozzle. OWNER SPECIFICATION (2026-12-13).**
+> This number is the owner's requirement for this aircraft. It is **not** taken from any standard,
+> regulation or published practice. One stroke = closed to open, or open to closed. Revisit it when
+> flight logs give a measured stroke rate.
 
 **Question.** Each flap's 0.079 in (2.0 mm) stainless follower pin slides in a spiral slot cut into
 the printed DuraForm PA CF unison ring. How should the slot be protected against wear?
 
 **Trigger.** `docs/NOZZLE_64MM_LOAD_STUDY.md` section 8 (refined CFD). The slot carries 5.0 lbf (22 N) per pin at the design
-load, after the 2.0 N return spring. That is 1.65 times the earlier 1-D estimate. Owner, 2026-12-13:
+load, after the 2.0 N return spring. The hinge moment is 1.65 times the earlier 1-D estimate; the pin force after the spring is about 1.74 times. Owner, 2026-12-13:
 "Give me a /decision-brief for the cam slot."
 
 **What we know.**
@@ -1665,8 +1674,8 @@ load, after the 2.0 N return spring. That is 1.65 times the earlier 1-D estimate
 | Slide per stroke | about 0.60 in (15.3 mm): 23.75° of ring rotation at about 1.46 in (37 mm) radius | SCAD THETA_RING_REF_OPEN, PIN_R |
 | Wear rate, neat SLS PA12 on stainless, dry | 3.2 to 4.8 × 10⁻⁴ mm³/N·m | Nar, Majewski, Lewis, Wear 522 (2023) 204873, Table 5 (content-checked) |
 | Wear rate, CF-PA12 | 15 to 40 % lower than neat PA12 (relative only) | Gadelmoula and Aldahash, Polymers 15(15):3187 (2023) |
-| Estimated wear, ring slot, no fix | about 0.010 in (0.26 mm) per 100,000 strokes, against 0.008 in (0.2 mm) clearance | Neat-PA12 bound spread over the slot face. **Stroke count ASSUMED** |
-| Life requirement | **None exists.** No stroke count or overhaul interval is set anywhere in the repo | Gap |
+| Estimated wear, ring slot, no fix | about 0.010 in (0.26 mm) over the 100,000-stroke life, against 0.008 in (0.2 mm) clearance | Neat-PA12 bound spread over the slot face |
+| Life requirement | **100,000 full strokes per nozzle: OWNER SPECIFICATION 2026-12-13, not from a standard** | Owner |
 
 The estimate is a bound: it uses the neat PA12 rate, the design (V_NE, full-thrust) load on every
 stroke, and a guessed stroke count. It could be 3 to 10 times pessimistic. Even so, it lands at the
@@ -1678,22 +1687,224 @@ clearance budget, so doing nothing is not a safe default.
 |---|---|---|---|---|---|
 | What | PA CF slot as drawn; measure slot width at a set interval; replace the ring when worn | Laser-cut phosphor-bronze plate, about 0.040 in (1.0 mm), carrying the spiral slots, bonded and pinned to the ring's cam face; the printed slot widened as relief | Print the ring in a self-lubricating SLS powder (MoS2- or PTFE-filled PA12) | A miniature ball bearing on each flap pin runs in a wider slot | Lengthen the flap lever tab or re-phase the cam, so each pin carries less |
 | Wear | Bound 0.26 mm per 1e5 strokes | Metal pair; no polymer wear in the slot | Lab blends cut wear 42–78 % (Nar 2023), **but no commercial SLS grade is verified** | Rolling: sliding wear removed | Wear falls with load; even halving it leaves 0.13 mm per 1e5 strokes |
-| Mass, per nozzle | 0 | About +0.1 oz (+3 g) ESTIMATE | About 0 | About +0.2 oz (+5 g), and a larger ring | About 0 |
+| Mass, per nozzle | 0 | +0.27 to +0.41 oz (+7.7 to +11.5 g) ESTIMATE; see the N1 vs N2 comparison | About 0 | About +0.2 oz (+5 g), and a larger ring | About 0 |
 | Change | None | Ring cam face recess; one new flat part (cheap to cut) | Second material and machine; supplier unknown | Ring and flap tab redesign; slot width 0.20 in (5 mm) for an MR52-size bearing (ASSUMED) | Kinematics, clash and servo travel all re-run |
 | Risk | Unknown life; relies on inspection discipline | Bond line under impact; galling if the pin is also bronze (use stainless pin on bronze) | Unverified material; stiffness unknown | Most redesign, envelope growth | Biggest analysis load; the servo already lacks hold margin (section 8) |
 | Evidence needed | Stroke count | Bench wear run against the PA CF baseline | Datasheet and coupon | Fit study | Full kinematics re-run |
 
-**Recommendation: N1, with N0's inspection kept until a bench test runs.** It moves sliding wear off
-the polymer for about 0.1 oz per nozzle, as a flat laser-cut part that any sheet-metal shop can make.
-It leaves the flap, cam law and servo travel unchanged. Pair it with a flight-software stroke counter,
-so that a real life requirement replaces the assumed 100,000 strokes.
+**Recommendation:** see the N1 vs N2 comparison below. N0, N3 and N4 are dropped: N0 fails the
+100,000-stroke life on the bound estimate, N3 is the largest redesign, and N4 still wears and costs
+servo margin the drive does not have.
 
-**What the owner decides.**
+### N1 vs N2, in detail
+
+**Load and motion at the slot (both options).** 5.0 lbf (22 N) per pin at the design point; 0.60 in
+(15.3 mm) of slide per stroke; 100,000 strokes = 0.95 mi (1.53 km) of sliding per pin over the life.
+Sliding speed about 0.25 ft/s (0.08 m/s), from a 0.2 s full stroke (ESTIMATE: the servo travel time
+is not measured).
+
+| Item | **N1 — bronze wear plate** | **N2 — tribo-grade SLS ring (igus iglidur i3)** |
+| --- | --- | --- |
+| What changes | A laser-cut C51000 phosphor-bronze plate carries the eight spiral slots and is bonded and dowelled into a recess in the ring's cam face. The pins run on bronze. The plate takes the bearing over its thickness; the printed slot below it is relieved so the pin's extra length runs in clearance. Options considered: 0.040 in (1.0 mm) or 0.060 in (1.5 mm); **built at 1/16 in (1.59 mm)**, relieved 0.016 in (0.4 mm) per side | The whole unison ring is printed in a self-lubricating SLS powder instead of DuraForm PA CF. Geometry unchanged |
+| Bearing pressure on the slot | 1.0 mm plate: 1,600 psi (11 MPa); 1.5 mm: 1,060 psi (7.3 MPa); **as built, 1/16 in: 1,000 psi (6.9 MPa)** | 530 psi (3.7 MPa), the 3.0 mm slot depth unchanged |
+| PV at the slot | 0.9 / 0.6 MPa·m/s; as built 0.55 MPa·m/s | 0.3 MPa·m/s |
+| Dry-wear data | **None found for C51000 against stainless.** The nearest dry figure is ToughMet, a Cu-Ni-Sn alloy, dry PV limit 0.56–0.63 MPa·m/s (search result, not fetched). On that guide the 1.0 mm plate is over the limit and the 1.5 mm plate at it | **Manufacturer claims only:** "at least 3 times" the wear resistance of conventional SLS materials in igus's own tests (igus.com product 719 and blog, search results, not fetched; igus.com is not reachable from this session). No independent wear rate |
+| Predicted wear over 100,000 strokes | Cannot be computed without a wear rate; low if the PV guide holds | About 0.0034 in (0.087 mm), if the 3× claim holds against the neat-PA12 bound: inside the 0.008 in (0.2 mm) clearance |
+| Mass, per nozzle | Pre-build estimate +0.27 to +0.41 oz (annulus about 1,000 mm², slots not deducted). **As built: +0.31 oz (8.7 g)**, measured: the slots and holes remove about 30 % of the annulus (`tools/nacelle_mass_cg_64.py`) | About 0 (ring density not verified) |
+| Ring stiffness | Unchanged PA CF ring (1,230 ksi / 8,500 MPa), plus the plate | **Unknown.** Tribo powders are usually unfilled polyamide, so expect PA12-class stiffness, about 1/5 of PA CF (inferred, not sourced). The ring also carries the servo ear load and the stop lugs |
+| Temperature | PA CF ring: HDT 351 °F (177 °C) at 1.82 MPa | 230 °F (110 °C) stated by igus (not fetched) |
+| Supply | Any laser or waterjet shop; C51000 sheet is a common stock | igus print service or a bureau licensed for the powder; US source not confirmed |
+| New risks | Bond line under impact and thermal cycling (bronze vs PA CF expansion mismatch); galvanic couple bronze / stainless in salt air (small) | Ring creep and cam accuracy if the modulus is low; a second material and supplier; the claims are unverified |
+| Evidence needed before flight | A bench wear run: stainless pin on C5100000 at 22 N, 0.08 m/s, 1.5 km | A datasheet (modulus, strength, density), a ring stiffness check, and the same bench wear run |
+
+**Verdict.** On data alone, neither option is proven. N1 keeps the stiff, hot-rated PA CF ring and
+turns the slot into a metal bearing, at a 0.5–0.8 oz aircraft mass cost and with no dry wear rate for
+the pair. N2 costs no mass and, if igus's claim holds, meets the life with margin, but it trades the
+ring's stiffness and temperature rating for a material nobody has verified.
+
+**Recommendation (pre-decision): N1 at 0.060 in (1.5 mm), stainless pin on C51000.** Decided as N1, screwed, at 1/16 in (see Status); N0, N2, N3 and N4 were not selected, because a stiffness or creep
+shortfall in the ring (N2's risk) moves every flap at once, while a wear shortfall in N1 is a
+replaceable plate that inspection catches. Run the same bench wear test on both before committing,
+which also gives N2 a fair hearing. Keep a stroke counter in the flight software either way, so the
+100,000-stroke owner specification can be checked against real use.
+
+**Sources and status.** Nar, Majewski, Lewis, Wear 522 (2023) 204873, Table 5 (content-checked:
+neat SLS PA12 3.2–4.8 × 10⁻⁴ mm³/N·m on stainless). igus iglidur i3 claims: search results only,
+UNVERIFIED. ToughMet dry PV: search result only, UNVERIFIED. C51000 density, modulus and expansion: REF-MAT-018 (verified 2026-12-13); it gives no dry wear rate. Bronze, igus and ToughMet values must be
+confirmed from the makers' datasheets before either option is released.
+
+**What the owner decided (2026-12-13):** N1, C51000, 1/16 in, screwed; life 100,000 strokes per nozzle (owner specification). The questions as originally posed:
 1. Option N0–N4.
 2. A nozzle-actuation life requirement (strokes, or flight hours with a stroke rate), so the slot can
    be sized against something real.
-3. If N1: phosphor bronze C510 (the default here) or another plate alloy, and bonded-and-pinned or
+3. If N1: phosphor bronze C51000 (the default here) or another plate alloy, and bonded-and-pinned or
    screwed (#0-80 SAE) attachment.
+
+## Brief O — The wing spar's open items: actuator record, CF allowable, airfoil data (2026-12-13)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation here must be independently reviewed and accepted by a
+> properly qualified individual before it is applied to any system carrying risk to life or safety.
+
+<!-- -->
+
+> [!CAUTION]
+> The spar carries the whole wing and nacelle load. A spar failure in flight drops a wing, and the
+> aircraft is lost. Do not release the spar for flight on the 300 MPa stand-in allowable below.
+
+**Status: DECIDED (owner, 2026-12-14: "yes, close by reference. Accept your recommendation.").**
+O-1: SPAR-02 and SPAR-25-6 closed against D5. O-2: named tube with the maker's data, then the D7264
+coupon (waiting on procurement). O-3: 2-D CFD on the root and tip sections.
+
+**Question.** Four spar items keep S6 open. Which can close now, and what does each remaining one
+need?
+
+**Trigger.** The S6 exit review on 2026-12-13 found that two of the four items disagree with each
+other, and that the disagreement was already settled in another document.
+
+### What we know (spars)
+
+| Item | What the WBS says | What is actually built | Finding |
+| --- | --- | --- | --- |
+| **SPAR-02** (bulkhead servo mounts) | "DS3225 stands"; bolt pattern open (DS3218MG + LibreServo_v4, Rev S1d) | BOM `SERVO-TILT` quantity **0**; `GM-TILT-20D` quantity 2 | **Stale.** The servo it sizes a pad for is not on the aircraft. |
+| **SPAR-25-6** (actuator re-select) | "Continuous-rotation gearmotor or stepper closed on the AK7455" | Decision D5, `docs/TILT_ACTUATOR_SELECTION.md`, owner 2026-09-15, re-cut 2026-09-16 (Option 4): Pololu 20D 25:1 gearmotor, six-start m1 worm, 40T wheel, 14T/50T tip stage, 23.8:1 overall, spring-applied pin brake; AK7455 feedback | **The re-select is done.** The WBS line was never closed against D5. The trunnion is now in `serenity_assembly.py` (line ~801, `Nacelle_*_Trunnion`). |
+| **SPAR-20-ALLOW** | No verified CF tube flexural allowable; FOS 9.1 uses a 300 MPa cross-ply stand-in | `SPAR-CF-20X16`, 0.787 × 0.642 in (20 × 16.3 mm) roll-wrapped CF tube, no named maker | **Open; needs data.** No REFERENCES.md entry exists for this tube. |
+| **SPAR-20-AERO** | Section is no longer S1223 (t/c 17.7 % root, 26.7 % tip, `wing_airfoil_integrity.py`) | Re-lofted wing; `tools/wing_airfoil_integrity.py` PASS (sections valid and closed) | **Open; needs data.** Geometry is valid; lift and drag of the thickened section are not known. |
+
+The D5 actuator still drives the same spar kinematics (SPAR-25-1, frozen 2026-08-29). The 17×
+oversize note against the DS3225 no longer applies: the 20D's torque limit at the nacelle is
+1.81 N·m (16.0 in·lbf) against the 0.143 N·m (1.27 in·lbf) shaft demand, D5 §1.
+
+### Spar options
+
+| Option | O-1: close the actuator conflict | O-2: CF allowable | O-3: airfoil data |
+| --- | --- | --- | --- |
+| **a** | **Close SPAR-25-6 and SPAR-02 by reference to D5.** Retire the DS3225 pad and bolt-pattern task. Carry D5's own open items (brake BRK-1..3, TILT-CTL-06 aero moment) in D5, not here. | **Name the tube and cite its maker's data.** Buy from a maker who publishes flexural strength and modulus for the exact layup. Add a REF-MAT entry. | **Run the existing CFD chain** (`tools/nozzle64_cfd` pattern, OpenFOAM v1912) on the root and tip sections at the cruise Reynolds number. |
+| **b** | Keep both items open until the tilt bracket is bench-fit. | **Coupon test**: three-point bend (ASTM D7264) on cut lengths of the procured tube. Gives a lot-specific value. | Wind-tunnel or flight-derived lift curve. Slower; needs a flying airframe. |
+| **c** | Re-open the actuator choice (servo again). Not supported: D5 §1a shows the alternatives cannot be built. | Keep the 300 MPa stand-in and accept the risk. **Not recommended** (see CAUTION). | Use S1223 data with a thickness correction. **Not recommended:** S1223 data does not cover 25 % t/c. |
+
+| Criterion | O-1 a | O-2 a | O-2 b | O-3 a |
+| --- | --- | --- | --- | --- |
+| Cost | none | tube price difference | about 3 tube lengths plus lab time | compute time only |
+| Time | today | one order | weeks | about a day per section |
+| Evidence quality | decision already made | maker's typical value | measured, this lot | model; needs bench check |
+
+### Spar recommendation
+
+1. **O-1 a.** Close SPAR-25-6 and SPAR-02 against D5 today; it is bookkeeping, not a design change.
+2. **O-2 a, then O-2 b before flight.** A named tube with published data removes the stand-in. The
+   bend coupon confirms the lot.
+3. **O-3 a.** Run 2-D CFD on both sections and mark every lift figure for this wing
+   requires-verification until it is done.
+
+S6's exit then depends only on O-2 and O-3, both of which need data from outside this session.
+
+**Owner decides:** O-1 (close by reference: yes or no); the tube maker for O-2; whether O-3 CFD is
+run in Theme N or moved to the aero theme.
+
+---
+
+## Brief P — Tear-out risk at the wear-plate screw counterbores in the unison ring (2026-12-13)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation here must be independently reviewed and accepted by a
+> properly qualified individual before it is applied to any system carrying risk to life or safety.
+
+<!-- -->
+
+> [!CAUTION]
+> If the ring cracks at a screw or dowel, the bronze plate can shift or lift. A shifted plate
+> binds the flap pins, and the nozzle can jam at one exit area. A loose screw sits downstream of the
+> fan, but it can still foul the flaps.
+
+**Status: DECIDED — P1, P2, P3** (owner, 2026-12-14: "adopt all three no-cost recommendations").
+Built 2026-12-14: dowel bores in the ring are slip fit (WP_DOWEL_PRESS = dowel + 0.05 mm), the
+bronze dowel holes are 0.010 in radial slots (WP_DOWEL_SLOT), and build-guide step 2B-1 sets
+0.25 in·lbf with blue threadlocker. P4 (move the cord groove) and P5 not adopted. Builds on Brief N.
+
+**Question.** Can the three #0-80 counterbores and the two dowel bores in the printed DuraForm
+PA CF ring tear out or crack in service or at assembly?
+
+**Trigger.** Owner request 2026-12-13. The counterbore leaves a thin wall, and the cord groove sits
+in the same band.
+
+### Geometry (measured on `nacelle_nozzle_ring_64mm_stbd_print.stl`)
+
+All holes are on r 1.488 in (37.8 mm), mid-way across the cam flange (r 35.5 to 40.1 mm).
+
+| Feature | Z (mm above inboard face) | Size | Thinnest wall | To what |
+| --- | --- | --- | --- | --- |
+| Counterbore (screw head) | 0 to 1.6 | Ø0.116 in (2.94 mm) | **0.032 in (0.81 mm)** | inner flange face; 0.84 mm to the rim |
+| Screw clearance hole | 1.6 to 6.4 | Ø0.069 in (1.76 mm) | **0.016 in (0.40 mm)** | cord groove root, Z 2.4 to 3.6 |
+| Dowel press bore | 3.1 to 6.4 | Ø0.060 in (1.52 mm) | **0.021 in (0.54 mm)** | cord groove root, Z 3.1 to 3.6 |
+| Floor under screw head | 1.6 to 6.4 | 0.189 in (4.81 mm) thick | — | plate pocket |
+
+SLS PA walls under about 0.03 in (0.8 mm) are commonly treated as minimum printable; the provider's
+figure is UNVERIFIED.
+
+### Loads
+
+- **In plane, service.** The flap-pin forces are mostly radial and cancel by symmetry. The
+  tangential part is about 0.47 lbf (2.1 N) per pin, ring torque about 5.8 in·lbf (650 N·mm). The
+  two dowels carry it: about 1.9 lbf (8.6 N) each, bearing stress about 240 psi (1.65 MPa). If the
+  dowels were absent the screws would carry about 1.3 lbf (5.7 N) each; shear-out of the 0.81 mm
+  wall at that load is about 100 psi (0.7 MPa). **Not a concern.**
+- **Axial, service.** Only the plate's own mass under vibration: 0.31 oz (8.7 g). **Negligible.**
+- **Assembly preload (governs).** Preload F = T / (K d), with d = 0.060 in and nut factor
+  K = 0.2 (ASSUMED; `allowables.json` K is requires_verification). Head bearing annulus 0.0034 in²
+  (2.19 mm²).
+
+| Torque | Preload | Head bearing stress on PA CF |
+| --- | --- | --- |
+| 0.25 in·lbf (0.028 N·m) | 21 lbf (93 N) | 6,150 psi (42 MPa) |
+| 0.5 in·lbf (0.056 N·m) | 42 lbf (185 N) | 12,300 psi (85 MPa) |
+| 1.0 in·lbf (0.113 N·m) | 83 lbf (371 N) | 24,600 psi (170 MPa) |
+
+Allowable used: 84 MPa tensile (DuraForm PA CF datasheet, XY) / 1.5 FoS / 1.15 fitting factor =
+7,060 psi (48.7 MPa), ASSUMED (tensile stand-in); the P1 torque is provisional until the 48 h coupon check passes. The compressive bearing value is **requires_verification**; the tensile value
+is a stand-in. That limits torque to **about 0.29 in·lbf (0.032 N·m)**. Punch-through of the 4.81 mm
+floor is not a concern: 83 lbf over 0.057 in² (36.9 mm²) is about 1,450 psi (10 MPa) in shear.
+
+- **Thermal mismatch.** C51000 bronze 17.8 × 10⁻⁶ /K (REF-MAT-018); PA CF CTE **UNVERIFIED**. For a
+  CTE difference of 40 × 10⁻⁶ /K (ASSUMED) and a 90 °F (50 K) swing from assembly temperature, the
+  distance between the two dowels (2.75 in / 69.8 mm apart) changes by **0.0055 in (0.14 mm)**. The
+  bronze slip holes allow 0.001 in (0.025 mm) per side. The dowels must then push on their press
+  bores, which have the 0.54 mm wall next to the groove.
+
+### Failure modes
+
+| Mode | Where | Driver | Rating |
+| --- | --- | --- | --- |
+| Head crush and creep (preload lost) | counterbore floor | over-torque; sustained preload | **High** above 0.5 in·lbf; medium at 0.25 (PA creeps) |
+| Wall split from the counterbore | 0.81 mm walls | head bearing pushes material out sideways at high torque | Medium; follows from head crush |
+| **Wall split into the cord groove** | 0.40 mm next to the clearance hole | screw shank pressed sideways by thermal mismatch; print porosity | **Medium-high** |
+| **Dowel bore split into the groove** | 0.54 mm next to the press bore | press-fit hoop stress plus thermal push | **High** |
+| Shear-out by service load | all walls | 0.47 lbf per pin | Low |
+| Thread strip in bronze | plate | about 4.9 engaged threads in 1/16 in C51000 | Low; the screw yields first |
+| Screw backs out | — | low preload plus vibration | Medium without a locker |
+
+### Counterbore options
+
+| Option | What changes | Effect | Cost |
+| --- | --- | --- | --- |
+| **P1** Torque limit + threadlocker | Specify 0.25 in·lbf (0.028 N·m) max, a calibrated micro-driver, and medium-strength threadlocker in the bronze threads | Keeps head stress at 42 MPa, under the 48.7 MPa limit; the locker holds the screw without preload | none; check the locker is compatible with PA (UNVERIFIED) |
+| **P2** Slot both dowel holes radially in the bronze | DXF change: each slip hole becomes a 0.010 in (0.25 mm) radial slot | Thermal growth goes radial and free; the dowels only key rotation. The plate stays centred by its 0.004 in (0.1 mm) pocket fit | none (laser/waterjet) |
+| **P3** Dowel slip fit in the ring, not press | Ring bore = dowel + 0.002 in (0.05 mm); retain the dowel by the plate | Removes press-fit hoop stress from the 0.54 mm wall | none; the dowel can fall out before the plate goes on |
+| **P4** Move the cord groove to Z 5.0 or narrow it | Re-cut groove; re-check flap-spring cord travel | Restores a full wall beside the holes | re-bake; cord path re-check |
+| **P5** Smaller counterbore (+0.25 mm, not +0.5) | Wall 0.81 → 0.96 mm | Small gain; SLS hole tolerance may stop the head seating (UNVERIFIED) | re-bake |
+
+### Counterbore recommendation
+
+**P1 + P2 + P3 now; P4 at the next ring re-bake.** P1 removes the governing assembly mode. P2 and P3
+remove the thermal and press-fit loads from the two thinnest walls, at no cost. P4 removes the
+0.40 mm and 0.54 mm ligaments themselves. Hold P5: it gains little and may cause a fit problem.
+
+Bench check before release: torque three ring coupons to 0.25, 0.5 and 1.0 in·lbf and section
+them; hold one at 0.25 in·lbf for 48 h at 140 °F (60 °C) and re-check breakaway torque.
+
+**Owner decides:** adopt P1–P3 (yes or no); move or narrow the cord groove (P4); the torque value.
 
 ## Brief K — The servo-cover-to-ESC-A standoff: what the 10 mm buffer was, and what replaces it (2026-11-30)
 

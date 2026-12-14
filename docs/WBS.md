@@ -45,6 +45,10 @@
 
 *(root `WBS.md` §0.5)*
 
+    - [ ] **REF-ASTM-004 (ASTM G133) and REF-ASTM-005 (ASTM G99)** (added 2026-12-13, Claude
+    Opus 5.5): named as method models in `docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md`; edition,
+    committee and URL require verification (astm.org blocked from the session). Fetch and
+    content-check both catalogue pages before the bench test is run.
     - [ ] **REF-STD-PIN-001 (ISO 8752:2009) and REF-STD-GEAR-002 Table 14-2**
     (added 2026-10-03, Claude Opus 5.5): confirm the iso.org catalogue URL
     (bot-blocked from this session), the Ø1.5 pin hole tolerance, and the

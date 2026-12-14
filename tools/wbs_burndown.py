@@ -7,7 +7,9 @@ so recording a new finding (AGENTS.md requires it the same day) never counts aga
 
 The file list and the open-item rule are the federation's own: tools/gen_todo_from_wbs.py
 PAIRS and extract_open_items() (an open item = an unchecked box not inside another open
-box; the per-folder open-items line count).  A closed item is any checked box, at any depth.  The
+box; the per-folder open-items line count).  The TOTAL row's closed+ counts items by identity
+(bold ID, else text) that were open in the baseline and are checked now.  A closed item is any
+checked box, at any depth.  The
 root WBS.md is an index that repeats many subsystem lines AND owns project-wide items
 (0.x, 5.x, 6.x), so it is reported on its own row and never added to the subsystem total.
 
@@ -37,9 +39,36 @@ from gen_todo_from_wbs import PAIRS, extract_open_items  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_WBS = "WBS.md"
 BOX = re.compile(r"^(\s*)- \[( |x|X)\]")
-SNAPSHOT_KEYS = ("date", "files", "total_open", "total_closed", "root")
+SNAPSHOT_KEYS = ("date", "files", "total_open", "total_closed", "root", "items")
 #: Counting rule stamped into every snapshot; a baseline made under another rule is refused.
-RULE = "open:top-level(gen_todo); closed:any-depth"
+RULE = "open:top-level(gen_todo); closed:any-depth; closed+:by-identity"
+ID = re.compile(r"\*\*\[?([A-Z][A-Z0-9]*(?:-[A-Z0-9.]+)+)")
+
+
+def item_key(line: str) -> str:
+    """Identity of a box: its bold item ID (e.g. NAC-64-ASM-01), else its first 80 characters
+    of text, whitespace-normalised.  Survives moving an item between files or sections."""
+    body = BOX.sub("", line).strip()
+    m = ID.match(body)
+    return m.group(1) if m else " ".join(body.split())[:80]
+
+
+def item_states(text: str) -> dict[str, bool]:
+    """Every box at any depth: identity -> checked."""
+    out: dict[str, bool] = {}
+    for raw in text.splitlines():
+        box = BOX.match(raw)
+        if box:   # a key seen twice counts as checked only if every copy is checked
+            k = item_key(raw)
+            out[k] = out.get(k, True) and box.group(2) != " "
+    return out
+
+
+def newly_closed(snap: dict, base: dict) -> int:
+    """Items checked now that were OPEN in the baseline, matched by identity across all files.
+    Archiving finished sections, or adding a file with checked boxes, does not count."""
+    was_open = {k for k, v in base["items"].items() if not v}
+    return sum(1 for k, v in snap["items"].items() if v and k in was_open)
 
 
 def count_closed(text: str) -> int:
@@ -64,14 +93,18 @@ def count_file(text: str, root: bool) -> dict[str, int]:
 
 def snapshot(repo: Path = ROOT, pairs: tuple[str, ...] = PAIRS) -> dict:
     files: dict[str, dict[str, int]] = {}
+    items: dict[str, bool] = {}
     for rel in pairs:
         p = repo / rel
         text = p.read_text(encoding="utf-8") if p.exists() else ""
         files[rel] = count_file(text, root=(rel == ROOT_WBS))
+        if rel != ROOT_WBS:
+            for k, v in item_states(text).items():   # same rule across files
+                items[k] = items.get(k, True) and v
     root = files.pop(ROOT_WBS, {"open": 0, "closed": 0})
     return {"date": date.today().isoformat(), "rule": RULE, "files": files, "root": root,
             "total_open": sum(v["open"] for v in files.values()),
-            "total_closed": sum(v["closed"] for v in files.values())}
+            "total_closed": sum(v["closed"] for v in files.values()), "items": items}
 
 
 def report(snap: dict, base: dict | None = None) -> list[str]:
@@ -94,9 +127,12 @@ def report(snap: dict, base: dict | None = None) -> list[str]:
     zero = {"open": 0, "closed": 0}
     for f in names:
         out.append(row(f, snap["files"].get(f, zero), base["files"].get(f) if base else None))
-    out.append(row("TOTAL (subsystem files)", {"open": snap["total_open"],
-                                               "closed": snap["total_closed"]},
-                   {"open": base["total_open"], "closed": base["total_closed"]} if base else None))
+    total = row("TOTAL (subsystem files)", {"open": snap["total_open"],
+                                            "closed": snap["total_closed"]},
+                {"open": base["total_open"], "closed": base["total_closed"]} if base else None)
+    if base:   # closed+ by identity, not by the change in checked-box count
+        total = total[:-8] + f" {newly_closed(snap, base):+7d}"
+    out.append(total)
     out.append(row("root WBS.md (index + project items)", snap["root"],
                    base["root"] if base else None))
     if base:

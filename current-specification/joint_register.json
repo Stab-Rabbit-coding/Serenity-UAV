@@ -41,7 +41,8 @@
     "BRG-MR63ZZ": "bearing, joint not yet identified (TODO)",
     "HALL-RING-MAG": "magnet bonded to hub (adhesive joint, separate method)",
     "HW-NOZ64-LINKAGE": "nozzle servo linkage lump (link, spring, bellcrank, pins; 3.5 g ASSUMED): its joint is analysed in tools/nozzle_servo_linkage.py and is not yet a register entry (open)",
-    "BRG-6704ZZ": "retired at Rev U (Qty 0): the 64 mm trunnion uses BRG-6804ZZ, registered in J-NAC-TRUNNION-BRG"
+    "BRG-6704ZZ": "retired at Rev U (Qty 0): the 64 mm trunnion uses BRG-6804ZZ, registered in J-NAC-TRUNNION-BRG",
+    "CORD-NOZ64-SPRING": "spring cord, tied (ring groove knot to the housing anchor rib); not a torqued joint"
   },
   "joints": [
     {
@@ -128,28 +129,35 @@
       "name": "ESC bay access covers",
       "subsystem": "nacelle",
       "bom_refs": [
-        "SCREW-M3-BUTTON-8"
+        "SCREW-M3-BUTTON-8",
+        "INSERT-256-BRASS-ESC"
       ],
       "joint_class": "threaded",
       "fasteners": [
         {
-          "type": "button-head screw",
-          "size": "M3x8",
-          "count": 24,
-          "material": "stainless"
+          "type": "#2-56 button-head screw",
+          "size": "#2-56",
+          "count": 44,
+          "material": "alloy steel"
+        },
+        {
+          "type": "brass heat-set insert",
+          "size": "#2-56",
+          "count": 44,
+          "material": "brass"
         }
       ],
       "members": [
         {
-          "part": "nacelle ESC cover",
-          "material": "CF-PETG?",
-          "process": "unknown",
+          "part": "ESC bay covers (8, G1 H1 housings)",
+          "material": "PA12-CF",
+          "process": "SLS",
           "orientation": "unknown"
         },
         {
-          "part": "nacelle pod",
-          "material": "unknown",
-          "process": "unknown",
+          "part": "nacelle pod cover bosses (7.0 mm)",
+          "material": "PA12-CF",
+          "process": "SLS",
           "orientation": "unknown"
         }
       ],
@@ -158,9 +166,12 @@
       "unknown_fields": [
         "insert vs tapped",
         "orientation",
-        "load case"
+        "load case",
+        "screw length",
+        "screw torque",
+        "per-cover screw count"
       ],
-      "notes": "4 distinct flush covers (project memory). Insert or tapped? Unknown."
+      "notes": "2026-12-14 Theme N build-guide review: 8 covers (4 per nacelle), 22 screws per nacelle into #2-56 inserts (SAE fit 2026-12-12). Per-cover split (6/6/6/4) UNVERIFIED. Was: '4 distinct flush covers', M3x8 x24."
     },
     {
       "id": "J-NAC-ESC-DISCONNECT",
@@ -230,14 +241,13 @@
           "orientation": "unknown"
         }
       ],
-      "retention": "press fit + retainer",
+      "retention": "outer races: seat lip (u 14) + printed threaded retaining ring PRINT-NAC64-TRUN-RETAINER (1-3/8-16 UN, u 0); inner races slip on the spar stub; the nacelle is held on the wing by the R-E keeper wire lock (J-NAC64-KEEPER-WIRE), so it still slides off the spar",
       "load_case": null,
       "unknown_fields": [
         "fit class",
-        "retention",
-        "load case"
+        "printed thread fit (coupon)"
       ],
-      "notes": "Rev U: 64 mm trunnion, 2 x 6804-ZZ per side (REF-BRG-002; C0r 2.45 kN). Pressed/bonded joint: no torque; fit and retention to be specified. Replaces the 6704ZZ of the 50 mm trunnion."
+      "notes": "Rev U: 64 mm trunnion, 2 x 6804-ZZ per side (REF-BRG-002; C0r 2.45 kN). Pressed/bonded joint: no torque; fit and retention to be specified. Replaces the 6704ZZ of the 50 mm trunnion. 2026-12-14 Theme N build-guide review: axial retention of the bearing stack (and the nacelle) on the spar stub is NOT designed: WBS NAC-64-TRUN-AXIAL. 2026-12-14 owner decision I-A + R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md): retaining ring modelled (nacelle_trunnion_retainer_64mm.scad); R-E keeper is a tangential brass wire lock (J-NAC64-KEEPER-WIRE)."
     },
     {
       "id": "J-NAC-POD-PIVOT-BRG",
@@ -1005,7 +1015,498 @@
         "clamp preload / torque",
         "load case"
       ],
-      "notes": "Replaces PRINT-SPAR-COLLAR (qty 0). Decision record: docs/SPAR_COLLAR_DECISION_BRIEF.md \u00a78.5 (D1-D6)."
+      "notes": "Replaces PRINT-SPAR-COLLAR (qty 0). Decision record: docs/SPAR_COLLAR_DECISION_BRIEF.md §8.5 (D1-D6)."
+    },
+    {
+      "id": "J-NOZ64-WEARPLATE",
+      "name": "Bronze cam-slot wear plate screwed to the nozzle unison ring (Brief N1)",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "HW-NOZ64-WEARPLATE",
+        "SCREW-080-SHCS-WP",
+        "DOWEL-062-SS-WP"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "#0-80 SHCS",
+          "size": "#0-80",
+          "count": 3,
+          "material": "alloy steel"
+        },
+        {
+          "type": "dowel pin",
+          "size": "1/16 in",
+          "count": 2,
+          "material": "316 stainless"
+        }
+      ],
+      "members": [
+        {
+          "part": "unison ring",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "axis Z"
+        },
+        {
+          "part": "wear plate",
+          "material": "C51000 phosphor bronze",
+          "process": "laser or waterjet cut, tapped #0-80",
+          "orientation": "n/a"
+        }
+      ],
+      "retention": "torque + dowels; threads in bronze, no insert in the nylon",
+      "load_case": null,
+      "unknown_fields": [
+        "screw torque",
+        "screw length",
+        "clamp creep in PA CF under the screw heads"
+      ],
+      "notes": "Per nozzle. Pins bear on the bronze; the printed slot is relieved 0.4 mm per side. docs/THEME_N_DECISION_BRIEFS.md Brief N."
+    },
+    {
+      "id": "J-NAC64-TRUNNION-FLANGE",
+      "name": "Trunnion flange to the pod collar",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "SCREW-440-BRASS-TRUN",
+        "INSERT-440-BRASS-TRUN"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "#2-56 x 1/4 in SHCS",
+          "size": "#2-56",
+          "count": 3,
+          "material": "BRASS (non-ferrous, AK7455 keep-out)"
+        },
+        {
+          "type": "brass heat-set insert",
+          "size": "#2-56",
+          "count": 3,
+          "material": "brass"
+        }
+      ],
+      "members": [
+        {
+          "part": "trunnion flange",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "pod collar rim",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "3 x #2-56 brass SHCS at 175.4/252.5/329.6 deg on a 50.34 mm circle (I-C, owner 2026-12-14; heads 0.25 mm outside the magnet carrier), plus West System 105/206 bond; the flange face reacts the thrust moment",
+      "load_case": null,
+      "unknown_fields": [
+        "screw torque",
+        "screw length",
+        "insert pull-out in SLS PA-CF"
+      ],
+      "notes": "2026-12-14 Theme N build-guide review: per nacelle; nacelle_trunnion_64mm.scad RETENTION. Guide 2A-1. 2026-12-14 I-A: the old 45.5 mm circle was roofed by the magnet carrier (NAC-64-TRUN-BOLTS); trunnion now enters from the wing side, gear first, through the Ø42.4 register (NAC-64-TRUN-INSTALL). I-C supersedes I-A (#4-40 on 51.42) the same day so the wing-tip fairing grows only to r 31.8."
+    },
+    {
+      "id": "J-NAC64-KEEPER-WIRE",
+      "name": "Nacelle axial keeper: tangential brass wire lock, pod collar to wing-tip fairing",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "KEEPER-WIRE-NAC64"
+      ],
+      "joint_class": "pinned",
+      "fasteners": [
+        {
+          "type": "brass rod 1/16 in, pre-bent to r 28.9 mm, 180 deg arc",
+          "size": "1/16 in",
+          "count": 1,
+          "material": "brass"
+        }
+      ],
+      "members": [
+        {
+          "part": "pod collar keeper band + groove (KEEPER_RING_U / KEEPER_GROOVE_U)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "wing-tip fairing keeper ribs (aft half)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "wire pushed in tangentially from the front of the collar; both ends bent over the fairing's front edges",
+      "load_case": "spanwise crash ultimate 13.5 g x 1.001 kg = 132.5 N (29.8 lbf); 0.7 mm engagement each side over a 91 mm arc: about 2 MPa bearing",
+      "unknown_fields": [
+        "SLS PA-CF bearing allowable",
+        "wire end-bend retention under vibration",
+        "running wear of the groove against the wire"
+      ],
+      "notes": "2026-12-14 owner decision R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md §11). Verified on the baked meshes: wire clears pod, fairing and trunnion (0 mm3); the tilting group moved 0.6 mm either way hits the wire; with the wire out the nacelle slides 30 mm off the spar clear of the fairing; sweep -6..141 deg 0 mm3."
+    },
+    {
+      "id": "J-NAC64-MOTOR-PLATE",
+      "name": "QF2822 motor to its stator plate (both stages)",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "SCREW-M3-CSK-MOTOR"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "M3 countersunk socket screw (ISO 10642)",
+          "size": "M3",
+          "count": 4,
+          "material": "steel"
+        }
+      ],
+      "members": [
+        {
+          "part": "QF2822 motor boss",
+          "material": "aluminium (motor)",
+          "process": "COTS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "stator plate (stage 1 in the pod, stage 2 in the cartridge)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "4 x M3 countersunk on a 16 mm circle, driven from the intake side; named metric exception (motor threads)",
+      "load_case": null,
+      "unknown_fields": [
+        "screw length",
+        "screw torque",
+        "motor thread depth (NAC-64-FIT-02)"
+      ],
+      "notes": "2026-12-14 Theme N build-guide review: per motor, 4 motors. edf_motor_mount_64mm.scad. Guide 2A-3, 2A-4."
+    },
+    {
+      "id": "J-NOZ64-SERVO-LUG",
+      "name": "KST CM07 nozzle servo lugs to the dorsal-spine pocket",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "SCREW-172-SHCS-CM07",
+        "NUTPLATE-172-CM07",
+        "TAB-SS-CM07"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "#1-72 UNF SHCS, 3/16 in",
+          "size": "#1-72",
+          "count": 1,
+          "material": "alloy steel"
+        },
+        {
+          "type": "tapped steel nut plate 3.8 x 3.8 x 1.2 mm",
+          "size": "#1-72",
+          "count": 1,
+          "material": "steel"
+        },
+        {
+          "type": "spring tab (forward lug hold-down)",
+          "size": "0.015 in",
+          "count": 1,
+          "material": "301 stainless"
+        }
+      ],
+      "members": [
+        {
+          "part": "CM07 aft lug",
+          "material": "servo case",
+          "process": "unknown",
+          "orientation": "unknown"
+        },
+        {
+          "part": "pocket pedestal",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "aft lug: #1-72 screw into the nut plate in the pedestal slot (no thread in the PA); forward lug: spring tab clamped under the forward cover screw",
+      "load_case": null,
+      "unknown_fields": [
+        "screw torque",
+        "tab length"
+      ],
+      "notes": "2026-12-14 Theme N build-guide review: per nacelle; Brief L option 1 (owner 2026-12-06), nacelle_nozzle_servo_64mm.scad NSV_NUT. Guide 2C."
+    },
+    {
+      "id": "J-NOZ64-SERVO-COVER",
+      "name": "Nozzle servo spine cover",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "SCREW-256-COVER-NSV",
+        "INSERT-256-BRASS-NSV"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "#2-56 captive screw",
+          "size": "#2-56",
+          "count": 2,
+          "material": "alloy steel"
+        },
+        {
+          "type": "brass heat-set insert",
+          "size": "#2-56",
+          "count": 2,
+          "material": "brass"
+        }
+      ],
+      "members": [
+        {
+          "part": "servo spine cover",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "pod cover bosses (az 300)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "forward tongue under the skin lip; 2 x #2-56 into inserts at Z 127.5 / 146 mm",
+      "load_case": null,
+      "unknown_fields": [
+        "screw length",
+        "screw torque"
+      ],
+      "notes": "2026-12-14 Theme N build-guide review: per nacelle; NSV_F1_COVER_SCREWS. Guide 2C step 7."
+    },
+    {
+      "id": "J-NOZ64-POD-EARS",
+      "name": "Nozzle module to pod (F1 retention ears)",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "SCREW-256-BH-NOZ64",
+        "INSERT-256-BRASS-NOZ64"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "#2-56 x 3/16 in button-head socket cap screw",
+          "size": "#2-56",
+          "count": 2,
+          "material": "alloy steel"
+        },
+        {
+          "type": "brass heat-set insert",
+          "size": "#2-56",
+          "count": 2,
+          "material": "brass"
+        }
+      ],
+      "members": [
+        {
+          "part": "pod F1 nozzle ears (az 302/316, integral to the pod)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "nozzle throat housing bosses (NZ64_BOSS_AZ)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "2 x radial #2-56 button-head screws through the pod ears into the housing boss inserts at NOZZLE_RING_Z + 5 mm; spigot + 30/150 key lugs locate",
+      "load_case": null,
+      "unknown_fields": [
+        "screw torque",
+        "ear bearing strength",
+        "pull-out of the 4.0 mm insert under the nozzle axial gas load"
+      ],
+      "notes": "2026-12-14 NAC-64-NOZ-RET-F1 (owner: pod ears + #2-56). Per nacelle. nacelle_pod_64mm_tandem.scad f1_nozzle_ears(). Also the stage-2 cartridge's aft lock. Guide 2B-2 step 6."
+    },
+    {
+      "id": "J-NOZ64-BELLCRANK-PIVOT",
+      "name": "F1-B bellcrank on its radial pivot dowel",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "PIN-2X12-BELLCRANK"
+      ],
+      "joint_class": "pressed",
+      "fasteners": [
+        {
+          "type": "dowel pin",
+          "size": "2 x 12 mm",
+          "count": 1,
+          "material": "steel"
+        }
+      ],
+      "members": [
+        {
+          "part": "pocket floor boss",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "bellcrank",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "dowel pressed into the floor boss; bellcrank runs on it",
+      "load_case": null,
+      "unknown_fields": [
+        "press fit in PA CF",
+        "bellcrank axial retention"
+      ],
+      "notes": "2026-12-14 Theme N build-guide review: per nacelle. Metric (NAC-64-SAE-PINS)."
+    },
+    {
+      "id": "J-TILT-PINION-PIN",
+      "name": "14T tilt pinion pinned to the 4 mm tilt shaft",
+      "subsystem": "wings",
+      "bom_refs": [
+        "PIN-SPRING-15X8",
+        "PINION-TILT-14T"
+      ],
+      "joint_class": "pinned",
+      "fasteners": [
+        {
+          "type": "ISO 8752 slotted spring pin",
+          "size": "1.5 x 8 mm",
+          "count": 1,
+          "material": "spring steel"
+        }
+      ],
+      "members": [
+        {
+          "part": "14T pinion",
+          "material": "brass or steel",
+          "process": "machined",
+          "orientation": "unknown"
+        },
+        {
+          "part": "tilt shaft",
+          "material": "steel tube 4 x 0.5",
+          "process": "COTS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "cross-drilled through pinion and shaft at mid-face",
+      "load_case": null,
+      "unknown_fields": [
+        "drill fit"
+      ],
+      "notes": "2026-12-14 Theme N build-guide review: per side; wing_tilt_pinion.scad RETENTION. Metric (NAC-64-SAE-PINS). Guide Phase 3 step 4."
+    },
+    {
+      "id": "J-TILT-GM-MOUNT",
+      "name": "Pololu 20D gearmotor face to the tilt bracket",
+      "subsystem": "wings",
+      "bom_refs": [
+        "SCREW-M25-GM-TILT"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "M2.5 x 6 mm screw",
+          "size": "M2.5",
+          "count": 2,
+          "material": "steel"
+        }
+      ],
+      "members": [
+        {
+          "part": "gearmotor face plate",
+          "material": "steel (motor)",
+          "process": "COTS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "tilt bracket",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "2 x M2.5 through the 2.5 mm bracket face plate; named metric exception (motor threads, max 3.5 mm deep)",
+      "load_case": null,
+      "unknown_fields": [
+        "screw torque"
+      ],
+      "notes": "2026-12-14 Theme N build-guide review: per side; tilt_actuator_bracket.scad M25_CLR. Guide Phase 3 step 8."
+    },
+    {
+      "id": "J-TILT-SETSCREWS",
+      "name": "Tilt worm and 40T wheel set screws",
+      "subsystem": "wings",
+      "bom_refs": [
+        "SETSCREW-440-TILT"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "cup-point set screw",
+          "size": "#4-40",
+          "count": 2,
+          "material": "alloy steel"
+        }
+      ],
+      "members": [
+        {
+          "part": "worm (on the gearmotor D-shaft) and 40T wheel (on the 4 mm tilt shaft)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "set screw on the D flat (worm) and on the shaft (wheel)",
+      "load_case": null,
+      "unknown_fields": [
+        "set screw length",
+        "torque"
+      ],
+      "notes": "2026-12-14 Theme N build-guide review: per side; PRINT-TILT-WORM / PRINT-TILT-WHEEL. Guide Phase 3 steps 3, 8."
+    },
+    {
+      "id": "J-TILT-HARD-STOP",
+      "name": "Tilt hard stops: drive shaft in the trunnion flange slot ends",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "SLEEVE-TILT-STOP"
+      ],
+      "joint_class": "pinned",
+      "fasteners": [],
+      "members": [
+        {
+          "part": "trunnion flange shaft slot ends (SLOT_A0 / SLOT_A1)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "brass stop sleeve on the 4 mm wing tilt shaft",
+          "material": "brass",
+          "process": "tube, cut",
+          "orientation": "n/a"
+        }
+      ],
+      "retention": "sleeve captive on the shaft between the wing tip pad and the pinion's wing-side face (6.0 mm gap)",
+      "load_case": "stall bound, efficiency 1: gearmotor 1.6 kgf.cm x 6.667 x 3.571 = 3.74 N.m (33.1 lbf.in) at the trunnion; 145 N (32.7 lbf) at r 25.70 mm; 12.2 MPa (1,770 psi) projected bearing on 4.76 x 2.5 mm",
+      "unknown_fields": [
+        "SLS PA12-CF bearing allowable",
+        "impact load at full slew rate (nacelle inertia)",
+        "sleeve ID fit on the 4 mm shaft"
+      ],
+      "notes": "2026-12-14 NAC-64-TILT-STOPS (owner: shaft-slot ends). Contact at -6.0 / +141.0 deg (STOP_MARGIN 1 deg beyond the soft limits, ASSUMED), checked on flange sections of the render. Guide Phase 3 steps 4 and 10."
     }
   ]
 }

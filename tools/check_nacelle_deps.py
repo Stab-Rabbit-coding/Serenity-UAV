@@ -66,6 +66,10 @@ REQUIRED_PARTS = {
         "nozzle throat + housing, starboard",
     "nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl": "unison ring, port",
     "nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl": "unison ring, starboard",
+    "nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_port.stl":
+        "cam-slot wear plate, port (C51000, Brief N1)",
+    "nacelles/nozzles/nacelle_nozzle_wear_plate_64mm_stbd.stl":
+        "cam-slot wear plate, starboard (C51000, Brief N1)",
     "nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl": "nozzle flap (master)",
     "nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl": "nozzle flap (seal)",
     "nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl":

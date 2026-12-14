@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Revision:** Rev U (2026-11-07; carried forward from Rev T-SB2, 2026-11-02) — owner corrections: zero tilt datum is horizontal, tilt range −5° to +135°, EDF is the QX QF2822-2300KV (83.60 ozf / 2,370 gf at 24 V, 57.0 A) on 80 A ESCs; every thrust-dependent figure below was recomputed from `current-specification/flight_limits.json`. Rev T-SB (2026-10-26) — numbers recomputed for the split-battery aircraft by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding, per `AGENTS.md` §3. Rev S text by the author above; recompute tool `tools/flight_envelope_endurance.py`.
+**Revision:** Rev U.1 (2026-12-14) — regenerated from `tools/flight_envelope_endurance.py`, which now reads the AUW from `current-specification/auw_ledger.json` (`hover_twin_2200`) and applies the owner's 0.9 tandem factor to thrust (`flight_limits.json` `fan.tandem_factor`; WBS NAC-64-TANDEM-FACTOR); by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U (2026-11-07; carried forward from Rev T-SB2, 2026-11-02) — owner corrections: zero tilt datum is horizontal, tilt range −5° to +135°, EDF is the QX QF2822-2300KV (83.60 ozf / 2,370 gf at 24 V, 57.0 A) on 80 A ESCs; every thrust-dependent figure below was recomputed from `current-specification/flight_limits.json`. Rev T-SB (2026-10-26) — numbers recomputed for the split-battery aircraft by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding, per `AGENTS.md` §3. Rev S text by the author above; recompute tool `tools/flight_envelope_endurance.py`.
 
 Resolves `TODO.md` Phase 0 pre-print documentation gate item "Flight Envelope
 Document." All measurements are imperial-primary with metric in parentheses
@@ -19,14 +19,15 @@ no payload.
 
 | Quantity | Value | Source |
 | --- | --- | --- |
-| AUW, two cells + payload (governing) | 13.93 lbm (6,318 g) → 62.0 N weight | `docs/BATTERY_SPLIT_OPTIONS.md` §4 S1 (6,091 g) + 226.8 g payload (`README.md`) |
-| AUW, two cells, no payload | 13.43 lbm (6,091 g) → 59.7 N | `docs/BATTERY_SPLIT_OPTIONS.md` §4 S1, built on `current-specification/auw_ledger.json` |
-| AUW, three cells, no payload | 13.97 lbm (6,336 g) → 62.1 N | `docs/BATTERY_SPLIT_OPTIONS.md` §4 |
+| AUW, two cells + payload (governing) | 15.38 lbm (6,976 g) → 68.4 N weight | ledger `hover_twin_2200` (6,749 g) + 226.8 g payload (`README.md`) |
+| AUW, two cells, no payload | 14.88 lbm (6,749 g) → 66.2 N | `current-specification/auw_ledger.json` `hover_twin_2200` |
+| AUW, three cells, no payload | 15.41 lbm (6,989 g) → 68.5 N | `hover_twin_2200` + 240 g third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
+| Other ledger configurations | `hover_4000` 14.84 lbm (6,731 g), T/W 1.268; `cargo_2800_payload` 15.12 lbm (6,859 g), T/W 1.244; `heaviest_4000_payload` 15.34 lbm (6,958 g), T/W 1.226 | `auw_ledger.json`; V_min at 0° 103.4–105.2 kt in the tool output |
 | Nacelle count / layout | 2 (port + starboard), each 2× 64 mm QX QF2822-2300KV EDF in tandem, co-rotating | `tools/auw_ledger.py`; `docs/NACELLE_64MM_VERIFICATION.md` |
 | Rated thrust per fan | 5.23 lbf (83.60 ozf, 2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle; 80 A ESC | [REF-EDF-003] second sheet, QF2822-2300KV; owner 2026-11-02 |
-| Total nacelle thrust | 20.90 lbf (9,480 gf) → 93.0 N | `tools/auw_ledger.py` (4 × 2,370 gf). **No tandem stacking loss is applied** (the Rev S doc used 90 %); if one exists, every T/W below is optimistic by it |
-| T/W, two cells + payload | **1.50** | computed (9,480 / 6,318) |
-| T/W, two cells, no payload | 1.56 | computed |
+| Total nacelle thrust | 18.81 lbf (8,532 gf) → 83.7 N | 4 × 2,370 gf × **0.9 tandem factor** (owner 2026-12-14, ASSUMED until a tandem-pair thrust-stand test; `flight_limits.json` `fan.tandem_factor`, `tools/auw_ledger.py`) |
+| T/W, two cells + payload | **1.223** | computed (8,532 / 6,976) |
+| T/W, two cells, no payload | 1.264 | computed; = the ledger's `hover_twin_2200` T/W |
 | Nacelle tilt range | −5° to +135°; **0° = horizontal (cruise)**, 90° = hover | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Wing area (both wings) | 19,025 mm² (0.019025 m², 0.2048 ft²) — planform unchanged | `airframe/openscad/wings/wings_s1223_revo.scad` |
 | Airfoil | **S1223/t17.7 (root) / S1223/t26.7 (tip)** — S1223 camber line, thickness envelope scaled ×1.46 / ×2.20. **NOT an S1223.** | `wings_s1223_revo.scad`; `docs/WING_ATTACH_INTERFACE.md` §4A |
@@ -81,24 +82,24 @@ V_min(θ)      = 0  (thrust alone supports weight — no minimum airspeed)   oth
 **Critical tilt angle** — above which nacelle thrust alone supports weight
 with zero forward airspeed (θ_hover, solving sin(θ) = W/T):
 
-- Two cells + payload: **θ_hover ≈ 41.8°**
-- Two cells, no payload: θ_hover ≈ 40.0°
+- Two cells + payload: **θ_hover ≈ 54.8°**
+- Two cells, no payload: θ_hover ≈ 52.3°
 
 ### V_min table
 
 | Tilt θ | V_min, two cells + payload | V_min, two cells, no payload | Note |
 | --- | --- | --- | --- |
-| −5° (hard stop) | 106.6 kt (54.8 m/s) | 104.9 kt (54.0 m/s) | Above V_NE (87 kt) |
-| 0° (cruise) | 100.2 kt (51.6 m/s) | 98.4 kt (50.6 m/s) | Wings alone carry the weight; **above V_NE** |
-| 10° | 86.2 kt (44.3 m/s) | 84.1 kt (43.2 m/s) | Just below V_NE |
-| 20° | 69.9 kt (36.0 m/s) | 67.3 kt (34.6 m/s) | |
-| 30° | 50.1 kt (25.8 m/s) | 46.3 kt (23.8 m/s) | |
-| 40° | 18.9 kt (9.7 m/s) | 0 kt (thrust-borne) | |
-| 41.8° / 40.0° (θ_hover) | 0 kt | 0 kt | Thrust alone equals weight |
+| −5° (soft limit; mechanical stop −6°) | 110.8 kt (57.0 m/s) | 109.1 kt (56.1 m/s) | Above V_NE (87 kt) |
+| 0° (cruise) | 105.3 kt (54.2 m/s) | 103.6 kt (53.3 m/s) | Wings alone carry the weight; **above V_NE** |
+| 10° | 93.5 kt (48.1 m/s) | 91.5 kt (47.1 m/s) | **Above V_NE** |
+| 20° | 80.3 kt (41.3 m/s) | 78.0 kt (40.1 m/s) | Just below V_NE |
+| 30° | 65.6 kt (33.8 m/s) | 62.8 kt (32.3 m/s) | |
+| 40° | 48.7 kt (25.1 m/s) | 44.8 kt (23.1 m/s) | |
+| 54.8° / 52.3° (θ_hover) | 0 kt | 0 kt | Thrust alone equals weight |
 | 60°–90° | 0 kt | 0 kt | Fully thrust-borne |
-| 120° (backing thrust) | 0 kt (vertical T/W 1.30) | 0 kt (1.35) | |
-| 130° | 0 kt (vertical T/W 1.15) | 0 kt (1.19) | |
-| 135° (hard stop) | 0 kt (vertical T/W 1.06) | 0 kt (1.10) | Margin over weight is thin; hold only briefly |
+| 120° (backing thrust) | 0 kt (vertical T/W 1.06) | 0 kt (1.10) | |
+| 130° | 0 kt (vertical T/W 0.94) | 0 kt (0.97) | **Thrust alone no longer supports weight** |
+| 135° (`flight_limits.json` tilt max) | 0 kt (vertical T/W 0.87) | 0 kt (0.89) | Below 1.0: the aircraft sinks unless airspeed adds wing lift; hold only briefly |
 
 **Important caveat on CL_max — strengthened at Rev S1e.** The 2.0 figure is
 wind-tunnel data at Re ≈ 100,000 for the **unmodified** S1223. This airframe's
@@ -112,16 +113,16 @@ Treat CL_max as UNKNOWN rather than conservative. No wind-tunnel or CFD validati
 operating Re has been performed for this specific planform; treat the table
 above as a design estimate pending flight test, not a flight-tested limit.
 
-**Design implication (Rev T-SB):** at 0° tilt, V_min (100 kt) now exceeds
+**Design implication (Rev U.1):** at 0° tilt, V_min (105 kt) exceeds
 the 87 kt Part 107 ceiling (§2), so wing-borne flight at 0° is not available
-legally at any weight in this document; below about 10° tilt it is not
+legally at any weight in this document; below about 20° tilt it is not
 available at all. V_min also exceeds the 40 kt reference speed used for the wing's Reynolds-number
 citation elsewhere in this repository — this airframe's tiny high-wing-loading
 planform cannot sustain level flight at 40 kt on wing lift alone. This is
 expected and consistent with the design intent: Serenity UAV is a
 hover-centric VTOL platform (root `AGENTS.md` design mission profile) where
 wings are a lift *assist* during transition, not the primary lift source.
-Sustained forward flight below θ_hover ≈ 42° therefore requires either
+Sustained forward flight below θ_hover ≈ 55° therefore requires either
 airspeed at or above the table value for that angle, or a higher tilt angle.
 
 ---
@@ -213,14 +214,16 @@ curve).
 
 ```text
 T/W(σ) ≈ T/W(sea level) × σ            where σ = ρ/ρ0 (density ratio)
-T/W = 1.0 (bare hover floor) when σ = 1/1.50 = 0.666
+T/W = 1.0 (bare hover floor) when σ = 1/1.223 = 0.818
 ```
 
-Standard atmosphere reaches σ ≈ 0.666 at approximately **13,200 ft density
-altitude** (two cells + payload; 14,400 ft without payload). Against the
-WA-R18 T/W floor of 1.2 the margin is smaller: σ = 1.2/1.50 = 0.799, about
-**7,400 ft density altitude** (ISA troposphere, `isa_sigma_alt_ft` in the tool), which a hot day at a moderate-elevation site
-can reach. This is a linear
+Standard atmosphere reaches σ ≈ 0.818 at approximately **6,700 ft density
+altitude** (two cells + payload; 7,800 ft without payload). Against the
+WA-R18 T/W floor of 1.2 there is almost no margin: σ = 1.2/1.223 = 0.981, about
+**650 ft density altitude** with the payload (1,770 ft without; ISA troposphere,
+`isa_sigma_alt_ft` in the tool). A warm day at a sea-level site can exceed that,
+so **with the payload aboard the aircraft is at the 1.2 control floor almost
+everywhere**. This is a linear
 first-order estimate; it does not model EDF/ESC behavior at reduced air
 density in detail (motor cooling, ESC thermal derating at altitude are not
 modeled here) and should not be read as validation for actual high-altitude
@@ -250,7 +253,7 @@ banking to vector part of the nacelle thrust laterally, at the cost of
 vertical thrust margin:
 
 ```text
-T·cos(φ) ≥ W  →  φ_max = arccos(W/T) = arccos(1/1.50) ≈ 48.2°   (two cells + payload)
+T·cos(φ) ≥ W  →  φ_max = arccos(W/T) = arccos(1/1.223) ≈ 35.2°   (two cells + payload)
 ```
 
 This is the maximum bank angle available while still supporting weight
@@ -272,7 +275,7 @@ section once flown. Until then:
 | 0° | Pending flight test (fixed-wing-like weathervaning expected to dominate; not computed here) |
 | 30° | Pending flight test |
 | 60° | Pending flight test |
-| 90° | Engineering bound: φ_max ≈ 48.2° available bank authority (§4.1); design acceptance target ≥ 10 kt (Phase 9 WBS) |
+| 90° | Engineering bound: φ_max ≈ 35.2° available bank authority (§4.1); design acceptance target ≥ 10 kt (Phase 9 WBS) |
 
 This table is to be filled in with real values during Phase 9 and this
 document updated at that time — do not treat the blanks as "TBD forever";
@@ -319,23 +322,25 @@ t_hover  = usable × capacity / I_hover             time to the 3.30 V/cell RTL 
 
 Two sets of assumptions are carried (doc review, 2026-10-26). **PLANNING
 governs** until bench discharge and a tandem-pair thrust-stand test replace it.
+Both cases now take the owner's 0.9 tandem factor in the thrust (each fan makes
+2,133 gf at full throttle), so neither applies a second stacking loss.
 
 | Assumption | NOMINAL | **PLANNING** | Why PLANNING differs |
 | --- | --- | --- | --- |
 | Usable capacity to the RTL trigger | 0.80 | **0.70** | 3.30 V/cell is read under load; at about 34C the pack sags 0.2–0.3 V/cell, so the trigger fires with 20–30 % left |
 | Mean loaded voltage | 22.2 V | **21.3 V** (3.55 V/cell) | Current at constant power scales as 1/V |
-| Tandem stacking efficiency | 1.00 | **0.90** | The aft fan works in the forward fan's swirl (Rev S used 0.90) |
+| Tandem stacking | 0.9 factor in thrust | **0.9 factor in thrust** | Owner 2026-12-14; was a PLANNING-only 0.90 on power, which with the thrust factor would derate twice |
 
 | Case | Hover current, NOMINAL / **PLANNING** | C rate (PLANNING) | Hover endurance, NOMINAL / **PLANNING** |
 | --- | --- | --- | --- |
-| Two cells + payload | 138 A / **168 A** | 38C | 92 s / **66 s (1.1 min)** |
-| Two cells, no payload | 131 A / 159 A | 36C | 97 s / 70 s |
-| Three cells, no payload, all retained | 139 A / 168 A | 28C | 125 s / **90 s (1.5 min)** |
-| Three cells, third drained first then jettisoned (plan 002 R13) | 139 → 131 A (NOMINAL) | **87C (NOMINAL) / 105C (PLANNING) on the 1.6 Ah cell while it runs alone** | 130 s (NOMINAL); the usable fraction at 87–105C is unverified and lower than 0.80, so treat about 120 s as the NOMINAL ceiling |
+| Two cells + payload | 186 A / **194 A** | 44C | 68 s / **57 s (0.95 min)** |
+| Two cells, no payload | 177 A / 185 A | 42C | 71 s / 60 s |
+| Three cells, no payload, all retained | 187 A / 194 A | 32C | 93 s / **78 s (1.3 min)** |
+| Three cells, third drained first then jettisoned (plan 002 R13) | 187 → 177 A (NOMINAL) | **117C (NOMINAL) / 121C (PLANNING) on the 1.6 Ah cell while it runs alone** | 96 s NOMINAL / 81 s PLANNING; the usable fraction at 117–121C is unverified and lower than 0.80 |
 
-The NOMINAL 138 A figure is below the WBS PWR-CONN-01 value (≈ 150 A, set from the former 22.2 V fan row); the PLANNING 168 A governs connector and fuse sizing (plan 002 U1, U4) and supersedes the
-76 A in `avionics/kicad/FlightEngineer/FlightEngineer.md`, which was computed for
-50 mm fans at a 2,768 g AUW.
+The PLANNING 194 A exceeds the WBS PWR-CONN-01 value (≈ 150 A, set from the former 22.2 V fan row)
+and governs connector and fuse sizing (plan 002 U1, U4); it supersedes the 76 A in
+`avionics/kicad/FlightEngineer/FlightEngineer.md`, which was computed for 50 mm fans at a 2,768 g AUW.
 
 ### 6.2 Mission duration budget
 
@@ -361,15 +366,16 @@ target is 318 s (5.3 min) airborne, two cells, payload aboard.**
 > **CAUTION**
 >
 > The aircraft as specified does **not** meet the derived target. Two cells
-> with the payload give about **66 s** of hover to the RTL trigger on the
-> PLANNING case (92 s NOMINAL), **21 % of the 318 s target** (29 % NOMINAL).
+> with the payload give about **57 s** of hover to the RTL trigger on the
+> PLANNING case (68 s NOMINAL), **18 % of the 318 s target** (21 % NOMINAL).
 > Adding capacity does not close the gap: each Ah adds about 146 g (Tattu
 > 6S 2200, 321 g / 2.2 Ah, `docs/BATTERY_SPLIT_OPTIONS.md` §3), and hover power
 > rises with weight to the 1.5 power. With the mass coupled in, **no pack size
-> meets 318 s before T/W falls below the 1.2 control floor** (best: 124 s at
-> 9.8 Ah PLANNING; 229 s at 15.2 Ah NOMINAL). Total hover current would have to
-> fall to about 40 A (about 36 A for propulsion, a quarter of the computed
-> value), which is not reachable at this fan disc loading. Do not plan a full
+> meets 318 s before T/W falls below the 1.2 control floor** (best: 67 s at
+> 5.3 Ah PLANNING; 80 s at 5.3 Ah NOMINAL; T/W is already 1.22, so almost no
+> capacity can be added). Total hover current would have to fall to about 40 A
+> (about 36 A for propulsion, a fifth of the computed value), which is not
+> reachable at this fan disc loading. Do not plan a full
 > mission profile flight on this configuration. Size first-flight hover test
 > cards to the PLANNING figure, ending well before the RTL trigger.
 
@@ -391,15 +397,16 @@ target is 318 s (5.3 min) airborne, two cells, payload aboard.**
 
 | Parameter | Value | Status |
 | --- | --- | --- |
-| T/W, two cells + payload | 1.50 (no stacking loss applied) | Computed from design data |
-| V_min at 0° (cruise) | 100.2 kt — above V_NE | Computed; CL_max unverified |
-| V_min at θ_hover ≈ 41.8° and above | 0 kt (thrust-borne) | Computed from design data |
+| T/W, two cells + payload | 1.223 (0.9 tandem factor applied) | Computed from the ledger |
+| T/W, two cells, no payload | 1.264 | = ledger `hover_twin_2200` |
+| V_min at 0° (cruise) | 105.3 kt — above V_NE | Computed; CL_max unverified |
+| V_min at θ_hover ≈ 54.8° and above | 0 kt (thrust-borne) | Computed from design data |
 | V_NE (never-exceed) | 87 kt | Regulatory ceiling (§107.51(a)); actual top speed pending flight test (Phase 9) |
 | AGL ceiling | 400 ft | Regulatory (§107.51(b)) |
-| Density altitude at T/W = 1.0 / 1.2 | ≈ 13,200 ft / ≈ 7,400 ft | Computed, first-order estimate |
-| Hover current, two cells + payload | 168 A PLANNING (138 A NOMINAL) | Computed, assumptions in §6.1 |
-| Hover endurance, two cells + payload | 66 s PLANNING (92 s NOMINAL) | Computed |
-| Max hover endurance, three cells, no payload | 90 s PLANNING retained; about 120 s NOMINAL with the third cell jettisoned | Computed |
+| Density altitude at T/W = 1.0 / 1.2 | ≈ 6,700 ft / ≈ 650 ft (with payload) | Computed, first-order estimate |
+| Hover current, two cells + payload | 194 A PLANNING (186 A NOMINAL) | Computed, assumptions in §6.1 |
+| Hover endurance, two cells + payload | 57 s PLANNING (68 s NOMINAL) | Computed |
+| Max hover endurance, three cells, no payload | 78 s PLANNING retained; 96 s NOMINAL with the third cell jettisoned | Computed |
 | Derived mission endurance target | 318 s (5.3 min) airborne | **Not met, and not reachable by capacity alone** (§6.2 WARNING); durations ASSUMED |
 | V_struct (spar, ROM) | ≈ 1,580 kt | Not binding |
 | Max demonstrated crosswind | Pending flight test | Phase 9 WBS acceptance target ≥ 10 kt (hover) |

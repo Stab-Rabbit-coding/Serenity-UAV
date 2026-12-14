@@ -77,7 +77,9 @@ Nozzle iris behavior:
     nozzle bore without adding a separate hinged actuator.
 
 Counter-rotating EDF pairs — swirl direction is opposite per nacelle so
-torque reaction cancels across the airframe:
+torque reaction cancels across the airframe.
+SUPERSEDED for the Rev U 64 mm pod (owner 2026-12-14): port CCW, starboard CW from the intake,
+as nacelle_pod_64mm_tandem.scad prints the stators.  The 50 mm convention of this legacy script:
   Port  (left)  nacelle: EDFs rotate CW viewed from intake → SWIRL_DIR = +1
   Starboard (right) nacelle: EDFs rotate CCW from intake   → SWIRL_DIR = −1
 

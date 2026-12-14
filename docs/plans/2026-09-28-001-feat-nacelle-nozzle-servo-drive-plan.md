@@ -247,6 +247,10 @@ release and requires a new owner-approved mass or propulsion decision.
     stroke is listed inconsistently, and the lever arm would have to shrink to about 21 mm to match
     that stroke. It cannot hold against any open-spring worth having, so it is recorded as
     rejected unless U8 measures a total closing load under about 1 N.
+    - **SUPERSEDED (recorded 2026-12-14, WBS SERVO-01.d):** the servo is the **KST CM07** (D-SV-1,
+      owner 2026-11-21, REF-ACT-006), which replaced the KST X06 (owner 2026-10-04), which replaced
+      this BMS-101DMG. The text below is kept as the decision record.
+
 - **KTD3 — Rigid pushrod into an OPEN ball cup; spring cord opens** *(session-settled:
   user-approved; corrected 2026-09-29, third and final revision)*.
   This remains the selected fail-open topology; its 50 mm ring, hinge, spring and linkage dimensions
@@ -310,6 +314,12 @@ release and requires a new owner-approved mass or propulsion decision.
     the tilt is ≥ 60°; then the schedule resumes. A second debounced fault in the same flight latches
     until power cycle. Both timing values are starting points for U8 to tune.
 - **KTD5 — Servo forward of the ring, inside the pod** *(user-approved at scoping)*.
+    - **SUPERSEDED (recorded 2026-12-14, WBS SERVO-01.d):** the servo sits in the dorsal spine
+      pocket, not forward of the ring: CM07 shaft at az 275.9 deg, Z 137.35 mm, driving the ring through
+      the F1-B radial-pin bellcrank (7.5 mm horn, 13.9 mm link, arms 10.8 / 9.8 mm, 16.4 mm push rod;
+      `tools/nozzle64_f1_drive.py`, NAC-64-SERVO-F1B), with the hinge at the canonical petal root (F1,
+      Brief F). The text below is kept as the decision record.
+
     - The servo lies flat in the annulus: 8 mm case thickness radial, 22 mm axial, and the shaft
     oriented so its 9.31 mm crank arm swings a rigid ball-link rod up to the housing window at the
     ear's sweep. The servo station can sit wherever the rod geometrically reaches, preferably
@@ -620,6 +630,10 @@ the pre-Option-A pushrod's own ball/socket numbers (only the socket's openness c
   `tools/nacelle_housing_profile.py`).
 
 ### U4. Servo mount, pod pocket and fit check
+
+> **SUPERSEDED (recorded 2026-12-14, WBS SERVO-01.d):** built instead as the F1 dorsal-spine pocket
+> for the KST CM07 with the F1-B bellcrank, the forward-tongue cover (NAC-64-SERVO-COVER) and the
+> J1a aft-lug retention (Brief J). The goal text below is kept as the plan record.
 
 **Goal:** Place the servo forward of the ring inside the blueprint-guided radial shell (KTD5/KTD8) with a flush
 access cover, and prove the fit.

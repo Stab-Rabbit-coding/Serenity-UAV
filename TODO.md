@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP  
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-14
 
 > **This file lists only currently-open (unchecked) tasks — one line each,
 > <=70 chars, no prose — for a fast "what's actually left" view.** Every
@@ -187,6 +187,10 @@
 - [ ] Re-run `tools/sls_auw_reconcile.py` after the above and update the…
 - [ ] Lever rib over the CF frame (Y 572–620) + forward 2×M3 tie
 - [ ] Skid-tip-to-hull measure-and-shim step at assembly, or owner accepts…
+
+### 0.15 — Mass Reduction (STANDING REQUIREMENT, always open; owner 2026-12-14)
+
+- [ ] MASS-02 — mass reduction for future sessions (opened 2026-12-14…
 
 #### 1.1.0 — Hull-Frame Coordinate Standardisation (R1)
 → detail: `airframe/WBS.md` §1.1.0
@@ -525,7 +529,7 @@
 - [ ] Mount idler gear on its bracket to the nozzle outer housing; me…
 - [ ] Full sweep test (Rev R1, 2026-06-22):
 - [ ] Confirm petal closed position matches nacelle hull profile at 0…
-- [ ] Port nacelle EDF rotation: CW from intake; stbd: CCW from intake
+- [ ] Port nacelle EDF rotation: CCW from intake; stbd
 - [ ] Stator fins visible and clear in Z=53–73mm gap on each nacelle
 - [ ] Nozzle iris opens/closes smoothly through full nacelle sweep
 - [ ] Petal closed: hull-match at 0°; petal open: all 8 even at 90°

@@ -150,7 +150,7 @@
 - [ ] NAC-64-SPECK — zero-volume sliver in the stbd pod cavity
 - [ ] ★ DATUM-R2 — one aircraft datum (centreline, nose tip, static ground on 3.0 in gear); migrate every frame coordinate (plan `docs/plans/2026-10-19-001-aircraft-datum-migration-plan.md` U1–U10) BEFORE the fuselage rebuild
 - [x] ★ NAC-64-REBAKE — **DONE 2026-11-21 (S3): pods, trunnions, pinions re-rendered (x1.06, OD-17 shift, PIVOT_Z 118.9) and re-baked, watertight; ESC covers added; ledger boss row retired (spar +3.9 g/side kept as ESTIMATE until S6); AUW hover_twin_2200 6,887 g (15.18 lbm), was 6,632 g priced on the stale x1.00 pod.** Original: published 64 mm pods are x1.00 (axis X ±229.39 from centreline) but nacelle_64_scale.scad says x1.06; re-render + re-bake; **HOLD RELEASED by the owner 2026-11-12 (OD-4); Sprint 3 may proceed.** The re-bake brings in the x1.06 scale, the OD-17 joint shift (0.91 in (23 mm)), the wire channels and the stud inserts (+0.0055 lbm (+2.5 g) stbd, +0.0035 lbm (+1.6 g) port); both pods are also NOT watertight. At the re-bake delete the `OD-17 joint extension` rows in `tools/auw_ledger.py nacelle_items()` or the boss is counted twice (+0.046 lbm (+20.8 g) per nacelle), and retire the two `render delta + spar ESTIMATE` ledger rows
-- [ ] ★ WEIGHT-13LB — owner target 13.0 lbm heaviest config (2026-10-19). Applied: bookkeeping −126 g, BOM cuts (pistons, Faraday cages→pouches, cradle, belly panel, tube shafts) + FE can 0.5 mm, battery → 624 g pack. Heaviest now ≈ 13.8 lbm with the pack; still open: nacelle pod foam core (−115 g, plan 2026-10-03-001), FE PDB forward re-route (−60 g), and ≈ 0.4 lbm more to find
+- [ ] ★ WEIGHT-13LB — owner target 13.0 lbm heaviest config (2026-10-19). Applied: bookkeeping −126 g, BOM cuts (pistons, Faraday cages→pouches, cradle, belly panel, tube shafts) + FE can 0.5 mm, battery → 624 g pack. Heaviest now ≈ 13.8 lbm with the pack; still open: nacelle pod foam core (−115 g, plan 2026-10-03-001), FE PDB forward re-route (−60 g), and ≈ 0.4 lbm more to find **2026-12-14:** heaviest config 15.34 lbm, 2.34 lbm over; the work is tracked in §0.15 MASS-02 under the standing rule MASS-01.
 - [ ] ★ BATT-01 — listing VERIFIED 2026-10-26 (motionrc.com/eu: 624 g, 139×44×48, 60C, 10 AWG, EC5); weigh a pack
 - [ ] ★ BATT-02 — BLOCKED 2026-10-26 (owner): the verified Admiral Pro 139×44×48 does NOT fit the cargo roof band (`tools/cargo_layout_fit.py`): 48 up → 5,828 mm³ into the shell, 44 up → 2,712 mm³, winch drums foul above it; the payload (Z ≤ 167) blocks growing down. Choose a ≤ 38 mm-tall 6S pack, split packs, or relocate the battery; options 2026-10-26 in `docs/BATTERY_SPLIT_OPTIONS.md` (split 2 × 6S 2200 cargo + head on the FE Phase-12 combiner, CG +22.6 → +14.3 mm, and an ad hoc third pack in the payload box)
 - [ ] ★ SPLIT-BATT — execute `docs/plans/2026-10-26-001-feat-split-battery-head-rail-plan.md` U1–U7 (head R2 migration + audit, rail, catch/sled, cells, optional third cell, gates)
@@ -281,7 +281,7 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
     - Servo for the valves (owner, 2026-11-19): the KST CM07 (REF-ACT-006; BOM SERVO-RCS-VALVE), the same servo as the nacelle nozzle (D-SV-1), after conflicting heat ratings for SG90/MG90-class bodies (retailer SG90 sheets give 32-131 F, 0-55 C). Rated 14-149 F (-10 to +65 C); 1.80 kgf.cm at 6.0 V, about 9-18x the estimated 1-2 N.cm valve load. In the concept C annulus the CM07 envelope (28.5 x 11.5 x 25 mm with lugs, horn and cable exit) clears the skin by 5.1-10.4 mm after the flat-body corner stand-off, with Y0 560-574 of axial freedom (the SG90 cleared 1.6-2.5 mm). Still needed: the aft-cone air temperature measured against 149 F, and the secure slim board for the CM07 body.
 - [ ] Tail EDF de-swirl (owner direction 2026-11-18: scoops de-swirl the RCS bleed, a thrust-tube stator de-swirls the main jet; owner chose the sparse stator the same day, keeping the planning taper: 12 vanes x 7 mm, solidity 0.57 against the nacelle stator's 1.36, `tools/rear_cone_layout_fit.py`): rotor hand decided (owner 2026-11-18): the tail rotor turns CW viewed from the intake, so its right-hand retaining screw (head aft) self-tightens under start-up torque; the scoop mouths open toward the oncoming swirl (the CCW side viewed from forward); use medium threadlocker and a witness mark checked at preflight (braking torque loosens); confirm the residual swirl, the residual roll torque on the airframe (up to about 0.16 N m (1.4 lbf in) at 80 % throttle with no swirl recovered, ESTIMATE) and the de-swirl vane loss (K 0.3 ASSUMED) by CFD (U12) or the jet coupon
 - [ ] EDF first critical speed (TEDF-05, also the nacelle units): the plate stack's 12.35 mm rotor overhang gives margin 0.81 against 57,960 rpm on ASSUMED bearing geometry (FAIL; 1.25 required); measure the QF2822 bearing positions and shaft (NAC-64-FIT-02) and re-run before any EDF spins up on the plate; owner decision 2026-11-18: measure first (bearing positions, shaft, rotor mass, and a bench spin-up vibration sweep to full speed on one unit) before any EDF spins on its plate; fallbacks held: rear bearing in the tail hub fairing (tail), thin metal plate with a 0.5 mm gap (nacelles, about 1.0-1.05 on assumed bearings)
-- [ ] Nacelle rotor retention (found 2026-11-18): the QX rotor is held by a right-hand screw; if the nacelle rotor screw faces the intake (tractor mount), the port units (CW from the intake) run the hand that loosens it under start-up torque. Check whether the CW rotor kit has a left-hand screw; if not, threadlocker and witness marks on the port units, checked at preflight
+- [ ] Nacelle rotor retention (found 2026-11-18): the QX rotor is held by a right-hand screw; if the nacelle rotor screw faces the intake (tractor mount), the starboard units (CW from the intake) run the hand that loosens it under start-up torque. Check whether the CW rotor kit has a left-hand screw; if not, threadlocker and witness marks on the starboard units, checked at preflight (sides corrected 2026-12-14 with the rotation baseline: port CCW, starboard CW)
 - [ ] CG shortfall: with the ledger gaps closed, the plan's own forward and aft moves project a final hover CG near the tilt pivot (about 0.0 mm), at least 1.0 mm short of the 1.0 to 3.9 mm aft window (R23). Owner/G1 decision: scale back the Flight Engineer box move (about 75 to 80 % of it, ESTIMATE, linear), add aft mass, or widen the window; weigh the nose ESTIMATE rows (camera, ToF, laser, pitot; 0.05 mm per gram) when built. TEDF-05 (pusher layout) puts the aft hardware at about 253 g, CG shift +9.4 mm (envelope ESTIMATE) against the plan's +7.6 mm; if that holds once weighed, the projected CG moves about 1.8 mm aft, into the window, so weigh the tail unit before resizing the Flight Engineer box move
 - [ ] Hull mass basis: `head_cargo_shell24_2mm_merged_hatch.stl` (named in BAYA-FWD-09 for the assembly; its STL header carries no frame marker, unlike the published merged hull in `head_cargo_shell24_2mm_merged.stl.tar.gz`, which carries `SerenityUAV AIRCRAFT-FRAME R2`; re-bake it when rebuilt) is not a drop-in for the published merged hull (bounds X +-97.2 vs +-99.0, Z 268.0 vs 281.5, 132 g lighter by volume); rebuild it from source and re-price the hull row from the mesh that is actually printed, then the hatch cover can be a counted part
 - [ ] Three tests fail on main before and after TEDF-01 and are NOT skipped or edited (reported 2026-11-17, `tools/tests`, full dev requirements installed): `test_nacelle_esc_service.py::NacelleEscServiceTest::test_committed_board_envelope_is_measured` and `::test_unknown_height_data_is_not_silently_resolved` (both read the owner's local Open-Secure-ESC checkout at an absolute path into the owner's home directory that does not exist in CI or the cloud build); `test_tail_strike_requirement.py::test_gear_tool_regression_at_13_lbm` (the gear tool's spring wire diameter is 4.23 mm where the test expects 4.00 mm within 0.5 %) **2026-11-21 (S4): the two `test_nacelle_esc_service` failures are fixed** — the board is vendored unmodified from the public Open-Secure-ESC repository (commit 1af3ea4) as `tools/tests/fixtures/open_secure_esc/`, provenance in its README; both pass, assertions unchanged. `test_gear_tool_regression_at_13_lbm` stays open (one failure, the S4 exit).
@@ -371,6 +371,57 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 - [ ] Skid-tip-to-hull measure-and-shim step at assembly, or owner accepts a 0.45 mm worst-case hull margin (§10.5)
 
 ---
+
+### 0.15 — Mass Reduction (STANDING REQUIREMENT, always open; owner 2026-12-14)
+
+**Requirement MASS-01 (owner 2026-12-14). This item is never closed.**
+
+1. **Justify any increase.** Any change that adds mass to the aircraft shall carry a strong,
+   written justification in its work record (commit, WBS item or brief). The justification
+   states the mass added, in lbm (g), the need it meets, and why no lighter option meets it.
+2. **Prefer the lighter option.** Where options meet the requirement, the one that reduces mass
+   is preferred. A heavier pick needs the justification in rule 1.
+3. **Report the change.** Every change that moves AUW reports the before and after values from
+   `tools/auw_ledger.py`.
+
+Why: the payload hover T/W is 1.223 against the 1.2 floor. The flight-envelope regeneration of
+2026-12-14 (`docs/flight_envelope.md`, Rev U.1) found two consequences:
+
+- the floor is held only up to about 650 ft density altitude with the payload aboard;
+- the §8.3 glide fallback is not available, because V_min (about 105 kt) is above V_NE.
+
+The planning hover endurance is 57 s.
+
+- [ ] **MASS-02 — mass reduction for future sessions (opened 2026-12-14, owner).** Find and take
+  mass out of the aircraft.
+    - **Baseline:** hover_twin_2200 AUW 14.88 lbm (6,748.7 g) at T/W 1.264, two cells + payload
+      at T/W 1.223, thrust 18.81 lbf (8,532 gf) with the ASSUMED 0.9 tandem factor.
+    - **Targets:** restore the payload T/W margin over 1.2 to a useful density altitude (owner to
+      set the altitude), and recover endurance.
+    - **Starting points:**
+        - the open MASS-DIET-2SORTIE plan (`docs/plans/2026-10-26-003-feat-mass-diet-two-sortie-plan.md`, -555 g);
+        - the nacelle hardware harness (`tools/nacelle_hw_mass_harness.py`; its 2026-12-12 pass found no safe cut in the nacelle hardware);
+        - the ledger's largest rows (`tools/auw_ledger.py`).
+    - **Each cut:** record the mass saved, the pivot residual and the gates; no cut may break a
+      structural or thermal margin without its own justification.
+    - **Related:** NAC-64-TANDEM-FACTOR. A measured tandem factor above 0.9 would return margin
+      without a mass change.
+    - **Target: WEIGHT-13LB** (owner, 2026-10-19), 13.0 lbm in the heaviest configuration. At
+      2026-12-14 the heaviest_4000_payload case is 15.34 lbm (6,952.7 g): **2.34 lbm over**.
+    - **Growth record** (`current-specification/auw_ledger.json` history, heaviest configuration):
+      13.75 lbm on 2026-10-27; 14.62 lbm at the Theme N start (2026-11-07); a 15.78 lbm peak on
+      2026-11-22; 15.34 lbm on 2026-12-14.
+    - **Theme N period, 2026-11-07 to 2026-12-14:** +327.9 g (+0.72 lbm). By ledger row:
+        - nacelles +103.7 g: the pod went from 275.6 to 332.6 g each, with ESC bays, covers and
+          F1-layout features;
+        - GAP (ESTIMATE) rows +77.2 g;
+        - wing-tip fairing +42.0 g;
+        - Bay A drawer, shelf and hatch flange +42.8 g;
+        - hull and mid-rear shells +26.5 g;
+        - joint hardware about +35 g;
+        - cuts about -18 g.
+
+      Re-run the row diff from the ledger history before each cut, to measure against it.
 
 ## 1.0 — Design Artifacts (Pre-Fabrication)
 
@@ -991,7 +1042,7 @@ BOM tables (not checkbox tasks) — referenced, not duplicated here:
 - [ ] Mount idler gear on its bracket to the nozzle outer housing; me…
 - [ ] Full sweep test (Rev R1, 2026-06-22):
 - [ ] Confirm petal closed position matches nacelle hull profile at 0…
-- [ ] Port nacelle EDF rotation: CW from intake; stbd: CCW from intake
+- [ ] Port nacelle EDF rotation: CCW from intake; stbd: CW from intake (owner 2026-12-14: as the stators are printed)
 - [ ] Stator fins visible and clear in Z=53–73mm gap on each nacelle
 - [ ] Nozzle iris opens/closes smoothly through full nacelle sweep
 - [ ] Petal closed: hull-match at 0°; petal open: all 8 even at 90°

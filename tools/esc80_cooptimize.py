@@ -428,11 +428,25 @@ POUR_RUN = 15.0
 
 def ring_width_fit(skin, k, phi, d, env, w_nom, side):
     """Widest panel (<= w_nom) on `side` (+1 power, -1 signal) of a hinge at
-    azimuth phi that clears the skin at ring k.  Bisection on the corner test."""
+    azimuth phi that clears the skin at ring k.  Bisection on the corner test.
+
+    RIGID panel (WBS NAC-64-ESC-OUTLINE, 2026-12-14): a PCB keeps its nominal tilt -- inner face
+    tangent to radius d at the NOMINAL centre -- and a narrower ring cuts back its FAR edge.  The
+    hinge-edge corner is fixed; only the far corner moves in along the nominal plane.  (Before:
+    each ring re-tilted the panel tangent at its own new centre, which read optimistic and dipped
+    the narrowed rings into the seat near the hinge; `nacelle64_esc_outline.py` found it.)"""
+    c_nom = phi + side * math.degrees(math.atan2(w_nom / 2.0, d))
+    d_out = d + env
+
+    def corner_ok(t):   # t: distance along the nominal plane from its centre, + away from hinge
+        r = math.hypot(d_out, t)
+        return r <= bay.skin_at(skin, k, c_nom + side * math.degrees(math.atan2(t, d_out))) \
+            - bay.SKIN_WALL
 
     def ok(w):
-        a = math.degrees(math.atan2(w / 2.0, d))
-        return bay.panel_fits(skin, k, 0.0, phi + side * a, w, d, env)
+        if d < bay.duct_r(0.0) + bay.DUCT_WALL:
+            return False
+        return corner_ok(-w_nom / 2.0) and corner_ok(-w_nom / 2.0 + w)
 
     if ok(w_nom):
         return w_nom

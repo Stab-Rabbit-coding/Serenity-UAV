@@ -276,7 +276,7 @@ inserts, open mouth.)
     (`docs/coupon-requests/`, DRAFTS for the owner to send).
 - **Status 2026-12-07 (sprint close): S5 build work done; the exit stays open until the owner
   rewrites the scope.**
-  - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm); every
+  - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm) (S5 record; now 4.22 in (107.25 mm), 2026-12-13); every
     64 mm part was re-baked; the assembly check passes on both sides.
   - **Internals references** close the 64 mm COVERAGE GAP (`a69af05`).
   - **ASM-04:** the nozzle and drive tilt sweep runs (`4be5a93`).
@@ -335,7 +335,7 @@ inserts, open mouth.)
     - SPAR-20-AERO needs wing CFD or bench lift data before any S1223 performance claim.
     - The SPAR-02 bolt pattern needs the physical part.
   - **Needs an owner call.** SPAR-25-6's actuator re-select (a gearmotor or stepper on the AK7455)
-    conflicts with SPAR-02's "DS3225 stands".
+    conflicts with SPAR-02's "DS3225 stands". (Closed 2026-12-14 against D5, Brief O O-1.)
   - **Stale.** SPAR-20-8 (re-datum the nozzle drive on the trunnion, delete the spar crank) predates
     the servo nozzle drive (F1-B), and F1-B supersedes it.
 - **Theme N closeout checks 2026-12-12.**
@@ -344,15 +344,42 @@ inserts, open mouth.)
   - pytest 296 pass, 1 fail: `test_gear_tool_regression_at_13_lbm` (pre-existing, landing-gear theme).
   - Joint register gains J-WING-SPAR-CLAMP (#4-40 SHCS + inserts, M1). Bay A parts now survive an STL round trip.
   - SPAR-20-8 closed as superseded in all rollups.
-  - Open for owner: S6 exit text (collar → M1 clamp), SPAR-25-6 vs SPAR-02 actuator, OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO, SPAR-02.
+  - S6 exit reworded 2026-12-13; SPAR-25-6/SPAR-02 closed against D5 2026-12-14 (Brief O); OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO (Brief O).
 - **Nacelle hardware-swap optimization 2026-12-12 (adversarial, `tools/nacelle_hw_mass_harness.py`).**
   - No safe cut. Rejected: 6704 bearings (89 % of C0 before the 6804 upsize), thinner ring magnet (already thinned; flux margin unproven), thinner ESC covers (at the 0.059 in floor), aluminum studs (57 A feed, galvanic), lighter flaps (already under the wall row). Blocked: cartridge sleeve pocketing (no load case).
   - SAE-truth correction kept: +1.74 g per nacelle (986.4 g); pivot residual -0.17 mm; T/W 1.4225.
   - Standalone roll-up "residual +23.6 mm" was a frame artifact (hull-frame pod into a local-Z roll-up); the harness un-bakes first.
   - Owner flags: flaps 2.5 mm under the 0.110 in load-bearing row; BOM STUD-M3-BRASS text still M3.
+- **Nozzle flaps 0.115 in, pivot re-converged 2026-12-13 (owner).** Flaps 0.115 in (2.921 mm) PA CF
+  printed flat (load study section 8). PIVOT_Z_64_F1 106.3 -> 106.65 mm; every 64 mm part
+  re-rendered and re-baked; residual +0.014 mm both sides. Gates: datum drift PASS, nacelle deps
+  PASS, BOM mesh sync PASS, assembly static (no overlaps), tilt sweep clear at 29 angles, wires OK,
+  both sides. AUW 14.69 lbm (6,664 g), T/W 1.42. Nozzle life 100,000 strokes per nozzle, set as an
+  OWNER SPECIFICATION (not a standard); Brief N decided N1 (bronze plate) the same day (next
+  bullet).
+- **Brief N1 built, screwed (owner 2026-12-13).** 1/16 in C51000 bronze cam-slot wear plate on the
+  unison ring (+0.31 oz / 8.7 g per nozzle); 3 x #0-80 SHCS from the inboard face into tapped
+  bronze, 2 x 1/16 in dowels. PIVOT_Z_64_F1 106.65 -> 107.25 mm; all 64 mm parts re-baked; residual
+  +0.027 mm both sides. Gates: datum drift, nacelle deps, BOM mesh sync, joint register, 80 tests,
+  static (no overlaps), sweep clear at 29 angles, wires OK. AUW 14.73 lbm (6,682 g), T/W 1.419
+  (displays 1.42).
 - Re-render/re-bake both wings (S1b OML), SPAR-02, SPAR-20-8, SPAR-20-9, SPAR-20-AERO,
   SPAR-20-TSCALE, SPAR-25-5/6, WA-R3/WA-R17 split-collar part, WA-R18 mass/CG/T-W.
-- Exit: wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded. −10.
+- Exit (reworded 2026-12-13, owner request): wings watertight; the M1 hull-integral spar clamp (Brief M
+  §8.5) is in the hull mesh with BOM rows SCREW-440-SHCS-SPAR and INSERT-440-BRASS-SPAR and joint
+  J-WING-SPAR-CLAMP; SPAR-02 and SPAR-25-6 closed against decision D5 (Brief O, O-1); the spar has a
+  cited CF allowable (SPAR-20-ALLOW) and section aero data (SPAR-20-AERO), or the owner moves those two
+  to a later theme; ledger T/W recomputed and recorded. −10.
+  - **Was:** "wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded."
+    The separate split collar was replaced by M1 (`PRINT-SPAR-COLLAR` quantity 0).
+  - **Open, 2026-12-13 sprint close (`docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md`).** Wings watertight and ledger
+    recorded (T/W 1.419); the exit text was reworded the same day (above). SPAR-25-6 and SPAR-02 closed against D5
+    2026-12-14 (owner, Brief O). Still blocking: SPAR-20-ALLOW, SPAR-20-AERO
+    (outside data); Brief N1 bench wear test and the Brief P bench check (ring coupons at 0.25 / 0.5 / 1.0 in·lbf, 48 h at 140 °F (60 °C)); P1-P3 decided and built 2026-12-14 (0.25 in·lbf + threadlocker, slotted bronze dowel holes, slip-fit ring dowel bores).
+  - **Open, 2026-12-14 sprint close (`docs/handoffs/2026-12-14-S6-sweep-close.md`).** Briefs O/P built; sweep
+    groups B and A worked. Exit still blocked by SPAR-20-ALLOW (procurement) and SPAR-20-AERO (owner: O-3 by
+    XFOIL or RANS). All open findings turned over to the child session.
+  - **2026-12-14:** the owner set a 0.9 tandem factor (NAC-64-TANDEM-FACTOR): ledger hover_twin_2200 AUW 14.84 lbm (6,732 g), T/W 1.27; heaviest_4000_payload 1.23 (floor 1.2). The T/W 1.419 above is superseded. SPAR-20-AERO: XFOIL section polars done (`docs/WING_SECTION_XFOIL_2026-12-14.md`); whether they meet Brief O-3 or a RANS run is owed is an owner question.
 - Est. 1 / 2 / 3.
 
 ### Theme H — Hull and cargo (`airframe/fuselage-mid`, `fuselage-joints`, `airframe/`)

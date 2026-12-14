@@ -46,5 +46,5 @@ P64_JOINT_SHIFT = 23.0;                 // [mm] 0.91 in; the 18 mm first propose
 // (2026-11-21, S3 NAC-64-GEOM-05): the pod, the trunnion context, the bake and every gate read it
 // here; it was re-typed as 109.7 in six places before.  109.7 (Rev T6, x1.00 pod) -> see the value.
 PIVOT_Z_64_F0   = 118.2;                // [mm] 4.65 in; re-converged 2026-11-22 after the hollow-cavity fix (NAC-64-HOLLOW-SKIN); was 118.9 (S3 2026-11-21)
-PIVOT_Z_64_F1   = 106.3;                // [mm] F1 (S5 2026-12-06): tools/nacelle_mass_cg_64.py fixed point on the F1 pod
+PIVOT_Z_64_F1   = 107.25;               // [mm] F1: tools/nacelle_mass_cg_64.py fixed point; 2026-12-13 re-converged for the Brief N1 bronze wear plate (106.65 after the 0.115 in flaps; 106.3 at S5 2026-12-06)
 PIVOT_Z_64      = P64_NOZ_LAYOUT == "F1" ? PIVOT_Z_64_F1 : PIVOT_Z_64_F0;   // [mm] tilt pivot station

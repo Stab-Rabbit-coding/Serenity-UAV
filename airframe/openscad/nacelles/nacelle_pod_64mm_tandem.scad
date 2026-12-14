@@ -625,8 +625,8 @@ SLEEVE_BOSS_R   = 28.0 * 1.21;  // [mm] boss centre radius
 SLEEVE_BOSS_OD  = INS_440_D + 2 * 1.75;  // [mm] #4-40 insert + the same 1.75 mm wall as before (7.54)
 SLEEVE_BOSS_L   =   6.0;  // [mm] boss protrusion into pocket (= insert depth)
 
-SWIRL_DIR       =  +1;    // [+1 / -1] default port nacelle CW from intake
-                            //           override: -D SWIRL_DIR=-1
+SWIRL_DIR       =  +1;    // [+1 / -1] +1 = STARBOARD nacelle, CW from intake (the default render);
+                            //           port renders with -D SWIRL_DIR=-1 = CCW from intake (header, Makefile)
 
 // ── CG-derived tilt pivot (1.25× scale) ──────────────────────────────────────
 // Pivot at nacelle CG eliminates gravity-induced servo torque.
@@ -703,8 +703,11 @@ TRUNNION_X0     = 28.2 + P64_AXIS_SHIFT + P64_JOINT_SHIFT;  // [mm] |X| of the s
 WING_TIP_FACE_X = 41.7 + P64_AXIS_SHIFT + P64_STUB_EXTRA + P64_JOINT_SHIFT;  // [mm] |X| of the wing tip face = NACELLE_OD_X/2
                            //      (37.7) + the 4.0 mm joint gap
 // [flattened] TRUNNION_REG_D: value from its last assignment (override), kept at the first position
-TRUNNION_REG_D  = 38.1;  // [mm] H7 register bore — mates nacelle_trunnion.scad
-                           //      REG_D 33.9
+TRUNNION_REG_D  = 42.4;  // [mm] register bore, mates nacelle_trunnion_64mm.scad REG_D 42.3.
+                           //      I-A (owner 2026-12-14, docs/TRUNNION_POD_INTERFACE_BRIEF.md):
+                           //      opened from 38.1 so the trunnion's Ø41.6 gear passes it and
+                           //      the trunnion enters from the wing side, gear first.  At 38.1
+                           //      the trunnion could not be fitted at all (NAC-64-TRUN-INSTALL).
 // [flattened] COLLAR_X0: value from its last assignment (override), kept at the first position
 COLLAR_X0       = 28.2 + P64_AXIS_SHIFT + P64_JOINT_SHIFT + 12.5;   // = 32.2  register bore, outboard end
 // [flattened] COLLAR_X1: value from its last assignment (override), kept at the first position
@@ -712,7 +715,25 @@ COLLAR_X1       = 28.2 + P64_AXIS_SHIFT + P64_JOINT_SHIFT + 14.0;   // = 35.7  f
 // [flattened] COLLAR_OD: value from its last assignment (override), kept at the first position
 COLLAR_OD       = 54.0;  // [mm] collar OD = trunnion flange OD
 // [flattened] COLLAR_BOLT_D: value from its last assignment (override), kept at the first position
-COLLAR_BOLT_D   = 45.5;  // [mm] 3 × M3 bolt circle (matches the trunnion)
+COLLAR_BOLT_D   = 50.34; // [mm] 3 x #2-56 insert circle = trunnion BOLT_CIRCLE_D (I-C, owner
+                         //      2026-12-14; was 45.5 #4-40, roofed by the trunnion's magnet carrier)
+COLLAR_INS_D    = fs_insert(FS_2_56);     // [mm] #2-56 heat-set insert bore (ASSUMED, maker governs)
+COLLAR_INS_L    = fs_insert_l(FS_2_56);   // [mm] 0.169 in
+// I-A collar rim: the last COLLAR_RIM_L of the collar grows to COLLAR_RIM_OD = trunnion FLANGE_D,
+// so the inserts on the larger circle keep 2.0 mm of wall outside.  The pinion relief
+// (tilt_drive_relief) still cuts it, so the rim stands only on the 167..338 deg insert arc.
+COLLAR_RIM_OD   = 57.6;  // [mm] I-C (was 59.5 under I-A #4-40)
+COLLAR_RIM_L    = 6.0;   // [mm] insert depth 3.43 + 2.0 wall + margin
+// R-E keeper (owner 2026-12-14): a TANGENTIAL WIRE LOCK.  A band on the exposed collar tube
+// (KEEPER_RING_U, raised to the rim OD so nothing on the nacelle exceeds r 28.8) carries a
+// full-circle groove (KEEPER_GROOVE_U, floor r KEEPER_GROOVE_R0).  The bonded wing-tip fairing has
+// two ribs straddling it over its aft half (tools/nacelle64_wing_fairing.py).  A 1/16 in brass
+// wire (KEEPER-WIRE-NAC64), pre-bent to r 28.9, is pushed in tangentially from the front through
+// groove and ribs and holds the nacelle on the spar both ways; pull it and the nacelle slides off.
+// Inboard of the pinion relief (u >= 1.5), outboard of the fairing's start (u -8.0).
+KEEPER_RING_U    = [-6.0, 0.5];      // [mm] part u (0 = spar tip, + toward the wing)
+KEEPER_GROOVE_U  = [-3.65, -1.85];   // [mm] 1.8 mm wide for the 1/16 in (1.59 mm) wire
+KEEPER_GROOVE_R0 = 28.0;             // [mm] groove floor; 6.7 mm of collar wall under it
 // [flattened] COLLAR_FAIR_D: value from its last assignment (override), kept at the first position
 COLLAR_FAIR_D   = 70.0;  // [mm] junction-fairing footprint diameter
 // [flattened] COLLAR_FAIR_X: value from its last assignment (override), kept at the first position
@@ -1841,6 +1862,14 @@ module trunnion_collar() {
         translate([sgn * (COLLAR_X0 - P64_JOINT_SHIFT), 0, PIVOT_Z])
             rotate([0, sgn * 90, 0])
                 cylinder(d = COLLAR_OD, h = COLLAR_X1 - COLLAR_X0 + P64_JOINT_SHIFT);
+        // R-E keeper band on the collar tube, at the rim OD (see KEEPER_*)
+        translate([sgn * (TRUNNION_X0 + KEEPER_RING_U[0]), 0, PIVOT_Z])
+            rotate([0, sgn * 90, 0])
+                cylinder(d = COLLAR_RIM_OD, h = KEEPER_RING_U[1] - KEEPER_RING_U[0], $fn = 180);
+        // I-A collar rim (see COLLAR_RIM_*)
+        translate([sgn * (COLLAR_X1 - COLLAR_RIM_L), 0, PIVOT_Z])
+            rotate([0, sgn * 90, 0])
+                cylinder(d = COLLAR_RIM_OD, h = COLLAR_RIM_L, $fn = 180);
 
         // ── Junction fairing / gussets ─────────────────────────────────────
         hull() {
@@ -2577,6 +2606,52 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
         // S5 / F1: the pod ends at the nozzle housing face (P64_Z_NOZ); nothing is cut under F0.
         if (P64_NOZ_LAYOUT == "F1") f1_pod_aft_trim();
     } // end F1 aft trim
+    // NAC-64-NOZ-RET-F1 (owner 2026-12-14): retention ears for the nozzle module, added after the
+    // trim so the trim cannot remove them.
+    if (P64_NOZ_LAYOUT == "F1") f1_nozzle_ears();
+}
+
+// ── F1 nozzle retention ears (WBS NAC-64-NOZ-RET-F1; owner 2026-12-14, Theme N guide review) ──────
+// Under F0 the nozzle housing's two radial #2-56 inserts (nacelle_nozzle_iris_64mm.scad NZ64_BOSS_*,
+// az 302 / 316 stbd, housing-local Z 1..9) took captive screws through the resized dorsal shroud.
+// F1 deleted that shroud and trims the pod at the housing face, so nothing held the nozzle (and the
+// stage-2 cartridge it locks) aft.  Each ear grows aft from the pod face over one boss:
+//   * radially from the boss top (NZ64_BOSS_R1 45.6) + 0.3 mm running clearance, so the nozzle still
+//     slides off aft under the ears for cartridge service;
+//   * outward to the CANONICAL skin (nsv_outer(), the same shell the pod skin is cut from), so the
+//     ear restores the canonical outline over the boss; where that leaves less than the 2.0 mm
+//     default wall (AGENTS.md section 7), a 2.0 mm cylindrical band stands proud instead (at most
+//     about 0.85 mm, aft edge of the 302 ear, measured from the nsv_outer() ray grid);
+//   * one #2-56 button-head screw per ear, radial, through a clearance hole on a spotface into the
+//     boss insert at the boss mid-station (housing Z 5.0).  Screw length 3/16 in (ear 1.2-3.1 mm +
+//     0.3 gap + about 2.4-3.4 mm in the 4.0 mm insert); UNVERIFIED until the parts are in hand.
+F1_EAR_AZ     = [302, 316];             // [deg] stbd = NZ64_BOSS_AZ (iris); port mirrors
+F1_EAR_W      = 9.0;                    // [mm] tangential width: the 7.0 mm boss + 1.0 mm each side
+F1_EAR_R0     = 45.6 + 0.3;             // [mm] NZ64_BOSS_R1 + running clearance (MATSPEC 0.3 mm)
+F1_EAR_T_MIN  = 2.0;                    // [mm] minimum wall
+F1_EAR_Z      = [NOZZLE_RING_Z - 1.0, NOZZLE_RING_Z + 10.0];   // [mm] 1 mm into the pod face; 1 mm past
+                                        // the boss's aft end (housing Z 9.0)
+F1_EAR_SCREW_Z = NOZZLE_RING_Z + 5.0;   // [mm] boss mid-station, on the insert axis
+module f1_nozzle_ears() {
+    mirror([PYLON_SIDE < 0 ? 1 : 0, 0, 0]) for (az = F1_EAR_AZ) {
+        half = F1_EAR_W / 2 / F1_EAR_R0 * 180 / PI;
+        difference() {
+            intersection() {
+                nsv_wedge(az - half, az + half, F1_EAR_Z[0], F1_EAR_Z[1]);
+                union() {
+                    nsv_outer();
+                    cylinder(r = F1_EAR_R0 + F1_EAR_T_MIN, h = 400, $fn = 180);
+                }
+            }
+            translate([0, 0, F1_EAR_Z[0] - 1]) cylinder(r = F1_EAR_R0, h = 30, $fn = 180);
+            rotate([0, 0, az]) translate([F1_EAR_R0 - 1, 0, F1_EAR_SCREW_Z]) rotate([0, 90, 0]) {
+                cylinder(d = fs_clear(FS_2_56), h = 12, $fn = 20);
+                // spotface for the button head, from 0.3 mm outside the ear's thinnest wall
+                translate([0, 0, 1 + F1_EAR_T_MIN - 0.3])
+                    cylinder(d = fs_button_d(FS_2_56) + 0.5, h = 10, $fn = 24);
+            }
+        }
+    }
 }
 
 // S5 / F1 (Brief F): everything aft of the housing face goes, except the canonical dorsal cowl
@@ -2919,10 +2994,11 @@ module lip_ring_cavity() {
 T_SHAFT_DY = 25.6;  T_SHAFT_DZ = 2.2391;
 T_SHAFT_R = sqrt(T_SHAFT_DY * T_SHAFT_DY + T_SHAFT_DZ * T_SHAFT_DZ);  // 25.698
 T_SHAFT_AZ = atan2(T_SHAFT_DZ, T_SHAFT_DY);                          // 5.00 deg
-T_A0 = T_SHAFT_AZ - 5.0 - 6.0;  T_A1 = T_SHAFT_AZ + 140.0 + 6.0;  // -6.0..151.0
+T_A0 = T_SHAFT_AZ - 5.0 - 6.0;  T_A1 = T_SHAFT_AZ + 140.0 + 6.0;  // -6.0..151.0 (pinion relief;
+                                                                    // wider than the -6..+141 stops)
 T_PIN_RA = 0.8 * 14 / 2 + 0.8;   // = 6.4 mm, 14T m0.8 tip radius
 T_GEAR_Z = [2.0, 12.5];          // ring/pinion band, part z (option A face 10.5)
-T_BOLTS = [175, 255, 335];
+T_BOLTS = [175.4, 252.5, 329.6];   // = trunnion BOLT_ANGLES (I-C, 2026-12-14; was 175/255/335)
 
 module part_frame() {
     multmatrix([[0, 0, PYLON_SIDE, PYLON_SIDE * TRUNNION_X0],
@@ -3050,25 +3126,37 @@ module trunnion_collar_cut() {
     sgn = PYLON_SIDE;
     translate([sgn * TRUNNION_REG_X0, 0, PIVOT_Z]) rotate([0, sgn * 90, 0])
         cylinder(d = TRUNNION_REG_D, h = (WING_TIP_FACE_X - TRUNNION_REG_X0) + 1);
+    // R-E keeper wire groove (see KEEPER_*)
+    part_frame() translate([0, 0, KEEPER_GROOVE_U[0]])
+        difference() {
+            cylinder(r = COLLAR_RIM_OD / 2 + 1, h = KEEPER_GROOVE_U[1] - KEEPER_GROOVE_U[0],
+                     $fn = 180);
+            translate([0, 0, -0.01])
+                cylinder(r = KEEPER_GROOVE_R0,
+                         h = KEEPER_GROOVE_U[1] - KEEPER_GROOVE_U[0] + 0.02, $fn = 180);
+        }
     // OD-17 option D: this Ø42.6 void is also the 0.96 in (24.3 mm) bend chamber in which the
     // four 10 AWG wires turn from the spar axis toward the disconnect bay.
     translate([sgn * TRUNNION_CAV_X0, 0, PIVOT_Z]) rotate([0, sgn * 90, 0])
         cylinder(d = TRUNNION_CAV_D, h = TRUNNION_REG_X0 - TRUNNION_CAV_X0 + 0.01);
     part_frame() for (a = T_BOLTS) rotate([0, 0, a])
         translate([COLLAR_BOLT_D / 2, 0,
-                   COLLAR_X1 - TRUNNION_X0 - INS_440_L - 0.01])
-            cylinder(d = INS_440_D, h = INS_440_L + 0.02, $fn = 24);
+                   COLLAR_X1 - TRUNNION_X0 - COLLAR_INS_L - 0.01])
+            cylinder(d = COLLAR_INS_D, h = COLLAR_INS_L + 0.02, $fn = 24);
     // Nav 3-core crossing port: the 50 mm module drills it at azimuth 0, which
     // is INSIDE the drive shaft's sweep — the shaft would cut the nav wire.
     // Moved to T_NAV_AZ, beside the wing's own nav conduit (measured on the
     // wing mesh: hull y 1.0, z 61.5 -> 189 deg, r 20.2 about the spar axis),
     // in the solid sector between the 175 and 255 deg bolts.
     part_frame() rotate([0, 0, T_NAV_AZ])
-        translate([COLLAR_BOLT_D / 2, 0, COLLAR_FAIR_X - TRUNNION_X0 - 1])
+        translate([T_NAV_R, 0, COLLAR_FAIR_X - TRUNNION_X0 - 1])
             cylinder(d = NAV_WIRE_BORE + 1.6,
                      h = COLLAR_X1 - COLLAR_FAIR_X + 2.01, $fn = 16);
 }
-T_NAV_AZ = 210;   // [deg] part frame; 35 deg from the 175 bolt, 45 from 255
+T_NAV_AZ = 210;   // [deg] part frame; 34.6 deg from the 175.4 bolt, 42.5 from 252.5
+T_NAV_R  = 24.15; // [mm] mid-wall of the collar tube (r 21.3 .. 27.0); was the bolt-circle radius,
+                  //      which the I-A circle (25.71) would have pushed through the collar OD.
+                  //      NOTE: the trunnion flange is solid over this port (NAC-64-NAV-CROSS).
 
 // ── Parse-time checks specific to the 64 mm pod ──────────────────────────────
 // R11 restated 2026-11-28 (S5, Brief F F1): the old gate (EDF2_Z_EXIT <= NOZZLE_RING_Z) was an axial

@@ -467,6 +467,66 @@ def transform_triangles(tris, placement, local_transform=None):
     return np.einsum("ij,nkj->nki", rot, tris) + pos
 
 
+def _edge_use(faces):
+    """Histogram of how many faces use each undirected edge: {uses: edge count}."""
+    e = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
+    _, counts = np.unique(e, axis=0, return_counts=True)
+    uses, n = np.unique(counts, return_counts=True)
+    return dict(zip(uses.tolist(), n.tolist()))
+
+
+def _ci_valid(tris):
+    """tools/validate_stls.py's rule on a triangle soup: watertight, or every split body
+    watertight (trimesh, processed as trimesh.load_mesh does)."""
+    import trimesh
+    m = trimesh.Trimesh(vertices=tris.reshape(-1, 3),
+                        faces=np.arange(tris.shape[0] * 3).reshape(-1, 3), process=True)
+    if m.is_watertight:
+        return True
+    bodies = m.split()
+    return bool(len(bodies)) and all(b.is_watertight for b in bodies)
+
+
+def weld_float32(tris, name="part"):
+    """
+    Make the float32 binary write topologically safe (2026-12-13).
+
+    A binary STL stores float32.  A rendered part can carry distinct vertices closer together than
+    float32 resolves at hull-frame coordinates (about 1e-5 mm at 100 mm); rounding merges them,
+    and the triangles between them collapse to zero area and leave edges used by more or fewer
+    than two faces.  Found on nacelle_esc_cover_64mm_stbd_b_power.stl (CI STL validation, PR #326:
+    48 vertex pairs, 96 slivers), whose render is watertight in float64.
+
+    Fix: index the vertices AS WRITTEN (float32), drop the triangles that repeat an index, and keep
+    the rest unchanged.  No written coordinate moves.
+
+    Guard: CI's rule (tools/validate_stls.py: watertight, or every split body watertight).  If the
+    float64 source passes it and the float32 result would not, raise rather than publish.  Edges
+    used four times where separate bodies of a preview or assembly touch at float32 (the pods,
+    the nozzle assembly preview; 2026-12-14 full re-bake) are reported, not refused: those files
+    were already written that way and pass the rule body by body.
+    """
+    v32 = tris.reshape(-1, 3).astype(np.float32)
+    verts, inv = np.unique(v32, axis=0, return_inverse=True)
+    faces = inv.reshape(-1, 3)
+    keep = ((faces[:, 0] != faces[:, 1]) & (faces[:, 1] != faces[:, 2])
+            & (faces[:, 0] != faces[:, 2]))
+    dropped = int((~keep).sum())
+    faces = faces[keep]
+    out = verts.astype(np.float64)[faces]
+    use_out = _edge_use(faces)
+    if set(use_out) != {2}:
+        if _ci_valid(tris) and not _ci_valid(out):
+            raise RuntimeError(f"{name}: float32 write fails the STL validator "
+                               f"(edge uses {use_out})")
+        print(f"          note  : {name}: edges used other than twice at float32 "
+              f"{use_out}; passes the STL validator body by body")
+    if dropped:
+        print(f"          weld  : {dropped} zero-area facets removed at float32 "
+              f"({len(verts)} vertices, edge uses {use_out})")
+    return out
+
+
 def bake_component(name, check_only=False):
     """
     Bake one component's placement into its STL file.
@@ -495,6 +555,7 @@ def bake_component(name, check_only=False):
 
     tris = transform_triangles(tris, placement, LOCAL_TRANSFORMS.get(name))
     print(f"          after : {bbox_str(tris)}")
+    tris = weld_float32(tris, name)
 
     header = MARKER + b" " + name.encode("ascii") + b" 2026-06-11"
     write_stl_binary(path, tris, header)

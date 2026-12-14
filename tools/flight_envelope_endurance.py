@@ -32,24 +32,30 @@ import math
 import sys
 from pathlib import Path
 
-_LIMITS_FILE = Path(__file__).resolve().parents[1] / "current-specification" / "flight_limits.json"
+_SPEC = Path(__file__).resolve().parents[1] / "current-specification"
+_LIMITS_FILE = _SPEC / "flight_limits.json"
 _LIM = json.loads(_LIMITS_FILE.read_text())
+# Ledger masses (tools/auw_ledger.py --write): read, never re-typed (owner 2026-12-14).
+_LEDGER = json.loads((_SPEC / "auw_ledger.json").read_text())
+LEDGER_CONFIGS = {k: v["mass_g"] for k, v in _LEDGER["configs"].items()}
 
 G0 = 9.80665              # m/s^2, standard gravity
 RHO0 = 1.225              # kg/m^3, ISA sea level
 KT_PER_MS = 1.0 / 0.514444
 LBM_PER_G = 1.0 / 453.59237
 
-# ---- Mass (current-specification/auw_ledger.json, docs/BATTERY_SPLIT_OPTIONS.md S4)
-AUW_S1_G = 6091.0         # 2 x Tattu 6S 2200 95C, no payload
-PAYLOAD_G = 226.8         # 8.0 oz mission payload (README "Payload capacity")
-CELL3_G = 240.0           # Tattu 6S 1600 160C (BATTERY_SPLIT_OPTIONS S3)
-AUW_S1_CELL3_G = 6336.0   # S1 + third cell, no payload (BATTERY_SPLIT_OPTIONS S4)
+# ---- Mass (current-specification/auw_ledger.json, docs/BATTERY_SPLIT_OPTIONS.md S3)
+# Was hard-coded 6,091 / 6,318 / 6,336 g (2026-10-26); now the ledger's hover_twin_2200.
+AUW_S1_G = LEDGER_CONFIGS["hover_twin_2200"]   # 2 x Tattu 6S 2200 95C in the twin tray, no payload
+PAYLOAD_G = 226.8         # 8.0 oz mission payload (README "Payload capacity"; = ledger PAYLOAD_G)
+CELL3_G = 240.0           # Tattu 6S 1600 160C (BATTERY_SPLIT_OPTIONS S3); not a ledger config
+AUW_S1_CELL3_G = AUW_S1_G + CELL3_G   # S1 + third cell, no payload
 
 # ---- Thrust (tools/auw_ledger.py THRUST_PER_FAN_GF, [REF-EDF-003])
 # QF2822-2300KV @ 24 V, 100 % throttle: 2370 gf, 57.0 A, 1368 W [REF-EDF-003 second
 # sheet; owner 2026-11-02].  Read from current-specification/flight_limits.json.
-FAN_T_GF = _LIM["fan"]["thrust_gf"]
+# per fan, tandem-derated (owner 2026-12-14, ASSUMED 0.9)
+FAN_T_GF = _LIM["fan"]["thrust_gf"] * _LIM["fan"].get("tandem_factor", 1.0)
 FAN_I_A = _LIM["fan"]["current_a"]
 FAN_P_W = _LIM["fan"]["power_w"]      # = 57.0 A x 24 V: electrical input
 N_FANS = 4
@@ -77,8 +83,9 @@ CL_MAX = 2.0              # UNVERIFIED for the built section (flight_envelope ba
 CASES = {
     "NOMINAL": dict(usable=0.80, v_load=22.2, stack=1.00),
     # 0.70: a 3.30 V/cell LOADED trigger at ~34C reads ~0.2-0.3 V below rest;
-    # 3.55 V/cell mean loaded voltage; 90 % tandem stacking (Rev S figure).
-    "PLANNING": dict(usable=0.70, v_load=21.3, stack=0.90),
+    # 3.55 V/cell mean loaded voltage.  stack 1.00: the 0.9 tandem factor is now in FAN_T_GF
+    # (flight_limits.json fan.tandem_factor, 2026-12-14); applying 0.90 here too derated twice.
+    "PLANNING": dict(usable=0.70, v_load=21.3, stack=1.00),
 }
 CELL_G_PER_AH = 321.0 / 2.2   # Tattu 6S 2200 95C, 321 g (BATTERY_SPLIT_OPTIONS S3)
 TW_CONTROL_FLOOR = 1.2        # WA-R18 hover floor
@@ -172,11 +179,18 @@ def main():
     t_total = N_FANS * FAN_T_GF
     print("=" * 78)
     print("Inputs: thrust", f"{t_total:.0f} gf ({t_total * LBM_PER_G:.2f} lbf, "
-          f"{t_total / 1000 * G0:.1f} N) = 4 x {FAN_T_GF:.0f} gf [REF-EDF-003]; "
-          "NO tandem stacking loss applied (ledger basis) -- ASSUMED")
+          f"{t_total / 1000 * G0:.1f} N) = 4 x {FAN_T_GF:.0f} gf [REF-EDF-003] incl. the "
+          f"{_LIM['fan'].get('tandem_factor', 1.0)} tandem factor (ASSUMED, ledger basis)")
     print(f"usable capacity fraction {USABLE:.2f} ASSUMED; hover power by "
           "(T/T_ref)^1.5 scaling ASSUMED (constant FM and efficiency)")
     print("=" * 78)
+
+    print("\nLedger configurations (current-specification/auw_ledger.json):")
+    for k, m in LEDGER_CONFIGS.items():
+        w_n = m / 1000 * G0
+        v0 = math.sqrt(2 * w_n / (RHO0 * S_WING * CL_MAX))
+        print(f"  {k:24s} AUW {m * LBM_PER_G:6.2f} lbm ({m:6.0f} g)  T/W {t_total / m:.3f}  "
+              f"V_min @ 0 deg {v0 * KT_PER_MS:5.1f} kt ({v0:4.1f} m/s)")
 
     cases = [
         ("Two cells, payload aboard", AUW_S1_G + PAYLOAD_G, CAP_PAIR_AH),

@@ -218,7 +218,7 @@
 
 **2A — EDF installation (port first, then starboard):**
 
-- [ ] Test EDF rotation direction on bench before installation: port = CW from intake; stbd = CCW from intake. Swap any two motor phase wires to reverse.
+- [ ] Test EDF rotation direction on bench before installation: port = CCW from intake; stbd = CW from intake (owner 2026-12-14: as the stators are printed). Swap any two motor phase wires to reverse.
 
 - [ ] Install EDF2 (aft/downstream) from nozzle end; seat at Z=5mm shoulder; epoxy 3 dabs at Z=50mm stator shoulder; route leads through hub bore.
 
@@ -269,7 +269,7 @@
 
 **Phase 2 checks:**
 
-- [ ] Port nacelle EDF rotation: CW from intake; stbd: CCW from intake
+- [ ] Port nacelle EDF rotation: CCW from intake; stbd: CW from intake
 
 - [ ] Stator fins visible and clear in Z=53–73mm gap on each nacelle
 
@@ -438,3 +438,13 @@ guide, not the operator's manual, carries how it was built.)*
 - [ ] **QA: STL coordinate check** — Ensure alignment with Hull-Frame Coordinate Standard.
 - [ ] **QA: Geometry validation** — Run `validate_stls.py` on source files to prevent mesh defect propagation.
 
+- [x] **2026-12-13 — Brief N1 wear plate build step.** `REVN_BUILD_GUIDE_24IN.md` step 2B-1 (template format: objective, materials, instructions, verification, mistakes, troubleshooting, in-service limit) and card 13 parts/steps. DRAFT, not bench-verified: screw torque and dowel press bore still open.
+- [x] **2026-12-13 — Card 13 and section 2C on the F1-B drive.** Card 13 steps 4-6 and its servo
+    parts row now describe the KST CM07 in the dorsal-spine pocket, horn, link, bellcrank on its
+    radial pin, push rod into the ring ear's open cup, and the Dyneema opening cord; the retired
+    pull-only slotted link and torsion spring are gone from the card and from guide section 2C, the
+    Phase 2 materials table and pre-assembly rule 9. Card regenerated; layout checked in a browser
+    render (text inside the 1200 x 966 frame, footer intact). DRAFT, not bench-verified.
+- [ ] **Card 13 art re-render.** The card's highlight render predates the Brief N1 wear plate and
+    the F1-B drive; re-run the FreeCAD export and Blender render steps of
+    `tools/gen_build_guide_cards.py` once the master assembly carries both.

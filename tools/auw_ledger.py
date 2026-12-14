@@ -105,6 +105,11 @@ I_NACELLE_KGM2 = 2.74e-3
 # 2370 gf at 24 V, 100 % throttle, 57.0 A (QX 2300KV manual sheet, recommended
 # ESC 80 A) [REF-EDF-003, second sheet].  Was 2135 gf (2400KV at 22.2 V).
 THRUST_PER_FAN_GF = 2370.0
+# Tandem factor (owner 2026-12-14): two fans in series per nacelle deliver 0.9 x the sum of their
+# rated static thrusts, ASSUMED (the 50 mm basis's stator factor), until a thrust-stand test of the
+# built stack gives a measured value (WBS NAC-64-TANDEM-FACTOR).  The fan model in the intake CFD
+# cannot give it: no rotor is modelled.
+TANDEM_FACTOR = 0.9
 N_FANS = 4
 PAYLOAD_G = 226.8         # 8.0 oz mission payload, README.md "Payload capacity"
 T_W_FLOOR = 1.2           # WA-R18 hover floor; owner D4 still to confirm one number
@@ -222,8 +227,8 @@ PRINTED = [
     ("PRINT-TILT-WHEEL", "fuselage/cargo/tilt_actuator_wheel.stl", 1, ("dx", -89.2)),
     ("PRINT-TILT-BRAKE-GUIDE", "fuselage/cargo/tilt_brake_guide.stl", 1, "hull"),
     ("PRINT-TILT-BRAKE-GUIDE", "fuselage/cargo/tilt_brake_guide_stbd.stl", 1, "hull"),
-    ("(wing tilt pinion)", "wings/wing_tilt_pinion_port.stl", 1, "hull"),
-    ("(wing tilt pinion)", "wings/wing_tilt_pinion_stbd.stl", 1, "hull"),
+    # (wing tilt pinion) rows removed 2026-12-14: the pinion is MACHINED brass or steel, never
+    # printed, so it is priced from BOM PINION-TILT-14T (mesh volume x 8.5 g/cm3) below.
     # OD-17 option D (owner 2026-11-11): wing-fixed aft fairing + rounded end plate, one per side
     ("PRINT-WING-TIP-FAIRING", "wings/wing_tip_fairing_port.stl", 1, "hull"),
     ("PRINT-WING-TIP-FAIRING", "wings/wing_tip_fairing_stbd.stl", 1, "hull"),
@@ -309,7 +314,6 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "PRINT-CARGO-WINCH-DOG-COUPLER": (1, WINCH_ST),
     "PRINT-CARGO-WINCH-FAIRLEAD": (1, WINCH_ST),
     "PRINT-NODE-SADDLE": (2, NODE_ST["aft"]),           # SCAD only, no STL yet
-    "PRINT-HALL-HUB": (2, "pivot"),                     # no STL in tree: BOM mass
     "FOAM-GASKET-CARGO": (1, DOOR_ST),
     "PIN-3X10": (2, DOOR_ST),
     "CF-BAR-6X3": (1, KEEL_ST),
@@ -349,7 +353,24 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SHAFT-TILT-4MM": (2, SHAFT_ST),
     "BUSH-TILT-4MM": (4, SHAFT_ST),
     "GEAR-TILT-FUS-38T": (4, SHAFT_ST),
-    "SCREW-M3-BUTTON-8": (24, "pivot"),
+    "SCREW-M3-BUTTON-8": (44, "pivot"),   # BOM qty since the SAE fit (2026-12-12); was 24
+    # 2026-12-14 Theme N build-guide review: hardware the guide now names (BOM rows added).
+    "SCREW-M3-CSK-MOTOR": (16, "pivot"),
+    "INSERT-256-BRASS-ESC": (44, "pivot"),
+    "SCREW-172-SHCS-CM07": (2, "pivot"),
+    "NUTPLATE-172-CM07": (2, "pivot"),
+    "TAB-SS-CM07": (2, "pivot"),
+    "SCREW-256-COVER-NSV": (4, "pivot"),
+    "INSERT-256-BRASS-NSV": (4, "pivot"),
+    "SCREW-256-BH-NOZ64": (4, "pivot"),     # NAC-64-NOZ-RET-F1 pod ears
+    "INSERT-256-BRASS-NOZ64": (4, "pivot"),
+    "PRINT-NOZ64-SERVO-COVER": (2, "pivot"),   # not yet in the roll-up: fold in at the next re-bake
+    "PINION-TILT-14T": (2, "pivot"),
+    "PIN-SPRING-15X8": (2, "pivot"),
+    "SCREW-M25-GM-TILT": (4, "tilt"),
+    "SETSCREW-440-TILT": (4, "tilt"),
+    "SLEEVE-TILT-STOP": (2, "pivot"),      # NAC-64-TILT-STOPS
+    "KEEPER-WIRE-NAC64": (2, "pivot"),     # NAC-64-TRUN-AXIAL R-E wire lock
     "MESH-FOD-NOSEEUM": (4, "pivot"),
 }
 
@@ -376,11 +397,20 @@ NACELLE = {
     "OSESC-NAC": "ESCs are in the nacelle roll-up (52.7 g estimate)",
     "SERVO-KST-CM07": "nozzle servo drive is in the nacelle roll-up",
     "HW-NOZ64-LINKAGE": "link, spring and bellcrank are in the nacelle roll-up",
+    "HW-NOZ64-WEARPLATE": "Brief N1 bronze wear plate measured in the nacelle roll-up",
+    "SCREW-080-SHCS-WP": "wear-plate screws in the nacelle roll-up",
+    "DOWEL-062-SS-WP": "wear-plate dowels in the nacelle roll-up",
     "BRG-6804ZZ": "2 x 6804-ZZ per nacelle in the nacelle roll-up",
     "WIRE-16AWG": "phase leads (14 AWG) in the nacelle roll-up",
     "WIRE-28AWG-NAC": "nav 3-core in the nacelle roll-up",
     "HALL-RING-MAG": "ring magnet on the tilt axis in the nacelle roll-up",
     "STUD-M3-BRASS": "4 disconnect-bay studs per nacelle, at the bay, in the nacelle roll-up",
+    "SCREW-440-BRASS-TRUN": "3 x #2-56 brass trunnion screws per nacelle in the nacelle roll-up",
+    "INSERT-440-BRASS-TRUN": "3 x #2-56 collar inserts per nacelle in the nacelle roll-up",
+    "PRINT-NAC64-TRUN-RETAINER": "trunnion retaining ring on the tilt axis in the nacelle roll-up",
+    "PRINT-NOZ64-BELLCRANK": "bellcrank in the nacelle roll-up servo-drive lump",
+    "PIN-2X12-BELLCRANK": "bellcrank pivot dowel in the nacelle roll-up servo-drive lump",
+    "CORD-NOZ64-SPRING": "spring cord in the nacelle roll-up servo-drive lump",
 }
 
 EXCLUDED = {
@@ -396,6 +426,7 @@ EXCLUDED = {
     "CF-ROD-4MM": "50 mm pivot rod, superseded by the trunnion (Rev T4)",
     "SPAR-TILT-CF4": "rotating tilt spar, superseded by the fixed CF spar (Rev T1)",
     "SPAR-TILT-4130": "rotating 4130 spar, retired Rev S1g (MASS_AUDIT SS7)",
+    "PRINT-HALL-HUB": "spar-keyed magnet hub; the ring magnet bonds into the trunnion (SPAR-20-9)",
     "BRG-F688ZZ": "rotating-spar bearing, retired Rev S1g (MASS_AUDIT SS7)",
     "CF-TUBE-12MM": "12 mm spar tube, superseded by SPAR-CF-20X16 (Rev T1)",
     "PRINT-PYLON": "Rev O pylon, superseded by the Rev T1 fixed spar + trunnion; "
@@ -718,7 +749,7 @@ def build() -> dict:
         # owner decides when this one becomes the headline (root WBS, twin tray BOM item).
         "hover_twin_2200": base + twin_pack_items(),
     }
-    thrust = THRUST_PER_FAN_GF * N_FANS
+    thrust = THRUST_PER_FAN_GF * N_FANS * TANDEM_FACTOR
     result: dict[str, Any] = {"unclassified": missing, "thrust_gf": thrust, "configs": {},
                               "cooling_airflow": dict(COOLING_AIRFLOW)}
     ca = result["cooling_airflow"]
@@ -759,7 +790,7 @@ def report(r: dict) -> None:
     print("\nSubtotals (hover config):")
     for k, v in sorted(r["subtotals_hover_g"].items(), key=lambda kv: -kv[1]):
         print(f"  {k:8} {v:8.1f} g  ({v * LBM_PER_G:5.2f} lbm)")
-    print(f"\nThrust requirement: {N_FANS} x {THRUST_PER_FAN_GF:.0f} gf = "
+    print(f"\nThrust: {N_FANS} x {THRUST_PER_FAN_GF:.0f} gf x tandem {TANDEM_FACTOR} (ASSUMED) = "
           f"{r['thrust_gf']:.0f} gf ({r['thrust_gf'] * LBM_PER_G:.2f} lbf) [REF-EDF-003]")
     for name, p in r["configs"].items():
         x, y, z = p["cg"]
