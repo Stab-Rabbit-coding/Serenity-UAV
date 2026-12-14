@@ -591,7 +591,8 @@ CARDS = [
         steps=[
             "Screw the bronze wear plate to the ring; ring over the throat housing (2B-1).",
             "Hang 8 flaps, master/seal alternating: 3 x 18 hinge pin + 2 x 4 follower pin each.",
-            "Spigot + key lugs into the pod bore; 2 x #2-56 x 3/16 button-head through the pod ears.",
+            "Spigot + key lugs into the pod bore; 2 x #2-56 x 3/16 button-head through the "
+            "pod ears.",
             "CM07: aft lug #1-72 into the nut plate, forward lug under the spring tab.",
             "Horn, link, bellcrank, rod ball in the OPEN cup; spring cord; stop tab both ends.",
             "Fail-safe: servo unpowered, push the ring to 75 % and release; the cord returns it "
