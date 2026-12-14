@@ -198,7 +198,7 @@ def write_case(case: Path, name: str, re: float, alpha: float, model: str, iters
     turb = "ReThetat gammaInt " if lm else ""
     w(case, "system/fvSchemes", "dictionary", "fvSchemes", """
 ddtSchemes { default steadyState; }
-gradSchemes { default Gauss linear; grad(U) cellLimited Gauss linear 1; }
+gradSchemes { default cellLimited Gauss linear 1; }
 divSchemes { default none; div(phi,U) bounded Gauss linearUpwind grad(U);
   div(phi,k) bounded Gauss upwind; div(phi,omega) bounded Gauss upwind;
   div(phi,ReThetat) bounded Gauss upwind; div(phi,gammaInt) bounded Gauss upwind;
