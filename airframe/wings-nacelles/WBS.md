@@ -2100,7 +2100,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
 - [x] **SPAR-20-8 (U8)** — CLOSED 2026-12-06 as SUPERSEDED: the F1-B servo nozzle drive (pod-mounted KST CM07 + bellcrank, NAC-64-SERVO-F1B) has no spar crank and no trunnion-datum drive; the S6 2026-11-28 triage marked this stale. Original: Re-datum the nozzle drive onto the fixed trunnion
     (a fixed datum is better than the retired rotating one); delete the spar
     crank; re-verify full iris travel.
-- [ ] **SPAR-20-9 (U9)** — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but
+- [x] **SPAR-20-9 (U9)** — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but
+    **CLOSED 2026-12-14 (Theme N sweep, group A):** BOM swap finished: SPAR-TILT-4130, BRG-F688ZZ, SPAR-TILT-CF4, BRG-MF104ZZ and PRINT-HALL-HUB set to quantity 0 (the first four were already out of the ledger; the hub was still counted, 2 x 3.17 g, and is now excluded: the ring magnet bonds into the trunnion). In: SPAR-CF-20X16, BRG-6804ZZ (2 per trunnion), PRINT-NAC64-TRUNNION. The GT2 belt/pulley set was never adopted (spur drive, SPAR-25-1). Ledger re-written: AUW 14.842 lbm (6,732.0 g), T/W 1.408 (hover_twin_2200); datum drift, BOM mesh sync and ledger check PASS. The CF allowable REFERENCES entry stays with SPAR-20-ALLOW (procurement).
     thicker skins add), BOM swap (CF tube, trunnion bearings, GT2 belt/pulleys
     in; 4130 tube, F688ZZ, MF128ZZ, keyed-hub hardware out), `REFERENCES.md`
     entries for the CF allowable and belt spec, regenerate and re-bake.
@@ -2296,6 +2297,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                 hinge boss intersect by ~1,600-1,800 mm3 (0.10-0.11 in3) at every angle; predates
                 the exit change.  Resolve the modelling interference (relieve the boss or route the
                 tab) before print; check with a flap x housing boolean at open, mid and closed.
+                **2026-12-14 sweep, re-measured on F1** (`nozzle64_iris_clash.py`, fresh renders): flap x
+                throat 1,650-1,780 mm3 at every pose, still open; flap x flap 52 mm3 at closed falling to 0 by
+                mid-stroke (confirm it is the intended shingle lap). Handed to the session holding the iris SCAD.
         - [x] **NAC-64-NOZ-FLAP-T — flaps 0.115 in (2.921 mm), DuraForm PA CF, printed FLAT (owner 2026-12-13).**
             Stiffness-sized to a 0.0067 in (0.17 mm) tip deflection under the refined-CFD load
             (`docs/NOZZLE_64MM_LOAD_STUDY.md` section 8). Flaps and previews re-published; pivot

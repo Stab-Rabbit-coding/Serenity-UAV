@@ -309,7 +309,6 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "PRINT-CARGO-WINCH-DOG-COUPLER": (1, WINCH_ST),
     "PRINT-CARGO-WINCH-FAIRLEAD": (1, WINCH_ST),
     "PRINT-NODE-SADDLE": (2, NODE_ST["aft"]),           # SCAD only, no STL yet
-    "PRINT-HALL-HUB": (2, "pivot"),                     # no STL in tree: BOM mass
     "FOAM-GASKET-CARGO": (1, DOOR_ST),
     "PIN-3X10": (2, DOOR_ST),
     "CF-BAR-6X3": (1, KEEL_ST),
@@ -420,6 +419,7 @@ EXCLUDED = {
     "CF-ROD-4MM": "50 mm pivot rod, superseded by the trunnion (Rev T4)",
     "SPAR-TILT-CF4": "rotating tilt spar, superseded by the fixed CF spar (Rev T1)",
     "SPAR-TILT-4130": "rotating 4130 spar, retired Rev S1g (MASS_AUDIT SS7)",
+    "PRINT-HALL-HUB": "spar-keyed magnet hub; the ring magnet bonds into the trunnion (SPAR-20-9)",
     "BRG-F688ZZ": "rotating-spar bearing, retired Rev S1g (MASS_AUDIT SS7)",
     "CF-TUBE-12MM": "12 mm spar tube, superseded by SPAR-CF-20X16 (Rev T1)",
     "PRINT-PYLON": "Rev O pylon, superseded by the Rev T1 fixed spar + trunnion; "

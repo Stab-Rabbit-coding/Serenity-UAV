@@ -85,14 +85,14 @@
       "Ref": "BRG-MF104ZZ",
       "Description": "MF104ZZ flanged bearing 4×10×4mm",
       "Category": "Bearing",
-      "Qty": "4",
+      "Qty": 0,
       "Unit_Mass_g": "2",
-      "Total_Mass_g": "8",
+      "Total_Mass_g": 0,
       "Supplier": "Amazon / AliExpress",
       "Supplier_PN_or_Search": "MF104ZZ flanged ball bearing 4x10x4mm",
       "Est_Unit_Price_USD": "1.50",
       "Est_Total_Price_USD": "6.00",
-      "Notes": "2 per nacelle pivot housing; press-fit into clevis ear bore OD=16mm; Rev O: confirmed selection over 686ZZ"
+      "Notes": "RETIRED (SPAR-20-9, 2026-12-14): 50 mm pivot bearing, superseded by the 64 mm trunnion's 6804ZZ pair. Already excluded from the ledger. 2 per nacelle pivot housing; press-fit into clevis ear bore OD=16mm; Rev O: confirmed selection over 686ZZ"
     },
     {
       "Ref": "CF-ROD-4MM",
@@ -1086,14 +1086,14 @@
       "Ref": "SPAR-TILT-CF4",
       "Description": "4mm OD solid CF rod — nacelle tilt spar (press-fit in pylon + MF104ZZ bearing in nacelle)",
       "Category": "Hardware",
-      "Qty": "2",
+      "Qty": 0,
       "Unit_Mass_g": "3",
-      "Total_Mass_g": "6",
+      "Total_Mass_g": 0,
       "Supplier": "Amazon / AliExpress",
       "Supplier_PN_or_Search": "4mm solid carbon fiber rod 300mm",
       "Est_Unit_Price_USD": "5.00",
       "Est_Total_Price_USD": "10.00",
-      "Notes": "120mm per nacelle; cut to length; press-fit in pylon bore OD 3.98mm; nacelle MF104ZZ bearing rotates on spar"
+      "Notes": "RETIRED (SPAR-20-9, 2026-12-14): 4 mm CF tilt rod, superseded by the fixed CF spar (Rev T1). Already excluded from the ledger. 120mm per nacelle; cut to length; press-fit in pylon bore OD 3.98mm; nacelle MF104ZZ bearing rotates on spar"
     },
     {
       "Ref": "LED-WS2812C-NAC",
@@ -2191,27 +2191,27 @@
       "Ref": "SPAR-TILT-4130",
       "Description": "8mm OD x 1.5mm wall AISI 4130 steel tube — rotating tilt spar (hollow 5mm ID for nav wires)",
       "Category": "Structural Hardware",
-      "Qty": "2",
+      "Qty": 0,
       "Unit_Mass_g": "48",
-      "Total_Mass_g": "96",
+      "Total_Mass_g": 0,
       "Supplier": "McMaster-Carr / Aircraft Spruce",
       "Supplier_PN_or_Search": "4130 chromoly tube 8mm OD 1.5mm wall",
       "Est_Unit_Price_USD": "9.00",
       "Est_Total_Price_USD": "18.00",
-      "Notes": "Rev R2: unified rotating tilt-spar (wing structural spar AND nacelle tilt axis); servo-driven from cargo bay, keyed to nacelle at CG; also carries the Option B nozzle pushrod crank. ~200mm/side. FOS ~13 bend / ~9 torsion (docs/TILT_SPAR_ANALYSIS.md). Hollow 5mm ID routes nav 3-core to outboard nav light. MATERIAL TRADE (docs §3.5): 4130 baseline REQUIRES corrosion finish (zinc/cadmium plate; journals ground — bare tube rusts at bearing journals); 17-4 PH H1075 is the qualified plating-free alternative (same section/mass/stiffness, higher FOS, higher cost/make-from-bar); 7075-T6 is the mass-critical life-limited fallback. FERROMAGNETIC (4130/17-4) — see Hall-sensor rows + EMI WBS §1.4.6. 4130/17-4/7075 allowables require MMPDS/AMS verification — REFERENCES.md / TODO §0.8."
+      "Notes": "RETIRED (SPAR-20-9, 2026-12-14): rotating 4130 spar replaced by the fixed SPAR-CF-20X16; already excluded from the AUW ledger. Rev R2: unified rotating tilt-spar (wing structural spar AND nacelle tilt axis); servo-driven from cargo bay, keyed to nacelle at CG; also carries the Option B nozzle pushrod crank. ~200mm/side. FOS ~13 bend / ~9 torsion (docs/TILT_SPAR_ANALYSIS.md). Hollow 5mm ID routes nav 3-core to outboard nav light. MATERIAL TRADE (docs §3.5): 4130 baseline REQUIRES corrosion finish (zinc/cadmium plate; journals ground — bare tube rusts at bearing journals); 17-4 PH H1075 is the qualified plating-free alternative (same section/mass/stiffness, higher FOS, higher cost/make-from-bar); 7075-T6 is the mass-critical life-limited fallback. FERROMAGNETIC (4130/17-4) — see Hall-sensor rows + EMI WBS §1.4.6. 4130/17-4/7075 allowables require MMPDS/AMS verification — REFERENCES.md / TODO §0.8."
     },
     {
       "Ref": "BRG-F688ZZ",
       "Description": "F688ZZ flanged/shielded ball bearing 8x16x5mm — tilt-spar ROOT (cargo) bearing",
       "Category": "Bearing",
-      "Qty": "2",
+      "Qty": 0,
       "Unit_Mass_g": "5",
-      "Total_Mass_g": "10",
+      "Total_Mass_g": 0,
       "Supplier": "Amazon / AliExpress",
       "Supplier_PN_or_Search": "F688ZZ 8x16x5 flanged shielded",
       "Est_Unit_Price_USD": "1.80",
       "Est_Total_Price_USD": "3.60",
-      "Notes": "Rev R2d: 1 per side — the ROOT (cargo-bay) bearing only; carries the main structural reaction (~9.4 N; x2 dyn ~19 N). The rotating 8mm spar turns in it. Wingtip bearing downsized to BRG-MF128ZZ (see below). Replaces BRG-MF104ZZ."
+      "Notes": "RETIRED (SPAR-20-9, 2026-12-14): rotating-spar root bearing; the CF spar is clamped (M1). Already excluded from the ledger. Rev R2d: 1 per side — the ROOT (cargo-bay) bearing only; carries the main structural reaction (~9.4 N; x2 dyn ~19 N). The rotating 8mm spar turns in it. Wingtip bearing downsized to BRG-MF128ZZ (see below). Replaces BRG-MF104ZZ."
     },
     {
       "Ref": "BRG-MF128ZZ",
@@ -2295,14 +2295,14 @@
       "Ref": "PRINT-HALL-HUB",
       "Description": "nacelle_hall_ring_hub.stl — non-ferrous ring-magnet carrier hub keyed to tilt spar",
       "Category": "Printed Part",
-      "Qty": "2",
+      "Qty": 0,
       "Unit_Mass_g": "3",
-      "Total_Mass_g": "6",
+      "Total_Mass_g": 0,
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev R2e: 1 per nacelle; OD 24mm (carries the Ø22 ring). CF-PETG is non-ferromagnetic (carbon fibre) — stands the ring magnet ID off the ferromagnetic 4130/17-4 spar and proud of the steel bearing to limit field distortion (docs §3.5 / EMI WBS §1.4.6). Keyed/bonded to the 8mm spar. 0.15mm/40%/4 walls. To be merged into nacelle_pod_50mm_tandem.scad."
+      "Notes": "RETIRED (SPAR-20-9, 2026-12-14): the ring magnet bonds into the trunnion flange seat (HALL-RING-MAG); there is no rotating spar to key a hub to. Rev R2e: 1 per nacelle; OD 24mm (carries the Ø22 ring). CF-PETG is non-ferromagnetic (carbon fibre) — stands the ring magnet ID off the ferromagnetic 4130/17-4 spar and proud of the steel bearing to limit field distortion (docs §3.5 / EMI WBS §1.4.6). Keyed/bonded to the 8mm spar. 0.15mm/40%/4 walls. To be merged into nacelle_pod_50mm_tandem.scad."
     },
     {
       "Ref": "HALL-SCR-M2-BRASS",
