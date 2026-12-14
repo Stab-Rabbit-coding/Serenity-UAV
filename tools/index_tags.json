@@ -11200,6 +11200,13 @@
       ],
       "archived": false
     },
+    "docs/WING_SECTION_XFOIL_2026-12-14.md": {
+      "description": "Wing section polars by XFOIL (2026-12-14)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/adr/0001-single-project-revision-letter.md": {
       "description": "One project-wide revision letter",
       "tags": [
@@ -11869,6 +11876,27 @@
     },
     "docs/figures/trunnion_interface_part2.png": {
       "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/wing_xfoil/root146_182000.txt": {
+      "description": "Text file",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/wing_xfoil/s1223_182000.txt": {
+      "description": "Text file",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/wing_xfoil/tip220_131000.txt": {
+      "description": "Text file",
       "tags": [
         "documentation"
       ],
@@ -18618,6 +18646,13 @@
         "build-tooling"
       ],
       "archived": false
+    },
+    "tools/wing_xfoil/one.sh": {
+      "description": "!/bin/bash",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
     }
   },
   "tags": {
@@ -18796,6 +18831,7 @@
       "docs/WIFI_MODULE_OD20_BRIEF.md",
       "docs/WING_ATTACH_INTERFACE.md",
       "docs/WING_SECTION_POLAR_COMPARISON.md",
+      "docs/WING_SECTION_XFOIL_2026-12-14.md",
       "docs/adr/0001-single-project-revision-letter.md",
       "docs/adr/0002-sae-inch-fasteners.md",
       "docs/attribution_and_licensing.md",
@@ -18889,6 +18925,9 @@
       "docs/figures/trunnion_interface_mass.png",
       "docs/figures/trunnion_interface_part1.png",
       "docs/figures/trunnion_interface_part2.png",
+      "docs/figures/wing_xfoil/root146_182000.txt",
+      "docs/figures/wing_xfoil/s1223_182000.txt",
+      "docs/figures/wing_xfoil/tip220_131000.txt",
       "docs/flight_envelope.md",
       "docs/handoffs/2026-10-20-aircraft-datum-r2-migration.md",
       "docs/handoffs/2026-10-26-split-battery-and-fe-pdb.md",
@@ -23124,7 +23163,8 @@
       "tools/wing_root_deconflict.py",
       "tools/wing_section_figure.py",
       "tools/wing_spar_carrythrough.py",
-      "tools/wing_spar_station_fit.py"
+      "tools/wing_spar_station_fit.py",
+      "tools/wing_xfoil/one.sh"
     ]
   }
 }

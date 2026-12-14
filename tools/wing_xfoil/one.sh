@@ -1,0 +1,11 @@
+#!/bin/bash
+# one.sh NAME RE ALPHA -> prints "alpha CL Cm CD" for one converged XFOIL point, or nothing.
+# Run from a directory holding NAME_s.dat.  Needs xfoil and xvfb-run.  See
+# docs/WING_SECTION_XFOIL_2026-12-14.md.  License: MIT (SPDX-License-Identifier: MIT)
+n=$1
+re=$2
+a=$3
+out=$(printf "LOAD ${n}_s.dat\nPANE\nOPER\nVISC $re\nVPAR\nN 9\n\nITER 300\nALFA $a\n\nQUIT\n" | timeout 120 xvfb-run -a xfoil 2>&1)
+echo "$out" | grep -q "VISCAL:  Convergence failed" && exit 0
+cl=$(echo "$out" | grep -E "^ +a = " | tail -1); cm=$(echo "$out" | grep -E "Cm = " | tail -1)
+[ -n "$cl" ] && echo "$a $(echo $cl | awk '{print $6}') $(echo $cm | awk '{print $6}') $(echo $cm | awk '{print $3}')"
