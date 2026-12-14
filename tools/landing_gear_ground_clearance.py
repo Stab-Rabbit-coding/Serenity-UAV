@@ -93,7 +93,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import landing_gear_r6_sizing as lg      # noqa: E402
-import nacelle_mass_cg as nac            # noqa: E402
+import nacelle_mass_cg as nac            # noqa: E402  (50 mm: spar Z, ground planes)
+import nacelle_mass_cg_64 as n64         # noqa: E402  64 mm roll-up (LG-CLR-TOOL-64)
 
 # ---------------------------------------------------------------------------
 # Invariants this tool's reasoning rests on.  Assert them rather than restate
@@ -131,8 +132,9 @@ FEET_XY = {   # aircraft datum R2; R1 (-30.4/-309.4, -31.8), (-21.6/-318.2, 137.
 #: hull_x = x_local, hull_y = z_local, hull_z = -y_local, so a point on the duct
 #: axis at nacelle-local Z maps to hull (T[0], Z + T[1], T[2]).
 import bake_hull_frame as _bhf  # noqa: E402  single source (2026-10-19)
-T_BAKE = {"port": tuple(_bhf.COMPONENTS["Nacelle_Port"][1][:3]),
-          "stbd": tuple(_bhf.COMPONENTS["Nacelle_Stbd"][1][:3])}
+REPO_ROOT = Path(__file__).resolve().parents[1]
+T_BAKE = {"port": tuple(_bhf.COMPONENTS["Nacelle64_Port"][1][:3]),
+          "stbd": tuple(_bhf.COMPONENTS["Nacelle64_Stbd"][1][:3])}
 
 #: Stance, docs/LANDING_GEAR_ANALYSIS.md section 2.2 -- reported for the
 #: tip-over check, not used in the clearance solve.
@@ -214,6 +216,31 @@ def reserve_mm() -> float:
     return SETTLE_ELASTIC_MM + PIVOT_DRIFT_MM + BUILD_TOL_MM
 
 
+def roll_up_64() -> dict:
+    """64 mm roll-up per side from the published (hull-frame) pods, un-baked to nacelle-local
+    (LG-CLR-TOOL-64, 2026-12-14; method of tools/nacelle_hw_mass_harness.py)."""
+    import tempfile
+    import trimesh
+    from nacelle_hw_mass_harness import unbake
+    out = {}
+    for side, comp in (("port", "Nacelle64_Port"), ("stbd", "Nacelle64_Stbd")):
+        raw = trimesh.load_mesh(REPO_ROOT / f"airframe/stls/nacelles/nacelle_{side}_64mm.stl",
+                                force="mesh")
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "pod_local.stl"
+            unbake(raw, comp).export(p)
+            out[side] = n64.roll_up(p)
+    return out
+
+
+def nozzle_tips_64(roll: dict) -> dict:
+    """Hull-frame nozzle tips, nacelles VERTICAL, from the 64 mm roll-up: the tip keeps the
+    pivot's hull x and y (the bake puts the pivot at hull Y = T[1] + pivot) and drops to the
+    roll-up's tip_hull_z (spar Z less the pivot-to-tip arm)."""
+    return {side: (T_BAKE[side][0], r["cg_z"] + T_BAKE[side][1], r["tip_hull_z"])
+            for side, r in roll.items()}
+
+
 def nozzle_tips(pivot_z: float, flap_len: float) -> dict:
     """Hull-frame (x, y, z) of each nozzle tip with the nacelles VERTICAL.
 
@@ -278,28 +305,22 @@ def solve_min_clearance(tips: dict, theta_deg: float, target_mm: float,
 
 def report(flap_len: float, theta_deg: float) -> int:
     """Print the budget and return a process exit status."""
-    roll = nac.roll_up(flap_len)
-    if roll["problems"]:
-        print("Nacelle mass roll-up is INCOMPLETE -- clearance cannot be "
-              "trusted:", file=sys.stderr)
-        for p in roll["problems"]:
-            print(f"  ! {p}", file=sys.stderr)
-        return 2
-    pivot = roll["cg_z_mm"]
-    tips = nozzle_tips(pivot, flap_len)
-    depth = -tips["port"][2]
+    roll = roll_up_64()
+    pivot = roll["port"]["cg_z"]
+    arm = roll["port"]["arm"]
+    tips = nozzle_tips_64(roll)
+    depth = -min(t[2] for t in tips.values())
     res = reserve_mm()
 
     print("=" * 78)
     print("Serenity UAV -- minimum safe landing-gear leg length "
           "(hover nozzle clearance)")
     print("=" * 78)
-    print(f"Nacelles VERTICAL (90 deg, worst tilt).  Flap length {flap_len:.0f} mm, "
-          f"PIVOT_Z {pivot:.2f} mm")
-    print(f"Pivot-to-tip arm {nac.tip_reach(flap_len) - pivot:.1f} mm; spar at "
-          f"hull Z {nac.WING_SPAR_HULL_Z:+.2f}")
-    print(f"Nozzle tip hull Z {tips['port'][2]:+.2f} -> hangs {depth:.2f} mm "
-          f"below the belly datum")
+    print(f"Nacelles VERTICAL (90 deg, worst tilt).  64 mm nacelle (built F1 nozzle), "
+          f"PIVOT_Z {pivot:.2f} mm (measured CG, port)")
+    print(f"Pivot-to-tip arm {arm:.1f} mm; spar at hull Z {nac.WING_SPAR_HULL_Z:+.2f}")
+    where = "below" if depth > 0 else "above"
+    print(f"Nozzle tip hull Z {-depth:+.2f} -> {abs(depth):.2f} mm {where} the belly datum")
     print(f"Nozzle ground projections: port ({tips['port'][0]:.1f}, "
           f"{tips['port'][1]:.1f}), stbd ({tips['stbd'][0]:.1f}, "
           f"{tips['stbd'][1]:.1f})")
@@ -376,9 +397,8 @@ def report(flap_len: float, theta_deg: float) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--flap", type=float, default=nac.BUILT_FLAP_LEN,
-                    help="nozzle flap length mm (built: "
-                         f"{nac.BUILT_FLAP_LEN:.0f}; plan 005 R1 proposes 30)")
+    ap.add_argument("--flap", type=float, default=None,
+                    help="ignored since LG-CLR-TOOL-64: the 64 mm roll-up uses the built nozzle")
     ap.add_argument("--attitude", type=float, default=ATTITUDE_DEG,
                     help="touchdown attitude / uneven-ground case, degrees "
                          f"(default {ATTITUDE_DEG:.0f})")

@@ -1490,6 +1490,9 @@ takes the rotating spar out of the airflow path. Geometry and analysis by Claude
     Ø55.4 sleeve bore, against a 13.28 mm bundle. Unblocks when the pod is hollowed.
 
 - [ ] **[OPEN — FLIGHT SAFETY, LG-HOVER-01] Hover ground clearance is still
+    **2026-12-14 (LG-CLR-TOOL-64 ported):** the reserve budget now computes on the 64 mm built
+    nozzle: the 3.0 in gear passes by +0.08 in (+2.02 mm) at 5 deg, -0.16 in (-4.05 mm) at 8 deg. Thin;
+    the owner's re-confirmation of the margin and attitude case still stands.
     negative on the active gear, but by 2.55 mm rather than 10.5.**
     **2026-11-21 recompute (S3, x1.06 pod re-baked, PIVOT_Z 118.9):** static hover nozzle
     tip at hull Z +0.46 in (+11.6 mm) on the 3.0 in gear, -1.19 in (-30.3 mm) on the 1.5 in
@@ -1497,7 +1500,8 @@ takes the rotating spar out of the airflow path. Geometry and analysis by Claude
     settle, drift, build tolerance) is NOT recomputed: `tools/landing_gear_ground_clearance.py`
     still reads the 50 mm roll-up and the removed `Nacelle_Port` bake entry and crashes
     (LG-CLR-TOOL-64).  Owner re-confirmation of the margin still stands.
-    - [ ] **LG-CLR-TOOL-64 — port `tools/landing_gear_ground_clearance.py` to the 64 mm
+    - [x] **LG-CLR-TOOL-64 — port `tools/landing_gear_ground_clearance.py` to the 64 mm
+        **CLOSED 2026-12-14 (Theme N sweep, group A):** the tool now reads the 64 mm roll-up from the published pods un-baked to nacelle-local (`nacelle_hw_mass_harness.unbake`) and the `Nacelle64_*` bake keys. Result on the built F1 nozzle (PIVOT_Z 107.24 mm measured, arm 113.8 mm): static tip at hull Z +33.0 mm; the active 3.0 in gear MEETS the minimum, surplus +0.08 in (+2.02 mm) over the 21.0 mm reserve at a 5 deg touchdown attitude; minimum safe belly clearance 3.07 in (77.9 mm). It goes negative above about 6 deg of attitude.
         roll-up** (`nacelle_mass_cg_64.py` pivot and nozzle reach; `Nacelle64_*` bake keys).
         Broken since the 50 mm bake entries were removed (Rev U). Rev S4b's
     forward-biased hollowing moved `PIVOT_Z` to 113.8 and recovered 7.9 mm of the
@@ -2266,7 +2270,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                 phase), re-run its clearance and transmission checks, the shroud crest
                 (`dorsal_shroud_resize_64.py --eval-only`), the OpenSCAD pod clearance, and pin
                 bearing at the 19.5 N link force; firmware dwell limit at mid-stroke (short-time).
-            - [ ] **NAC-64-SERVO-VW — replace the generator's worst-cosine force chain.**
+            - [x] **NAC-64-SERVO-VW — replace the generator's worst-cosine force chain.**
+                **CLOSED 2026-12-14 (Theme N sweep, group A):** `nozzle_servo_linkage_64.py` now takes the ear force by virtual work along the stroke (MA 87-124 N/N.m, matching `nozzle64_linkage_ma.py` 87-125) and holds on the CM07 continuous 0.45 kgf.cm instead of 50 % of stall: stall 15.3 N, continuous hold 3.8 N at the ear (L1/F0 drive). Generated params unchanged. The built F1-B drive already used this method (`nozzle64_f1_drive.py`).
                 `tools/nozzle_servo_linkage_64.py` multiplies each joint's worst cosine taken at
                 different stroke points (50.4 N/N.m at the ear; real 87-125) and assumes 50 % of
                 stall for holding.  Use the virtual-work measure of `nozzle64_linkage_ma.py` and
