@@ -94,3 +94,51 @@ issue #23).
 
 2127, 2162, 2206, 2223, 2615, 2699, 2736, 2738, 2762, 2781, 2847, 3188, 3467 and 3804 are parent
 items whose status follows their children above; 1484 follows 1492 plus the owner's margin.
+
+## Status after working groups B and A (2026-12-14)
+
+**Group B:** all closed by reference, except NAC-MOULD-01, narrowed to its part (b), the housing
+ovalising.
+
+**Group A, closed:**
+- Makefile pylon rule
+- `serenity_assembly.py` stale parts
+- WBS-BURNDOWN-01
+- SERVO-01.d
+- NAC-64-SERVO-VW
+- LG-CLR-TOOL-64
+- `ring_width_fit`
+- OD17-TOOLS-01
+- SPAR-20-9
+- NAC-64-EDF-2300KV
+- pod window allowance
+- EDF-DATA-01
+
+**Group A, worked and still open, with the reason:**
+
+| Line | Item | Done | Still open because |
+| --- | --- | --- | --- |
+| 2922 | NAC-64-SERVO-RAIL | table rows; all-stall 6.24 A; fuse 1 A (ESTIMATE) | fuse part choice; servo stall timeout on the bench |
+| 2926 | NAC-64-SERVO-PAIR | bore census: fits the 5.7 mm centre void | wire choice and pod-side exit drawing |
+| 2884 | voxel wall analysis | `tools/nacelle64_voxel_walls.py`; real thin walls found | pod fix (pod SCAD held by the child session), then service-bureau DFM |
+| 3011 | NAC-64-ESC-COVER-RENDER | isolated to the shared offset skin grid | grid fix together with the pod |
+| 2277 | NAC-64-NOZ-TABBOSS | re-measured 1,650-1,780 mm3 on F1 | iris SCAD fix (held by the child session) |
+| 3587 | SPAR-20-AERO | XFOIL root and tip polars | 3-D build-up; tip needs tunnel or flight data |
+| 2977 | CENSUS-01 | tool reviewed | needs FreeCAD (not in this container's package sources) |
+
+**Group A, handed to the child session, which holds the iris and pod files:**
+- 2522 spring tab (sizing numbers sent);
+- 2210 PETAL-FUSE;
+- 2553 walls against the SLS study;
+- 3171 ASM-04 remainder.
+
+**Moved to an owner decision:**
+- 3824, in-spar twist length and wing-side exit: the exit route is not drawn and needs choosing.
+
+**New finding:** NAC-64-TANDEM-FACTOR (group C, a thrust-stand test). The ledger counts the second
+fan of each tandem at full rated thrust.
+
+**Group A analysis that needs only compute, status:**
+- 3463 NAC-64-LIP-02: hover cases re-run at 23.24 N. The cruise spillage case needs a new
+  external-flow domain; not built.
+- 903 seal step, 1776 bay velocity and 3486 canon check: not started.

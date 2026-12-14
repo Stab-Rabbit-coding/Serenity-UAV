@@ -23,8 +23,8 @@ MODEL — and its limits, stated so they are not forgotten
     velocity 80 mm downstream of the intake face, at the hover bore velocity
     from momentum theory for the QX 2300 KV 24 V table thrust (REF-EDF-003;
     the 2400 KV row was superseded 2026-11-02):
-    T = 20.9 N per fan, A = pi (0.032 m)^2, V = sqrt(T / (rho A)) = 72.8 m/s
-    (142 kt).  Swirl, blade blockage and tip leakage are absent; the result
+    T = 23.24 N per fan, A = pi (0.032 m)^2, V = sqrt(T / (rho A)) = 76.8 m/s
+    (149 kt).  (Was 20.9 N / 72.8 m/s on the 2400 KV row; re-run 2026-12-14.)  Swirl, blade blockage and tip leakage are absent; the result
     is the INLET flow the rotor would ingest, not installed thrust.
   * The lip is the SHARP edge the pod SCAD actually produces: the cosine bell
     cut (r = 35.84 mm at Z 0) is larger than the fairing's planar lip

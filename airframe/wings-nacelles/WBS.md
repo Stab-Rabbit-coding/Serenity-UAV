@@ -3093,6 +3093,10 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         guide ~90 mm (T5_STBD_DX copy misplaced — explains Tilt_Wheel_Stbd vs
         Wing_Stbd 2788 mm3 with no port twin). Census must export a symmetric
         tilt pose (assembly default is stbd 90 / port 0).
+        **2026-12-14 sweep:** not runnable in the cloud container: `export_assembly_meshes.py` needs FreeCAD
+        (`freecadcmd`), which this container's package sources do not carry. Run it where FreeCAD is
+        installed (the owner's workstation), then triage here. The joint register now lives in
+        `current-specification/joint_register.json` (`docs/AIRFRAME_JOINT_REGISTER.md` no longer exists).
     - [x] **NAC-64-GEOM-02 — ESC cooling ports — CLOSED 2026-11-21 (S4, Claude Opus 5.5).**
         Moved, not matched: a sleeve port would open the duct at the rotor-2 tips.  The four
         stretched axial ports (Z 94.8-106.8 + 5.5 mm apex) put the aft two on the stage-2
