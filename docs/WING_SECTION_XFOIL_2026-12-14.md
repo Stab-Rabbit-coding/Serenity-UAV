@@ -23,15 +23,15 @@ after one point under a virtual display): `tools/wing_xfoil/one.sh NAME RE ALPHA
 angles are dropped. Raw polars: `docs/figures/wing_xfoil/*.txt` (alpha, CL, CD, Cm).
 
 **Check against the true S1223.** CLmax 2.29 at 13.0 deg, Re 182,000: in line with the published
-low-Re wind-tunnel data for this section (about 2.2-2.3 at Re 200,000; source to be catalogued).
+low-Re wind-tunnel data for this section (about 2.2-2.3 at Re 200,000: UNVERIFIED, no REF entry yet).
 
 ## Results
 
 | Section | Re | CLmax | (L/D)max | CL at 0 deg | CD at 0 deg | Cm at 0 deg | Converged |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S1223 (reference) | 182,000 | 2.29 at 13.0 deg | 70.8 at CL 1.64 | 1.18 | 0.0186 | -0.271 | 49 / 49 |
-| Root, t_scale 1.46 (17.6 % t/c) | 182,000 | 2.13 at 11.5 deg | 54.4 at CL 1.55 | 1.13 | 0.0243 | -0.249 | 42 / 49 |
-| Tip, t_scale 2.20 (about 26 % t/c) | 131,000 | 1.15 (unreliable) | 10.6 at CL 0.79 | 0.58 | 0.0729 | -0.095 | 34 / 49 |
+| Root, t_scale 1.46 (17.7 % t/c) | 182,000 | 2.13 at 11.5 deg | 54.4 at CL 1.55 | 1.13 | 0.0243 | -0.249 | 42 / 49 |
+| Tip, t_scale 2.20 (26.7 % t/c) | 131,000 | 1.15 (unreliable) | 10.6 at CL 0.79 | 0.58 | 0.0729 | -0.095 | 34 / 49 |
 
 **Root.** About 7 % less CLmax and 23 % less peak L/D than the S1223; attached-flow behaviour, so
 these are usable first estimates.

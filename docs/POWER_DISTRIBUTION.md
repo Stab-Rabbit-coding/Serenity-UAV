@@ -206,7 +206,8 @@ At 6 V / 22.2 V: 8.8 A × 6 V / 22.2 V ≈ **2.4 A from VBAT** at all-servo stal
 over the BEC's 5 A continuous rating and inside its 7 A / ≤ 100 ms burst by 0.76 A. (The 4.2 A in
 §3.3a and Brief D predates the third cargo SG90 of 2026-09-21; Brief D's 5.53 A is low by 0.7 A.) Every servo stalled at once for longer than 100 ms is
 therefore outside the BEC rating; the servo firmware's stall timeout must end a stall inside the
-burst window (OpenServoCore setting, to be set and bench-checked). `F_NOZ` sizing (ESTIMATE):
+burst window (OpenServoCore setting on the seven SG90s, to be set and bench-checked); after it the
+stock CM07 pair stalls at 1.34 A, inside the 5 A continuous rating. `F_NOZ` sizing (ESTIMATE):
 continuous at or above 1.25 × 0.67 A = 0.84 A, so a 1 A slow-blow fuse per branch, on wire rated
 above it; the fuse part is not chosen yet (no BOM row).
 
@@ -218,8 +219,8 @@ above it; the fuse part is not chosen yet (no BOM row).
 | F_TILT_S | starboard, identical | 0.9 A | 0.5 A | 3 A mini blade |
 
 The 6 V servo bus (§3.3) loses the 2 × 2.3 A DS3225 stall contribution: its
-all-stall total falls from 8.8 A to **4.2 A**, back inside the 5 A continuous /
-7 A burst BEC rating. The tilt controllers take VBAT directly (22.2 V nominal,
+all-stall total falls from 8.8 A to 4.9 A (6.24 A with the two CM07 nozzle
+servos, §3.3 2026-12-14 note: over 5 A continuous, inside the 7 A / ≤ 100 ms burst). The tilt controllers take VBAT directly (22.2 V nominal,
 25.2 V at full charge) into a TPS54560B buck (4.5–60 V input) that makes the
 6.5 V motor/solenoid rail; the buck's current limit and soft-start, not the
 branch fuse, bound the rail (REF-ESC-001; `docs/TILT_ACTUATOR_SELECTION.md` §4).

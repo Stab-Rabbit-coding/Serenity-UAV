@@ -3025,7 +3025,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   counts above are from the corrected run.  The H1 housing generator moved to
                   the same render frame (left shell, port-frame bay azimuths); geometry
                   unchanged, mirrored.
-        - [ ] **NAC-64-SERVO-RAIL — 6 V rail all-stall 5.53 A with two CM07s (2026-11-21).**
+        - [ ] **NAC-64-SERVO-RAIL — 6 V rail all-stall 6.24 A with two CM07s (2026-11-21; corrected 2026-12-14).**
             `docs/POWER_DISTRIBUTION.md` section 3.3 total 4.2 A + 2 x 0.67 A exceeds the BEC's 5 A
             continuous (inside the 7 A / 100 ms burst).  Size the F_NOZ fuses and confirm the burst
             window; add the nozzle servos to the section 3.3 table.

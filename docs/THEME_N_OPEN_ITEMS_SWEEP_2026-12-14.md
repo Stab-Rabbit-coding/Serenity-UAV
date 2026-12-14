@@ -123,7 +123,7 @@ ovalising.
 | 2884 | voxel wall analysis | `tools/nacelle64_voxel_walls.py`; real thin walls found | pod fix (pod SCAD held by the child session), then service-bureau DFM |
 | 3011 | NAC-64-ESC-COVER-RENDER | isolated to the shared offset skin grid | grid fix together with the pod |
 | 2277 | NAC-64-NOZ-TABBOSS | re-measured 1,650-1,780 mm3 on F1 | iris SCAD fix (held by the child session) |
-| 3587 | SPAR-20-AERO | XFOIL root and tip polars | 3-D build-up; tip needs tunnel or flight data |
+| 3587 | SPAR-20-AERO | XFOIL root and tip polars (interim step for O-3; Brief O named OpenFOAM) | owner: does XFOIL meet O-3, or is a 2-D RANS run owed (the tip is separated, past XFOIL's reach); then the 3-D build-up |
 | 2977 | CENSUS-01 | tool reviewed | needs FreeCAD (not in this container's package sources) |
 
 **Group A, handed to the child session, which holds the iris and pod files:**
@@ -135,8 +135,10 @@ ovalising.
 **Moved to an owner decision:**
 - 3824, in-spar twist length and wing-side exit: the exit route is not drawn and needs choosing.
 
-**New finding:** NAC-64-TANDEM-FACTOR (group C, a thrust-stand test). The ledger counts the second
-fan of each tandem at full rated thrust.
+**New finding:** NAC-64-TANDEM-FACTOR (group C, a thrust-stand test). The ledger counted the second
+fan of each tandem at full rated thrust. Owner direction 2026-12-14: the 0.9 factor is applied in
+`tools/auw_ledger.py` (8,532 gf; hover_twin_2200 T/W 1.27); the thrust-stand or rotor-model test
+remains open to replace the assumed 0.9.
 
 **Group A analysis that needs only compute, status:**
 - 3463 NAC-64-LIP-02: hover cases re-run at 23.24 N. The cruise spillage case needs a new

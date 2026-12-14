@@ -1770,7 +1770,7 @@ other, and that the disagreement was already settled in another document.
 | **SPAR-02** (bulkhead servo mounts) | "DS3225 stands"; bolt pattern open (DS3218MG + LibreServo_v4, Rev S1d) | BOM `SERVO-TILT` quantity **0**; `GM-TILT-20D` quantity 2 | **Stale.** The servo it sizes a pad for is not on the aircraft. |
 | **SPAR-25-6** (actuator re-select) | "Continuous-rotation gearmotor or stepper closed on the AK7455" | Decision D5, `docs/TILT_ACTUATOR_SELECTION.md`, owner 2026-09-15, re-cut 2026-09-16 (Option 4): Pololu 20D 25:1 gearmotor, six-start m1 worm, 40T wheel, 14T/50T tip stage, 23.8:1 overall, spring-applied pin brake; AK7455 feedback | **The re-select is done.** The WBS line was never closed against D5. The trunnion is now in `serenity_assembly.py` (line ~801, `Nacelle_*_Trunnion`). |
 | **SPAR-20-ALLOW** | No verified CF tube flexural allowable; FOS 9.1 uses a 300 MPa cross-ply stand-in | `SPAR-CF-20X16`, 0.787 × 0.642 in (20 × 16.3 mm) roll-wrapped CF tube, no named maker | **Open; needs data.** No REFERENCES.md entry exists for this tube. |
-| **SPAR-20-AERO** | Section is no longer S1223 (t/c 17.6 % root, 25.5 % tip) | Re-lofted wing; `tools/wing_airfoil_integrity.py` PASS (sections valid and closed) | **Open; needs data.** Geometry is valid; lift and drag of the thickened section are not known. |
+| **SPAR-20-AERO** | Section is no longer S1223 (t/c 17.7 % root, 26.7 % tip, `wing_airfoil_integrity.py`) | Re-lofted wing; `tools/wing_airfoil_integrity.py` PASS (sections valid and closed) | **Open; needs data.** Geometry is valid; lift and drag of the thickened section are not known. |
 
 The D5 actuator still drives the same spar kinematics (SPAR-25-1, frozen 2026-08-29). The 17×
 oversize note against the DS3225 no longer applies: the 20D's torque limit at the nacelle is
@@ -1863,7 +1863,7 @@ figure is UNVERIFIED.
 | 1.0 in·lbf (0.113 N·m) | 83 lbf (371 N) | 24,600 psi (170 MPa) |
 
 Allowable used: 84 MPa tensile (DuraForm PA CF datasheet, XY) / 1.5 FoS / 1.15 fitting factor =
-7,060 psi (48.7 MPa). The compressive bearing value is **requires_verification**; the tensile value
+7,060 psi (48.7 MPa), ASSUMED (tensile stand-in); the P1 torque is provisional until the 48 h coupon check passes. The compressive bearing value is **requires_verification**; the tensile value
 is a stand-in. That limits torque to **about 0.29 in·lbf (0.032 N·m)**. Punch-through of the 4.81 mm
 floor is not a concern: 83 lbf over 0.057 in² (36.9 mm²) is about 1,450 psi (10 MPa) in shear.
 
