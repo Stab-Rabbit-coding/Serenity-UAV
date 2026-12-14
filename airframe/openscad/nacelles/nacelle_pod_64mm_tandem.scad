@@ -625,8 +625,8 @@ SLEEVE_BOSS_R   = 28.0 * 1.21;  // [mm] boss centre radius
 SLEEVE_BOSS_OD  = INS_440_D + 2 * 1.75;  // [mm] #4-40 insert + the same 1.75 mm wall as before (7.54)
 SLEEVE_BOSS_L   =   6.0;  // [mm] boss protrusion into pocket (= insert depth)
 
-SWIRL_DIR       =  +1;    // [+1 / -1] default port nacelle CW from intake
-                            //           override: -D SWIRL_DIR=-1
+SWIRL_DIR       =  +1;    // [+1 / -1] +1 = STARBOARD nacelle, CW from intake (the default render);
+                            //           port renders with -D SWIRL_DIR=-1 = CCW from intake (header, Makefile)
 
 // ── CG-derived tilt pivot (1.25× scale) ──────────────────────────────────────
 // Pivot at nacelle CG eliminates gravity-induced servo torque.

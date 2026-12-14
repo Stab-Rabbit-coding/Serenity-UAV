@@ -82,7 +82,7 @@
 - [ ] Mount idler gear on its bracket to the nozzle outer housing
 - [ ] Full sweep test (Rev R1, 2026-06-22): rotate nacelle -5°→135°
 - [ ] Confirm petal closed position matches nacelle hull profile at 0°.
-- [ ] Port nacelle EDF rotation: CW from intake; stbd: CCW from intake
+- [ ] Port nacelle EDF rotation: CCW from intake; stbd: CW from intake
 - [ ] Stator fins visible and clear in Z=53–73mm gap on each nacelle
 - [ ] Nozzle iris opens/closes smoothly through full nacelle sweep
 - [ ] Petal closed: hull-match at 0°; petal open: all 8 even at 90°

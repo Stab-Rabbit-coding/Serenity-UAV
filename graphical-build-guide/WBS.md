@@ -218,7 +218,7 @@
 
 **2A — EDF installation (port first, then starboard):**
 
-- [ ] Test EDF rotation direction on bench before installation: port = CW from intake; stbd = CCW from intake. Swap any two motor phase wires to reverse.
+- [ ] Test EDF rotation direction on bench before installation: port = CCW from intake; stbd = CW from intake (owner 2026-12-14: as the stators are printed). Swap any two motor phase wires to reverse.
 
 - [ ] Install EDF2 (aft/downstream) from nozzle end; seat at Z=5mm shoulder; epoxy 3 dabs at Z=50mm stator shoulder; route leads through hub bore.
 
@@ -269,7 +269,7 @@
 
 **Phase 2 checks:**
 
-- [ ] Port nacelle EDF rotation: CW from intake; stbd: CCW from intake
+- [ ] Port nacelle EDF rotation: CCW from intake; stbd: CW from intake
 
 - [ ] Stator fins visible and clear in Z=53–73mm gap on each nacelle
 
