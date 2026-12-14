@@ -9,6 +9,9 @@ Mesh: hybrid 2-D, structured boundary layer (first cell FIRST_H, so y+ about 1 a
 the airfoil, triangles out to a circular far field at FAR_R chords, extruded one cell in z
 (front/back 'empty').  `level` scales every surface size by 1/level (GCI: levels 0.7, 1.0, 1.4).
 
+No function objects: this v1912 build aborts in every one ("sha1" IOstream error), so forces.py
+integrates the wall loads from the written fields instead.
+
 Models: 'LM' = kOmegaSSTLM (Langtry-Menter gamma-ReTheta transition, the transition-aware option
 this build provides), 'SST' = fully turbulent kOmegaSST for comparison.  Inflow turbulence
 TU_PCT and eddy-viscosity ratio NUT_RATIO are ASSUMED (wind-tunnel-like low turbulence); the LM
@@ -193,20 +196,10 @@ solvers {{ p {{ solver GAMG; smoother GaussSeidel; tolerance 1e-8; relTol 0.05; 
 SIMPLE {{ nNonOrthogonalCorrectors 1; consistent yes;
   residualControl {{ p 1e-6; U 1e-7; "(k|omega|{turb.strip().replace(' ', '|') or 'k'})" 1e-6; }} }}
 relaxationFactors {{ equations {{ U 0.7; ".*" 0.6; }} fields {{ p 0.5; }} }}""")
-    lift = f"({-math.sin(a)} {math.cos(a)} 0)"
-    drag = f"({math.cos(a)} {math.sin(a)} 0)"
     w(case, "system/controlDict", "dictionary", "controlDict", f"""
 application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime {iters};
 deltaT 1; writeControl timeStep; writeInterval {iters}; purgeWrite 1; writeFormat ascii;
-writePrecision 8; timeFormat general; runTimeModifiable true;
-functions {{
-  coeffs {{ type forceCoeffs; libs ("libforces.so"); patches (airfoil); rho rhoInf; rhoInf 1;
-    liftDir {lift}; dragDir {drag}; pitchAxis (0 0 1); CofR ({0.25 * c} 0 0);
-    magUInf {U}; lRef {c}; Aref {c * 0.01 * c}; writeControl timeStep; writeInterval 1; }}
-  wss {{ type wallShearStress; libs ("libfieldFunctionObjects.so"); patches (airfoil);
-    writeControl writeTime; }}
-  yp {{ type yPlus; libs ("libfieldFunctionObjects.so"); writeControl writeTime; }}
-}}""")
+writePrecision 8; timeFormat general; runTimeModifiable true;""")
     return dict(U=U, k=k, omega=om, ReThetat=rt)
 
 
