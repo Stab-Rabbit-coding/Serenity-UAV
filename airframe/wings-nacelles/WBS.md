@@ -3720,6 +3720,10 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     including the 7.6 N lift figure at `wings_s1223_revo.scad` L35 — becomes
     **requires-verification** until CFD or bench data exists. Do not present the
     re-lofted wing as an S1223 performance match.
+    **2026-12-14 (Brief O, O-3): 2-D XFOIL polars** (`docs/WING_SECTION_XFOIL_2026-12-14.md`): root
+    section CLmax 2.13, (L/D)max 54 at Re 182,000 (S1223 reference 2.29 / 71); tip section (t_scale 2.20)
+    separated over most of its range at Re 131,000, (L/D)max about 11: a warning, not a number. Still
+    open: 3-D build-up, and tip data from tunnel or flight; tip-thickness option for the owner.
 - [x] **SPAR-20-TSCALE** — CLOSED 2026-11-28 (S6): `tools/wing_airfoil_integrity.py` PASS at the built scales
     (root t_scale 1.460, max t/c 17.72 %; tip 2.200, 26.70 %; both closed, valid sections).  Original:
     `s1223_section()` carries a note that `t_scale` was
