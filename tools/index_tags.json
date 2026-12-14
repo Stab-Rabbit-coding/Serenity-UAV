@@ -15259,6 +15259,13 @@
       ],
       "archived": false
     },
+    "docs/solutions/workflow-issues/keep-prs-small-one-pr-per-work-item.md": {
+      "description": "Keep PRs small: one PR per work item or owner decision",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/solutions/workflow-issues/read-the-decision-record-before-verifying-first-pass-geometry.md": {
       "description": "A source file's \"first-pass / VERIFY\" comment may be stale \u2014 read the decision record first",
       "tags": [
@@ -19401,6 +19408,7 @@
       "docs/solutions/workflow-issues/derived-target-assumes-unbuilt-work.md",
       "docs/solutions/workflow-issues/design-reserve-hardened-into-requirement.md",
       "docs/solutions/workflow-issues/generate-open-item-views-never-hand-patch-them.md",
+      "docs/solutions/workflow-issues/keep-prs-small-one-pr-per-work-item.md",
       "docs/solutions/workflow-issues/read-the-decision-record-before-verifying-first-pass-geometry.md",
       "docs/solutions/workflow-issues/superseded-design-count-survives-in-dated-plan-bodies.md",
       "docs/structural_analysis.md",
