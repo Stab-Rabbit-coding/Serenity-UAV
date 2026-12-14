@@ -16,9 +16,9 @@ longer an S1223 (WBS SPAR-20-AERO).
 
 **Method.** XFOIL 6.99 (Debian package), viscous, free transition, Ncrit 9, incompressible. Sections
 from `tools/wing_airfoil_integrity.py` `scaled_pts()` (the SCAD's thickness-about-camber scaling),
-resampled by spline to 241 cosine-spaced points, then `PANE`. Reynolds number at 40 kt (ISA sea
-level), from the repo's chord and speed basis (`wings_s1223_revo.scad` header): root chord 129 mm,
-Re 182,000; tip chord 93 mm, Re 131,000. One XFOIL process per angle (this build's batch mode stops
+resampled by spline to 241 cosine-spaced points, then `PANE`. Reynolds number at 40 kt (20.6 m/s) (ISA sea
+level), from the repo's chord and speed basis (`wings_s1223_revo.scad` header): root chord 5.08 in (129 mm),
+Re 182,000; tip chord 3.66 in (93 mm), Re 131,000. One XFOIL process per angle (this build's batch mode stops
 after one point under a virtual display): `tools/wing_xfoil/one.sh NAME RE ALPHA`. Non-converged
 angles are dropped. Raw polars: `docs/figures/wing_xfoil/*.txt` (alpha, CL, CD, Cm).
 
@@ -36,7 +36,7 @@ low-Re wind-tunnel data for this section (about 2.2-2.3 at Re 200,000; source to
 **Root.** About 7 % less CLmax and 23 % less peak L/D than the S1223; attached-flow behaviour, so
 these are usable first estimates.
 
-**Tip.** The polar has a negative lift slope over -2 to 4 deg and 15 of 49 angles did not converge:
+**Tip.** The polar has a negative lift slope over -2 to 2 deg and 15 of 49 angles did not converge:
 the section is separated over much of its range. Read this as a warning, not as numbers: the
 thickened tip carries little lift at high drag. It matters for the wing's total lift (the 7.6 N figure
 in the SCAD is still unverified), for tip stall and roll damping, and for cruise drag.
