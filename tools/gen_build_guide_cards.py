@@ -509,14 +509,15 @@ CARDS = [
             ("2", "ISO 8752 1.5 x 8 mm spring pin", "PIN-SPRING-15X8"),
             ("2", "brass hard-stop sleeve, 3/16 in OD", "SLEEVE-TILT-STOP"),
             ("2", "wing_tip_fairing_{port,stbd}.stl", "PRINT-WING-TIP-FAIRING"),
+            ("2", "brass keeper wire 1/16 in x 4 in, pre-bent", "KEEPER-WIRE-NAC64"),
         ],
         steps=[
             "Fit the encoder PCB in the wing-tip pad with 2 BRASS M2 screws BEFORE the nacelle.",
             "Run the 4 mm shaft to the tip; bushing seats are OPEN (NAC-64-TILT-BUSH).",
             "Brass stop sleeve on the shaft, then the 14T pinion; cross-drill and pin it.",
-            "Slide the nacelle and trunnion onto the stub, meshing pinion and 50T ring.",
-            "Axial retention is OPEN: do not fly or tilt under power yet.",
-            "Bond the fairing; by hand the sleeve hits both slot-end stops (-6, +141 deg).",
+            "Bond the tip fairing FIRST; then slide the nacelle onto the stub, meshing the gears.",
+            "Push the keeper wire round the collar groove between the fairing ribs; bend ends.",
+            "By hand the sleeve hits both slot-end stops (-6, +141 deg); no end play.",
         ],
         warn=[
             (
@@ -543,11 +544,12 @@ CARDS = [
             ("4", "QX 64 mm 12-blade rotor", "ROTOR-QX64-12B"),
             ("16", "M3 countersunk, motor (named exception)", "SCREW-M3-CSK-MOTOR"),
             ("4", "6804ZZ bearing, 2 per trunnion", "BRG-6804ZZ"),
-            ("6+6", "#4-40 BRASS SHCS + inserts, trunnion", "SCREW-440-BRASS-TRUN"),
+            ("6+6", "#2-56 BRASS SHCS + inserts, trunnion", "SCREW-440-BRASS-TRUN"),
+            ("2", "trunnion retaining ring (handed)", "PRINT-NAC64-TRUN-RETAINER"),
             ("2", "ring magnet 41.2 x 26 x 2.0 mm", "HALL-RING-MAG"),
         ],
         steps=[
-            "Trunnion: press 2 6804ZZ, bond magnet, 3 BRASS #4-40 into the collar, bond.",
+            "Trunnion: 2 6804ZZ, retaining ring, magnet; in from the wing side, 3 BRASS #2-56.",
             "Bench-test rotation: port CCW, starboard CW from the intake.",
             "Cartridge out: feed motor 1 in from the exhaust; leads forward through the lead vane.",
             "Screw motor 1 from the intake (4 M3 countersunk, 2 mm key); fit rotor 1.",

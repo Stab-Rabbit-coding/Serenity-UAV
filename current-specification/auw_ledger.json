@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 75215868.260928,
-   "T_W": 1.244874,
+   "I_pitch_gmm2": 75219567.549891,
+   "T_W": 1.243996,
    "cg": [
-    -0.109188,
-    347.827892,
-    157.351759
+    -0.109111,
+    347.82818,
+    157.344467
    ],
-   "k_pitch_mm": 104.759182,
-   "mass_g": 6853.702962
+   "k_pitch_mm": 104.724778,
+   "mass_g": 6858.544094
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 75574680.791947,
-   "T_W": 1.227149,
+   "I_pitch_gmm2": 75578428.578984,
+   "T_W": 1.226295,
    "cg": [
-    -0.107633,
-    347.413138,
-    157.8024
+    -0.107558,
+    347.41371,
+    157.794899
    ],
-   "k_pitch_mm": 104.258464,
-   "mass_g": 6952.702962
+   "k_pitch_mm": 104.22477,
+   "mass_g": 6957.544094
   },
   "hover_4000": {
-   "I_pitch_gmm2": 75362177.591214,
-   "T_W": 1.268529,
+   "I_pitch_gmm2": 75366033.745464,
+   "T_W": 1.267616,
    "cg": [
-    -0.111263,
-    347.106726,
-    158.770256
+    -0.111183,
+    347.107538,
+    158.761806
    ],
-   "k_pitch_mm": 105.852573,
-   "mass_g": 6725.902962
+   "k_pitch_mm": 105.817206,
+   "mass_g": 6730.744094
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 83949678.740784,
-   "T_W": 1.265143,
+   "I_pitch_gmm2": 83954074.624653,
+   "T_W": 1.264235,
    "cg": [
-    -0.110966,
-    337.920544,
-    159.041336
+    -0.110886,
+    337.927943,
+    159.032714
    ],
-   "k_pitch_mm": 111.571652,
-   "mass_g": 6743.902962
+   "k_pitch_mm": 111.534547,
+   "mass_g": 6748.744094
   }
  },
  "cooling_airflow": {
@@ -85,9 +85,9 @@
  "nacelle_printed_unit_g": {
   "PRINT-NAC64-CARTRIDGE": 41.83,
   "PRINT-NAC64-ESC-COVER": 7.38,
-  "PRINT-NAC64-POD": 330.98,
+  "PRINT-NAC64-POD": 332.64,
   "PRINT-NAC64-TRUN-RETAINER": 1.93,
-  "PRINT-NAC64-TRUNNION": 13.25,
+  "PRINT-NAC64-TRUNNION": 12.79,
   "PRINT-NOZ64-BELLCRANK": 0.4,
   "PRINT-NOZ64-FLAP": 4.66,
   "PRINT-NOZ64-FLAP-SEAL": 5.07,
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.08395,
-  "I_lbm_in2": 286.870717,
+  "I_kg_m2": 0.083954,
+  "I_lbm_in2": 286.885739,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.392585
+  "k_pitch_in": 4.391124
  },
  "rows_hover": [
   {
@@ -404,24 +404,24 @@
   },
   {
    "cg": [
-    181.4,
-    371.9,
+    181.6,
+    372.4,
     146.8
    ],
    "kind": "PRINT",
-   "mass_g": 20.66,
+   "mass_g": 20.99,
    "name": "wing_tip_fairing_port",
    "ref": "PRINT-WING-TIP-FAIRING",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
   },
   {
    "cg": [
-    -181.4,
-    371.9,
+    -181.6,
+    372.4,
     146.8
    ],
    "kind": "PRINT",
-   "mass_g": 20.66,
+   "mass_g": 20.99,
    "name": "wing_tip_fairing_stbd",
    "ref": "PRINT-WING-TIP-FAIRING",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -673,7 +673,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 1007.01,
+   "mass_g": 1007.41,
    "name": "Nacelle port rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -685,7 +685,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 1007.01,
+   "mass_g": 1007.41,
    "name": "Nacelle stbd rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -2353,6 +2353,30 @@
     146.9
    ],
    "kind": "BOM",
+   "mass_g": 1.7,
+   "name": "KEEPER-WIRE-NAC64 (port)",
+   "ref": "KEEPER-WIRE-NAC64",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 1.7,
+   "name": "KEEPER-WIRE-NAC64 (stbd)",
+   "ref": "KEEPER-WIRE-NAC64",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
    "mass_g": 0.4,
    "name": "MESH-FOD-NOSEEUM (port)",
    "ref": "MESH-FOD-NOSEEUM",
@@ -2624,10 +2648,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2430.538286,
+  "BOM": 2433.938286,
   "GAP": 295.9714,
-  "NACELLE": 2021.824241,
-  "PRINT": 1977.569035
+  "NACELLE": 2022.615111,
+  "PRINT": 1978.219297
  },
  "thrust_gf": 8532.0,
  "unclassified": []

@@ -418,8 +418,8 @@ Printed parts are listed in the Phase 0 Print Schedule. Per aircraft:
 | Open-Secure-ESC nacelle controller | 4 | `OSESC-NAC` | 1 per motor, hinged board pair in its bay |
 | 6804ZZ bearing, 20 × 32 × 7 mm | 4 | `BRG-6804ZZ` | 2 per trunnion |
 | Diametric ring magnet, 41.2 OD × 26 ID × 2.0 mm | 2 | `HALL-RING-MAG` | 1 per trunnion; tilt encoder target |
-| #4-40 brass SHCS, trunnion flange | 6 | `SCREW-440-BRASS-TRUN` | 3 per side. **Brass only** (inside the encoder's non-ferrous zone). Length UNVERIFIED |
-| #4-40 brass heat-set insert, pod collar | 6 | `INSERT-440-BRASS-TRUN` | 3 per side |
+| #2-56 × 1/4 in brass SHCS, trunnion flange | 6 | `SCREW-440-BRASS-TRUN` | 3 per side. **Brass only** (inside the encoder's non-ferrous zone). Length UNVERIFIED |
+| #2-56 brass heat-set insert, pod collar rim | 6 | `INSERT-440-BRASS-TRUN` | 3 per side |
 | Trunnion retaining ring, printed, 1-3/8-16 UN (handed) | 2 | `PRINT-NAC64-TRUN-RETAINER` | 1 per side |
 | #6-32 brass stud + nut + heat-set insert | 8 | `STUD-M3-BRASS` | 10 AWG disconnect, 4 per nacelle |
 | #2-56 button-head screw, ESC covers | 44 | `SCREW-M3-BUTTON-8` | 22 per nacelle; length VERIFY against the cover + boss stack |
@@ -466,13 +466,13 @@ Motor and rotor stations are **VERIFY** until NAC-64-FIT-02 measures a physical 
    The printed thread fit is UNVERIFIED: trial-fit a ring before the bearings go in.
 4. Bond the ring magnet flush (0 to 0.004 in (0.1 mm) proud) in the flange seat with West System
    105/206.
-5. Set 3 × #4-40 brass heat-set inserts in the pod's collar rim bores, on the Ø2.024 in (51.4 mm)
-   circle at 176.2°, 252.5° and 328.8° (the three bosses on the collar's raised rim).
+5. Set 3 × #2-56 brass heat-set inserts in the pod's collar rim bores, on the Ø1.982 in (50.3 mm)
+   circle at 175.4°, 252.5° and 329.6° (the collar's raised rim; owner I-C, 2026-12-14).
 6. **Enter the trunnion from the wing side, ring end first.** Pass the retaining ring, the gear and
    the bearing barrel through the collar's Ø1.669 in (42.4 mm) opening into the pod until the
    register band seats in the opening and the flange sits on the collar rim, with its three holes
    on the inserts and its shaft slot over the pinion relief. Butter the flange face with West System
-   105/206 first, then fit 3 × #4-40 **brass** SHCS through the flange into the inserts. Tighten
+   105/206 first, then fit 3 × #2-56 × 1/4 in **brass** SHCS through the flange into the inserts. Tighten
    evenly by hand (torque UNVERIFIED). The heads sit outside the magnet ring's carrier.
 7. **Check with a magnet** that no fastener on the trunnion is ferrous. A steel screw here corrupts
    the tilt angle (`docs/TILT_ENCODER_WIRING_EMI_SPEC.md` §6.2).
@@ -750,6 +750,7 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
 | AK7455 tilt-encoder PCB | 2 | `SKIPPER-TILT-ENC-PCB` |
 | M2 × 6 mm **brass** pan-head screw, encoder PCB | 4 | `HALL-SCR-M2-BRASS` |
 | Brass hard-stop sleeve, 3/16 in OD × 0.21 in, on the tilt shaft | 2 | `SLEEVE-TILT-STOP` |
+| Brass keeper wire, 1/16 in × 4.0 in, pre-bent to r 1.14 in | 2 | `KEEPER-WIRE-NAC64` |
 | Medium-strength threadlocker; ball-end hex driver for #4-40 | — | — |
 
 ### Installation
@@ -772,22 +773,25 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
    wing tip. Slide the 40T wheel (`tilt_actuator_wheel.stl`) onto the inboard end, meshing it with
    the worm position, and lock it with its #4-40 set screw.
 4. **Fit the stop sleeve, then the 14T pinion.** Slide one brass hard-stop sleeve
-   (`SLEEVE-TILT-STOP`, 3/16 in OD × 0.21 in) onto the outboard end of the shaft so it sits against the
-   wing-tip pad; it stays loose on the shaft. Then fit the 14T pinion on the outboard end of the shaft. Cross-drill pinion and shaft together
-   for one ISO 8752 Ø1.5 × 8 mm slotted spring pin at mid-face (`wing_tilt_pinion.scad`
-   "Retention"), and drive the pin.
-5. **Hang the nacelle.** Slide the nacelle (with its trunnion, Phase 2) onto the wing's spar stub,
-   meshing the pinion with the trunnion's 50T ring gear. The trunnion's pilot spigot lands 0.012 in
-   (0.3 mm) off the wing-tip pad, which sets the 0.06 in (1.5 mm) encoder air gap.
-6. **Retain the nacelle on the stub (R-E keeper).** The bearings slide on the stub; nothing is
-   bonded to the spar, so the nacelle can come off again. The nacelle is held on the wing by the
-   tip fairing's lip, which rides in the groove cut round the pod collar 0.06–0.16 in (1.5–4 mm)
-   inboard of the trunnion. **OPEN (WBS NAC-64-TRUN-AXIAL):** the fairing that carries the lip, and
-   the screws that hold it to the wing, are not yet regenerated. **Do not fly, and do not tilt
-   under power, until it is fitted.**
-7. **Bond the wing-tip fairing** (`wing_tip_fairing_<side>.stl`) to the wing tip behind the tilt
-   collar. It is fixed to the wing and does not tilt; keep it clear of the trunnion through the full
-   sweep. Adhesive UNVERIFIED (BOM note: "bonds to the wing tip").
+   (`SLEEVE-TILT-STOP`, 3/16 in OD × 0.21 in) onto the outboard end of the shaft so it sits
+   against the wing-tip pad; it stays loose on the shaft. Then fit the 14T pinion on the outboard
+   end of the shaft. Cross-drill pinion and shaft together for one ISO 8752 Ø1.5 × 8 mm slotted
+   spring pin at mid-face (`wing_tilt_pinion.scad` "Retention"), and drive the pin.
+5. **Bond the wing-tip fairing first** (`wing_tip_fairing_<side>.stl`) to the wing tip behind the
+   tilt collar, before the nacelle goes on. It is fixed to the wing and does not tilt. Its two
+   inward ribs (the keeper ribs, on its aft half) must sit square to the spar. Adhesive UNVERIFIED
+   (BOM note: "bonds to the wing tip").
+6. **Hang the nacelle.** Slide the nacelle (with its trunnion, Phase 2) onto the wing's spar stub,
+   through the fairing's bore, meshing the pinion with the trunnion's 50T ring gear. The trunnion's
+   pilot spigot lands 0.012 in (0.3 mm) off the wing-tip pad, which sets the 0.06 in (1.5 mm)
+   encoder air gap. The bearings slide on the stub; nothing is bonded to the spar.
+7. **Fit the keeper wire (R-E; WBS NAC-64-TRUN-AXIAL).** Line the groove in the pod collar's
+   keeper band up between the fairing's two ribs. Push the pre-bent 1/16 in brass wire
+   (`KEEPER-WIRE-NAC64`, 4.0 in, bent to a 1.14 in (28.9 mm) radius) in tangentially from the top
+   front of the collar, round the aft half, until it comes out at the bottom front. Bend both ends
+   outward over the fairing's front edges. The nacelle shall now have no end play on the spar and
+   shall still tilt freely. **To remove the nacelle:** straighten one end, pull the wire out, slide
+   the nacelle off the spar.
 8. **Mount the gearmotor.** Fit the worm (`tilt_actuator_worm.stl`) on the gearmotor's D-shaft with
    its #4-40 set screw on the flat. Mount the gearmotor on the bracket with 2 × M2.5 × 6 mm screws
    through the face plate, meshing the worm with the wheel. Wire the motor and the brake solenoid
@@ -819,8 +823,7 @@ Before Phase 4:
 - [ ] Encoder boards fitted with brass screws; leads routed
 - [ ] Pinion pinned to the shaft; wheel set screw tight on the shaft
 - [ ] Both nacelles rotate freely on their trunnions with no grinding or wobble
-- [ ] Nacelle axial retention fitted: tip-fairing lip in the collar groove (blocked until the
-  fairing is regenerated, NAC-64-TRUN-AXIAL)
+- [ ] Keeper wire fitted through the collar groove and fairing ribs, both ends bent; no end play
 - [ ] Pin brake holds each nacelle against hand load with the motor unpowered
 - [ ] Hard stops: the brass sleeve touches both flange slot ends (−6° and +141°) by hand
 - [ ] Encoder reads 0° at cruise and tracks through the commanded −5° to 140° range

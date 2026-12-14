@@ -2738,13 +2738,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "331",
-      "Total_Mass_g": "662",
+      "Unit_Mass_g": "332.6",
+      "Total_Mass_g": "665.2",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 330.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 331 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",
@@ -2764,13 +2764,13 @@
       "Description": "nacelle_trunnion_64mm_{port,stbd}.stl — tilt trunnion: 2 x 6804-ZZ seat, 50T ring gear, ring-magnet carrier",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "13.2",
-      "Total_Mass_g": "26.4",
+      "Unit_Mass_g": "12.8",
+      "Total_Mass_g": "25.6",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW. Replaces the 50 mm trunnion. Published STLs are in print orientation. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 9.9 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW. Replaces the 50 mm trunnion. Published STLs are in print orientation. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 13.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-TRUN-RETAINER",
@@ -2790,13 +2790,13 @@
       "Description": "wing_tip_fairing_{port,stbd}.stl — wing-fixed aft fairing behind the rotating tilt collar, with rounded end plate and fillet into the wing tip (OD-17 option D)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "20.7",
-      "Total_Mass_g": "41.4",
+      "Unit_Mass_g": "21",
+      "Total_Mass_g": "42",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-11, WA-R10, owner decision OD-17 option D). PRINT FROM airframe/stls/wings/wing_tip_fairing_{port,stbd}.stl, built by tools/nacelle64_wing_fairing.py. Bonds to the wing tip; wing-fixed (it does not tilt). NACA-type tail behind the Dia 2.13 in (54 mm) collar to the wing trailing-edge line; 0.24 in (6 mm) convex rounding, 0.04 in (1 mm) wall and 0.24 in (6 mm) concave fillet at the wing junction (CFD: 14 % less drag than the 1.50 in glove); 22.8 deg wing taper kept. Hollow 0.059 in (1.5 mm) SLS skin (owner OD-24 item 4 / OD-25 A, 2026-11-11) filled with 2 lb/ft3 closed-cell PU foam from FOAM-PU-2LB (owner 2026-11-11: not structural; 0.5 g foam per side, in the AUW ledger); two Dia 0.16 in (4 mm) fill/vent holes in the outboard cap double as the SLS powder-escape holes [REF-MFG-001 p. 6]. Solid it was 36.4 g. Outer half-thickness at the tilt axis is bore radius + 0.079 in (2.0 mm) for the minimum wall (OD17-FAIR-WALL). Mass synced to the STL mesh at the SLS datasheet density. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 23.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-11, WA-R10, owner decision OD-17 option D). PRINT FROM airframe/stls/wings/wing_tip_fairing_{port,stbd}.stl, built by tools/nacelle64_wing_fairing.py. Bonds to the wing tip; wing-fixed (it does not tilt). NACA-type tail behind the Dia 2.13 in (54 mm) collar to the wing trailing-edge line; 0.24 in (6 mm) convex rounding, 0.04 in (1 mm) wall and 0.24 in (6 mm) concave fillet at the wing junction (CFD: 14 % less drag than the 1.50 in glove); 22.8 deg wing taper kept. Hollow 0.059 in (1.5 mm) SLS skin (owner OD-24 item 4 / OD-25 A, 2026-11-11) filled with 2 lb/ft3 closed-cell PU foam from FOAM-PU-2LB (owner 2026-11-11: not structural; 0.5 g foam per side, in the AUW ledger); two Dia 0.16 in (4 mm) fill/vent holes in the outboard cap double as the SLS powder-escape holes [REF-MFG-001 p. 6]. Solid it was 36.4 g. Outer half-thickness at the tilt axis is bore radius + 0.079 in (2.0 mm) for the minimum wall (OD17-FAIR-WALL). Mass synced to the STL mesh at the SLS datasheet density.  2026-12-14 owner decision I-C + R-E: section scaled for the r 28.8 collar rim (bore r 29.8, outer half-thickness 31.8 at the axis, was 28.0/30.0); carries the two keeper ribs for the KEEPER-WIRE-NAC64 wire lock. Still bonded to the wing; it must be bonded BEFORE the nacelle is hung. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 20.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NOZ64-THROAT",
@@ -3125,29 +3125,42 @@
     },
     {
       "Ref": "SCREW-440-BRASS-TRUN",
-      "Description": "#4-40 socket head cap screw, BRASS — trunnion flange to pod collar (3 per side)",
+      "Description": "#2-56 x 1/4 in socket head cap screw, BRASS — trunnion flange to pod collar (3 per side; Ref id kept, was #4-40)",
       "Category": "Fastener",
       "Qty": "6",
-      "Unit_Mass_g": "0.42",
-      "Total_Mass_g": "2.52",
+      "Unit_Mass_g": "0.25",
+      "Total_Mass_g": "1.5",
       "Supplier": "McMaster-Carr",
-      "Supplier_PN_or_Search": "#4-40 brass SHCS, length UNVERIFIED (flange + insert stack)",
+      "Supplier_PN_or_Search": "#2-56 x 1/4 in brass SHCS (flange 2.5 mm + 3.85 mm in the 0.169 in insert; length VERIFY)",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "2026-12-14 Theme N build-guide review (owner walk-through): BRASS ONLY: inside the AK7455 non-ferrous keep-out (nacelle_trunnion_64mm.scad RETENTION). Mass ESTIMATE: the roll-up row \"3 x #4-40 brass screw + inserts\" 2.16 g less 3 x 0.3 g inserts. In the nacelle roll-up. Torque UNVERIFIED."
+      "Notes": "2026-12-14 owner decision I-C (docs/TRUNNION_POD_INTERFACE_BRIEF.md): #2-56 on the Ø50.34 mm circle at 175.4/252.5/329.6 deg, heads outside the magnet carrier (the old #4-40 holes were roofed by it, NAC-64-TRUN-BOLTS). BRASS ONLY: inside the AK7455 non-ferrous keep-out. Mass ESTIMATE: #4-40 0.42 g x (0.086/0.112)^2. In the nacelle roll-up. Torque UNVERIFIED."
     },
     {
       "Ref": "INSERT-440-BRASS-TRUN",
-      "Description": "#4-40 brass heat-set insert — pod trunnion collar (3 per side, Ø45.5 mm circle at 175/255/335 deg)",
+      "Description": "#2-56 brass heat-set insert — pod collar rim (3 per side, Ø50.34 mm circle at 175.4/252.5/329.6 deg; Ref id kept, was #4-40)",
       "Category": "Hardware",
       "Qty": "6",
-      "Unit_Mass_g": "0.3",
-      "Total_Mass_g": "1.8",
+      "Unit_Mass_g": "0.2",
+      "Total_Mass_g": "1.2",
       "Supplier": "McMaster-Carr / Amazon",
-      "Supplier_PN_or_Search": "#4-40 brass heat-set insert",
+      "Supplier_PN_or_Search": "#2-56 brass heat-set insert, bore COLLAR_INS_D, 0.169 in long",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "2026-12-14 Theme N build-guide review (owner walk-through): Bore INS_440_D (nacelle_pod_64mm_tandem.scad). Mass as INSERT-440-BRASS-SPAR (0.3 g). In the nacelle roll-up."
+      "Notes": "2026-12-14 owner decision I-C: nacelle_pod_64mm_tandem.scad COLLAR_INS_D / COLLAR_INS_L in the COLLAR_RIM band. Mass as INSERT-M25-BRASS (#2-56, 0.2 g). In the nacelle roll-up."
+    },
+    {
+      "Ref": "KEEPER-WIRE-NAC64",
+      "Description": "Brass rod 1/16 in x 4.0 in, pre-bent to r 1.14 in (28.9 mm) — R-E nacelle keeper wire lock, pod collar groove to tip-fairing ribs (1 per side)",
+      "Category": "Hardware",
+      "Qty": "2",
+      "Unit_Mass_g": "1.7",
+      "Total_Mass_g": "3.4",
+      "Supplier": "McMaster-Carr / K&S Precision Metals",
+      "Supplier_PN_or_Search": "brass rod 1/16 in (0.0625 in) diameter, cut 4.0 in",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "2026-12-14 owner decision R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md §11): pushed in tangentially from the front of the collar; both ends bent over the fairing's front edges. Pull it to slide the nacelle off the spar. Mass ESTIMATE: brass 8.5 g/cc x 201 mm3. Counted at the pivot."
     },
     {
       "Ref": "SCREW-M3-CSK-MOTOR",

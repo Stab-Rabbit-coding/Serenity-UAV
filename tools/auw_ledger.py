@@ -370,6 +370,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SCREW-M25-GM-TILT": (4, "tilt"),
     "SETSCREW-440-TILT": (4, "tilt"),
     "SLEEVE-TILT-STOP": (2, "pivot"),      # NAC-64-TILT-STOPS
+    "KEEPER-WIRE-NAC64": (2, "pivot"),     # NAC-64-TRUN-AXIAL R-E wire lock
     "MESH-FOD-NOSEEUM": (4, "pivot"),
 }
 
@@ -404,8 +405,8 @@ NACELLE = {
     "WIRE-28AWG-NAC": "nav 3-core in the nacelle roll-up",
     "HALL-RING-MAG": "ring magnet on the tilt axis in the nacelle roll-up",
     "STUD-M3-BRASS": "4 disconnect-bay studs per nacelle, at the bay, in the nacelle roll-up",
-    "SCREW-440-BRASS-TRUN": "3 x #4-40 brass trunnion screws per nacelle in the nacelle roll-up",
-    "INSERT-440-BRASS-TRUN": "3 x #4-40 collar inserts per nacelle in the nacelle roll-up",
+    "SCREW-440-BRASS-TRUN": "3 x #2-56 brass trunnion screws per nacelle in the nacelle roll-up",
+    "INSERT-440-BRASS-TRUN": "3 x #2-56 collar inserts per nacelle in the nacelle roll-up",
     "PRINT-NAC64-TRUN-RETAINER": "trunnion retaining ring on the tilt axis in the nacelle roll-up",
     "PRINT-NOZ64-BELLCRANK": "bellcrank in the nacelle roll-up servo-drive lump",
     "PIN-2X12-BELLCRANK": "bellcrank pivot dowel in the nacelle roll-up servo-drive lump",

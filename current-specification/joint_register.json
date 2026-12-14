@@ -241,14 +241,13 @@
           "orientation": "unknown"
         }
       ],
-      "retention": "outer races: seat lip (u 14) + printed threaded retaining ring PRINT-NAC64-TRUN-RETAINER (1-3/8-16 UN, u 0); inner races slip on the spar stub; the nacelle is held on the wing by the R-E keeper (fairing lip in the collar groove), so the nacelle still slides off the spar",
+      "retention": "outer races: seat lip (u 14) + printed threaded retaining ring PRINT-NAC64-TRUN-RETAINER (1-3/8-16 UN, u 0); inner races slip on the spar stub; the nacelle is held on the wing by the R-E keeper wire lock (J-NAC64-KEEPER-WIRE), so it still slides off the spar",
       "load_case": null,
       "unknown_fields": [
         "fit class",
-        "printed thread fit (coupon)",
-        "keeper load path (fairing regeneration pending)"
+        "printed thread fit (coupon)"
       ],
-      "notes": "Rev U: 64 mm trunnion, 2 x 6804-ZZ per side (REF-BRG-002; C0r 2.45 kN). Pressed/bonded joint: no torque; fit and retention to be specified. Replaces the 6704ZZ of the 50 mm trunnion. 2026-12-14 Theme N build-guide review: axial retention of the bearing stack (and the nacelle) on the spar stub is NOT designed: WBS NAC-64-TRUN-AXIAL. 2026-12-14 owner decision I-A + R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md): retaining ring modelled (nacelle_trunnion_retainer_64mm.scad); keeper groove cut in the pod collar (KEEPER_GROOVE_U -4.0..-1.5, depth 1.5); fairing lip pending."
+      "notes": "Rev U: 64 mm trunnion, 2 x 6804-ZZ per side (REF-BRG-002; C0r 2.45 kN). Pressed/bonded joint: no torque; fit and retention to be specified. Replaces the 6704ZZ of the 50 mm trunnion. 2026-12-14 Theme N build-guide review: axial retention of the bearing stack (and the nacelle) on the spar stub is NOT designed: WBS NAC-64-TRUN-AXIAL. 2026-12-14 owner decision I-A + R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md): retaining ring modelled (nacelle_trunnion_retainer_64mm.scad); R-E keeper is a tangential brass wire lock (J-NAC64-KEEPER-WIRE)."
     },
     {
       "id": "J-NAC-POD-PIVOT-BRG",
@@ -1076,14 +1075,14 @@
       "joint_class": "threaded",
       "fasteners": [
         {
-          "type": "#4-40 SHCS",
-          "size": "#4-40",
+          "type": "#2-56 x 1/4 in SHCS",
+          "size": "#2-56",
           "count": 3,
           "material": "BRASS (non-ferrous, AK7455 keep-out)"
         },
         {
           "type": "brass heat-set insert",
-          "size": "#4-40",
+          "size": "#2-56",
           "count": 3,
           "material": "brass"
         }
@@ -1102,14 +1101,53 @@
           "orientation": "unknown"
         }
       ],
-      "retention": "3 x #4-40 brass SHCS at 176.2/252.5/328.8 deg on a 51.42 mm circle (I-A, owner 2026-12-14; heads 0.25 mm outside the magnet carrier), plus West System 105/206 bond; the flange face reacts the thrust moment",
+      "retention": "3 x #2-56 brass SHCS at 175.4/252.5/329.6 deg on a 50.34 mm circle (I-C, owner 2026-12-14; heads 0.25 mm outside the magnet carrier), plus West System 105/206 bond; the flange face reacts the thrust moment",
       "load_case": null,
       "unknown_fields": [
         "screw torque",
         "screw length",
         "insert pull-out in SLS PA-CF"
       ],
-      "notes": "2026-12-14 Theme N build-guide review: per nacelle; nacelle_trunnion_64mm.scad RETENTION. Guide 2A-1. 2026-12-14 I-A: the old 45.5 mm circle was roofed by the magnet carrier (NAC-64-TRUN-BOLTS); trunnion now enters from the wing side, gear first, through the Ø42.4 register (NAC-64-TRUN-INSTALL)."
+      "notes": "2026-12-14 Theme N build-guide review: per nacelle; nacelle_trunnion_64mm.scad RETENTION. Guide 2A-1. 2026-12-14 I-A: the old 45.5 mm circle was roofed by the magnet carrier (NAC-64-TRUN-BOLTS); trunnion now enters from the wing side, gear first, through the Ø42.4 register (NAC-64-TRUN-INSTALL). I-C supersedes I-A (#4-40 on 51.42) the same day so the wing-tip fairing grows only to r 31.8."
+    },
+    {
+      "id": "J-NAC64-KEEPER-WIRE",
+      "name": "Nacelle axial keeper: tangential brass wire lock, pod collar to wing-tip fairing",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "KEEPER-WIRE-NAC64"
+      ],
+      "joint_class": "pinned",
+      "fasteners": [
+        {
+          "type": "brass rod 1/16 in, pre-bent to r 28.9 mm, 180 deg arc",
+          "size": "1/16 in",
+          "count": 1,
+          "material": "brass"
+        }
+      ],
+      "members": [
+        {
+          "part": "pod collar keeper band + groove (KEEPER_RING_U / KEEPER_GROOVE_U)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "wing-tip fairing keeper ribs (aft half)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "wire pushed in tangentially from the front of the collar; both ends bent over the fairing's front edges",
+      "load_case": "spanwise crash ultimate 13.5 g x 1.001 kg = 132.5 N (29.8 lbf); 0.7 mm engagement each side over a 91 mm arc: about 2 MPa bearing",
+      "unknown_fields": [
+        "SLS PA-CF bearing allowable",
+        "wire end-bend retention under vibration",
+        "running wear of the groove against the wire"
+      ],
+      "notes": "2026-12-14 owner decision R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md §11). Verified on the baked meshes: wire clears pod, fairing and trunnion (0 mm3); the tilting group moved 0.6 mm either way hits the wire; with the wire out the nacelle slides 30 mm off the spar clear of the fairing; sweep -6..141 deg 0 mm3."
     },
     {
       "id": "J-NAC64-MOTOR-PLATE",

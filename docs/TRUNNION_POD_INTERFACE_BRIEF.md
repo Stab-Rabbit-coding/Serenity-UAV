@@ -1,6 +1,6 @@
 # Decision brief: trunnion-to-pod interface and nacelle axial retention (64 mm nacelle)
 
-**Date:** 2026-12-14. **Status:** owner decided I-A + R-E (2026-12-14); see §11. **WBS:** NAC-64-TRUN-AXIAL,
+**Date:** 2026-12-14. **Status:** owner decided I-C + R-E (2026-12-14; I-A first, then I-C); see §11. **WBS:** NAC-64-TRUN-AXIAL,
 NAC-64-TRUN-INSTALL, NAC-64-TRUN-BOLTS (`airframe/wings-nacelles/WBS.md`).
 **Measured by:** `tools/trunnion_interface_brief.py` on the published, baked meshes (starboard;
 the port parts are its mirror). Numbers: `docs/figures/trunnion_interface_brief.json`.
@@ -234,37 +234,64 @@ design task.
 
 ## 11. Decision and what was built (2026-12-14)
 
-**The owner chose I-A + R-E.** Built and re-baked:
+**The owner chose I-A + R-E, then I-C in place of I-A**, so the wing-tip fairing grows less.
+Correction to §4 and §7: the collar is the round nose of the wing-fixed tip fairing, so a larger
+collar rim does change the fairing's outer surface.
 
-- **I-A:**
-  - Pod register opened to Ø42.4 (`TRUNNION_REG_D`); trunnion register band Ø42.3 (`REG_D`).
-  - Flange and collar rim Ø59.5; the rim covers the last 6 mm and the pinion relief still cuts it.
-  - #4-40 circle Ø51.42 at 176.2°, 252.5° and 328.8°.
-  - Measured on the baked meshes: the opening is r 0.834 in (21.18 mm) against the widest trunnion
-    part, r 0.819 in (20.80 mm); pod-to-trunnion overlap 0 mm³; screw holes 0 % roofed.
-- **R-E ring:**
-  - Printed 1-3/8-16 UN retaining ring (`nacelle_trunnion_retainer_64mm.scad`, 0.0043 lbm
-    (1.93 g)) in a 0.20 in (5 mm) threaded extension.
-  - Both halves come from one thread definition (`trunnion_retainer_thread_64mm.scad`). They mate
-    with zero interference at the screwed-in phase.
-- **R-E keeper, changed from §5 during layout.** The wing has no material at the flange radius
-  except aft, where the shaft and the tip fairing already sit. So the keeper is **a lip on the tip
-  fairing riding in a groove cut round the pod collar**, not brass hooks on a flange overhang:
-  - groove at u −0.16 to −0.06 in (−4.0 to −1.5 mm), 0.06 in (1.5 mm) deep, inboard of the pinion
-    relief;
-  - the lip spans the fairing's aft arc and holds the nacelle both ways;
-  - the flange does not grow past Ø59.5;
-  - the nacelle comes off once the fairing is unscrewed.
-- **Weight and balance:** nacelle 2.220 lbm (1,007.0 g); pivot residual +0.052 mm. AUW is
-  re-written by `auw_ledger.py`.
+**I-C (installability and flange screws), built:**
+
+- Pod register opened to Ø42.4 (`TRUNNION_REG_D`); trunnion register band Ø42.3 (`REG_D`).
+- 3 × #2-56 × 1/4 in brass SHCS on a Ø50.34 circle at 175.4°, 252.5° and 329.6°. Heads sit 0.25 mm
+  outside the magnet carrier.
+- Collar rim (last 6 mm) and flange Ø57.6.
+- Measured on the baked meshes:
+  - opening r 0.834 in (21.18 mm) against the widest trunnion part, r 0.819 in (20.80 mm);
+  - screw holes 0 % roofed;
+  - 0 mm³ overlap among pod, trunnion and fairing, at rest and over −6° to +141°.
+
+**R-E (axial retention), built:**
+
+- **Outer races:** a printed 1-3/8-16 UN retaining ring (`nacelle_trunnion_retainer_64mm.scad`,
+  0.0043 lbm (1.93 g)) in a 0.20 in (5 mm) threaded extension. Both halves come from
+  `trunnion_retainer_thread_64mm.scad` and mate with zero interference when screwed in.
+- **Keeper: a tangential brass wire lock**, changed twice during layout:
+  - hooks on a flange overhang (§5) have no wing material to mount on;
+  - screwing the fairing to the wing fails because near the tip the wing is a shell, solid only
+    0.13 in (3.3 mm) between the spar bore and its internal void.
+- **How the wire lock works:**
+  - A band on the pod collar at the rim radius, r 1.134 in (28.8 mm), carries a groove at
+    u −0.144 to −0.073 in (−3.65 to −1.85 mm), floor r 28.0.
+  - The **bonded** tip fairing carries two ribs, r 29.0, on its aft half, straddling that groove.
+  - A 1/16 in brass wire (`KEEPER-WIRE-NAC64`), pre-bent to r 1.14 in, is pushed in tangentially
+    from the front, and both ends are bent over the fairing's front edges.
+- **Verified on the meshes:**
+  - the wire clears pod, fairing and trunnion (0 mm³);
+  - the nacelle moved 0.024 in (0.6 mm) either way along the spar hits the wire;
+  - with the wire pulled, the nacelle slides 1.18 in (30 mm) off the spar clear of the fairing;
+  - the 10 AWG wires clear all wing-fixed parts over the sweep (0 mm³).
+- **Load at crash ultimate:** 29.8 lbf (132.5 N) over a 3.6 in (91 mm) arc with 0.028 in (0.7 mm)
+  engagement each side, about 300 psi (2 MPa) bearing (SLS PA-CF bearing allowable requires
+  verification).
+
+**Fairing:**
+
+- Bore r 1.173 in (29.8 mm); outer half-thickness at the axis r 1.252 in (31.8 mm), up from 30.0,
+  +6 %.
+- 0.046 lbm (21.0 g); 0 mm³ overlap with the wing and pinion.
+- The OD-17 junction CFD drag figure is stale until re-run.
+- The fairing must be bonded before the nacelle is hung.
+
+**Weight and balance:** nacelle 2.221 lbm (1,007.4 g); pivot residual +0.051 mm; ledger AUW
+14.88 lbm (6,748.7 g). T/W is now 1.264, on the owner's 0.9 tandem factor.
 
 **Still open:**
 
-- The fairing must be regenerated, by its owner tool `tools/nacelle64_wing_fairing.py`:
-  - bore r ≥ 30.75 mm over the rim and flange (it now overlaps them by 389 + 263 mm³);
-  - the keeper lip;
-  - screws to the wing instead of bond.
-- The nav lead has no path across the joint (NAC-64-NAV-CROSS, found during this work).
+- The printed thread fit and the keeper-wire running wear: bench coupons.
+- The flange screw torque and length.
+- Re-running the junction CFD for the thicker fairing.
+- The nav lead crossing (NAC-64-NAV-CROSS).
+- `nacelle64_assembly_check.py` cannot load the pod as one manifold (pre-existing, as before this
+  change), so its pod-relative checks need a body-by-body loader.
 
 ## Reproduce
 

@@ -715,19 +715,25 @@ COLLAR_X1       = 28.2 + P64_AXIS_SHIFT + P64_JOINT_SHIFT + 14.0;   // = 35.7  f
 // [flattened] COLLAR_OD: value from its last assignment (override), kept at the first position
 COLLAR_OD       = 54.0;  // [mm] collar OD = trunnion flange OD
 // [flattened] COLLAR_BOLT_D: value from its last assignment (override), kept at the first position
-COLLAR_BOLT_D   = 51.42; // [mm] 3 x #4-40 insert circle = trunnion BOLT_CIRCLE_D (I-A; was 45.5,
-                         //      where the trunnion's magnet carrier roofed the screw holes)
+COLLAR_BOLT_D   = 50.34; // [mm] 3 x #2-56 insert circle = trunnion BOLT_CIRCLE_D (I-C, owner
+                         //      2026-12-14; was 45.5 #4-40, roofed by the trunnion's magnet carrier)
+COLLAR_INS_D    = fs_insert(FS_2_56);     // [mm] #2-56 heat-set insert bore (ASSUMED, maker governs)
+COLLAR_INS_L    = fs_insert_l(FS_2_56);   // [mm] 0.169 in
 // I-A collar rim: the last COLLAR_RIM_L of the collar grows to COLLAR_RIM_OD = trunnion FLANGE_D,
 // so the inserts on the larger circle keep 2.0 mm of wall outside.  The pinion relief
 // (tilt_drive_relief) still cuts it, so the rim stands only on the 167..338 deg insert arc.
-COLLAR_RIM_OD   = 59.5;  // [mm]
+COLLAR_RIM_OD   = 57.6;  // [mm] I-C (was 59.5 under I-A #4-40)
 COLLAR_RIM_L    = 6.0;   // [mm] insert depth 3.43 + 2.0 wall + margin
-// R-E keeper groove (owner 2026-12-14): a full-circle groove in the exposed collar tube, part u
-// KEEPER_GROOVE_U, depth KEEPER_GROOVE_DEPTH.  The wing-fixed fairing's lip rides in it over the
-// aft arc and holds the nacelle axially both ways; the nacelle comes off the spar once the
-// fairing is removed.  Inboard of the pinion relief (u >= 1.5), outboard of the fairing's start.
-KEEPER_GROOVE_U     = [-4.0, -1.5];   // [mm] part u (0 = spar tip, + toward the wing)
-KEEPER_GROOVE_DEPTH = 1.5;            // [mm] r 25.5 .. 27.0; 4.2 mm of collar wall left
+// R-E keeper (owner 2026-12-14): a TANGENTIAL WIRE LOCK.  A band on the exposed collar tube
+// (KEEPER_RING_U, raised to the rim OD so nothing on the nacelle exceeds r 28.8) carries a
+// full-circle groove (KEEPER_GROOVE_U, floor r KEEPER_GROOVE_R0).  The bonded wing-tip fairing has
+// two ribs straddling it over its aft half (tools/nacelle64_wing_fairing.py).  A 1/16 in brass
+// wire (KEEPER-WIRE-NAC64), pre-bent to r 28.9, is pushed in tangentially from the front through
+// groove and ribs and holds the nacelle on the spar both ways; pull it and the nacelle slides off.
+// Inboard of the pinion relief (u >= 1.5), outboard of the fairing's start (u -8.0).
+KEEPER_RING_U    = [-6.0, 0.5];      // [mm] part u (0 = spar tip, + toward the wing)
+KEEPER_GROOVE_U  = [-3.65, -1.85];   // [mm] 1.8 mm wide for the 1/16 in (1.59 mm) wire
+KEEPER_GROOVE_R0 = 28.0;             // [mm] groove floor; 6.7 mm of collar wall under it
 // [flattened] COLLAR_FAIR_D: value from its last assignment (override), kept at the first position
 COLLAR_FAIR_D   = 70.0;  // [mm] junction-fairing footprint diameter
 // [flattened] COLLAR_FAIR_X: value from its last assignment (override), kept at the first position
@@ -1856,6 +1862,10 @@ module trunnion_collar() {
         translate([sgn * (COLLAR_X0 - P64_JOINT_SHIFT), 0, PIVOT_Z])
             rotate([0, sgn * 90, 0])
                 cylinder(d = COLLAR_OD, h = COLLAR_X1 - COLLAR_X0 + P64_JOINT_SHIFT);
+        // R-E keeper band on the collar tube, at the rim OD (see KEEPER_*)
+        translate([sgn * (TRUNNION_X0 + KEEPER_RING_U[0]), 0, PIVOT_Z])
+            rotate([0, sgn * 90, 0])
+                cylinder(d = COLLAR_RIM_OD, h = KEEPER_RING_U[1] - KEEPER_RING_U[0], $fn = 180);
         // I-A collar rim (see COLLAR_RIM_*)
         translate([sgn * (COLLAR_X1 - COLLAR_RIM_L), 0, PIVOT_Z])
             rotate([0, sgn * 90, 0])
@@ -2988,7 +2998,7 @@ T_A0 = T_SHAFT_AZ - 5.0 - 6.0;  T_A1 = T_SHAFT_AZ + 140.0 + 6.0;  // -6.0..151.0
                                                                     // wider than the -6..+141 stops)
 T_PIN_RA = 0.8 * 14 / 2 + 0.8;   // = 6.4 mm, 14T m0.8 tip radius
 T_GEAR_Z = [2.0, 12.5];          // ring/pinion band, part z (option A face 10.5)
-T_BOLTS = [176.2, 252.5, 328.8];   // = trunnion BOLT_ANGLES (I-A, 2026-12-14; was 175/255/335)
+T_BOLTS = [175.4, 252.5, 329.6];   // = trunnion BOLT_ANGLES (I-C, 2026-12-14; was 175/255/335)
 
 module part_frame() {
     multmatrix([[0, 0, PYLON_SIDE, PYLON_SIDE * TRUNNION_X0],
@@ -3116,12 +3126,13 @@ module trunnion_collar_cut() {
     sgn = PYLON_SIDE;
     translate([sgn * TRUNNION_REG_X0, 0, PIVOT_Z]) rotate([0, sgn * 90, 0])
         cylinder(d = TRUNNION_REG_D, h = (WING_TIP_FACE_X - TRUNNION_REG_X0) + 1);
-    // R-E keeper groove (see KEEPER_GROOVE_*)
+    // R-E keeper wire groove (see KEEPER_*)
     part_frame() translate([0, 0, KEEPER_GROOVE_U[0]])
         difference() {
-            cylinder(r = COLLAR_OD / 2 + 1, h = KEEPER_GROOVE_U[1] - KEEPER_GROOVE_U[0], $fn = 180);
+            cylinder(r = COLLAR_RIM_OD / 2 + 1, h = KEEPER_GROOVE_U[1] - KEEPER_GROOVE_U[0],
+                     $fn = 180);
             translate([0, 0, -0.01])
-                cylinder(r = COLLAR_OD / 2 - KEEPER_GROOVE_DEPTH,
+                cylinder(r = KEEPER_GROOVE_R0,
                          h = KEEPER_GROOVE_U[1] - KEEPER_GROOVE_U[0] + 0.02, $fn = 180);
         }
     // OD-17 option D: this Ø42.6 void is also the 0.96 in (24.3 mm) bend chamber in which the
@@ -3130,8 +3141,8 @@ module trunnion_collar_cut() {
         cylinder(d = TRUNNION_CAV_D, h = TRUNNION_REG_X0 - TRUNNION_CAV_X0 + 0.01);
     part_frame() for (a = T_BOLTS) rotate([0, 0, a])
         translate([COLLAR_BOLT_D / 2, 0,
-                   COLLAR_X1 - TRUNNION_X0 - INS_440_L - 0.01])
-            cylinder(d = INS_440_D, h = INS_440_L + 0.02, $fn = 24);
+                   COLLAR_X1 - TRUNNION_X0 - COLLAR_INS_L - 0.01])
+            cylinder(d = COLLAR_INS_D, h = COLLAR_INS_L + 0.02, $fn = 24);
     // Nav 3-core crossing port: the 50 mm module drills it at azimuth 0, which
     // is INSIDE the drive shaft's sweep — the shaft would cut the nav wire.
     // Moved to T_NAV_AZ, beside the wing's own nav conduit (measured on the
@@ -3142,7 +3153,7 @@ module trunnion_collar_cut() {
             cylinder(d = NAV_WIRE_BORE + 1.6,
                      h = COLLAR_X1 - COLLAR_FAIR_X + 2.01, $fn = 16);
 }
-T_NAV_AZ = 210;   // [deg] part frame; 34 deg from the 176.2 bolt, 42.5 from 252.5
+T_NAV_AZ = 210;   // [deg] part frame; 34.6 deg from the 175.4 bolt, 42.5 from 252.5
 T_NAV_R  = 24.15; // [mm] mid-wall of the collar tube (r 21.3 .. 27.0); was the bolt-circle radius,
                   //      which the I-A circle (25.71) would have pushed through the collar OD.
                   //      NOTE: the trunnion flange is solid over this port (NAC-64-NAV-CROSS).

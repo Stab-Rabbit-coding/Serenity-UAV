@@ -25,6 +25,17 @@ radius).  AGENTS.md section 7 requires a 2.0 mm minimum wall, so the outer half-
 tilt axis here is bore radius + 0.079 in (2.0 mm), and the trailing edge is truncated at 0.079 in
 (2.0 mm).  The section is otherwise the CFD shape.
 
+Trunnion interface I-C + R-E (owner, 2026-12-14; docs/TRUNNION_POD_INTERFACE_BRIEF.md):
+  * the collar rim and trunnion flange grew to r 28.8 (#2-56 flange screws outside the magnet
+    carrier), so the section scales up: bore r 29.8, outer half-thickness at the axis r 31.8 (was
+    28.0 / 30.0, +6 %; the OD-17 junction CFD drag figure is stale until re-run);
+  * the fairing carries the R-E KEEPER: two ribs on its aft half straddle the groove round the pod
+    collar's keeper band (pod KEEPER_RING_U / KEEPER_GROOVE_U); a 1/16 in brass wire pushed in
+    tangentially from the front through groove and ribs holds the nacelle on the spar both ways.
+    The fairing stays BONDED to the wing (screws were rejected 2026-12-14: near the tip the wing is
+    a shell, solid only 3.3 mm between the spar bore and its internal void).  Pull the wire and the
+    nacelle slides off; everything on it is r <= 28.8, inside the ribs' r 29.0.
+
 Usage:  python3 tools/nacelle64_wing_fairing.py [--write] [--json OUT.json]
         (reads the published wing, pinion STLs; --write writes
         airframe/stls/wings/wing_tip_fairing_*.stl)
@@ -58,7 +69,8 @@ import nacelle64_assembly_check as a  # noqa: E402
 import sls_materials as sm  # noqa: E402
 
 PZ = a.PIVOT_Z
-R_COL = 27.0                    # collar boss radius (COLLAR_OD / 2)
+# collar RIM / trunnion flange radius (pod COLLAR_RIM_OD / 2, I-C 2026-12-14; was 27.0, the tube)
+R_COL = 28.8
 CLR = 1.0                       # running clearance, collar to fairing bore
 WALL = 2.0                      # outer thickening at the tilt axis (OD-24 item 2, CFD hold)
 R_BORE = R_COL + CLR            # 28.0
@@ -84,6 +96,14 @@ RHO = sm.rho_g_mm3(sm.PA_CF)    # g/mm^3
 SKIN = 1.5
 RHO_FOAM = 32.04e-6             # g/mm^3, 2 lb/ft3
 HOLE_D = 4.0                    # fill / vent / powder-escape hole, 0.16 in
+# R-E keeper (owner 2026-12-14): wire lock.  Pod groove at part u -3.65..-1.85, floor r 28.0, in a
+# band at r 28.8.  The fairing ribs (r 29.0 .. bore) flank it: 0.2 mm radial running clearance over
+# the band, and the 1/16 in wire (centre r 28.9, r 28.1..29.7) sits between them under the bore.
+KEEPER_GROOVE_U = (-3.65, -1.85)             # part u, mm (u = local X - TRUNNION_X0)
+RIB_W = 2.0                                  # mm, each rib, axially (AGENTS.md section 7 wall)
+RIB_R_IN = 29.0                              # mm
+WIRE_D = 0.0625 * 25.4                       # 1/16 in brass rod
+WIRE_R = 28.9                                # mm, centre radius of the pre-bent wire
 YZ = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]], float)
 
 
@@ -183,6 +203,20 @@ class Builder:
         mesh.fix_normals()
         return a.to_man(mesh)
 
+    def ribs(self) -> m.Manifold:
+        """R-E keeper ribs: r RIB_R_IN..bore, RIB_W wide each side of the groove, aft half only."""
+        out = None
+        x0 = a.TRUNNION_X0
+        for u0, u1 in ((KEEPER_GROOVE_U[0] - RIB_W, KEEPER_GROOVE_U[0]),
+                       (KEEPER_GROOVE_U[1], KEEPER_GROOVE_U[1] + RIB_W)):
+            ring = (m.Manifold.cylinder(u1 - u0, R_BORE + 0.5, R_BORE + 0.5, 160)
+                    - m.Manifold.cylinder(u1 - u0, RIB_R_IN, RIB_R_IN, 160)).rotate(
+                [0, 90, 0]).translate([x0 + u0, 0, PZ])
+            aft = m.Manifold.cube([u1 - u0 + 2, 2 * R_BORE + 4, R_BORE + 2]).translate(
+                [x0 + u0 - 1, -R_BORE - 2, PZ])
+            out = (ring ^ aft) if out is None else out + (ring ^ aft)
+        return out
+
     def part(self) -> m.Manifold:
         body = self.loft()
         x_hi = XA + SPAN + 2.0
@@ -192,7 +226,7 @@ class Builder:
         cy, cz = 0.5 * (pc[1] + pc[4]), 0.5 * (pc[2] + pc[5])
         pocket = m.Manifold.cylinder(x_hi - X0F + 4, 7.2, 7.2, 48).rotate(
             [0, 90, 0]).translate([X0F - 2, cy, cz])
-        return body - bore - pocket - self.wing
+        return (body - bore + self.ribs()) - pocket - self.wing
 
     def section_poly(self, x: float) -> Polygon:
         z, u, lo = self.outline(x)
@@ -289,6 +323,11 @@ def main(argv: list[str] | None = None) -> int:
         "foam_mass_g": round(float(foam.volume()) * RHO_FOAM, 2),
         "foam_centroid_local_mm": [round(float(c), 2) for c in a.to_trimesh(foam).center_mass],
         "fill_holes_yz_mm": [[round(y, 2), round(z, 2)] for y, z in holes],
+        "keeper_ribs": {"groove_u_mm": list(KEEPER_GROOVE_U), "rib_w_mm": RIB_W,
+                        "r_in_mm": RIB_R_IN, "r_out_mm": R_BORE,
+                        "volume_mm3": round(float((bld.ribs() ^ part).volume()), 1)},
+        "keeper_wire": {"d_mm": round(WIRE_D, 3), "centre_r_mm": WIRE_R,
+                        "arc_len_mm": round(np.pi * WIRE_R, 1)},
     }
     print(f"fairing + end plate: {part.status().name}, watertight {mesh.is_watertight}, "
           f"{a.cu_in(vol)} = {vol * RHO / 453.592:.3f} lbm ({vol * RHO:.1f} g) PA CF shell "

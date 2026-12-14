@@ -117,10 +117,10 @@ ON_AXIS_64 = [
          force="mesh").volume * base.RHO_PRINT,
      "published nacelle_trunnion_retainer_64mm_stbd.stl x PA CF density"),
     *[r for r in base.ON_AXIS if not r[0].startswith(("Trunnion", "2 x 6704", "3 x M3"))],
-    # SAE fit 2026-12-12: the sleeve/trunnion joint is #4-40.  ESTIMATE: the M3 row's 2.4 g scaled
-    # by thread major-diameter area (0.112 in / 3.0 mm)^2 = 0.90; weigh the purchased parts.
-    ("3 x #4-40 brass screw + inserts", 2.4 * (2.845 / 3.0) ** 2,
-     "ESTIMATE: M3 row 2.4 g x (2.845/3.0)^2, SAE fit 2026-12-12"),
+    # I-C (owner 2026-12-14): the flange joint is 3 x #2-56 brass SHCS + inserts.  ESTIMATE from
+    # the BOM rows SCREW-440-BRASS-TRUN (0.25 g) and INSERT-440-BRASS-TRUN (0.2 g); weigh them.
+    ("3 x #2-56 brass screw + inserts", 3 * (0.25 + 0.2),
+     "ESTIMATE: BOM SCREW-440-BRASS-TRUN + INSERT-440-BRASS-TRUN, I-C 2026-12-14"),
 ]
 
 

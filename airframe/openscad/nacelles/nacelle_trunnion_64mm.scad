@@ -277,14 +277,15 @@ REG_Z0          = GEAR_Z0 + GEAR_FACE;   // = 5.5, immediately inboard of the ge
 // [flattened] FLANGE_Z: value from its last assignment (override), kept at the first position
 FLANGE_Z        = 14.0;   // [mm] flange face, part-local z (= |X| 35.7)
 // [flattened] FLANGE_D: value from its last assignment (override), kept at the first position
-FLANGE_D        = 59.5;   // [mm] flange OD = the pod collar rim OD (I-A; was 54.0)
+FLANGE_D        = 57.6;   // [mm] flange OD = the pod collar rim OD (I-C, owner 2026-12-14; was 54.0)
 FLANGE_T        =   2.5;   // [mm] flange plate thickness (4 perimeters @ 0.6)
 // [flattened] BOLT_CIRCLE_D: value from its last assignment (override), kept at the first position
-BOLT_CIRCLE_D   = 51.42;  // [mm] 3 x #4-40.  I-A: smallest circle that puts the 0.183 in SHCS
-                           //      head 0.25 mm outside the magnet carrier (r 23.14).  On the old
-                           //      Ø45.5 circle the carrier roofed 66 % of each hole and the heads
-                           //      overlapped it by 2.71 mm (NAC-64-TRUN-BOLTS).
-BOLT_CLEAR_D    = fs_clear(FS_4_40);   // [mm] #4-40 free clearance, 0.1285 in (ASSUMED; was M3 3.3)
+BOLT_CIRCLE_D   = 50.34;  // [mm] 3 x #2-56 brass SHCS.  I-C (owner 2026-12-14, chosen over
+                           //      I-A's #4-40 so the wing-tip fairing grows only to r 31.8):
+                           //      smallest circle that puts the 0.140 in head 0.25 mm outside the
+                           //      magnet carrier (r 23.14).  On the old Ø45.5 #4-40 circle the
+                           //      carrier roofed 66 % of each hole (NAC-64-TRUN-BOLTS).
+BOLT_CLEAR_D    = fs_clear(FS_2_56);   // [mm] #2-56 free clearance, 0.096 in (I-C; was #4-40)
 N_BOLTS         =   3;
 
 // ── Ring magnet seat (WA-R9; the wing side is BUILT to these) ────────────────
@@ -476,8 +477,8 @@ SLOT_HALF_W     = 2.0 + 0.8;       // [mm] shaft radius + 0.8: sleeve running ga
 STOP_GAP_DEG    = (SLOT_HALF_W - STOP_SLEEVE_OD / 2) / SHAFT_R * 180 / PI;   // = 0.94 deg
 SLOT_A0         = SHAFT_AZ + STOP_TILT_MIN - STOP_MARGIN + STOP_GAP_DEG;     // = -0.06 deg
 SLOT_A1         = SHAFT_AZ + STOP_TILT_MAX + STOP_MARGIN - STOP_GAP_DEG;     // = 145.06 deg
-BOLT_ANGLES     = [176.2, 252.5, 328.8];    // [deg] I-A: inside the pod collar's solid arc
-                                            // 167.3..337.8 deg at r 25.71 (the rest is the
+BOLT_ANGLES     = [175.4, 252.5, 329.6];    // [deg] I-C: inside the pod collar's solid arc
+                                            // 167.3..337.8 deg at r 25.17 (the rest is the
                                             // pinion relief), 2.0 mm wall beside each insert;
                                             // measured by tools/trunnion_interface_brief.py
 // ── Retainer thread extension (R-E outer-race retention, owner 2026-12-14) ────
@@ -569,7 +570,7 @@ assert(GEAR_RF - BRG_OD / 2 >= 2.5,
 for (a = BOLT_ANGLES)
     assert(a > SLOT_A1 + 8 && a < SLOT_A0 + 360 - 8,
            "a flange bolt sits inside the drive-shaft slot");
-assert(BOLT_CIRCLE_D / 2 - fs_shcs_d(FS_4_40) / 2 >= (MAG_OD + 2 * WALL_T) / 2 + 0.2,
+assert(BOLT_CIRCLE_D / 2 - fs_shcs_d(FS_2_56) / 2 >= (MAG_OD + 2 * WALL_T) / 2 + 0.2,
        "flange screw head overlaps the magnet carrier (NAC-64-TRUN-BOLTS)");
 assert(FLANGE_D / 2 - BOLT_CIRCLE_D / 2 - BOLT_CLEAR_D / 2 >= 2.0,
        "flange hole to flange rim below 2.0 mm");
