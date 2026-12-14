@@ -173,6 +173,12 @@ def printed_by_ref() -> dict[str, float]:
         "PRINT-NOZ64-RING": noz["ring"],
         "PRINT-NOZ64-FLAP": noz["flap"],
         "PRINT-NOZ64-FLAP-SEAL": noz["flap_seal"],
+        "PRINT-NOZ64-BELLCRANK": 0.5 * (g("servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl")
+                                        + g("servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl")),
+        "PRINT-NOZ64-SERVO-COVER": 0.5 * (
+            g("servo/nacelle_nozzle_servo_cover_64mm_port_print.stl")
+            + g("servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl")
+        ),
         "PRINT-NAC64-ESC-COVER": 0.125 * sum(
             g(f"esc/nacelle_esc_cover_64mm_{s}_{b}_print.stl")
             for s in ("port", "stbd")

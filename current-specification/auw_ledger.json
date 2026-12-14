@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 75204382.147355,
-   "T_W": 1.395681,
+   "I_pitch_gmm2": 75214245.403204,
+   "T_W": 1.385,
    "cg": [
-    -0.110256,
-    347.907829,
-    157.439136
+    -0.109331,
+    347.8389,
+    157.365474
    ],
-   "k_pitch_mm": 105.22295,
-   "mass_g": 6792.383505
+   "k_pitch_mm": 104.82644,
+   "mass_g": 6844.763177
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 75563087.570144,
-   "T_W": 1.375631,
+   "I_pitch_gmm2": 75573032.468894,
+   "T_W": 1.365254,
    "cg": [
-    -0.108672,
-    347.488236,
-    157.892532
+    -0.107772,
+    347.423455,
+    157.8165
    ],
-   "k_pitch_mm": 104.71325,
-   "mass_g": 6891.383505
+   "k_pitch_mm": 104.324419,
+   "mass_g": 6943.763177
   },
   "hover_4000": {
-   "I_pitch_gmm2": 75349624.043874,
-   "T_W": 1.422444,
+   "I_pitch_gmm2": 75360374.164765,
+   "T_W": 1.411352,
    "cg": [
-    -0.11237,
-    347.18156,
-    158.87236
+    -0.111411,
+    347.116983,
+    158.78612
    ],
-   "k_pitch_mm": 106.329565,
-   "mass_g": 6664.583505
+   "k_pitch_mm": 105.921724,
+   "mass_g": 6716.963177
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 83940773.704249,
-   "T_W": 1.418613,
+   "I_pitch_gmm2": 83948328.89378,
+   "T_W": 1.40758,
    "cg": [
-    -0.112068,
-    337.910883,
-    159.145652
+    -0.111113,
+    337.91858,
+    159.057517
    ],
-   "k_pitch_mm": 112.076429,
-   "mass_g": 6682.583505
+   "k_pitch_mm": 111.644778,
+   "mass_g": 6734.963177
   }
  },
  "cooling_airflow": {
@@ -87,16 +87,18 @@
   "PRINT-NAC64-ESC-COVER": 7.38,
   "PRINT-NAC64-POD": 329.86,
   "PRINT-NAC64-TRUNNION": 9.85,
+  "PRINT-NOZ64-BELLCRANK": 0.4,
   "PRINT-NOZ64-FLAP": 4.66,
   "PRINT-NOZ64-FLAP-SEAL": 5.07,
   "PRINT-NOZ64-RING": 6.7,
+  "PRINT-NOZ64-SERVO-COVER": 3.97,
   "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.083941,
-  "I_lbm_in2": 286.840287,
+  "I_kg_m2": 0.083948,
+  "I_lbm_in2": 286.866104,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.412458
+  "k_pitch_in": 4.395464
  },
  "rows_hover": [
   {
@@ -401,30 +403,6 @@
   },
   {
    "cg": [
-    187.8,
-    365.0,
-    149.1
-   ],
-   "kind": "PRINT",
-   "mass_g": 0.95,
-   "name": "wing_tilt_pinion_port",
-   "ref": "(wing tilt pinion)",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    -187.8,
-    365.0,
-    149.1
-   ],
-   "kind": "PRINT",
-   "mass_g": 0.95,
-   "name": "wing_tilt_pinion_stbd",
-   "ref": "(wing tilt pinion)",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
     181.4,
     371.9,
     146.8
@@ -694,7 +672,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 1000.58,
+   "mass_g": 1000.57,
    "name": "Nacelle port rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -706,7 +684,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 1000.58,
+   "mass_g": 1000.57,
    "name": "Nacelle stbd rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -2014,7 +1992,7 @@
     146.9
    ],
    "kind": "BOM",
-   "mass_g": 5.64,
+   "mass_g": 10.34,
    "name": "SCREW-M3-BUTTON-8 (port)",
    "ref": "SCREW-M3-BUTTON-8",
    "source": "BOM Unit_Mass_g; at the port nacelle pivot"
@@ -2026,10 +2004,298 @@
     146.9
    ],
    "kind": "BOM",
-   "mass_g": 5.64,
+   "mass_g": 10.34,
    "name": "SCREW-M3-BUTTON-8 (stbd)",
    "ref": "SCREW-M3-BUTTON-8",
    "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 4.0,
+   "name": "SCREW-M3-CSK-MOTOR (port)",
+   "ref": "SCREW-M3-CSK-MOTOR",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 4.0,
+   "name": "SCREW-M3-CSK-MOTOR (stbd)",
+   "ref": "SCREW-M3-CSK-MOTOR",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 4.4,
+   "name": "INSERT-256-BRASS-ESC (port)",
+   "ref": "INSERT-256-BRASS-ESC",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 4.4,
+   "name": "INSERT-256-BRASS-ESC (stbd)",
+   "ref": "INSERT-256-BRASS-ESC",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.1,
+   "name": "SCREW-172-SHCS-CM07 (port)",
+   "ref": "SCREW-172-SHCS-CM07",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.1,
+   "name": "SCREW-172-SHCS-CM07 (stbd)",
+   "ref": "SCREW-172-SHCS-CM07",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.14,
+   "name": "NUTPLATE-172-CM07 (port)",
+   "ref": "NUTPLATE-172-CM07",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.14,
+   "name": "NUTPLATE-172-CM07 (stbd)",
+   "ref": "NUTPLATE-172-CM07",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.1,
+   "name": "TAB-SS-CM07 (port)",
+   "ref": "TAB-SS-CM07",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.1,
+   "name": "TAB-SS-CM07 (stbd)",
+   "ref": "TAB-SS-CM07",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.94,
+   "name": "SCREW-256-COVER-NSV (port)",
+   "ref": "SCREW-256-COVER-NSV",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.94,
+   "name": "SCREW-256-COVER-NSV (stbd)",
+   "ref": "SCREW-256-COVER-NSV",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.4,
+   "name": "INSERT-256-BRASS-NSV (port)",
+   "ref": "INSERT-256-BRASS-NSV",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.4,
+   "name": "INSERT-256-BRASS-NSV (stbd)",
+   "ref": "INSERT-256-BRASS-NSV",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 4.23,
+   "name": "PRINT-NOZ64-SERVO-COVER (port)",
+   "ref": "PRINT-NOZ64-SERVO-COVER",
+   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 4.23,
+   "name": "PRINT-NOZ64-SERVO-COVER (stbd)",
+   "ref": "PRINT-NOZ64-SERVO-COVER",
+   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 7.24,
+   "name": "PINION-TILT-14T (port)",
+   "ref": "PINION-TILT-14T",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 7.24,
+   "name": "PINION-TILT-14T (stbd)",
+   "ref": "PINION-TILT-14T",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.1,
+   "name": "PIN-SPRING-15X8 (port)",
+   "ref": "PIN-SPRING-15X8",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.1,
+   "name": "PIN-SPRING-15X8 (stbd)",
+   "ref": "PIN-SPRING-15X8",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
+  },
+  {
+   "cg": [
+    45.8,
+    353.3,
+    181.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "SCREW-M25-GM-TILT (port)",
+   "ref": "SCREW-M25-GM-TILT",
+   "source": "BOM Unit_Mass_g; tilt bracket centroid (placed STL)"
+  },
+  {
+   "cg": [
+    -45.2,
+    353.3,
+    181.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "SCREW-M25-GM-TILT (stbd)",
+   "ref": "SCREW-M25-GM-TILT",
+   "source": "BOM Unit_Mass_g; tilt bracket centroid (placed STL)"
+  },
+  {
+   "cg": [
+    45.8,
+    353.3,
+    181.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.2,
+   "name": "SETSCREW-440-TILT (port)",
+   "ref": "SETSCREW-440-TILT",
+   "source": "BOM Unit_Mass_g; tilt bracket centroid (placed STL)"
+  },
+  {
+   "cg": [
+    -45.2,
+    353.3,
+    181.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.2,
+   "name": "SETSCREW-440-TILT (stbd)",
+   "ref": "SETSCREW-440-TILT",
+   "source": "BOM Unit_Mass_g; tilt bracket centroid (placed STL)"
   },
   {
    "cg": [
@@ -2309,10 +2575,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2380.184,
+  "BOM": 2434.481143,
   "GAP": 295.9714,
-  "NACELLE": 2008.968244,
-  "PRINT": 1979.459861
+  "NACELLE": 2008.9416,
+  "PRINT": 1977.569035
  },
  "thrust_gf": 9480.0,
  "unclassified": []

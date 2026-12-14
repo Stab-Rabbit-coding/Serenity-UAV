@@ -222,8 +222,8 @@ PRINTED = [
     ("PRINT-TILT-WHEEL", "fuselage/cargo/tilt_actuator_wheel.stl", 1, ("dx", -89.2)),
     ("PRINT-TILT-BRAKE-GUIDE", "fuselage/cargo/tilt_brake_guide.stl", 1, "hull"),
     ("PRINT-TILT-BRAKE-GUIDE", "fuselage/cargo/tilt_brake_guide_stbd.stl", 1, "hull"),
-    ("(wing tilt pinion)", "wings/wing_tilt_pinion_port.stl", 1, "hull"),
-    ("(wing tilt pinion)", "wings/wing_tilt_pinion_stbd.stl", 1, "hull"),
+    # (wing tilt pinion) rows removed 2026-12-14: the pinion is MACHINED brass or steel, never
+    # printed, so it is priced from BOM PINION-TILT-14T (mesh volume x 8.5 g/cm3) below.
     # OD-17 option D (owner 2026-11-11): wing-fixed aft fairing + rounded end plate, one per side
     ("PRINT-WING-TIP-FAIRING", "wings/wing_tip_fairing_port.stl", 1, "hull"),
     ("PRINT-WING-TIP-FAIRING", "wings/wing_tip_fairing_stbd.stl", 1, "hull"),
@@ -349,7 +349,20 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SHAFT-TILT-4MM": (2, SHAFT_ST),
     "BUSH-TILT-4MM": (4, SHAFT_ST),
     "GEAR-TILT-FUS-38T": (4, SHAFT_ST),
-    "SCREW-M3-BUTTON-8": (24, "pivot"),
+    "SCREW-M3-BUTTON-8": (44, "pivot"),   # BOM qty since the SAE fit (2026-12-12); was 24
+    # 2026-12-14 Theme N build-guide review: hardware the guide now names (BOM rows added).
+    "SCREW-M3-CSK-MOTOR": (16, "pivot"),
+    "INSERT-256-BRASS-ESC": (44, "pivot"),
+    "SCREW-172-SHCS-CM07": (2, "pivot"),
+    "NUTPLATE-172-CM07": (2, "pivot"),
+    "TAB-SS-CM07": (2, "pivot"),
+    "SCREW-256-COVER-NSV": (4, "pivot"),
+    "INSERT-256-BRASS-NSV": (4, "pivot"),
+    "PRINT-NOZ64-SERVO-COVER": (2, "pivot"),   # not yet in the roll-up: fold in at the next re-bake
+    "PINION-TILT-14T": (2, "pivot"),
+    "PIN-SPRING-15X8": (2, "pivot"),
+    "SCREW-M25-GM-TILT": (4, "tilt"),
+    "SETSCREW-440-TILT": (4, "tilt"),
     "MESH-FOD-NOSEEUM": (4, "pivot"),
 }
 
@@ -384,6 +397,11 @@ NACELLE = {
     "WIRE-28AWG-NAC": "nav 3-core in the nacelle roll-up",
     "HALL-RING-MAG": "ring magnet on the tilt axis in the nacelle roll-up",
     "STUD-M3-BRASS": "4 disconnect-bay studs per nacelle, at the bay, in the nacelle roll-up",
+    "SCREW-440-BRASS-TRUN": "3 x #4-40 brass trunnion screws per nacelle in the nacelle roll-up",
+    "INSERT-440-BRASS-TRUN": "3 x #4-40 collar inserts per nacelle in the nacelle roll-up",
+    "PRINT-NOZ64-BELLCRANK": "bellcrank in the nacelle roll-up servo-drive lump",
+    "PIN-2X12-BELLCRANK": "bellcrank pivot dowel in the nacelle roll-up servo-drive lump",
+    "CORD-NOZ64-SPRING": "spring cord in the nacelle roll-up servo-drive lump",
 }
 
 EXCLUDED = {
