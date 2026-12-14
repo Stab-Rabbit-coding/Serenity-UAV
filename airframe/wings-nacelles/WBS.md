@@ -2234,6 +2234,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             with x 1.45 over the 1.5 factor but holds closed continuously at only x 0.38.  At today's
             hinge station (brief F moves it to the canonical root).  Recommended: the L1 near-toggle linkage
             (NAC-64-SERVO-L1), continuous x 1.96 closed and x 1.94 open, 6.0 V rail.
+            **2026-12-14 F1 re-check (load study section 9):** through the adopted F1-B drive the
+            continuous closed hold is x 1.48 over the 1.5 factor on the 1-D design load (9.5 N gas at
+            the ear) and **x 0.96 with the section 8 CFD ratio 1.65**; closed exit 75.1 % confirmed.
+            The section 8 CFD ran on a mis-angled profile (69.5 % exit); a three-mesh grid study on
+            the corrected profile is under way. Fail-open net at the open stop 0.21 N (spring 2.0 N
+            less 1.79 N suction), before friction: carry into the U8 spring re-size.
             - [x] **NAC-64-SERVO-L1 — SUPERSEDED 2026-11-22 by NAC-64-SERVO-F1B (F1 adopted; L1 was
                 computed at the old hinge station).**
                 `tools/nozzle64_linkage_ma.py`: horn 4.0 mm kept, re-indexed to -82 deg at closed;

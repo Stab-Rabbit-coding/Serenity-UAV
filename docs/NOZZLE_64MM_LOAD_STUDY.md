@@ -291,6 +291,46 @@ Sources: REF-MAT-015/016/017, 3DS-30101D via `docs/SLS_MATERIAL_SELECTION_3DSYST
 
 **Also found.** The CFD moment is 1.65 times the 1-D value, which raises the servo closed-hold requirement in Finding 1 by the same factor. `tools/nozzle64_flap_loads.py` still carries F0 constants (R_HINGE 34.5, FLAP_L 36, PIN_O 38.0) and reports the F1 closed exit at 69.5 % of bore against the 75 % target; re-check both before the next drive sizing.
 
+## 9. F1 re-check: flap-loads tool on the as-built geometry, servo hold through F1-B (2026-12-14)
+
+**Why.** Section 8 found `tools/nozzle64_flap_loads.py` still carrying F0 constants (flap 36 mm, cam
+band to 38.0 mm, flap 0.098 in). It rendered the F1 flaps (46.6 mm, 0.115 in) at F0 angles, so it read
+the closed exit as 69.5 % of the bore and computed the servo need through the retired generator force
+chain (50.4 N per N·m). The tool now reads every iris constant from the SCAD (OpenSCAD echo, F1) and
+the ear advantage from the adopted F1-B drive by virtual work (`tools/nozzle64_f1_drive.py`).
+Output: `docs/figures/nozzle64_flap_loads_f1.json` / `.png`; the F0 record
+`nozzle64_flap_loads.json` is kept because `tools/nozzle64_hinge_root_brief.py` calibrates against it.
+
+**Exit area: confirmed.** Closed (φ 9.41°): flow exit 0.946 in (24.03 mm) = **75.1 %** of the bore.
+Open (φ −2.48°): 1.315 in (33.39 mm) = 104.3 % (the 0.21 mm shortfall is the slice 0.7 mm short of the
+tip, as in Finding 2). The 69.5 % reading was the F0-constants error, not the geometry.
+
+**Gas load (1-D, F1, closed, full throttle).** Constant thrust at V_NE (design): 10.57 lbf (47.0 N)
+radial on all flaps, hinge moment 6.74 lbf·in (0.762 N·m), **2.14 lbf (9.5 N) at the ring ear**; centre
+of pressure 0.64 in (16.2 mm) along the 1.81 in (46.1 mm) wetted face. The F1-B tool's calibrated load
+(9.80 N) agrees within 3 %.
+
+**Servo hold through F1-B** (advantage 578 N per N·m at closed, 57 minimum; CM07 continuous
+0.45 kgf·cm, stall 1.80 kgf·cm at 6.0 V; spring 2.0 N; factor 1.5):
+
+| Gas load basis | Hold need at the ear | × 1.5 | CM07 continuous via F1-B | Continuous margin, closed | 6 V stall, worst point |
+| --- | --- | --- | --- | --- | --- |
+| 1-D | 2.59 lbf (11.5 N) | 3.88 lbf (17.3 N) | 5.74 lbf (25.5 N) | **× 1.48** (holds to ring 0.74°) | × 1.90 |
+| 1-D × 1.65 (section 8 CFD ratio) | 3.98 lbf (17.7 N) | 5.96 lbf (26.5 N) | 5.74 lbf (25.5 N) | **× 0.96** (short by 4 %) | × 1.28 |
+
+The CFD ratio is applied only to the opening (closed-side) load, because it was measured on the
+converging case. **Caution on that ratio:** the section 8 CFD profile was produced by the same
+mis-set tool, so it modelled the F1 flaps at the F0 angle (exit 69.5 %, q_e 16,168 Pa), not the
+as-built 75 % exit. The grid-convergence study below re-runs the CFD on the corrected profile.
+
+**Fail-open at the open stop (1-D).** Near the open end the diverging flaps see suction toward
+closed: 0.40 lbf (1.79 N) at the ear against the 0.45 lbf (2.0 N) spring, a net **0.05 lbf (0.21 N)**
+toward open before friction. Fail-open there rests on the unmeasured ring-and-flap friction (bench U8)
+and on the 1-D suction estimate; it is flagged for the U8 spring re-size (WBS NAC-64-SERVO-HOLD).
+
+**Grid convergence (CFD on the corrected profile).** In progress; see the WBS note
+NAC-64-SERVO-HOLD for status.
+
 ## Changelog
 
 - 2026-11-21 — first issue (Claude Opus 5.5). Closed at 16.96°: flow exit 67.7 %, open 97.1 %;
@@ -309,3 +349,6 @@ Sources: REF-MAT-015/016/017, 3DS-30101D via `docs/SLS_MATERIAL_SELECTION_3DSYST
 - 2026-11-21 — revision 5 (Claude Opus 5.5): corrects the reading of the owner's hinge direction.
   The owner wants the hinge moved forward to the canonical petal root with petals to the canonical
   tip (brief F), not held at today's station; this study's numbers stay valid for today's station.
+- 2026-12-14 — section 9 (Claude Opus 5.5): flap-loads tool re-based on the F1 SCAD and the F1-B
+  drive; closed exit 75.1 % confirmed; continuous hold × 1.48 (1-D) / × 0.96 (CFD × 1.65); fail-open
+  net 0.21 N at the open stop; the section 8 CFD profile found to be at the F0 angle.
