@@ -19,6 +19,30 @@ for its owning theme, not redesigned here.
   per-feature renders; that attribution is left open below.
 - All AUW figures are the `hover_twin_2200` configuration unless stated.
 
+## 0. Status after the S6 close (draft update, 2026-12-14)
+
+DRAFT for owner review. Each line cites the record it rests on. Lines marked **GUESS** are
+inferences not yet confirmed against a record; confirm or strike before merge.
+
+| Review item | Status | Evidence |
+| --- | --- | --- |
+| Keeper wire brass → nylon (§1) | **Resolved in design**; bench pull-out still open | Ledger KEEPER-WIRE-NAC64 0.2 g per side at 4cfc2a5; `airframe/wings-nacelles/WBS.md` NAC-64-TRUN-AXIAL sub-note "MASS-01 (2026-12-14)" |
+| Need for the retaining ring (NAC-64-TRUN-AXIAL) | **Resolved** (the need is met by R-E) | `airframe/wings-nacelles/WBS.md` NAC-64-TRUN-AXIAL, `[x]` DONE 2026-12-14 |
+| Tandem thrust factor (MASS-02 "Related") | **Resolved in the ledger** (0.9 ASSUMED applied); thrust-stand test still open | Commit 1b41117 (PR #326); `tools/auw_ledger.py` prints "tandem 0.9 (ASSUMED) = 8532 gf (18.81 lbf)"; NAC-64-TANDEM-FACTOR still `[ ]` |
+| Ring and extension shortening, about −0.0044 lbm (−2 g) | Open: waits on the printed-thread coupon (bench) | NAC-64-TRUN-AXIAL "OPEN (bench): printed thread coupon" |
+| Wear plate N1 → N2, about −0.046 lbm (−21 g) | Open: owner re-decision; N2 needs its own wear test | NAC-64-NOZ-WEARPLATE `[x]` built as N1; NAC-64-NOZ-WEARTEST `[ ]` not run |
+| ESC cover screws, up to −0.040 lbm (−18 g) | Open: needs the ESC-bay thermal number | ESC70 thermal bench still group C in `docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md` |
+| Tilt pinion to anodized aluminum, about −0.021 lbm (−9.7 g) | Open: owner call; wear against PA-CF UNVERIFIED | No WBS item opened yet (**GUESS** that one is wanted; owner to confirm) |
+| Pod +0.251 lbm (+114 g) attribution by feature | Open | Needs per-feature renders; not started |
+| Junction CFD for the regrown fairing (NAC-64-FAIR-CFD) | Open | `airframe/wings-nacelles/WBS.md` NAC-64-FAIR-CFD `[ ]` |
+
+**Record discrepancy found in this update:** root `WBS.md` §0.15 MASS-02 gives the heaviest
+configuration on 2026-12-14 as "15.34 lbm (6,952.7 g)". The ledger at every 2026-12-14 commit
+before this review (c08b463, f41ef48, 038ae1d, 9d79a2f) gives 6,957.5 g, which is the 15.34 lbm
+figure; 6,952.7 g would be 15.33 lbm. **GUESS:** the gram figure is a transcription slip and
+should read 6,957.5 g (now 6,954.6 g, 15.33 lbm, after the keeper-wire cut). Owner to confirm
+before the WBS line is changed.
+
 ## 1. Lighter design built in this review
 
 | Change | Before | After | Saving |
@@ -34,19 +58,29 @@ for its owning theme, not redesigned here.
   - It is non-ferrous.
   - The ends are heat-formed into bulbs rather than bent.
 - **Still open:** a pull-out bench check (UNVERIFIED).
-- **Ledger:** AUW **6,748.7 → 6,745.8 g** (heaviest_4000_payload 6,957.5 → 6,954.6 g); pivot
-  residual unchanged at +0.051 mm.
+- **Ledger:** AUW **14.878 → 14.872 lbm (6,748.7 → 6,745.8 g)** (heaviest_4000_payload
+  15.339 → 15.332 lbm (6,957.5 → 6,954.6 g)); pivot residual unchanged at +0.002 in
+  (+0.051 mm).
 
 ## 2. Today's changes (2026-12-14)
 
-Ledger steps, `hover_twin_2200`:
+Ledger steps, `hover_twin_2200`, every commit of PR #326 (first-parent history of
+`refs/pull/326/head`) that moved `current-specification/auw_ledger.json`. The PR as a whole took
+AUW from 14.693 to 14.878 lbm (6,664.6 to 6,748.7 g), **+0.186 lbm (+84.2 g)**; the steps below
+sum to that figure within rounding (+84.3 g).
 
-| Step (PR #326) | ΔAUW | Rows |
-| --- | --- | --- |
-| Theme N hardware now named in the guide and BOM | +52.4 g | see §3 (these parts existed but were not counted) |
-| Nozzle retention ears (NAC-64-NOZ-RET-F1) | +2.9 g | 2 × #2-56 screws 0.3 g, 2 inserts 0.2 g, ears 0.43 g, per side |
-| Tilt hard stops (NAC-64-TILT-STOPS) | +0.5 g | brass sleeve 0.2 g per side, flange slot change |
-| Trunnion I-A + R-E, then I-C (NAC-64-TRUN-*) | +16.8 g | per side, measured on the meshes before (ee1e717) and now: pod +2.34 g, trunnion +2.88 g, retaining ring +1.93 g, keeper wire +1.70 g, fairing +0.33 g, flange screws and inserts −0.81 g |
+| Step (PR #326) | Commit | ΔAUW | Rows |
+| --- | --- | --- | --- |
+| Pivot re-converged for 0.115 in flaps, parts re-baked | 01c5c54 | −0.0002 lbm (−0.1 g) | re-bake noise |
+| Brief N1 bronze cam-slot wear plate, then review fixes | a4778c4, cd267c0 | +0.040 lbm (+18.2 g) | nacelle roll-up +8.98 g per side at a4778c4, +0.2 g in cd267c0. §3 carries the plate at +20.6 g (+0.6 g screws); **GUESS:** the 3.0 g gap is the ring relief cut for the plate. Confirm from `tools/nacelle_mass_cg_64.py` rows. |
+| Theme N hardware now named in the guide and BOM | 3d583c2 | +0.116 lbm (+52.4 g) | see §3 (these parts existed but were not counted) |
+| Nozzle retention ears (NAC-64-NOZ-RET-F1) | 97a8299 (merged at f05e94a) | +0.0064 lbm (+2.9 g) | per side: 2 × #2-56 screws 0.3 g each, 2 inserts 0.2 g each, ears 0.43 g |
+| Tilt hard stops (NAC-64-TILT-STOPS) | ee1e717 (merged at 5dc52c3) | +0.0011 lbm (+0.5 g) | brass sleeve 0.2 g per side, flange slot change |
+| **SPAR-20-9: rotating-spar BOM rows and spar-keyed Hall hub retired (a cut)** | 806ef64 | **−0.014 lbm (−6.3 g)** | PRINT-HALL-HUB −3.17 g per side (the only ledger row that moved) |
+| Trunnion I-A + R-E, then I-C (NAC-64-TRUN-*) | 094f227 (merged at bc19447), 9d79a2f | +0.037 lbm (+16.7 g) | per side, measured on the meshes before (ee1e717) and now: pod +2.34 g, trunnion +2.88 g, retaining ring +1.93 g, keeper wire +1.70 g, fairing +0.33 g, flange screws and inserts −0.81 g (the mesh sum is +16.8 g; the ledger steps are +11.9 g and +4.8 g) |
+
+The earlier draft listed only four of these steps (+72.6 g). The wear-plate step and the
+SPAR-20-9 cut are added here so that rule 3 (before and after values) covers the whole PR.
 
 ### 2a. Wing-tip fairing (+42.0 g since 2026-11-07)
 
@@ -87,7 +121,7 @@ Ledger steps, `hover_twin_2200`:
 | Pod 275.6 → 332.6 g each | +114 g | ESC bays and their G1/H1 housings, cover doublers and bosses, F1 nozzle features, wire channels, the 0.100 in SAE skin | Per-feature attribution needs per-feature renders (main's history is squash-merged) | **Open:** attribute by feature; the WEIGHT-13LB pod foam core plan (−115 g) is the standing candidate |
 | Flaps 0.115 in (owner 2026-12-13, NAC-64-NOZ-FLAP-T) | +10.4 g | Printed-flat stiffness at the F1 load (`docs/NOZZLE_64MM_LOAD_STUDY.md`) | Thinner flaps fail the stiffness case the owner set | Justified by the owner decision; no lighter option meets it |
 | Bronze cam-slot wear plate (Brief N, N1) | +20.6 g (+0.6 g screws) | 100,000-stroke cam-slot life (owner spec) | **N2 (tribo-grade SLS ring) was about 0 g.** The owner chose N1 for stiffness and creep confidence. | **Owner re-decision candidate under MASS-01**, about −21 g; N2 needs its own wear test |
-| Tilt pinion, machined brass, 7.24 g each (was priced as a 0.95 g print) | +12.6 g | 14T m0.8 pinion against the printed 50T ring gear; non-ferrous near the encoder | Hard-anodised 7075 aluminium is non-ferrous and stronger than brass, at about 2.4 g each | **Candidate, about −9.7 g:** wear against the PA-CF ring gear is UNVERIFIED; owner call |
+| Tilt pinion, machined brass, 7.24 g each (was priced as a 0.95 g print) | +12.6 g | 14T m0.8 pinion against the printed 50T ring gear; non-ferrous near the encoder | Hard-anodized 7075 aluminum is non-ferrous and stronger than brass, at about 2.4 g each | **Candidate, about −9.7 g:** wear against the PA-CF ring gear is UNVERIFIED; owner call |
 | ESC cover fastening: 44 × #2-56 screws (0.47 g each, ESTIMATE) + 44 inserts (0.2 g) | +29.5 g | 8 hinged ESC bay covers, 5–6 screws each | Nylon #2-56 screws (about 0.06 g) save about 18 g, but the bays run hot (ESC case temperature UNVERIFIED). Fewer screws per cover is the other path. | **Candidate, up to about −18 g:** needs the ESC-bay thermal number; the 0.47 g screw mass is itself an M3-based estimate to weigh |
 | Nozzle servo cover, printed | +8.5 g | Access to the CM07 servo | Already at the printed floor | Justified |
 | Motor screws, 16 × M3 countersunk | +8.0 g | The QF2822 motor's own metric threads (the named SAE exception) | None | Justified (counted, not added) |
@@ -102,10 +136,13 @@ Ledger steps, `hover_twin_2200`:
 
 ## 5. Summary
 
-- **Cut built and measured:** keeper wire, −2.9 g. AUW 6,748.7 → 6,745.8 g.
-- **Candidates for the owner (MASS-02), largest first:**
-  - wear plate N1 → N2, about −21 g;
-  - ESC cover screws to nylon or fewer screws, up to about −18 g;
-  - pinion to anodised aluminium, about −9.7 g;
-  - retaining ring and extension shortened, about −2 g.
-- **Open:** per-feature attribution of the pod's +114 g.
+- **PR #326 in total:** +0.186 lbm (+84.2 g), including one cut (SPAR-20-9, −0.014 lbm
+  (−6.3 g)).
+- **Cut built and measured:** keeper wire, −0.0064 lbm (−2.9 g). AUW 14.878 → 14.872 lbm
+  (6,748.7 → 6,745.8 g).
+- **Candidates for the owner (MASS-02), largest first,** together about −0.112 lbm (−50.7 g):
+  - wear plate N1 → N2, about −0.046 lbm (−21 g);
+  - ESC cover screws to nylon or fewer screws, up to about −0.040 lbm (−18 g);
+  - pinion to anodized aluminum, about −0.021 lbm (−9.7 g);
+  - retaining ring and extension shortened, about −0.004 lbm (−2 g).
+- **Open:** per-feature attribution of the pod's +0.251 lbm (+114 g).
