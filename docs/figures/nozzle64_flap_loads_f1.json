@@ -724,19 +724,20 @@
   "stroke": {
    "1d": {
     "cont_margin_closed": 1.4785721766552076,
-    "cont_margin_open": 0.8384798513279655,
+    "cont_margin_open": 8.102442945866999,
     "cont_margin_min": 0.47441211321130067,
     "stall6_margin_min": 1.8976484528452027,
     "continuous_hold_to_ring_deg": 0.7421875
    },
    "cfd": {
     "cont_margin_closed": 0.9619721457689653,
-    "cont_margin_open": 0.8384798513279655,
+    "cont_margin_open": 8.102442945866999,
     "cont_margin_min": 0.32057017314202335,
     "stall6_margin_min": 1.2822806925680934,
     "continuous_hold_to_ring_deg": 0.0
    }
-  }
+  },
+  "fail_open_net_at_open_N": 0.20696964037387477
  },
  "balance": [
   {

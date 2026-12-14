@@ -323,7 +323,13 @@ def main(argv: list[str] | None = None) -> int:
     gas_s = np.interp(ring_ma, th_d, g_d)
     stroke = {}
     for tag, kf in (("1d", 1.0), ("cfd", a.cfd_ratio)):
-        req = FS * (SPRING_EAR_N + kf * np.maximum(gas_s, 0.0))
+        # Signed gas, as nozzle64_f1_drive.py: at the diverging open end the 1-D gas is suction
+        # toward closed and assists the servo.  The CFD ratio was measured on the closed
+        # (converging) case only, so it scales the OPENING part of the load and nothing else.
+        g = kf * np.maximum(gas_s, 0.0) + np.minimum(gas_s, 0.0)
+        req = FS * (SPRING_EAR_N + g)
+        if np.any(req <= 0.0):
+            raise SystemExit("gas toward closed exceeds the spring: hold requirement undefined")
         m = ma * cont / req
         j = int(np.argmax(m < 1.0)) if np.any(m < 1.0) else len(m) - 1
         stroke[tag] = {"cont_margin_closed": float(m[0]), "cont_margin_open": float(m[-1]),
@@ -334,7 +340,8 @@ def main(argv: list[str] | None = None) -> int:
     res["need"] = {"hold_design_N": need_hold, "hold_design_cfd_N": need_cfd,
                    "hold_nominal_N": SPRING_EAR_N + nominal["F_ear_N"],
                    "gas_design_N": design["F_ear_N"], "gas_nominal_N": nominal["F_ear_N"],
-                   "cfd_ratio": a.cfd_ratio, "fs": FS, "stroke": stroke}
+                   "cfd_ratio": a.cfd_ratio, "fs": FS, "stroke": stroke,
+                   "fail_open_net_at_open_N": float(SPRING_EAR_N + gas_s[-1])}
     print(f"\nF1-B drive (adopted, virtual work): {ma_c:.0f} N at the ear per N.m at closed, "
           f"{ma.min():.0f} minimum")
     for tag, nh in (("1-D", need_hold), (f"CFD x{a.cfd_ratio:.2f}", need_cfd)):
@@ -345,6 +352,8 @@ def main(argv: list[str] | None = None) -> int:
               f"x{st['cont_margin_closed']:.2f} (holds to ring "
               f"{st['continuous_hold_to_ring_deg']:.2f} deg; 6 V stall worst "
               f"x{st['stall6_margin_min']:.2f})")
+    print(f"  fail-open at the open stop, 1-D: spring {SPRING_EAR_N} + gas {gas_s[-1]:.2f} = "
+          f"{SPRING_EAR_N + gas_s[-1]:.2f} N toward open (friction not included; bench U8)")
     for v, c in cap.items():
         print(f"  CM07 {v} V at closed: stall {c['stall_N']:.1f} N, "
               f"continuous {c['cont_N']:.2f} N at the ear")
