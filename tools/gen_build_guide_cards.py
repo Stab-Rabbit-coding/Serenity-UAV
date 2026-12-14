@@ -585,11 +585,12 @@ CARDS = [
             ("8+8", "master + seal flaps, 0.115 in, printed flat", "PRINT-NOZ64-FLAP*"),
             ("16+16", "3 x 18 hinge + 2 x 4 follower dowels", "PIN-3X18 / PIN-2X4"),
             ("2", "CM07 servo, bellcrank, push rod, spring cord", "SERVO-KST-CM07"),
+            ("4 + 4", "#2-56 x 3/16 button-head + inserts, pod ears", "SCREW-256-BH-NOZ64"),
         ],
         steps=[
             "Screw the bronze wear plate to the ring; ring over the throat housing (2B-1).",
             "Hang 8 flaps, master/seal alternating: 3 x 18 hinge pin + 2 x 4 follower pin each.",
-            "Spigot + key lugs into the pod bore; nozzle RETENTION is OPEN (NAC-64-NOZ-RET-F1).",
+            "Spigot + key lugs into the pod bore; 2 x #2-56 x 3/16 button-head through the pod ears.",
             "CM07: aft lug #1-72 into the nut plate, forward lug under the spring tab.",
             "Horn, link, bellcrank, rod ball in the OPEN cup; spring cord; stop tab both ends.",
             "Fail-safe: servo unpowered, push the ring to 75 % and release; the cord returns it "

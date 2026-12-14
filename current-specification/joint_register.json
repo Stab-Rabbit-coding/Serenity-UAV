@@ -1247,6 +1247,52 @@
       "notes": "2026-12-14 Theme N build-guide review: per nacelle; NSV_F1_COVER_SCREWS. Guide 2C step 7."
     },
     {
+      "id": "J-NOZ64-POD-EARS",
+      "name": "Nozzle module to pod (F1 retention ears)",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "SCREW-256-BH-NOZ64",
+        "INSERT-256-BRASS-NOZ64"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "#2-56 x 3/16 in button-head socket cap screw",
+          "size": "#2-56",
+          "count": 2,
+          "material": "alloy steel"
+        },
+        {
+          "type": "brass heat-set insert",
+          "size": "#2-56",
+          "count": 2,
+          "material": "brass"
+        }
+      ],
+      "members": [
+        {
+          "part": "pod F1 nozzle ears (az 302/316, integral to the pod)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "nozzle throat housing bosses (NZ64_BOSS_AZ)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "2 x radial #2-56 button-head screws through the pod ears into the housing boss inserts at NOZZLE_RING_Z + 5 mm; spigot + 30/150 key lugs locate",
+      "load_case": null,
+      "unknown_fields": [
+        "screw torque",
+        "ear bearing strength",
+        "pull-out of the 4.0 mm insert under the nozzle axial gas load"
+      ],
+      "notes": "2026-12-14 NAC-64-NOZ-RET-F1 (owner: pod ears + #2-56). Per nacelle. nacelle_pod_64mm_tandem.scad f1_nozzle_ears(). Also the stage-2 cartridge's aft lock. Guide 2B-2 step 6."
+    },
+    {
       "id": "J-NOZ64-BELLCRANK-PIVOT",
       "name": "F1-B bellcrank on its radial pivot dowel",
       "subsystem": "nacelles",

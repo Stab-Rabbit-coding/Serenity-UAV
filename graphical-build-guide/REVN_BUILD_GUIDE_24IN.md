@@ -636,10 +636,16 @@ with its wear plate (2B-1), 4 master flaps (`nacelle_nozzle_flap_64mm_print.stl`
    (3 mm) spigot into the pod's sleeve bore with its two key lugs in the 30° and 150° slots, until the
    spigot bears on the cartridge's aft face. **Do not bond it:** the nozzle comes off for cartridge
    service.
-6. **Retain the module.** **OPEN (WBS NAC-64-NOZ-RET-F1):** the housing carries two radial #2-56
-   inserts at az 302° and 316°, but under the F1 layout the pod has no part for their captive screws
-   to pass through (the F0 spine extension that held them is gone). The retention is being designed.
-   **Do not run the EDFs until the nozzle is retained:** the nozzle is also the cartridge's aft lock.
+6. **Retain the module** (WBS NAC-64-NOZ-RET-F1, joint J-NOZ64-POD-EARS). First set one #2-56 brass
+   heat-set insert (`INSERT-256-BRASS-NOZ64`) in each of the housing's two radial bosses at az 302° and
+   316°, flush with the boss face. With the module seated (step 5), the two pod ears at the top of the
+   pod's aft rim, beside the servo spine (az 302°/316°, mirrored on port), sit over the bosses; their
+   counterbored holes line up with the inserts. Drive one #2-56 × 3/16 in button-head socket cap screw
+   (`SCREW-256-BH-NOZ64`) through each ear into its insert. Snug only; screw torque is UNVERIFIED. The
+   3/16 in length leaves about 0.11 in (2.8 mm) of thread in the 0.16 in (4.0 mm) insert (UNVERIFIED
+   until the first fit check). If an ear hole does not line up, the module is not fully home on the
+   cartridge or a key lug is out of its slot; do not force it.
+   **Do not run the EDFs until both screws are in:** the nozzle is also the cartridge's aft lock.
 
 ### 2C — Nozzle Servo Drive (F1-B bellcrank, owner decisions 2026-09-28 and 2026-11-22) — DRAFT, not bench-verified
 
@@ -699,7 +705,7 @@ Metric parts in Theme N:
 - [ ] All four ESCs connected; all eight covers (4 per nacelle) seated flush with every screw fitted
 - [ ] Nozzle opens and closes smoothly between 75 % and 105 %; flaps lap evenly; stop tab reaches both pocket ends
 - [ ] Spring cord returns the unpowered nozzle to the 105 % stop
-- [ ] Nozzle module retained (blocked until NAC-64-NOZ-RET-F1 is designed)
+- [ ] Nozzle module retained: 2 × #2-56 button-head screws through the pod ears into the housing inserts
 
 ---
 

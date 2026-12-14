@@ -2738,13 +2738,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "329.9",
-      "Total_Mass_g": "659.8",
+      "Unit_Mass_g": "330.3",
+      "Total_Mass_g": "660.6",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 330.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 329.9 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",
@@ -3226,6 +3226,32 @@
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
       "Notes": "2026-12-14 Theme N build-guide review (owner walk-through): nacelle_nozzle_servo_64mm.scad NSV_F1_BOSS_D / NSV_F1_INSERT_L. Mass as INSERT-M25-BRASS (0.2 g). Counted at the pivot."
+    },
+    {
+      "Ref": "SCREW-256-BH-NOZ64",
+      "Description": "#2-56 x 3/16 in button-head socket cap screw — nozzle housing to pod ears (2 per nacelle, az 302/316)",
+      "Category": "Fastener",
+      "Qty": "4",
+      "Unit_Mass_g": "0.3",
+      "Total_Mass_g": "1.2",
+      "Supplier": "McMaster-Carr",
+      "Supplier_PN_or_Search": "#2-56 x 3/16 in button head socket cap screw, alloy steel",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "2026-12-14 NAC-64-NOZ-RET-F1 (owner: pod ears + #2-56): nacelle_pod_64mm_tandem.scad f1_nozzle_ears(), screw at NOZZLE_RING_Z + 5 into the housing boss inserts (nacelle_nozzle_iris_64mm.scad NZ64_BOSS_AZ 302/316). Stack: 1.7 mm ear wall + 0.3 mm gap = 2.0 mm under the head; 3/16 in (4.76 mm) leaves 2.8 mm in the 4.0 mm insert (UNVERIFIED until a fit check). Mass ESTIMATE (steel, 38 mm3). Counted at the pivot."
+    },
+    {
+      "Ref": "INSERT-256-BRASS-NOZ64",
+      "Description": "#2-56 brass heat-set insert — nozzle throat housing retention bosses (2 per nozzle)",
+      "Category": "Hardware",
+      "Qty": "4",
+      "Unit_Mass_g": "0.2",
+      "Total_Mass_g": "0.8",
+      "Supplier": "McMaster-Carr / Amazon",
+      "Supplier_PN_or_Search": "#2-56 brass heat-set insert, bore NZ64_INSERT_D, length 4.0 mm (NZ64_INSERT_L)",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "2026-12-14 NAC-64-NOZ-RET-F1 (owner: pod ears + #2-56): nacelle_pod_64mm_tandem.scad f1_nozzle_ears(), screw at NOZZLE_RING_Z + 5 into the housing boss inserts (nacelle_nozzle_iris_64mm.scad NZ64_BOSS_AZ 302/316). Mass as INSERT-M25-BRASS (0.2 g). Counted at the pivot."
     },
     {
       "Ref": "CORD-NOZ64-SPRING",

@@ -39,13 +39,17 @@
 <text x="866" y="418" font-size="13" fill="#222">CM07 servo, bellcrank, push rod,</text>
 <text x="866" y="434" font-size="13" fill="#222">spring cord</text>
 <text x="866" y="450" font-size="11" fill="#7a6f5c">SERVO-KST-CM07</text>
+<rect x="812" y="459" width="58" height="21" rx="4" fill="#1f2a36"/><text x="841.0" y="474" font-size="12" fill="#fff" text-anchor="middle">4 + 4x</text>
+<text x="878" y="474" font-size="13" fill="#222">#2-56 x 3/16 button-head + inserts,</text>
+<text x="878" y="490" font-size="13" fill="#222">pod ears</text>
+<text x="878" y="506" font-size="11" fill="#7a6f5c">SCREW-256-BH-NOZ64</text>
 <text x="28" y="592" font-size="15" font-weight="bold" fill="#1f2a36">INSTRUCTIONS</text>
 <circle cx="40" cy="613" r="11" fill="#e8892a"/><text x="40" y="618" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">1</text>
 <text x="60" y="618" font-size="13" fill="#222">Screw the bronze wear plate to the ring; ring over the throat housing (2B-1).</text>
 <circle cx="40" cy="635" r="11" fill="#e8892a"/><text x="40" y="640" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">2</text>
 <text x="60" y="640" font-size="13" fill="#222">Hang 8 flaps, master/seal alternating: 3 x 18 hinge pin + 2 x 4 follower pin each.</text>
 <circle cx="40" cy="657" r="11" fill="#e8892a"/><text x="40" y="662" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">3</text>
-<text x="60" y="662" font-size="13" fill="#222">Spigot + key lugs into the pod bore; nozzle RETENTION is OPEN (NAC-64-NOZ-RET-F1).</text>
+<text x="60" y="662" font-size="13" fill="#222">Spigot + key lugs into the pod bore; 2 x #2-56 x 3/16 button-head through the pod ears.</text>
 <circle cx="40" cy="679" r="11" fill="#e8892a"/><text x="40" y="684" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">4</text>
 <text x="60" y="684" font-size="13" fill="#222">CM07: aft lug #1-72 into the nut plate, forward lug under the spring tab.</text>
 <circle cx="40" cy="701" r="11" fill="#e8892a"/><text x="40" y="706" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">5</text>
