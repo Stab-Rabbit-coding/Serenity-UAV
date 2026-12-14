@@ -3735,6 +3735,19 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     `tools/auw_ledger.py` (TANDEM_FACTOR): 8,532 gf total; hover_twin_2200 T/W 1.27, heaviest_4000_payload
     1.23 (floor 1.2). The intake CFD cannot supply the factor (no rotor modelled); a rotor (actuator-disc)
     model or the thrust stand is needed to replace it.
+    **2026-12-14 flight envelope regenerated on the factor and the ledger.**
+    - `tools/flight_envelope_endurance.py` now reads the AUW from `auw_ledger.json` (`hover_twin_2200`;
+      the other three configurations are tabulated) instead of the hard-coded 6,091 / 6,318 / 6,336 g.
+    - `docs/flight_envelope.md` (Rev U.1) regenerated:
+      - T/W 1.223 with the payload (1.264 without);
+      - theta_hover 54.8 deg;
+      - V_min at 0 deg 105.3 kt (103.6 without payload);
+      - hover 57 s PLANNING / 68 s NOMINAL at 194 / 186 A.
+    - Density altitude at the 1.2 floor is now about 650 ft with the payload: almost no margin.
+    - `docs/POWER_DISTRIBUTION.md` §8.3 T/W corrected (1.61 was the 50 mm baseline). Flagged there:
+      its "fixed-wing glide" at the 70 % throttle cap is not available (V_min above V_NE), and the
+      ~22 A shed saving is 50 mm basis.
+    - Manual synced.
 - [ ] **SPAR-20-AERO** — The re-lofted section is **no longer S1223** (root
     12.1 → 17.6 % t/c, tip 18.9 → 25.5 %). Every aero figure citing this wing —
     including the 7.6 N lift figure at `wings_s1223_revo.scad` L35 — becomes

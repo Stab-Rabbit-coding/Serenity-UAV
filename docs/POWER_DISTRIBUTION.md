@@ -542,8 +542,13 @@ Shedding is additive: each higher level includes all lower-level sheds.
 | 6 (EMERGENCY) | EDF throttle cap at 70 % | ~22 A | 0 |
 
 At 70 % throttle cap: thrust ≈ 49 % (thrust ∝ RPM² ∝ throttle²) — T/W drops from
-1.61 to ~0.79. This is insufficient for hover, but firmware switches to a fixed-wing
-glide descent profile and activates RTH / controlled descent algorithm.
+1.223 (two cells + payload; 1.264 without, `docs/flight_envelope.md`, 0.9 tandem factor) to
+~0.60 (~0.62). This is insufficient for hover. **Flagged 2026-12-14:** the earlier text (T/W
+1.61, from the retired 50 mm-fan baseline) said firmware then switches to a fixed-wing glide.
+No wing-borne glide is available: V_min at 0° tilt is about 105 kt, above the 87 kt V_NE
+(`docs/flight_envelope.md` §1). The 70 % cap is a controlled-descent-only state, and both
+the EMERGENCY shed and its "~22 A" VBAT saving (50 mm basis) need re-deriving at the 64 mm
+hover current (186–194 A, `docs/flight_envelope.md` §6.1). WBS NAC-64-TANDEM-FACTOR.
 
 ### 8.4 Battery Hardware Protection (BQ76930)
 
