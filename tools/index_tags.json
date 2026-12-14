@@ -11680,6 +11680,13 @@
       ],
       "archived": false
     },
+    "docs/figures/nozzle64_cfd_gci.json": {
+      "description": "JSON data (3 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/nozzle64_f1_drive.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -18770,6 +18777,7 @@
       "docs/figures/nacelle64_od1_spigot_cartridge.png",
       "docs/figures/nacelle64_sections.png",
       "docs/figures/nacelle64_war10_options.png",
+      "docs/figures/nozzle64_cfd_gci.json",
       "docs/figures/nozzle64_f1_drive.png",
       "docs/figures/nozzle64_flap_loads.json",
       "docs/figures/nozzle64_flap_loads.png",

@@ -715,11 +715,11 @@
  "f1b_MA_closed": 578.2949113078512,
  "need": {
   "hold_design_N": 11.50664650975562,
-  "hold_design_cfd_N": 17.685966741096774,
+  "hold_design_cfd_N": 16.355036229730988,
   "hold_nominal_N": 9.997907031570275,
   "gas_design_N": 9.50664650975562,
   "gas_nominal_N": 7.997907031570276,
-  "cfd_ratio": 1.65,
+  "cfd_ratio": 1.51,
   "fs": 1.5,
   "stroke": {
    "1d": {
@@ -730,11 +730,11 @@
     "continuous_hold_to_ring_deg": 0.7421875
    },
    "cfd": {
-    "cont_margin_closed": 0.9619721457689653,
+    "cont_margin_closed": 1.0402549488091997,
     "cont_margin_open": 8.102442945866999,
-    "cont_margin_min": 0.32057017314202335,
-    "stall6_margin_min": 1.2822806925680934,
-    "continuous_hold_to_ring_deg": 0.0
+    "cont_margin_min": 0.3446951257146287,
+    "stall6_margin_min": 1.3787805028585147,
+    "continuous_hold_to_ring_deg": 0.24739583333331439
    }
   },
   "fail_open_net_at_open_N": 0.20696964037387477

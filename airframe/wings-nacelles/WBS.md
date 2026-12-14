@@ -2236,9 +2236,11 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             **2026-12-14 F1 re-check (load study section 9):** through the adopted F1-B drive the
             continuous closed hold is x 1.48 over the 1.5 factor on the 1-D design load (9.5 N gas at
             the ear) and **x 0.96 with the section 8 CFD ratio 1.65**; closed exit 75.1 % confirmed.
-            The section 8 CFD ran on a mis-angled profile (69.5 % exit); a three-mesh grid study on
-            the corrected profile is under way. Fail-open net at the open stop 0.21 N (spring 2.0 N
-            less 1.79 N suction), before friction: carry into the U8 spring re-size.
+            The section 8 CFD ran on a mis-angled profile (69.5 % exit). **Three-mesh study on the
+            corrected profile (section 10): ratio 1.51 (spread 0.43 %), so the CFD-corrected
+            continuous hold is x 1.04 -- passes by 4 %, holds only to ring 0.25 deg, friction not
+            included.** Fail-open net at the open stop 0.21 N (spring 2.0 N less 1.79 N suction),
+            before friction: carry both into the U8 spring and friction measurement.
             - [x] **NAC-64-SERVO-L1 — SUPERSEDED 2026-11-22 by NAC-64-SERVO-F1B (F1 adopted; L1 was
                 computed at the old hinge station).**
                 `tools/nozzle64_linkage_ma.py`: horn 4.0 mm kept, re-indexed to -82 deg at closed;

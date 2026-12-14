@@ -328,8 +328,52 @@ closed: 0.40 lbf (1.79 N) at the ear against the 0.45 lbf (2.0 N) spring, a net 
 toward open before friction. Fail-open there rests on the unmeasured ring-and-flap friction (bench U8)
 and on the 1-D suction estimate; it is flagged for the U8 spring re-size (WBS NAC-64-SERVO-HOLD).
 
-**Grid convergence (CFD on the corrected profile).** In progress; see the WBS note
-NAC-64-SERVO-HOLD for status.
+**Grid convergence.** Done in section 10: on the corrected profile the CFD ratio is 1.51, and
+the CFD-corrected hold becomes × 1.04.
+
+## 10. Flap CFD grid-convergence study on the as-built F1 profile (2026-12-14)
+
+**Case.** Same axisymmetric 5° wedge, simpleFoam k-ω SST, as section 8 (`tools/nozzle64_cfd/`),
+on the **corrected** F1 closed profile (flow exit 24.03 mm, 75.1 %), at the 1-D design exit dynamic
+pressure for that exit (constant thrust, V_NE, 14,042 Pa). Three meshes refined by about √2 in both
+directions (`mkcase.py` REFINE 2, 2.828, 4). Each was run until its flap moment changed by under
+0.01 % over the last 250–500 iterations. The fine mesh was started from the medium solution
+(`mapFields`), which changes only the starting guess. Result file:
+`docs/figures/nozzle64_cfd_gci.json` (`tools/nozzle64_cfd/gci.py`).
+
+| Mesh | Cells | Per-flap hinge moment | Per-flap resultant | Centre of pressure | CFD / 1-D moment |
+| --- | --- | --- | --- | --- | --- |
+| Coarse (REFINE 2) | 65,920 | 1.262 lbf·in (142.59 N·mm) | 1.866 lbf (8.30 N) | 0.676 in (17.18 mm) | 1.512 |
+| Medium (REFINE 2.828) | 131,419 | 1.257 lbf·in (141.97 N·mm) | 1.860 lbf (8.27 N) | 0.676 in (17.16 mm) | 1.505 |
+| **Fine (REFINE 4)** | 263,680 | **1.257 lbf·in (142.07 N·mm)** | 1.861 lbf (8.28 N) | 0.676 in (17.17 mm) | **1.506** |
+
+The 1-D moment on the same faces is 0.835 lbf·in (94.3 N·mm) per flap.
+
+**Convergence.** The changes alternate in sign (coarse to medium −0.61 N·mm, medium to fine
++0.09 N·mm): the convergence is **oscillatory**. For that case the Richardson apparent order
+(5.4) and the formal GCI (0.015 %) are not reliable and are not used. The discretization band taken
+here is the spread of the three solutions, **0.43 %**. The hinge moment is grid-independent to
+within that band. The Roache GCI form is used as the method (Roache, J. Fluids Eng. 116 (1994)
+405–413), **UNVERIFIED**: not fetched, because the publisher was unreachable from the session.
+
+**What changes.**
+
+- **CFD/1-D ratio: 1.51, not 1.65.** The section 8 ratio came from the profile at the F0 angle
+  (69.5 % exit). `tools/nozzle64_flap_loads.py` now defaults to 1.51.
+- **Servo hold through F1-B, CFD-corrected:** need 3.68 lbf (16.4 N) at the ear, × 1.5 = 5.51 lbf
+  (24.5 N), against the CM07's 5.74 lbf (25.5 N) continuous through F1-B. That is **× 1.04 — it passes,
+  by 4 %**, and holds continuously only to ring 0.25° from closed. The 6 V stall margin at the worst
+  point is × 1.38. Friction (bench U8) is not included and would take the 4 %.
+- **Flap sizing (section 8) is conservative.** The per-flap moment on the true geometry is
+  142 N·mm against the 189 N·mm used to size the 0.115 in flap (−25 %). The adopted flap is kept;
+  it was sized on the heavier load.
+- **Cam-pin force (ESTIMATE, section 8 method):** (142.1 − 15.5) N·mm ÷ 7.59 mm F1 lever (TAB_X / TAB_Z
+  2.70 / 7.09 mm) ≈ 3.75 lbf (16.7 N) per pin, against the 5.0 lbf (22 N) Brief N and the bench wear
+  test plan use. The test load stays conservative.
+
+**Limits.** Unchanged from section 8: axisymmetric (eight discrete flaps, seal steps and hinge
+lobes smoothed), steady RANS, exit Mach about 0.47 treated as incompressible, fixed mass flow at the
+constant-thrust bound.
 
 ## Changelog
 
@@ -352,3 +396,6 @@ NAC-64-SERVO-HOLD for status.
 - 2026-12-14 — section 9 (Claude Opus 5.5): flap-loads tool re-based on the F1 SCAD and the F1-B
   drive; closed exit 75.1 % confirmed; continuous hold × 1.48 (1-D) / × 0.96 (CFD × 1.65); fail-open
   net 0.21 N at the open stop; the section 8 CFD profile found to be at the F0 angle.
+- 2026-12-14 — section 10 (Claude Opus 5.5): three-mesh CFD study on the corrected F1 profile;
+  ratio 1.51 (oscillatory convergence, 0.43 % spread); CFD-corrected hold × 1.04; section 8 flap
+  sizing shown conservative.

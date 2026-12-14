@@ -1,0 +1,61 @@
+{
+ "solutions": [
+  {
+   "case": "r4/closed",
+   "cells": 263680,
+   "time": "3750",
+   "M_Nmm": 142.06770815441976,
+   "F_N": 8.27625738271417,
+   "M_1D_Nmm": 94.33106261668668,
+   "s_cp_mm": 17.165694780244877
+  },
+  {
+   "case": "r2.828/closed",
+   "cells": 131419,
+   "time": "6500",
+   "M_Nmm": 141.97358128637362,
+   "F_N": 8.274668102349295,
+   "M_1D_Nmm": 94.3181232080633,
+   "s_cp_mm": 17.157616418000533
+  },
+  {
+   "case": "r2/closed",
+   "cells": 65920,
+   "time": "12000",
+   "M_Nmm": 142.58587613410205,
+   "F_N": 8.30087297417695,
+   "M_1D_Nmm": 94.3092792032949,
+   "s_cp_mm": 17.177214562573134
+  }
+ ],
+ "moment_study": {
+  "r21": 1.416476963573718,
+  "r32": 1.411953777881481,
+  "e21": -0.09412686804614623,
+  "e32": 0.6122948477284353,
+  "spread_pct": 0.4309880518822086,
+  "oscillatory": true,
+  "p": 5.421482448507918,
+  "phi_ext": 142.08450577187406,
+  "gci_fine_pct": 0.014779587909620633,
+  "note": "oscillatory convergence: apparent order and GCI not reliable; use the spread of the three solutions as the band",
+  "ratio_cfd_1d": [
+   1.5060543601815497,
+   1.5052630020339106,
+   1.5118965741084838
+  ]
+ },
+ "setup": {
+  "profile": "F1 closed, flow exit 24.03 mm (75.1 %), nozzle64_flap_loads.flap_profile()",
+  "q_e_Pa": 14042,
+  "mkcase": "tools/nozzle64_cfd/mkcase.py PROFILE OUT closed 14042 REFINE END_TIME",
+  "refine": {
+   "r4/closed": 4,
+   "r2.828/closed": 2.828,
+   "r2/closed": 2
+  },
+  "iterations": "r2 12000 from rest; r2.828 6500 from rest; r4 2700 from rest then mapFields from r2.828 and 1050 more",
+  "converged": "moment change < 0.01 % over the last 250-500 iterations on each mesh",
+  "date": "2026-12-14"
+ }
+}

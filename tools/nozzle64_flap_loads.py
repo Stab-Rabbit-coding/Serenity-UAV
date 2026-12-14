@@ -37,7 +37,7 @@ and the servos do as well")
      torque).  Until 2026-12-13 this step used the retired generator force chain (50.4 N per N.m,
      worst cosine product), which understated the drive.  The hold check is made twice: on the
      1-D gas load, and on the 1-D load times the CFD/1-D hinge-moment ratio (--cfd-ratio, default
-     1.65 from docs/NOZZLE_64MM_LOAD_STUDY.md section 8).
+     1.51 from docs/NOZZLE_64MM_LOAD_STUDY.md section 10; was 1.65, section 8).
   6. Balanced-hinge study: moving the hinge aft by s_h along the flap turns M into
      sum( dp * 2 pi r * (s - s_h) * ds ); the centre of pressure is where it reaches zero.
 
@@ -121,7 +121,7 @@ LAYOUT = GEOM["LAYOUT"]
 R_EAR = 39.0                   # ring ear / ball cup radius (nozzle64_f1_drive.py BR)
 SPRING_EAR_N = 2.0             # KTD3 fail-open spring at the ball (nozzle64_f1_drive.py SPRING)
 FS = 1.5                       # factor on the hold requirement (load study section 4)
-CFD_RATIO = 1.65               # CFD / 1-D hinge moment, refined mesh (load study section 8)
+CFD_RATIO = 1.51               # CFD / 1-D hinge moment, 3-mesh F1 study (load study s10)
 # Fan: QX QF2822-2300KV, 23.24 N (2,370 gf) per fan at full throttle, 24 V (REF-EDF-003);
 # two fans in series per nacelle.  Stock exit area ASSUMED equal to the 64 mm bore.
 T0 = 2 * 2370.0 * G / 1000.0
