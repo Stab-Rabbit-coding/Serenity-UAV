@@ -241,14 +241,14 @@
           "orientation": "unknown"
         }
       ],
-      "retention": "press fit + retainer",
+      "retention": "outer races: seat lip (u 14) + printed threaded retaining ring PRINT-NAC64-TRUN-RETAINER (1-3/8-16 UN, u 0); inner races slip on the spar stub; the nacelle is held on the wing by the R-E keeper (fairing lip in the collar groove), so the nacelle still slides off the spar",
       "load_case": null,
       "unknown_fields": [
         "fit class",
-        "retention",
-        "load case"
+        "printed thread fit (coupon)",
+        "keeper load path (fairing regeneration pending)"
       ],
-      "notes": "Rev U: 64 mm trunnion, 2 x 6804-ZZ per side (REF-BRG-002; C0r 2.45 kN). Pressed/bonded joint: no torque; fit and retention to be specified. Replaces the 6704ZZ of the 50 mm trunnion. 2026-12-14 Theme N build-guide review: axial retention of the bearing stack (and the nacelle) on the spar stub is NOT designed: WBS NAC-64-TRUN-AXIAL."
+      "notes": "Rev U: 64 mm trunnion, 2 x 6804-ZZ per side (REF-BRG-002; C0r 2.45 kN). Pressed/bonded joint: no torque; fit and retention to be specified. Replaces the 6704ZZ of the 50 mm trunnion. 2026-12-14 Theme N build-guide review: axial retention of the bearing stack (and the nacelle) on the spar stub is NOT designed: WBS NAC-64-TRUN-AXIAL. 2026-12-14 owner decision I-A + R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md): retaining ring modelled (nacelle_trunnion_retainer_64mm.scad); keeper groove cut in the pod collar (KEEPER_GROOVE_U -4.0..-1.5, depth 1.5); fairing lip pending."
     },
     {
       "id": "J-NAC-POD-PIVOT-BRG",
@@ -1102,13 +1102,14 @@
           "orientation": "unknown"
         }
       ],
-      "retention": "3 x #4-40 brass SHCS at 175/255/335 deg on a 45.5 mm circle, plus West System 105/206 bond; the flange face reacts the thrust moment",
+      "retention": "3 x #4-40 brass SHCS at 176.2/252.5/328.8 deg on a 51.42 mm circle (I-A, owner 2026-12-14; heads 0.25 mm outside the magnet carrier), plus West System 105/206 bond; the flange face reacts the thrust moment",
       "load_case": null,
       "unknown_fields": [
         "screw torque",
-        "screw length"
+        "screw length",
+        "insert pull-out in SLS PA-CF"
       ],
-      "notes": "2026-12-14 Theme N build-guide review: per nacelle; nacelle_trunnion_64mm.scad RETENTION. Guide 2A-1."
+      "notes": "2026-12-14 Theme N build-guide review: per nacelle; nacelle_trunnion_64mm.scad RETENTION. Guide 2A-1. 2026-12-14 I-A: the old 45.5 mm circle was roofed by the magnet carrier (NAC-64-TRUN-BOLTS); trunnion now enters from the wing side, gear first, through the Ø42.4 register (NAC-64-TRUN-INSTALL)."
     },
     {
       "id": "J-NAC64-MOTOR-PLATE",

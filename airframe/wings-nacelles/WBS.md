@@ -2338,25 +2338,33 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   3/16 in button-head (`SCREW-256-BH-NOZ64`) into `INSERT-256-BRASS-NOZ64`; joint
                   J-NOZ64-POD-EARS; guide 2B-2 step 6, card 13. Pods re-baked; pivot residual +0.058 mm
                   (was +0.031). OPEN: screw torque and insert pull-out (UNVERIFIED), first fit check.
-            - [ ] **NAC-64-TRUN-AXIAL — axial retention of the nacelle on the spar stub.** Nothing holds the
-                  6804ZZ stack (and so the nacelle) on the 20.5 mm stub (J-NAC-TRUNNION-BRG "retention:
-                  unknown"). Owner 2026-12-14: design it now. The chosen printed ring + 3 x #2-56 does not
-                  fit (barrel wall 0.100 in, nothing may exceed the gear tip r 20.8 mm); owner asked for a
-                  decision brief: `docs/TRUNNION_POD_INTERFACE_BRIEF.md` Part 2 (R-A threaded ring +
-                  compound recommended; compound on the inner races defeats the nacelle-off-spar service
-                  model, R-E keeps it). AWAITING OWNER DECISION.
-            - [ ] **NAC-64-TRUN-INSTALL — the trunnion cannot be fitted into the pod (found 2026-12-14).**
-                  The ring gear (tip r 20.8 mm) sits behind the pod register (r 19.03 mm, u 12.2..14)
-                  and the flange (r 27) outside it; the cavity is blind. Guide 2A-1 step 5 cannot be done.
-                  Fix options in `docs/TRUNNION_POD_INTERFACE_BRIEF.md` Part 1 (I-A recommended: open the
-                  register to Ø42.4, trunnion register band Ø42.3, enter from the wing side gear first).
-                  AWAITING OWNER DECISION.
-            - [ ] **NAC-64-TRUN-BOLTS — the 3 x #4-40 flange screws cannot be fitted (found 2026-12-14).**
-                  On the Ø45.5 circle the magnet carrier (r 23.14, u 16.5..17) roofs 66 % of each hole and
-                  the heads would overlap it by 2.71 mm; the heads would also hit the wing-tip pad's
-                  encoder lobe by 0.84 mm in the sweep. Brief Part 1 I-A: Ø51.42 circle at 176.2 /
-                  252.5 / 328.8 deg, collar rim and flange Ø59.5, tip-fairing bore r >= 30.75 mm.
-                  AWAITING OWNER DECISION.
+            - [ ] **NAC-64-TRUN-AXIAL — axial retention of the nacelle on the spar stub.** Owner decision
+                  2026-12-14: R-E (`docs/TRUNNION_POD_INTERFACE_BRIEF.md`). DONE so far: printed
+                  1-3/8-16 UN retaining ring on the outer races (`nacelle_trunnion_retainer_64mm.scad`,
+                  `trunnion_retainer_thread_64mm.scad`, PRINT-NAC64-TRUN-RETAINER; ring and trunnion
+                  thread mate with zero interference at the screwed-in phase); keeper groove cut round
+                  the pod collar (KEEPER_GROOVE_U -4.0..-1.5 mm, depth 1.5). Inner races slip on the
+                  stub; no compound, so the nacelle still slides off the spar. OPEN: the wing-tip
+                  fairing must carry the keeper lip in that groove over its aft arc, and be screwed
+                  rather than bonded to the wing (tools/nacelle64_wing_fairing.py, held by the
+                  parent session; release requested 2026-12-14).
+            - [x] **NAC-64-TRUN-INSTALL — the trunnion could not be fitted into the pod.** DONE
+                  2026-12-14 (owner I-A): pod register opened 38.1 -> Ø42.4, trunnion register band
+                  Ø42.3; the trunnion enters from the wing side, ring end first. Measured on the baked
+                  meshes: opening r 21.18 vs widest trunnion part r 20.80; pod-trunnion overlap 0 mm3.
+                  Guide 2A-1 rewritten.
+            - [x] **NAC-64-TRUN-BOLTS — the 3 x #4-40 flange screws could not be fitted.** DONE
+                  2026-12-14 (owner I-A): circle Ø51.42 at 176.2 / 252.5 / 328.8 deg; pod collar rim
+                  and trunnion flange Ø59.5 (rim over the last 6 mm, outside the pinion relief); holes
+                  0 % roofed; inserts in the collar. Nav port pinned at r 24.15 (it followed the bolt
+                  circle). Pods and trunnions re-baked; nacelle 1007.0 g; pivot residual +0.052 mm.
+                  OPEN with NAC-64-TRUN-AXIAL: the current tip fairing overlaps the larger rim and
+                  flange (389 + 263 mm3) until it is regenerated with bore r >= 30.75 mm.
+            - [ ] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found
+                  2026-12-14).** The pod's WA-R11 nav port (az 210 deg) ends under the trunnion flange,
+                  which is solid there, and no design takes the wing-fixed lead through 147 deg of
+                  relative rotation. Needs a crossing design (slot or clock-spring loop in the joint
+                  gap, or a route through the spar bore against the EMI separation rule).
             - [x] **NAC-64-TILT-STOPS — mechanical tilt hard stops.** DONE 2026-12-14 (owner: shaft-slot
                   ends). The wing-fixed 4 mm drive shaft is the stop pin; the trunnion flange's shaft slot
                   ends (`nacelle_trunnion_64mm.scad` SLOT_A0/A1) stop a loose brass sleeve

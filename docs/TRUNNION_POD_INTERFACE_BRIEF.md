@@ -1,6 +1,6 @@
 # Decision brief: trunnion-to-pod interface and nacelle axial retention (64 mm nacelle)
 
-**Date:** 2026-12-14. **Status:** awaiting owner decision. **WBS:** NAC-64-TRUN-AXIAL,
+**Date:** 2026-12-14. **Status:** owner decided I-A + R-E (2026-12-14); see §11. **WBS:** NAC-64-TRUN-AXIAL,
 NAC-64-TRUN-INSTALL, NAC-64-TRUN-BOLTS (`airframe/wings-nacelles/WBS.md`).
 **Measured by:** `tools/trunnion_interface_brief.py` on the published, baked meshes (starboard;
 the port parts are its mirror). Numbers: `docs/figures/trunnion_interface_brief.json`.
@@ -231,6 +231,40 @@ design task.
 - The ASME B1.1 / FED-STD-H28 citation for the thread shear-area expressions.
 - The tip-fairing skin thickness after the bore grows.
 - The R-E keeper layout (only if R-E is chosen).
+
+## 11. Decision and what was built (2026-12-14)
+
+**The owner chose I-A + R-E.** Built and re-baked:
+
+- **I-A:**
+  - Pod register opened to Ø42.4 (`TRUNNION_REG_D`); trunnion register band Ø42.3 (`REG_D`).
+  - Flange and collar rim Ø59.5; the rim covers the last 6 mm and the pinion relief still cuts it.
+  - #4-40 circle Ø51.42 at 176.2°, 252.5° and 328.8°.
+  - Measured on the baked meshes: the opening is r 0.834 in (21.18 mm) against the widest trunnion
+    part, r 0.819 in (20.80 mm); pod-to-trunnion overlap 0 mm³; screw holes 0 % roofed.
+- **R-E ring:**
+  - Printed 1-3/8-16 UN retaining ring (`nacelle_trunnion_retainer_64mm.scad`, 0.0043 lbm
+    (1.93 g)) in a 0.20 in (5 mm) threaded extension.
+  - Both halves come from one thread definition (`trunnion_retainer_thread_64mm.scad`). They mate
+    with zero interference at the screwed-in phase.
+- **R-E keeper, changed from §5 during layout.** The wing has no material at the flange radius
+  except aft, where the shaft and the tip fairing already sit. So the keeper is **a lip on the tip
+  fairing riding in a groove cut round the pod collar**, not brass hooks on a flange overhang:
+  - groove at u −0.16 to −0.06 in (−4.0 to −1.5 mm), 0.06 in (1.5 mm) deep, inboard of the pinion
+    relief;
+  - the lip spans the fairing's aft arc and holds the nacelle both ways;
+  - the flange does not grow past Ø59.5;
+  - the nacelle comes off once the fairing is unscrewed.
+- **Weight and balance:** nacelle 2.220 lbm (1,007.0 g); pivot residual +0.052 mm. AUW is
+  re-written by `auw_ledger.py`.
+
+**Still open:**
+
+- The fairing must be regenerated, by its owner tool `tools/nacelle64_wing_fairing.py`:
+  - bore r ≥ 30.75 mm over the rim and flange (it now overlaps them by 389 + 263 mm³);
+  - the keeper lip;
+  - screws to the wing instead of bond.
+- The nav lead has no path across the joint (NAC-64-NAV-CROSS, found during this work).
 
 ## Reproduce
 

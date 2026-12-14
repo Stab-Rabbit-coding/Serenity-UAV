@@ -406,6 +406,7 @@ NACELLE = {
     "STUD-M3-BRASS": "4 disconnect-bay studs per nacelle, at the bay, in the nacelle roll-up",
     "SCREW-440-BRASS-TRUN": "3 x #4-40 brass trunnion screws per nacelle in the nacelle roll-up",
     "INSERT-440-BRASS-TRUN": "3 x #4-40 collar inserts per nacelle in the nacelle roll-up",
+    "PRINT-NAC64-TRUN-RETAINER": "trunnion retaining ring on the tilt axis in the nacelle roll-up",
     "PRINT-NOZ64-BELLCRANK": "bellcrank in the nacelle roll-up servo-drive lump",
     "PIN-2X12-BELLCRANK": "bellcrank pivot dowel in the nacelle roll-up servo-drive lump",
     "CORD-NOZ64-SPRING": "spring cord in the nacelle roll-up servo-drive lump",
