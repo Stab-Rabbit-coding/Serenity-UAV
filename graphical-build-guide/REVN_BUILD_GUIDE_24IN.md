@@ -738,6 +738,7 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
 | ISO 8752 Ø1.5 × 8 mm slotted spring pin, pinion to shaft | 2 | `PIN-SPRING-15X8` |
 | AK7455 tilt-encoder PCB | 2 | `SKIPPER-TILT-ENC-PCB` |
 | M2 × 6 mm **brass** pan-head screw, encoder PCB | 4 | `HALL-SCR-M2-BRASS` |
+| Brass hard-stop sleeve, 3/16 in OD × 0.21 in, on the tilt shaft | 2 | `SLEEVE-TILT-STOP` |
 | Medium-strength threadlocker; ball-end hex driver for #4-40 | — | — |
 
 ### Installation
@@ -759,7 +760,9 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
    NAC-64-TILT-BUSH). Run each 4 mm shaft from the cargo bay out through the hull and wing bores to the
    wing tip. Slide the 40T wheel (`tilt_actuator_wheel.stl`) onto the inboard end, meshing it with
    the worm position, and lock it with its #4-40 set screw.
-4. **Fit the 14T pinion** on the outboard end of the shaft. Cross-drill pinion and shaft together
+4. **Fit the stop sleeve, then the 14T pinion.** Slide one brass hard-stop sleeve
+   (`SLEEVE-TILT-STOP`, 3/16 in OD × 0.21 in) onto the outboard end of the shaft so it sits against the
+   wing-tip pad; it stays loose on the shaft. Then fit the 14T pinion on the outboard end of the shaft. Cross-drill pinion and shaft together
    for one ISO 8752 Ø1.5 × 8 mm slotted spring pin at mid-face (`wing_tilt_pinion.scad`
    "Retention"), and drive the pin.
 5. **Hang the nacelle.** Slide the nacelle (with its trunnion, Phase 2) onto the wing's spar stub,
@@ -778,12 +781,15 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
 9. **Brake check:** with the motor unpowered, the brake pin shall lock the worm collar, and the
    nacelle shall not back-drive under hand load. The train is **not** self-locking, so the brake
    is what holds attitude.
-10. **Sweep and calibrate.** Mechanical hard stops at −5° and 140° are required
-    (`docs/TILT_DRIVE_CONTROL_SPEC.md`) but **not yet designed** (OPEN, WBS NAC-64-TILT-STOPS).
-    Until they exist, sweep only inside the controller's soft limits: command −5° → 90° → 135° and
-    back, with soft limits set to −5° and 135°. Record the encoder zero at 0° (cruise), and run the
-    in-situ zero and INL calibration with the bearings, shaft and pinion installed
-    (`docs/TILT_DRIVE_CONTROL_SPEC.md` §7.5).
+10. **Sweep and calibrate.** The hard stops are the ends of the trunnion flange's shaft slot: the
+    brass sleeve on the wing shaft touches them at −6° and +141°, 1° beyond the controller's soft
+    limits (`docs/TILT_DRIVE_CONTROL_SPEC.md` §4; WBS NAC-64-TILT-STOPS). First, by hand with the
+    brake released and the motor unpowered, rotate each nacelle to both stops: the sleeve, not the
+    pinion or the bare shaft, shall touch each slot end, and the pinion shall stay in mesh. Then set
+    the soft limits to −5° and 140°, command −5° → 90° → 140° and back, record the encoder zero at 0°
+    (cruise), and run the in-situ zero and INL calibration with the bearings, shaft and pinion
+    installed (`docs/TILT_DRIVE_CONTROL_SPEC.md` §7.5). The loop must never reach a stop in normal
+    operation.
 
 > **CAUTION:** The worm train is not self-locking. Never leave a nacelle unbraked and unpowered
 > with a load on it. It will back-drive.
@@ -801,8 +807,8 @@ Before Phase 4:
 - [ ] Both nacelles rotate freely on their trunnions with no grinding or wobble
 - [ ] Nacelle axial retention fitted (blocked until NAC-64-TRUN-AXIAL is designed)
 - [ ] Pin brake holds each nacelle against hand load with the motor unpowered
-- [ ] Hard stops engage at −5° and 140° (blocked until NAC-64-TILT-STOPS is designed)
-- [ ] Encoder reads 0° at cruise and tracks through the commanded −5° to 135° range
+- [ ] Hard stops: the brass sleeve touches both flange slot ends (−6° and +141°) by hand
+- [ ] Encoder reads 0° at cruise and tracks through the commanded −5° to 140° range
 - [ ] Both nacelles synchronize to within 2° at 0° and 90°
 - [ ] Nozzle schedule follows measured tilt (75 % at 0°, 105 % from 90° to 140°)
 

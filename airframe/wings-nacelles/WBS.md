@@ -2334,9 +2334,16 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             - [ ] **NAC-64-TRUN-AXIAL — axial retention of the nacelle on the spar stub.** Nothing holds the
                   6804ZZ stack (and so the nacelle) on the 20.5 mm stub (J-NAC-TRUNNION-BRG "retention:
                   unknown"). Owner 2026-12-14: design it now.
-            - [ ] **NAC-64-TILT-STOPS — mechanical tilt hard stops at -5 and 140 deg.** Required by
-                  `docs/TILT_DRIVE_CONTROL_SPEC.md`; no part, SCAD or BOM row exists. Owner 2026-12-14: design
-                  it now.
+            - [x] **NAC-64-TILT-STOPS — mechanical tilt hard stops.** DONE 2026-12-14 (owner: shaft-slot
+                  ends). The wing-fixed 4 mm drive shaft is the stop pin; the trunnion flange's shaft slot
+                  ends (`nacelle_trunnion_64mm.scad` SLOT_A0/A1) stop a loose brass sleeve
+                  (`SLEEVE-TILT-STOP`, 3/16 in OD) at -6 / +141 deg, 1 deg beyond the -5 / +140 soft
+                  limits (STOP_MARGIN ASSUMED). Contact angles checked on flange sections of the render.
+                  Stall bound (efficiency 1): 3.74 N.m (33.1 lbf.in) at the trunnion, 145 N (32.7 lbf) at
+                  the slot end, 12.2 MPa (1,770 psi) projected bearing; the SLS PA12-CF bearing allowable
+                  is not in REFERENCES (UNVERIFIED). Joint J-TILT-HARD-STOP; guide Phase 3 steps 4 and 10;
+                  card 11. Trunnions re-rendered and re-baked. The pod's pinion relief keeps the old
+                  -6..151 deg sweep (larger than needed, harmless). OPEN: impact load at full slew rate.
             - [ ] **NAC-64-TILT-BUSH — seats for the 4 x BUSH-TILT-4MM (4 x 8 x 5 mm) bushings.** The wing and
                   hull carry only the 4.4 mm running bore; the tip-pad boss (r 5 mm) cannot hold an 8 mm
                   flanged bushing with a 2.0 mm wall.

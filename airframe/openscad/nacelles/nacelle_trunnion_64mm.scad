@@ -452,9 +452,24 @@ SHAFT_DY        = 25.6;    // [mm] shaft aft of the spar
 SHAFT_DZ        = 2.2391;  // [mm] shaft above the spar
 SHAFT_R         = sqrt(SHAFT_DY * SHAFT_DY + SHAFT_DZ * SHAFT_DZ);  // 25.698
 SHAFT_AZ        = atan2(SHAFT_DZ, SHAFT_DY);  // [deg] 5.00 at cruise
-SLOT_A0         = SHAFT_AZ - 5.0 - 6.0;     // = -6.0 deg
-SLOT_A1         = SHAFT_AZ + 140.0 + 6.0;   // = 151.0 deg
-SLOT_HALF_W     = 2.0 + 0.8;                // shaft radius + 0.8 running gap
+// ── Mechanical tilt hard stops = the slot ENDS (NAC-64-TILT-STOPS, owner 2026-12-14) ──
+// The wing-fixed shaft is the stop pin.  A loose brass sleeve (STOP_SLEEVE_OD, BOM
+// SLEEVE-TILT-STOP) rides on the shaft between the tip pad and the pinion's wing-side
+// face (6.0 mm, wings_s1223_revo.scad TILT_PINION_PAD_GAP_64N) and is the contact
+// face, so the hardened shaft never rubs the slot.  docs/TILT_DRIVE_CONTROL_SPEC.md §4:
+// soft limits -5 / +140 deg, "mechanical stops beyond" -> contact STOP_MARGIN beyond
+// each soft limit.  The sleeve touches a round end once its centre has run PAST that
+// end's centre by the running gap (half_w - sleeve r), so each end centre sits SHORT
+// of the stop angle by STOP_GAP_DEG and the sleeve touches at exactly the stop angle.
+// Was SHAFT_AZ - 5 - 6 / + 140 + 6 (6 deg relief each end, no stop).
+STOP_TILT_MIN   = -5.0;     // [deg] soft limit (TILT_DRIVE_CONTROL_SPEC §4)
+STOP_TILT_MAX   = 140.0;    // [deg] soft limit
+STOP_MARGIN     =  1.0;     // [deg] stop beyond each soft limit (ASSUMED; owner may tune)
+STOP_SLEEVE_OD  = 0.1875 * 25.4;   // [mm] 3/16 in brass tube (4.76), 0.014 in wall (ID VERIFY vs the 4 mm shaft)
+SLOT_HALF_W     = 2.0 + 0.8;       // [mm] shaft radius + 0.8: sleeve running gap 0.42 mm
+STOP_GAP_DEG    = (SLOT_HALF_W - STOP_SLEEVE_OD / 2) / SHAFT_R * 180 / PI;   // = 0.94 deg
+SLOT_A0         = SHAFT_AZ + STOP_TILT_MIN - STOP_MARGIN + STOP_GAP_DEG;     // = -0.06 deg
+SLOT_A1         = SHAFT_AZ + STOP_TILT_MAX + STOP_MARGIN - STOP_GAP_DEG;     // = 145.06 deg
 BOLT_ANGLES     = [175, 255, 335];          // [deg] outside the slot
 
 // Register / flange scaled to the Ø32 seat (2.5 mm walls).
@@ -535,6 +550,11 @@ assert(GEAR_RF - BRG_OD / 2 >= 2.5,
 for (a = BOLT_ANGLES)
     assert(a > SLOT_A1 + 8 && a < SLOT_A0 + 360 - 8,
            "a flange bolt sits inside the drive-shaft slot");
+assert(SLOT_HALF_W > STOP_SLEEVE_OD / 2 + 0.2,
+       "stop sleeve has under 0.2 mm running gap in the shaft slot");
+assert(abs(SLOT_A1 - SLOT_A0 - (STOP_TILT_MAX - STOP_TILT_MIN + 2 * STOP_MARGIN
+                                - 2 * STOP_GAP_DEG)) < 1e-6,
+       "hard-stop slot span does not match the tilt range");
 assert(LIP_D / 2 < BRG_OD / 2 - 1.0,
        "flange base gives the outer race under 1 mm of shoulder");
 

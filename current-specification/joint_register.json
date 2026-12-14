@@ -1436,6 +1436,38 @@
         "torque"
       ],
       "notes": "2026-12-14 Theme N build-guide review: per side; PRINT-TILT-WORM / PRINT-TILT-WHEEL. Guide Phase 3 steps 3, 8."
+    },
+    {
+      "id": "J-TILT-HARD-STOP",
+      "name": "Tilt hard stops: drive shaft in the trunnion flange slot ends",
+      "subsystem": "nacelles",
+      "bom_refs": [
+        "SLEEVE-TILT-STOP"
+      ],
+      "joint_class": "pinned",
+      "fasteners": [],
+      "members": [
+        {
+          "part": "trunnion flange shaft slot ends (SLOT_A0 / SLOT_A1)",
+          "material": "PA12-CF",
+          "process": "SLS",
+          "orientation": "unknown"
+        },
+        {
+          "part": "brass stop sleeve on the 4 mm wing tilt shaft",
+          "material": "brass",
+          "process": "tube, cut",
+          "orientation": "n/a"
+        }
+      ],
+      "retention": "sleeve captive on the shaft between the wing tip pad and the pinion's wing-side face (6.0 mm gap)",
+      "load_case": "stall bound, efficiency 1: gearmotor 1.6 kgf.cm x 6.667 x 3.571 = 3.74 N.m (33.1 lbf.in) at the trunnion; 145 N (32.7 lbf) at r 25.70 mm; 12.2 MPa (1,770 psi) projected bearing on 4.76 x 2.5 mm",
+      "unknown_fields": [
+        "SLS PA12-CF bearing allowable",
+        "impact load at full slew rate (nacelle inertia)",
+        "sleeve ID fit on the 4 mm shaft"
+      ],
+      "notes": "2026-12-14 NAC-64-TILT-STOPS (owner: shaft-slot ends). Contact at -6.0 / +141.0 deg (STOP_MARGIN 1 deg beyond the soft limits, ASSUMED), checked on flange sections of the render. Guide Phase 3 steps 4 and 10."
     }
   ]
 }

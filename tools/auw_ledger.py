@@ -365,6 +365,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "PIN-SPRING-15X8": (2, "pivot"),
     "SCREW-M25-GM-TILT": (4, "tilt"),
     "SETSCREW-440-TILT": (4, "tilt"),
+    "SLEEVE-TILT-STOP": (2, "pivot"),      # NAC-64-TILT-STOPS
     "MESH-FOD-NOSEEUM": (4, "pivot"),
 }
 

@@ -507,15 +507,16 @@ CARDS = [
             ("4", "M2 x 6 mm BRASS screw, encoder", "HALL-SCR-M2-BRASS"),
             ("2", "14T machined pinion (card 05)", "PINION-TILT-14T"),
             ("2", "ISO 8752 1.5 x 8 mm spring pin", "PIN-SPRING-15X8"),
+            ("2", "brass hard-stop sleeve, 3/16 in OD", "SLEEVE-TILT-STOP"),
             ("2", "wing_tip_fairing_{port,stbd}.stl", "PRINT-WING-TIP-FAIRING"),
         ],
         steps=[
             "Fit the encoder PCB in the wing-tip pad with 2 BRASS M2 screws BEFORE the nacelle.",
             "Run the 4 mm shaft to the tip; bushing seats are OPEN (NAC-64-TILT-BUSH).",
-            "Fit the 14T pinion; cross-drill it with the shaft and drive the spring pin.",
+            "Brass stop sleeve on the shaft, then the 14T pinion; cross-drill and pin it.",
             "Slide the nacelle and trunnion onto the stub, meshing pinion and 50T ring.",
-            "Axial retention and hard stops are OPEN: do not fly or tilt under power yet.",
-            "Bond the tip fairing; sweep -5 -> 90 -> 135 deg inside the soft limits.",
+            "Axial retention is OPEN: do not fly or tilt under power yet.",
+            "Bond the fairing; by hand the sleeve hits both slot-end stops (-6, +141 deg).",
         ],
         warn=[
             (
