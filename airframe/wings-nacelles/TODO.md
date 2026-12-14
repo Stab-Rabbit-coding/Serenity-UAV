@@ -22,14 +22,12 @@
 → full detail: `WBS.md` §1.1.3.1
 
 - [ ] [OPEN — BENCH] Servo-drive verification (plan U8)
-- [ ] [OPEN — FOLLOW-UP] `airframe/FreeCAD-scripts/Makefile` still has a…
 - [ ] [OPEN — VERIFY] Seal-flap aerodynamic step
 
 ##### 1.1.3.7 *Rev S4 — fixed-spar trunnion, skewer removal, print readiness*
 → full detail: `WBS.md` §1.1.3.7
 
 - [ ] [OPEN — FLIGHT SAFETY, LG-HOVER-01] Hover ground clearance is still…
-- [ ] [OPEN — VERIFY] `serenity_assembly.py` still places the deleted parts
 
 ##### 1.1.3.8 *Rev S4c — hinged ESC bays, access covers, 90° motor pattern*
 → full detail: `WBS.md` §1.1.3.8
@@ -66,6 +64,5 @@
 - [ ] OD17-FALLBACK-CLR — Fallback channel needs +2 mm shift (2026-11-16)
 - [ ] NAC-64-WIRE-TWIST — Verify the in-spar twist (2026-11-16)
 - [ ] OD17-TOOLS-01 — One fairing module
-- [ ] WBS-BURNDOWN-01 — Count closures by identity, not by count
 
 ---

@@ -856,7 +856,8 @@
           condition);
         - signal-loss behaviour;
         - cruise penalty at 105 %, and debounce/re-arm tuning.
-    - [ ] **[OPEN — FOLLOW-UP] `airframe/FreeCAD-scripts/Makefile` still has a rule for the
+    - [x] **[OPEN — FOLLOW-UP] `airframe/FreeCAD-scripts/Makefile` still has a rule for the
+        **CLOSED 2026-12-14 (Theme N sweep, group A):** the rule is already gone; `make -n stls` runs clean.
         deleted `wing_nacelle_pylon_revo.scad`** (found 2026-09-28; pre-existing, unrelated).
         `make -n` stops on it.
 
@@ -1539,7 +1540,8 @@ takes the rotating spar out of the airflow path. Geometry and analysis by Claude
     aft is not the answer either — it buys ~1.3 mm of CG for 14 mm of board
     length, which the earlier analysis already rejected as a bad trade.
 
-- [ ] **[OPEN — VERIFY] `serenity_assembly.py` still places the deleted parts.**
+- [x] **[OPEN — VERIFY] `serenity_assembly.py` still places the deleted parts.**
+    **CLOSED 2026-12-14 (Theme N sweep, group A):** the trunnion is registered (`Nacelle_*_Trunnion`); the dead `nozzle_iris_stl()` helper that named the deleted 50 mm iris STLs is removed; the DS3225 bracket import stays gated off as history; the tilt sweep ran at 29 angles on 2026-12-13 (`nacelle64_assembly_check.py`).
     The nacelle sub-component rows and the spar-crank placement predate Rev S4;
     the trunnion is not yet registered in the assembly. Re-run the tilt sweep at
     −5/0/45/90/140° once it is.
@@ -3919,7 +3921,8 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
     and pick one floor. The CFD end-plate bodies carried the 0.024 in (0.6 mm) edge, 0.016 in (0.4 mm)
     thinner than the printed part; the effect on the drag comparison is not expected to matter but is not
     measured. Done when the three tools import one module and the baseline volumes reproduce.
-- [ ] **WBS-BURNDOWN-01 — Count closures by identity, not by count.**
+- [x] **WBS-BURNDOWN-01 — Count closures by identity, not by count.**
+    **CLOSED 2026-12-14 (Theme N sweep, group A):** the TOTAL row's closed+ now counts items, by bold ID or else text, that were open in the baseline and are checked now (`tools/wbs_burndown.py`, RULE bumped so old baselines are refused); tests cover an archived section, a new file and a moved item.
     `wbs_burndown.py` reports `closed+` as the difference in checked-box counts, so archiving finished
     sections lowers it and a file added since the baseline counts all its checked boxes as closures.
     Record each box's item ID (or text) in the snapshot and count IDs newly checked. Done when a test
