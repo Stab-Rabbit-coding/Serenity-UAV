@@ -3719,6 +3719,10 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     At an illustrative 0.9 the hover T/W 1.408 becomes about 1.27 (still above the 1.2 floor, WA-R18).
     Establish by thrust stand on the built tandem stack (physical test); until then T/W carries this
     as an unverified assumption.
+    **2026-12-14 owner direction: use 0.9 until CFD or a bench gives better.** Applied in
+    `tools/auw_ledger.py` (TANDEM_FACTOR): 8,532 gf total; hover_twin_2200 T/W 1.27, heaviest_4000_payload
+    1.23 (floor 1.2). The intake CFD cannot supply the factor (no rotor modelled); a rotor (actuator-disc)
+    model or the thrust stand is needed to replace it.
 - [ ] **SPAR-20-AERO** — The re-lofted section is **no longer S1223** (root
     12.1 → 17.6 % t/c, tip 18.9 → 25.5 %). Every aero figure citing this wing —
     including the 7.6 N lift figure at `wings_s1223_revo.scad` L35 — becomes

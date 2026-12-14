@@ -17,6 +17,12 @@ no payload.
 
 **Design inputs (traced to source, not re-derived here):**
 
+> **STALE TABLE, 2026-12-14.** The owner set a 0.9 tandem factor (thrust 18.81 lbf / 8,532 gf;
+> `current-specification/flight_limits.json`, `tools/auw_ledger.py`), and the AUW used below (6,318 g)
+> predates the current ledger (6,732 g, T/W 1.27). Every T/W, speed and endurance figure below is
+> optimistic until `tools/flight_envelope_endurance.py` is re-run against the ledger and this document is
+> regenerated (WBS NAC-64-TANDEM-FACTOR).
+
 | Quantity | Value | Source |
 | --- | --- | --- |
 | AUW, two cells + payload (governing) | 13.93 lbm (6,318 g) → 62.0 N weight | `docs/BATTERY_SPLIT_OPTIONS.md` §4 S1 (6,091 g) + 226.8 g payload (`README.md`) |

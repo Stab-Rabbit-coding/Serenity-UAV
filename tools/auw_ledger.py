@@ -105,6 +105,11 @@ I_NACELLE_KGM2 = 2.74e-3
 # 2370 gf at 24 V, 100 % throttle, 57.0 A (QX 2300KV manual sheet, recommended
 # ESC 80 A) [REF-EDF-003, second sheet].  Was 2135 gf (2400KV at 22.2 V).
 THRUST_PER_FAN_GF = 2370.0
+# Tandem factor (owner 2026-12-14): two fans in series per nacelle deliver 0.9 x the sum of their
+# rated static thrusts, ASSUMED (the 50 mm basis's stator factor), until a thrust-stand test of the
+# built stack gives a measured value (WBS NAC-64-TANDEM-FACTOR).  The fan model in the intake CFD
+# cannot give it: no rotor is modelled.
+TANDEM_FACTOR = 0.9
 N_FANS = 4
 PAYLOAD_G = 226.8         # 8.0 oz mission payload, README.md "Payload capacity"
 T_W_FLOOR = 1.2           # WA-R18 hover floor; owner D4 still to confirm one number
@@ -742,7 +747,7 @@ def build() -> dict:
         # owner decides when this one becomes the headline (root WBS, twin tray BOM item).
         "hover_twin_2200": base + twin_pack_items(),
     }
-    thrust = THRUST_PER_FAN_GF * N_FANS
+    thrust = THRUST_PER_FAN_GF * N_FANS * TANDEM_FACTOR
     result: dict[str, Any] = {"unclassified": missing, "thrust_gf": thrust, "configs": {},
                               "cooling_airflow": dict(COOLING_AIRFLOW)}
     ca = result["cooling_airflow"]
@@ -783,7 +788,7 @@ def report(r: dict) -> None:
     print("\nSubtotals (hover config):")
     for k, v in sorted(r["subtotals_hover_g"].items(), key=lambda kv: -kv[1]):
         print(f"  {k:8} {v:8.1f} g  ({v * LBM_PER_G:5.2f} lbm)")
-    print(f"\nThrust requirement: {N_FANS} x {THRUST_PER_FAN_GF:.0f} gf = "
+    print(f"\nThrust: {N_FANS} x {THRUST_PER_FAN_GF:.0f} gf x tandem {TANDEM_FACTOR} (ASSUMED) = "
           f"{r['thrust_gf']:.0f} gf ({r['thrust_gf'] * LBM_PER_G:.2f} lbf) [REF-EDF-003]")
     for name, p in r["configs"].items():
         x, y, z = p["cg"]

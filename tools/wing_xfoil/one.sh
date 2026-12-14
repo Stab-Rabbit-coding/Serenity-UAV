@@ -5,7 +5,20 @@
 n=$1
 re=$2
 a=$3
-out=$(printf "LOAD ${n}_s.dat\nPANE\nOPER\nVISC $re\nVPAR\nN 9\n\nITER 300\nALFA $a\n\nQUIT\n" | timeout 120 xvfb-run -a xfoil 2>&1)
+cmds="LOAD ${n}_s.dat
+PANE
+OPER
+VISC ${re}
+VPAR
+N 9
+
+ITER 300
+ALFA ${a}
+
+QUIT
+"
+out=$(printf '%s' "$cmds" | timeout 120 xvfb-run -a xfoil 2>&1)
 echo "$out" | grep -q "VISCAL:  Convergence failed" && exit 0
-cl=$(echo "$out" | grep -E "^ +a = " | tail -1); cm=$(echo "$out" | grep -E "Cm = " | tail -1)
-[ -n "$cl" ] && echo "$a $(echo $cl | awk '{print $6}') $(echo $cm | awk '{print $6}') $(echo $cm | awk '{print $3}')"
+cl=$(echo "$out" | grep -E "^ +a = " | tail -1)
+cm=$(echo "$out" | grep -E "Cm = " | tail -1)
+[ -n "$cl" ] && echo "$a $(echo "$cl" | awk '{print $6}') $(echo "$cm" | awk '{print $6}') $(echo "$cm" | awk '{print $3}')"

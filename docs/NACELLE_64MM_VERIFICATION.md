@@ -98,6 +98,12 @@ post-processes raw fields.
 | G: 3:1, 19.5 × 6.5 mm | 1.45 | 2.17 / 2.17 | 0 %, 4 % | 25.3 % / 80 % |
 | H: 3:1, 24 × 8 mm | 1.56 | 2.67 / 2.67 | 0 %, 4 % | 5.5 % / 50 % |
 
+**Re-run 2026-12-14 at 23.24 N (2300 KV, bore 76.8 m/s), coarse mesh:** adopted lip E unchanged in
+kind: reversed near-wall flow 0 % on the bell, 4 % on the duct; deficit at r/R 0.95 / 0.98 = 4.2 % /
+37.8 % of q_bore (was 4.2 % / 38 %); cowl azimuths 310 and 115 deg: 4.2 % / 37.8 % and 4.0 % / 37.5 %.
+These are ratios to the bore dynamic pressure, so the 11 % rise in thrust barely moves them. Every case
+converged except the rejected lip B (residual 1.1e-4). Cruise spillage is still not modelled (NAC-64-LIP-02).
+
 **Findings:**
 
 1. The intake **as drawn has a sharp lip** (cosine profile square to the front face) and separates

@@ -49,7 +49,8 @@ AUW_S1_CELL3_G = 6336.0   # S1 + third cell, no payload (BATTERY_SPLIT_OPTIONS S
 # ---- Thrust (tools/auw_ledger.py THRUST_PER_FAN_GF, [REF-EDF-003])
 # QF2822-2300KV @ 24 V, 100 % throttle: 2370 gf, 57.0 A, 1368 W [REF-EDF-003 second
 # sheet; owner 2026-11-02].  Read from current-specification/flight_limits.json.
-FAN_T_GF = _LIM["fan"]["thrust_gf"]
+# per fan, tandem-derated (owner 2026-12-14, ASSUMED 0.9)
+FAN_T_GF = _LIM["fan"]["thrust_gf"] * _LIM["fan"].get("tandem_factor", 1.0)
 FAN_I_A = _LIM["fan"]["current_a"]
 FAN_P_W = _LIM["fan"]["power_w"]      # = 57.0 A x 24 V: electrical input
 N_FANS = 4
@@ -172,8 +173,8 @@ def main():
     t_total = N_FANS * FAN_T_GF
     print("=" * 78)
     print("Inputs: thrust", f"{t_total:.0f} gf ({t_total * LBM_PER_G:.2f} lbf, "
-          f"{t_total / 1000 * G0:.1f} N) = 4 x {FAN_T_GF:.0f} gf [REF-EDF-003]; "
-          "NO tandem stacking loss applied (ledger basis) -- ASSUMED")
+          f"{t_total / 1000 * G0:.1f} N) = 4 x {FAN_T_GF:.0f} gf [REF-EDF-003] incl. the "
+          f"{_LIM['fan'].get('tandem_factor', 1.0)} tandem factor (ASSUMED, ledger basis)")
     print(f"usable capacity fraction {USABLE:.2f} ASSUMED; hover power by "
           "(T/T_ref)^1.5 scaling ASSUMED (constant FM and efficiency)")
     print("=" * 78)
