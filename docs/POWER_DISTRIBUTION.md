@@ -178,8 +178,9 @@ margin and worsens single-fault brown-out) — not the flight configuration.
 | RCS proportional valve servos (SG90 class + OpenServoCore, former Phase 11) | 4 | 700 | 70 | 280 |
 | Cargo door servos (SG90 + OpenServoCore) — **2 since 2026-09-21** (one per independent clamshell half, `docs/CARGO_DOOR_GATEWAY_SPEC.md` D-GW-2); driven by `CAN-PERIPH-GW-DOOR` (0.10 A on RAIL-2, §11.1), fed from this rail through a fused branch `F_DOOR` (3 A placeholder — size to the measured three-servo stall; REF-ACT-003 gives 0.5–2 A "operation current" only) | 2 | 700 | 70 | 140 |
 | Cargo release servo (SG90 + OpenServoCore) — same gateway and branch | 1 | 700 | 70 | 70 |
-| **6 V subtotal (running)** | — | — | — | **790** |
-| **6 V subtotal (all stalled simultaneously)** | — | — | — | **9 500** |
+| **Nacelle nozzle servos, KST CM07 (D-SV-1, owner 2026-11-21; 6.0 V rail per Brief D)**, one per nacelle on its own fused branch `F_NOZ_P` / `F_NOZ_S` behind the per-nacelle high-side switch. Stall and holding from the KST sheet's chart [REF-ACT-006]; holding current is a bench item | 2 | 670 | 150 | 300 |
+| **6 V subtotal (running, loads on the rail today: RCS 280 + door 140 + release 70 + nozzle 300)** | — | — | — | **790** |
+| **6 V subtotal (all stalled simultaneously, tilt servos off the rail, §3.3a)** | — | — | — | **6 240** |
 
 **2026-08-25 (SPAR-02 re-derivation, `docs/TILT_SPAR_ANALYSIS.md` §2.1):** the
 tilt-servo stall figure above is resized from the DS3218MG-era 1.5 A placeholder
@@ -199,6 +200,15 @@ Standards Verification Items; bench current may come in under the datasheet's
 
 At 6 V / 22.2 V: 8.8 A × 6 V / 22.2 V ≈ **2.4 A from VBAT** at all-servo stall
 (was 1.4 A before this resizing).
+
+**2026-12-14 (WBS NAC-64-SERVO-RAIL, Theme N sweep):** with the tilt servos moved off this rail
+(§3.3a), the all-stalled total is 4 × 0.7 + 3 × 0.7 A = 4.9 A, plus 2 × 0.67 A = **6.24 A**. That is
+over the BEC's 5 A continuous rating and inside its 7 A / ≤ 100 ms burst by 0.76 A. (The 4.2 A in
+§3.3a and Brief D predates the third cargo SG90 of 2026-09-21; Brief D's 5.53 A is low by 0.7 A.) Every servo stalled at once for longer than 100 ms is
+therefore outside the BEC rating; the servo firmware's stall timeout must end a stall inside the
+burst window (OpenServoCore setting, to be set and bench-checked). `F_NOZ` sizing (ESTIMATE):
+continuous at or above 1.25 × 0.67 A = 0.84 A, so a 1 A slow-blow fuse per branch, on wire rated
+above it; the fuse part is not chosen yet (no BOM row).
 
 ### 3.3a Tilt actuator branches (VBAT, per path) — Rev T5b, re-rated Rev T5e (2026-09-16)
 

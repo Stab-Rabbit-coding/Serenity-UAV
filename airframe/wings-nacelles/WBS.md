@@ -2978,9 +2978,20 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             `docs/POWER_DISTRIBUTION.md` section 3.3 total 4.2 A + 2 x 0.67 A exceeds the BEC's 5 A
             continuous (inside the 7 A / 100 ms burst).  Size the F_NOZ fuses and confirm the burst
             window; add the nozzle servos to the section 3.3 table.
+            **2026-12-14 sweep:** table rows added (2 x CM07; all-stall 6.24 A, not 5.53: the older
+            figure missed the third cargo SG90); F_NOZ sized at 1 A slow-blow
+            (ESTIMATE). Still open: pick the fuse part (BOM row) and set the servo stall timeout under
+            100 ms on the bench.
         - [ ] **NAC-64-SERVO-PAIR — the nozzle-servo power pair is not in the spar-bore census.**
             The F_NOZ pair (0.67 A stall) must cross the tilt joint with the 4 x 10 AWG, signal and
             nav conductors; add it to the census and the OD-17 wire checks.
+            **2026-12-14 sweep, bore census (computed):** in the 0.642 in (16.3 mm) spar ID the four
+            Daburn 2617/10 (0.209 in / 5.30 mm, REF-PWR-016) lie against the wall at 90 deg and leave a
+            centre void 0.224 in (5.7 mm) across and four wall lunes 0.150 in (3.8 mm) across. A 24-26 AWG
+            F_NOZ pair (each about 0.05 in (1.3 mm) OD, ASSUMED: no wire chosen) fits in the centre void,
+            on the torsion axis, so it takes the 140 deg tilt as twist with the least strain. Still open:
+            choose the wire, and draw its pod-side exit (the OD-17 channels are sized for one 10 AWG each;
+            candidates are the WA-R11 nav port or a separate port), then add it to `--stage wires`.
         *Original entry:* DESIGNED + FIT-CLOSED 2026-10-04
         (Claude Opus 5.5; owner decisions: servo in the canonical dorsal spine,
         bellcrank, fixed shroud on the pod, slide-off nozzle module, KST X06,
@@ -3015,7 +3026,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             (REF-ACT-004/005 are secondary sources).
         - [ ] **SERVO-01.c** — U8 bench: flap load at the ball <= 1.7 N, spring
             cam-out with servo seized (KTD3 fail-open), refit with servo at open.
-        - [ ] **SERVO-01.d** — plan 2026-09-28-001 KTD2/KTD5/U4 text: record KST
+        - [x] **SERVO-01.d** — plan 2026-09-28-001 KTD2/KTD5/U4 text: record KST
+            **CLOSED 2026-12-14 (Theme N sweep, group A):** superseded notes added to KTD2 (CM07, not X06/BMS-101DMG), KTD5 (dorsal spine pocket, F1-B bellcrank at az 275.9 / Z 137.35) and U4 (F1 pocket, forward-tongue cover, J1a).
             X06, spine station and bellcrank (supersedes "forward of the ring").
     - [x] **NAC-64-NOZ-RET — RESOLVED 2026-10-04:** nozzle is a slide-off module:
         3 mm throat spigot in the sleeve bore, 2 key lugs (30/150), 2 captive M3
