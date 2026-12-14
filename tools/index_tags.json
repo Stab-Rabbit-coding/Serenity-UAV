@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -18145,6 +18145,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_bake_hull_frame_weld.py": {
+      "description": "Regression test: the float32 weld in bake_hull_frame (CI STL validation, PR #326).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_bay_a_fwd_mounts.py": {
       "description": "test_bay_a_fwd_mounts.py -- Bay A forward mounts and hatch (plan",
       "tags": [
@@ -22951,6 +22958,7 @@
       "tools/tests/test_allowables.py",
       "tools/tests/test_auw_ledger_cooling.py",
       "tools/tests/test_bake_hull_frame_nacelle_instances.py",
+      "tools/tests/test_bake_hull_frame_weld.py",
       "tools/tests/test_bay_a_fwd_mounts.py",
       "tools/tests/test_bay_a_fwd_routes.py",
       "tools/tests/test_bay_a_thermal_budget.py",

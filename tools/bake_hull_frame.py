@@ -467,6 +467,46 @@ def transform_triangles(tris, placement, local_transform=None):
     return np.einsum("ij,nkj->nki", rot, tris) + pos
 
 
+def _edge_use(faces):
+    """Histogram of how many faces use each undirected edge: {uses: edge count}."""
+    e = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
+    _, counts = np.unique(e, axis=0, return_counts=True)
+    uses, n = np.unique(counts, return_counts=True)
+    return dict(zip(uses.tolist(), n.tolist()))
+
+
+def weld_float32(tris, name="part"):
+    """
+    Make the float32 binary write topologically safe (2026-12-13).
+
+    A binary STL stores float32.  A rendered part can carry distinct vertices closer together than
+    float32 resolves at hull-frame coordinates (about 1e-5 mm at 100 mm); rounding merges them,
+    and the triangles between them collapse to zero area and leave edges used by more or fewer
+    than two faces.  Found on nacelle_esc_cover_64mm_stbd_b_power.stl (CI STL validation, PR #326:
+    48 vertex pairs, 96 slivers), whose render is watertight in float64.
+
+    Fix: index the vertices AS WRITTEN (float32), drop the triangles that repeat an index, and keep
+    the rest unchanged.  No written coordinate moves.  If the float64 source was closed (every
+    edge used twice) and the result is not, raise rather than publish a broken mesh.
+    """
+    v32 = tris.reshape(-1, 3).astype(np.float32)
+    verts, inv = np.unique(v32, axis=0, return_inverse=True)
+    faces = inv.reshape(-1, 3)
+    keep = ((faces[:, 0] != faces[:, 1]) & (faces[:, 1] != faces[:, 2])
+            & (faces[:, 0] != faces[:, 2]))
+    dropped = int((~keep).sum())
+    faces = faces[keep]
+    _, inv64 = np.unique(tris.reshape(-1, 3), axis=0, return_inverse=True)
+    closed_in = set(_edge_use(inv64.reshape(-1, 3))) == {2}
+    use_out = _edge_use(faces)
+    if closed_in and set(use_out) != {2}:
+        raise RuntimeError(f"{name}: float32 weld left a non-manifold mesh (edge uses {use_out})")
+    if dropped:
+        print(f"          weld  : {dropped} zero-area facets removed at float32 "
+              f"({len(verts)} vertices, edge uses {use_out})")
+    return verts.astype(np.float64)[faces]
+
+
 def bake_component(name, check_only=False):
     """
     Bake one component's placement into its STL file.
@@ -495,6 +535,7 @@ def bake_component(name, check_only=False):
 
     tris = transform_triangles(tris, placement, LOCAL_TRANSFORMS.get(name))
     print(f"          after : {bbox_str(tris)}")
+    tris = weld_float32(tris, name)
 
     header = MARKER + b" " + name.encode("ascii") + b" 2026-06-11"
     write_stl_binary(path, tris, header)
