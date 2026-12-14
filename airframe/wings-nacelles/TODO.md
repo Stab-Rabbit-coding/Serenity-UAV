@@ -17,7 +17,6 @@
 → full detail: `WBS.md` §1.1.2
 
 - [ ] ASTM D3039/D695 coupon test for the CF-PLATE-2MM bending allowable…
-- [ ] SPAR-02 — bulkhead servo mounts: deconflicted, but the pad is…
 
 ##### 1.1.2.1 *Rev R1a — spar straightened + camber-centered + EDF cableway (2026-07-07)*
 → full detail: `WBS.md` §1.1.2.1
@@ -72,11 +71,6 @@
 - [ ] NAC-64-DESIGN-AMPS — Owner decision 2026-11-11
 - [ ] NAC-64-PHASE-TEST — Owner decision 2026-11-11 (report Decision 3)
 - [ ] [CAUTION] NAC-64-FUSE-COORD — Owner decision 2026-11-11 (report…
-
-## §1.1.5 — Nacelle Trunnion Pivot and Tilt Drive
-→ full detail: `WBS.md` §1.1.5
-
-- [ ] SPAR-25-6 (U6) — Integration, load check, mass/CG, BOM, and the…
 
 ## Findings 2026-11-11 (code review of the OD-17 tools, Claude Opus 5.5)
 → full detail: `WBS.md` §5.5

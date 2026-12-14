@@ -545,7 +545,11 @@ function wp_hole_r() = (CAM_FLANGE_INNER_R + RING_OUTER_R) / 2;   // [mm] hole c
 WP_SCREW_AZ   = [34.4, 169.4, 259.4];   // [deg] mid-gap between slots (i*45 + 34.4)
 WP_DOWEL_AZ   = [79.4, 304.4];          // [deg] two more gaps, unequal spacing keys the plate
 WP_DOWEL_D    = 0.0625 * 25.4;    // [mm] 1/16 in stainless dowel
-WP_DOWEL_PRESS = WP_DOWEL_D - 0.05;     // [mm] press bore in the printed ring: UNVERIFIED — trial-fit, see WBS NAC-64-NOZ-WEARPLATE
+WP_DOWEL_PRESS = WP_DOWEL_D + 0.05;     // [mm] SLIP bore in the printed ring (Brief P, P3, owner 2026-12-14): no press-fit
+                                        // hoop stress on the 0.54 mm wall beside the cord groove; the plate captures the dowel.
+                                        // Name kept for the tools that read it. Basis: 0.002 in diametral running clearance.
+WP_DOWEL_SLOT = 0.25;                   // [mm] radial slot length in the bronze (Brief P, P2): 0.010 in. Basis: thermal
+                                        // mismatch 0.0055 in (0.14 mm) between dowels, ESTIMATE (PA CF CTE UNVERIFIED).
 WP_DOWEL_SLIP = WP_DOWEL_D + 0.05;      // [mm] slip hole in the bronze (cut to size)
 WP_CB_FLOOR   = 1.60;             // [mm] SHCS counterbore floor above the inboard face (see unison_ring)
 WP_DOWEL_DEPTH = 3.3;             // [mm] dowel depth below the plate: a 3/16 in (4.76 mm) dowel bottomed in the bore
@@ -1067,7 +1071,9 @@ module wear_plate_2d() {
         difference() { circle(r = RING_OUTER_R - WP_FIT, $fn = 240); circle(r = CAM_FLANGE_INNER_R + WP_FIT, $fn = 240); }
         for (i = [0 : N_FLAPS - 1]) rotate([0, 0, i * 360 / N_FLAPS])
             polygon(spiral_pts(SPIRAL_R_LO, SPIRAL_R_HI, SPIRAL_ANG_LO, SPIRAL_ANG_HI, SPIRAL_SLOT_W / 2, 24));
-        for (a = WP_DOWEL_AZ) rotate([0, 0, a]) translate([wp_hole_r(), 0]) circle(d = WP_DOWEL_SLIP, $fn = 24);
+        // radial slots (Brief P, P2): the dowels key rotation only; radial growth is free, the pocket centres the plate
+        for (a = WP_DOWEL_AZ) rotate([0, 0, a]) hull() for (dr = [-WP_DOWEL_SLOT / 2, WP_DOWEL_SLOT / 2])
+            translate([wp_hole_r() + dr, 0]) circle(d = WP_DOWEL_SLIP, $fn = 24);
         for (a = WP_SCREW_AZ) rotate([0, 0, a]) translate([wp_hole_r(), 0]) circle(d = fs_tap(FS_0_80), $fn = 24);  // tap #0-80 UNF
     }
 }

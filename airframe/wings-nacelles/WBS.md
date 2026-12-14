@@ -166,9 +166,8 @@
         (root `TODO.md` §0.8) — the FOS 8.5/8.7 above stands on the
         conservative 300 MPa stand-in, not a certified figure.
 
-- [ ] **SPAR-02 — bulkhead servo mounts: deconflicted, but the pad is undersized.**
-    **2026-12-13: stale; proposed for closure against D5 (`docs/TILT_ACTUATOR_SELECTION.md`;
-    BOM `SERVO-TILT` quantity 0). See `docs/THEME_N_DECISION_BRIEFS.md` Brief O, O-1 (owner).**
+- [x] **SPAR-02 — bulkhead servo mounts: deconflicted, but the pad is undersized.**
+    **CLOSED 2026-12-14 by reference (owner, Brief O, O-1):** superseded by decision D5 (`docs/TILT_ACTUATOR_SELECTION.md`: Pololu 20D + six-start worm + pin brake; BOM `SERVO-TILT` quantity 0, `GM-TILT-20D` quantity 2). The servo pad and its bolt pattern are no longer built; the sub-steps below are retired with it. Text kept as history.
     **2026-08-25 status: torque re-derivation and current-rail resizing sub-items
     are CLOSED (see item 1/2 below) — DS3225 stands, no part change; remaining
     open work is the mounting bolt-pattern verification (item further below),
@@ -413,12 +412,12 @@
     allowable that blocks it, are **CARGO-03c**.
 
     **Open sub-steps:**
-    - [ ] Measure ear span + hole spacing on a real SPT5425LV, or obtain a
+    - [x] RETIRED (SPAR-02 closed 2026-12-14) -- Measure ear span + hole spacing on a real SPT5425LV, or obtain a
         dimensioned drawing; add it to [REF-SENSOR-013].
-    - [ ] Resize the pad (Z first) and re-site `NSVMT_Z`; re-run
+    - [x] RETIRED (SPAR-02 closed 2026-12-14) -- Resize the pad (Z first) and re-site `NSVMT_Z`; re-run
         `tools/nacelle_servo_deconflict.py` — it must reach CLEAR.
-    - [ ] Re-tune the horn/pushrod throw against the new servo height (§1.1.3).
-    - [ ] Confirm the 4.4 mm fore-gear-bay gap survives the final pad outline.
+    - [x] RETIRED (SPAR-02 closed 2026-12-14) -- Re-tune the horn/pushrod throw against the new servo height (§1.1.3).
+    - [x] RETIRED (SPAR-02 closed 2026-12-14) -- Confirm the 4.4 mm fore-gear-bay gap survives the final pad outline.
 
 - [x] **SPAR-04 — the Hall cable's wingtip jog runs straight through the spar
     bore. CLOSED 2026-08-23 by the Rev S1c merge — see the closure note below.** *(found 2026-08-23 while applying the Rev S1c Hall station; measured
@@ -3544,7 +3543,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     **2026-12-13 tear-out review (Brief P):** cord groove leaves 0.40 mm beside the screw clearance
     holes and 0.54 mm beside the press-fit dowel bores. Recommended: torque limit 0.25 in·lbf
     (0.028 N·m) + threadlocker, radially slotted dowel holes in the bronze, slip-fit dowels; move the
-    groove at the next re-bake. Owner decision open.
+    groove at the next re-bake. **Owner 2026-12-14: P1-P3 adopted and built** (slip bores, slotted plate
+    holes, torque in build-guide step 2B-1); P4 not adopted. Torque rests on a stand-in allowable: the
+    bench coupon in Brief P stays open.
 - [x] **LG-HOVER-01 — hover ground clearance — RESOLVED 2026-08-29.** Closed by
     NAC-MOULD-01 + the station/pivot move: **+9.8 mm on the existing 1.5 in
     gear**, owner-accepted. No landing-gear change is forced; the 3.0 in variant
@@ -3574,6 +3575,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     takes it past 2.0; run `tools/wing_airfoil_integrity.py` before any
     downstream gate.
 - [ ] **SPAR-20-ALLOW** — No verified CF tube flexural allowable exists in
+    **2026-12-14 (owner, Brief O, O-2):** buy a named tube whose maker publishes flexural data and add a
+    REF-MAT entry; then an ASTM D7264 bend coupon on the procured lot before flight. Waiting on procurement.
     `REFERENCES.md`. The FOS 9.1 quoted in the plan uses a 300 MPa cross-ply
     stand-in; obtain a real coupon/mill figure before release (TODO §0.8).
 - [x] **SPAR-20-WIREOD** — **CLOSED 2026-11-12 (owner): the feed wire is Daburn 2617/10**, 0.207 in
@@ -3696,13 +3699,13 @@ DS3225's 2.402 N·m — the servo is ~17× oversized (see SPAR-25-6).
     datum. Original text — Nozzle drive re-datum: sync gear mounts to the
     **fixed** trunnion, coaxial with and inboard of the tilt ring. A fixed spar
     is a *better* datum than the rotating one it replaces. Delete the spar crank.
-- [ ] **SPAR-25-6 (U6)** — Integration, load check, mass/CG, BOM, and the
+- [x] **SPAR-25-6 (U6)** — **CLOSED 2026-12-14 by reference (owner, Brief O, O-1):** superseded by decision D5 (`docs/TILT_ACTUATOR_SELECTION.md`: Pololu 20D + six-start worm + pin brake; BOM `SERVO-TILT` quantity 0, `GM-TILT-20D` quantity 2). Original text: Integration, load check, mass/CG, BOM, and the
     **actuator re-select** (multi-turn reduction ⇒ continuous-rotation gearmotor or
     stepper closed on the AK7455, not a limited-rotation servo; root `TODO.md`
     §0.8). The servo down-select (0.143 N·m vs 2.402 N·m) is folded into it.
     Trunnion still not registered in `serenity_assembly.py` (§1.1.3.7 VERIFY).
     **2026-12-13:** the re-select was made by D5 (Pololu 20D + worm + brake, owner 2026-09-15/16), and
-    the trunnion is now in `serenity_assembly.py`. Proposed for closure: Brief O, O-1 (owner).
+    the trunnion is now in `serenity_assembly.py`. Closed 2026-12-14 (owner).
 
 **Blocking cross-item:** §1.1.4's reopened OQ5 (nacelle canonical offset vs
 decoupling the tilt axis from the spar axis) **changes SPAR-25-2's trunnion

@@ -344,7 +344,7 @@ inserts, open mouth.)
   - pytest 296 pass, 1 fail: `test_gear_tool_regression_at_13_lbm` (pre-existing, landing-gear theme).
   - Joint register gains J-WING-SPAR-CLAMP (#4-40 SHCS + inserts, M1). Bay A parts now survive an STL round trip.
   - SPAR-20-8 closed as superseded in all rollups.
-  - Open for owner: S6 exit reworded 2026-12-13; SPAR-25-6/SPAR-02 close against D5 (Brief O); OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO (Brief O).
+  - S6 exit reworded 2026-12-13; SPAR-25-6/SPAR-02 closed against D5 2026-12-14 (Brief O); OSE #23 SAE note; blocked: SPAR-20-ALLOW, SPAR-20-AERO (Brief O).
 - **Nacelle hardware-swap optimization 2026-12-12 (adversarial, `tools/nacelle_hw_mass_harness.py`).**
   - No safe cut. Rejected: 6704 bearings (89 % of C0 before the 6804 upsize), thinner ring magnet (already thinned; flux margin unproven), thinner ESC covers (at the 0.059 in floor), aluminum studs (57 A feed, galvanic), lighter flaps (already under the wall row). Blocked: cartridge sleeve pocketing (no load case).
   - SAE-truth correction kept: +1.74 g per nacelle (986.4 g); pivot residual -0.17 mm; T/W 1.4225.
@@ -373,8 +373,8 @@ inserts, open mouth.)
   - **Was:** "wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded."
     The separate split collar was replaced by M1 (`PRINT-SPAR-COLLAR` quantity 0).
   - **Open, 2026-12-13 sprint close (`docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md`).** Wings watertight and ledger
-    recorded (T/W 1.419); the exit text was reworded the same day (above). Also blocking: SPAR-25-6 and SPAR-02 (close
-    against D5, Brief O; owner); SPAR-20-ALLOW, SPAR-20-AERO
+    recorded (T/W 1.419); the exit text was reworded the same day (above). SPAR-25-6 and SPAR-02 closed against D5
+    2026-12-14 (owner, Brief O). Still blocking: SPAR-20-ALLOW, SPAR-20-AERO
     (outside data); Brief N1 bench wear test, screw torque and dowel press bore (UNVERIFIED, NAC-64-NOZ-WEARPLATE).
 - Est. 1 / 2 / 3.
 

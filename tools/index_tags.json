@@ -3530,7 +3530,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleAssembly64_Port 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -3539,7 +3539,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NozzleAssembly64_Stbd 2026-06-11",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "propulsion",

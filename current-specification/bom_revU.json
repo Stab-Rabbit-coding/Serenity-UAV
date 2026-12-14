@@ -2939,7 +2939,7 @@
       "Supplier_PN_or_Search": "#0-80 x 1/4 in SHCS",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "3 per nozzle. Threads into the bronze plate; no insert in the nylon (the 0.181 in (4.6 mm) radial band cannot meet the 0.079 in (2.0 mm) boss-wall rule). Tip ends 0.002 in below the cam face (counterbore floor WP_CB_FLOOR). Mass UNVERIFIED — scaled estimate, see WBS NAC-64-NOZ-WEARPLATE. Torque UNVERIFIED — set by test, see WBS NAC-64-NOZ-WEARPLATE."
+      "Notes": "3 per nozzle. Threads into the bronze plate; no insert in the nylon (the 0.181 in (4.6 mm) radial band cannot meet the 0.079 in (2.0 mm) boss-wall rule). Tip ends 0.002 in below the cam face (counterbore floor WP_CB_FLOOR). Mass UNVERIFIED — scaled estimate, see WBS NAC-64-NOZ-WEARPLATE. Torque UNVERIFIED — set by test, see WBS NAC-64-NOZ-WEARPLATE. Torque 0.25 in·lbf (0.028 N·m) max with blue threadlocker on the threads (Brief P, P1, owner 2026-12-14; stand-in allowable, see WBS NAC-64-NOZ-WEARPLATE)."
     },
     {
       "Ref": "DOWEL-062-SS-WP",
@@ -2952,7 +2952,7 @@
       "Supplier_PN_or_Search": "1/16 in x 3/16 in 316 stainless dowel pin",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "2 per nozzle: press to the bottom of the ring bore (WP_DOWEL_DEPTH 0.130 in (3.3 mm)), slip in the plate; ends 0.005 in below the cam face; unequal spacing keys the plate. Press bore UNVERIFIED — drawing value, trial-fit, see WBS NAC-64-NOZ-WEARPLATE. Mass UNVERIFIED — estimate, see WBS NAC-64-NOZ-WEARPLATE."
+      "Notes": "2 per nozzle: SLIP fit in the ring bore (Brief P, P3, owner 2026-12-14), bottomed (WP_DOWEL_DEPTH 0.130 in (3.3 mm)) and captured by the plate; in a 0.010 in radial slot in the plate (P2); ends 0.005 in below the cam face; unequal spacing keys the plate. Mass UNVERIFIED — estimate, see WBS NAC-64-NOZ-WEARPLATE."
     },
     {
       "Ref": "BRG-6804ZZ",

@@ -455,8 +455,8 @@ face down on the port ring.
 | 1 | Unison ring, DuraForm PA CF | PRINT-NOZ64-RING | `airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_{stbd,port}_print.stl` |
 | 1 | Wear plate, C51000 phosphor bronze, 1/16 in (0.0625 in) | HW-NOZ64-WEARPLATE | Cut from `nacelle_nozzle_wear_plate_64mm_{stbd,port}.dxf` by laser or waterjet [REF-MAT-018] |
 | 3 | #0-80 socket head cap screw, alloy steel, **1/4 in long** | SCREW-080-SHCS-WP | Tip ends 0.002 in below the cam face; dress any tip that stands proud |
-| 2 | 1/16 in stainless dowel pin, **3/16 in long** | DOWEL-062-SS-WP | Press to the bottom of the ring bore; ends 0.005 in below the cam face |
-| — | #0-80 UNF tap and tap handle; #0-80 hex key; deburring tool; fine file or lapping stick; 0.094 in and 0.095 in gauge pins; 0.008 in feeler gauge; isopropyl alcohol; small arbor press or vise | | Gauge sizes from the slot drawing (SPIRAL_SLOT_W 2.4 mm) |
+| 2 | 1/16 in stainless dowel pin, **3/16 in long** | DOWEL-062-SS-WP | Slip fit in the ring bore (Brief P); the plate holds it in; ends 0.005 in below the cam face |
+| — | #0-80 UNF tap and tap handle; #0-80 hex key; deburring tool; fine file or lapping stick; 0.094 in and 0.095 in gauge pins; 0.008 in feeler gauge; isopropyl alcohol; micro torque screwdriver reading 4 in·ozf (0.25 in·lbf, 0.028 N·m); medium-strength (blue) threadlocker | | Gauge sizes from the slot drawing (SPIRAL_SLOT_W 2.4 mm) |
 
 **Instructions**
 
@@ -470,17 +470,22 @@ face down on the port ring.
    runs.
 4. **Finish the small holes, then tap.** Have the shop cut the three screw holes and two dowel holes
    undersize; laser and waterjet taper is larger than these holes' tolerance in 1/16 in bronze.
-   Finish-drill the screw holes to the #0-80 tap drill (No. 56, 0.0465 in) and the dowel holes to a
-   1/16 in slip fit, check each diameter, then tap #0-80 UNF. Clear the chips and deburr.
-5. **Press the two 3/16 in dowels** into the ring's cam face until they bottom in their bores. They
-   then end 0.005 in (0.13 mm) below the plate's top face. The press bore size is UNVERIFIED (ring
-   drawing value, see WBS NAC-64-NOZ-WEARPLATE): trial-fit on a scrap print first.
+   Finish-drill the screw holes to the #0-80 tap drill (No. 56, 0.0465 in). The two dowel holes are
+   short radial slots, 0.010 in longer than wide (Brief P): finish each to a 1/16 in slip fit across
+   its width only, and do not drill out the slot. Check each size, then tap #0-80 UNF. Clear the
+   chips and deburr.
+5. **Drop the two 3/16 in dowels** into the ring's cam-face bores until they bottom. They are a
+   slip fit, not a press fit (Brief P): a press fit would split the thin wall beside the cord
+   groove. They end 0.005 in (0.13 mm) below the plate's top face; the plate holds them in.
 6. **Clean both mating faces** with isopropyl alcohol. The plate runs dry: no grease or oil.
-7. **Seat the plate** over the dowels and press it flat into the lowered cam face.
+7. **Seat the plate** over the dowels and press it flat into the lowered cam face. Keep the ring
+   face down from here on, or the dowels fall out.
 8. **Fit the three 1/4 in #0-80 SHCS from the ring's inboard face**, through the ring, into the
-   plate's tapped holes. Tighten evenly until the heads seat in their counterbores. **No torque
-   value exists yet** (UNVERIFIED, see WBS NAC-64-NOZ-WEARPLATE): snug only, and do not crush the
-   counterbore. Check each screw tip is at or below the plate's top face; dress any that stand proud.
+   plate's tapped holes. Put one small drop of blue threadlocker on each screw's threads only; keep it off the nylon
+   (its effect on PA CF is UNVERIFIED). Tighten evenly to **4 in·ozf (0.25 in·lbf, 0.028 N·m),
+   no more** (Brief P, P1). More torque crushes the nylon under the head and can split the
+   0.032 in (0.81 mm) counterbore wall. This value rests on a stand-in allowable: see WBS
+   NAC-64-NOZ-WEARPLATE. Check each screw tip is at or below the plate's top face; dress any that stand proud.
 
 **Illustrations.** Card 13 (`build_guide_13_nozzle_servo.svg`); the plate profile is the DXF
 itself.

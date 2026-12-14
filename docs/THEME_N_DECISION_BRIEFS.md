@@ -1753,7 +1753,9 @@ confirmed from the makers' datasheets before either option is released.
 > The spar carries the whole wing and nacelle load. A spar failure in flight drops a wing, and the
 > aircraft is lost. Do not release the spar for flight on the 300 MPa stand-in allowable below.
 
-**Status: OPEN — owner decision on O-1; outside data on O-2 and O-3.**
+**Status: DECIDED (owner, 2026-12-14: "yes, close by reference. Accept your recommendation.").**
+O-1: SPAR-02 and SPAR-25-6 closed against D5. O-2: named tube with the maker's data, then the D7264
+coupon (waiting on procurement). O-3: 2-D CFD on the root and tip sections.
 
 **Question.** Four spar items keep S6 open. Which can close now, and what does each remaining one
 need?
@@ -1817,7 +1819,10 @@ run in Theme N or moved to the aero theme.
 > binds the flap pins, and the nozzle can jam at one exit area. A loose screw sits downstream of the
 > fan, but it can still foul the flaps.
 
-**Status: OPEN — owner decision.** Builds on Brief N (N1, screwed).
+**Status: DECIDED — P1, P2, P3** (owner, 2026-12-14: "adopt all three no-cost recommendations").
+Built 2026-12-14: dowel bores in the ring are slip fit (WP_DOWEL_PRESS = dowel + 0.05 mm), the
+bronze dowel holes are 0.010 in radial slots (WP_DOWEL_SLOT), and build-guide step 2B-1 sets
+0.25 in·lbf with blue threadlocker. P4 (move the cord groove) and P5 not adopted. Builds on Brief N.
 
 **Question.** Can the three #0-80 counterbores and the two dowel bores in the printed DuraForm
 PA CF ring tear out or crack in service or at assembly?
