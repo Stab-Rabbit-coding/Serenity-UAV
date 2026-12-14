@@ -2764,13 +2764,13 @@
       "Description": "nacelle_trunnion_64mm_{port,stbd}.stl — tilt trunnion: 2 x 6804-ZZ seat, 50T ring gear, ring-magnet carrier",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "9.8",
-      "Total_Mass_g": "19.6",
+      "Unit_Mass_g": "9.9",
+      "Total_Mass_g": "19.8",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW. Replaces the 50 mm trunnion. Published STLs are in print orientation. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 0 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW. Replaces the 50 mm trunnion. Published STLs are in print orientation. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 9.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-WING-TIP-FAIRING",
@@ -3330,6 +3330,19 @@
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
       "Notes": "2026-12-14 Theme N build-guide review (owner walk-through): PRINT-TILT-WORM and PRINT-TILT-WHEEL descriptions. Mass ESTIMATE. Tilt station."
+    },
+    {
+      "Ref": "SLEEVE-TILT-STOP",
+      "Description": "Brass tube 3/16 in OD x 0.014 in wall x 0.21 in (5.3 mm) — tilt hard-stop sleeve, loose on the 4 mm drive shaft between the tip pad and the pinion (1 per side)",
+      "Category": "Hardware",
+      "Qty": "2",
+      "Unit_Mass_g": "0.2",
+      "Total_Mass_g": "0.4",
+      "Supplier": "McMaster-Carr / hobby brass tube",
+      "Supplier_PN_or_Search": "brass tube 3/16 in OD 0.014 in wall, cut to 0.21 in; ID (0.160 in nominal) VERIFY slip on the 4 mm shaft",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "2026-12-14 NAC-64-TILT-STOPS (owner: shaft-slot ends). The wing-fixed shaft is the stop pin; the trunnion flange slot ends (nacelle_trunnion_64mm.scad SLOT_A0/A1) stop it at -6 / +141 deg, 1 deg beyond the -5 / +140 soft limits. Mass ESTIMATE (brass 8.5 g/cc x 26 mm3). Counted at the pivot."
     }
   ]
 }
