@@ -372,6 +372,41 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 
 ---
 
+### 0.15 — Mass Reduction (STANDING REQUIREMENT, always open; owner 2026-12-14)
+
+**Requirement MASS-01 (owner 2026-12-14). This item is never closed.**
+
+1. **Justify any increase.** Any change that adds mass to the aircraft shall carry a strong,
+   written justification in its work record (commit, WBS item or brief). The justification
+   states the mass added, in lbm (g), the need it meets, and why no lighter option meets it.
+2. **Prefer the lighter option.** Where options meet the requirement, the one that reduces mass
+   is preferred. A heavier pick needs the justification in rule 1.
+3. **Report the change.** Every change that moves AUW reports the before and after values from
+   `tools/auw_ledger.py`.
+
+Why: the payload hover T/W is 1.223 against the 1.2 floor. The flight-envelope regeneration of
+2026-12-14 (`docs/flight_envelope.md`, Rev U.1) found two consequences:
+
+- the floor is held only up to about 650 ft density altitude with the payload aboard;
+- the §8.3 glide fallback is not available, because V_min (about 105 kt) is above V_NE.
+
+The planning hover endurance is 57 s.
+
+- [ ] **MASS-02 — mass reduction for future sessions (opened 2026-12-14, owner).** Find and take
+  mass out of the aircraft.
+    - **Baseline:** hover_twin_2200 AUW 14.88 lbm (6,748.7 g) at T/W 1.264, two cells + payload
+      at T/W 1.223, thrust 18.81 lbf (8,532 gf) with the ASSUMED 0.9 tandem factor.
+    - **Targets:** restore the payload T/W margin over 1.2 to a useful density altitude (owner to
+      set the altitude), and recover endurance.
+    - **Starting points:**
+        - the open MASS-DIET-2SORTIE plan (`docs/plans/2026-10-26-003-feat-mass-diet-two-sortie-plan.md`, -555 g);
+        - the nacelle hardware harness (`tools/nacelle_hw_mass_harness.py`; its 2026-12-12 pass found no safe cut in the nacelle hardware);
+        - the ledger's largest rows (`tools/auw_ledger.py`).
+    - **Each cut:** record the mass saved, the pivot residual and the gates; no cut may break a
+      structural or thermal margin without its own justification.
+    - **Related:** NAC-64-TANDEM-FACTOR. A measured tandem factor above 0.9 would return margin
+      without a mass change.
+
 ## 1.0 — Design Artifacts (Pre-Fabrication)
 
 ### 1.1 — 3D Models: SCAD → STL Exports (Rev T baseline; hull carries forward from Rev S,

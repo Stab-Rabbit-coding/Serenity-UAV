@@ -188,6 +188,10 @@
 - [ ] Lever rib over the CF frame (Y 572–620) + forward 2×M3 tie
 - [ ] Skid-tip-to-hull measure-and-shim step at assembly, or owner accepts…
 
+### 0.15 — Mass Reduction (STANDING REQUIREMENT, always open; owner 2026-12-14)
+
+- [ ] MASS-02 — mass reduction for future sessions (opened 2026-12-14…
+
 #### 1.1.0 — Hull-Frame Coordinate Standardisation (R1)
 → detail: `airframe/WBS.md` §1.1.0
 
