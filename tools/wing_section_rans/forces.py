@@ -49,6 +49,8 @@ def read_list(path: Path, key: str | None = None) -> list[str]:
         if "nonuniform" not in s.split(";", 1)[0]:
             raise ValueError(f"{path}: {key} is uniform")
     m = re.search(r"(\d+)\s*\(", s)
+    if m is None:
+        raise ValueError(f"{path}: no ascii list found")
     n = int(m.group(1))
     i = m.end()
     out: list[str] = []
@@ -93,6 +95,8 @@ def main() -> int:
     owner = np.array([int(x) for x in read_list(pm / "owner")])
     b = _body(pm / "boundary")
     m = re.search(r"airfoil\s*\{[^}]*nFaces\s+(\d+);[^}]*startFace\s+(\d+);", b)
+    if m is None:
+        sys.exit(f"{pm / 'boundary'}: no airfoil patch")
     nf, sf0 = int(m.group(1)), int(m.group(2))
 
     # owner-cell centroids for the wall cells: mean of the cell's face centres (area-weighted)
@@ -123,7 +127,10 @@ def main() -> int:
 
     p_int = np.array([float(x) for x in read_list(td / "p", "internalField")])
     u_int = np.array([vec(e) for e in read_list(td / "U", "internalField")])
-    u0 = vec(re.search(r"internalField\s+uniform\s+(\([^)]*\))", _body(a.case / "0/U")).group(1))
+    m0 = re.search(r"internalField\s+uniform\s+(\([^)]*\))", _body(a.case / "0/U"))
+    if m0 is None:
+        sys.exit(f"{a.case / '0/U'}: internalField is not uniform")
+    u0 = vec(m0.group(1))
     uinf = math.hypot(u0[0], u0[1])
     alpha = math.atan2(u0[1], u0[0])
     chord = SECTIONS[a.section][1]
