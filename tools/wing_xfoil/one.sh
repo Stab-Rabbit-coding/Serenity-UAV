@@ -1,5 +1,5 @@
 #!/bin/bash
-# one.sh NAME RE ALPHA -> prints "alpha CL Cm CD" for one converged XFOIL point, or nothing.
+# one.sh NAME RE ALPHA -> prints "alpha CL CD Cm" for one converged XFOIL point, or nothing.
 # Run from a directory holding NAME_s.dat.  Needs xfoil and xvfb-run.  See
 # docs/WING_SECTION_XFOIL_2026-12-14.md.  License: MIT (SPDX-License-Identifier: MIT)
 n=$1
