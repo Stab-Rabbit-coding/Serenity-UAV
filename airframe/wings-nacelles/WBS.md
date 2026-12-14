@@ -2993,6 +2993,19 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         MEASURED (4 per nacelle, conservative, see NAC-64-BAYB-SHROUD).  Fit gate:
         `tools/nacelle64_esc_bay_check.py` -- cover A seats with 0 mm3 overlap on both pods;
         **cover B does NOT** (NAC-64-BAYB-SHROUD below).
+    - [x] **NAC-64-BAKE-F32 — baked ESC cover not watertight (CI STL validation, PR #326) — ROOT CAUSE
+        FIXED 2026-12-14.** The binary STL write rounds to float32, which merged near-coincident
+        vertices in `nacelle_esc_cover_64mm_stbd_b_power` (96 zero-area slivers; the render is
+        watertight in float64). `tools/bake_hull_frame.py` `weld_float32()` now drops those slivers
+        on every bake and refuses a write that would fail `tools/validate_stls.py`; tests in
+        `tools/tests/test_bake_hull_frame_weld.py`. Full `make -B stls` re-bake (scratch worktree,
+        F1): make OK, 153/153 STLs pass the validator; slivers removed from six covers, both pods and
+        both nozzle previews.
+    - [ ] **NAC-64-ESC-COVER-RENDER — two cover renders carry non-manifold edges in the SCAD output
+        itself (found 2026-12-14).** `nacelle_esc_cover_64mm_port_a_logic_print.stl` (6 edges used
+        4 times, 1 used 6 times) and `..._stbd_b_logic_print.stl` (2 used 4 times), in float64 before
+        any bake: solids meeting along an edge in `nacelle_esc_cover_64mm.scad`. Both pass the CI rule
+        body by body; fix the touching geometry (overlap or gap the solids) at the next cover change.
     - [ ] **★ NAC-64-BAYB-SHROUD — DECIDED 2026-11-21 (owner, brief A option A1): build the pod to
         the 70 A ESC requirements, i.e. the OD-3 four-bay layout (two hinged bays per ESC) from
         `tools/esc80_cooptimize.py` on `tools/esc70_design.json`; implementation open (bays,

@@ -475,6 +475,18 @@ def _edge_use(faces):
     return dict(zip(uses.tolist(), n.tolist()))
 
 
+def _ci_valid(tris):
+    """tools/validate_stls.py's rule on a triangle soup: watertight, or every split body
+    watertight (trimesh, processed as trimesh.load_mesh does)."""
+    import trimesh
+    m = trimesh.Trimesh(vertices=tris.reshape(-1, 3),
+                        faces=np.arange(tris.shape[0] * 3).reshape(-1, 3), process=True)
+    if m.is_watertight:
+        return True
+    bodies = m.split()
+    return bool(len(bodies)) and all(b.is_watertight for b in bodies)
+
+
 def weld_float32(tris, name="part"):
     """
     Make the float32 binary write topologically safe (2026-12-13).
@@ -486,8 +498,13 @@ def weld_float32(tris, name="part"):
     48 vertex pairs, 96 slivers), whose render is watertight in float64.
 
     Fix: index the vertices AS WRITTEN (float32), drop the triangles that repeat an index, and keep
-    the rest unchanged.  No written coordinate moves.  If the float64 source was closed (every
-    edge used twice) and the result is not, raise rather than publish a broken mesh.
+    the rest unchanged.  No written coordinate moves.
+
+    Guard: CI's rule (tools/validate_stls.py: watertight, or every split body watertight).  If the
+    float64 source passes it and the float32 result would not, raise rather than publish.  Edges
+    used four times where separate bodies of a preview or assembly touch at float32 (the pods,
+    the nozzle assembly preview; 2026-12-14 full re-bake) are reported, not refused: those files
+    were already written that way and pass the rule body by body.
     """
     v32 = tris.reshape(-1, 3).astype(np.float32)
     verts, inv = np.unique(v32, axis=0, return_inverse=True)
@@ -496,15 +513,18 @@ def weld_float32(tris, name="part"):
             & (faces[:, 0] != faces[:, 2]))
     dropped = int((~keep).sum())
     faces = faces[keep]
-    _, inv64 = np.unique(tris.reshape(-1, 3), axis=0, return_inverse=True)
-    closed_in = set(_edge_use(inv64.reshape(-1, 3))) == {2}
+    out = verts.astype(np.float64)[faces]
     use_out = _edge_use(faces)
-    if closed_in and set(use_out) != {2}:
-        raise RuntimeError(f"{name}: float32 weld left a non-manifold mesh (edge uses {use_out})")
+    if set(use_out) != {2}:
+        if _ci_valid(tris) and not _ci_valid(out):
+            raise RuntimeError(f"{name}: float32 write fails the STL validator "
+                               f"(edge uses {use_out})")
+        print(f"          note  : {name}: edges used other than twice at float32 "
+              f"{use_out}; passes the STL validator body by body")
     if dropped:
         print(f"          weld  : {dropped} zero-area facets removed at float32 "
               f"({len(verts)} vertices, edge uses {use_out})")
-    return verts.astype(np.float64)[faces]
+    return out
 
 
 def bake_component(name, check_only=False):
