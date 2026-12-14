@@ -2132,7 +2132,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     reached by combining the 30 mm flaps with station 28.0 and the ESC1
     relocation. ~1 cm is the accepted margin — downstream geometry changes must
     not silently trade it away. The compact gear stays viable.
-- [ ] **EDF-DATA-01 — back every EDF and ESC figure with a manufacturer datasheet or a
+- [x] **EDF-DATA-01 — back every EDF and ESC figure with a manufacturer datasheet or a
+    **CLOSED 2026-12-14 (Theme N sweep, group A):** the current figures (2,370 gf, 24 V, 57.0 A, 1,368 W) trace to `current-specification/flight_limits.json` and the maker's manual [REF-EDF-003]; README thrust lines now cite it. The 50 mm figures (1240 g, 2232 g, 4464 g, 90 % factor) are marked historical in `deferred/aft-edf/README.md`: 1240 g is a seller listing [REF-EDF-001] and the 90 % tandem factor is ASSUMED. The 55 mm aft-EDF figures were already marked superseded. Finding raised from this audit: NAC-64-TANDEM-FACTOR (below).
     user-verified measurement (opened 2026-10-07, owner rule).** Root `AGENTS.md` §5 now forbids
     unsupported component measurements, and the propulsion figures that used to sit in `AGENTS.md`
     moved to the descriptive documents. Audit these and cite the source beside each, or replace
@@ -3707,6 +3708,13 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     floor `PIVOT_Z ≥ 92.9` (3.0 in gear, 20 mm margin). Belongs to the landing-
     gear/fuselage WBS as much as this one — cross-file item.
 
+- [ ] **NAC-64-TANDEM-FACTOR — the ledger counts the second fan of each tandem at full rated thrust
+    (found 2026-12-14, EDF-DATA-01 audit).** `auw_ledger` and README take 4 x 2,370 gf = 9,480 gf; the
+    50 mm basis applied an ASSUMED 0.9 tandem factor, and the vane analysis still uses one. A rear
+    rotor in the front rotor's straightened wake does not in general add its rated static thrust.
+    At an illustrative 0.9 the hover T/W 1.408 becomes about 1.27 (still above the 1.2 floor, WA-R18).
+    Establish by thrust stand on the built tandem stack (physical test); until then T/W carries this
+    as an unverified assumption.
 - [ ] **SPAR-20-AERO** — The re-lofted section is **no longer S1223** (root
     12.1 → 17.6 % t/c, tip 18.9 → 25.5 %). Every aero figure citing this wing —
     including the 7.6 N lift figure at `wings_s1223_revo.scad` L35 — becomes

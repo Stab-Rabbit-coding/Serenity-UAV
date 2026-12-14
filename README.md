@@ -81,7 +81,7 @@ Throughout the mission, the aircraft shall also:
 | AUW — two cells + 8 oz payload (Rev T-SB) | 13.93 lbm (6,318 g), provisional (`docs/flight_envelope.md`) |
 | AUW — with tail EDF and RCS (first build) | 15.08 lbm (6,840 g) planning estimate (plan 2026-11-15-002); ledger baseline without the tail hardware 14.49 lbm (6,572 g), `current-specification/auw_ledger.json` |
 | Payload capacity (minimum) | 8.0 oz (226 g) in a 4″ × 3″ × 3″ bay |
-| Thrust — nacelles only | 20.90 lbf (9,480 g) = 4 × 83.60 ozf (2,370 gf), QF2822-2300KV at 24 V, 80 A ESCs |
+| Thrust — nacelles only | 20.90 lbf (9,480 g) = 4 × 83.60 ozf (2,370 gf), QF2822-2300KV at 24 V, 80 A ESCs [REF-EDF-003; manufacturer manual, static, not measured on this airframe] |
 | Thrust — tail EDF (QX 64 mm) | installed thrust is the TEDF-03 flow tool's output; not yet stated |
 | T/W — nacelles only (hover) | ≈ 1.50 with payload (design floor 1.2; provisional pending mass truth) |
 | Tail EDF in hover | pitch trim and RCS supply only; not counted toward hover lift or T/W |
@@ -151,7 +151,7 @@ deliberately progressive, field-replaceable failure mode rated for a 6 ft full-A
 
 **Nacelles**
 
-Two tilting pods each carry a tandem 64 mm EDF pair (QX-Motor QF2822-2300KV, 2,370 gf each), with a
+Two tilting pods each carry a tandem 64 mm EDF pair (QX-Motor QF2822-2300KV, 2,370 gf each [REF-EDF-003]), with a
 variable-area nozzle scheduled on measured tilt (−5° to +135° pivot; 0° = horizontal) and driven by one KST X06
 sub-micro servo per pod. The 64 mm pod is a uniform ×1.06 enlargement of the canonical shell with an integral
 stage-1 motor plate and a removable stage-2 cartridge. The earlier 50 mm pods (Rev S4c) are archived.
