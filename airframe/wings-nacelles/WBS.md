@@ -2233,6 +2233,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             with x 1.45 over the 1.5 factor but holds closed continuously at only x 0.38.  At today's
             hinge station (brief F moves it to the canonical root).  Recommended: the L1 near-toggle linkage
             (NAC-64-SERVO-L1), continuous x 1.96 closed and x 1.94 open, 6.0 V rail.
+            **2026-12-14 F1 re-check (load study section 9):** through the adopted F1-B drive the
+            continuous closed hold is x 1.48 over the 1.5 factor on the 1-D design load (9.5 N gas at
+            the ear) and **x 0.96 with the section 8 CFD ratio 1.65**; closed exit 75.1 % confirmed.
+            The section 8 CFD ran on a mis-angled profile (69.5 % exit); a three-mesh grid study on
+            the corrected profile is under way. Fail-open net at the open stop 0.21 N (spring 2.0 N
+            less 1.79 N suction), before friction: carry into the U8 spring re-size.
             - [x] **NAC-64-SERVO-L1 — SUPERSEDED 2026-11-22 by NAC-64-SERVO-F1B (F1 adopted; L1 was
                 computed at the old hinge station).**
                 `tools/nozzle64_linkage_ma.py`: horn 4.0 mm kept, re-indexed to -82 deg at closed;
@@ -2992,6 +2998,19 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
         MEASURED (4 per nacelle, conservative, see NAC-64-BAYB-SHROUD).  Fit gate:
         `tools/nacelle64_esc_bay_check.py` -- cover A seats with 0 mm3 overlap on both pods;
         **cover B does NOT** (NAC-64-BAYB-SHROUD below).
+    - [x] **NAC-64-BAKE-F32 — baked ESC cover not watertight (CI STL validation, PR #326) — ROOT CAUSE
+        FIXED 2026-12-14.** The binary STL write rounds to float32, which merged near-coincident
+        vertices in `nacelle_esc_cover_64mm_stbd_b_power` (96 zero-area slivers; the render is
+        watertight in float64). `tools/bake_hull_frame.py` `weld_float32()` now drops those slivers
+        on every bake and refuses a write that would fail `tools/validate_stls.py`; tests in
+        `tools/tests/test_bake_hull_frame_weld.py`. Full `make -B stls` re-bake (scratch worktree,
+        F1): make OK, 153/153 STLs pass the validator; slivers removed from six covers, both pods and
+        both nozzle previews.
+    - [ ] **NAC-64-ESC-COVER-RENDER — two cover renders carry non-manifold edges in the SCAD output
+        itself (found 2026-12-14).** `nacelle_esc_cover_64mm_port_a_logic_print.stl` (6 edges used
+        4 times, 1 used 6 times) and `..._stbd_b_logic_print.stl` (2 used 4 times), in float64 before
+        any bake: solids meeting along an edge in `nacelle_esc_cover_64mm.scad`. Both pass the CI rule
+        body by body; fix the touching geometry (overlap or gap the solids) at the next cover change.
     - [ ] **★ NAC-64-BAYB-SHROUD — DECIDED 2026-11-21 (owner, brief A option A1): build the pod to
         the 70 A ESC requirements, i.e. the OD-3 four-bay layout (two hinged bays per ESC) from
         `tools/esc80_cooptimize.py` on `tools/esc70_design.json`; implementation open (bays,

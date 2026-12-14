@@ -52,12 +52,22 @@ def _tetra(a, b, c, d):
     return [[a, c, b], [a, b, d], [a, d, c], [b, c, d]]
 
 
-def test_weld_refuses_to_break_a_closed_mesh():
-    # Two closed tetrahedra whose edges AB and A'B' coincide in float32 only: the weld would give
-    # an edge used by four faces, so the bake shall raise instead of publishing it.
+def _two_tetra_touching_in_float32():
     a2, b2 = A + [1e-10, 0.0, 0.0], B + [1e-10, 0.0, 0.0]
-    t = np.array(_tetra(A, B, C, D) + _tetra(a2, b2, A - [0.0, 10.0, 0.0], A - [0.0, 0.0, 10.0]))
-    _, inv = np.unique(t.reshape(-1, 3), axis=0, return_inverse=True)
-    assert bake._edge_use(inv.reshape(-1, 3)) == {2: 12}
-    with pytest.raises(RuntimeError, match="non-manifold"):
-        bake.weld_float32(t, "two tetra")
+    return np.array(_tetra(A, B, C, D)
+                    + _tetra(a2, b2, A - [0.0, 10.0, 0.0], A - [0.0, 0.0, 10.0]))
+
+
+def test_weld_writes_bodies_that_touch_in_float32():
+    # Separate bodies (an assembly preview) whose edges coincide only in float32: kept, as the
+    # validator passes such files body by body.
+    out = bake.weld_float32(_two_tetra_touching_in_float32(), "two tetra")
+    assert out.shape == (8, 3, 3)
+
+
+def test_weld_raises_when_the_validator_would_fail(monkeypatch):
+    # The guard: a source that passes CI's STL rule and a float32 result that would not.
+    calls = iter([True, False])
+    monkeypatch.setattr(bake, "_ci_valid", lambda _t: next(calls))
+    with pytest.raises(RuntimeError, match="validator"):
+        bake.weld_float32(_two_tetra_touching_in_float32(), "two tetra")
