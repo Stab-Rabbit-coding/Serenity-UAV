@@ -18683,6 +18683,13 @@
       ],
       "archived": false
     },
+    "tools/wing_section_rans/mkcase.py": {
+      "description": "mkcase.py -- 2-D RANS case for a wing section (Brief O, O-3; WBS SPAR-20-AERO).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/wing_spar_carrythrough.py": {
       "description": "Python script",
       "tags": [
@@ -23226,6 +23233,7 @@
       "tools/wing_polar_compare.py",
       "tools/wing_root_deconflict.py",
       "tools/wing_section_figure.py",
+      "tools/wing_section_rans/mkcase.py",
       "tools/wing_spar_carrythrough.py",
       "tools/wing_spar_station_fit.py",
       "tools/wing_xfoil/one.sh"
