@@ -11135,6 +11135,14 @@
       ],
       "archived": false
     },
+    "docs/TRUNNION_POD_INTERFACE_BRIEF.md": {
+      "description": "Decision brief: trunnion-to-pod interface and nacelle axial retention (64 mm nacelle)",
+      "tags": [
+        "documentation",
+        "emi-hardening"
+      ],
+      "archived": false
+    },
     "docs/Tilt-Rotor 10AWG Wire Clearance Analysis.md": {
       "description": "**Tilt-Rotor 10AWG Wire Clearance Analysis**",
       "tags": [
@@ -11811,6 +11819,55 @@
       "archived": false
     },
     "docs/figures/odb_theme_n_f.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/trunnion_interface_angular.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/trunnion_interface_brief.json": {
+      "description": "JSON data (10 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/trunnion_interface_current.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/trunnion_interface_fbd.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/trunnion_interface_mass.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/trunnion_interface_part1.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/trunnion_interface_part2.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18425,6 +18482,13 @@
       ],
       "archived": false
     },
+    "tools/trunnion_interface_brief.py": {
+      "description": "trunnion_interface_brief.py -- measurements and figures for the trunnion-to-pod interface brief.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/try-via-again.py": {
       "description": "KiCad 9 (kicad-cli) \u2013 perimeter stitching via generator",
       "tags": [
@@ -18724,6 +18788,7 @@
       "docs/TILT_ENCODER_WIRING_EMI_SPEC.md",
       "docs/TILT_SPAR_ANALYSIS.md",
       "docs/TODO.md",
+      "docs/TRUNNION_POD_INTERFACE_BRIEF.md",
       "docs/Tilt-Rotor 10AWG Wire Clearance Analysis.md",
       "docs/VERIFY_PLACEMENT_WORKFLOW.md",
       "docs/WBS.md",
@@ -18817,6 +18882,13 @@
       "docs/figures/odb_theme_n_d.png",
       "docs/figures/odb_theme_n_e.png",
       "docs/figures/odb_theme_n_f.png",
+      "docs/figures/trunnion_interface_angular.png",
+      "docs/figures/trunnion_interface_brief.json",
+      "docs/figures/trunnion_interface_current.png",
+      "docs/figures/trunnion_interface_fbd.png",
+      "docs/figures/trunnion_interface_mass.png",
+      "docs/figures/trunnion_interface_part1.png",
+      "docs/figures/trunnion_interface_part2.png",
       "docs/flight_envelope.md",
       "docs/handoffs/2026-10-20-aircraft-datum-r2-migration.md",
       "docs/handoffs/2026-10-26-split-battery-and-fe-pdb.md",
@@ -19320,6 +19392,7 @@
       "docs/TILT_DRIVE_CONTROL_SPEC.md",
       "docs/TILT_ENCODER_WIRING_EMI_SPEC.md",
       "docs/TILT_SPAR_ANALYSIS.md",
+      "docs/TRUNNION_POD_INTERFACE_BRIEF.md",
       "docs/Tilt-Rotor 10AWG Wire Clearance Analysis.md",
       "docs/WBS_FEDERATION.md",
       "docs/WIFI_MODULE_OD20_BRIEF.md",
@@ -23033,6 +23106,7 @@
       "tools/tests/test_wbs_burndown.py",
       "tools/theme_n_od_briefs.py",
       "tools/tilt_actuator_options.py",
+      "tools/trunnion_interface_brief.py",
       "tools/try-via-again.py",
       "tools/twin_head_pack_fit.py",
       "tools/validate_kicad.py",

@@ -2338,7 +2338,23 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   (was +0.031). OPEN: screw torque and insert pull-out (UNVERIFIED), first fit check.
             - [ ] **NAC-64-TRUN-AXIAL — axial retention of the nacelle on the spar stub.** Nothing holds the
                   6804ZZ stack (and so the nacelle) on the 20.5 mm stub (J-NAC-TRUNNION-BRG "retention:
-                  unknown"). Owner 2026-12-14: design it now.
+                  unknown"). Owner 2026-12-14: design it now. The chosen printed ring + 3 x #2-56 does not
+                  fit (barrel wall 0.100 in, nothing may exceed the gear tip r 20.8 mm); owner asked for a
+                  decision brief: `docs/TRUNNION_POD_INTERFACE_BRIEF.md` Part 2 (R-A threaded ring +
+                  compound recommended; compound on the inner races defeats the nacelle-off-spar service
+                  model, R-E keeps it). AWAITING OWNER DECISION.
+            - [ ] **NAC-64-TRUN-INSTALL — the trunnion cannot be fitted into the pod (found 2026-12-14).**
+                  The ring gear (tip r 20.8 mm) sits behind the pod register (r 19.03 mm, u 12.2..14)
+                  and the flange (r 27) outside it; the cavity is blind. Guide 2A-1 step 5 cannot be done.
+                  Fix options in `docs/TRUNNION_POD_INTERFACE_BRIEF.md` Part 1 (I-A recommended: open the
+                  register to Ø42.4, trunnion register band Ø42.3, enter from the wing side gear first).
+                  AWAITING OWNER DECISION.
+            - [ ] **NAC-64-TRUN-BOLTS — the 3 x #4-40 flange screws cannot be fitted (found 2026-12-14).**
+                  On the Ø45.5 circle the magnet carrier (r 23.14, u 16.5..17) roofs 66 % of each hole and
+                  the heads would overlap it by 2.71 mm; the heads would also hit the wing-tip pad's
+                  encoder lobe by 0.84 mm in the sweep. Brief Part 1 I-A: Ø51.42 circle at 176.2 /
+                  252.5 / 328.8 deg, collar rim and flange Ø59.5, tip-fairing bore r >= 30.75 mm.
+                  AWAITING OWNER DECISION.
             - [x] **NAC-64-TILT-STOPS — mechanical tilt hard stops.** DONE 2026-12-14 (owner: shaft-slot
                   ends). The wing-fixed 4 mm drive shaft is the stop pin; the trunnion flange's shaft slot
                   ends (`nacelle_trunnion_64mm.scad` SLOT_A0/A1) stop a loose brass sleeve
