@@ -9,6 +9,20 @@ Mesh: hybrid 2-D, structured boundary layer (first cell FIRST_H, so y+ about 1 a
 the airfoil, triangles out to a circular far field at FAR_R chords, extruded one cell in z
 (front/back 'empty').  `level` scales every surface size by 1/level (GCI: levels 0.7, 1.0, 1.4).
 
+Boundary-layer thickness: gmsh's BoundaryLayer field takes its total thickness from "Thickness"
+(gmsh 4.15.2 option text: "Maximal thickness of the boundary layer", default 0.01 model units)
+and uses "NbLayers" only with "BetaLaw" ("Number of Layers in the Beta Law").  Left at the
+default, the layer grew to 0.39 in (0.01 m), 0.078c, instead of the intended FIRST_H geometric
+stack, and its outer edge met the trailing-edge fan in a row of sliver cells (non-orthogonality
+up to 77 deg); simpleFoam diverged there near iteration 200 with LM and with SST alike.  The
+thickness is therefore set explicitly (BL_THICK below).  Diagnosis, 2026-12-14:
+docs/solutions/runtime-errors/gmsh-boundary-layer-thickness-ignores-nblayers.md.
+
+Function objects: none.  Every function object (forceCoeffs, wallShearStress, yPlus, and the
+-postProcess route) aborts with a "sha1" IOstream error in the Ubuntu OpenFOAM v1912 build
+(docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md), so
+lift, drag, moment, wall shear and y+ come from post.py, which reads the written fields.
+
 Models: 'LM' = kOmegaSSTLM (Langtry-Menter gamma-ReTheta transition, the transition-aware option
 this build provides), 'SST' = fully turbulent kOmegaSST for comparison.  Inflow turbulence
 TU_PCT and eddy-viscosity ratio NUT_RATIO are ASSUMED (wind-tunnel-like low turbulence); the LM
@@ -17,9 +31,12 @@ result is sensitive to them, so they are stated with every result.
 Sections come from tools/wing_airfoil_integrity.py scaled_pts() (the SCAD's thickness-about-camber
 scaling of the S1223 table), as in the XFOIL study (docs/WING_SECTION_XFOIL_2026-12-14.md).
 
-Usage:
+Usage (OpenFOAM environment sourced; run.sh does that, then solves and post-processes):
   python3 tools/wing_section_rans/mkcase.py SECTION RE ALPHA OUTDIR [--level L] [--model LM|SST]
     SECTION: s1223 | root | tip
+  e.g. python3 tools/wing_section_rans/mkcase.py s1223 2e5 4 /tmp/rans/s1223_re2e5_a4
+Dependencies: Python 3.10+, numpy, gmsh Python API (pip `gmsh`; 4.15.2 tested), OpenFOAM v1912
+(Ubuntu `openfoam` package: gmshToFoam, simpleFoam).
 
 Author: Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding, 2026-12-14,
 per AGENTS.md AI attribution.  License: MIT -- see LICENSES/MIT (SPDX-License-Identifier: MIT)
@@ -28,6 +45,7 @@ per AGENTS.md AI attribution.  License: MIT -- see LICENSES/MIT (SPDX-License-Id
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import os
 import shutil
@@ -44,8 +62,10 @@ SECTIONS = {"s1223": (1.00, 0.129), "root": (1.46, 0.129), "tip": (2.20, 0.093)}
 NU = 1.4607e-5          # m^2/s, ISA sea level (mu 1.7894e-5 / rho 1.225)
 FIRST_H = 1.0e-5        # m, first cell height (y+ about 1 at Re 1-5e5)
 BL_RATIO, BL_N = 1.12, 36
+BL_THICK = FIRST_H * (BL_RATIO ** BL_N - 1) / (BL_RATIO - 1)   # m, geometric sum: 0.19 in (4.84 mm)
 FAR_R = 25.0            # chords
 TU_PCT, NUT_RATIO = 0.2, 5.0   # ASSUMED free-stream turbulence
+WRITE_EVERY, KEEP_WRITES = 100, 10   # post.py averages the kept writes (steady RANS wanders)
 
 
 def section_xy(name: str):
@@ -95,7 +115,8 @@ def mesh(name: str, level: float, out: Path) -> Path:
     gmsh.model.mesh.field.setNumbers(bl, "CurvesList", curves + [sl])
     gmsh.model.mesh.field.setNumber(bl, "Size", FIRST_H)
     gmsh.model.mesh.field.setNumber(bl, "Ratio", BL_RATIO)
-    gmsh.model.mesh.field.setNumber(bl, "NbLayers", BL_N)
+    # NbLayers is read only with BetaLaw; Thickness sets the stack (see module docstring).
+    gmsh.model.mesh.field.setNumber(bl, "Thickness", BL_THICK)
     gmsh.model.mesh.field.setNumber(bl, "Quads", 1)
     gmsh.model.mesh.field.setNumbers(bl, "FanPointsList", [te_u])
     gmsh.model.mesh.field.setAsBoundaryLayer(bl)
@@ -193,25 +214,24 @@ solvers {{ p {{ solver GAMG; smoother GaussSeidel; tolerance 1e-8; relTol 0.05; 
 SIMPLE {{ nNonOrthogonalCorrectors 1; consistent yes;
   residualControl {{ p 1e-6; U 1e-7; "(k|omega|{turb.strip().replace(' ', '|') or 'k'})" 1e-6; }} }}
 relaxationFactors {{ equations {{ U 0.7; ".*" 0.6; }} fields {{ p 0.5; }} }}""")
-    lift = f"({-math.sin(a)} {math.cos(a)} 0)"
-    drag = f"({math.cos(a)} {math.sin(a)} 0)"
+    lift = [-math.sin(a), math.cos(a), 0.0]
+    drag = [math.cos(a), math.sin(a), 0.0]
     w(case, "system/controlDict", "dictionary", "controlDict", f"""
 application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime {iters};
-deltaT 1; writeControl timeStep; writeInterval {iters}; purgeWrite 1; writeFormat ascii;
-writePrecision 8; timeFormat general; runTimeModifiable true;
-functions {{
-  coeffs {{ type forceCoeffs; libs ("libforces.so"); patches (airfoil); rho rhoInf; rhoInf 1;
-    liftDir {lift}; dragDir {drag}; pitchAxis (0 0 1); CofR ({0.25 * c} 0 0);
-    magUInf {U}; lRef {c}; Aref {c * 0.01 * c}; writeControl timeStep; writeInterval 1; }}
-  wss {{ type wallShearStress; libs ("libfieldFunctionObjects.so"); patches (airfoil);
-    writeControl writeTime; }}
-  yp {{ type yPlus; libs ("libfieldFunctionObjects.so"); writeControl writeTime; }}
-}}""")
-    return dict(U=U, k=k, omega=om, ReThetat=rt)
+deltaT 1; writeControl timeStep; writeInterval {WRITE_EVERY}; purgeWrite {KEEP_WRITES};
+writeFormat ascii; writePrecision 8; timeFormat general; runTimeModifiable true;
+functions {{ }}""")
+    info = dict(section=name, re=re, alpha_deg=alpha, model=model, chord_m=c, span_m=0.01 * c,
+                U_mps=U, nu=NU, k=k, omega=om, ReThetat=rt, lift_dir=lift, drag_dir=drag,
+                cofr_m=[0.25 * c, 0.0, 0.0], tu_pct=TU_PCT, nut_ratio=NUT_RATIO)
+    (case / "case.json").write_text(json.dumps(info, indent=2) + "\n")
+    return info
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0],
+                                 epilog=__doc__.split("Usage")[1],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("section", choices=sorted(SECTIONS))
     ap.add_argument("re", type=float)
     ap.add_argument("alpha", type=float)
@@ -221,6 +241,9 @@ def main() -> int:
     ap.add_argument("--iters", type=int, default=4000)
     ap.add_argument("--meshdir", type=Path, help="cache for the polyMesh of (section, level)")
     a = ap.parse_args()
+    if not os.environ.get("WM_PROJECT_DIR"):
+        sys.exit("OpenFOAM environment not set: source /usr/share/openfoam/etc/bashrc first, "
+                 "or use tools/wing_section_rans/run.sh")
     case = a.outdir
     case.mkdir(parents=True, exist_ok=True)
     cache = (a.meshdir or case.parent / "_mesh") / f"{a.section}_L{a.level:g}"
@@ -242,7 +265,8 @@ def main() -> int:
         (cache / "constant/polyMesh/boundary").write_text(b)
     shutil.copytree(cache / "constant/polyMesh", case / "constant/polyMesh", dirs_exist_ok=True)
     info = write_case(case, a.section, a.re, a.alpha, a.model, a.iters)
-    print(f"{case}: U {info['U']:.3f} m/s, k {info['k']:.3e}, omega {info['omega']:.3g}, "
+    print(f"{case}: U {info['U_mps'] / 0.514444:.2f} kt ({info['U_mps']:.3f} m/s), "
+          f"k {info['k']:.3e}, omega {info['omega']:.3g}, "
           f"ReThetat {info['ReThetat']:.0f}")
     return 0
 
