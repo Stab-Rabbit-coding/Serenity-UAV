@@ -3479,7 +3479,8 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
             +1.10 mm; one in pod / one off +1.09 mm; both off-pod +0.23 mm; a
             hypothetical ESC at Z 90 would balance the servo (−0.06 mm), but there
             is no room for it.
-        - [ ] **NAC-64-EDF-2300KV — owner correction 2026-11-02 (supersedes the 2400 KV
+        - [x] **NAC-64-EDF-2300KV — owner correction 2026-11-02 (supersedes the 2400 KV
+            **CLOSED 2026-12-14 (Theme N sweep, group A):** (a) vane swirl re-checked by ratio at 1368 W / 46,920 rpm / tandem 41.8 N: ~11.3 deg at r_m against the 12.0 deg built, inside the first-pass uncertainty, vanes unchanged (note in `edf_motor_mount_64mm.scad`; the old mdot 0.385 kg/s does not follow from its own inputs, 0.347). Confirmation stays NAC-64-VANE-CFD. (b) hand checks recomputed: bore 149 kt (76.8 m/s), M 0.23, tip 157 m/s (M 0.46) (`NACELLE_64MM_VERIFICATION.md` §2); the stored intake-CFD runs were made at 20.9 N and are re-run with the CFD items (sweep list). (c) resolved (OD-3). (d) is NAC-64-FUSE-COORD. (e) historical.
             / 2135 gf basis recorded below and the 70 A decision).** The flight EDF is the
             QX QF2822-**2300KV**: 83.60 ozf (2,370 gf), 24 VDC, 57.0 A, 1,368 W, **80 A ESCs**
             [REF-EDF-003 second sheet]; nacelle tilt is **−5° to +135°** (0° horizontal),

@@ -84,7 +84,7 @@ RHO = 1.225                      # kg/m^3 ISA sea level
 # Stored CFD results predate this value and need a rerun.
 THRUST_N = 23.24
 NU = 1.5e-5                      # m^2/s air
-V_BORE = math.sqrt(THRUST_N / (RHO * math.pi * R_BORE ** 2))   # = 72.8 m/s
+V_BORE = math.sqrt(THRUST_N / (RHO * math.pi * R_BORE ** 2))   # = 76.8 m/s at 23.24 N
 
 
 @dataclass(frozen=True)
