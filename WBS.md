@@ -150,7 +150,7 @@
 - [ ] NAC-64-SPECK — zero-volume sliver in the stbd pod cavity
 - [ ] ★ DATUM-R2 — one aircraft datum (centreline, nose tip, static ground on 3.0 in gear); migrate every frame coordinate (plan `docs/plans/2026-10-19-001-aircraft-datum-migration-plan.md` U1–U10) BEFORE the fuselage rebuild
 - [x] ★ NAC-64-REBAKE — **DONE 2026-11-21 (S3): pods, trunnions, pinions re-rendered (x1.06, OD-17 shift, PIVOT_Z 118.9) and re-baked, watertight; ESC covers added; ledger boss row retired (spar +3.9 g/side kept as ESTIMATE until S6); AUW hover_twin_2200 6,887 g (15.18 lbm), was 6,632 g priced on the stale x1.00 pod.** Original: published 64 mm pods are x1.00 (axis X ±229.39 from centreline) but nacelle_64_scale.scad says x1.06; re-render + re-bake; **HOLD RELEASED by the owner 2026-11-12 (OD-4); Sprint 3 may proceed.** The re-bake brings in the x1.06 scale, the OD-17 joint shift (0.91 in (23 mm)), the wire channels and the stud inserts (+0.0055 lbm (+2.5 g) stbd, +0.0035 lbm (+1.6 g) port); both pods are also NOT watertight. At the re-bake delete the `OD-17 joint extension` rows in `tools/auw_ledger.py nacelle_items()` or the boss is counted twice (+0.046 lbm (+20.8 g) per nacelle), and retire the two `render delta + spar ESTIMATE` ledger rows
-- [ ] ★ WEIGHT-13LB — owner target 13.0 lbm heaviest config (2026-10-19). Applied: bookkeeping −126 g, BOM cuts (pistons, Faraday cages→pouches, cradle, belly panel, tube shafts) + FE can 0.5 mm, battery → 624 g pack. Heaviest now ≈ 13.8 lbm with the pack; still open: nacelle pod foam core (−115 g, plan 2026-10-03-001), FE PDB forward re-route (−60 g), and ≈ 0.4 lbm more to find
+- [ ] ★ WEIGHT-13LB — owner target 13.0 lbm heaviest config (2026-10-19). Applied: bookkeeping −126 g, BOM cuts (pistons, Faraday cages→pouches, cradle, belly panel, tube shafts) + FE can 0.5 mm, battery → 624 g pack. Heaviest now ≈ 13.8 lbm with the pack; still open: nacelle pod foam core (−115 g, plan 2026-10-03-001), FE PDB forward re-route (−60 g), and ≈ 0.4 lbm more to find **2026-12-14:** heaviest config 15.34 lbm, 2.34 lbm over; the work is tracked in §0.15 MASS-02 under the standing rule MASS-01.
 - [ ] ★ BATT-01 — listing VERIFIED 2026-10-26 (motionrc.com/eu: 624 g, 139×44×48, 60C, 10 AWG, EC5); weigh a pack
 - [ ] ★ BATT-02 — BLOCKED 2026-10-26 (owner): the verified Admiral Pro 139×44×48 does NOT fit the cargo roof band (`tools/cargo_layout_fit.py`): 48 up → 5,828 mm³ into the shell, 44 up → 2,712 mm³, winch drums foul above it; the payload (Z ≤ 167) blocks growing down. Choose a ≤ 38 mm-tall 6S pack, split packs, or relocate the battery; options 2026-10-26 in `docs/BATTERY_SPLIT_OPTIONS.md` (split 2 × 6S 2200 cargo + head on the FE Phase-12 combiner, CG +22.6 → +14.3 mm, and an ad hoc third pack in the payload box)
 - [ ] ★ SPLIT-BATT — execute `docs/plans/2026-10-26-001-feat-split-battery-head-rail-plan.md` U1–U7 (head R2 migration + audit, rail, catch/sled, cells, optional third cell, gates)
@@ -406,6 +406,22 @@ The planning hover endurance is 57 s.
       structural or thermal margin without its own justification.
     - **Related:** NAC-64-TANDEM-FACTOR. A measured tandem factor above 0.9 would return margin
       without a mass change.
+    - **Target: WEIGHT-13LB** (owner, 2026-10-19), 13.0 lbm in the heaviest configuration. At
+      2026-12-14 the heaviest_4000_payload case is 15.34 lbm (6,952.7 g): **2.34 lbm over**.
+    - **Growth record** (`current-specification/auw_ledger.json` history, heaviest configuration):
+      13.75 lbm on 2026-10-27; 14.62 lbm at the Theme N start (2026-11-07); a 15.78 lbm peak on
+      2026-11-22; 15.34 lbm on 2026-12-14.
+    - **Theme N period, 2026-11-07 to 2026-12-14:** +327.9 g (+0.72 lbm). By ledger row:
+        - nacelles +103.7 g: the pod went from 275.6 to 332.6 g each, with ESC bays, covers and
+          F1-layout features;
+        - GAP (ESTIMATE) rows +77.2 g;
+        - wing-tip fairing +42.0 g;
+        - Bay A drawer, shelf and hatch flange +42.8 g;
+        - hull and mid-rear shells +26.5 g;
+        - joint hardware about +35 g;
+        - cuts about -18 g.
+
+      Re-run the row diff from the ledger history before each cut, to measure against it.
 
 ## 1.0 — Design Artifacts (Pre-Fabrication)
 
