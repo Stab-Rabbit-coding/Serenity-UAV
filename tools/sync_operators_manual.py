@@ -345,7 +345,8 @@ def verify(lim: dict) -> tuple[list[str], list[str]]:
         )
     k = fan.get("tandem_factor", 1.0)
     m = re.search(r"^TANDEM_FACTOR\s*=\s*([\d.]+)", ledger, re.M)
-    if k != 1.0 and (not m or float(m.group(1)) != k):
+    ledger_k = float(m.group(1)) if m else 1.0
+    if abs(ledger_k - k) > 1e-9:
         errs.append(
             f"tools/auw_ledger.py TANDEM_FACTOR ({m.group(1) if m else '?'}) != "
             f"flight_limits.json fan.tandem_factor ({k})"

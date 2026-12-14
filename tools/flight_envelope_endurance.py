@@ -78,8 +78,9 @@ CL_MAX = 2.0              # UNVERIFIED for the built section (flight_envelope ba
 CASES = {
     "NOMINAL": dict(usable=0.80, v_load=22.2, stack=1.00),
     # 0.70: a 3.30 V/cell LOADED trigger at ~34C reads ~0.2-0.3 V below rest;
-    # 3.55 V/cell mean loaded voltage; 90 % tandem stacking (Rev S figure).
-    "PLANNING": dict(usable=0.70, v_load=21.3, stack=0.90),
+    # 3.55 V/cell mean loaded voltage.  stack 1.00: the 0.9 tandem factor is now in FAN_T_GF
+    # (flight_limits.json fan.tandem_factor, 2026-12-14); applying 0.90 here too derated twice.
+    "PLANNING": dict(usable=0.70, v_load=21.3, stack=1.00),
 }
 CELL_G_PER_AH = 321.0 / 2.2   # Tattu 6S 2200 95C, 321 g (BATTERY_SPLIT_OPTIONS S3)
 TW_CONTROL_FLOOR = 1.2        # WA-R18 hover floor

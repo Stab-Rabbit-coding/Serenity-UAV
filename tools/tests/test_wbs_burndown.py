@@ -114,3 +114,16 @@ def test_item_moved_to_another_file_and_closed_counts_once(tmp_path):
     total = next(ln for ln in wb.report(wb.snapshot(tmp_path, pairs), base)
                  if ln.startswith("TOTAL"))
     assert total.split()[-1] == "+1"
+
+
+def test_duplicate_id_counts_closed_only_when_every_copy_is_checked(tmp_path):
+    pairs = _tree(tmp_path, WBS_A + "- [ ] **DUP-01** here\n")
+    (tmp_path / "gone").mkdir()
+    (tmp_path / "gone" / "WBS.md").write_text("- [ ] **DUP-01** there\n", encoding="utf-8")
+    base = wb.snapshot(tmp_path, pairs)
+    (tmp_path / "gone" / "WBS.md").write_text("- [x] **DUP-01** there\n", encoding="utf-8")
+    one = next(ln for ln in wb.report(wb.snapshot(tmp_path, pairs), base) if ln.startswith("TOTAL"))
+    assert one.split()[-1] == "+0"           # one copy still open
+    (tmp_path / "a" / "WBS.md").write_text(WBS_A + "- [x] **DUP-01** here\n", encoding="utf-8")
+    two = next(ln for ln in wb.report(wb.snapshot(tmp_path, pairs), base) if ln.startswith("TOTAL"))
+    assert two.split()[-1] == "+1"

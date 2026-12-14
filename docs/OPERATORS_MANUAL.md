@@ -1,6 +1,6 @@
 <!-- SYNC-STAMP
-parent commit: d7afcce
-source digest: d1b0da7c2a57
+parent commit: 859b464
+source digest: 156eddd05280
 current-specification/auw_ledger.json: e48ebff8d4
 current-specification/flight_limits.json: b5cdddafb7
 docs/CARGO_WINCH_SPECIFICATION.md: b75130320e
@@ -10,7 +10,7 @@ docs/failsafe_thresholds.md: 6af0586b02
 docs/flight_envelope.md: 75fbdc965f
 graphical-build-guide/flight-phases/WBS.md: 9038ee40ce
 tools/auw_ledger.py: 2057eee5bc
-tools/flight_envelope_endurance.py: 43cd7922e6
+tools/flight_envelope_endurance.py: e16ca9633e
 -->
 <!-- markdownlint-disable MD033 MD036 MD041 -->
 <!--
@@ -308,7 +308,7 @@ read by an off-axis AK7455 angle encoder. A servo-driven iris nozzle trims exhau
 
 > **WARNING**
 >
-> The design hover current is about <!--V:i_PLANNING_pl-->196<!--/V--> A on the planning case (<!--V:i_NOMINAL_pl-->161<!--/V--> A nominal)
+> The design hover current is about <!--V:i_PLANNING_pl-->168<!--/V--> A on the planning case (<!--V:i_NOMINAL_pl-->161<!--/V--> A nominal)
 > [`docs/flight_envelope.md` §6.1]. Connectors, fuses and wiring carry this current. A loose
 > or damaged main connector can cause fire. Inspect it every flight (Ch. 6).
 
@@ -438,7 +438,7 @@ The aircraft shall be operated under 14 CFR Part 107 [REF-FAA-002]:
 
 > **CAUTION** *(WARNING if people are under or near the aircraft.)*
 >
-> **Hover endurance with two cells and the payload is about <!--V:t_PLANNING_pl-->57<!--/V--> s on the planning case (<!--V:t_NOMINAL_pl-->79<!--/V--> s
+> **Hover endurance with two cells and the payload is about <!--V:t_PLANNING_pl-->66<!--/V--> s on the planning case (<!--V:t_NOMINAL_pl-->79<!--/V--> s
 > nominal) to the return-to-home trigger.** The derived mission need is <!--V:target_s-->318<!--/V--> s. The aircraft does
 > **not** meet it, and added battery capacity does not close the gap [`docs/flight_envelope.md`
 > §6.2]. The RPIC shall not plan the full mission profile on this configuration. First-flight
@@ -774,7 +774,7 @@ The payload shall be secured and its mass recorded before loading.
 
 > **NOTE**
 >
-> With a <!--V:t_PLANNING_pl-->57<!--/V--> s hover endurance (Ch. 3.4), a WARN may occur within seconds of the planned
+> With a <!--V:t_PLANNING_pl-->66<!--/V--> s hover endurance (Ch. 3.4), a WARN may occur within seconds of the planned
 > landing. Land at the WARN.
 
 ### 12.3 Loss of a flight-control node
@@ -894,9 +894,9 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 | AUW, two cells + payload | 13.93 lbm (6,318 g) | Provisional |
 | AUW, two cells, no payload | 13.43 lbm (6,091 g) | Provisional |
 | T/W (payload / no payload) | 1.35 / 1.40 | Computed; no tandem loss |
-| Hover current, two cells + payload | 196 A planning (161 A nominal) | Computed |
-| Hover endurance to RTH trigger | 57 s planning (79 s nominal) with payload; 60 s / 83 s without | Computed |
-| Hover endurance, three cells, no payload | 77 s planning (107 s nominal) | Computed |
+| Hover current, two cells + payload | 168 A planning (161 A nominal) | Computed |
+| Hover endurance to RTH trigger | 66 s planning (79 s nominal) with payload; 70 s / 83 s without | Computed |
+| Hover endurance, three cells, no payload | 90 s planning (107 s nominal) | Computed |
 | Derived mission endurance target | 318 s | **Not met** |
 | Critical tilt angle | 47.8° (45.6° without payload) | Computed |
 | Hover bank bound | 42.2° | Control-authority bound |
@@ -960,7 +960,7 @@ The manual shall not be released for flight while any gate below is open.
    lap; `docs/flight_envelope.md` says wing-borne flight needs <!--V:vmin_pl_40-->36.4<!--/V-->–100 kt that the airframe is not
    expected to reach, and thrust alone cannot hold altitude below about <!--V:theta_pl-->47.8<!--/V-->°. Owner decision needed
    on what the first transition actually demonstrates.
-2. **Endurance.** <!--V:t_PLANNING_pl-->57<!--/V--> s hover to the RTH trigger against a <!--V:target_s-->318<!--/V--> s mission need.
+2. **Endurance.** <!--V:t_PLANNING_pl-->66<!--/V--> s hover to the RTH trigger against a <!--V:target_s-->318<!--/V--> s mission need.
 3. **ESC thermal limit.** 100 °C (firmware) vs 85/95 °C (failsafe document).
 4. **Tilt convention — resolved 2026-11-02.** Owner: 0° is horizontal; range −5° to +135°. Build-guide and
    AK7455 text corrected; geometry sweeps recorded as −5…140° remain valid (a superset).

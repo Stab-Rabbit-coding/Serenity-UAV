@@ -58,8 +58,9 @@ def item_states(text: str) -> dict[str, bool]:
     out: dict[str, bool] = {}
     for raw in text.splitlines():
         box = BOX.match(raw)
-        if box:
-            out[item_key(raw)] = box.group(2) != " "
+        if box:   # a key seen twice counts as checked only if every copy is checked
+            k = item_key(raw)
+            out[k] = out.get(k, True) and box.group(2) != " "
     return out
 
 
@@ -98,7 +99,8 @@ def snapshot(repo: Path = ROOT, pairs: tuple[str, ...] = PAIRS) -> dict:
         text = p.read_text(encoding="utf-8") if p.exists() else ""
         files[rel] = count_file(text, root=(rel == ROOT_WBS))
         if rel != ROOT_WBS:
-            items.update(item_states(text))
+            for k, v in item_states(text).items():   # same rule across files
+                items[k] = items.get(k, True) and v
     root = files.pop(ROOT_WBS, {"open": 0, "closed": 0})
     return {"date": date.today().isoformat(), "rule": RULE, "files": files, "root": root,
             "total_open": sum(v["open"] for v in files.values()),
