@@ -420,6 +420,7 @@ Printed parts are listed in the Phase 0 Print Schedule. Per aircraft:
 | Diametric ring magnet, 41.2 OD × 26 ID × 2.0 mm | 2 | `HALL-RING-MAG` | 1 per trunnion; tilt encoder target |
 | #4-40 brass SHCS, trunnion flange | 6 | `SCREW-440-BRASS-TRUN` | 3 per side. **Brass only** (inside the encoder's non-ferrous zone). Length UNVERIFIED |
 | #4-40 brass heat-set insert, pod collar | 6 | `INSERT-440-BRASS-TRUN` | 3 per side |
+| Trunnion retaining ring, printed, 1-3/8-16 UN (handed) | 2 | `PRINT-NAC64-TRUN-RETAINER` | 1 per side |
 | #6-32 brass stud + nut + heat-set insert | 8 | `STUD-M3-BRASS` | 10 AWG disconnect, 4 per nacelle |
 | #2-56 button-head screw, ESC covers | 44 | `SCREW-M3-BUTTON-8` | 22 per nacelle; length VERIFY against the cover + boss stack |
 | #2-56 brass heat-set insert, ESC cover bosses | 44 | `INSERT-256-BRASS-ESC` | Into the 0.276 in (7.0 mm) bosses |
@@ -451,25 +452,31 @@ Motor and rotor stations are **VERIFY** until NAC-64-FIT-02 measures a physical 
 | Bulkheads (10 AWG disconnect bay between them, at Z 57.6) | 1.78 in (45.2 mm) and 2.76 in (70.1 mm) |
 | ESC bays (hinged, behind the covers) | from 3.40 in (86.35 mm) aft |
 
-**2A-1. Build the trunnion and fasten it to the pod** (per side; `nacelle_trunnion_64mm.scad`
-"Retention").
+**2A-1. Build the trunnion and fasten it to the pod** (per side; `nacelle_trunnion_64mm.scad`,
+`nacelle_trunnion_retainer_64mm.scad`; owner decision I-A + R-E, 2026-12-14,
+`docs/TRUNNION_POD_INTERFACE_BRIEF.md`).
 
 1. Ream or scrape the trunnion's Ø32 mm seat to an H7 fit. Do not heat the part.
-2. Press 2 × 6804ZZ into the seat, outboard bearing first, until the stack lands on the flange-base
-   shoulder. Press on the outer race only.
-3. Bond the ring magnet flush (0 to 0.004 in (0.1 mm) proud) in the flange seat with West System
+2. Press 2 × 6804ZZ into the seat from its open end (the threaded end) until the stack lands on the
+   flange-base shoulder. Press on the outer race only.
+3. **Fit the retaining ring** (`PRINT-NAC64-TRUN-RETAINER`, the side's own handed ring). Screw it
+   into the 1-3/8-16 UN thread at the open end of the seat, by hand and then with a pin spanner in
+   its two 0.10 in holes, until its land seats on the outboard outer race. Snug only (torque
+   UNVERIFIED); mark ring and trunnion with a witness line. The bearings shall still spin freely.
+   The printed thread fit is UNVERIFIED: trial-fit a ring before the bearings go in.
+4. Bond the ring magnet flush (0 to 0.004 in (0.1 mm) proud) in the flange seat with West System
    105/206.
-4. Set 3 × #4-40 brass heat-set inserts in the pod's collar bores, on the Ø45.5 mm circle at 175°,
-   255° and 335°.
-5. **OPEN — this step cannot be done as designed (WBS NAC-64-TRUN-INSTALL, NAC-64-TRUN-BOLTS;
-   `docs/TRUNNION_POD_INTERFACE_BRIEF.md`).** The ring gear is larger than the pod's register
-   opening, and the magnet carrier roofs the three screw holes. The text below is the intent until
-   the owner picks a fix. Enter the trunnion into the collar from inside the nacelle, register
-   first; the ring gear stays outboard. Butter the flange face with West System 105/206, seat it on the collar rim, and fit
-   3 × #4-40 **brass** SHCS into the inserts. Tighten evenly by hand (torque UNVERIFIED).
-6. **Check with a magnet** that no fastener on the trunnion is ferrous. A steel screw here corrupts
+5. Set 3 × #4-40 brass heat-set inserts in the pod's collar rim bores, on the Ø2.024 in (51.4 mm)
+   circle at 176.2°, 252.5° and 328.8° (the three bosses on the collar's raised rim).
+6. **Enter the trunnion from the wing side, ring end first.** Pass the retaining ring, the gear and
+   the bearing barrel through the collar's Ø1.669 in (42.4 mm) opening into the pod until the
+   register band seats in the opening and the flange sits on the collar rim, with its three holes
+   on the inserts and its shaft slot over the pinion relief. Butter the flange face with West System
+   105/206 first, then fit 3 × #4-40 **brass** SHCS through the flange into the inserts. Tighten
+   evenly by hand (torque UNVERIFIED). The heads sit outside the magnet ring's carrier.
+7. **Check with a magnet** that no fastener on the trunnion is ferrous. A steel screw here corrupts
    the tilt angle (`docs/TILT_ENCODER_WIRING_EMI_SPEC.md` §6.2).
-7. Let the bond cure. The trunnion shall spin freely on its bearings with no grit or drag.
+8. Let the bond cure. The trunnion shall spin freely on its bearings with no grit or drag.
 
 **2A-2. Test EDF rotation direction before installation.** Connect each motor to a bench ESC and power
 supply (safe prop and duct test only).
@@ -702,7 +709,8 @@ Metric parts in Theme N:
 
 ### 2D — Nacelle Final Check
 
-- [ ] Trunnion bearings spin freely; 3 brass screws fitted, magnet check passed; flange bond cured
+- [ ] Trunnion bearings spin freely; retaining ring snug and witness-marked; 3 brass screws
+  fitted, magnet check passed; flange bond cured
 - [ ] Port nacelle EDF rotation: **CCW** from intake; starboard: **CW** from intake
 - [ ] Both stages spin by hand with no rub; stage-2 cartridge seated on its bore step, **not bonded**
 - [ ] All four ESCs connected; all eight covers (4 per nacelle) seated flush with every screw fitted
@@ -771,10 +779,12 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
 5. **Hang the nacelle.** Slide the nacelle (with its trunnion, Phase 2) onto the wing's spar stub,
    meshing the pinion with the trunnion's 50T ring gear. The trunnion's pilot spigot lands 0.012 in
    (0.3 mm) off the wing-tip pad, which sets the 0.06 in (1.5 mm) encoder air gap.
-6. **Retain the nacelle on the stub.** **OPEN (WBS NAC-64-TRUN-AXIAL; options in
-   `docs/TRUNNION_POD_INTERFACE_BRIEF.md` Part 2, awaiting the owner):** no part yet holds the
-   bearing stack, and so the nacelle, axially on the stub. **Do not fly, and
-   do not tilt under power, until it is fitted.**
+6. **Retain the nacelle on the stub (R-E keeper).** The bearings slide on the stub; nothing is
+   bonded to the spar, so the nacelle can come off again. The nacelle is held on the wing by the
+   tip fairing's lip, which rides in the groove cut round the pod collar 0.06–0.16 in (1.5–4 mm)
+   inboard of the trunnion. **OPEN (WBS NAC-64-TRUN-AXIAL):** the fairing that carries the lip, and
+   the screws that hold it to the wing, are not yet regenerated. **Do not fly, and do not tilt
+   under power, until it is fitted.**
 7. **Bond the wing-tip fairing** (`wing_tip_fairing_<side>.stl`) to the wing tip behind the tilt
    collar. It is fixed to the wing and does not tilt; keep it clear of the trunnion through the full
    sweep. Adhesive UNVERIFIED (BOM note: "bonds to the wing tip").
@@ -809,7 +819,8 @@ Before Phase 4:
 - [ ] Encoder boards fitted with brass screws; leads routed
 - [ ] Pinion pinned to the shaft; wheel set screw tight on the shaft
 - [ ] Both nacelles rotate freely on their trunnions with no grinding or wobble
-- [ ] Nacelle axial retention fitted (blocked until NAC-64-TRUN-AXIAL is designed)
+- [ ] Nacelle axial retention fitted: tip-fairing lip in the collar groove (blocked until the
+  fairing is regenerated, NAC-64-TRUN-AXIAL)
 - [ ] Pin brake holds each nacelle against hand load with the motor unpowered
 - [ ] Hard stops: the brass sleeve touches both flange slot ends (−6° and +141°) by hand
 - [ ] Encoder reads 0° at cruise and tracks through the commanded −5° to 140° range

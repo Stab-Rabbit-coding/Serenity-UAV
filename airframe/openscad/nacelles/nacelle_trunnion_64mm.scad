@@ -59,6 +59,7 @@
 // ── 64 mm constants — declared BEFORE the include ───────────────────────────
 include <nacelle_64_scale.scad>
 include <../fasteners_sae.scad>   // SAE fastener table (2026-12-12)
+include <trunnion_retainer_thread_64mm.scad>   // 1-3/8-16 UN retainer thread (2026-12-14)
 T64_AXIS_SHIFT  = P64_AXIS_SHIFT_S;     // = 34 x P64_K - 34 (9.61 mm at x1.06; was 7.14)
 T64_STUB_EXTRA  = 7.0;    // [mm] spar stub / joint extension (owner 2026-10-03)
 
@@ -267,17 +268,22 @@ GEAR_RB         = GEAR_PD / 2 * cos(GEAR_PA);  // = 18.794 mm base radius
 
 // ── Register into the nacelle collar + bolted flange ─────────────────────────
 // [flattened] REG_D: value from its last assignment (override), kept at the first position
-REG_D           = 38.0;   // [mm] register OD (nacelle collar bore Ø34.0 H7)
+REG_D           = 42.3;   // [mm] register band OD, u 12.5..14.  I-A (owner 2026-12-14,
+                          //      docs/TRUNNION_POD_INTERFACE_BRIEF.md): the pod's register is
+                          //      opened to Ø42.4 so the Ø41.6 gear passes it and the trunnion
+                          //      enters from the wing side, gear first.  Was 38.0 in a Ø38.1
+                          //      opening the gear could not pass (NAC-64-TRUN-INSTALL).
 REG_Z0          = GEAR_Z0 + GEAR_FACE;   // = 5.5, immediately inboard of the gear
 // [flattened] FLANGE_Z: value from its last assignment (override), kept at the first position
 FLANGE_Z        = 14.0;   // [mm] flange face, part-local z (= |X| 35.7)
 // [flattened] FLANGE_D: value from its last assignment (override), kept at the first position
-FLANGE_D        = 54.0;   // [mm] flange OD — also the nacelle collar OD
+FLANGE_D        = 59.5;   // [mm] flange OD = the pod collar rim OD (I-A; was 54.0)
 FLANGE_T        =   2.5;   // [mm] flange plate thickness (4 perimeters @ 0.6)
 // [flattened] BOLT_CIRCLE_D: value from its last assignment (override), kept at the first position
-BOLT_CIRCLE_D   = 45.5;   // [mm] 3 × #4-40, 120°: 2.0 mm of wall each side of a
-                           //      Ø3.5 insert between the Ø33.9 register and
-                           //      the Ø50 rim
+BOLT_CIRCLE_D   = 51.42;  // [mm] 3 x #4-40.  I-A: smallest circle that puts the 0.183 in SHCS
+                           //      head 0.25 mm outside the magnet carrier (r 23.14).  On the old
+                           //      Ø45.5 circle the carrier roofed 66 % of each hole and the heads
+                           //      overlapped it by 2.71 mm (NAC-64-TRUN-BOLTS).
 BOLT_CLEAR_D    = fs_clear(FS_4_40);   // [mm] #4-40 free clearance, 0.1285 in (ASSUMED; was M3 3.3)
 N_BOLTS         =   3;
 
@@ -470,7 +476,16 @@ SLOT_HALF_W     = 2.0 + 0.8;       // [mm] shaft radius + 0.8: sleeve running ga
 STOP_GAP_DEG    = (SLOT_HALF_W - STOP_SLEEVE_OD / 2) / SHAFT_R * 180 / PI;   // = 0.94 deg
 SLOT_A0         = SHAFT_AZ + STOP_TILT_MIN - STOP_MARGIN + STOP_GAP_DEG;     // = -0.06 deg
 SLOT_A1         = SHAFT_AZ + STOP_TILT_MAX + STOP_MARGIN - STOP_GAP_DEG;     // = 145.06 deg
-BOLT_ANGLES     = [175, 255, 335];          // [deg] outside the slot
+BOLT_ANGLES     = [176.2, 252.5, 328.8];    // [deg] I-A: inside the pod collar's solid arc
+                                            // 167.3..337.8 deg at r 25.71 (the rest is the
+                                            // pinion relief), 2.0 mm wall beside each insert;
+                                            // measured by tools/trunnion_interface_brief.py
+// ── Retainer thread extension (R-E outer-race retention, owner 2026-12-14) ────
+// The barrel runs RET_EXT_L past the spar tip with a 1-3/8-16 UN internal thread
+// (trunnion_retainer_thread_64mm.scad).  The printed retaining ring
+// (nacelle_trunnion_retainer_64mm.scad) screws in against the outboard outer race.
+RET_EXT_L       = 5.0;    // [mm] extension length past u 0
+RET_EXT_OD      = 40.0;   // [mm] = thread root Ø35.3 + 2 x 2.3 mm wall; inside the Ø41.6 gear tip
 
 // Register / flange scaled to the Ø32 seat (2.5 mm walls).
    // collar register bore Ø38.1 in the pod wrapper
@@ -484,6 +499,8 @@ LIP_D           = 25.0;   // flange-base bore over the inner races — VERIFY
 module trunnion_body() {
     union() {
         cylinder(d = BRG_SEAT_D + 2 * WALL_T, h = FLANGE_Z);        // barrel
+        translate([0, 0, -RET_EXT_L])                               // retainer thread extension
+            cylinder(d = RET_EXT_OD, h = RET_EXT_L + 0.01, $fn = 120);
         translate([0, 0, GEAR_Z0]) linear_extrude(GEAR_FACE) ring_gear_2d();
         translate([0, 0, REG_Z0])                                   // register
             cylinder(d = REG_D, h = FLANGE_Z - REG_Z0);
@@ -498,6 +515,8 @@ module trunnion_body() {
 module trunnion_cuts() {
     // bearing seat, 2 x 6804 (open at the spar-tip end for assembly)
     translate([0, 0, -0.01]) cylinder(d = BRG_SEAT_D, h = BRG_SEAT_L + 0.01);
+    // retainer internal thread through the extension (minor Ø33.6 passes the Ø32 bearings)
+    translate([0, 0, -RET_EXT_L - 0.01]) un_internal_cutter(RET_EXT_L + 0.02);
     // flange-base bore over the inner races
     translate([0, 0, BRG_SEAT_L - 0.01])
         cylinder(d = LIP_D, h = LIP_T + 0.02);
@@ -550,6 +569,16 @@ assert(GEAR_RF - BRG_OD / 2 >= 2.5,
 for (a = BOLT_ANGLES)
     assert(a > SLOT_A1 + 8 && a < SLOT_A0 + 360 - 8,
            "a flange bolt sits inside the drive-shaft slot");
+assert(BOLT_CIRCLE_D / 2 - fs_shcs_d(FS_4_40) / 2 >= (MAG_OD + 2 * WALL_T) / 2 + 0.2,
+       "flange screw head overlaps the magnet carrier (NAC-64-TRUN-BOLTS)");
+assert(FLANGE_D / 2 - BOLT_CIRCLE_D / 2 - BOLT_CLEAR_D / 2 >= 2.0,
+       "flange hole to flange rim below 2.0 mm");
+assert(GEAR_RA * 2 < 42.4 && REG_D < 42.4 && RET_EXT_OD < 42.4,
+       "trunnion cannot pass the pod's opened Ø42.4 register (NAC-64-TRUN-INSTALL)");
+assert(RET_EXT_OD / 2 - (UN_D / 2 + PRINT_CLR) >= 2.0,
+       "retainer thread extension wall below 2.0 mm");
+assert(UN_D1 / 2 + PRINT_CLR > BRG_SEAT_D / 2 + 0.2,
+       "retainer thread minor diameter does not pass the bearings");
 assert(SLOT_HALF_W > STOP_SLEEVE_OD / 2 + 0.2,
        "stop sleeve has under 0.2 mm running gap in the shaft slot");
 assert(abs(SLOT_A1 - SLOT_A0 - (STOP_TILT_MAX - STOP_TILT_MIN + 2 * STOP_MARGIN

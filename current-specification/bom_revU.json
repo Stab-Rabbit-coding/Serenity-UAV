@@ -2738,13 +2738,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "330.3",
-      "Total_Mass_g": "660.6",
+      "Unit_Mass_g": "331",
+      "Total_Mass_g": "662",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 329.9 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 330.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",
@@ -2764,13 +2764,26 @@
       "Description": "nacelle_trunnion_64mm_{port,stbd}.stl — tilt trunnion: 2 x 6804-ZZ seat, 50T ring gear, ring-magnet carrier",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "9.9",
-      "Total_Mass_g": "19.8",
+      "Unit_Mass_g": "13.2",
+      "Total_Mass_g": "26.4",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW. Replaces the 50 mm trunnion. Published STLs are in print orientation. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 9.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW. Replaces the 50 mm trunnion. Published STLs are in print orientation. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 9.9 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+    },
+    {
+      "Ref": "PRINT-NAC64-TRUN-RETAINER",
+      "Description": "nacelle_trunnion_retainer_64mm_{port,stbd}.stl — threaded ring holding the 2 x 6804ZZ outer races in the trunnion (1-3/8-16 UN, printed; handed)",
+      "Category": "Printed Part",
+      "Qty": "2",
+      "Unit_Mass_g": "1.9",
+      "Total_Mass_g": "3.9",
+      "Supplier": "SLS service bureau (vendor not yet selected)",
+      "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "2026-12-14 owner decision I-A + R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md, NAC-64-TRUN-AXIAL): nacelle_trunnion_retainer_64mm.scad + trunnion_retainer_thread_64mm.scad. Mass = mesh volume x PA CF density (check_bom_mesh_sync). Printed thread fit UNVERIFIED: coupon first. In the nacelle roll-up (on the tilt axis)."
     },
     {
       "Ref": "PRINT-WING-TIP-FAIRING",
