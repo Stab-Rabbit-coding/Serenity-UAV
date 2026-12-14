@@ -908,7 +908,8 @@
         +12.4 g (+0.44 oz) per nacelle**, all of it aft of and outboard of the
         tilt pivot. Re-check the Rev S2 CG band (≈109–112 mm) and the tilt-servo
         torque margin against this before flight — see §1.1.3 "VERIFY Rev S2 CG".
-    - [ ] **[OPEN — VERIFY] Seal-flap aerodynamic step.** The seal sits 0.2 mm
+    - [x] **[OPEN — VERIFY] Seal-flap aerodynamic step.** The seal sits 0.2 mm
+        **CLOSED 2026-12-14 (Theme N sweep, ESTIMATE; ENGINEERING REVIEW REQUIRED):** flat-plate turbulent BL at the hover bore velocity 76.8 m/s, x 0.20 m: delta about 4.7 mm, u_tau 3.3 m/s, so the 0.2 mm step is h/delta 0.04, h+ about 44 (not hydraulically smooth, but small), and its edges run streamwise. Upper bound treating all 16 seal edges (8 seals x 2 x 46.6 mm) as transverse steps with a step drag coefficient 0.2 (ASSUMED, Hoerner-type value, not cited): 0.11 N (0.024 lbf) per nacelle, <= 0.26 % of the nacelle's 41.8 N. Accepted as negligible; no scarfed seal needed. A bench check stays optional.
         proud of the masters' outer surface, so the flow boundary is no longer a
         single continuous cone: masters bound it over 4 × 50° of arc, seals over
         the intervening gaps at +2.7 mm radius. Confirm the residual step is

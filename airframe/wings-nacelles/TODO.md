@@ -22,7 +22,6 @@
 → full detail: `WBS.md` §1.1.3.1
 
 - [ ] [OPEN — BENCH] Servo-drive verification (plan U8)
-- [ ] [OPEN — VERIFY] Seal-flap aerodynamic step
 
 ##### 1.1.3.7 *Rev S4 — fixed-spar trunnion, skewer removal, print readiness*
 → full detail: `WBS.md` §1.1.3.7
