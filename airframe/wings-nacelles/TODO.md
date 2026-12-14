@@ -63,6 +63,5 @@
 
 - [ ] OD17-FALLBACK-CLR — Fallback channel needs +2 mm shift (2026-11-16)
 - [ ] NAC-64-WIRE-TWIST — Verify the in-spar twist (2026-11-16)
-- [ ] OD17-TOOLS-01 — One fairing module
 
 ---

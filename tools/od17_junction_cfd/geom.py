@@ -53,28 +53,17 @@ def te_at(x):
     return max(float(np.max(np.asarray(p)[:, 1])) for p in polys)
 
 
-# trailing-edge line measured from the wing itself (baseline: 176.0 + 0.42 (x - 84.3))
-_X1, _X2 = 90.0, 150.0
-TE_K = (te_at(_X2) - te_at(_X1)) / (_X2 - _X1)
-TE_Z1 = te_at(_X1)
-print(f'TE line: slope {TE_K:.4f}, Z {TE_Z1:.2f} at X {_X1}')
-def z_te(x): return TE_Z1 + TE_K * (x - _X1)
-
-
-def naca_half(xc, t): return 5 * t * (0.2969 * np.sqrt(xc) - 0.1260 *
-                                      xc - 0.3516 * xc ** 2 + 0.2843 * xc ** 3 - 0.1036 * xc ** 4)
+# trailing-edge line measured from the wing itself (baseline: 176.0 + 0.42 (x - 84.3)); section and
+# TE floor from the one fairing module (OD17-TOOLS-01, 2026-12-14: floor 1.0 mm = the printed part,
+# was 0.6 mm here)
+import od17_fairing_section as fsec  # noqa: E402
+z_te, TE_K, TE_Z1 = fsec.te_line_from_wing(te_at, 90.0, 150.0)
+print(f'TE line: slope {TE_K:.4f}, Z {TE_Z1:.2f} at X 90.0')
+naca_half = fsec.naca_half
 
 
 def fair_outline(x, r=28.0):
-    zte = z_te(x)
-    c = (zte - PZ) / 0.70
-    t = 2 * r / c / (2 * naca_half(0.30, 1.0))
-    zle = PZ - r
-    z = zle + s * (zte - zle)
-    yh = np.where(z < PZ, np.sqrt(np.clip(r ** 2 - (z - PZ) ** 2, 0, None)),
-                  naca_half(np.clip((z - PZ) / c + 0.30, 0, 1), t) * c)
-    yh = np.maximum(yh, 0.6)
-    return z, -yh, yh
+    return fsec.fair_outline(x, z_te, PZ, s, r)
 
 
 def wing_outline(x):

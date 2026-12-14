@@ -17849,6 +17849,13 @@
       ],
       "archived": false
     },
+    "tools/od17_fairing_section.py": {
+      "description": "od17_fairing_section.py -- one source for the OD-17 tilt-joint fairing section (OD17-TOOLS-01).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/od17_junction_cfd/geom.py": {
       "description": "od17_junction_cfd/geom.py -- OD-17 fairing-to-wing junction CFD screen. Build the two CFD bodies (1.5 in glov\u2026",
       "tags": [
@@ -22941,6 +22948,7 @@
       "tools/nozzle_servo_linkage_64.py",
       "tools/observer_board_envelope.py",
       "tools/observer_nose_fit.py",
+      "tools/od17_fairing_section.py",
       "tools/od17_junction_cfd/geom.py",
       "tools/od17_junction_cfd/geom_asbuilt.py",
       "tools/od17_junction_cfd/mkcase.py",

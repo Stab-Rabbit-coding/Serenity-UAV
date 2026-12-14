@@ -38,13 +38,10 @@ X_TIP = float(parts['wing'].bounds[0, 0])     # 79.3
 X1F = X_TIP + 7.0                             # into the wing's full-chord section for the bond
 
 
-def z_te(x):                                  # trailing-edge line of the wing, extended outboard
-    return 176.0 + 0.42 * (x - 84.3)          # measured: 176.0 @ 84.3, 180.2 @ 94.3, 186.5 @ 109.3
+import od17_fairing_section as fsec  # noqa: E402  one fairing module (OD17-TOOLS-01)
 
-
-def naca_half(xc, t):
-    return 5 * t * (0.2969 * np.sqrt(xc) - 0.1260 * xc - 0.3516 *
-                    xc ** 2 + 0.2843 * xc ** 3 - 0.1036 * xc ** 4)
+z_te = fsec.te_line_baseline
+naca_half = fsec.naca_half
 
 
 def section(x, n=60):
@@ -57,7 +54,7 @@ def section(x, n=60):
     t = 2 * (R_COL + CLR) / c / (2 * naca_half(0.30, 1.0) / 1.0)
     xs = np.linspace(0.30, 1.0, n)
     yh = naca_half(xs, t) * c
-    keep = yh >= 1.0
+    keep = yh >= fsec.TE_HALF_FLOOR
     xs, yh = xs[keep], yh[keep]
     z = PZ + (xs - 0.30) * c
     top = np.c_[-yh, z]                       # Y negative = up (local Y = down in flight)

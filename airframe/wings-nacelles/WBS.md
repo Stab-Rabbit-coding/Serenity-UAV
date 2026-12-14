@@ -3938,7 +3938,8 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
     16.1 % capped-bore. That is high for a solid-wall-like boundary, so absolute drag is inflated.
     Re-run one case with the far field doubled (Y +-0.24 m) and report the change in strip drag and in
     the as-built/idealised ratio. Done when the brief's limits state the measured sensitivity.
-- [ ] **OD17-TOOLS-01 — One fairing module.** The NACA section, TE line,
+- [x] **OD17-TOOLS-01 — One fairing module.** The NACA section, TE line,
+    **CLOSED 2026-12-14 (Theme N sweep, group A):** `tools/od17_fairing_section.py` holds the NACA section, the TE lines (baseline and measured-from-wing) and the outline; the three tools import it. Floor picked: 0.039 in (1.0 mm), the printed part (the CFD bodies were 0.6 mm; re-run the junction CFD only if its drag comparison is re-cited). Baseline volumes reproduce exactly on the un-baked stbd pod: aft fairing 1.9634 in3 (32,174 mm3), glove 4.8543 in3 (79,548 mm3).
     loft and cap code is copied in `nacelle64_optD_aft_fairing.py`, `nacelle64_optD_glove.py`
     and `od17_junction_cfd/geom.py`, and the copies differ: the TE half-thickness floor is 0.039 in (1.0 mm)
     in the first two and 0.024 in (0.6 mm) in `geom.py`; the TE line is hard-coded in two and measured from the
