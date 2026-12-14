@@ -17724,6 +17724,14 @@
       ],
       "archived": false
     },
+    "tools/nozzle64_cfd/gci.py": {
+      "description": "nozzle64_cfd/gci.py -- three-mesh grid-convergence check of the flap hinge moment.",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/nozzle64_cfd/mkcase.py": {
       "description": "nozzle64_cfd/mkcase.py -- axisymmetric (5 deg wedge) simpleFoam case of the 64 mm iris nozzle.",
       "tags": [
@@ -19549,6 +19557,7 @@
       "tools/lg_side_hit_study.py",
       "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
+      "tools/nozzle64_cfd/gci.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
       "tools/nozzle_servo_linkage_64.py",
@@ -22901,6 +22910,7 @@
       "tools/node_thermal_forced_air.py",
       "tools/nonfo_simon_fit.py",
       "tools/nozzle64_cfd/beam.py",
+      "tools/nozzle64_cfd/gci.py",
       "tools/nozzle64_cfd/mkcase.py",
       "tools/nozzle64_cfd/post.py",
       "tools/nozzle64_cfd/run.sh",
