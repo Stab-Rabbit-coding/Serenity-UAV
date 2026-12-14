@@ -11081,6 +11081,13 @@
       ],
       "archived": false
     },
+    "docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md": {
+      "description": "Theme N open-item sweep (2026-12-14)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/TILT_ACTUATOR_OPTIONS.md": {
       "description": "Nacelle-Tilt Actuator Options \u2014 Rev T5 trade (GENERATED)",
       "tags": [
@@ -18696,6 +18703,7 @@
       "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md",
       "docs/THEME_N_DECISION_BRIEFS.md",
+      "docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md",
       "docs/TILT_ACTUATOR_OPTIONS.md",
       "docs/TILT_ACTUATOR_SELECTION.md",
       "docs/TILT_DRIVE_CONTROL_SPEC.md",
