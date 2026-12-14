@@ -2962,6 +2962,13 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   ESC A logic window edges (az 247-307, Z 64-86), ESC B power signal-side edge
                   (az 45, Z 82-115), outboard skin over the nav channel (az 180, Z 104-122,
                   ~0.4-1.0 mm), inboard skin over the OD-17 channels (az 345-22, Z 68-100).
+                **2026-12-14 sweep, voxel screen run** (`tools/nacelle64_voxel_walls.py`, stbd, 0.1 mm): real
+                thin clusters, thickness = 2 x inscribed radius: ESC A logic window 0.45 mm at az 274 / r 36.6 /
+                Z 68.5 (8.9 mm3) and a < 0.8 mm lip near az 254 / Z 75 (32 mm3); nav channel at Z 113, 0.4-1.0 mm
+                across az 170-190 over the full radius; inboard over OD-17 0.75 mm at az 349 / Z 81 (the known
+                breach, Brief I); ESC B power edge 0.40-0.60 mm at Z 90-101. Clusters on the crop azimuths and
+                small rim clusters can be artifacts (see the tool's LIMITS). Still open: fix with the pod owner,
+                then the service bureau's DFM as the release check.
         - [ ] **NAC-64-OD17-BREACH — the OD-17 wire channels break through the inboard skin
             (found 2026-11-22, S4.3; pre-existing since the 2026-11-11 channels).**  At Z 3.11-
             3.39 in (79-86 mm), az ~345 and ~7.5 deg, the four 10 AWG channels (Ø6.5 mm,

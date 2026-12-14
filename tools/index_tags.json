@@ -17587,6 +17587,13 @@
       ],
       "archived": false
     },
+    "tools/nacelle64_voxel_walls.py": {
+      "description": "nacelle64_voxel_walls.py -- thin-wall screen of the 64 mm pod by voxel morphology (WBS 2884).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nacelle64_wing_fairing.py": {
       "description": "nacelle64_wing_fairing.py -- OD-17 option D: the wing-fixed aft fairing and rounded end plate.",
       "tags": [
@@ -22914,6 +22921,7 @@
       "tools/nacelle64_optD_aft_fairing.py",
       "tools/nacelle64_optD_concept.py",
       "tools/nacelle64_optD_glove.py",
+      "tools/nacelle64_voxel_walls.py",
       "tools/nacelle64_wing_fairing.py",
       "tools/nacelle64_wire_twist.py",
       "tools/nacelle_64_proportion_trade.py",
