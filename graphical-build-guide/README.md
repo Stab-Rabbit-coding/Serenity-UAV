@@ -27,6 +27,11 @@ re-audit. The 17 `pngs/` stills were regenerated from the master assembly
 the cargo worm drive, and the 3.0 in R6 gear with conforming bays. The SVG cards are still
 pre-Rev-T art (task 1.5.6).
 
+**Render refresh (2026-12-15):** the 17 `pngs/` stills were re-rendered from the master
+assembly at `4981bbd` (64 mm nacelles with the servo nozzle drive and ESC bay covers, the
+two-part SLS hull, port nacelle at cruise and starboard at hover). Record: `WBS.md` "Rev U render
+refresh (2026-12-15)".
+
 ## Guide Organization
 
 The graphical build guide is organized by **build phase**, each corresponding to major system

@@ -91,9 +91,13 @@ fin is left out: its assembly placement is still a VERIFY placeholder at the dat
 All 17 views are in `pngs/`. To regenerate after any STL change:
 
 ```bash
-# 1. Export the placed meshes of the master assembly (FreeCAD 1.0, headless)
-xvfb-run -a freecadcmd -c "import sys; sys.argv=['x','--','/tmp/asm']; \
-    exec(open('tools/export_assembly_meshes.py').read())"
+# 0. Unpack the two hull tarballs (the inflated STLs are gitignored)
+(cd airframe/stls/fuselage && tar xzf head_cargo_shell24_2mm_merged_hatch.stl.tar.gz \
+    && tar xzf middle_rear_shell24_2mm_merged.stl.tar.gz)
+# 1. Export the placed meshes of the master assembly (FreeCAD 1.0, headless).
+#    __file__ must be set: the export script finds the assembly from its own path.
+LC_ALL=C.UTF-8 xvfb-run -a freecadcmd -c "import sys; sys.argv=['x','--','/tmp/asm']; \
+    __file__='tools/export_assembly_meshes.py'; exec(open(__file__).read())"
 # 2. Render the 17 views into graphical-build-guide/pngs/
 blender --background --python airframe/blender-scripts/serenity_render_views.py -- /tmp/asm
 ```
