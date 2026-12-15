@@ -236,6 +236,15 @@ installed in `~/.claude/skills`, 31 of them `ce-*`.
 | A6 | Review and merge PR #327 (keep PRs small) | Owner | Review |
 | A7 | Approve the date-stamp fix: `--check` ignores the date line (proposed default), or drop the stamp | Owner | Decision |
 
+**Status, 2026-12-15 (later the same day).** The owner approved A5 and asked that A1 to A7 be enforced for future themes. Each action is now carried by a rule and, where a tool can check it, a gate:
+
+- A1: plan §4 rule 6 and `docs/SPRINT_GOVERNANCE.md` §2; gate `tools/check_plan_status.py` (pre-commit and CI).
+- A2: Theme N sprint sections S2, S4, S5 and S6 rewritten as one current-status line plus a verbatim history; the "not installed" note replaced by the sprint-close tier table in plan §4.
+- A3 and A4: SecureControllers PR #26 (`ce-handoff` `supersedes:`, first-read list and usage line; `sprint-close` lean and full tiers with model routing). Plan §4 and `docs/SPRINT_GOVERNANCE.md` §§1, 3 and 4 carry the weekly window (reset Saturday, usually spent by Monday).
+- A5: `airframe/wings-nacelles/WBS.md` split into four files (785, 1,187, 1,580 and 543 lines; open and closed totals unchanged); gate `tools/check_wbs_size.py` (cap 1,600 lines).
+- A6: the PR #327 learning is carried on this branch; gate `tools/check_pr_size.py` (CI job `pr-size`, 20 commits or 40 non-generated files, `size-exception` label to override).
+- A7: done in the tool rather than in `--check`: `tools/gen_todo_from_wbs.py` keeps the old date when nothing else changed.
+
 ## 8. Open and unverified
 
 - Token figures are ESTIMATES from file sizes; no session usage data was available.
