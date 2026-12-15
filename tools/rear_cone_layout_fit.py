@@ -757,10 +757,27 @@ def tube_stator_parts(L, rho) -> list[tuple[str, float, float, str]]:
              "envelope x PA CF")]
 
 
+# Since 2026-12-15 the ledger itself carries the tail EDF, its speed controller and the RCS
+# hardware (auw_ledger.py).  This tool prices those additions on its own, so it starts from the
+# ledger with them taken back out, or it would count them twice.
+TAIL_REFS = ("MOTOR-QF2822-2300KV-TAIL", "ROTOR-QX64-12B-TAIL", "OSESC-TAIL", "SERVO-RCS-VALVE")
+TAIL_NAME_PREFIXES = ("Tail EDF ", "RCS ")
+
+
+def ledger_without_tail(led: dict, config: str = "hover_twin_2200") -> tuple[float, float]:
+    """(mass g, CG Y mm) of a ledger configuration less its tail EDF and RCS rows."""
+    c = led["configs"][config]
+    m, my = c["mass_g"], c["mass_g"] * c["cg"][1]
+    for r in led.get("rows_hover", []):
+        if r["ref"] in TAIL_REFS or r["name"].startswith(TAIL_NAME_PREFIXES):
+            m -= r["mass_g"]
+            my -= r["mass_g"] * r["cg"][1]
+    return m, my / m
+
+
 def cg_shift(plist):
     with open(LEDGER, encoding="utf-8") as fh:
-        c = json.load(fh)["configs"]["hover_twin_2200"]
-    m0, y0 = c["mass_g"], c["cg"][1]
+        m0, y0 = ledger_without_tail(json.load(fh))
     dm = sum(p[1] for p in plist)
     dy = sum(p[1] * (p[2] - y0) for p in plist) / (m0 + dm)
     return {"m0": m0, "y0": y0, "dm": dm, "dy": dy}

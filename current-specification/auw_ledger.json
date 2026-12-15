@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 75219042.001164,
-   "T_W": 1.244522,
+   "I_pitch_gmm2": 90386501.810181,
+   "T_W": 1.186859,
    "cg": [
-    -0.109157,
-    347.831745,
-    157.348906
+    -0.149824,
+    356.244559,
+    157.768977
    ],
-   "k_pitch_mm": 104.74656,
-   "mass_g": 6855.644094
+   "k_pitch_mm": 112.131048,
+   "mass_g": 7188.724094
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 75577894.789909,
-   "T_W": 1.226806,
+   "I_pitch_gmm2": 90797672.447186,
+   "T_W": 1.170736,
    "cg": [
-    -0.107603,
-    347.417052,
-    157.799462
+    -0.147788,
+    355.734535,
+    158.193234
    ],
-   "k_pitch_mm": 104.24613,
-   "mass_g": 6954.644094
+   "k_pitch_mm": 111.61984,
+   "mass_g": 7287.724094
   },
   "hover_4000": {
-   "I_pitch_gmm2": 75365449.800913,
-   "T_W": 1.268163,
+   "I_pitch_gmm2": 90599402.005294,
+   "T_W": 1.20834,
    "cg": [
-    -0.111231,
-    347.11086,
-    158.76694
+    -0.152535,
+    355.709948,
+    159.127722
    ],
-   "k_pitch_mm": 105.8396,
-   "mass_g": 6727.844094
+   "k_pitch_mm": 113.274432,
+   "mass_g": 7060.924094
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 83953637.809757,
-   "T_W": 1.264779,
+   "I_pitch_gmm2": 100277128.417071,
+   "T_W": 1.205268,
    "cg": [
-    -0.110934,
-    337.92731,
-    159.037951
+    -0.152148,
+    346.93664,
+    159.385063
    ],
-   "k_pitch_mm": 111.558229,
-   "mass_g": 6745.844094
+   "k_pitch_mm": 119.019279,
+   "mass_g": 7078.924094
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.083954,
-  "I_lbm_in2": 286.884246,
+  "I_kg_m2": 0.100277,
+  "I_lbm_in2": 342.664465,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.392056
+  "k_pitch_in": 4.685798
  },
  "rows_hover": [
   {
@@ -2397,6 +2397,78 @@
   {
    "cg": [
     0.0,
+    582.3,
+    165.2
+   ],
+   "kind": "BOM",
+   "mass_g": 140.0,
+   "name": "MOTOR-QF2822-2300KV-TAIL",
+   "ref": "MOTOR-QF2822-2300KV-TAIL",
+   "source": "BOM Unit_Mass_g; rear_cone_layout_fit motor"
+  },
+  {
+   "cg": [
+    0.0,
+    620.6,
+    165.2
+   ],
+   "kind": "BOM",
+   "mass_g": 20.0,
+   "name": "ROTOR-QX64-12B-TAIL",
+   "ref": "ROTOR-QX64-12B-TAIL",
+   "source": "BOM Unit_Mass_g; rear_cone_layout_fit rotor"
+  },
+  {
+   "cg": [
+    -7.5,
+    324.5,
+    195.0
+   ],
+   "kind": "BOM",
+   "mass_g": 52.7,
+   "name": "OSESC-TAIL",
+   "ref": "OSESC-TAIL",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit tail speed controller box centre"
+  },
+  {
+   "cg": [
+    16.8,
+    320.5,
+    104.2
+   ],
+   "kind": "BOM",
+   "mass_g": 7.0,
+   "name": "SERVO-RCS-VALVE (1)",
+   "ref": "SERVO-RCS-VALVE",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit RCS servo 1"
+  },
+  {
+   "cg": [
+    -17.2,
+    320.5,
+    104.2
+   ],
+   "kind": "BOM",
+   "mass_g": 7.0,
+   "name": "SERVO-RCS-VALVE (2)",
+   "ref": "SERVO-RCS-VALVE",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit RCS servo 2"
+  },
+  {
+   "cg": [
+    30.8,
+    322.2,
+    100.5
+   ],
+   "kind": "BOM",
+   "mass_g": 7.0,
+   "name": "SERVO-RCS-VALVE (3)",
+   "ref": "SERVO-RCS-VALVE",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit RCS servo 3"
+  },
+  {
+   "cg": [
+    0.0,
     305.7,
     180.0
    ],
@@ -2625,6 +2697,102 @@
   {
    "cg": [
     0.0,
+    587.6,
+    165.2
+   ],
+   "kind": "GAP",
+   "mass_g": 45.63,
+   "name": "Tail EDF printed pusher shroud",
+   "ref": "GAP",
+   "source": "ESTIMATE: envelope x PA CF, no mesh yet; tail axis, rear-cone layout"
+  },
+  {
+   "cg": [
+    0.0,
+    606.3,
+    165.2
+   ],
+   "kind": "GAP",
+   "mass_g": 8.33,
+   "name": "Tail EDF mounting ring (fused)",
+   "ref": "GAP",
+   "source": "ESTIMATE: envelope, no mesh yet; tail axis, rear-cone layout"
+  },
+  {
+   "cg": [
+    0.0,
+    603.8,
+    165.2
+   ],
+   "kind": "GAP",
+   "mass_g": 8.0,
+   "name": "Tail EDF motor plate + 11 stator vanes",
+   "ref": "GAP",
+   "source": "ASSUMED 8 g (rear_cone_layout_fit); tail axis, rear-cone layout"
+  },
+  {
+   "cg": [
+    0.0,
+    638.5,
+    165.2
+   ],
+   "kind": "GAP",
+   "mass_g": 11.43,
+   "name": "Tail EDF thrust tube + nozzle (fused)",
+   "ref": "GAP",
+   "source": "ESTIMATE: envelope, no mesh yet; tail axis, rear-cone layout"
+  },
+  {
+   "cg": [
+    0.0,
+    631.0,
+    165.2
+   ],
+   "kind": "GAP",
+   "mass_g": 15.0,
+   "name": "RCS scoops, passages and valves x3",
+   "ref": "GAP",
+   "source": "ASSUMED 5 g each (rear_cone_layout_fit); tail axis, rear-cone layout"
+  },
+  {
+   "cg": [
+    0.0,
+    637.0,
+    165.2
+   ],
+   "kind": "GAP",
+   "mass_g": 3.18,
+   "name": "Tail EDF tube stator, 11 vanes",
+   "ref": "GAP",
+   "source": "ESTIMATE: envelope x PA CF; tail axis, rear-cone layout"
+  },
+  {
+   "cg": [
+    0.0,
+    633.0,
+    165.2
+   ],
+   "kind": "GAP",
+   "mass_g": 1.81,
+   "name": "Tail EDF hub fairing (shell)",
+   "ref": "GAP",
+   "source": "ESTIMATE: envelope x PA CF; tail axis, rear-cone layout"
+  },
+  {
+   "cg": [
+    -24.2,
+    320.8,
+    186.5
+   ],
+   "kind": "GAP",
+   "mass_g": 6.0,
+   "name": "RCS servo gateway (CAN edge)",
+   "ref": "GAP",
+   "source": "ESTIMATE 6 g, as CAN-PERIPH-GW-DOOR -- no BOM row; cargo_duct_layout_fit RCS gateway box centre"
+  },
+  {
+   "cg": [
+    0.0,
     345.7,
     160.0
    ],
@@ -2648,8 +2816,8 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2431.038286,
-  "GAP": 295.9714,
+  "BOM": 2664.738286,
+  "GAP": 395.3514,
   "NACELLE": 2022.615111,
   "PRINT": 1978.219297
  },

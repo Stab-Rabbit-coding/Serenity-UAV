@@ -372,6 +372,18 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SLEEVE-TILT-STOP": (2, "pivot"),      # NAC-64-TILT-STOPS
     "KEEPER-WIRE-NAC64": (2, "pivot"),     # NAC-64-TRUN-AXIAL R-E wire lock
     "MESH-FOD-NOSEEUM": (4, "pivot"),
+    # 2026-12-15 (owner: "fix both those items"): the first-build tail EDF (plan 2026-11-15-002
+    # KD14) and its RCS valve servos, entered ahead of TEDF-14's mesh-derived pass.  Stations are
+    # the tools' own placements: the motor and rotor on the tail axis (Z 165.25) from
+    # rear_cone_layout_fit.py evaluate()['parts']; the speed controller and servos at the centres
+    # of the cargo-duct boxes of cargo_duct_layout_fit.py (TEDF-06).
+    "MOTOR-QF2822-2300KV-TAIL": (1, ((X_CL, 582.3, 165.25), "rear_cone_layout_fit motor")),
+    "ROTOR-QX64-12B-TAIL": (1, ((X_CL, 620.65, 165.25), "rear_cone_layout_fit rotor")),
+    "OSESC-TAIL": (1, ((-7.5, 324.5, 195.0),
+                       "cargo_duct_layout_fit tail speed controller box centre")),
+    "SERVO-RCS-VALVE": (3, [((16.75, 320.5, 104.25), "cargo_duct_layout_fit RCS servo 1"),
+                            ((-17.25, 320.5, 104.25), "cargo_duct_layout_fit RCS servo 2"),
+                            ((30.75, 322.25, 100.5), "cargo_duct_layout_fit RCS servo 3")]),
 }
 
 # BOM mass overrides with the measurement behind them.
@@ -466,6 +478,8 @@ CF_PLATE_PARTS = [
 
 PITCH_INERTIA_CONFIG = "hover_twin_2200"  # the one config whose I_pitch the plans quote
 
+TAIL_SRC = "tail axis, rear-cone layout"  # station source of the tail EDF gap rows below
+
 # Coverage gaps: installed items with no BOM row.  Stated estimates.
 GAPS = [
     # OD-17 wing-tip fairing foam core (owner 2026-11-11: hollow, foam filled): cavity 11,804 mm3 x
@@ -512,6 +526,28 @@ GAPS = [
      "ASSUMED 3 g -- the probe is owner-built (head_layout_fit PITOT-01); weigh at build"),
     ("CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)", 12.0, WINCH_ST,
      "ESTIMATE 6 g each, as CAN-PERIPH-GW-DOOR -- no BOM rows"),
+    # Tail EDF printed and fused parts and the RCS gateway (2026-12-15, owner direction).  Masses
+    # and stations are the envelope estimates of tools/rear_cone_layout_fit.py evaluate()['parts']
+    # on the tail axis (X 0, Z 165.25); the meshes replace them under TEDF-11/TEDF-14 (plan U14).
+    ("Tail EDF printed pusher shroud", 45.63, ((X_CL, 587.65, 165.25), TAIL_SRC),
+     "ESTIMATE: envelope x PA CF, no mesh yet"),
+    ("Tail EDF mounting ring (fused)", 8.33, ((X_CL, 606.3, 165.25), TAIL_SRC),
+     "ESTIMATE: envelope, no mesh yet"),
+    ("Tail EDF motor plate + 11 stator vanes", 8.0, ((X_CL, 603.8, 165.25),
+                                                     TAIL_SRC),
+     "ASSUMED 8 g (rear_cone_layout_fit)"),
+    ("Tail EDF thrust tube + nozzle (fused)", 11.43, ((X_CL, 638.5, 165.25),
+                                                      TAIL_SRC),
+     "ESTIMATE: envelope, no mesh yet"),
+    ("RCS scoops, passages and valves x3", 15.0, ((X_CL, 631.0, 165.25), TAIL_SRC),
+     "ASSUMED 5 g each (rear_cone_layout_fit)"),
+    ("Tail EDF tube stator, 11 vanes", 3.18, ((X_CL, 637.0, 165.25), TAIL_SRC),
+     "ESTIMATE: envelope x PA CF"),
+    ("Tail EDF hub fairing (shell)", 1.81, ((X_CL, 633.0, 165.25), TAIL_SRC),
+     "ESTIMATE: envelope x PA CF"),
+    ("RCS servo gateway (CAN edge)", 6.0, ((-24.2, 320.75, 186.5),
+                                           "cargo_duct_layout_fit RCS gateway box centre"),
+     "ESTIMATE 6 g, as CAN-PERIPH-GW-DOOR -- no BOM row"),
     ("Structural epoxy (West System 105/206 + 406), bonded joints", 40.0,
      ((X_CL, 345.7, 160.0), "ESTIMATE: spar sockets, flanges, collars, keel"),
      "ESTIMATE -- no installed-mass row (kit row is stock)"),
@@ -635,6 +671,11 @@ def station_items(bom: dict[str, dict]) -> list[Item]:
             for site, (p, s) in NODE_ST.items():
                 items.append(Item(f"{ref} (node {site})", ref, unit * qty / 4, p,
                                   None, f"{msrc}; {s}", "BOM"))
+        elif isinstance(st, list):
+            # One station per unit-group: the quantity splits evenly across the list.
+            for k, (p, s) in enumerate(st, 1):
+                items.append(Item(f"{ref} ({k})", ref, unit * qty / len(st), p, None,
+                                  f"{msrc}; {s}", "BOM"))
         else:
             p, s = st
             items.append(Item(ref, ref, unit * qty, p, None, f"{msrc}; {s}", "BOM"))

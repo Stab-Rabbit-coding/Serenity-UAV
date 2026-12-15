@@ -24,7 +24,7 @@ class SyncOperatorsManualTest(unittest.TestCase):
         self.assertEqual(self.lim["tilt"]["min_deg"], -5.0)
         self.assertEqual(self.lim["tilt"]["max_deg"], 135.0)
         self.assertEqual(self.lim["fan"]["thrust_gf"], 2370.0)
-        self.assertEqual(self.lim["fan"]["esc_a"], 80)
+        self.assertEqual(self.lim["fan"]["esc_a"], 70)  # OD-3, 2026-11-12
         self.assertAlmostEqual(self.lim["fan"]["thrust_ozf"], 83.60, places=2)
 
     def test_derived_values(self) -> None:

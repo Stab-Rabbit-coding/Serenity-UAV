@@ -28,7 +28,7 @@ changelog).
   - **64 mm nacelle:** its rows are in the Rev U BOM and the 50 mm rows are retired at Qty 0. Open:
     the ESC current rating and part (`OSESC-NAC`, WBS NAC-64-ESC-80A), the unpublished ESC bay covers
     (`PRINT-NAC64-ESC-COVER`, no mesh), prices for the purchased parts, and the stale published pod STLs.
-  - **RCS valve count:** `SERVO-RCS-VALVE` notes now state three (one per RCS jet, owner 2026-11-18, `tools/rcs_jets.py`); Qty remains 0 until the G1 valve concept fixes the part and TEDF-14 enters it in the ledger at 3.
+  - **RCS valve count:** `SERVO-RCS-VALVE` notes now state three (one per RCS jet, owner 2026-11-18, `tools/rcs_jets.py`); Qty 3 entered in the ledger on 2026-12-15 (owner direction) at the cargo-duct servo stations, with the tail EDF rows `MOTOR-QF2822-2300KV-TAIL`, `ROTOR-QX64-12B-TAIL` and `OSESC-TAIL`; the G1 valve concept and TEDF-14's mesh pass still govern.
   - **AUW and T/W:** the 3,911 g figure and the 1.14 hover T/W are provisional pending the
     bottom-up AUW ledger recompute (`docs/WBS.md` §0.10.1).
 - **Known data defect:** a few rows in the JSON files have parse-shifted `Category` values

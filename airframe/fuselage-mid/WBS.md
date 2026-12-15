@@ -1450,6 +1450,21 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     cases. Plan U13. (S51)
 - [ ] **TEDF-14** — [STD] Mass, CG, bench balance allowance and gate G2 (OD-23).
     Plan U14. (S52)
+    - Progress 2026-12-15 (owner direction "fix both those items", not a close): the tail EDF
+      hardware is in the BOM and the ledger ahead of the mesh pass. New BOM rows
+      `MOTOR-QF2822-2300KV-TAIL`, `ROTOR-QX64-12B-TAIL` and `OSESC-TAIL` (Qty 1 each, kept
+      apart from the nacelle rows the roll-up counts); `SERVO-RCS-VALVE` Qty 0 → 3 at the
+      cargo-duct stations of `tools/cargo_duct_layout_fit.py`; the printed pusher shroud, ring,
+      plate and vanes, tube and nozzle, scoops and valves, stator and hub fairing and the RCS
+      gateway are ESTIMATE gap rows from `tools/rear_cone_layout_fit.py`. Ledger +11.75 oz
+      (333.1 g): `hover_twin_2200` 15.61 lbm (7,079 g), CG +0.30 in (+7.5 mm) aft of the pivot,
+      T/W 1.21; with the 8.0 oz payload T/W 1.17, below the WA-R18 1.2 floor
+      (`docs/flight_envelope.md` Rev U.3). With the planned Flight Engineer box move
+      `hover_trim_rcs.py --case projected` lands the CG +0.06 in (+1.4 mm) aft, inside the R23
+      window by 0.2 mm (PASS, provisional). `rear_cone_layout_fit.py` and
+      `cargo_duct_layout_fit.py` now take these rows back out of their baseline so they do not
+      count them twice. Open under this item: mesh-derived masses, the FE move, the bench
+      balance allowance and the G2 decision.
 - [ ] **TEDF-15** — [STD] Seal and aperture gate. Plan U15. (S52)
 - [ ] **TEDF-16** — [STD] Specifications, build guide and closeout, including the Phase 5 build
     guide (`graphical-build-guide/AGENTS.md`, `graphical-build-guide/WBS.md`,
