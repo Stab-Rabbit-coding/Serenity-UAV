@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -11124,6 +11124,13 @@
       ],
       "archived": false
     },
+    "docs/THEME_N_LESSONS_LEARNED_2026-12-15.md": {
+      "description": "Theme N Lessons Learned: Nacelle Mechanical Close (in progress), S1 to S7 (2026-12-15)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md": {
       "description": "Theme N open-item sweep (2026-12-14)",
       "tags": [
@@ -11243,6 +11250,13 @@
       ],
       "archived": false
     },
+    "docs/WING_SECTION_RANS_2026-12-15.md": {
+      "description": "Wing-section 2-D RANS sweep, 2026-12-15 (Brief O O-3, WBS SPAR-20-AERO)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/WING_SECTION_XFOIL_2026-12-14.md": {
       "description": "Wing section polars by XFOIL (2026-12-14)",
       "tags": [
@@ -11287,6 +11301,90 @@
         "emi-hardening",
         "redundancy-failover",
         "security"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/root_a0.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/root_a12.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/root_a16.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/root_a4.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/root_a8.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/s1223_a4.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/s1223_a8.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/tip_a0.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/tip_a12.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/tip_a16.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/tip_a4.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/cfd/wing_section_rans_2026-12-15/tip_a8.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
       ],
       "archived": false
     },
@@ -12036,6 +12134,13 @@
     },
     "docs/handoffs/2026-12-14-S6-sweep-close.md": {
       "description": "What changed (PR #326, since the 2026-12-13 S6 close)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/handoffs/2026-12-15-S7-wing-section-rans.md": {
+      "description": "What changed",
       "tags": [
         "documentation"
       ],
@@ -15222,6 +15327,13 @@
       ],
       "archived": false
     },
+    "docs/solutions/runtime-errors/gmsh-boundary-layer-thickness-ignores-nblayers.md": {
+      "description": "gmsh BoundaryLayer thickness and the wing-section divergence",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md": {
       "description": "OpenFOAM v1912 (Ubuntu) pitfalls found in the OD-17 junction CFD",
       "tags": [
@@ -15241,6 +15353,20 @@
       "tags": [
         "documentation",
         "security"
+      ],
+      "archived": false
+    },
+    "docs/solutions/workflow-issues/a-sprint-is-not-a-session-hand-over-through-one-status-block.md": {
+      "description": "Context",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/workflow-issues/cloud-container-pauses-background-runs-when-idle.md": {
+      "description": "Problem",
+      "tags": [
+        "documentation"
       ],
       "archived": false
     },
@@ -18690,6 +18816,27 @@
       ],
       "archived": false
     },
+    "tools/wing_section_rans/mkcase.py": {
+      "description": "mkcase.py -- 2-D RANS case for a wing section (Brief O, O-3; WBS SPAR-20-AERO).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/wing_section_rans/post.py": {
+      "description": "post.py -- lift, drag, pitching moment, wall shear and y+ for a wing-section RANS case.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/wing_section_rans/run.sh": {
+      "description": "!/bin/bash",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/wing_spar_carrythrough.py": {
       "description": "Python script",
       "tags": [
@@ -18874,6 +19021,7 @@
       "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md",
       "docs/THEME_N_DECISION_BRIEFS.md",
+      "docs/THEME_N_LESSONS_LEARNED_2026-12-15.md",
       "docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md",
       "docs/TILT_ACTUATOR_OPTIONS.md",
       "docs/TILT_ACTUATOR_SELECTION.md",
@@ -18889,12 +19037,25 @@
       "docs/WIFI_MODULE_OD20_BRIEF.md",
       "docs/WING_ATTACH_INTERFACE.md",
       "docs/WING_SECTION_POLAR_COMPARISON.md",
+      "docs/WING_SECTION_RANS_2026-12-15.md",
       "docs/WING_SECTION_XFOIL_2026-12-14.md",
       "docs/adr/0001-single-project-revision-letter.md",
       "docs/adr/0002-sae-inch-fasteners.md",
       "docs/attribution_and_licensing.md",
       "docs/brainstorms/2026-09-29-commo-49mhz-single-chip-search.md",
       "docs/brainstorms/2026-09-29-commo-standalone-node-requirements.md",
+      "docs/cfd/wing_section_rans_2026-12-15/root_a0.json",
+      "docs/cfd/wing_section_rans_2026-12-15/root_a12.json",
+      "docs/cfd/wing_section_rans_2026-12-15/root_a16.json",
+      "docs/cfd/wing_section_rans_2026-12-15/root_a4.json",
+      "docs/cfd/wing_section_rans_2026-12-15/root_a8.json",
+      "docs/cfd/wing_section_rans_2026-12-15/s1223_a4.json",
+      "docs/cfd/wing_section_rans_2026-12-15/s1223_a8.json",
+      "docs/cfd/wing_section_rans_2026-12-15/tip_a0.json",
+      "docs/cfd/wing_section_rans_2026-12-15/tip_a12.json",
+      "docs/cfd/wing_section_rans_2026-12-15/tip_a16.json",
+      "docs/cfd/wing_section_rans_2026-12-15/tip_a4.json",
+      "docs/cfd/wing_section_rans_2026-12-15/tip_a8.json",
       "docs/conversation histories/2026-10-17-103355-this-session-is-being-continued-from-a-previous-c.txt",
       "docs/coupon-requests/01_3d-systems_duraform-pa-cf.md",
       "docs/coupon-requests/02_xometry_nylon-12-cf.md",
@@ -18999,6 +19160,7 @@
       "docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md",
       "docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md",
       "docs/handoffs/2026-12-14-S6-sweep-close.md",
+      "docs/handoffs/2026-12-15-S7-wing-section-rans.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -19403,9 +19565,12 @@
       "docs/solutions/logic-errors/twisted-extrusion-worm-thread-needs-a-transverse-section-from-the-lead.md",
       "docs/solutions/runtime-errors/autopep8-splits-fstrings-that-only-python312-can-parse.md",
       "docs/solutions/runtime-errors/curaengine-hangs-on-overlapping-mesh-faces.md",
+      "docs/solutions/runtime-errors/gmsh-boundary-layer-thickness-ignores-nblayers.md",
       "docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md",
       "docs/solutions/runtime-errors/pcbnew-flip-segfault-before-board-add.md",
       "docs/solutions/workflow-issues/a-recorded-route-or-clearance-goes-stale-when-its-part-changes.md",
+      "docs/solutions/workflow-issues/a-sprint-is-not-a-session-hand-over-through-one-status-block.md",
+      "docs/solutions/workflow-issues/cloud-container-pauses-background-runs-when-idle.md",
       "docs/solutions/workflow-issues/derived-target-assumes-unbuilt-work.md",
       "docs/solutions/workflow-issues/design-reserve-hardened-into-requirement.md",
       "docs/solutions/workflow-issues/generate-open-item-views-never-hand-patch-them.md",
@@ -23234,6 +23399,9 @@
       "tools/wing_polar_compare.py",
       "tools/wing_root_deconflict.py",
       "tools/wing_section_figure.py",
+      "tools/wing_section_rans/mkcase.py",
+      "tools/wing_section_rans/post.py",
+      "tools/wing_section_rans/run.sh",
       "tools/wing_spar_carrythrough.py",
       "tools/wing_spar_station_fit.py",
       "tools/wing_xfoil/one.sh"

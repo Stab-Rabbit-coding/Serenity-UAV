@@ -3761,6 +3761,15 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     section CLmax 2.13, (L/D)max 54 at Re 182,000 (S1223 reference 2.29 / 71); tip section (t_scale 2.20)
     separated over most of its range at Re 131,000, (L/D)max about 11: a warning, not a number. Still
     open: 3-D build-up, and tip data from tunnel or flight; tip-thickness option for the owner.
+    **2026-12-14 (O-3, 2-D RANS tooling):** `tools/wing_section_rans/` (mkcase.py, run.sh, post.py)
+    now runs: cases had diverged near iteration 200 from a gmsh boundary-layer thickness default, and
+    every OpenFOAM function object aborts in the v1912 build
+    (`docs/solutions/runtime-errors/gmsh-boundary-layer-thickness-ignores-nblayers.md`). No RANS polar
+    yet; still open: the root/tip polar sweep, a 3-level grid study (GCI), and the LM inflow-turbulence
+    sensitivity.
+    **2026-12-15 (S7, 2-D RANS lean sweep, UNVERIFIED single mesh)** (`docs/WING_SECTION_RANS_2026-12-15.md`):
+    root Cl 1.64 at 8 deg, stalled by 12 deg (XFOIL said CLmax 2.13); tip separated at every alpha
+    (agrees with XFOIL). Still open: root 10 deg, GCI, S1223 check against verified published data, URANS tip.
 - [x] **SPAR-20-TSCALE** — CLOSED 2026-11-28 (S6): `tools/wing_airfoil_integrity.py` PASS at the built scales
     (root t_scale 1.460, max t/c 17.72 %; tip 2.200, 26.70 %; both closed, valid sections).  Original:
     `s1223_section()` carries a note that `t_scale` was
