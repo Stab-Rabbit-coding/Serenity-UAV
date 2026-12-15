@@ -137,6 +137,10 @@ its handoff's first-read list.
    `docs/SPRINT_GOVERNANCE.md`).
 7. A sprint that hits an owner gate after it starts closes early with honest carry-over and the
    decision brief; the next ready sprint starts instead of holding this one open.
+8. A theme closes through the `theme-close` skill (SecureControllers `.claude/skills/theme-close/`)
+   after its last sprint's `sprint-close`: exit gates, burndown, full check suite, specification
+   roll-up, README refresh, lessons-learned recap, reviews, plan status and one handoff
+   (`docs/SPRINT_GOVERNANCE.md` §8; owner, 2026-12-15).
 
 **Close-out ritual (every sprint, in this order).** Run the `sprint-close` skill (SecureControllers
 `.claude/skills/sprint-close/`), which calls the `ce-*` skills in the order below. Its **lean tier**

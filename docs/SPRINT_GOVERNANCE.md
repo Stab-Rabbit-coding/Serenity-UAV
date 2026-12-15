@@ -104,3 +104,18 @@ Model routing for both tiers:
 `tools/gen_todo_from_wbs.py` changes a `TODO.md` "Last updated" stamp only when that file's
 open-item content changes. A re-run on a later UTC date is no longer drift, so CI's `--check`
 does not fail after midnight UTC. Tested in `tools/tests/test_gen_todo_date_stamp.py`.
+
+## 8. Theme close and README refresh (owner, 2026-12-15)
+
+- Every theme closes through the `theme-close` skill (SecureControllers
+  `.claude/skills/theme-close/SKILL.md`), run after the last sprint's `sprint-close`. Its steps are
+  the Theme N close-out tasks and checks: exit gates, burndown (`closed+` by identity against each
+  `-n` target), the full CI check suite and `pytest`, specification roll-up, README refresh,
+  lessons-learned recap (`docs/THEME_<X>_LESSONS_LEARNED_<date>.md`), `ce-doc-review`,
+  `ce-code-review`, `ce-compound`, plan status, one handoff and the PR.
+- **README rule.** At each theme close, the root `README.md` and every `README.md` in a directory
+  the theme touched (and its parents) are brought up to date: status and specifications from the
+  plan, work records and `current-specification/`, cited; images regenerated from current renders.
+  A theme that ends blocked still refreshes its READMEs and names the blockers.
+- A theme is closed only when the owner says so; until then the recap is titled "(in progress)".
+
