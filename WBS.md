@@ -407,7 +407,9 @@ The planning hover endurance is 57 s.
     - **Related:** NAC-64-TANDEM-FACTOR. A measured tandem factor above 0.9 would return margin
       without a mass change.
     - **Target: WEIGHT-13LB** (owner, 2026-10-19), 13.0 lbm in the heaviest configuration. At
-      2026-12-14 the heaviest_4000_payload case is 15.34 lbm (6,952.7 g): **2.34 lbm over**.
+      the S6 close (2026-12-14) the heaviest_4000_payload case is 15.34 lbm (6,957.5 g): **2.34 lbm
+      over**; 15.33 lbm (6,954.6 g) after the MASS-01 keeper-wire cut (was misquoted as 6,952.7 g,
+      the pre-I-C value; `docs/MASS01_THEME_N_REVIEW_2026-12-14.md` §0).
     - **Growth record** (`current-specification/auw_ledger.json` history, heaviest configuration):
       13.75 lbm on 2026-10-27; 14.62 lbm at the Theme N start (2026-11-07); a 15.78 lbm peak on
       2026-11-22; 15.34 lbm on 2026-12-14.
@@ -422,6 +424,20 @@ The planning hover endurance is 57 s.
         - cuts about -18 g.
 
       Re-run the row diff from the ledger history before each cut, to measure against it.
+    - **MASS-01 retroactive review of Theme N (2026-12-14):** `docs/MASS01_THEME_N_REVIEW_2026-12-14.md`.
+
+      | Item | Mass (aircraft) | Disposition |
+      | --- | --- | --- |
+      | Keeper wire brass → nylon | **−2.9 g, built** | AUW 6,748.7 → 6,745.8 g; pull-out bench check UNVERIFIED |
+      | Trunnion I-C + R-E (ring, extension, band, flange, #2-56) | +16.8 g | justified; ring/extension shortening about −2 g after the thread coupon |
+      | Nozzle ears, hard-stop sleeve | +3.4 g | justified (lighter options creep or put steel on PA-CF) |
+      | Tip fairing | +42.0 g (+0.66 g of it today) | justified (OD-17 owner decision; I-C chosen to limit growth) |
+      | Wear plate N1 | +21.2 g | owner re-decision candidate: N2 about 0 g |
+      | ESC cover screws and inserts | +29.5 g | candidate up to −18 g (nylon or fewer screws; bay temperature UNVERIFIED) |
+      | Tilt pinion, brass | +12.6 g | candidate −9.7 g (anodised aluminium; wear UNVERIFIED) |
+      | Flaps 0.115 in, servo cover, motor screws | +26.9 g | justified (owner stiffness decision; access; motor threads) |
+      | Pod 275.6 → 332.6 g each | +114 g | OPEN: per-feature attribution; foam-core plan −115 g |
+      | Non-Theme-N: Bay A +42.8 g, shells +26.5 g, GAP rows +77.2 g | +146.5 g | listed for the owning themes |
 
 ## 1.0 — Design Artifacts (Pre-Fabrication)
 

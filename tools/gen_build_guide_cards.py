@@ -509,14 +509,14 @@ CARDS = [
             ("2", "ISO 8752 1.5 x 8 mm spring pin", "PIN-SPRING-15X8"),
             ("2", "brass hard-stop sleeve, 3/16 in OD", "SLEEVE-TILT-STOP"),
             ("2", "wing_tip_fairing_{port,stbd}.stl", "PRINT-WING-TIP-FAIRING"),
-            ("2", "brass keeper wire 1/16 in x 4 in, pre-bent", "KEEPER-WIRE-NAC64"),
+            ("2", "nylon keeper line 0.065 in x 4 in", "KEEPER-WIRE-NAC64"),
         ],
         steps=[
             "Fit the encoder PCB in the wing-tip pad with 2 BRASS M2 screws BEFORE the nacelle.",
             "Run the 4 mm shaft to the tip; bushing seats are OPEN (NAC-64-TILT-BUSH).",
             "Brass stop sleeve on the shaft, then the 14T pinion; cross-drill and pin it.",
             "Bond the tip fairing FIRST; then slide the nacelle onto the stub, meshing the gears.",
-            "Push the keeper wire round the collar groove between the fairing ribs; bend ends.",
+            "Push the nylon keeper line round the collar groove between the ribs; bulb the ends.",
             "By hand the sleeve hits both slot-end stops (-6, +141 deg); no end play.",
         ],
         warn=[
