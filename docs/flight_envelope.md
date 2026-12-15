@@ -65,6 +65,10 @@ no payload.
 > Closing this needs XFOIL or a transition-sensitive RANS run at
 > Re 1.3–1.8 × 10⁵ (the operating range — a fully-turbulent model will
 > misrepresent the bubble), or a bench/tunnel result. Tracked in `TODO.md` §0.8.
+>
+> **2026-12-15:** 2-D RANS (UNVERIFIED, single mesh) gives root Cl 1.64 at 8°,
+> stalled by 12°; the tip section separates at every angle run
+> (`docs/WING_SECTION_RANS_2026-12-15.md`). Not yet substituted below.
 
 ## 1. V_min — Minimum Control Airspeed vs. Nacelle Tilt Angle
 
