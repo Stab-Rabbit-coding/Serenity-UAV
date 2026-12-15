@@ -17388,6 +17388,13 @@
       ],
       "archived": false
     },
+    "tools/check_pr_size.py": {
+      "description": "check_pr_size.py -- a pull request stays one work item: about 20 commits and 40 source files.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/check_tacco_envelope_sync.py": {
       "description": "check_tacco_envelope_sync.py \u2014 keep every airframe TACCO mount in step with the board size.",
       "tags": [
@@ -18592,6 +18599,13 @@
     },
     "tools/tests/test_check_plan_status.py": {
       "description": "Unit tests for tools/check_plan_status.py (synthetic plans; action A1).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_check_pr_size.py": {
+      "description": "Unit tests for tools/check_pr_size.py (action A6).",
       "tags": [
         "build-tooling"
       ],
@@ -23335,6 +23349,7 @@
       "tools/check_joint_register.py",
       "tools/check_nacelle_deps.py",
       "tools/check_plan_status.py",
+      "tools/check_pr_size.py",
       "tools/check_tacco_envelope_sync.py",
       "tools/check_wbs_size.py",
       "tools/compact_bom_entries.py",
@@ -23497,6 +23512,7 @@
       "tools/tests/test_check_agents_size.py",
       "tools/tests/test_check_hull_tarballs.py",
       "tools/tests/test_check_plan_status.py",
+      "tools/tests/test_check_pr_size.py",
       "tools/tests/test_check_wbs_size.py",
       "tools/tests/test_cover_bosses_and_lug_wall.py",
       "tools/tests/test_esc80_cooptimize.py",
