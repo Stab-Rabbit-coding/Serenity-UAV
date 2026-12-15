@@ -478,6 +478,8 @@ CF_PLATE_PARTS = [
 
 PITCH_INERTIA_CONFIG = "hover_twin_2200"  # the one config whose I_pitch the plans quote
 
+TAIL_SRC = "tail axis, rear-cone layout"  # station source of the tail EDF gap rows below
+
 # Coverage gaps: installed items with no BOM row.  Stated estimates.
 GAPS = [
     # OD-17 wing-tip fairing foam core (owner 2026-11-11: hollow, foam filled): cavity 11,804 mm3 x
@@ -527,21 +529,21 @@ GAPS = [
     # Tail EDF printed and fused parts and the RCS gateway (2026-12-15, owner direction).  Masses
     # and stations are the envelope estimates of tools/rear_cone_layout_fit.py evaluate()['parts']
     # on the tail axis (X 0, Z 165.25); the meshes replace them under TEDF-11/TEDF-14 (plan U14).
-    ("Tail EDF printed pusher shroud", 45.63, ((X_CL, 587.65, 165.25), "tail axis, rear-cone layout"),
+    ("Tail EDF printed pusher shroud", 45.63, ((X_CL, 587.65, 165.25), TAIL_SRC),
      "ESTIMATE: envelope x PA CF, no mesh yet"),
-    ("Tail EDF mounting ring (fused)", 8.33, ((X_CL, 606.3, 165.25), "tail axis, rear-cone layout"),
+    ("Tail EDF mounting ring (fused)", 8.33, ((X_CL, 606.3, 165.25), TAIL_SRC),
      "ESTIMATE: envelope, no mesh yet"),
     ("Tail EDF motor plate + 11 stator vanes", 8.0, ((X_CL, 603.8, 165.25),
-                                                     "tail axis, rear-cone layout"),
+                                                     TAIL_SRC),
      "ASSUMED 8 g (rear_cone_layout_fit)"),
     ("Tail EDF thrust tube + nozzle (fused)", 11.43, ((X_CL, 638.5, 165.25),
-                                                      "tail axis, rear-cone layout"),
+                                                      TAIL_SRC),
      "ESTIMATE: envelope, no mesh yet"),
-    ("RCS scoops, passages and valves x3", 15.0, ((X_CL, 631.0, 165.25), "tail axis, rear-cone layout"),
+    ("RCS scoops, passages and valves x3", 15.0, ((X_CL, 631.0, 165.25), TAIL_SRC),
      "ASSUMED 5 g each (rear_cone_layout_fit)"),
-    ("Tail EDF tube stator, 11 vanes", 3.18, ((X_CL, 637.0, 165.25), "tail axis, rear-cone layout"),
+    ("Tail EDF tube stator, 11 vanes", 3.18, ((X_CL, 637.0, 165.25), TAIL_SRC),
      "ESTIMATE: envelope x PA CF"),
-    ("Tail EDF hub fairing (shell)", 1.81, ((X_CL, 633.0, 165.25), "tail axis, rear-cone layout"),
+    ("Tail EDF hub fairing (shell)", 1.81, ((X_CL, 633.0, 165.25), TAIL_SRC),
      "ESTIMATE: envelope x PA CF"),
     ("RCS servo gateway (CAN edge)", 6.0, ((-24.2, 320.75, 186.5),
                                            "cargo_duct_layout_fit RCS gateway box centre"),
