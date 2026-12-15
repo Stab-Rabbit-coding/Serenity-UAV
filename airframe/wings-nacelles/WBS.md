@@ -3763,6 +3763,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     (`docs/solutions/runtime-errors/gmsh-boundary-layer-thickness-ignores-nblayers.md`). No RANS polar
     yet; still open: the root/tip polar sweep, a 3-level grid study (GCI), and the LM inflow-turbulence
     sensitivity.
+    **2026-12-15 (S7, 2-D RANS lean sweep, UNVERIFIED single mesh)** (`docs/WING_SECTION_RANS_2026-12-15.md`):
+    root Cl 1.64 at 8 deg, stalled by 12 deg (XFOIL said CLmax 2.13); tip separated at every alpha
+    (agrees with XFOIL). Still open: root 10 deg, GCI, S1223 check against verified published data, URANS tip.
 - [x] **SPAR-20-TSCALE** — CLOSED 2026-11-28 (S6): `tools/wing_airfoil_integrity.py` PASS at the built scales
     (root t_scale 1.460, max t/c 17.72 %; tip 2.200, 26.70 %; both closed, valid sections).  Original:
     `s1223_section()` carries a note that `t_scale` was

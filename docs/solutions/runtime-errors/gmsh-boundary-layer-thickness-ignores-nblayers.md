@@ -58,6 +58,9 @@ Author: Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-c
 - Source `/usr/share/openfoam/etc/bashrc` before `gmshToFoam` (`run.sh` does), or it stops with
   "Could not find mandatory etc entry 'controlDict'".
 
+- Scale the stack with chord (`Thickness * min(1, c / 0.129 m)`): the full 4.84 mm stack on the
+  0.093 m tip chord fails with "Edge not recovered" (2026-12-15); any meshing algorithm fails the same.
+
 ## Check next time
 
 Run `checkMesh -allGeometry` on every new gmsh mesh and look at where flagged faces sit before
