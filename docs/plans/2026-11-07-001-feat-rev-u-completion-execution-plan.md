@@ -108,11 +108,19 @@ sprints. P items are grouped into build blocks (§7), and each block has an agen
 
 ## 4. Sprint mechanics
 
-**Size.** One sprint = one session under the 5-hour token cap. Capacity is counted in points of about
-30 minutes of agent work: 10 points per session. Plan **7 points** of scope, keep 1.5 for the close-out
-ritual and 1.5 for overrun (70 % loading, per the sprint-planning skill). Heavy steps have known costs:
-an OpenSCAD pod render ≈ 11 min of CPU (run in the background); the full pytest suite ≈ 2.5 min; a CI
-round trip ≈ 6 min.
+**Size.** A sprint is planned against one session under the 5-hour token cap, but it may run over
+several (Theme N's ran over 2 to 4; `docs/THEME_N_LESSONS_LEARNED_2026-12-15.md` §4). Capacity is
+counted in points of about 30 minutes of agent work: 10 points per session. Plan **7 points** of
+scope, keep 1.5 for the close-out ritual and 1.5 for overrun (70 % loading, per the sprint-planning
+skill). Heavy steps have known costs: an OpenSCAD pod render ≈ 11 min of CPU (start it at session
+start and keep the turn open while it runs); the full pytest suite ≈ 2.5 min; a CI round trip ≈ 6 min.
+
+**Weekly window (owner, 2026-12-15).** Agent work happens from Saturday, when the weekly token
+allowance resets, until it runs out, usually Monday. Plan each week's sprints to fit that window,
+put heavy runs and owner-decision briefs early in it so the owner can decide before Monday, and
+close out (at least the lean tier) before the allowance runs out. A sprint still open at the end
+of the window is closed early with honest carry-over (rule 3) and resumes the next Saturday from
+its handoff's first-read list.
 
 **Rules.**
 1. One sprint goal, one sentence. If an owner decision it needs is not in, the sprint does not start;
@@ -120,21 +128,32 @@ round trip ≈ 6 min.
 2. Scope is item IDs from an owning `WBS.md`. A sprint closes items there with full notes, then runs
    `gen_todo_from_wbs.py`.
 3. Carry-over is honest: an unfinished item stays open with a dated note saying what is left.
-4. Branch per `AGENTS.md`/session rules; never push to `main`.
+4. Branch per `AGENTS.md`/session rules; never push to `main`. One PR per work item or owner
+   decision; merge on green (`docs/solutions/workflow-issues/keep-prs-small-one-pr-per-work-item.md`).
+5. When a sprint passes its most-likely estimate, record a one-line re-plan under its current
+   status instead of silently continuing.
+6. Each sprint section keeps one `**Current status (YYYY-MM-DD): ...**` bullet; older status text
+   moves under `**History**` (`tools/check_plan_status.py`, hook and CI;
+   `docs/SPRINT_GOVERNANCE.md`).
+7. A sprint that hits an owner gate after it starts closes early with honest carry-over and the
+   decision brief; the next ready sprint starts instead of holding this one open.
 
-**Close-out ritual (every sprint, in this order).** The requested `ce-*` skills (`/ce-setup`, `/ce-plan`,
-`/ce-doc-review`, `/ce-code-review`, `/ce-compound`, `/ce-commit-push-pr`) are **not installed in this
-environment** (checked 2026-11-07; no skill or command by those names). Until they are, each step uses
-the equivalent below. The artefacts are the same ones the `ce-*` workflow writes: `docs/plans/` and
-`docs/solutions/`.
+**Close-out ritual (every sprint, in this order).** Run the `sprint-close` skill (SecureControllers
+`.claude/skills/sprint-close/`), which calls the `ce-*` skills in the order below. Its **lean tier**
+(inline steps at their narrowest scope, mechanical steps on a Sonnet or Haiku subagent) is the
+default inside the weekly window; its **full tier** runs at theme close and before a merge that
+closes a theme. The handoff records the tier, the model or models used and the session count. The
+rules live in `docs/SPRINT_GOVERNANCE.md`.
 
-| Step | Requested | Equivalent used | Measurable output |
-|---|---|---|---|
-| 1 | `/ce-doc-review` | Review every changed doc against `AGENTS.md` (units, citations, ≤70-char TODO lines) with the `engineering:documentation` skill; `gen_todo_from_wbs.py --check`; `precommit_index.py --check`; `sync_operators_manual.py --check` | all three checks exit 0; findings fixed or logged |
-| 2 | `/ce-code-review` | `/code-review` (built-in) on the sprint diff at `medium` | findings fixed or answered; flake8 (100 col) + mypy clean on changed tools |
-| 3 | `/ce-compound` | One `docs/solutions/<category>/<slug>.md` per reusable lesson (existing YAML frontmatter schema), plus `compounded:compounded-author` for procedures worth replaying | ≥ 1 solution doc, or a one-line note in the PR saying why none |
-| 4 | `/ce-commit-push-pr` | Commit with the attribution trailers, `git push -u origin <branch>`, draft PR (or update the open one), subscribe to PR activity | CI green on the head commit |
-| 5 | burndown | `python3 tools/wbs_burndown.py --baseline docs/plans/2026-11-07-001-burndown-baseline.json` | `closed+` (subsystem total) rises by at least the sprint's target; new findings recorded in the sprint raise `d_open` and are listed in the PR, never held back |
+| Step | Skill | Measurable output |
+|---|---|---|
+| 1 | `/ce-doc-review` (plan always in the set) | `gen_todo_from_wbs.py --check`, `check_plan_status.py`, `precommit_index.py --check`, `sync_operators_manual.py --check` exit 0; findings fixed or logged |
+| 2 | `/ce-compound-refresh` (scoped) | stale learnings in the touched area refreshed, or "none" |
+| 3 | `/ce-code-review` on the sprint diff | findings fixed or answered; flake8 (100 col) + mypy clean on changed tools |
+| 4 | `/ce-compound` | ≥ 1 solution doc, or a one-line note in the PR saying why none |
+| 5 | `/ce-handoff` | handoff with `supersedes:`, a first-read list and a usage line |
+| 6 | `/ce-commit-push-pr` | one PR per work item; CI green on the head commit |
+| 7 | burndown | `python3 tools/wbs_burndown.py --baseline docs/plans/2026-11-07-001-burndown-baseline.json`: `closed+` (subsystem total) rises by at least the sprint's target; new findings recorded in the sprint raise `d_open` and are listed in the PR, never held back |
 
 ## 5. Owner-decision queue (gates)
 
@@ -202,20 +221,27 @@ inserts, open mouth.)
   centreline bend radius ≥ 3 × wire OD (the repo's NASA-STD-8739.4A citation; verify the clause, per
   `REFERENCES.md`) at every bend. Both WA-R10 entries closed. −3.
 - Est. 1 / 2 / 3.
-- **Status 2026-11-16:** route built and WA-R10 closed 2026-11-11; the exit was amended by the owner
-  (OD-24 item 1) to the `--stage wires` check, since option D fans the four wires out
-  after the bend. Open in S2: the 2026-11-16 brief review close-out (OD17-FAIR-BORE capped-bore run,
-  OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST, OD17-JUNC-RETEST, OD17-CFD-BLOCKAGE) and the owner bench test
-  NAC-64-WIRE-QUAL. The 2026-11-11 handoff is superseded.
-- **Status 2026-11-23 (S2 audit before Theme N close-out):** OD17-FAIR-BORE closed 2026-11-21 (owner,
-  brief C option C1); OD17-FAIR-WALL closed by reference; root mirror of SPAR-20-WIREOD synced. Still
-  open in S2: OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST, OD17-JUNC-RETEST, OD17-CFD-BLOCKAGE (agent, after
-  S4) and NAC-64-WIRE-QUAL (owner bench test). **New S2 defect:** NAC-64-OD17-BREACH (found 2026-11-22):
-  the drawn route breaks through the inboard pod skin at Z 79-86 mm -- the S2 exit proved bend radius and
-  duct clearance but never the skin. Owner decided 2026-11-28 (OD-17 amendment, Brief I): X3, fill the canonical-shell socket plus a continuous ESC B − pad; skin non-load-bearing; built at S4.5. `--stage wires` and `--stage bay` re-checked
-  PASS on the G1 pod source; re-run after the pivot converges after S5 (owner 2026-11-28). Not S2: OD17-TOOLS-01 and WBS-BURNDOWN-01
-  (excluded by the handoff); the 2026-11-11 feed-wire decisions (FEED-THERM, DESIGN-AMPS, PHASE-TEST,
-  FUSE-COORD, WIRE-10AWG-MASS) belong to the bench blocks and the power work.
+- **Current status (2026-12-15): OPEN on four WBS items.** Route built and WA-R10 closed
+  2026-11-11; `--stage wires` PASS on both pods in the 2026-12-12 closeout checks (S6 below).
+  OD17-JUNC-RETEST and OD17-CFD-BLOCKAGE are closed. Still open in the nacelle WBS:
+  OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST and NAC-64-OD17-BREACH (agent; the breach box stays open
+  although Brief I X3 was built at S4.5), and NAC-64-WIRE-QUAL (owner bench test). Last handoff
+  on S2: `docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md`.
+- **History** (newest first):
+    - **Status 2026-11-23 (S2 audit before Theme N close-out):** OD17-FAIR-BORE closed 2026-11-21 (owner,
+      brief C option C1); OD17-FAIR-WALL closed by reference; root mirror of SPAR-20-WIREOD synced. Still
+      open in S2: OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST, OD17-JUNC-RETEST, OD17-CFD-BLOCKAGE (agent, after
+      S4) and NAC-64-WIRE-QUAL (owner bench test). **New S2 defect:** NAC-64-OD17-BREACH (found 2026-11-22):
+      the drawn route breaks through the inboard pod skin at Z 79-86 mm -- the S2 exit proved bend radius and
+      duct clearance but never the skin. Owner decided 2026-11-28 (OD-17 amendment, Brief I): X3, fill the canonical-shell socket plus a continuous ESC B − pad; skin non-load-bearing; built at S4.5. `--stage wires` and `--stage bay` re-checked
+      PASS on the G1 pod source; re-run after the pivot converges after S5 (owner 2026-11-28). Not S2: OD17-TOOLS-01 and WBS-BURNDOWN-01
+      (excluded by the handoff); the 2026-11-11 feed-wire decisions (FEED-THERM, DESIGN-AMPS, PHASE-TEST,
+      FUSE-COORD, WIRE-10AWG-MASS) belong to the bench blocks and the power work.
+    - **Status 2026-11-16:** route built and WA-R10 closed 2026-11-11; the exit was amended by the owner
+      (OD-24 item 1) to the `--stage wires` check, since option D fans the four wires out
+      after the bend. Open in S2: the 2026-11-16 brief review close-out (OD17-FAIR-BORE capped-bore run,
+      OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST, OD17-JUNC-RETEST, OD17-CFD-BLOCKAGE) and the owner bench test
+      NAC-64-WIRE-QUAL. The 2026-11-11 handoff is superseded.
 
 **S3 — Pivot, gates and re-bake.** Needs OD-4.
 - NAC-64-PIVOT-RC, NAC-64-GEOM-05 (port the trunnion/ESC-bay/mass gates to the 64 mm wrapper),
@@ -230,65 +256,75 @@ inserts, open mouth.)
   `test_nacelle_esc_service` failures.
 - Exit: `check_nacelle_deps.py --strict-parts` PASS; BOM NOT COVERED −1 row; pytest failures 3 → 1. −3.
 - Est. 1 / 1 / 2.
-
-- **Status 2026-12-05 (S4):** ESC A's bay geometry waits on Brief J's servo station (K1 stack; the
-  10 mm buffer was retired by the 2026-11-30 standoff audit). The S4.5 open findings in the 2026-11-28
-  handoff still stand.
-- **Status 2026-11-28 (owner): pivot after S5.** H1 (Z 109.27 mm) assumes the F1 nozzle (S5,
-  −5.8 mm). On the built pod with G1 ESC rows the tilting CG is 115.6 mm, which is about 109.8 mm
-  with F1, in agreement with H1. So S4.5 builds Brief I X3 (done, eefc73a) and fixes the mass/CG
-  ESC rows. The pivot is converged with `tools/nacelle_mass_cg_64.py` after S5, and every pod part
-  is re-baked once.
+- **Current status (2026-12-15): WBS items closed; exit not re-recorded.** NAC-64-GEOM-02 and
+  NAC-64-GEOM-03 are closed in the nacelle WBS, the pod window allowance closed in the 2026-12-14
+  sweep (`docs/handoffs/2026-12-14-S6-sweep-close.md`), and `check_nacelle_deps --strict-parts`
+  passed in the 2026-12-12 closeout checks with 1 pytest failure
+  (`test_gear_tool_regression_at_13_lbm`, landing gear, pre-existing). The BOM NOT COVERED row was
+  not re-measured; record it at the next sprint close that touches S4.
+- **History** (newest first):
+    - **Status 2026-12-05 (S4):** ESC A's bay geometry waits on Brief J's servo station (K1 stack; the
+      10 mm buffer was retired by the 2026-11-30 standoff audit). The S4.5 open findings in the 2026-11-28
+      handoff still stand.
+    - **Status 2026-11-28 (owner): pivot after S5.** H1 (Z 109.27 mm) assumes the F1 nozzle (S5,
+      −5.8 mm). On the built pod with G1 ESC rows the tilting CG is 115.6 mm, which is about 109.8 mm
+      with F1, in agreement with H1. So S4.5 builds Brief I X3 (done, eefc73a) and fixes the mass/CG
+      ESC rows. The pivot is converged with `tools/nacelle_mass_cg_64.py` after S5, and every pod part
+      is re-baked once.
 
 **S5 — Nozzle servo drive implementation.** Needs OD-8.
 
-- **Status 2026-12-05 (sprint close): S5 open.** F1 builds behind `P64_NOZ_LAYOUT` (F0
-  unchanged). F1-B was re-solved with the CM07 lugs and floor pedestals. Briefs J and K are written;
-  the standoff audit retired the 10 mm reserve. Blockers: servo cover retention (forward tongue,
-  owner; the screw bosses must be floor-anchored, because no rim site is solid), Brief J's
-  re-issue and decision, shroud, cam, flaps, flip, then pivot and re-bake. Handoff:
-  `docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md`. The audit's thermal estimate requires
-  a CM07 heat path: a 0.020 in (0.5 mm) pad to the duct-cooled floor (NAC-64-SERVO-THERMAL, ESTIMATE).
-  The S5 scope and exit below predate F1-B; their rewrite awaits the owner (handoff, plan review).
-- [x] **Status 2026-12-12: S5 COMPLETE. Every exit criterion of the 2026-12-11 rewrite is verified.**
-  Evidence (renders of the live SCAD, `Theme-N-S2-S6` @ `ed43fbe`):
-  1. F1 is the default (`P64_NOZ_LAYOUT`, `e12ce2c`).
-  2. `nozzle64_f1_drive.py` PASS at `CLR` 0.6 mm.
-     - Analytic ESC web 0.109 in (2.76 mm).
-     - Monotonic; dead-centre margins ≥ 21.5°; 0 case and boss violations.
-  3. `brief_j_measure.py` `web_pass` on both sides: starboard 0.120 in (3.06 mm), port 0.119 in
-     (3.01 mm), against 0.10 in (2.6 mm).
-  4. `nacelle64_assembly_check.py --stage sweep` with the iris (flaps closed and open) and the
-     servo drive as moving parts, −5…135° in 5° steps.
-     - 0 in³ (0 mm³) against the wing, spar, pinion and fairing, starboard and port. Port was
-       X-mirrored into the tool frame.
-     - The only contact is trunnion and pinion, 0.0001 to 0.0016 in³ (2 to 26 mm³): the gear mesh
-       as modelled, carried in ASM-04.
-  5. No COVERAGE GAP. Every 64 mm placement STL that `serenity_assembly.py` loads is published,
-     including `nacelle_internals_ref_64mm_{port,stbd}`.
-     - Checked statically: FreeCAD is not in the CI container.
-  6. Pivot: `nacelle_mass_cg_64.py` residual +0.00 mm (≤ 1.0 mm), PIVOT_Z 4.19 in (106.3 mm),
-     CONVERGED.
-     - Baked pods are closed: 0 open edges, manifold3d NoError, both sides.
-  7. Thermal carried as an ESTIMATE: a 0.020 in (0.5 mm) pad (NAC-64-SERVO-THERMAL).
-  - **Also in S5 (owner 2026-12-12):** the PA12-CF qualification coupon STLs
-    (`airframe/stls/coupons/`, `b13e656`) and the four bureau request emails
-    (`docs/coupon-requests/`, DRAFTS for the owner to send).
-- **Status 2026-12-07 (sprint close): S5 build work done; the exit stays open until the owner
-  rewrites the scope.**
-  - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm) (S5 record; now 4.22 in (107.25 mm), 2026-12-13); every
-    64 mm part was re-baked; the assembly check passes on both sides.
-  - **Internals references** close the 64 mm COVERAGE GAP (`a69af05`).
-  - **ASM-04:** the nozzle and drive tilt sweep runs (`4be5a93`).
-  - **Briefs:** J (J1a) and L (cover option A; aft lug #1-72 SHCS) were decided by the owner.
-  - **Bellcrank** pivot moved +0.020 in (+0.5 mm) outboard, with a 0.079 in (2.0 mm) pocket floor
-    (`8d9a84a`).
-  - **ESC bays:** 0.105 in (2.67 mm) part cap in all four bays, per Open-Secure-ESC #23 (`d78f608`).
-  - **Carried to S6 (WA-R3/R17):** the Brief M spar clamp M1 is in progress (`de4afbb`, WIP). Its
-    ears must be re-sited inside the OML.
-  - **Carried, owner direction 2026-12-07:** convert all fasteners from metric to SAE.
-  - **Still owner-gated:** the S5 scope and exit rewrite (plan-review items F1 to F3 in the
-    2026-12-05 handoff). Handoff: `docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md`.
+- **Current status (2026-12-12): CLOSED.** All seven exit criteria verified (first History
+  entry). Last S5 handoff: `docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md`; S5 work after
+  it is recorded in the S6 handoffs. Blocks: none.
+- **History** (newest first):
+    - [x] **Status 2026-12-12: S5 COMPLETE. Every exit criterion of the 2026-12-11 rewrite is verified.**
+      Evidence (renders of the live SCAD, `Theme-N-S2-S6` @ `ed43fbe`):
+      1. F1 is the default (`P64_NOZ_LAYOUT`, `e12ce2c`).
+      2. `nozzle64_f1_drive.py` PASS at `CLR` 0.6 mm.
+         - Analytic ESC web 0.109 in (2.76 mm).
+         - Monotonic; dead-centre margins ≥ 21.5°; 0 case and boss violations.
+      3. `brief_j_measure.py` `web_pass` on both sides: starboard 0.120 in (3.06 mm), port 0.119 in
+         (3.01 mm), against 0.10 in (2.6 mm).
+      4. `nacelle64_assembly_check.py --stage sweep` with the iris (flaps closed and open) and the
+         servo drive as moving parts, −5…135° in 5° steps.
+         - 0 in³ (0 mm³) against the wing, spar, pinion and fairing, starboard and port. Port was
+           X-mirrored into the tool frame.
+         - The only contact is trunnion and pinion, 0.0001 to 0.0016 in³ (2 to 26 mm³): the gear mesh
+           as modelled, carried in ASM-04.
+      5. No COVERAGE GAP. Every 64 mm placement STL that `serenity_assembly.py` loads is published,
+         including `nacelle_internals_ref_64mm_{port,stbd}`.
+         - Checked statically: FreeCAD is not in the CI container.
+      6. Pivot: `nacelle_mass_cg_64.py` residual +0.00 mm (≤ 1.0 mm), PIVOT_Z 4.19 in (106.3 mm),
+         CONVERGED.
+         - Baked pods are closed: 0 open edges, manifold3d NoError, both sides.
+      7. Thermal carried as an ESTIMATE: a 0.020 in (0.5 mm) pad (NAC-64-SERVO-THERMAL).
+      - **Also in S5 (owner 2026-12-12):** the PA12-CF qualification coupon STLs
+        (`airframe/stls/coupons/`, `b13e656`) and the four bureau request emails
+        (`docs/coupon-requests/`, DRAFTS for the owner to send).
+    - **Status 2026-12-07 (sprint close): S5 build work done; the exit stays open until the owner
+      rewrites the scope.**
+      - **F1 is the default layout** (`e12ce2c`). The pivot converged at 4.19 in (106.3 mm) (S5 record; now 4.22 in (107.25 mm), 2026-12-13); every
+        64 mm part was re-baked; the assembly check passes on both sides.
+      - **Internals references** close the 64 mm COVERAGE GAP (`a69af05`).
+      - **ASM-04:** the nozzle and drive tilt sweep runs (`4be5a93`).
+      - **Briefs:** J (J1a) and L (cover option A; aft lug #1-72 SHCS) were decided by the owner.
+      - **Bellcrank** pivot moved +0.020 in (+0.5 mm) outboard, with a 0.079 in (2.0 mm) pocket floor
+        (`8d9a84a`).
+      - **ESC bays:** 0.105 in (2.67 mm) part cap in all four bays, per Open-Secure-ESC #23 (`d78f608`).
+      - **Carried to S6 (WA-R3/R17):** the Brief M spar clamp M1 is in progress (`de4afbb`, WIP). Its
+        ears must be re-sited inside the OML.
+      - **Carried, owner direction 2026-12-07:** convert all fasteners from metric to SAE.
+      - **Still owner-gated:** the S5 scope and exit rewrite (plan-review items F1 to F3 in the
+        2026-12-05 handoff). Handoff: `docs/handoffs/2026-12-07-S5-f1-flip-esc-cap-brief-m.md`.
+    - **Status 2026-12-05 (sprint close): S5 open.** F1 builds behind `P64_NOZ_LAYOUT` (F0
+      unchanged). F1-B was re-solved with the CM07 lugs and floor pedestals. Briefs J and K are written;
+      the standoff audit retired the 10 mm reserve. Blockers: servo cover retention (forward tongue,
+      owner; the screw bosses must be floor-anchored, because no rim site is solid), Brief J's
+      re-issue and decision, shroud, cam, flaps, flip, then pivot and re-bake. Handoff:
+      `docs/handoffs/2026-12-05-S5-f1b-lugs-standoffs-briefs-j-k.md`. The audit's thermal estimate requires
+      a CM07 heat path: a 0.020 in (0.5 mm) pad to the duct-cooled floor (NAC-64-SERVO-THERMAL, ESTIMATE).
+      The S5 scope and exit below predate F1-B; their rewrite awaits the owner (handoff, plan review).
 - **Indexed 2026-11-16 (owner):** `docs/plans/2026-11-16-001-feat-nozzle-servo-selection-osc-integration-plan.md`
   runs as S5's sub-sprints **S5.0–S5.6** (its U1–U7, Sprints 0–6) and goes first. Its D-SV-1 (servo) and
   D-SV-2 (nozzle rail voltage) gate the geometry units below; its KTD4 (osc-native command path in place
@@ -322,22 +358,35 @@ inserts, open mouth.)
 - Est. 1 / 2 / 3.
 
 **S6 — Wings and spar.** Needs OD-9 (closed 2026-11-21: SPAR-25-5 superseded).
-- **Status 2026-11-28 (triage).**
-  - **Done.**
-    - Both wings re-render watertight. Each is 5.55 in³ (91.0 cm³), the same as the published
-      meshes, so no re-bake is needed.
-    - SPAR-20-TSCALE closed: airfoil integrity PASS at root t/c 17.7 % and tip t/c 26.7 %.
-    - The ledger is recomputed: hover_twin_2200 AUW 15.28 lbm (6,933 g), T/W 1.37.
-  - **Unblocked, not yet done.** WA-R3/R17, the split-collar part (mesh plus BOM row). This is the
-    exit item left that needs no outside input.
-  - **Blocked on outside data.**
-    - SPAR-20-ALLOW needs a CF tube coupon or mill allowable.
-    - SPAR-20-AERO needs wing CFD or bench lift data before any S1223 performance claim.
-    - The SPAR-02 bolt pattern needs the physical part.
-  - **Needs an owner call.** SPAR-25-6's actuator re-select (a gearmotor or stepper on the AK7455)
-    conflicts with SPAR-02's "DS3225 stands". (Closed 2026-12-14 against D5, Brief O O-1.)
-  - **Stale.** SPAR-20-8 (re-datum the nozzle drive on the trunnion, delete the spar crank) predates
-    the servo nozzle drive (F1-B), and F1-B supersedes it.
+- **Current status (2026-12-15): OPEN.** The exit is blocked by SPAR-20-ALLOW (procurement: the
+  named tube plus the ASTM D7264 path, Brief O) and SPAR-20-AERO (owner: whether the 2-D RANS lean
+  sweep, UNVERIFIED, meets Brief O-3). The RANS sprint is labelled "S7" in its handoff; it is not
+  plan S7 (winch). Current handoff: `docs/handoffs/2026-12-15-S7-wing-section-rans.md`; previous:
+  `docs/handoffs/2026-12-14-S6-sweep-close.md`.
+- **History** (newest first):
+    - **Open, 2026-12-14 sprint close (`docs/handoffs/2026-12-14-S6-sweep-close.md`).** Briefs O/P built; sweep
+      groups B and A worked. Exit still blocked by SPAR-20-ALLOW (procurement) and SPAR-20-AERO (owner: O-3 by
+      XFOIL or RANS). All open findings turned over to the child session.
+    - **Open, 2026-12-13 sprint close (`docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md`).** Wings watertight and ledger
+      recorded (T/W 1.419); the exit text was reworded the same day (above). SPAR-25-6 and SPAR-02 closed against D5
+      2026-12-14 (owner, Brief O). Still blocking: SPAR-20-ALLOW, SPAR-20-AERO
+      (outside data); Brief N1 bench wear test and the Brief P bench check (ring coupons at 0.25 / 0.5 / 1.0 in·lbf, 48 h at 140 °F (60 °C)); P1-P3 decided and built 2026-12-14 (0.25 in·lbf + threadlocker, slotted bronze dowel holes, slip-fit ring dowel bores).
+    - **Status 2026-11-28 (triage).**
+      - **Done.**
+        - Both wings re-render watertight. Each is 5.55 in³ (91.0 cm³), the same as the published
+          meshes, so no re-bake is needed.
+        - SPAR-20-TSCALE closed: airfoil integrity PASS at root t/c 17.7 % and tip t/c 26.7 %.
+        - The ledger is recomputed: hover_twin_2200 AUW 15.28 lbm (6,933 g), T/W 1.37.
+      - **Unblocked, not yet done.** WA-R3/R17, the split-collar part (mesh plus BOM row). This is the
+        exit item left that needs no outside input.
+      - **Blocked on outside data.**
+        - SPAR-20-ALLOW needs a CF tube coupon or mill allowable.
+        - SPAR-20-AERO needs wing CFD or bench lift data before any S1223 performance claim.
+        - The SPAR-02 bolt pattern needs the physical part.
+      - **Needs an owner call.** SPAR-25-6's actuator re-select (a gearmotor or stepper on the AK7455)
+        conflicts with SPAR-02's "DS3225 stands". (Closed 2026-12-14 against D5, Brief O O-1.)
+      - **Stale.** SPAR-20-8 (re-datum the nozzle drive on the trunnion, delete the spar crank) predates
+        the servo nozzle drive (F1-B), and F1-B supersedes it.
 - **Theme N closeout checks 2026-12-12.**
   - S2 wires (`nacelle64_assembly_check.py --stage wires`): both pods PASS; 10 AWG bend R ≥ 0.650 in (16.5 mm), wire to duct wall ≥ 0.088 in (2.24 mm), sweep interference 0 in³. Tool fix: degenerate faces dropped before the non-manifold split.
   - S3 datum drift PASS; S4 `check_nacelle_deps --strict-parts` PASS.
@@ -372,13 +421,6 @@ inserts, open mouth.)
   to a later theme; ledger T/W recomputed and recorded. −10.
   - **Was:** "wings watertight; split collar has a mesh + BOM row; ledger T/W recomputed and recorded."
     The separate split collar was replaced by M1 (`PRINT-SPAR-COLLAR` quantity 0).
-  - **Open, 2026-12-13 sprint close (`docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md`).** Wings watertight and ledger
-    recorded (T/W 1.419); the exit text was reworded the same day (above). SPAR-25-6 and SPAR-02 closed against D5
-    2026-12-14 (owner, Brief O). Still blocking: SPAR-20-ALLOW, SPAR-20-AERO
-    (outside data); Brief N1 bench wear test and the Brief P bench check (ring coupons at 0.25 / 0.5 / 1.0 in·lbf, 48 h at 140 °F (60 °C)); P1-P3 decided and built 2026-12-14 (0.25 in·lbf + threadlocker, slotted bronze dowel holes, slip-fit ring dowel bores).
-  - **Open, 2026-12-14 sprint close (`docs/handoffs/2026-12-14-S6-sweep-close.md`).** Briefs O/P built; sweep
-    groups B and A worked. Exit still blocked by SPAR-20-ALLOW (procurement) and SPAR-20-AERO (owner: O-3 by
-    XFOIL or RANS). All open findings turned over to the child session.
   - **2026-12-14:** the owner set a 0.9 tandem factor (NAC-64-TANDEM-FACTOR): ledger hover_twin_2200 AUW 14.84 lbm (6,732 g), T/W 1.27; heaviest_4000_payload 1.23 (floor 1.2). The T/W 1.419 above is superseded. SPAR-20-AERO: XFOIL section polars done (`docs/WING_SECTION_XFOIL_2026-12-14.md`); whether they meet Brief O-3 or a RANS run is owed is an owner question.
 - Est. 1 / 2 / 3.
 
@@ -633,10 +675,11 @@ plus the deferred Phase 11 items that TEDF-01 does not bring into the first buil
 ## 8. Risks
 
 | Risk | Impact | Mitigation |
-|---|---|---|
+| --- | --- | --- |
 | Owner decisions arrive late | Sprints idle | The queue (§5) shows the need-by sprint; theme order lets the agent take any ready sprint |
 | A design fix re-opens closed work (as the 64 mm hollowing did to WA-R10 and the bay) | Hidden regressions | Every sprint re-runs the assembly and layout tools that touch its parts, on both sides; findings go into the owning WBS the same day |
 | Token cap hit mid-render | Lost sprint | Heavy renders in the background at sprint start; scope at 70 % |
+| Weekly allowance runs out mid-sprint (usually Monday) | Sprint left without a handoff | Lean-tier close-out before the allowance runs low; handoff first-read list; resume the next Saturday |
 | Unverified citations (NASA-STD-8739.4A, MMPDS, ISO clauses) | Wrong limits survive review | S26 verifies or marks "requires verification"; no section numbers guessed |
 | P items depend on vendors | Calendar slip | P1 starts as soon as S27 lands; it does not wait for B-theme sprints |
 | `ce-*` skills missing | Ritual drift | Equivalents in §4 until installed; same artefacts |
