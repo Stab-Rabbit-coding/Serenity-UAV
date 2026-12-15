@@ -750,7 +750,7 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
 | AK7455 tilt-encoder PCB | 2 | `SKIPPER-TILT-ENC-PCB` |
 | M2 × 6 mm **brass** pan-head screw, encoder PCB | 4 | `HALL-SCR-M2-BRASS` |
 | Brass hard-stop sleeve, 3/16 in OD × 0.21 in, on the tilt shaft | 2 | `SLEEVE-TILT-STOP` |
-| Brass keeper wire, 1/16 in × 4.0 in, pre-bent to r 1.14 in | 2 | `KEEPER-WIRE-NAC64` |
+| Nylon keeper line, 0.065 in × 4.0 in (string-trimmer line size) | 2 | `KEEPER-WIRE-NAC64` |
 | Medium-strength threadlocker; ball-end hex driver for #4-40 | — | — |
 
 ### Installation
@@ -785,13 +785,13 @@ The printed tilt-drive parts were fitted in Phase 1 step 6.
    through the fairing's bore, meshing the pinion with the trunnion's 50T ring gear. The trunnion's
    pilot spigot lands 0.012 in (0.3 mm) off the wing-tip pad, which sets the 0.06 in (1.5 mm)
    encoder air gap. The bearings slide on the stub; nothing is bonded to the spar.
-7. **Fit the keeper wire (R-E; WBS NAC-64-TRUN-AXIAL).** Line the groove in the pod collar's
-   keeper band up between the fairing's two ribs. Push the pre-bent 1/16 in brass wire
-   (`KEEPER-WIRE-NAC64`, 4.0 in, bent to a 1.14 in (28.9 mm) radius) in tangentially from the top
-   front of the collar, round the aft half, until it comes out at the bottom front. Bend both ends
-   outward over the fairing's front edges. The nacelle shall now have no end play on the spar and
-   shall still tilt freely. **To remove the nacelle:** straighten one end, pull the wire out, slide
-   the nacelle off the spar.
+7. **Fit the keeper line (R-E; WBS NAC-64-TRUN-AXIAL).** Line the groove in the pod collar's
+   keeper band up between the fairing's two ribs. Push the 0.065 in nylon line
+   (`KEEPER-WIRE-NAC64`, 4.0 in) in tangentially from the top front of the collar, round the aft
+   half, until it comes out at the bottom front. Melt each end into a small bulb (a soldering iron
+   tip) outside the fairing's front edges so it cannot walk out. The nacelle shall now have no end
+   play on the spar and shall still tilt freely. **To remove the nacelle:** cut one bulb off, pull
+   the line out, slide the nacelle off the spar.
 8. **Mount the gearmotor.** Fit the worm (`tilt_actuator_worm.stl`) on the gearmotor's D-shaft with
    its #4-40 set screw on the flat. Mount the gearmotor on the bracket with 2 × M2.5 × 6 mm screws
    through the face plate, meshing the worm with the wheel. Wire the motor and the brake solenoid
@@ -823,7 +823,7 @@ Before Phase 4:
 - [ ] Encoder boards fitted with brass screws; leads routed
 - [ ] Pinion pinned to the shaft; wheel set screw tight on the shaft
 - [ ] Both nacelles rotate freely on their trunnions with no grinding or wobble
-- [ ] Keeper wire fitted through the collar groove and fairing ribs, both ends bent; no end play
+- [ ] Keeper line fitted through the collar groove and fairing ribs, both ends bulbed; no end play
 - [ ] Pin brake holds each nacelle against hand load with the motor unpowered
 - [ ] Hard stops: the brass sleeve touches both flange slot ends (−6° and +141°) by hand
 - [ ] Encoder reads 0° at cruise and tracks through the commanded −5° to 140° range
