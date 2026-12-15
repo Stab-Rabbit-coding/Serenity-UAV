@@ -26,6 +26,9 @@ Run with (MESH_DIR from tools/export_assembly_meshes.py):
 
 Rev T+ refresh by Claude (Claude Opus 5.5, Anthropic) under the direction of
 Stab-Rabbit-coding, 2026-10-31, per AGENTS.md AI attribution.
+Rev U refresh 2026-12-15 (re-measured centre, wider side-view standoff, 16
+EEVEE samples; run under Blender 4.2.5 LTS) by Claude (Claude Opus 5.5,
+Anthropic) under the direction of Stab-Rabbit-coding.
 Author: Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier: CERN-OHL-W-2.0)
 """
@@ -53,17 +56,19 @@ print(f"[render] repo  = {REPO}")
 print(f"[render] out   = {OUT}")
 
 # ---------------------------------------------------------------------------
-# Assembly centre, aircraft datum R2 -- measured 2026-10-31 from the exported
-# Rev T+ assembly (tools/export_assembly_meshes.py, 45 placed meshes):
-#   X: -276 (stbd nacelle) to +276 (port nacelle)   -> Cx 0
+# Assembly centre, aircraft datum R2 -- re-measured 2026-12-15 from the exported
+# Rev U assembly at 4981bbd (tools/export_assembly_meshes.py, 64 placed meshes,
+# FreeCAD 1.0.2 headless; bounds by trimesh over every rendered mesh):
+#   X: -304 (stbd nacelle) to +304 (port nacelle)   -> Cx 0
 #   Y:    0 (nose tip)     to +690 (stern tip)      -> Cy 345
-#   Z:    0 (3.0 in gear ground plane) to +282 (head crown) -> Cz 141
+#   Z:    0 (3.0 in gear ground plane) to +268 (head crown) -> Cz 134
+# (2026-10-31 Rev T+ values were X +/-276, Z 0..282, Cz 141.)
 # All values in mm (= Blender scene units here).
 # ---------------------------------------------------------------------------
-CX, CY, CZ = 0.0, 345.0, 141.0
-SHIP_HALF_W = 276.0  # half-width  (mm) -- nacelle outer face to outer face
+CX, CY, CZ = 0.0, 345.0, 134.0
+SHIP_HALF_W = 304.0  # half-width  (mm) -- nacelle outer face to outer face
 SHIP_HALF_L = 345.0  # half-length (mm) -- nose to stern from Cy
-SHIP_HALF_H = 141.0  # half-height (mm) -- ground plane to crown from Cz
+SHIP_HALF_H = 134.0  # half-height (mm) -- ground plane to crown from Cz
 TARGET = (CX, CY, CZ)  # look-at point for all cameras
 
 # ---------------------------------------------------------------------------
@@ -131,6 +136,10 @@ def setup_renderer(res: tuple = (1280, 720)) -> None:
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.image_settings.compression = 15
+    # 16 anti-aliasing samples (Blender default 64): on a software-GL headless
+    # host (Xvfb + llvmpipe, 2026-12-15) 64 samples took about 3 min per view;
+    # 16 keeps the 17-view set to a practical run time for 720p stills.
+    scene.eevee.taa_render_samples = 16
     print(f"[render] EEVEE-NEXT renderer, {res[0]}×{res[1]}")
 
 
@@ -351,7 +360,10 @@ def render_camera(cam_obj: bpy.types.Object, filename: str) -> None:
 # ---------------------------------------------------------------------------
 
 # Overview stand-off distance
-OVR = 1600  # mm from scene centre for principal views
+OVR = 1750  # mm from scene centre for principal views
+# 1750 (was 1600, 2026-12-15): at 85 mm lens and a 36 mm sensor, 1600 mm frames
+# 678 mm across and clipped the 690 mm nose-to-stern span in the side views;
+# 1750 mm frames 741 mm.
 ISO = 1500  # mm from scene centre for iso views (scaled per axis)
 
 OVERVIEW_CAMERAS = [

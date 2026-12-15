@@ -683,8 +683,8 @@ nacelle_esc_cover_64mm_stbd_b_power_print.stl — STL mesh (ASCII): OpenSCAD_Mod
 ## airframe/stls/nacelles/nozzles/
 
 ```text
-nacelle_nozzle_assembly_64mm_port_preview.stl — STL mesh (ASCII): OpenSCAD_Model [cad-mesh, propulsion, structural]
-nacelle_nozzle_assembly_64mm_stbd_preview.stl — STL mesh (ASCII): OpenSCAD_Model [cad-mesh, propulsion, structural]
+nacelle_nozzle_assembly_64mm_port_preview.stl — STL mesh — header: SerenityUAV AIRCRAFT-FRAME R2 NozzleAssembly64_Port 2026-06-11 [cad-mesh, propulsion, structural]
+nacelle_nozzle_assembly_64mm_stbd_preview.stl — STL mesh — header: SerenityUAV AIRCRAFT-FRAME R2 NozzleAssembly64_Stbd 2026-06-11 [cad-mesh, propulsion, structural]
 nacelle_nozzle_flap_64mm_print.stl — STL mesh (ASCII): OpenSCAD_Model [cad-mesh, propulsion, structural]
 nacelle_nozzle_flap_seal_64mm_print.stl — STL mesh (ASCII): OpenSCAD_Model [cad-mesh, propulsion, structural]
 nacelle_nozzle_ring_64mm_port_print.stl — STL mesh (ASCII): OpenSCAD_Model [cad-mesh, propulsion, structural]
