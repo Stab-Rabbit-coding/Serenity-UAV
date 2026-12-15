@@ -85,9 +85,9 @@ Throughout the mission, the aircraft shall also:
 | Wing span | 19.1 in (486 mm) (`airframe/README.md`) |
 | Width over the nacelles | 23.9 in (608 mm), measured from the exported assembly 2026-12-15 |
 | Height on the 3.0 in gear | 10.6 in (268 mm), ground plane to head crown, measured from the exported assembly 2026-12-15 |
-| AUW, two cells + 8 oz payload (governing) | 15.38 lbm (6,976 g) (`docs/flight_envelope.md` Rev U.1) |
-| AUW, two cells, no payload | 14.88 lbm (6,749 g); CG 0.06 in (1.5 mm) forward of the tilt pivot (ledger `hover_twin_2200`) |
-| AUW, heaviest ledger case | 15.34 lbm (6,958 g) (ledger `heaviest_4000_payload`) |
+| AUW, two cells + 8 oz payload (governing) | 15.37 lbm (6,973 g) = ledger `hover_twin_2200` + 226.8 g payload |
+| AUW, two cells, no payload | 14.87 lbm (6,746 g); CG 0.06 in (1.5 mm) forward of the tilt pivot (ledger `hover_twin_2200`) |
+| AUW, heaviest ledger case | 15.33 lbm (6,955 g) (ledger `heaviest_4000_payload`) |
 | Payload (minimum) | 8.0 oz (226.8 g), 4 in × 3 in × 3 in, on the external sling |
 | Thrust, nacelles | 18.81 lbf (8,532 gf) = 4 × 83.60 ozf (2,370 gf) × 0.9 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The tandem factor is ASSUMED until a thrust-stand test (WBS NAC-64-TANDEM-FACTOR) |
 | T/W, nacelles only (hover) | 1.22 with payload, 1.26 without; design floor 1.2 (`docs/flight_envelope.md`) |
@@ -99,7 +99,7 @@ Throughout the mission, the aircraft shall also:
 | External C2 | Five links: Wi-Fi 5 GHz, ZigBee 2.4 GHz, mLRS, SiK 915 MHz, AX.25 49 MHz (47 CFR §15.235) |
 | EMI design objective | Correct operation in a 500 W/m² RF field |
 
-*Masses, CG, and T/W come from `tools/auw_ledger.py` (run 2026-12-15 at `4981bbd`, `--check`
+*Masses, CG, and T/W come from `tools/auw_ledger.py` (run 2026-12-15 at `edbaead`, `--check`
 PASS) and `docs/flight_envelope.md`. They remain provisional: about 0.65 lbm (296 g) of the
 ledger is gap allowance, several rows are ESTIMATE, and the **tail EDF and RCS hardware are not
 yet in the BOM or the ledger** (plan 2026-11-15-002, Theme C). The 0.9 tandem factor is an

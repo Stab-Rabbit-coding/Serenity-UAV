@@ -3151,16 +3151,16 @@
     },
     {
       "Ref": "KEEPER-WIRE-NAC64",
-      "Description": "Brass rod 1/16 in x 4.0 in, pre-bent to r 1.14 in (28.9 mm) — R-E nacelle keeper wire lock, pod collar groove to tip-fairing ribs (1 per side)",
+      "Description": "Nylon (PA6) monofilament 0.065 in (1.65 mm) x 4.0 in — R-E nacelle keeper wire lock, pod collar groove to tip-fairing ribs (1 per side); ends heat-formed into bulbs",
       "Category": "Hardware",
       "Qty": "2",
-      "Unit_Mass_g": "1.7",
-      "Total_Mass_g": "3.4",
-      "Supplier": "McMaster-Carr / K&S Precision Metals",
-      "Supplier_PN_or_Search": "brass rod 1/16 in (0.0625 in) diameter, cut 4.0 in",
+      "Unit_Mass_g": "0.25",
+      "Total_Mass_g": "0.5",
+      "Supplier": "McMaster-Carr / string-trimmer line",
+      "Supplier_PN_or_Search": "nylon monofilament 0.065 in diameter (string-trimmer line size), cut 4.0 in",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "2026-12-14 owner decision R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md §11): pushed in tangentially from the front of the collar; both ends bent over the fairing's front edges. Pull it to slide the nacelle off the spar. Mass ESTIMATE: brass 8.5 g/cc x 201 mm3. Counted at the pivot."
+      "Notes": "2026-12-14 owner decision R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md §11). MASS-01 review 2026-12-14: was brass rod 1/16 in, 1.7 g; nylon meets the load (crash ultimate 132.5 N over a 91 mm arc, about 2 MPa bearing, 0.7 mm engagement each side) at 0.25 g, saving 1.45 g per side. Mass ESTIMATE: PA6 1.14 g/cc (typical, not cited) x 218 mm3. Pull-out bench check UNVERIFIED. Counted at the pivot."
     },
     {
       "Ref": "SCREW-M3-CSK-MOTOR",

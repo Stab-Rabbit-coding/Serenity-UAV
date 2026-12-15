@@ -2338,6 +2338,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   3/16 in button-head (`SCREW-256-BH-NOZ64`) into `INSERT-256-BRASS-NOZ64`; joint
                   J-NOZ64-POD-EARS; guide 2B-2 step 6, card 13. Pods re-baked; pivot residual +0.058 mm
                   (was +0.031). OPEN: screw torque and insert pull-out (UNVERIFIED), first fit check.
+                  MASS-01 (2026-12-14): +1.43 g per side; need: nozzle retention under F1; nylon screws (−0.5 g) rejected for creep on a gas-loaded part. AUW 6,735.0 → 6,737.8 g.
             - [x] **NAC-64-TRUN-AXIAL — axial retention of the nacelle on the spar stub.** DONE 2026-12-14
                   (owner R-E; `docs/TRUNNION_POD_INTERFACE_BRIEF.md` §11). Outer races: printed
                   1-3/8-16 UN retaining ring (PRINT-NAC64-TRUN-RETAINER). Nacelle: tangential brass
@@ -2346,6 +2347,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   the stub, so the nacelle slides off once the wire is pulled. Verified on the meshes:
                   locks both ways, 0 mm3 clashes at rest and over -6..141 deg, 30 mm removal slide
                   clear. OPEN (bench): printed thread coupon, wire running wear.
+                  MASS-01 (2026-12-14): ring +1.93 g, extension about +1.6 g, collar band about +2.0 g per side; keeper wire cut to nylon (−1.45 g per side, AUW 6,748.7 → 6,745.8 g); ring/extension shortening about −1 g per side pending the thread coupon.
             - [x] **NAC-64-TRUN-INSTALL — the trunnion could not be fitted into the pod.** DONE
                   2026-12-14 (owner I-A, then I-C): pod register opened 38.1 -> Ø42.4, trunnion
                   register band Ø42.3; enters from the wing side, ring end first (opening r 21.18 vs
@@ -2355,6 +2357,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   / 329.6 deg; collar rim and flange Ø57.6; holes 0 % roofed; nav port pinned at
                   r 24.15. Tip fairing rescaled (bore r 29.8, outer half-thickness 31.8, +6 %);
                   pods, trunnions and fairings re-baked; nacelle 1007.4 g; pivot residual +0.051 mm.
+                  MASS-01 (2026-12-14): flange and register about +1.3 g, fairing +0.33 g per side; I-C is the lightest removable option (I-B bond-only is lighter but permanent); #2-56 hardware −0.81 g per side. I-A + R-E then I-C: AUW 6,732.0 → 6,748.7 g.
             - [ ] **NAC-64-FAIR-CFD — re-run the OD-17 junction CFD for the +6 % tip fairing.** The
                   I-C rim made the fairing thicker (outer half-thickness 30.0 -> 31.8 mm); the
                   junction drag figure is stale until re-run (tools/od17_junction_cfd).
@@ -2378,6 +2381,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
                   is not in REFERENCES (UNVERIFIED). Joint J-TILT-HARD-STOP; guide Phase 3 steps 4 and 10;
                   card 11. Trunnions re-rendered and re-baked. The pod's pinion relief keeps the old
                   -6..151 deg sweep (larger than needed, harmless). OPEN: impact load at full slew rate.
+                  MASS-01 (2026-12-14): +0.2 g per side (brass sleeve); omitting it puts steel on PA-CF at the 145 N stall bound. AUW 6,737.8 → 6,738.3 g.
             - [ ] **NAC-64-TILT-BUSH — seats for the 4 x BUSH-TILT-4MM (4 x 8 x 5 mm) bushings.** The wing and
                   hull carry only the 4.4 mm running bore; the tip-pad boss (r 5 mm) cannot hold an 8 mm
                   flanged bushing with a 2.0 mm wall.

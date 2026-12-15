@@ -30,7 +30,7 @@ Trunnion interface I-C + R-E (owner, 2026-12-14; docs/TRUNNION_POD_INTERFACE_BRI
     carrier), so the section scales up: bore r 29.8, outer half-thickness at the axis r 31.8 (was
     28.0 / 30.0, +6 %; the OD-17 junction CFD drag figure is stale until re-run);
   * the fairing carries the R-E KEEPER: two ribs on its aft half straddle the groove round the pod
-    collar's keeper band (pod KEEPER_RING_U / KEEPER_GROOVE_U); a 1/16 in brass wire pushed in
+    collar's keeper band (pod KEEPER_RING_U / KEEPER_GROOVE_U); a 0.065 in nylon line pushed in
     tangentially from the front through groove and ribs holds the nacelle on the spar both ways.
     The fairing stays BONDED to the wing (screws were rejected 2026-12-14: near the tip the wing is
     a shell, solid only 3.3 mm between the spar bore and its internal void).  Pull the wire and the
@@ -102,7 +102,7 @@ HOLE_D = 4.0                    # fill / vent / powder-escape hole, 0.16 in
 KEEPER_GROOVE_U = (-3.65, -1.85)             # part u, mm (u = local X - TRUNNION_X0)
 RIB_W = 2.0                                  # mm, each rib, axially (AGENTS.md section 7 wall)
 RIB_R_IN = 29.0                              # mm
-WIRE_D = 0.0625 * 25.4                       # 1/16 in brass rod
+WIRE_D = 0.065 * 25.4                        # 0.065 in nylon line (MASS-01; was 1/16 in brass)
 WIRE_R = 28.9                                # mm, centre radius of the pre-bent wire
 YZ = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]], float)
 

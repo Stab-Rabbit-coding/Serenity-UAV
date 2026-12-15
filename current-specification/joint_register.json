@@ -1112,7 +1112,7 @@
     },
     {
       "id": "J-NAC64-KEEPER-WIRE",
-      "name": "Nacelle axial keeper: tangential brass wire lock, pod collar to wing-tip fairing",
+      "name": "Nacelle axial keeper: tangential nylon wire lock, pod collar to wing-tip fairing",
       "subsystem": "nacelles",
       "bom_refs": [
         "KEEPER-WIRE-NAC64"
@@ -1120,10 +1120,10 @@
       "joint_class": "pinned",
       "fasteners": [
         {
-          "type": "brass rod 1/16 in, pre-bent to r 28.9 mm, 180 deg arc",
-          "size": "1/16 in",
+          "type": "nylon (PA6) monofilament 0.065 in, 180 deg arc",
+          "size": "0.065 in",
           "count": 1,
-          "material": "brass"
+          "material": "nylon PA6"
         }
       ],
       "members": [
@@ -1140,14 +1140,14 @@
           "orientation": "unknown"
         }
       ],
-      "retention": "wire pushed in tangentially from the front of the collar; both ends bent over the fairing's front edges",
+      "retention": "line pushed in tangentially from the front of the collar; both ends heat-formed into bulbs outside the fairing's front edges",
       "load_case": "spanwise crash ultimate 13.5 g x 1.001 kg = 132.5 N (29.8 lbf); 0.7 mm engagement each side over a 91 mm arc: about 2 MPa bearing",
       "unknown_fields": [
         "SLS PA-CF bearing allowable",
-        "wire end-bend retention under vibration",
-        "running wear of the groove against the wire"
+        "nylon line pull-out under the crash load (bench)",
+        "running wear of the groove against the line"
       ],
-      "notes": "2026-12-14 owner decision R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md §11). Verified on the baked meshes: wire clears pod, fairing and trunnion (0 mm3); the tilting group moved 0.6 mm either way hits the wire; with the wire out the nacelle slides 30 mm off the spar clear of the fairing; sweep -6..141 deg 0 mm3."
+      "notes": "2026-12-14 owner decision R-E (docs/TRUNNION_POD_INTERFACE_BRIEF.md §11). Verified on the baked meshes: wire clears pod, fairing and trunnion (0 mm3); the tilting group moved 0.6 mm either way hits the wire; with the wire out the nacelle slides 30 mm off the spar clear of the fairing; sweep -6..141 deg 0 mm3. MASS-01 review 2026-12-14: brass rod (1.7 g) replaced by nylon monofilament (0.25 g), -1.45 g per side."
     },
     {
       "id": "J-NAC64-MOTOR-PLATE",
