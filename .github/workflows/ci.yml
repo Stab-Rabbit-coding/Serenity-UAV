@@ -114,6 +114,24 @@ jobs:
   # and the PR would be unmergeable — strictly worse than a clear failure.  If an
   # auto-fix is wanted later it needs a PAT or GitHub App token in secrets, which
   # is a credential decision for a human to make.
+  pr-size:
+    name: PR size (one work item)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: Verify the PR is one work item (Theme N action A6; label size-exception to allow)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          COMMITS: ${{ github.event.pull_request.commits }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          python3 tools/check_pr_size.py --base "$BASE_SHA" --head "$HEAD_SHA" \
+            --commits "$COMMITS" --labels "$LABELS"
+
   index-check:
     name: Project/Archive Index sync
     runs-on: ubuntu-latest
@@ -142,6 +160,10 @@ jobs:
         run: python3 tools/check_agents_size.py
       - name: Verify every generated open-items list matches its WBS.md
         run: python3 tools/gen_todo_from_wbs.py --check
+      - name: Verify each plan sprint has one Current status bullet (Theme N action A1)
+        run: python3 tools/check_plan_status.py
+      - name: Verify no federation WBS.md is past its line cap (Theme N action A5)
+        run: python3 tools/check_wbs_size.py
       - name: Verify PROJECT_INDEX.md / ARCHIVE_INDEX.md / index_tags.json are in sync
         run: |
           if python3 tools/precommit_index.py --check; then

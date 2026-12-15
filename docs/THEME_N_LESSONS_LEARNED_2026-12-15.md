@@ -31,15 +31,19 @@ they are labeled ESTIMATE.
 | --- | --- | --- | --- |
 | `airframe/wings-nacelles/WBS.md` open / closed | 32 / 123 | 20 / 257 | `tools/wbs_burndown.py`; baseline JSON |
 | All subsystem WBS files, open / closed | 712 / 556 | 702 / 754 | same |
-| Theme N closure target (sum of S1 to S6 -n) | 29 closures | 134 closed (net open -12) | plan §6 exit lines (-2, -3, -4, -3, -7, -10); -n counts closures (plan §6 notation) |
+| Theme N closure target (sum of S1 to S6 -n) | 29 closures | 29 closed by identity (`closed+`); 147 new items opened, 94 of them closed; net open -12 | plan §6 exit lines (-2, -3, -4, -3, -7, -10); -n counts `closed+` (plan §6 notation); baseline regenerated at `a7bdbc9` (2026-12-15) |
 | Owner decision briefs written | 0 | 16 (A to P) | `docs/THEME_N_DECISION_BRIEFS.md`; Brief M in `docs/SPAR_COLLAR_DECISION_BRIEF.md` |
 | Sprint handoffs | 0 | 8 | `docs/handoffs/`, `docs/plans/2026-11-11-001-sprint-2-handoff.md` |
 | Heaviest configuration AUW | not in scope | 15.34 lbm (6,958 g); T/W 1.23 against a 1.2 floor | `tools/auw_ledger.py` at `4981bbd` |
 
-**Reading the burndown.** The closure target was met several times over: 134 closed against 29
-required. The open count fell by only 12, because Theme N found far more work than the plan
-expected: about 122 new items were opened inside the theme. The plan's close-out step 5 (§4)
-("new findings ... are listed in the PR, never held back") held; the scope estimate did not.
+**Reading the burndown.** By the plan's own measure (`closed+`, items open at the baseline and
+checked now, matched by ID), the nacelle WBS closed exactly the 29 items the S1 to S6 exits
+required. The checked-box count rose by 134 because Theme N opened 147 new items and closed 94 of
+them inside the theme, so the open count fell by only 12. The plan's close-out step 5 (§4) ("new
+findings ... are listed in the PR, never held back") held; the scope estimate did not. At `4981bbd`
+`wbs_burndown.py --baseline` refused the baseline file (no `items` key, after `closed+` became
+by-identity in the 2026-12-14 sweep); the baseline is now regenerated from the plan commit
+`a7bdbc9`, and its totals match the original (712 open, 556 closed).
 
 **Engineering results that stand.** S1 cleared the assembly clashes on 2026-11-07. S2 drew and
 proved the 4 x 10 AWG route, and found the OD-17 skin breach. S5 made F1 the default nozzle
@@ -231,6 +235,15 @@ installed in `~/.claude/skills`, 31 of them `ce-*`.
 | A5 | Decide whether to split `airframe/wings-nacelles/WBS.md` | Owner | Decision |
 | A6 | Review and merge PR #327 (keep PRs small) | Owner | Review |
 | A7 | Approve the date-stamp fix: `--check` ignores the date line (proposed default), or drop the stamp | Owner | Decision |
+
+**Status, 2026-12-15 (later the same day).** The owner approved A5 and asked that A1 to A7 be enforced for future themes. Each action is now carried by a rule and, where a tool can check it, a gate:
+
+- A1: plan §4 rule 6 and `docs/SPRINT_GOVERNANCE.md` §2; gate `tools/check_plan_status.py` (pre-commit and CI).
+- A2: Theme N sprint sections S2, S4, S5 and S6 rewritten as one current-status line plus a verbatim history; the "not installed" note replaced by the sprint-close tier table in plan §4.
+- A3 and A4: SecureControllers PR #26 (`ce-handoff` `supersedes:`, first-read list and usage line; `sprint-close` lean and full tiers with model routing). Plan §4 and `docs/SPRINT_GOVERNANCE.md` §§1, 3 and 4 carry the weekly window (reset Saturday, usually spent by Monday).
+- A5: `airframe/wings-nacelles/WBS.md` split into four files (785, 1,187, 1,580 and 543 lines; open and closed totals unchanged); gate `tools/check_wbs_size.py` (cap 1,600 lines).
+- A6: the PR #327 learning is carried on this branch; gate `tools/check_pr_size.py` (CI job `pr-size`, 20 commits or 40 non-generated files, `size-exception` label to override).
+- A7: done in the tool rather than in `--check`: `tools/gen_todo_from_wbs.py` keeps the old date when nothing else changed.
 
 ## 8. Open and unverified
 

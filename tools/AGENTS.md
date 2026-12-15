@@ -12,7 +12,8 @@ locations, and per-file-type pre-commit checklists. Read it before running or ch
 
 Gates run by `.githooks/pre-commit` and CI (root `AGENTS.md` §7, §10): `validate_stls.py`
 (mesh), `validate_kicad.py` (ERC/DRC), `check_datum_drift.py`, `check_bom_mesh_sync.py`,
-`check_hull_tarballs.py`, `check_agents_size.py`, `gen_todo_from_wbs.py --check`, and
+`check_hull_tarballs.py`, `check_agents_size.py`, `gen_todo_from_wbs.py --check`,
+`check_plan_status.py`, `check_wbs_size.py`, `check_pr_size.py` (CI, PRs only), and
 `precommit_index.py` (regenerates the indexes; never hand-edit them).
 
 ## Script Standards

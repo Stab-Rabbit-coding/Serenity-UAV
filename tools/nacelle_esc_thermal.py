@@ -22,7 +22,7 @@ THERMAL CONDUCTIVITY OF CF-PETG — WHAT THIS REPOSITORY ACTUALLY KNOWS
 **Nothing.**  REF-MAT-002 is a mechanical-properties paper (ASTM D790/D695/
 D648): flexural strength, modulus, hardness, Vicat, HDT.  It publishes no
 thermal conductivity, and no other source in this repository does either.  A
-figure of 0.25 W/m·K was quoted in `airframe/wings-nacelles/WBS.md` on
+figure of 0.25 W/m·K was quoted in `airframe/wings-nacelles/nacelles/WBS.md` on
 2026-09-06; it was an unsourced estimate stated as though established, and it is
 corrected by this tool rather than repeated.
 
