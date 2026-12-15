@@ -30,8 +30,8 @@ instead of replacing the old one.
 
 By the Theme N close, the S5 section of the plan held four dated status blocks out of
 chronological order (2026-12-05 "S5 open", 2026-12-12 "S5 COMPLETE", 2026-12-07 "exit stays
-open", 2026-11-16 "Indexed"). A resuming session had to read about 200 lines to learn that S5
-was closed. The same pattern hit the handoffs: the plan's status line says the 2026-11-11
+open", 2026-11-16 "Indexed"). A resuming session had to read past the stale 2026-12-05 "S5 open" bullet
+to learn that S5 was closed, in a section of about 80 lines. The same pattern hit the handoffs: the plan's status line says the 2026-11-11
 handoff "is superseded, and the S2 status lines below are the current source", so the
 handoff a session would read first was the wrong one.
 
@@ -40,8 +40,8 @@ The cost is paid in tokens on every resume. The Theme N read set is large: root 
 federation's ~500-line split guide in `AGENTS.md` §10), and `docs/THEME_N_DECISION_BRIEFS.md`
 2,183 lines.
 
-Parallel sessions made it worse. On 2026-12-14 the owner's original session and two project
-threads all pushed to the wing-section RANS work: one added `forces.py` while another wrote
+Parallel sessions made it worse. On 2026-12-14 the owner's original session and a project
+thread both pushed to the wing-section RANS work: one added `forces.py` while another wrote
 `post.py` for the same job (the owner removed `forces.py`), and two solver work-arounds were
 pushed and then reverted because they hid a mesh fault. Long-lived branches also grew PRs too
 large to review: #281 was split into #283 to #286, and #321 into #322 to #324.

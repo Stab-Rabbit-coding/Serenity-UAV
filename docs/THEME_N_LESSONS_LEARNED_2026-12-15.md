@@ -1,5 +1,7 @@
 # Theme N Lessons Learned: Nacelle Mechanical Close (in progress), S1 to S7 (2026-12-15)
 
+License: CC BY-SA 4.0 — see LICENSES/CC-BY-SA-4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
+
 **Scope.** Theme N of the Rev U completion plan
 (`docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md` §6, "Theme N"), from S0
 and S1 on 2026-11-07 (the owner approved the plan on 2026-11-08) to the S7 wing-section RANS close
@@ -11,7 +13,8 @@ session turnover, model and token use, and which agent skills helped.
 **Status.** Retrospective record, not a design document. Theme N is **not closed**: the S6 exit
 still waits on SPAR-20-ALLOW (procurement) and SPAR-20-AERO (owner decision on RANS
 verification). S7 is the RANS work that feeds SPAR-20-AERO, one of those two blockers, so the
-S7 close did not close S6. The companion learning is
+S7 close did not close S6. "S7" here is the handoff label for the RANS sprint, which no plan
+section covers; plan §6 S7 is the winch sprint. The companion learning is
 `docs/solutions/workflow-issues/a-sprint-is-not-a-session-hand-over-through-one-status-block.md`.
 
 **Sources and method.** Every figure below cites a file, a PR, or a command run at `main`
@@ -28,15 +31,15 @@ they are labeled ESTIMATE.
 | --- | --- | --- | --- |
 | `airframe/wings-nacelles/WBS.md` open / closed | 32 / 123 | 20 / 257 | `tools/wbs_burndown.py`; baseline JSON |
 | All subsystem WBS files, open / closed | 712 / 556 | 702 / 754 | same |
-| Theme N net-open target (S1 to S6 exit lines) | -29 | -12 achieved | plan §6 exit lines (-2, -3, -4, -3, -7, -10) |
-| Owner decision briefs written | 0 | 16 (A to P) | `docs/THEME_N_DECISION_BRIEFS.md` |
+| Theme N closure target (sum of S1 to S6 -n) | 29 closures | 134 closed (net open -12) | plan §6 exit lines (-2, -3, -4, -3, -7, -10); -n counts closures (plan §6 notation) |
+| Owner decision briefs written | 0 | 16 (A to P) | `docs/THEME_N_DECISION_BRIEFS.md`; Brief M in `docs/SPAR_COLLAR_DECISION_BRIEF.md` |
 | Sprint handoffs | 0 | 8 | `docs/handoffs/`, `docs/plans/2026-11-11-001-sprint-2-handoff.md` |
 | Heaviest configuration AUW | not in scope | 15.34 lbm (6,958 g); T/W 1.23 against a 1.2 floor | `tools/auw_ledger.py` at `4981bbd` |
 
-**Reading the burndown.** The nacelle WBS closed 134 items but its open count fell by only
-12. Theme N found far more work than the plan expected: about 122 new items were opened and
-mostly closed inside the theme (closed +134, open -12). The plan's rule 3 ("new findings ... are
-listed in the PR, never held back") held; the estimate did not.
+**Reading the burndown.** The closure target was met several times over: 134 closed against 29
+required. The open count fell by only 12, because Theme N found far more work than the plan
+expected: about 122 new items were opened inside the theme. The plan's close-out step 5 (§4)
+("new findings ... are listed in the PR, never held back") held; the scope estimate did not.
 
 **Engineering results that stand.** S1 cleared the assembly clashes on 2026-11-07. S2 drew and
 proved the 4 x 10 AWG route, and found the OD-17 skin breach. S5 made F1 the default nozzle
@@ -48,7 +51,8 @@ Briefs N, O and P, and the 0.9 tandem thrust factor. S7 got the 2-D RANS tools t
 1. **Decision briefs turned findings into owner decisions quickly.** Sixteen briefs (A to P) carried
    options, pictures, numbers and a recommendation. Most were decided within a day (Brief N was
    written and decided on 2026-12-13; Briefs O and P on 2026-12-14). The `decision-brief`
-   skill gained an adversarial-review stage after Brief I (SecureControllers commit `87f5e34`).
+   skill gained an adversarial-review stage on 2026-11-23 (SecureControllers commit `87f5e34`);
+   Brief I was the first brief it held, and `aeb27fc` closed the process gaps Brief I exposed.
 2. **Measured exit gates.** Every sprint exit was a command with a pass value
    (`nacelle64_assembly_check.py`, `nacelle_mass_cg_64.py`, `check_datum_drift.py`). S5's
    close lists seven exits, each with its evidence.
@@ -82,8 +86,8 @@ Briefs N, O and P, and the 0.9 tandem thrust factor. S7 got the 2-D RANS tools t
 5. **Plan status text accreted.** Each session appended a dated `Status` bullet. The S5 section
    now has four, out of order. The 2026-11-07 note that the `ce-*` skills are "not installed in
    this environment" is still in §4, although the S5 to S7 closes used them.
-6. **Mass grew while T/W fell.** Heaviest-configuration AUW is 15.34 lbm, 2.34 lbm over the
-   13.0 lbm WEIGHT-13LB target (root `WBS.md`). MASS-01 ("nothing is exempt") was set only on
+6. **Mass grew while T/W fell.** Heaviest-configuration AUW is 15.34 lbm (6,958 g), 2.34 lbm (1.06 kg) over
+   the 13.0 lbm (5.90 kg) WEIGHT-13LB target (root `WBS.md`). MASS-01 ("nothing is exempt") was set only on
    2026-12-14, at the end of the theme, and its review is retroactive (PR #328).
 7. **Mechanical CI churn.** 32 of 291 commits in the window (11 %) were lint, regeneration or
    date-stamp fixes. One recurring cause: the generated `TODO.md` date stamp fails CI after UTC
@@ -100,7 +104,7 @@ Briefs N, O and P, and the 0.9 tandem thrust factor. S7 got the 2-D RANS tools t
 | T3 | Superseded handoffs are marked only in the plan | Plan status: "the 2026-11-11 handoff ... is superseded" | The first file a resuming session opens can be stale |
 | T4 | Context read at resume is large | Root `AGENTS.md` 19 KB; plan 55 KB; nacelle WBS 324 KB (4,038 lines); briefs 2,183 lines | ESTIMATE: well over 100k tokens if read whole |
 | T5 | The nacelle WBS passed the split guide | `AGENTS.md` §10: split "past ~500 lines"; the file has 4,038 | Every Theme N item search pays for the whole theme |
-| T6 | Handoff to a "child session" by session ID | S6 handoff `resume_focus` names `session_0174NeiBAqautAL7jABX1rAy` | Opaque to any later reader; the session cannot be opened from the repo |
+| T6 | Handoff to a "child session" by session ID | S6 handoff `summary` names `session_0174NeiBAqautAL7jABX1rAy` | Opaque to any later reader; the session cannot be opened from the repo |
 | T7 | Two writers on one branch | `claude/wing-section-rans`, 2026-12-14 to 2026-12-15 | Duplicate tool, two reverts |
 | T8 | Uploaded project-file copies lag `main` | Project memory: uploads stop at S53; `main` has S54 and OD-24/25 | A session reading uploads works from old state |
 | T9 | Background runs stall in an idle container | `docs/solutions/workflow-issues/cloud-container-pauses-background-runs-when-idle.md` | Long renders and solver runs lost time |
@@ -165,10 +169,10 @@ lower bound on the session count.
 | # | Finding | Evidence |
 | --- | --- | --- |
 | M1 | Opus did nearly all Theme N work, including mechanical steps | 85 of 98 commits; 32 lint, regeneration and date-stamp commits repo-wide |
-| M2 | Activity was bursty, not steady | 34 Theme N commits on 2026-12-14 alone; 1 on 2026-12-12 |
+| M2 | Activity was bursty, not steady | 42 Theme N commits on 2026-12-14 alone; 1 on 2026-12-12 |
 | M3 | Sonnet and Haiku appear where work was delegated | The 2026-12-05 I318 docs reconciliation: "Execution and review by Claude Sonnet 5.5 with Claude Haiku and Sonnet review subagents" |
 | M4 | The close-out ritual is expensive to load | ESTIMATE, from `SKILL.md` sizes alone: `sprint-close` 8.7 KB, `ce-doc-review` 27 KB, `ce-compound-refresh` 25 KB, `ce-code-review` 56 KB, `ce-compound` 74 KB, `ce-handoff` 14 KB, `ce-commit-push-pr` 24 KB: about 230 KB, roughly 55k to 60k tokens at about 4 bytes per token, before reference files and reviewer subagents |
-| M5 | Reviews were cut down to save tokens, and said so | "reduced roster with no cross-model pass" (S6 handoff); "no cross-model peer" (2026-11-23, 2026-12-05); S7 ran the close-out steps inline at the owner's request |
+| M5 | Reviews were cut down to save tokens, and said so | "reduced roster with no cross-model pass" (S6 handoff); "cross-model peer not run" (2026-11-23); "no cross-model peer" (2026-12-05); S7 ran the close-out steps inline at the owner's request |
 | M6 | `sprint-close` leaves "narrowest scope" undefined for inline and reduced-roster runs | The skill says "Never skip a step to save tokens. Use its narrowest scope"; S7 ran every step inline at the owner's request, and the S5 and S6 closes cut the reviewer roster, each by its own judgment |
 
 ### 5.3 Recommendations
@@ -205,7 +209,7 @@ not show the skill being used, not that it is poor.
 | `ce-doc-review` | **Helped**, at reduced depth | 12 fixes at the S6 close; often a reduced reviewer set |
 | `ce-code-review` | **Helped**, at reduced depth | Found the double derate (S6); cross-model pass usually skipped |
 | `ce-plan` | **Helped for sub-plans**; costly | The S5 sub-plan (`2026-11-16-001`, `ce-unified-plan/v1`) ran as S5.0 to S5.6; its `SKILL.md` alone is 109 KB |
-| `ce-brainstorm` | **Helped when used**; little used in Theme N | Wing-incidence brainstorm avoided a plan (S7); four plans repo-wide cite it as their product source |
+| `ce-brainstorm` | **Helped when used**; little used in Theme N | Wing-incidence brainstorm avoided a plan (S7); nine plans repo-wide give it as their `product_contract_source` |
 | `ce-setup` | **Low evidence** | Mentioned only in the plan's 2026-11-07 "not installed" note |
 | `compounded` | **Low evidence** | One mention in the plan (§4, step 3) |
 | `openfoam-cfd` | **Did not prevent the S7 faults** | The v1912 function-object abort and the gmsh boundary-layer default were found by diagnosis, then written as solution docs |
