@@ -45,6 +45,15 @@ python3 "$TOPDIR/tools/gen_todo_from_wbs.py" --check >/dev/null || {
     exit 1
 }
 
+# One Current status bullet per plan sprint (docs/SPRINT_GOVERNANCE.md; Theme N action A1)
+python3 "$TOPDIR/tools/check_plan_status.py" >/dev/null || {
+    python3 "$TOPDIR/tools/check_plan_status.py"
+    exit 1
+}
+
+# Federation WBS.md line cap: split before growing (docs/WBS_FEDERATION.md; Theme N action A5)
+python3 "$TOPDIR/tools/check_wbs_size.py" || exit 1
+
 # Update indexes
 python3 "$TOPDIR/tools/precommit_index.py" || exit 1
 

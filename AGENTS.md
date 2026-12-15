@@ -248,12 +248,15 @@ work (record: `docs/attribution_and_licensing.md` §6).
 - **AGENTS.md caps:** root ≤300 lines / 20 KB, subsystem ≤100 lines / 7 KB
   (`tools/check_agents_size.py`, hook and CI). State each rule once, in its owning file; link it.
 - **Interpreter:** `/usr/bin/python3` for tools importing `trimesh` (the `.venv` hides it).
+- **Sprints, handoffs, PRs:** `docs/SPRINT_GOVERNANCE.md` (one Current status per plan sprint, handoff
+  `supersedes:` + first-read list, one PR per work item, Saturday-to-Monday token window); gated by
+  `check_plan_status.py` and `check_pr_size.py`.
 
 ### WBS.md / TODO.md federation
 
 Each subsystem keeps a **`WBS.md`** (the full record: every task, done or open) and a generated
 **`TODO.md`** (open top-level items, one ≤70-char line each). Root `WBS.md` is a compact index;
-split files (new file past ~500 lines) are governed by their parent folder's `AGENTS.md`.
+split files (plan one past ~500 lines; hard cap `tools/check_wbs_size.py`) follow the parent's `AGENTS.md`.
 
 - Record work in the owning `WBS.md` first, then run `python3 tools/gen_todo_from_wbs.py`
   (`--check` in the hook and CI); a `TODO.md` line with no `WBS.md` home is a defect.

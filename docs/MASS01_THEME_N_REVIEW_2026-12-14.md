@@ -27,15 +27,15 @@ stated as verified findings (below and in §2).
 
 | Review item | Status | Evidence |
 | --- | --- | --- |
-| Keeper wire brass → nylon (§1) | **Resolved in design**; bench pull-out still open | Ledger KEEPER-WIRE-NAC64 0.2 g per side at 4cfc2a5; `airframe/wings-nacelles/WBS.md` NAC-64-TRUN-AXIAL sub-note "MASS-01 (2026-12-14)" |
-| Need for the retaining ring (NAC-64-TRUN-AXIAL) | **Resolved** (the need is met by R-E) | `airframe/wings-nacelles/WBS.md` NAC-64-TRUN-AXIAL, `[x]` DONE 2026-12-14 |
+| Keeper wire brass → nylon (§1) | **Resolved in design**; bench pull-out still open | Ledger KEEPER-WIRE-NAC64 0.2 g per side at 4cfc2a5; `airframe/wings-nacelles/nacelle-64/WBS.md` NAC-64-TRUN-AXIAL sub-note "MASS-01 (2026-12-14)" |
+| Need for the retaining ring (NAC-64-TRUN-AXIAL) | **Resolved** (the need is met by R-E) | `airframe/wings-nacelles/nacelle-64/WBS.md` NAC-64-TRUN-AXIAL, `[x]` DONE 2026-12-14 |
 | Tandem thrust factor (MASS-02 "Related") | **Resolved in the ledger** (0.9 ASSUMED applied); thrust-stand test still open | Commit 1b41117 (PR #326); `tools/auw_ledger.py` prints "tandem 0.9 (ASSUMED) = 8532 gf (18.81 lbf)"; NAC-64-TANDEM-FACTOR still `[ ]` |
 | Ring and extension shortening, about −0.0044 lbm (−2 g) | Open: waits on the printed-thread coupon (bench) | NAC-64-TRUN-AXIAL "OPEN (bench): printed thread coupon" |
 | Wear plate N1 → N2, about −0.046 lbm (−21 g) | Open: owner re-decision; N2 needs its own wear test | NAC-64-NOZ-WEARPLATE `[x]` built as N1; NAC-64-NOZ-WEARTEST `[ ]` not run |
 | ESC cover screws, up to −0.040 lbm (−18 g) | Open: needs the ESC-bay thermal number | ESC70 thermal bench still group C in `docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md` |
 | Tilt pinion to anodized aluminum, about −0.021 lbm (−9.7 g) | Open: owner call; wear against PA-CF UNVERIFIED | No WBS item opened yet; opening one waits on the owner call |
 | Pod +0.251 lbm (+114 g) attribution by feature | Open | Needs per-feature renders; not started |
-| Junction CFD for the regrown fairing (NAC-64-FAIR-CFD) | Open | `airframe/wings-nacelles/WBS.md` NAC-64-FAIR-CFD `[ ]` |
+| Junction CFD for the regrown fairing (NAC-64-FAIR-CFD) | Open | `airframe/wings-nacelles/nacelle-64/WBS.md` NAC-64-FAIR-CFD `[ ]` |
 
 **Record discrepancy, verified and corrected:** root `WBS.md` §0.15 MASS-02 gave the heaviest
 configuration on 2026-12-14 as "15.34 lbm (6,952.7 g)". Sources:

@@ -19,7 +19,9 @@ Rules applied (mirroring ``AGENTS.md`` §10 and ``docs/WBS_FEDERATION.md``):
 * The existing ``TODO.md`` preamble (everything through the first ``---``
   rule) and its footer (everything after the last ``---`` rule) are kept
   verbatim, so per-file headers, licence stamps and Firefly quotes survive
-  regeneration.  A ``**Last updated:**`` stamp in the preamble is refreshed.
+  regeneration.  A ``**Last updated:**`` stamp in the preamble is refreshed
+  only when the open-item content changes: a re-run on another UTC date with
+  no content change is not drift (Theme N lessons learned, action A7).
 * Root ``WBS.md`` headings carry their own ``→ detail:`` pointer line; it is
   copied through.  Subsystem ``WBS.md`` files do not, so a
   ``→ full detail: `WBS.md` §N`` line is synthesised from the heading.
@@ -59,6 +61,9 @@ PAIRS: tuple[str, ...] = (
     "airframe/fuselage-covers/WBS.md",
     "airframe/fuselage-mid/WBS.md",
     "airframe/wings-nacelles/WBS.md",
+    "airframe/wings-nacelles/nacelles/WBS.md",
+    "airframe/wings-nacelles/nacelle-64/WBS.md",
+    "airframe/wings-nacelles/tilt-spar/WBS.md",
     "airframe/landing-gear/WBS.md",
     "avionics/WBS.md",
     "avionics/rev-s1/WBS.md",
@@ -232,6 +237,32 @@ def _stamp_date(preamble: list[str], today: str) -> list[str]:
     return out
 
 
+def existing_stamp(todo_text: str) -> str | None:
+    """Return the date on the preamble's ``**Last updated:**`` line, if any."""
+    preamble, _ = _split_preamble_footer(todo_text)
+    for line in preamble:
+        match = _LAST_UPDATED_RE.match(line)
+        if match:
+            rest = line[len(match.group(1)):].split()
+            return rest[0] if rest else None
+    return None
+
+
+def regenerate(wbs_path: Path, todo_path: Path, today: str) -> str:
+    """Regenerated TODO text, keeping the old date stamp when nothing else changed.
+
+    The stamp records when the open-item list last changed, not when the tool
+    last ran, so CI's ``--check`` does not fail after UTC midnight.
+    """
+    old = todo_path.read_text(encoding="utf-8") if todo_path.exists() else ""
+    kept = existing_stamp(old)
+    if kept:
+        same_day = render_todo(wbs_path, todo_path, kept)
+        if same_day == old:
+            return old
+    return render_todo(wbs_path, todo_path, today)
+
+
 def render_todo(wbs_path: Path, todo_path: Path, today: str) -> str:
     """Produce the regenerated TODO.md text for one WBS/TODO pair."""
     root = wbs_path.resolve() == (REPO_ROOT / "WBS.md").resolve()
@@ -284,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
             drift += 1
             continue
         todo_path = wbs_path.with_name("TODO.md")
-        new = render_todo(wbs_path, todo_path, today)
+        new = regenerate(wbs_path, todo_path, today)
         old = todo_path.read_text(encoding="utf-8") if todo_path.exists() else ""
         inside = wbs_path.is_relative_to(REPO_ROOT)
         rel = wbs_path.relative_to(REPO_ROOT) if inside else wbs_path
