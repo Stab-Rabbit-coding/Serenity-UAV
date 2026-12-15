@@ -31,15 +31,19 @@ they are labeled ESTIMATE.
 | --- | --- | --- | --- |
 | `airframe/wings-nacelles/WBS.md` open / closed | 32 / 123 | 20 / 257 | `tools/wbs_burndown.py`; baseline JSON |
 | All subsystem WBS files, open / closed | 712 / 556 | 702 / 754 | same |
-| Theme N closure target (sum of S1 to S6 -n) | 29 closures | 134 closed (net open -12) | plan §6 exit lines (-2, -3, -4, -3, -7, -10); -n counts closures (plan §6 notation) |
+| Theme N closure target (sum of S1 to S6 -n) | 29 closures | 29 closed by identity (`closed+`); 147 new items opened, 94 of them closed; net open -12 | plan §6 exit lines (-2, -3, -4, -3, -7, -10); -n counts `closed+` (plan §6 notation); baseline regenerated at `a7bdbc9` (2026-12-15) |
 | Owner decision briefs written | 0 | 16 (A to P) | `docs/THEME_N_DECISION_BRIEFS.md`; Brief M in `docs/SPAR_COLLAR_DECISION_BRIEF.md` |
 | Sprint handoffs | 0 | 8 | `docs/handoffs/`, `docs/plans/2026-11-11-001-sprint-2-handoff.md` |
 | Heaviest configuration AUW | not in scope | 15.34 lbm (6,958 g); T/W 1.23 against a 1.2 floor | `tools/auw_ledger.py` at `4981bbd` |
 
-**Reading the burndown.** The closure target was met several times over: 134 closed against 29
-required. The open count fell by only 12, because Theme N found far more work than the plan
-expected: about 122 new items were opened inside the theme. The plan's close-out step 5 (§4)
-("new findings ... are listed in the PR, never held back") held; the scope estimate did not.
+**Reading the burndown.** By the plan's own measure (`closed+`, items open at the baseline and
+checked now, matched by ID), the nacelle WBS closed exactly the 29 items the S1 to S6 exits
+required. The checked-box count rose by 134 because Theme N opened 147 new items and closed 94 of
+them inside the theme, so the open count fell by only 12. The plan's close-out step 5 (§4) ("new
+findings ... are listed in the PR, never held back") held; the scope estimate did not. At `4981bbd`
+`wbs_burndown.py --baseline` refused the baseline file (no `items` key, after `closed+` became
+by-identity in the 2026-12-14 sweep); the baseline is now regenerated from the plan commit
+`a7bdbc9`, and its totals match the original (712 open, 556 closed).
 
 **Engineering results that stand.** S1 cleared the assembly clashes on 2026-11-07. S2 drew and
 proved the 4 x 10 AWG route, and found the OD-17 skin breach. S5 made F1 the default nozzle
