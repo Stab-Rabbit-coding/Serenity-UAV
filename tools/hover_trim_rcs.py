@@ -118,9 +118,14 @@ def ledger_case() -> Case:
 # The plan's own CG chain (plan 002 "Corrected mass baseline"): baseline 0.8 mm aft of the pivot,
 # QX unit + speed controller + RCS servos 8.4 mm aft, plus the Flight Engineer box forward 2.3 mm
 # aft; mass 6,572 g -> 6,840 g.  The deltas are TAKEN FROM THAT TABLE, not recomputed.
-PLAN_ADDS_DELTA_MM = 8.4 - 0.8
+# Since 2026-12-15 the ledger itself carries the tail EDF, its speed controller, the RCS servos and
+# gateway (auw_ledger.py, owner direction), so the plan's "adds" are no longer applied on top of
+# it: only the Flight Engineer box move remains a plan delta.  The table values stay for the record.
+PLAN_TABLE_ADDS_DELTA_MM = 8.4 - 0.8
+PLAN_TABLE_ADDS_G = 6840.0 - 6572.3
+PLAN_ADDS_DELTA_MM = 0.0  # in the ledger now
 PLAN_FE_DELTA_MM = 2.3 - 8.4
-PLAN_ADDS_G = 6840.0 - 6572.3
+PLAN_ADDS_G = 0.0  # in the ledger now
 
 
 def projected_case(fe_fraction: float = 1.0) -> Case:

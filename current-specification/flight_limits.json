@@ -1,7 +1,7 @@
 {
   "_meta": {
     "purpose": "Single source for the flight/propulsion limits that the Operator's Manual, tools and docs quote. Edit here first; tools/sync_operators_manual.py propagates to docs/OPERATORS_MANUAL.md on every commit.",
-    "owner_correction": "2026-11-02 (owner, Steve Griffing): zero tilt datum is horizontal; tilt range -5 to +135 deg; EDF is QX QF2822-2300KV, 83.60 ozf (2370 gf) at 24 VDC / 57.0 A, with 80 A ESCs.",
+    "owner_correction": "2026-11-02 (owner, Steve Griffing): zero tilt datum is horizontal; tilt range -5 to +135 deg; EDF is QX QF2822-2300KV, 83.60 ozf (2370 gf) at 24 VDC / 57.0 A, with 80 A ESCs. 2026-11-12 (owner, OD-3): ESC is the 70 A Open-Secure-ESC; fan.esc_a set to 70 on 2026-12-15.",
     "license": "CC-BY-SA-4.0 (data file; SPDX-License-Identifier: CC-BY-SA-4.0)"
   },
   "tilt": {
@@ -18,10 +18,10 @@
     "voltage_v": 24.0,
     "current_a": 57.0,
     "power_w": 1368.0,
-    "esc_a": 80,
+    "esc_a": 70,
     "n_per_nacelle": 2,
     "n_nacelles": 2,
-    "source": "REF-EDF-003 second sheet (QF2822-2300KV manual); owner 2026-11-02 (80 A ESC)",
+    "source": "REF-EDF-003 second sheet (QF2822-2300KV manual); ESC 70 A Open-Secure-ESC per OD-3 (owner, 2026-11-12), superseding the 80 A ESC of owner 2026-11-02 (the QX sheet recommends 80 A)",
     "tandem_factor": 0.9,
     "tandem_factor_source": "ASSUMED, owner direction 2026-12-14: two fans in series per nacelle give 0.9 x the sum of rated static thrust until a thrust-stand test (WBS NAC-64-TANDEM-FACTOR)"
   },

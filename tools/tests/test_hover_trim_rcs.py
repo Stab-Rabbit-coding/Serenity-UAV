@@ -203,16 +203,20 @@ def test_every_limit_is_printed_and_enforced(capsys):
     assert ht.report(replace(PLAN, cg_y=ht.PIVOT_Y - 5.0), PLAIN) == 2
 
 
-def test_the_plans_own_deltas_on_the_corrected_ledger_leave_the_cg_outside_the_window(capsys):
-    """The plan's moves, applied to the ledger with its gaps closed, miss the R23 window."""
+def test_the_fe_move_on_the_ledger_with_the_tail_hardware_lands_just_inside_the_window(capsys):
+    """Since 2026-12-15 the ledger carries the tail EDF, speed controller and RCS hardware, so only
+    the plan's Flight Engineer box move is applied on top.  The full move lands the CG inside the
+    R23 window by a thin margin; without the move the CG is aft of it (gate G2 / OD-23 to watch)."""
     c = ht.projected_case()
     lo, hi = ht.cg_window(c, DESIGN, ht.HOVER_THROTTLE, 1.0)
-    assert c.d < lo
-    assert ht.main(["--case", "projected"]) == 2
+    assert lo <= c.d <= hi
+    assert c.d - lo < 0.5e-3  # under 0.02 in (0.5 mm) of margin: no slack for the as-built spread
+    assert ht.main(["--case", "projected"]) == 0
     out = capsys.readouterr().out
     assert "CG shortfall" in out and "Flight Engineer box move" in out
-    # moving the FE box less (a smaller forward move) brings the CG back toward the window
-    assert ht.projected_case(0.5).d > c.d
+    # moving the FE box less (a smaller forward move) leaves the CG aft of the window
+    half = ht.projected_case(0.5)
+    assert half.d > c.d and half.d > ht.cg_window(half, DESIGN, ht.HOVER_THROTTLE, 1.0)[1]
 
 
 def test_a_radial_jet_force_is_minus_the_exhaust_direction_and_unit_length():

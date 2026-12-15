@@ -247,7 +247,7 @@ def blocks(v: dict[str, str]) -> dict[str, str]:
             f"| Low-battery warning | < {v['fs_cell_warn_v']} V/cell or < {v['fs_pack_warn_v']} V | same |",
             f"| **Return-to-home trigger** | < {v['fs_cell_rtl_v']} V/cell or < {v['fs_pack_rtl_v']} V | same |",
             f"| Emergency | < {v['fs_cell_emergency_v']} V/cell or < {v['fs_pack_emergency_v']} V | same |",
-            f"| ESC rating | {v['esc_a']} A | owner 2026-11-02 |",
+            f"| ESC rating | {v['esc_a']} A Open-Secure-ESC | OD-3 (owner, 2026-11-12) |",
             f"| Per-fan current at full throttle | {v['fan_a']} A at {v['fan_v']} V | [REF-EDF-003] second sheet |",
             "| ESC over-current warning | > 35 A | `docs/POWER_DISTRIBUTION.md` §8.2 |",
             "| ESC over-current, critical | > 40 A for > 5 s | same |",

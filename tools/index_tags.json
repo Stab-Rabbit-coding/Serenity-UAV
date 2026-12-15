@@ -10466,7 +10466,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (259 items)",
+      "description": "Bill of materials, CSV (262 items)",
       "tags": [
         "bom",
         "specification"
@@ -10474,7 +10474,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (259 items)",
+      "description": "Bill of materials, JSON (262 items)",
       "tags": [
         "bom",
         "specification"
