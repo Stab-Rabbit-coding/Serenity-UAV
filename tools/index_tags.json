@@ -3837,6 +3837,68 @@
       ],
       "archived": false
     },
+    "airframe/wings-nacelles/nacelle-64/TODO.md": {
+      "description": "Serenity UAV \u2014 64 mm Nacelle (NAC-64-SERVO-01) TODO (Open Work Only)",
+      "tags": [
+        "documentation",
+        "project-tracking",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/wings-nacelles/nacelle-64/WBS.md": {
+      "description": "Serenity UAV \u2014 64 mm Nacelle (NAC-64-SERVO-01) Work Breakdown Structure (Detail)",
+      "tags": [
+        "documentation",
+        "project-tracking",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/wings-nacelles/nacelles/TODO.md": {
+      "description": "Serenity UAV \u2014 Nacelles TODO (Open Work Only)",
+      "tags": [
+        "documentation",
+        "project-tracking",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/wings-nacelles/nacelles/WBS.md": {
+      "description": "Serenity UAV \u2014 Nacelles Work Breakdown Structure (Detail)",
+      "tags": [
+        "documentation",
+        "project-tracking",
+        "propulsion",
+        "security",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/wings-nacelles/tilt-spar/TODO.md": {
+      "description": "Serenity UAV \u2014 Tilt-Spar Migration and Trunnion Pivot TODO (Open Work Only)",
+      "tags": [
+        "documentation",
+        "project-tracking",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/wings-nacelles/tilt-spar/WBS.md": {
+      "description": "Serenity UAV \u2014 Tilt-Spar Migration and Trunnion Pivot Work Breakdown Structure (Detail)",
+      "tags": [
+        "documentation",
+        "emi-hardening",
+        "project-tracking",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
     "archives/18in-scale-scad.tar.gz": {
       "description": "\b\u0000\u0000\u0000\u0000\u0000\u0002\u0003}\u0007xTUP\u0002\u00006\u001a@",
       "tags": [
@@ -17319,6 +17381,14 @@
       ],
       "archived": false
     },
+    "tools/check_wbs_size.py": {
+      "description": "check_wbs_size.py -- no federation WBS.md file grows past its line cap; split it first.",
+      "tags": [
+        "build-tooling",
+        "project-tracking"
+      ],
+      "archived": false
+    },
     "tools/compact_bom_entries.py": {
       "description": "compact_bom_entries.py",
       "tags": [
@@ -18506,6 +18576,14 @@
       ],
       "archived": false
     },
+    "tools/tests/test_check_wbs_size.py": {
+      "description": "Unit tests for tools/check_wbs_size.py (synthetic trees; action A5).",
+      "tags": [
+        "build-tooling",
+        "project-tracking"
+      ],
+      "archived": false
+    },
     "tools/tests/test_cover_bosses_and_lug_wall.py": {
       "description": "Tests for tools/servo_cover_bosses.py (zone pick) and tools/brief_l_lug_wall.py (hole rays).",
       "tags": [
@@ -18910,6 +18988,12 @@
       "airframe/stls/coupons/README.md",
       "airframe/wings-nacelles/TODO.md",
       "airframe/wings-nacelles/WBS.md",
+      "airframe/wings-nacelles/nacelle-64/TODO.md",
+      "airframe/wings-nacelles/nacelle-64/WBS.md",
+      "airframe/wings-nacelles/nacelles/TODO.md",
+      "airframe/wings-nacelles/nacelles/WBS.md",
+      "airframe/wings-nacelles/tilt-spar/TODO.md",
+      "airframe/wings-nacelles/tilt-spar/WBS.md",
       "archives/MANIFEST.md",
       "archives/README.md",
       "avionics/AGENTS.md",
@@ -19622,6 +19706,7 @@
       "airframe/openscad/nacelles/nacelle_trunnion_64mm.scad",
       "airframe/placeholders/faraday/Far_EMI_vent_40x40x6mm.stl",
       "airframe/placeholders/generate_placeholders.py",
+      "airframe/wings-nacelles/tilt-spar/WBS.md",
       "avionics/AGENTS.md",
       "avionics/README.md",
       "avionics/TODO.md",
@@ -19776,6 +19861,7 @@
       "airframe/openscad/nacelles/nacelle_nozzle_iris_64mm.scad",
       "airframe/placeholders/generate_placeholders.py",
       "airframe/stls/fuselage/cargo/generate_cargo_hinge_retention.py",
+      "airframe/wings-nacelles/nacelles/WBS.md",
       "avionics/AGENTS.md",
       "avionics/README.md",
       "avionics/TODO.md",
@@ -20159,6 +20245,12 @@
       "airframe/landing-gear/WBS.md",
       "airframe/wings-nacelles/TODO.md",
       "airframe/wings-nacelles/WBS.md",
+      "airframe/wings-nacelles/nacelle-64/TODO.md",
+      "airframe/wings-nacelles/nacelle-64/WBS.md",
+      "airframe/wings-nacelles/nacelles/TODO.md",
+      "airframe/wings-nacelles/nacelles/WBS.md",
+      "airframe/wings-nacelles/tilt-spar/TODO.md",
+      "airframe/wings-nacelles/tilt-spar/WBS.md",
       "avionics/TODO.md",
       "avionics/WBS.md",
       "avionics/emi-hardening/TODO.md",
@@ -20182,7 +20274,9 @@
       "graphical-build-guide/flight-phases/TODO.md",
       "graphical-build-guide/flight-phases/WBS.md",
       "tools/TODO.md",
+      "tools/check_wbs_size.py",
       "tools/gen_todo_from_wbs.py",
+      "tools/tests/test_check_wbs_size.py",
       "tools/tests/test_gen_todo_date_stamp.py",
       "tools/tests/test_wbs_burndown.py",
       "tools/wbs_burndown.py"
@@ -20614,7 +20708,13 @@
       "airframe/stls/wings/wing_tip_fairing_port.stl",
       "airframe/stls/wings/wing_tip_fairing_stbd.stl",
       "airframe/wings-nacelles/TODO.md",
-      "airframe/wings-nacelles/WBS.md"
+      "airframe/wings-nacelles/WBS.md",
+      "airframe/wings-nacelles/nacelle-64/TODO.md",
+      "airframe/wings-nacelles/nacelle-64/WBS.md",
+      "airframe/wings-nacelles/nacelles/TODO.md",
+      "airframe/wings-nacelles/nacelles/WBS.md",
+      "airframe/wings-nacelles/tilt-spar/TODO.md",
+      "airframe/wings-nacelles/tilt-spar/WBS.md"
     ],
     "cad-mesh": [
       "airframe/FreeCAD-scripts/Makefile",
@@ -21125,6 +21225,12 @@
       "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl",
       "airframe/wings-nacelles/TODO.md",
       "airframe/wings-nacelles/WBS.md",
+      "airframe/wings-nacelles/nacelle-64/TODO.md",
+      "airframe/wings-nacelles/nacelle-64/WBS.md",
+      "airframe/wings-nacelles/nacelles/TODO.md",
+      "airframe/wings-nacelles/nacelles/WBS.md",
+      "airframe/wings-nacelles/tilt-spar/TODO.md",
+      "airframe/wings-nacelles/tilt-spar/WBS.md",
       "archives/rev-U-nozzle-print-meshes-2026-12-01.tar.gz",
       "avionics/kicad/Encoder/ENC-NACELLE-1.kicad_pcb",
       "avionics/kicad/Encoder/ENC-NACELLE-1.kicad_prl",
@@ -23207,6 +23313,7 @@
       "tools/check_joint_register.py",
       "tools/check_nacelle_deps.py",
       "tools/check_tacco_envelope_sync.py",
+      "tools/check_wbs_size.py",
       "tools/compact_bom_entries.py",
       "tools/datum_r2_stl_list.txt",
       "tools/datum_regression.py",
@@ -23366,6 +23473,7 @@
       "tools/tests/test_cargo_duct_layout_fit.py",
       "tools/tests/test_check_agents_size.py",
       "tools/tests/test_check_hull_tarballs.py",
+      "tools/tests/test_check_wbs_size.py",
       "tools/tests/test_cover_bosses_and_lug_wall.py",
       "tools/tests/test_esc80_cooptimize.py",
       "tools/tests/test_export_pcb_step.py",
