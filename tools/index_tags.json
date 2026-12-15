@@ -13254,7 +13254,7 @@
       "archived": false
     },
     "docs/plans/2026-11-07-001-burndown-baseline.json": {
-      "description": "JSON data (7 top-level keys)",
+      "description": "JSON data (9 top-level keys)",
       "tags": [
         "documentation"
       ],
@@ -18534,6 +18534,14 @@
       ],
       "archived": false
     },
+    "tools/tests/test_gen_todo_date_stamp.py": {
+      "description": "Unit tests for the TODO.md date stamp in tools/gen_todo_from_wbs.py (action A7).",
+      "tags": [
+        "build-tooling",
+        "project-tracking"
+      ],
+      "archived": false
+    },
     "tools/tests/test_hover_trim_rcs.py": {
       "description": "Tests for tools/hover_trim_rcs.py (plan 002 U4, TEDF-04).",
       "tags": [
@@ -20175,6 +20183,7 @@
       "graphical-build-guide/flight-phases/WBS.md",
       "tools/TODO.md",
       "tools/gen_todo_from_wbs.py",
+      "tools/tests/test_gen_todo_date_stamp.py",
       "tools/tests/test_wbs_burndown.py",
       "tools/wbs_burndown.py"
     ],
@@ -23361,6 +23370,7 @@
       "tools/tests/test_esc80_cooptimize.py",
       "tools/tests/test_export_pcb_step.py",
       "tools/tests/test_fasteners_sae.py",
+      "tools/tests/test_gen_todo_date_stamp.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",
       "tools/tests/test_mesh_field.py",
