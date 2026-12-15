@@ -10,31 +10,36 @@
 [![CAD: FreeCAD | OpenSCAD | Blender](https://img.shields.io/badge/CAD-FreeCAD%20%7C%20OpenSCAD%20%7C%20Blender-fe7d37)](airframe/README.md)
 [![PCB: KiCad 9](https://img.shields.io/badge/PCB-KiCad%209-1BA94C)](avionics/README.md)
 [![Firmware: C | Python](https://img.shields.io/badge/firmware-C%20%7C%20Python-2f81f7)](avionics/firmware/)
-[![Status: Rev U — Phase 5 build](https://img.shields.io/badge/status-Rev%20U%20%E2%80%94%20Phase%205%20build-dfb317)](TODO.md)
+[![Status: Rev U — design, not yet built](https://img.shields.io/badge/status-Rev%20U%20%E2%80%94%20design%2C%20not%20yet%20built-dfb317)](#project-status-2026-12-15)
 
 *"Can't stop the signal, and can't take the sky from me."*
 
-<img src="docs/img/assembled-iso.png" width="720" alt="Serenity UAV — isometric render of the full assembly">
+<img src="graphical-build-guide/pngs/07_iso_port_bow_dorsal.png" width="720" alt="Serenity UAV — port-bow-dorsal isometric render of the Rev U master assembly">
 
-*Isometric render of the Rev S assembly — port/bow/dorsal view. Predates the Rev S1g wing
-spar and Rev S4c nacelle geometry; re-render pending (see `TODO.md` §0.10).*
+*Rev U master assembly, port-bow-dorsal isometric, rendered 2026-12-15 at `4981bbd`. The port
+nacelle is at cruise (0°) and the starboard nacelle at hover (90°). Render pipeline:
+[Rendering](#rendering).*
 
 </div>
 
 ## Overview
 
 Serenity UAV is a fully functional electric ducted fan (EDF) tilt-rotor aircraft engineered as an
-actual physical build of the Firefly-class transport *Serenity* (Joss Whedon, 2002) — every
-component here is fabricated or procured, not conceptual. A two-part SLS-printed hull (one-piece forward head+cargo section and one-piece aft middle+rear section) carries two tilting EDF nacelles, a sealed cargo-bay air duct with a floor winch that handles the payload externally on a sling (the actuated clamshell doors were retired in the 2026-11-16 design shift),
-and an 8-node cooperative avionics architecture with PACE (Primary/Alternate/Contingency/Emergency)
-failover across every flight-critical function.
+actual physical build of the Firefly-class transport *Serenity* (Joss Whedon, 2002). Every
+component here is fabricated or procured, not conceptual. A two-part SLS-printed hull (a one-piece
+forward head+cargo section and a one-piece aft middle+rear section, joined by one internal splice
+collar) carries two tilting tandem-EDF nacelles and a tail EDF that draws all of its air through
+the fuselage to cool the avionics. The cargo bay is a sealed air duct; the payload rides outside
+the hull on a sling from a floor-mounted winch. Seven PocketBeagle 2 Industrial compute nodes and a
+standalone Commo radio node share every flight-critical function under PACE
+(Primary/Alternate/Contingency/Emergency) failover.
 
-The design is held to the same rigor as a certifiable aircraft: real mass/CG/load budgets (no
-"TBD" specs), FAA/FCC/NIST/IEC standards vetting on every design decision with any effect beyond
-cosmetics, redundant power and control paths throughout, and a zero-trust security model — every
-onboard message is signed, authenticated, and logged to hardware-enforced non-executable storage —
-engineered to keep operating correctly inside a 500 W/m² RF field. Avionics, comms, and software
-are built for reuse across other UAV/UGV/USV platforms, not just this airframe. See
+The design is held to the same rigor as a certifiable aircraft: real mass/CG/load budgets, US
+FAA/FCC/NIST standards vetting first on every design decision with any effect beyond cosmetics,
+redundant power and control paths throughout, and a zero-trust security model. Every onboard
+message is signed, authenticated, and logged to hardware-enforced non-executable storage, and the
+aircraft is engineered to keep operating correctly inside a 500 W/m² RF field. Avionics, comms,
+and software are built for reuse across other UAV/UGV/USV platforms, not just this airframe. See
 [`AGENTS.md`](AGENTS.md) for the full authoritative project policy that governs every design
 decision in this repository.
 
@@ -45,20 +50,21 @@ decision in this repository.
 ### Nominal Mission Profile
 
 1. Take off VTOL.
-2. Land vertically and load and secure a 4″ × 3″ × 3″, 8 oz payload.
+2. Land vertically and load and secure a 4 in × 3 in × 3 in, 8 oz payload.
 3. Take off VTOL with payload.
 4. Fly into a 500 W/m² broadband RF environment.
-5. Lower and release the payload from the cargo bay onto a platform.
-6. Identify a 4″ × 3″ × 3″ payload on a moving platform.
+5. Lower and release the payload onto a platform.
+6. Identify a 4 in × 3 in × 3 in payload on a moving platform.
 7. Synchronize flight with the platform.
 8. Attach the payload to the hoist and lift it from the platform.
-9. Winch the payload up to the aircraft and secure it on its external sling (the cargo bay is a sealed duct, not a payload hold).
+9. Winch the payload up to the aircraft and secure it on its external sling (the cargo bay is a
+   sealed duct, not a payload hold).
 10. Exit the hazardous environment and return to origin.
 
 > **NOTE:** Steps 2, 5, 8, and 9 are written for the adopted Rev U configuration (external sling,
 > floor winch, fairlead under the tilt pivot; `airframe/fuselage-mid/WBS.md` §1.1.1.4.0). The
-> original mission text assumed an internal bay with clamshell doors; hoist, sling, and release
-> qualification are open work.
+> winch spool arrangement (OD-2) and its shed threshold (OD-15) wait on owner decisions; hoist,
+> sling, and release qualification are open work.
 
 Throughout the mission, the aircraft shall also:
 
@@ -66,7 +72,7 @@ Throughout the mission, the aircraft shall also:
   any transmitter, authorized or not.
 - Identify unauthorized or unsafe behavior from any onboard compute node.
 - Isolate the affected node(s), gracefully fail over its functions, and log/report to ground
-  control — all while maintaining safety of flight.
+  control, all while maintaining safety of flight.
 
 </td>
 <td width="50%" valign="top">
@@ -75,71 +81,88 @@ Throughout the mission, the aircraft shall also:
 
 | Parameter | Value |
 |-----------|-------|
-| Length | 24.0 in (609 mm) |
-| Wingspan | 19.1 in (486 mm) |
-| Height | 7.93 in (201.5 mm) |
-| AUW — two cells + 8 oz payload (Rev T-SB) | 13.93 lbm (6,318 g), provisional (`docs/flight_envelope.md`) |
-| AUW — with tail EDF and RCS (first build) | 15.08 lbm (6,840 g) planning estimate (plan 2026-11-15-002); ledger baseline without the tail hardware 14.49 lbm (6,572 g), `current-specification/auw_ledger.json` |
-| Payload capacity (minimum) | 8.0 oz (226 g) in a 4″ × 3″ × 3″ bay |
-| Thrust — nacelles only | 18.81 lbf (8,532 g) = 4 × 83.60 ozf (2,370 gf) × 0.9 tandem factor (ASSUMED until a thrust-stand test, WBS NAC-64-TANDEM-FACTOR), QF2822-2300KV at 24 V, 80 A ESCs [REF-EDF-003; manufacturer manual, static, not measured on this airframe] |
-| Thrust — tail EDF (QX 64 mm) | installed thrust is the TEDF-03 flow tool's output; not yet stated |
-| T/W — nacelles only (hover) | ≈ 1.50 with payload (design floor 1.2; provisional pending mass truth) |
-| Tail EDF in hover | pitch trim and RCS supply only; not counted toward hover lift or T/W |
-| Compute | 8× PocketBeagle 2 Industrial (AM6254), PACE failover |
-| Onboard buses | CAN FD, MIL-STD-1553C, RS-485, Ethernet RSTP ring |
-| External comms | Five C2 links: Wi-Fi 5 GHz, Zigbee 2.4 GHz, mLRS, SiK/MAVLink 915 MHz, 49 MHz AX.25 |
-| EMI design objective | 500 W/m² RF field, correct operation |
+| Length | 24.0 in (609 mm), canonical (maintainer-confirmed 2026-08-22, `airframe/SPEC_VERIFICATION_0.6.1.md`) |
+| Wing span | 19.1 in (486 mm) (`airframe/README.md`) |
+| Width over the nacelles | 23.9 in (608 mm), measured from the exported assembly 2026-12-15 |
+| Height on the 3.0 in gear | 10.6 in (268 mm), ground plane to head crown, measured from the exported assembly 2026-12-15 |
+| AUW, two cells + 8 oz payload (governing) | 15.38 lbm (6,976 g) (`docs/flight_envelope.md` Rev U.1) |
+| AUW, two cells, no payload | 14.88 lbm (6,749 g); CG 0.06 in (1.5 mm) forward of the tilt pivot (ledger `hover_twin_2200`) |
+| AUW, heaviest ledger case | 15.34 lbm (6,958 g) (ledger `heaviest_4000_payload`) |
+| Payload (minimum) | 8.0 oz (226.8 g), 4 in × 3 in × 3 in, on the external sling |
+| Thrust, nacelles | 18.81 lbf (8,532 gf) = 4 × 83.60 ozf (2,370 gf) × 0.9 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The tandem factor is ASSUMED until a thrust-stand test (WBS NAC-64-TANDEM-FACTOR) |
+| T/W, nacelles only (hover) | 1.22 with payload, 1.26 without; design floor 1.2 (`docs/flight_envelope.md`) |
+| Tail EDF in hover | QX 64 mm unit; pitch trim and RCS bleed-air supply only; never counted toward hover lift or T/W |
+| Nacelle tilt | −5° to +135°, 0° = horizontal (`current-specification/flight_limits.json`) |
+| Battery | Two Tattu R-Line 6S 2,200 mAh cells in the twin head tray (`bom_revU` CELL-6S-2200) |
+| Compute | 7 × PocketBeagle 2 Industrial (AM6254) nodes, PACE failover (`avionics/WBS.md` §1.11) |
+| Onboard buses | CAN FD, MIL-STD-1553C, RS-485, Ethernet; galvanic isolation at every bus terminal |
+| External C2 | Five links: Wi-Fi 5 GHz, ZigBee 2.4 GHz, mLRS, SiK 915 MHz, AX.25 49 MHz (47 CFR §15.235) |
+| EMI design objective | Correct operation in a 500 W/m² RF field |
 
-*Mass/thrust/T-W figures are the corrected 2026-08-22 baseline (the earlier 1.61 hover T/W used a
-stale 2,768 g AUW) and remain provisional until the bottom-up AUW ledger recompute closes — see
-`current-specification/README.md` and `docs/WBS.md` §0.10.1.*
+*Masses, CG, and T/W come from `tools/auw_ledger.py` (run 2026-12-15 at `4981bbd`, `--check`
+PASS) and `docs/flight_envelope.md`. They remain provisional: about 0.65 lbm (296 g) of the
+ledger is gap allowance, several rows are ESTIMATE, and the **tail EDF and RCS hardware are not
+yet in the BOM or the ledger** (plan 2026-11-15-002, Theme C). The 0.9 tandem factor is an
+owner-set assumption (2026-12-14).*
 
 </td>
 </tr>
 </table>
 
-## Project Status (2026-11-03)
+## Project Status (2026-12-15)
 
-**Rev U, design and PCB layout. Nothing is fabricated or assembled; the physical build has not
-started.** The path to first flight is in `docs/FIRST_FLIGHT_READINESS.md`; open work is in
-[`TODO.md`](TODO.md), generated from the full record in [`WBS.md`](WBS.md).
+**Rev U, design. Nothing is fabricated or assembled; the physical build has not started.**
+The path to "complete" is the Rev U completion plan
+([`docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md`](docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md)):
+eight design themes in sprints S0–S54, then six owner-executed build blocks (P1–P6) that climb the
+L1 (design-complete) to L5 ladder. Open work is in [`TODO.md`](TODO.md), generated from the full
+record in [`WBS.md`](WBS.md).
 
-| Area | State |
-|------|-------|
-| Airframe | SCAD shells at Rev S baseline, carried into Rev U; STL re-exports pending after the TACCO 60 × 35 mm change; cargo-shell mesh defect open |
-| Nacelles | The 64 mm tandem-EDF nacelle (NAC-64-SERVO-01) with a servo-driven nozzle is the Rev U nacelle; the 50 mm nacelle is archived. Pivot (residual +9.6 mm), CFD, mass, and bench gates are open; the published pod STLs need a re-bake, and the 64 mm ESC bay covers are not yet generated (`tools/check_nacelle_deps.py`) |
-| Avionics PCBs | Pilot and TACCO placed with ERC 0 / DRC 0 before routing, on corrected 4.80 mm PB2 rails; routing and Gerbers open. Flight Engineer, Observer, and Commo Rev T need further PCB work |
-| Buses | Fleet MIL-STD-1553C via the Holt HI-6138 on every Pilot and TACCO (2026-09-28) |
-| Comms | mLRS on a bare STM32WLE5JC; Wi-Fi USB module selection is a fab blocker; Commo becomes one standalone node (Rev T, 2026-09-29) |
-| Firmware | `serenity-cn` Phase 6 done; `serenity-fc` Phase 6 stub; Phase 7 open |
-| Ground station | Skipper in design; ground-side radio loadout decision open |
-| BOM | `bom_revU` published 2026-11-03 (carry-forward of `bom_revT`, 2026-09-28); avionics rows lag the 2026-10 PCB changes |
-| Build guide | Hand-drawn pre-Rev-T art; rebuild open (task 1.5.6) |
+**Burndown at `4981bbd`:** 754 work items closed and 702 open across the subsystem `WBS.md`
+files, against a 2026-11-07 baseline of 556 closed and 712 open (`tools/wbs_burndown.py`).
+
+| Theme | State (plan §6 and WBS, 2026-12-15) |
+|-------|------|
+| N: Nacelles | S1 and S5 (servo nozzle drive) complete. Assembly clash-free over a 29-angle tilt sweep; 4 × 10 AWG route proven; pivot residual +0.027 mm; 0.115 in flaps and a C51000 bronze cam-slot wear plate built. **S6 (wings and spar) still open** on a CF spar allowable (SPAR-20-ALLOW, procurement) and section aero data (SPAR-20-AERO): XFOIL polars and a 2-D RANS sweep (`docs/WING_SECTION_RANS_2026-12-15.md`) exist but are UNVERIFIED |
+| H: Hull and cargo | Two-part SLS hull and splice collar published; S9 (Bay A and cargo-duct furniture) and S10 (middle and rear bays) in work. Winch (S7) waits on OD-2 and OD-15 |
+| C: Tail EDF cooling and RCS | S42–S43 items closed and S44 layout gates in work; S47–S49 (hull provisions, separate parts, tail ESC) wait on gate G1 (OD-22) |
+| G: Landing gear | 3.0 in canonical leg is the flight article; gear design close (S12) in work; OD-5 and OD-7 open |
+| A: Avionics | Stern stack (S34–S37) done. Pilot and TACCO placed (ERC 0, DRC 0 before routing); no board is routed to Gerbers. Fab-ready sprints S13–S21 not started; S16, S18, and S21 wait on owner decisions |
+| F: Firmware | `serenity-cn` Phase 6 done and `serenity-fc` a Phase 6 stub (`avionics/README.md`, 2026-10-07); S22–S25 not started |
+| D: Docs, BOM, compliance | `bom_revU` (2026-11-03) has 259 rows; pricing waits on the SLS vendor quote (OD-13); Operator's Manual v0.1 waits on PE review (OD-14) |
+| B: Build guide | Rev U card regeneration (S29–S32) not started; the 17 stills below were re-rendered 2026-12-15 |
+
+Owner decisions that gate the next work: OD-2 and OD-15 (winch), OD-22 and OD-23 (tail EDF
+cooling gates G1 and G2), OD-13 (SLS vendor and prices), OD-14 (Operator's Manual review), and
+OD-16 (first-flight decisions). The full queue is plan §5.
 
 ## Subsystems
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="graphical-build-guide/pngs/01_port.png" width="100%" alt="Airframe — hull, wings, and nacelles"><br><br>
+<img src="graphical-build-guide/pngs/01_port.png" width="100%" alt="Airframe — port profile of the Rev U master assembly"><br><br>
 
 **Airframe**
 
-SLS-printed (DuraForm PA CF) hull with high-lift wings: in two sections (forward head+cargo and aft middle+rear), hollow-walled
-and foam-filled to the canonical Firefly outer mold line. Rev S1g gave the wing a fixed,
-bonded 20×16.3 mm carbon-fiber spar as its primary bending member, replacing the earlier
-rotating-shaft design.
+SLS-printed (DuraForm PA CF) hull in two sections (forward head+cargo and aft middle+rear) joined
+by one internal splice collar, hollow-walled and foam-filled to the canonical Firefly outer mold
+line. Each wing is a thickness-scaled S1223 section (root t/c 17.7 %, tip 26.7 %) on a fixed,
+bonded 0.79 in (20 mm) OD carbon-fiber tube spar, clamped by a hull-integral spar clamp (joint
+J-WING-SPAR-CLAMP).
 
 [Airframe README →](airframe/README.md)
 
 </td>
 <td width="50%" valign="top">
-<img src="docs/img/leg.png" width="100%" alt="Landing Gear — vertical post and wire-brace legs"><br><br>
+<img src="graphical-build-guide/pngs/16_closeup_gear.png" width="100%" alt="Landing gear — close-up of the 3.0 in legs and conforming bays"><br><br>
 
 **Landing Gear**
 
-Four corner legs pair a rigid post (material per `docs/LANDING_GEAR_ANALYSIS.md`; flight parts are SLS PA CF with PA11 at impact points) with spring and ductile wire braces, giving a
-deliberately progressive, field-replaceable failure mode rated for a 6 ft full-AUW drop.
+Four corner legs on the 3.0 in (76 mm) canonical leg pair a rigid post with spring and ductile
+wire braces, giving a progressive, field-replaceable failure mode. The ductile wires are sized for
+a 4 ft (1.22 m) drop (LG-17, decided 2026-08-09); the re-check at the current AUW is open work in
+Theme G.
 
 [Landing Gear Analysis →](docs/LANDING_GEAR_ANALYSIS.md)
 
@@ -147,25 +170,28 @@ deliberately progressive, field-replaceable failure mode rated for a 6 ft full-A
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="docs/img/starboard-nacelle-vert.png" width="100%" alt="Nacelles — tilting tandem EDF pods"><br><br>
+<img src="graphical-build-guide/pngs/17_closeup_nacelle.png" width="100%" alt="Nacelles — close-up of the port 64 mm tandem-EDF nacelle"><br><br>
 
 **Nacelles**
 
-Two tilting pods each carry a tandem 64 mm EDF pair (QX-Motor QF2822-2300KV, 2,370 gf each [REF-EDF-003]), with a
-variable-area nozzle scheduled on measured tilt (−5° to +135° pivot; 0° = horizontal) and driven by one KST X06
-sub-micro servo per pod. The 64 mm pod is a uniform ×1.06 enlargement of the canonical shell with an integral
-stage-1 motor plate and a removable stage-2 cartridge. The earlier 50 mm pods (Rev S4c) are archived.
+Two tilting pods each carry a tandem 64 mm EDF pair (QX-Motor QF2822-2300KV, 2,370 gf each
+[REF-EDF-003]) in a uniform ×1.06 enlargement of the canonical shell. The pod turns −5° to +135°
+on a trunnion (2 × 6804ZZ) concentric with the spar, driven by a Pololu 20D gearmotor and worm.
+A variable-area nozzle is driven by one KST CM07 servo per pod [REF-ACT-006], and each motor has
+its own Open-Secure-ESC (70 A, OD-3) in covered power and logic bays in the pod.
 
 [Nozzle-Drive Trade Study →](docs/NOZZLE_DRIVE_TRADE.md)
 
 </td>
 <td width="50%" valign="top">
-<img src="docs/img/transparent-nacelle.png" width="100%" alt="Powerplant — EDF thrust and power distribution"><br><br>
+<img src="graphical-build-guide/pngs/06_stern.png" width="100%" alt="Powerplant — stern view of the Rev U master assembly"><br><br>
 
-**Powerplant**
+**Powerplant and Tail EDF**
 
-Four nacelle EDFs give 9.84 lbf combined hover thrust at a T/W of ≈1.14, fed by a 6S LiPo through
-the EMI-hardened Flight Engineer power distribution board.
+Four nacelle EDFs give 18.81 lbf (8,532 gf) at the assumed 0.9 tandem factor, a hover T/W of
+1.22 with payload, fed from two 6S cells through the EMI-hardened Flight Engineer power
+distribution box. The QX 64 mm tail EDF draws its air through the fuselage, exhausts through the
+fixed elliptical tail nozzle, and feeds three RCS bleed-air jets; it is the only hover pitch trim.
 
 [Power Distribution →](docs/POWER_DISTRIBUTION.md)
 
@@ -173,24 +199,26 @@ the EMI-hardened Flight Engineer power distribution board.
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="graphical-build-guide/build_guide_17_avionics_nodes.svg" width="100%" alt="Avionics nodes — Rev T+ build guide card 17"><br><br>
+<img src="graphical-build-guide/build_guide_17_avionics_nodes.svg" width="100%" alt="Avionics nodes — build guide card 17"><br><br>
 
 **Avionics**
 
-Eight PocketBeagle 2 Industrial nodes in four PACE-redundant stacks handle flight control, comms,
-and payload functions, all with 5 kV galvanic isolation, TPM-backed signed logging, MIL-STD-1553C,
-and a standalone **Commo** radio node (Rev T), plus the **Skipper** ground control station.
+Seven PocketBeagle 2 Industrial nodes: Shepherd, Inara, and River are full Pilot + TACCO stacks,
+Simon is one PB2-I plus a trust-module MCU (OD-19 option B), and **Commo** is a standalone 49 MHz
++ SiK radio node at the antennas. Every node has isolated buses (5 kV at PB2-I nodes),
+TPM- or SE-backed signed logging, and MIL-STD-1553C; the **Skipper** ground control station
+closes the loop.
 
 [Avionics README →](avionics/README.md)
 
 </td>
 <td width="50%" valign="top">
-<img src="graphical-build-guide/pngs/15_closeup_nose.png" width="100%" alt="Bow Sensor Suite — nose vision, ToF, and laser pod"><br><br>
+<img src="graphical-build-guide/pngs/15_closeup_nose.png" width="100%" alt="Bow sensor suite — close-up of the nose"><br><br>
 
 **Bow Sensor Suite**
 
-The forward **Observer** node — camera, Time-of-Flight array, and an eye-safe laser indicator — in
-the nose pod handles obstacle avoidance and rough size/orientation sizing of the mission payload.
+The forward **Observer** node (camera, Time-of-Flight array, and an eye-safe laser indicator) in
+the nose handles obstacle avoidance and rough size/orientation sizing of the mission payload.
 
 [Observer Board →](avionics/kicad/Observer/Observer.md)
 
@@ -198,12 +226,14 @@ the nose pod handles obstacle avoidance and rough size/orientation sizing of the
 </tr>
 <tr>
 <td colspan="2" valign="top">
-<img src="graphical-build-guide/shellview/cargoax_iso.png" width="100%" alt="Cargo Handling — belly cargo bay (pre-shift render with clamshell doors)"><br><br>
+<img src="graphical-build-guide/pngs/04_bottom.png" width="100%" alt="Cargo handling — ventral view of the Rev U master assembly"><br><br>
 
-**Cargo Handling — Observer**
+**Cargo Handling**
 
-A floor-mounted powered winch and hoist loads/releases an 8 oz payload externally on a sling in
-flight (the pre-shift render above shows the retired clamshell doors), guided by the downward-facing **Observer** node for close-in 3D imaging of the payload.
+The cargo bay is a sealed tail-EDF air duct with the doors fused into the skin and one belly
+service hatch. A floor-mounted SPT5425LV winch (LibreServo v2) raises and lowers an 8 oz payload
+on an external sling through a fairlead under the tilt pivot, guided by the downward-facing cargo
+**Observer** node.
 
 [Cargo Winch Specification →](docs/CARGO_WINCH_SPECIFICATION.md)
 
@@ -211,11 +241,35 @@ flight (the pre-shift render above shows the retired clamshell doors), guided by
 </tr>
 </table>
 
+## Rendering
+
+The 17 stills in `graphical-build-guide/pngs/` render every placed mesh of the FreeCAD master
+assembly (`airframe/FreeCAD-scripts/serenity_assembly.py`), so they show what the airframe
+places, not a hand-kept list. The 2026-12-15 set was made at `4981bbd` with FreeCAD 1.0.2 and
+Blender 4.2.5 LTS, headless (`tools/TOOL_REFERENCE.md`):
+
+```bash
+# 1. Unpack the two hull tarballs (the inflated STLs are gitignored)
+(cd airframe/stls/fuselage && tar xzf head_cargo_shell24_2mm_merged_hatch.stl.tar.gz \
+    && tar xzf middle_rear_shell24_2mm_merged.stl.tar.gz)
+# 2. Export the placed meshes in the aircraft frame
+LC_ALL=C.UTF-8 xvfb-run -a freecadcmd -c "import sys; sys.argv=['x','--','/tmp/asm']; \
+    __file__='tools/export_assembly_meshes.py'; exec(open(__file__).read())"
+# 3. Render the 17 views into graphical-build-guide/pngs/
+xvfb-run -a blender --background --python airframe/blender-scripts/serenity_render_views.py -- /tmp/asm
+```
+
+The renders skip only the dorsal antenna fin (not yet placed). The master assembly still places
+the former clamshell door panels; they stand in for the belly skin until S48 fuses the doors into
+the hull (plan 2026-11-15-002).
+
 ---
 
 ## Table of Contents
 
-- [Project Status](#project-status-2026-10-07)
+- [Project Status](#project-status-2026-12-15)
+- [Subsystems](#subsystems)
+- [Rendering](#rendering)
 - [Authoritative Project Instructions](#authoritative-project-instructions)
 - [References](#references)
 - [License](#license)
@@ -235,10 +289,11 @@ standards documented there (coding style, fabrication specs, licensing, and attr
 `CLAUDE.md` is a one-line pointer to the same file, kept for tooling that looks for that name.
 
 The [Nominal Mission Profile](#nominal-mission-profile) and [Specifications](#specifications)
-above are the current design baseline. Full engineering detail for each subsystem lives in that
-subsystem's own README/doc — see the link on each card in [Subsystems](#subsystems) above. The
-narrative that used to live directly in this file (full Airframe/Powerplant/Avionics/Cargo
-Handling write-ups) is preserved verbatim, for historical reference, in
+above summarize the current design baseline; each figure names its source, and the source wins
+where the two differ. Full engineering detail for each subsystem lives in that subsystem's own
+README or doc (see the link on each card in [Subsystems](#subsystems) above). The narrative that
+used to live directly in this file (full Airframe/Powerplant/Avionics/Cargo Handling write-ups) is
+preserved verbatim, for historical reference, in
 [`archives/root-readme-deep-dive-2026-08-03.tar.gz`](archives/MANIFEST.md) (unpack per [`archives/README.md`](archives/README.md)).
 
 ---
@@ -246,7 +301,12 @@ Handling write-ups) is preserved verbatim, for historical reference, in
 ## References
 
 - Design conversation: [claude.ai/share/a1e3900e-d2bf-4690-ba63-25178e7de666](https://claude.ai/share/a1e3900e-d2bf-4690-ba63-25178e7de666)
-- Latest design revision BOM: `current-specification/bom_revU.json` (Rev U, 2026-11-03)
+- Rev U completion plan: `docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md`
+- Bill of materials: `current-specification/bom_revU.json` (Rev U, 2026-11-03)
+- Mass, CG, and T/W: `current-specification/auw_ledger.json` (`tools/auw_ledger.py`) and
+  `docs/flight_envelope.md`
+- [REF-EDF-003] QX-Motor 64 mm 12-blade EDF with QF2822 motor; [REF-ACT-006] KST CM07 servo
+  (full entries in `REFERENCES.md`)
 
 ---
 
@@ -267,7 +327,7 @@ Licensed by Steve Griffing, PE(CSE), CISSP-ISSEP, CPP, according to what each fi
 
 See `docs/attribution_and_licensing.md` for the full policy, the per-subsystem `LICENSE`
 federation map, and the CERN-OHL-W "Available Component" treatment of upstream
-canonical-reference geometry. Revision U, November 2026.
+canonical-reference geometry. Revision U, December 2026.
 
 ## Attribution
 
@@ -280,10 +340,11 @@ canonical-reference geometry. Revision U, November 2026.
 
 | Component | Original Author | Source | License | Derivative Notes |
 |-----------|----------------|--------|---------|-----------------|
-| Hull | misubisu | [thingiverse.com/thing:7330462](https://www.thingiverse.com/thing:7330462) | CC BY-SA 4.0 (Available Component under CERN-OHL-W 2.0) | Scaled to 24 in, hollowed to 0.079 in (2.0 mm) CF-PETG shell, foam-filled |
+| Hull | misubisu | [thingiverse.com/thing:7330462](https://www.thingiverse.com/thing:7330462) | CC BY-SA 4.0 (Available Component under CERN-OHL-W 2.0) | Scaled to 24 in, hollowed to a 0.079 in (2.0 mm) SLS DuraForm PA CF shell, foam-filled |
 | Nozzle mechanism concept | BamJr | [thingiverse.com/thing:2991269](https://www.thingiverse.com/thing:2991269) | CC BY 4.0 | Iris petal concept reference; all Rev O/P/Q nozzle geometry original |
 | Design (hardware/CAD/PCB) | This project | — | CERN-OHL-W 2.0 | All original work: PCBs, mechanical/CAD, wiring |
-| Design (docs/code/scripts) | This project | — | CC BY-SA 4.0 | Firmware spec, tooling, build guides, this document |
+| Design (docs and images) | This project | — | CC BY-SA 4.0 | Specifications, build guides, renders, this document |
+| Design (software) | This project | — | MIT | Firmware, ground software, analysis and CI tools |
 
 ### What This License Covers
 
@@ -296,12 +357,15 @@ Covered under **CERN-OHL-W 2.0** (hardware):
 - Any derived hardware shall carry CERN-OHL-W 2.0 (or a compatible license) and attribute
   all upstream authors
 
-Covered under **CC BY-SA 4.0** (documentation, code, scripts, non-hardware drawings):
+Covered under **CC BY-SA 4.0** (documentation and all images):
 
 - Firmware architecture specifications and algorithm descriptions
 - This design document in all its revisions (A–R and beyond)
-- Build automation/tooling scripts and non-hardware SVG diagrams
+- Renders and SVG diagrams
 - Any derived works shall carry CC BY-SA 4.0 and attribute all upstream authors
+
+Covered under **MIT** (code whose end result is software or firmware): firmware, device trees,
+ground software, and analysis, verification, and CI tools.
 
 Not covered / separate terms:
 
