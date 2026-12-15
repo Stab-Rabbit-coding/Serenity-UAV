@@ -116,7 +116,9 @@ def mesh(name: str, level: float, out: Path) -> Path:
     gmsh.model.mesh.field.setNumber(bl, "Size", FIRST_H)
     gmsh.model.mesh.field.setNumber(bl, "Ratio", BL_RATIO)
     # NbLayers is read only with BetaLaw; Thickness sets the stack (see module docstring).
-    gmsh.model.mesh.field.setNumber(bl, "Thickness", BL_THICK)
+    # Stack scaled with chord (same thickness/chord as the 0.129 m sections): the full 4.84 mm
+    # stack on the 0.093 m tip chord makes gmsh fail with "Edge not recovered" (2026-12-15).
+    gmsh.model.mesh.field.setNumber(bl, "Thickness", BL_THICK * min(1.0, c / 0.129))
     gmsh.model.mesh.field.setNumber(bl, "Quads", 1)
     gmsh.model.mesh.field.setNumbers(bl, "FanPointsList", [te_u])
     gmsh.model.mesh.field.setAsBoundaryLayer(bl)
