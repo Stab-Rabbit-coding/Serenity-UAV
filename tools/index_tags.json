@@ -11117,6 +11117,13 @@
       ],
       "archived": false
     },
+    "docs/THEME_N_LESSONS_LEARNED_2026-12-15.md": {
+      "description": "Theme N Lessons Learned: Nacelle Mechanical Close (in progress), S1 to S7 (2026-12-15)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md": {
       "description": "Theme N open-item sweep (2026-12-14)",
       "tags": [
@@ -15342,6 +15349,13 @@
       ],
       "archived": false
     },
+    "docs/solutions/workflow-issues/a-sprint-is-not-a-session-hand-over-through-one-status-block.md": {
+      "description": "Context",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/solutions/workflow-issues/cloud-container-pauses-background-runs-when-idle.md": {
       "description": "Problem",
       "tags": [
@@ -18999,6 +19013,7 @@
       "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md",
       "docs/THEME_N_DECISION_BRIEFS.md",
+      "docs/THEME_N_LESSONS_LEARNED_2026-12-15.md",
       "docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md",
       "docs/TILT_ACTUATOR_OPTIONS.md",
       "docs/TILT_ACTUATOR_SELECTION.md",
@@ -19546,6 +19561,7 @@
       "docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md",
       "docs/solutions/runtime-errors/pcbnew-flip-segfault-before-board-add.md",
       "docs/solutions/workflow-issues/a-recorded-route-or-clearance-goes-stale-when-its-part-changes.md",
+      "docs/solutions/workflow-issues/a-sprint-is-not-a-session-hand-over-through-one-status-block.md",
       "docs/solutions/workflow-issues/cloud-container-pauses-background-runs-when-idle.md",
       "docs/solutions/workflow-issues/derived-target-assumes-unbuilt-work.md",
       "docs/solutions/workflow-issues/design-reserve-hardened-into-requirement.md",
