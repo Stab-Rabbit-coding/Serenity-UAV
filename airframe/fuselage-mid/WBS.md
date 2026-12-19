@@ -1455,8 +1455,9 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
       load line leaves the belly (KD7: under the tilt pivot, Y 339.4 mm, inside the panel field
       Y 298-424), so it may mount on the panel; boards such as the Cargo Observer are oriented
       for airflow (`airframe/AGENTS.md` "No PCB is an air dam"). The owner states the fairlead
-      goes at the CG; KD7 records the pivot, chosen over the hover CG. In trimmed hover the CG
-      lies on the pivot (R23), so the two agree once the CG work closes; owner to confirm.
+      goes at the CG; KD7 records the pivot, chosen over the hover CG. Owner 2026-12-19: the
+      fairlead station and the panel attachments are Theme H work (S7 winch, S8 cargo), settled
+      there, not in the BOM cleanup.
 - [ ] **TEDF-11** — [STD] Separate parts: pusher shroud, valves, screen frame, flow
     guides, belly panel and its captive fasteners, window cover. Needs OD-22. Plan U11. (S49)
 - [ ] **TEDF-12** — [ADV] CFD case, still air and cruise. Plan U12. (S50)
