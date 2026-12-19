@@ -68,8 +68,8 @@ cited in that file, so U1 shall replace it with a cited value before any mass is
 - R1. One FDM material source (`tools/fdm_materials.py`) carries the PA12-CF flight material's density,
   XY strength and modulus, and build-axis (Z) values, each cited [REF-ID §...]; a missing value
   is written UNVERIFIED with its basis and a coupon-test item (root `AGENTS.md` §5).
-- R2. An FDM wall rule replaces OD-25, by load category and backing, stated in extrusion widths
-  and inches (mm).
+- R2. Skins are 0.060 in (1.52 mm) PA12-CF with 0.5 in (12.7 mm) of 2 lbm/ft³ pour foam behind
+  them wherever possible (owner 2026-12-19); thicker walls only with a stated load basis.
 - R3. Every printed part has an FDM orientation chosen so its critical stress lies in the layer
   plane, fits the OD-27 envelope, and has its support and overhang needs listed.
 - R4. The forward hull splits at a collared joint with a 2-wall contact annulus and a
@@ -89,8 +89,12 @@ Each unit is one PR (`docs/SPRINT_GOVERNANCE.md`). Est. = sessions, optimistic /
   catalog it, and carry its XY and build-axis (Z) properties and density. Derive the effective
   density and stiffness at the root §7 infill from a cited source, or mark them UNVERIFIED and
   open a coupon test. Exit: module, unit test, REFERENCES rows. Est. 1/2/3.
-- **FDM-U2 — Wall rule.** FDM replacement for `docs/SLS_MIN_WALL_THICKNESS.md`; update root §7.
-  Exit: doc and a checker. Est. 1/1/2.
+- **FDM-U2 — Wall rule.** Owner rule 2026-12-19: wherever possible, every skin is 0.060 in
+  (1.52 mm) PA12-CF backed by 0.5 in (12.7 mm) of 2 lbm/ft³ (32 kg/m³) pour foam (root §7). This
+  unit replaces `docs/SLS_MIN_WALL_THICKNESS.md` with it, lists each wall that must stay thicker
+  with its load basis, sets perimeters and extrusion width for a 0.060 in wall, and re-shells the
+  hull, nacelle and wing skins (Blender hollowing pipeline). Exit: doc, checker, re-baked
+  meshes. Est. 2/3/5.
 - **FDM-U3 — DFM and orientation audit.** FDM versions of `sls_dfm_audit.py` and
   `sls_print_orientation.py`; prune the 17 stale rows. Exit: JSON plus per-part table. Est. 1/2/3.
 - **FDM-U4 — Forward hull split, ON HOLD** (owner 2026-12-19: do not split until the makerspace
