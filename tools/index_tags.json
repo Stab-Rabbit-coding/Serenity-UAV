@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-19",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -826,6 +826,13 @@
       "archived": false
     },
     "airframe/datasheets/Rhino-1411-4111-Infusion-Resin-TDS.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/datasheets/SUNLU_PA12-CF_TDS_SL-TE-WI-108_A1.pdf": {
       "description": "PDF document",
       "tags": [
         "structural"
@@ -10898,6 +10905,13 @@
       ],
       "archived": false
     },
+    "docs/FDM_U6_MARGIN_RECHECK.md": {
+      "description": "FDM-U6 margin re-check, first pass (SLS PA CF \u2192 FDM PA12-CF)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/FIRST_FLIGHT_READINESS.md": {
       "description": "Serenity UAV \u2014 First-Flight Readiness: Open-Item Rollup",
       "tags": [
@@ -11494,6 +11508,55 @@
     },
     "docs/coupon-requests/README.md": {
       "description": "Coupon request drafts (PA12-CF materials)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/general-arrangement/SUAV-GA-001.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/general-arrangement/SUAV-GA-001_dimensions.json": {
+      "description": "JSON data (6 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/general-arrangement/SUAV-GA-001_sheet1.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/general-arrangement/SUAV-GA-001_sheet2.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/parts/SUAV-PRT-001.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/parts/SUAV-PRT-001_index.json": {
+      "description": "JSON data (7 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/parts/SUAV-PRT-001_index.md": {
+      "description": "SUAV-PRT-001 \u2014 Printed-part drawing index",
       "tags": [
         "documentation"
       ],
@@ -13406,6 +13469,20 @@
     },
     "docs/plans/2026-12-12-001-feat-foam-core-wing-plan.md": {
       "description": "Foam-Core Wing - Plan",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md": {
+      "description": "Airframe SLS to FDM Reversion - Plan",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/plans/2026-12-19-002-feat-dimensioned-drawing-package-plan.md": {
+      "description": "Dimensioned Drawing Package - Plan",
       "tags": [
         "documentation"
       ],
@@ -17191,6 +17268,14 @@
       ],
       "archived": false
     },
+    "tools/blender_drawing_views.py": {
+      "description": "blender_drawing_views.py -- render orthographic line-art views of STL parts for drawings.",
+      "tags": [
+        "build-tooling",
+        "cad-mesh"
+      ],
+      "archived": false
+    },
     "tools/brief_g_esc_pivot_fig.py": {
       "description": "brief_g_esc_pivot_fig.py -- six-check figure for Owner Decision Brief G (ESC fit, pivot, F1).",
       "tags": [
@@ -17533,6 +17618,20 @@
       ],
       "archived": false
     },
+    "tools/fdm_materials.py": {
+      "description": "fdm_materials.py -- single source of FDM flight-material properties (OD-26/OD-27, WBS \u00a70.16",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/fdm_whatif.py": {
+      "description": "fdm_whatif.py -- run a Serenity sizing tool with sls_materials.PA_CF replaced by the FDM PA12-CF",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/flight_envelope_endurance.py": {
       "description": "Flight-envelope and hover-endurance recompute for the split-battery aircraft.",
       "tags": [
@@ -17583,8 +17682,22 @@
       ],
       "archived": false
     },
+    "tools/gen_ga_drawings.py": {
+      "description": "gen_ga_drawings.py -- general-arrangement drawing sheets for the whole aircraft (issue #334).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/gen_head_cell_rail.py": {
       "description": "gen_head_cell_rail.py -- generate the head-cell rail (head piece), stop,",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/gen_part_drawings.py": {
+      "description": "gen_part_drawings.py -- dimensioned 2D drawings of every printed STL (issue #334).",
       "tags": [
         "build-tooling"
       ],
@@ -18654,6 +18767,20 @@
       ],
       "archived": false
     },
+    "tools/tests/test_fdm_materials.py": {
+      "description": "Tests for tools/fdm_materials.py (FDM-U1): values match TDS SL-TE-WI-108 A/1 [REF-MAT-019].",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_gen_ga_drawings.py": {
+      "description": "Tests for tools/gen_ga_drawings.py view geometry and dimension formatting.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_gen_todo_date_stamp.py": {
       "description": "Unit tests for the TODO.md date stamp in tools/gen_todo_from_wbs.py (action A7).",
       "tags": [
@@ -19118,6 +19245,7 @@
       "docs/DOC_TEMPLATES.md",
       "docs/ESC_RATING_OD3_BRIEF.md",
       "docs/ETHERNET_PHY_TRADE.md",
+      "docs/FDM_U6_MARGIN_RECHECK.md",
       "docs/FIRST_FLIGHT_READINESS.md",
       "docs/FIXED_NOZZLE_FALLBACK.md",
       "docs/LANDING_GEAR_ANALYSIS.md",
@@ -19197,6 +19325,13 @@
       "docs/coupon-requests/03_shapeways_pa12-carbon-reinforced.md",
       "docs/coupon-requests/04_crp-usa_windform-xt-2-0.md",
       "docs/coupon-requests/README.md",
+      "docs/drawings/general-arrangement/SUAV-GA-001.pdf",
+      "docs/drawings/general-arrangement/SUAV-GA-001_dimensions.json",
+      "docs/drawings/general-arrangement/SUAV-GA-001_sheet1.png",
+      "docs/drawings/general-arrangement/SUAV-GA-001_sheet2.png",
+      "docs/drawings/parts/SUAV-PRT-001.pdf",
+      "docs/drawings/parts/SUAV-PRT-001_index.json",
+      "docs/drawings/parts/SUAV-PRT-001_index.md",
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
@@ -19456,6 +19591,8 @@
       "docs/plans/2026-11-19-001-feat-flight-engineer-split-relayout-plan.md",
       "docs/plans/2026-12-04-1553-airframe-docs-sync-plan.md",
       "docs/plans/2026-12-12-001-feat-foam-core-wing-plan.md",
+      "docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md",
+      "docs/plans/2026-12-19-002-feat-dimensioned-drawing-package-plan.md",
       "docs/plans/feedback-sweep-plan.md",
       "docs/procurement/pa12cf_us_sources_research.md",
       "docs/references/108090023_STS3215-C001_Datasheet.pdf",
@@ -20399,6 +20536,7 @@
       "airframe/datasheets/PA-602-CF-Data-Sheet-2021.pdf",
       "airframe/datasheets/RW-PS-070-Stock-Plate-Panel-Angle-Tolerance-Sheet.pdf",
       "airframe/datasheets/Rhino-1411-4111-Infusion-Resin-TDS.pdf",
+      "airframe/datasheets/SUNLU_PA12-CF_TDS_SL-TE-WI-108_A1.pdf",
       "airframe/datasheets/StratasysDirect-LS-Nylon-12-CF-Datasheet-0317.pdf",
       "airframe/datasheets/T700GDataSheet.pdf",
       "airframe/diagrams/cargo-rear.png",
@@ -21178,6 +21316,7 @@
       "gcs/skipper/hardware/gimbal/openscad/skipper_gimbal_pan.scad",
       "gcs/skipper/hardware/gimbal/openscad/skipper_gimbal_tilt.scad",
       "graphical-build-guide/shellview/port_wall.stl",
+      "tools/blender_drawing_views.py",
       "tools/purge_stale_fcstd_objects.py",
       "tools/scad_flatten.py"
     ],
@@ -23329,6 +23468,7 @@
       "tools/bay_a_thermal_budget.py",
       "tools/bhd02_option_study.py",
       "tools/bhd10_aft_strip_options.py",
+      "tools/blender_drawing_views.py",
       "tools/brief_g_esc_pivot_fig.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
@@ -23376,6 +23516,8 @@
       "tools/export_landing_gear_stls.py",
       "tools/export_pcb_step.py",
       "tools/fasteners_sae.py",
+      "tools/fdm_materials.py",
+      "tools/fdm_whatif.py",
       "tools/flight_envelope_endurance.py",
       "tools/frame_inventory.py",
       "tools/gear_box_concept_fit.py",
@@ -23383,7 +23525,9 @@
       "tools/gen_bay_a_fwd_mounts.py",
       "tools/gen_build_guide_cards.py",
       "tools/gen_cargo_void_formers.py",
+      "tools/gen_ga_drawings.py",
       "tools/gen_head_cell_rail.py",
+      "tools/gen_part_drawings.py",
       "tools/gen_todo_from_wbs.py",
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
@@ -23526,6 +23670,8 @@
       "tools/tests/test_esc80_cooptimize.py",
       "tools/tests/test_export_pcb_step.py",
       "tools/tests/test_fasteners_sae.py",
+      "tools/tests/test_fdm_materials.py",
+      "tools/tests/test_gen_ga_drawings.py",
       "tools/tests/test_gen_todo_date_stamp.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",

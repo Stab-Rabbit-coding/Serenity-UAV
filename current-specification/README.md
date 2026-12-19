@@ -6,6 +6,12 @@ See `docs/attribution_and_licensing.md`.
 changelog).  
 **Last updated:** 2026-12-05 (airframe text reconciled, issue #318)
 
+> [!NOTE]
+> **Print process changed to FDM (owner 2026-12-19, issue #335; OD-26).** Flight-article parts are
+> no longer SLS. SLS text below is the record until plan
+> `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md` re-sizes, re-masses and re-documents each
+> part for FDM (root `WBS.md` §0.16, root `AGENTS.md` §7).
+
 > Bill of Materials, component specifications, and system-level design parameters for
 > Serenity UAV in JSON and CSV formats. **`bom_revU.json` / `bom_revU.csv` (2026-11-03) are the
 > authoritative baseline for Phase 5 assembly and beyond.** The Rev U BOM carries the Rev T BOM forward with one change set: head+cargo is now one SLS

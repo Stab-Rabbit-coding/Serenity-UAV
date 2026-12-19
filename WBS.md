@@ -370,6 +370,27 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 - [ ] Lever rib over the CF frame (Y 572–620) + forward 2×M3 tie; CF plate bearing coupon (§10.3)
 - [ ] Skid-tip-to-hull measure-and-shim step at assembly, or owner accepts a 0.45 mm worst-case hull margin (§10.5)
 
+### 0.16 — Airframe SLS → FDM Reversion (owner 2026-12-19, issue #335; OD-26)
+
+→ detail: `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md`. Supersedes §0.13 as the flight-article print process; §0.13 stays as history.
+
+**Decision (design shift, root AGENTS.md §10 step 1).** Every flight-article printed part moves from SLS (DuraForm PA CF / PA11, service bureau) to FDM. **Why:** owner video call with CFD-USA, 2026-12-19 (owner report in issue #335 and the project thread; verbal, no written quote): use FDM rather than SLS unless the build is commercial; SLS certification testing would cost over $100,000, and each SLS printing of Serenity at least $7,000 and possibly $15,000. **Considered and rejected:** staying on SLS (cost, above). **Not yet evaluated:** SLS for any single part that cannot meet its margins in FDM (plan U6 lists it as a fallback, owner decision per part). **Affected:** all printed parts (77 rows in `docs/sls-study/sls_print_orientation.json`), root `AGENTS.md` §7, `tools/sls_*.py`, `tools/check_bom_mesh_sync.py`, `tools/auw_ledger.py`, BOM printed-part masses, `docs/MATSPEC_SLS_PA_CF.md`, `docs/SLS_MIN_WALL_THICKNESS.md`; OD-13 (SLS vendor) and OD-25 (SLS wall rule) are superseded.
+
+**Envelope finding (2026-12-19, trimesh extents of the published STLs):** the forward hull section `head_cargo_shell24_2mm_merged` is 7.79 × 17.11 × 7.93 in (198 × 435 × 202 mm), the only part larger than a 10 in (254 mm) cube; the aft section `middle_rear_shell24_2mm_merged` is 6.96 × 9.97 × 6.40 in (177 × 253 × 163 mm), 0.03 in (0.7 mm) inside 10 in; all 60 other rows with a published STL fit a 10 in cube. 17 orientation-table rows name STLs that are no longer in the tree (15 nacelle parts; the two hulls ship only as tarballs).
+
+- [x] Decision recorded here, OD-26 in plan §5, root `AGENTS.md` §7 rewritten for FDM (2026-12-19)
+- [ ] OD-27a (owner): FDM printer envelope. Owner 2026-12-19: the makerspace handles **at least 14 × 14 × 13 in (355.6 × 355.6 × 330.2 mm)**, possibly larger; owner is confirming. At 14 in only the forward hull (17.11 in long) exceeds it. **Do not split any part until the owner confirms the envelope.**
+- [x] OD-27b (owner 2026-12-19): flight FDM material is **PA12-CF filament with 20 % carbon fiber** (owner correction 2026-12-19: the 20 % is fiber content, not infill; infill stays at the existing FDM rule, root §7, until FDM-U2). The owner gave a retail listing only as an example of the filament type, not an endorsement; per root §5 no property is taken from a seller listing. CF-PETG is retired as the flight material
+- [x] FDM-U1 FDM material source `tools/fdm_materials.py` (2026-12-19): SUNLU PA12-CF, TDS SL-TE-WI-108 A/1 [REF-MAT-019] (owner-supplied); density 1.08 g/cm³ (0.0390 lbm/in³), XY tensile 86 MPa (12.5 ksi), flexural 160 MPa (23.2 ksi), flexural modulus 5,800 MPa (841 ksi); specimens at 100 % infill. owner-confirmed 2026-12-19 as the TDS on SUNLU's PA12-CF20 product page (20 % from the product name, not printed on the TDS); UNVERIFIED: tensile modulus (flexural used), all Z values (0.5 knockdown ASSUMED), effective density and stiffness at partial infill
+- [ ] FDM-U1-COUPON X/Y/Z tensile and flexural coupons (ISO 527 / ISO 178 geometry) printed on the makerspace printer in the procured PA12-CF lot at the §7 settings, to replace the ASSUMED Z knockdown and the partial-infill values in `tools/fdm_materials.py`
+- [x] Skin rule (owner 2026-12-19): wherever possible, every skin is **0.060 in (1.52 mm) PA12-CF backed by 0.5 in (12.7 mm) of 2 lbm/ft³ (32 kg/m³) pour foam**; root `AGENTS.md` §7. ESTIMATE: thinning the two 2.0 mm (0.079 in) hull shells (606.8 + 394.3 cm³ measured 2026-12-19) to 0.060 in removes about 24 % of their volume, about 238 cm³ (14.5 in³), if the shells are uniform 2.0 mm
+- [ ] FDM-U2 FDM wall and perimeter rule replacing OD-25 (`docs/SLS_MIN_WALL_THICKNESS.md`): apply the 0.060 in skin + 0.5 in foam rule to every skin; list each wall that must stay thicker with its load basis; set PA12-CF perimeters and extrusion width for a 0.060 in wall
+- [ ] FDM-U3 FDM DFM and orientation audit (bed fit, overhang and support, critical stress across layers) replacing `sls_dfm_audit.py` and `sls_print_orientation.py`; prune the 17 stale rows
+- [ ] FDM-U4 (ON HOLD for OD-27a, owner 2026-12-19) Split the forward hull only if the confirmed envelope is shorter than 17.11 in at a collared joint (2-wall annulus and positive-stop shoulder, root §7); the aft section (9.97 in long) fits with 4.0 in (102 mm) to spare
+- [ ] FDM-U5 Re-base BOM printed masses and the AUW ledger on the FDM density; `check_bom_mesh_sync.py` and hover/payload T/W re-reported (payload T/W is 1.17 against the 1.2 floor before this change)
+- [ ] FDM-U6 Re-run every margin tool on the FDM allowables; list each failure with its fix options (thicken, re-orient, metal or CF insert, or SLS for that part) for the owner — *first pass 2026-12-19 (`docs/FDM_U6_MARGIN_RECHECK.md`, `tools/fdm_whatif.py`): no margin falls on the ASSUMED 0.5 Z factor; 0.060 in skin passes only foam-backed; final after FDM-U1-COUPON and U2*
+- [ ] FDM-U7 Retire SLS-only rules and geometry (powder-escape holes kept only where they serve as foam-fill ports); archive the SLS material spec; refresh README, airframe README and build guide
+
 ---
 
 ### 0.15 — Mass Reduction (STANDING REQUIREMENT, always open; owner 2026-12-14)
@@ -925,6 +946,7 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [ ] Rewrite build-guide Phase 2/3 steps for the Rev T mechanism (after D2)
 - [x] Create bom_revQ.json + bom_revQ.csv
 - [x] 1.5.7 Consolidate CLAUDE.md/AGENTS.md into one AGENTS.md
+- [ ] 1.5.8 Dimensioned drawing package for print shops (issue #334): GA views, every printed part, every PCB — `docs/WBS.md` §1.8
 
 ### 1.6 — Rev Q: Repo-Wide Architecture Propagation
 → detail: `docs/WBS.md` §1.6

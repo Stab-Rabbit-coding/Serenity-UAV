@@ -8,6 +8,12 @@ Claude Opus 5.5 (Anthropic) under the author's direction.
 **Tools:** `tools/sls_dfm_audit.py` (rules check, every printed STL),
 `tools/sls_materials.py` (single source of SLS allowables)
 
+> [!NOTE]
+> **Print process changed to FDM (owner 2026-12-19, issue #335; OD-26).** Flight-article parts are
+> no longer SLS. SLS text below is the record until plan
+> `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md` re-sizes, re-masses and re-documents each
+> part for FDM (root `WBS.md` §0.16, root `AGENTS.md` §7).
+
 > [!CAUTION]
 > **ENGINEERING REVIEW REQUIRED.** The margins below use datasheet XY values.
 > PA CF build-axis factors are now 0.44 (strength) and 0.35 (modulus), replacing
