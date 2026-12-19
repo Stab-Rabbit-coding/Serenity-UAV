@@ -244,11 +244,11 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   the cff9fb4 pod fails the same way), so the tool aborts; loaded body by body,
                   the pod comes in empty and its pod-relative checks are void. The wing-fixed wire
                   check over the sweep ran and was 0 mm3 (2026-12-14).
-            - [ ] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found
-                  2026-12-14).** The pod's WA-R11 nav port (az 210 deg) ends under the trunnion flange,
-                  which is solid there, and no design takes the wing-fixed lead through 147 deg of
-                  relative rotation. Needs a crossing design (slot or clock-spring loop in the joint
-                  gap, or a route through the spar bore against the EMI separation rule).
+            - [ ] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found 2026-12-14).**
+                  **OWNER DECIDED 2026-12-19:** route it through the spar-bore centre twist with the 4 x 10 AWG (option A).
+                  Fit: WIRE-28AWG-NAC (OD UNVERIFIED, no maker data; the wing bore allows 0.126 in (3.2 mm)) and the F_NOZ pair fit
+                  the 0.224 in (5.7 mm) centre void. No EMI separation rule is written in the repo. Open: measure the lead OD,
+                  draw the pod-side exit (WA-R11 port ends under the solid flange), add it to `--stage wires`.
             - [x] **NAC-64-TILT-STOPS — mechanical tilt hard stops.** DONE 2026-12-14 (owner: shaft-slot
                   ends). The wing-fixed 4 mm drive shaft is the stop pin; the trunnion flange's shaft slot
                   ends (`nacelle_trunnion_64mm.scad` SLOT_A0/A1) stop a loose brass sleeve
@@ -1226,7 +1226,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         - [x] Gates re-run on the converted parts: drive tool, ESC webs both sides, housings A and
               B; the pods, trunnions, pinions and covers were re-baked.
         - [x] NAMED EXCEPTION: the QF2822 motor's own M3 mount threads.
-        - [ ] **Owner decision (HELD at M3):**
+        - [x] **Owner decision (HELD at M3):** CLOSED 2026-12-19 (triage): decided 2026-12-12 by the fit choices below.
               - ESC bay cover screws, inserts and disconnect studs. A #4-40 insert grows the boss to
                 7.54 mm and drops the servo-pocket ESC web to 2.55 mm, below 2.6 mm.
               - Stage-2 motor-mount retention inserts. 0.88 mm would remain to the bore, below the

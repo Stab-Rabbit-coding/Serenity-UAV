@@ -27,12 +27,12 @@ duplicated here.
 | Disposition | Count | Meaning |
 | --- | ---: | --- |
 | Carry | 23 | Open by nature: needs a bench, a built part or outside data. Goes to a physical block (P1 to P3) or the owner. |
-| CLOSED | 14 | Closed in this change, with evidence in the WBS note. |
+| CLOSED | 16 | Closed in this change, with evidence in the WBS note (two added by owner decisions 2026-12-19, see the update below). |
 | Re-scope | 12 | Open, but the answer changes when the nacelles are re-shelled to the FDM skin rule (PR #338) or the SLS rules retire (FDM-U6, FDM-U7). Re-run there; closing now would close stale evidence. |
-| Agent, open | 12 | Agent work with no outside input. Not started here; it is queued behind PR #338 where the mesh will change. |
+| Agent, open | 13 | Agent work with no outside input. Not started here; it is queued behind PR #338 where the mesh will change. |
 | Move | 9 | Belongs to another theme or repository. Stays open here until that sprint takes it. |
 | Umbrella | 6 | Parent items that close when their children do. |
-| Owner decision | 3 | Needs an Owner Decision Brief first. |
+| Owner decision | 0 | All three settled 2026-12-19 (update below). |
 | Owner closed | 1 | Closed by the owner on 2026-12-19; PR #338 records it. |
 | Blocker | 1 | Blocks the S6 exit. |
 | Dormant | 1 | Applies only if a bench test fails. |
@@ -70,10 +70,19 @@ the gates, in the order they clear.
    and PR #338.
 2. **After PR #338 (nacelle re-shell):** the 12 re-scoped items and 12 agent items re-run on the
    new pods. NAC-64-OD17-BREACH keeps its CAUTION until the both-sides re-measure passes.
-3. **Three Owner Decision Briefs:** the nav 3-core crossing (NAC-64-NAV-CROSS), the held SAE
-   inserts at M3 (NAC-64-SAE) and the unscreened bay louvre and drain.
+3. **Owner decisions:** settled 2026-12-19 (update below).
 4. **Carry items** move to P1 to P3 with the owner. They are bench and procurement work, not
    agent work, so Theme N exits with them recorded as carried (plan rule 3).
+
+## Update 2026-12-19 (owner decisions)
+
+- **Nav 3-core crossing (NAC-64-NAV-CROSS):** route it through the spar-bore centre twist with the four
+  10 AWG feeds. Stays open for the lead OD, the pod-side exit and `--stage wires`. No EMI separation rule
+  is written in the repo.
+- **ESC bay louvres:** keep the 1.2 mm slots with a fine mesh behind them; no drain, because the nacelle
+  rotates and has no fixed low point. Closed; the mesh is specified when the covers are next regenerated.
+- **SAE inserts held at M3:** this triage listed it as open, but the owner decided it 2026-12-12. Closed.
+- PR #338 (nacelle re-shell) merged 2026-12-19 18:50 UTC, so the "after PR #338" items can run now.
 
 ## Register
 
@@ -99,7 +108,7 @@ FDM unit, or a repository.
 | 200 | Theme N build-guide review (umbrella) | Umbrella | Theme B, S29; kids below | Nine open sub-items; each is an open step in the build guide. |
 | 232 | NAC-64-FAIR-CFD | Re-scope | Theme N S2, after FDM-U2 | Re-run the OD-17 junction CFD once the tip fairing is re-skinned. |
 | 235 | NAC-64-ASM-POD-MANIFOLD | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Re-shelled pods are new meshes; re-test the loader on them. |
-| 240 | NAC-64-NAV-CROSS | Owner decision | Theme N S2, brief first | No design takes the nav 3-core across 147 deg of tilt: slot, clock-spring loop, or spar bore against the EMI rule. |
+| 240 | NAC-64-NAV-CROSS | Agent, open | Theme N S2 | Owner decided 2026-12-19: through the spar-bore centre twist. Measure the lead OD, draw the pod exit, add to `--stage wires`. |
 | 256 | NAC-64-TILT-BUSH | Agent, open | Theme N S6, after PR #338 | Bushing seats need the wing tip pad; PR #338 rebuilds the wing. |
 | 259 | NAC-64-ESC-RETAIN | Agent, open | Theme N S4 follow-on | Board retention is not specified; Open-Secure-ESC #23 states the boards sit on the ledges and the covers hold them. Write that into the spec and check it. |
 | 261 | NAC-64-SPAR-LEN | Agent, open | Theme N S6, after PR #338 | Cut length follows the wing root and the OD-17 joint shift; compute on the re-shelled wing. |
@@ -135,7 +144,7 @@ FDM unit, or a repository.
 | 1069 | NAC-64-SPECK | Re-scope | FDM-U2 nacelle re-shell (PR #338) | A zero-volume sliver in the old pod. |
 | 1177 | NAC-64-ASM-04 | Agent, open | Theme N S5 follow-on, after FDM-U2 | Add 6804 bearings, phase and nav leads, and hull clearance at tilt to the check. |
 | 1194 | NAC-64-SAE (nacelle batch) | Umbrella | Theme N S5 follow-on | One owner decision held (below). |
-| 1210 | NAC-64-SAE owner decision (held at M3) | Owner decision | Theme N S5 follow-on, brief first | Insert and boss sizes against the 0.102 in (2.6 mm) ESC web and the stage-2 mount bore. |
+| 1210 | NAC-64-SAE owner decision (held at M3) | CLOSED | Theme N S5 (done) | Already decided 2026-12-12 by the fit choices under it (#2-56 covers, #6-32 studs); the box was never checked. |
 | 1248 | NAC-64-SVC-01 | Carry | Theme B, S29 and P2 | Install and remove path is adopted; the build guide must carry it and a fit trial proves it. |
 | 1268 | OD-3 decided (record) | CLOSED | Theme N S4 (done) | Decision record; conditions tracked in ESC70-QUAL and FUSE-COORD. |
 | 1280 | NAC-64-ESC70-QUAL | Carry | P3 (bench), Open-Secure-ESC | Thermal, desync, SOA and ripple tests on a built board. |
@@ -171,7 +180,7 @@ FDM unit, or a repository.
 | ---: | --- | --- | --- | --- |
 | 90 | Servo-drive verification (U8) | Carry | P3 (bench) | Hinge moment, sweep, stall current, fail-open. |
 | 734 | LG-HOVER-01 hover clearance | Move | Theme G, S12 (OD-5) | Thin margin (+0.08 in at 5 deg, -0.16 in at 8 deg); the owner re-confirms. |
-| 1017 | Bay is an unfiltered path to the fan | Owner decision | Theme N S4 follow-on, brief first | Decide whether the 1.2 mm louvre slot is acceptable unscreened, and the drain. |
+| 1017 | Bay is an unfiltered path to the fan | CLOSED | Theme N S4 (done) | Owner decided 2026-12-19: 1.2 mm slots plus a fine mesh behind them; no drain (the nacelle rotates). |
 | 1031 | Bay velocity not verified | Carry | P3 (bench) or CFD | K = 3 is ASSUMED. |
 | 1151 | Pilot.md section 13 J_ENC row | Move | Theme A, S14 (Pilot route) | Obsolete connector; remove it from the schematic and the table. |
 | 1180 | AK7455 off-axis bench validation | Carry | P3 (bench) | 10-70 mT, INL calibration, ERROR pin. |
@@ -186,7 +195,7 @@ FDM unit, or a repository.
 
 - No edit to the plan. Sprint status lines for S2, S4 and S6 should be replaced when PRs #336 and
   #338 merge, so this change does not collide with them.
-- No sprint tags written into the WBS items of the 68 open items, for the same reason. This
+- No sprint tags written into the WBS items of the open items, for the same reason. This
   register is the map until then.
 - No mesh-based re-measure (OD-17 breach, hollow skin, slivers). The nacelle pods are about to
   change under PR #338, so a pass now would be on a part that is being replaced.
