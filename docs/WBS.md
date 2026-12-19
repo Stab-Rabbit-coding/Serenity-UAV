@@ -1002,7 +1002,7 @@ and a dimensioned 2D drawing of every printed piece and every PCB.
 - [ ] DRW-PCB — one fabrication drawing per PCB (Bus-Gateway, Commo, Encoder, FlightEngineer, Observer, Pilot, TACCO; NoNFO-Pilot-PB2 when its board exists): outline, mounting holes, thickness and stack-up, drill table, from `kicad-cli` exports
 - [ ] DRW-STD — catalog the drawing standards used (ASME Y14.3 views, Y14.5 dimensioning) in `REFERENCES.md` from a verified copy before any drawing cites a section
 - [ ] DRW-DUP — dorsal antenna fin STL has no frame-R2 header and sits at the origin; bake it to its installed position so the GA can show it
-- [ ] REF-MAT-019-URL — locate SUNLU's official URL for the PA12-CF data sheet SL-TE-WI-108 A/1 and verify it against the committed copy (sunlu.com was not reachable from the build container on 2026-12-19); `REFERENCES.md` marks it requires verification
+- [ ] REF-MAT-019-URL — locate SUNLU's official URL for the PA12-CF data sheet SL-TE-WI-108 A/1 and verify it against the committed copy (owner confirmed 2026-12-19 it came from SUNLU's PA12-CF20 product page; the URL itself was not recorded and sunlu.com is not reachable from the build container); `REFERENCES.md` marks it requires verification
 
 ## §5.1 — FCC (external radio systems)
 
