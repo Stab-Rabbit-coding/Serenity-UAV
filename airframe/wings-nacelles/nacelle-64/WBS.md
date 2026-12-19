@@ -15,6 +15,20 @@
 
 The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md`](../tilt-spar/WBS.md).
 
+- [ ] **NAC-64-FDM-SKIN — re-shell the pods to the FDM skin rule (owner 2026-12-19).** Owner: "Apply the
+    0.060\" skin + foam rule to the nacelles and wings" (root `AGENTS.md` §7; root `WBS.md` §0.16
+    FDM-U2b). Today the pod's outer wall is 0.100 in (2.54 mm) forward of Z 100 mm, ramping to
+    0.315 in (8.0 mm) by Z 140 (`tools/nacelle_hollow_profile.py`), with an empty annulus and four
+    vented webs. Measured 2026-12-19 from the pod's skin grid: the annulus between the duct wall and
+    the skin is 0.21 to 0.75 in (5.2 to 19.0 mm) deep, so after a 0.060 in skin the foam fills it to
+    the duct wall nearly everywhere. Conflicts to settle before geometry changes: the BOM
+    `FOAM-PU-2LB` row says "do NOT foam nacelle"; the 4 × 10 AWG feed route (S2) and the ESC bays'
+    aspirated cooling air (louvres → bay → discharge ports) both run in that annulus. Owner choice
+    posted 2026-12-19 (recommended: foam the annulus, keep the ESC bays, disconnect bay, trunnion
+    keep-out and a printed 0.060 in conduit for the 10 AWG run foam-free). After the change: re-run S1
+    sweep, S2 `--stage wires`, S3 pivot (the aft ramp carried CG and trunnion-load reasons) and datum
+    drift, then re-bake both pods.
+
 - [ ] **NAC-64-SERVO-01 — radial nacelle scale-up for QX-Motor 64 mm tandem EDFs.**
     Owner decision, 2026-10-01: scale the nacelle cross-section radially relative
     to the unchanged aircraft, preserving the QMx canonical nacelle silhouette

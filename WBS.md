@@ -384,6 +384,8 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 - [ ] FDM-U1 FDM material source `tools/fdm_materials.py` for PA12-CF FDM (OD-27b): pick a representative filament with a public manufacturer TDS, cited XY and build-axis (Z) allowables, filament density, and the effective density and stiffness at the root §7 infill; any value without a source is UNVERIFIED, coupon test opened
 - [x] Skin rule (owner 2026-12-19): wherever possible, every skin is **0.060 in (1.52 mm) PA12-CF backed by 0.5 in (12.7 mm) of 2 lbm/ft³ (32 kg/m³) pour foam**; root `AGENTS.md` §7. ESTIMATE: thinning the two 2.0 mm (0.079 in) hull shells (606.8 + 394.3 cm³ measured 2026-12-19) to 0.060 in removes about 24 % of their volume, about 238 cm³ (14.5 in³), if the shells are uniform 2.0 mm
 - [ ] FDM-U2 FDM wall and perimeter rule replacing OD-25 (`docs/SLS_MIN_WALL_THICKNESS.md`): apply the 0.060 in skin + 0.5 in foam rule to every skin; list each wall that must stay thicker with its load basis; set PA12-CF perimeters and extrusion width for a 0.060 in wall
+    - [x] FDM-U2a wings re-shelled 2026-12-19 (owner: apply the rule to nacelles and wings): 0.060 in skin, whole core foamed; detail WING-FDM-SKIN in `airframe/wings-nacelles/WBS.md`
+    - [ ] FDM-U2b nacelles: owner choice open on how the wire and ESC-cooling annulus is foamed; detail NAC-64-FDM-SKIN in `airframe/wings-nacelles/nacelle-64/WBS.md`
 - [ ] FDM-U3 FDM DFM and orientation audit (bed fit, overhang and support, critical stress across layers) replacing `sls_dfm_audit.py` and `sls_print_orientation.py`; prune the 17 stale rows
 - [ ] FDM-U4 (ON HOLD for OD-27a, owner 2026-12-19) Split the forward hull only if the confirmed envelope is shorter than 17.11 in at a collared joint (2-wall annulus and positive-stop shoulder, root §7); the aft section (9.97 in long) fits with 4.0 in (102 mm) to spare
 - [ ] FDM-U5 Re-base BOM printed masses and the AUW ledger on the FDM density; `check_bom_mesh_sync.py` and hover/payload T/W re-reported (payload T/W is 1.17 against the 1.2 floor before this change)
@@ -706,7 +708,7 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [x] NAC-64-ASM-02 — pinion sweep finding RETRACTED (sign error)
 - [x] NAC-64-ASM-03 — bay floor, 0.138 in inserts, mouth open (2026-11-08)
 - [ ] NAC-64-ASM-04 — assembly-check coverage gaps
-- [ ] SPAR-20-AERO — The re-lofted section is no longer S1223 (root 12.1 →…
+- [x] SPAR-20-AERO — closed 2026-12-19 (owner aero sign-off: XFOIL + RANS meet O-3)
 - [ ] SPAR-20-TSCALE — `s1223_section()` carries a note that `t_scale` was…
 - [ ] SPAR-20-ALLOW — No verified CF tube flexural allowable exists in…
 - [x] SPAR-20-WIREOD — closed 2026-11-12 (owner): Daburn 2617/10 (mirror synced 2026-11-23)

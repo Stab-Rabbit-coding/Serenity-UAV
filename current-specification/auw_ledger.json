@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 90386501.810181,
-   "T_W": 1.186859,
+   "I_pitch_gmm2": 90312913.960213,
+   "T_W": 1.201102,
    "cg": [
-    -0.149824,
-    356.244559,
-    157.768977
+    -0.151622,
+    356.31848,
+    157.910572
    ],
-   "k_pitch_mm": 112.131048,
-   "mass_g": 7188.724094
+   "k_pitch_mm": 112.755926,
+   "mass_g": 7103.479052
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90797672.447186,
-   "T_W": 1.170736,
+   "I_pitch_gmm2": 90723727.538608,
+   "T_W": 1.184592,
    "cg": [
-    -0.147788,
-    355.734535,
-    158.193234
+    -0.149538,
+    355.801404,
+    158.337905
    ],
-   "k_pitch_mm": 111.61984,
-   "mass_g": 7287.724094
+   "k_pitch_mm": 112.232708,
+   "mass_g": 7202.479052
   },
   "hover_4000": {
-   "I_pitch_gmm2": 90599402.005294,
-   "T_W": 1.20834,
+   "I_pitch_gmm2": 90523428.470306,
+   "T_W": 1.223107,
    "cg": [
-    -0.152535,
-    355.709948,
-    159.127722
+    -0.1544,
+    355.778691,
+    159.288516
    ],
-   "k_pitch_mm": 113.274432,
-   "mass_g": 7060.924094
+   "k_pitch_mm": 113.916662,
+   "mass_g": 6975.679052
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 100277128.417071,
-   "T_W": 1.205268,
+   "I_pitch_gmm2": 100202440.690082,
+   "T_W": 1.219959,
    "cg": [
-    -0.152148,
-    346.93664,
-    159.385063
+    -0.154002,
+    346.89827,
+    159.54858
    ],
-   "k_pitch_mm": 119.019279,
-   "mass_g": 7078.924094
+   "k_pitch_mm": 119.697837,
+   "mass_g": 6993.679052
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.100277,
-  "I_lbm_in2": 342.664465,
+  "I_kg_m2": 0.100202,
+  "I_lbm_in2": 342.409244,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.685798
+  "k_pitch_in": 4.712513
  },
  "rows_hover": [
   {
@@ -224,24 +224,24 @@
   },
   {
    "cg": [
-    128.8,
-    353.7,
+    129.8,
+    356.5,
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 101.03,
+   "mass_g": 57.15,
    "name": "wing_port_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
   },
   {
    "cg": [
-    -128.8,
-    353.7,
+    -129.8,
+    356.5,
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 101.03,
+   "mass_g": 57.15,
    "name": "wing_stbd_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -2540,6 +2540,30 @@
   },
   {
    "cg": [
+    127.7,
+    350.1,
+    146.0
+   ],
+   "kind": "GAP",
+   "mass_g": 1.26,
+   "name": "Wing foam core (port)",
+   "ref": "GAP",
+   "source": "wing core x 2 lb/ft3 foam; wings_s1223_revo.scad RENDER_FOAM_CORE centroid"
+  },
+  {
+   "cg": [
+    -127.7,
+    350.1,
+    146.0
+   ],
+   "kind": "GAP",
+   "mass_g": 1.26,
+   "name": "Wing foam core (stbd)",
+   "ref": "GAP",
+   "source": "wing core x 2 lb/ft3 foam; wings_s1223_revo.scad RENDER_FOAM_CORE centroid"
+  },
+  {
+   "cg": [
     -0.0,
     104.0,
     229.2
@@ -2817,9 +2841,9 @@
  ],
  "subtotals_hover_g": {
   "BOM": 2664.738286,
-  "GAP": 395.3514,
+  "GAP": 397.8714,
   "NACELLE": 2022.615111,
-  "PRINT": 1978.219297
+  "PRINT": 1890.454255
  },
  "thrust_gf": 8532.0,
  "unclassified": []

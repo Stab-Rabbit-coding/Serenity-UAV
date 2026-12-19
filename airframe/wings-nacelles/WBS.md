@@ -33,6 +33,33 @@ the ID in `airframe/wings-nacelles/` to find it.
 ## §1.1.2 — Wings
 *(root `WBS.md` §1.1.2)*
 
+- [x] **WING-FDM-SKIN — wings re-shelled to the FDM skin rule (owner 2026-12-19).** Owner: "Apply the
+    0.060\" skin + foam rule to the nacelles and wings" (rule: root `AGENTS.md` §7; root `WBS.md` §0.16
+    FDM-U2a; plan `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md` FDM-U2). Design shift recorded
+    here first: the wing was printed solid at the §7 infill; it is now a 0.060 in (1.52 mm) skin with a
+    poured 2 lbm/ft³ foam core. Neither wing is thicker than 1.02 in (25.9 mm), under
+    2 × (0.060 + 0.5) in, so the whole core is foam rather than a 0.5 in layer. Considered and rejected:
+    a 0.5 in foam layer with a printed inner skin (no room); leaving the wing solid (the rule says
+    "where possible", and it is possible here).
+    - Source: `wings_s1223_revo.scad` (`WING_FOAM_CORE`, `wing_core()`); the core is the section offset
+      normal to the skin, lofted root to tip, less a 0.060 in tube round each bore. Stays printed: spar
+      sleeve (it splits the core into a forward and an aft compartment), nav, tilt-shaft and AK7455
+      conduit tubes, the 0.139 in (3.52 mm) tip end under the AK7455 seat, the leading-edge nose and the
+      trailing-edge wedge thinner than 0.040 in (1.02 mm, ESTIMATE: pour-foam flow in narrow gaps is not
+      characterized; coupon in FDM-U2). Four 0.16 in (4 mm) fill/vent holes in the root rib, two per
+      compartment; pour before the wing is bonded.
+    - Measured (port; starboard is its mirror): shell 3.14 in³ (51.5 cm³), was 5.55 in³ (91.0 cm³)
+      solid; foam 2.41 in³ (39.5 cm³) = 1.26 g per side; minimum skin 0.0596 in (1.513 mm), the
+      0.011 mm short of 0.060 in is the 72-facet bore tubes. BOM `PRINT-WINGS-S1223` 101 → 57.1 g per
+      wing at the interim SLS density (FDM-U5 re-bases it); foam rows in `tools/auw_ledger.py`.
+      Ledger: hover_4000 7,061 → 6,976 g (15.57 → 15.38 lbm), T/W 1.21 → 1.22; heaviest payload
+      T/W 1.17 → 1.18, still below the 1.2 floor.
+    - Gates 2026-12-19: `validate_stls.py` PASS, `wing_airfoil_integrity.py` PASS,
+      `wing_internal_clearance.py` PASS, `assembly_integrity_check.py` PASS, `check_datum_drift.py`
+      PASS, `check_bom_mesh_sync.py` PASS. Outer mould line unchanged (the solid re-renders at
+      91.0 cm³, the published volume). Strength of the foam-backed skin and the 0.060 in spar
+      sleeve is checked in FDM-U6 once FDM-U1 has PA12-CF allowables.
+
 
 **Wing pylon (OpenSCAD — Rev S integrated design; carried fwd from Rev O):**
 

@@ -1105,6 +1105,56 @@ RENDER_SIDE     =   0;    // [0 = both wings; +1 = port only; -1 = stbd only]
 // ── Wall / structural ─────────────────────────────────────────────────────────
 WALL_T          =   2.5;  // [mm] minimum solid shell wall (4 perimeters at 0.6mm)
 
+// ── FDM skin + pour-foam core (owner 2026-12-19, root AGENTS.md §7, FDM-U2) ───
+// "Where possible, throughout the aircraft, skin should be .060" pa12-cf20 with
+// .5" 2lb/(ft^3) pour foam" (owner, 2026-12-19); applied to the wings by owner
+// direction the same day.  The wing is at most 1.02 in (25.9 mm) thick, less
+// than 2 x (0.060 + 0.5) in = 1.12 in (28.4 mm), so 0.5 in of foam behind each
+// skin is not available anywhere on it: the whole core between the skins is
+// poured foam.  Before this the wing was printed solid at the §7 infill.
+//
+// The core is the section offset inward by WING_SKIN_T (normal offset: the
+// vertical offset is divided by cos of the local surface slope), lofted root
+// to tip on one chord-fraction grid, less a WING_SKIN_T tube round every
+// spanwise bore and conduit, so no bore is bounded by foam alone.  What stays
+// solid printed material, and why:
+//   - the spar sleeve (Ø20.4 bore + WING_SKIN_T): the spar nearly fills the
+//     section (1.16 mm of skin over it at the root, which is unchanged), so the
+//     sleeve merges with both skins and splits the core into a FORWARD and an
+//     AFT compartment;
+//   - the nav, tilt-shaft and AK7455 conduit tubes, WING_SKIN_T walls (the
+//     tilt shaft runs in its bore, so its bore needs a printed wall);
+//   - the tip end, WING_TIP_SOLID deep, which carries the AK7455 seat and its
+//     two pilot holes (4.0 mm deep from the pad face) under the tip pad;
+//   - the trailing-edge wedge aft of the station where the core would be
+//     thinner than WING_FOAM_MIN_GAP, and the leading-edge nose forward of it.
+// Each compartment has one fill hole and one vent hole in the root rib (the
+// root face is covered by the fuselage side wall once installed; foam the wing
+// before bonding it).  Precedent: the OD-17 wing-tip fairing
+// (tools/nacelle64_wing_fairing.py), same FOAM-PU-2LB kit, same 4 mm holes.
+WING_FOAM_CORE    = true;          // [bool] false = the pre-2026-12-19 solid wing
+RENDER_FOAM_CORE  = false;         // [bool] true = render the foam core only (mass/CG)
+WING_SKIN_T       = 0.060 * 25.4;  // [mm] 1.524 mm, owner 2026-12-19 (root AGENTS.md §7)
+WING_FOAM_MIN_GAP = 0.040 * 25.4;  // [mm] 1.016 mm: thinnest core the foam is poured
+                                   //      into.  ESTIMATE: no PU pour-foam flow data
+                                   //      for gaps this narrow; the wedge aft of it is
+                                   //      printed solid (a few grams).  FDM-U2 coupon.
+WING_TIP_SOLID    = 4.0 - TIP_PAD_PROUD + 0.060 * 25.4;
+                                   // [mm] 3.52: deepest tip-face feature (AK7455
+                                   //      pilot holes, 4.0 below the pad face) plus
+                                   //      one skin, so no pocket breaks into foam
+WING_FOAM_HOLE_D  = 4.0;           // [mm] 0.16 in fill / vent hole (fairing precedent)
+WING_CORE_N       = 60;            // [count] chordwise stations per core surface
+WING_CORE_TAPER_TOL = 0.22;        // [mm] added to the in-section offset.  The taper
+                                   //      (chord 129 -> 93 mm) leans the surface
+                                   //      spanwise, so a skin measured in the section
+                                   //      plane is thinner along the true normal: by
+                                   //      0.19 mm at most, measured on the render
+                                   //      (core-to-outer distance 1.33 mm without it).
+                                   //      With 0.22 the measured minimum is 1.513 mm
+                                   //      (0.0596 in); the 0.011 mm short is the
+                                   //      72-facet bore tubes, not the skin.
+
 // ── Global facet resolution ───────────────────────────────────────────────────
 $fn = 72;
 
@@ -1400,7 +1450,7 @@ module wing_solid() {
 // root-to-tip, so the two end discs sit at slightly different internal Y — this
 // is a straight tube tilted a few degrees within the thickness plane only, which
 // does NOT reintroduce plan-view (spanwise) sweep.
-module spar_bore() {
+module spar_bore(grow = 0) {
     // Camber-midline bore-centre height (internal Y) at each end station.
     // The spar station is a FIXED chord distance, so it is a DIFFERENT chord
     // fraction at root (22/129 = 17.1%) vs tip (22/93 = 23.7%); the midline
@@ -1420,10 +1470,10 @@ module spar_bore() {
 
     hull() {
         translate([SPAR_BORE_STATION, root_y_ctr, -1.0])       // root disc (1 mm below root face)
-            cylinder(r = SPAR_BORE_OD / 2, h = 0.01);
+            cylinder(r = SPAR_BORE_OD / 2 + grow, h = 0.01);
 
         translate([SPAR_BORE_STATION, tip_y_ctr + WING_DIHEDRAL, WING_SEMI_SPAN + 1.0])
-            cylinder(r = SPAR_BORE_OD / 2, h = 0.01);          // tip disc (1 mm past tip)
+            cylinder(r = SPAR_BORE_OD / 2 + grow, h = 0.01);          // tip disc (1 mm past tip)
     }
 }
 
@@ -1444,7 +1494,7 @@ module spar_bore() {
 // camber line as the section changes.  No thickness-scale factor:
 // s1223_section() opens the thickness envelope about an UNSCALED camber line
 // (Rev S1b), so re-applying the scale here would lift the bore off it.
-module nav_bore() {
+module nav_bore(grow = 0) {
     xc = NAV_BORE_STATION;
     root_yc = midline_frac(xc / WING_CHORD_ROOT) * WING_CHORD_ROOT;
     tip_yc  = midline_frac(xc / WING_CHORD_TIP)  * WING_CHORD_TIP;
@@ -1454,9 +1504,9 @@ module nav_bore() {
     // aft edge X = 10.0).
     hull() {
         translate([xc, root_yc, -1.0])
-            cylinder(r = NAV_BORE_D / 2, h = 0.01);
+            cylinder(r = NAV_BORE_D / 2 + grow, h = 0.01);
         translate([xc, tip_yc + WING_DIHEDRAL, WING_SEMI_SPAN + 1.0])
-            cylinder(r = NAV_BORE_D / 2, h = 0.01);
+            cylinder(r = NAV_BORE_D / 2 + grow, h = 0.01);
     }
 }
 
@@ -1480,16 +1530,16 @@ module nav_bore() {
 // the span (measured on the baked mesh).  Now both discs use root_yc, so the
 // bore is parallel to the (also level) spar bore.  Wall at the tip and the
 // resulting tip centre distance are checked by the joint census (WBS).
-module tilt_shaft_bore() {
+module tilt_shaft_bore(grow = 0) {
     xc = SHAFT_BORE_STATION;
     root_yc = shaft_y();
 
     hull() {
         translate([xc, root_yc, -1.0])
-            cylinder(r = SHAFT_BORE_D / 2, h = 0.01);
+            cylinder(r = SHAFT_BORE_D / 2 + grow, h = 0.01);
         translate([xc, root_yc,
                    WING_SEMI_SPAN + TIP_PAD_PROUD + 1.0])
-            cylinder(r = SHAFT_BORE_D / 2, h = 0.01);
+            cylinder(r = SHAFT_BORE_D / 2 + grow, h = 0.01);
     }
 }
 
@@ -1651,7 +1701,7 @@ module wing_tip_hall_sensor_pocket() {
 // aft section where the Ø7 EDF conduits could not.
 //
 // A short chordwise jog links the tip end of the conduit to the sensor pocket.
-module hall_sensor_cableway() {
+module hall_sensor_cableway(grow = 0) {
     xc = HALL_CABLE_STATION;
     // Camber-centred at each end; no thickness-scale factor (see Rev S1b note
     // in spar_bore()).
@@ -1661,9 +1711,9 @@ module hall_sensor_cableway() {
     // Spanwise run: root face (into fuselage) → wing tip.
     hull() {
         translate([xc, root_yc, -1.0])
-            cylinder(r = HALL_CABLE_D / 2, h = 0.01);
+            cylinder(r = HALL_CABLE_D / 2 + grow, h = 0.01);
         translate([xc, tip_yc + WING_DIHEDRAL, WING_SEMI_SPAN])
-            cylinder(r = HALL_CABLE_D / 2, h = 0.01);
+            cylinder(r = HALL_CABLE_D / 2 + grow, h = 0.01);
     }
 
     // ROOT-TENON PASS-THROUGH: NO LONGER REQUIRED (Rev T1).
@@ -1682,9 +1732,9 @@ module hall_sensor_cableway() {
     ic_x   = spar_x + HALL_SENS_R;
     hull() {
         translate([xc, tip_yc + WING_DIHEDRAL, WING_SEMI_SPAN - 2.0])
-            cylinder(r = HALL_CABLE_D / 2, h = 0.01);
+            cylinder(r = HALL_CABLE_D / 2 + grow, h = 0.01);
         translate([ic_x, spar_tip_y(), WING_SEMI_SPAN - 2.0])
-            cylinder(r = HALL_CABLE_D / 2, h = 0.01);
+            cylinder(r = HALL_CABLE_D / 2 + grow, h = 0.01);
     }
 }
 
@@ -1784,6 +1834,98 @@ module wing_root_tie_rod_aft_bore() {
 //    28.0  Ø20.4  spar_bore()            bonded CF structural spar
 //    44.5  Ø6.5   hall_sensor_cableway() AK7455 SPI quad + power pair
 //    53.6  Ø4.4   tilt_shaft_bore()      nacelle tilt drive shaft
+// =============================================================================
+// ── Foam core (owner 2026-12-19 skin rule; parameters at WING_SKIN_T) ────────
+// =============================================================================
+// Section surface heights in mm at chord fraction f, with the thickness
+// envelope opened by ts about the unscaled camber line (as s1223_scaled_pts()).
+function sec_n(surf, f, ts) = midline_frac(f) + (surf_y(surf, f) - midline_frac(f)) * ts;
+function sec_slope(surf, f, ts) =
+    (sec_n(surf, min(f + 0.002, 1), ts) - sec_n(surf, max(f - 0.002, 0), ts))
+    / (min(f + 0.002, 1) - max(f - 0.002, 0));
+// Inner (core) surfaces: the skin measured NORMAL to the outer surface.
+function core_up(f, c, ts) =
+    sec_n(S1223_UPPER, f, ts) * c - (WING_SKIN_T + WING_CORE_TAPER_TOL) * sqrt(1 + pow(sec_slope(S1223_UPPER, f, ts), 2));
+function core_lo(f, c, ts) =
+    sec_n(S1223_LOWER, f, ts) * c + (WING_SKIN_T + WING_CORE_TAPER_TOL) * sqrt(1 + pow(sec_slope(S1223_LOWER, f, ts), 2));
+function core_gap(f, c, ts) = core_up(f, c, ts) - core_lo(f, c, ts);
+
+// The chord-fraction band where the core is at least WING_FOAM_MIN_GAP deep,
+// found separately at root and tip; each end gets WING_CORE_N cosine-spaced
+// stations across its own band, so the loft stays vertex-matched while the
+// tip (thinner aft, t/c peak further forward) is not held to the root's band.
+function core_band(c, ts) =
+    let (ok = [ for (i = [3 : 997]) let (f = i / 1000)
+                  if (core_gap(f, c, ts) >= WING_FOAM_MIN_GAP && f * c >= 2 * WING_SKIN_T) f ])
+    [ok[0], ok[len(ok) - 1]];
+function core_fs(band) = [ for (i = [0 : WING_CORE_N - 1])
+    band[0] + (band[1] - band[0]) * (1 - cos(180 * i / (WING_CORE_N - 1))) / 2 ];
+CORE_BAND_ROOT = core_band(WING_CHORD_ROOT, THICKNESS_SCALE);
+CORE_BAND_TIP  = core_band(WING_CHORD_TIP, THICKNESS_SCALE_TIP);
+
+// One core section, 3-D, in the same internal frame as wing_solid().
+function core_section(c, ts, dx, dy, z, band) = let (fs = core_fs(band)) concat(
+    [ for (f = fs) [f * c + dx, core_up(f, c, ts) + dy, z] ],
+    [ for (k = [len(fs) - 1 : -1 : 0])
+        let (f = fs[k]) [f * c + dx, core_lo(f, c, ts) + dy, z] ]);
+
+// Lofted core root to tip (same face construction as wing_solid()), cut to the
+// span between the root rib and the solid tip end.
+module wing_core_loft() {
+    root = core_section(WING_CHORD_ROOT, THICKNESS_SCALE, 0, 0, 0, CORE_BAND_ROOT);
+    tip  = core_section(WING_CHORD_TIP, THICKNESS_SCALE_TIP, WING_SWEEP_LE, WING_DIHEDRAL,
+                        WING_SEMI_SPAN, CORE_BAND_TIP);
+    n = len(root);
+    pts = concat(root, tip);
+    root_cap = [ for (i = [n - 1 : -1 : 0]) i ];
+    tip_cap  = [ for (i = [0 : n - 1]) n + i ];
+    side = [ for (i = [0 : n - 1]) let (i2 = (i + 1) % n)
+               each [ [i, i2, n + i], [i2, n + i2, n + i] ] ];
+    intersection() {
+        polyhedron(points = pts, faces = concat([root_cap], [tip_cap], side), convexity = 6);
+        translate([-50, -50, WING_SKIN_T])
+            cube([WING_CHORD_ROOT + 100, 100,
+                  WING_SEMI_SPAN - WING_SKIN_T - WING_TIP_SOLID]);
+    }
+}
+
+// Fill / vent holes through the root rib, one pair per compartment, on the
+// camber midline.  FORWARD compartment: between the nav tube and the spar
+// sleeve.  AFT: aft of the tilt-shaft tube.  Centres asserted in wing_core().
+CORE_HOLE_FWD_X = (NAV_BORE_STATION + NAV_BORE_D / 2 + WING_SKIN_T
+                   + SPAR_BORE_STATION - SPAR_BORE_OD / 2 - WING_SKIN_T) / 2;
+CORE_HOLE_FWD_DY = 3.5;   // [mm] fill above, vent below the midline: 3.0 mm web
+CORE_HOLE_AFT_X = [63.0, 76.0];   // [mm] fill, vent (both on the midline)
+function core_hole_centres() = concat(
+    [ for (s = [-1, 1]) [CORE_HOLE_FWD_X,
+        midline_frac(CORE_HOLE_FWD_X / WING_CHORD_ROOT) * WING_CHORD_ROOT + s * CORE_HOLE_FWD_DY] ],
+    [ for (x = CORE_HOLE_AFT_X) [x, midline_frac(x / WING_CHORD_ROOT) * WING_CHORD_ROOT] ]);
+
+module wing_core_holes() {
+    for (p = core_hole_centres())
+        translate([p[0], p[1], -1.0])
+            cylinder(d = WING_FOAM_HOLE_D, h = WING_SKIN_T + 2.0, $fn = 24);
+}
+
+// The poured-foam volume: the core loft less a WING_SKIN_T printed tube round
+// every spanwise bore.  Subtracted from the solid to make the shell, and
+// rendered alone (RENDER_FOAM_CORE) for the foam mass and centroid.
+module wing_core() {
+    for (p = core_hole_centres()) {
+        assert(core_gap(p[0] / WING_CHORD_ROOT, WING_CHORD_ROOT, THICKNESS_SCALE) / 2
+               - abs(p[1] - midline_frac(p[0] / WING_CHORD_ROOT) * WING_CHORD_ROOT)
+               >= WING_FOAM_HOLE_D / 2 + 1.0,
+               "foam hole does not clear the core walls by 1 mm");
+    }
+    difference() {
+        wing_core_loft();
+        spar_bore(grow = WING_SKIN_T);
+        nav_bore(grow = WING_SKIN_T);
+        tilt_shaft_bore(grow = WING_SKIN_T);
+        hall_sensor_cableway(grow = WING_SKIN_T);
+    }
+}
+
 module wing_one_side() {
     difference() {
         union() {
@@ -1795,6 +1937,12 @@ module wing_one_side() {
 
             // ── Wing-tip nacelle register pad ──────────────────────────────
             wing_tip_nacelle_mount_pad();
+        }
+
+        // ── Poured-foam core and its fill / vent holes (owner 2026-12-19) ──
+        if (WING_FOAM_CORE) {
+            wing_core();
+            wing_core_holes();
         }
 
         // ── Bonded structural spar bore (Ø20.4, full span) ────────────────
@@ -1845,10 +1993,12 @@ module wings(render_side = RENDER_SIDE) {
                 [0, 1, 0, 0],
                 [0, 0, 0, 1]];
     if (render_side >= 0) {
-        multmatrix(reorient) wing_one_side();
+        multmatrix(reorient)
+            if (RENDER_FOAM_CORE) wing_core(); else wing_one_side();
     }
     if (render_side <= 0) {
-        multmatrix(reorient) mirror([0, 0, 1]) wing_one_side();
+        multmatrix(reorient) mirror([0, 0, 1])
+            if (RENDER_FOAM_CORE) wing_core(); else wing_one_side();
     }
 }
 
@@ -1862,7 +2012,13 @@ wings(render_side = RENDER_SIDE);
 // =============================================================================
 // ── Print specifications ──────────────────────────────────────────────────────
 // =============================================================================
-// Material     : CF-PETG (structural wing → same as pylon)
+// 2026-12-19: FDM, PA12-CF with 20 % carbon fiber (root AGENTS.md §7, OD-27).  The
+// wing is a 0.060 in (1.52 mm) skin with a poured 2 lb/ft3 foam core (WING_SKIN_T
+// block above); the infill and upper-surface modifier notes below predate that
+// and apply only to the remaining solid regions until FDM-U2 sets PA12-CF rules.
+// Pour each compartment through its root-rib fill hole, root face UP, vent hole
+// open, before the wing is bonded to the fuselage.
+// Material     : (was CF-PETG; superseded 2026-12-19, see above)
 // Layer height : 0.15 mm
 // Walls        : 4 perimeter walls minimum
 // Infill       : 40% gyroid

@@ -95,6 +95,13 @@ Each unit is one PR (`docs/SPRINT_GOVERNANCE.md`). Est. = sessions, optimistic /
   with its load basis, sets perimeters and extrusion width for a 0.060 in wall, and re-shells the
   hull, nacelle and wing skins (Blender hollowing pipeline). Exit: doc, checker, re-baked
   meshes. Est. 2/3/5.
+  - **Progress 2026-12-19 (owner: "Apply the 0.060\" skin + foam rule to the nacelles and
+    wings").** Wings done (WING-FDM-SKIN): neither wing is thicker than 1.02 in (25.9 mm), so
+    the 0.5 in layer is unavailable and the whole core is foam; shell 51.5 cm³ (3.14 in³) per
+    side, was 91.0 cm³ solid; foam 1.26 g per side; measured minimum skin 0.0596 in (1.513 mm).
+    Nacelles: the annulus between duct and skin is only 0.21 to 0.75 in (5.2 to 19.0 mm) deep and
+    carries the 10 AWG feed route and the ESC cooling air, so the owner is choosing how it is
+    foamed (NAC-64-FDM-SKIN). The perimeter and extrusion-width rule waits on FDM-U1.
 - **FDM-U3 — DFM and orientation audit.** FDM versions of `sls_dfm_audit.py` and
   `sls_print_orientation.py`; prune the 17 stale rows. Exit: JSON plus per-part table. Est. 1/2/3.
 - **FDM-U4 — Forward hull split, ON HOLD** (owner 2026-12-19: do not split until the makerspace
