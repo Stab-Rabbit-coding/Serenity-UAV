@@ -102,8 +102,15 @@ Z_END = 163.0     # aft end - clear of the nozzle ring pocket at 166.25
 
 #: Wall schedule (owner-directed forward bias).  Skin thickness in mm vs the
 #: nacelle-local Z station.
-WALL_FWD = 0.100 * 25.4   # 0.100 in (2.54 mm); inch skin, owner 2026-12-12 (was 2.5 mm)
-WALL_AFT = 0.315 * 25.4   # 0.315 in (8.00 mm); inch value, owner 2026-12-12 (was 8.0 mm)
+#: 2026-12-19 (owner, root AGENTS.md section 7 skin rule; NAC-64-FDM-SKIN, decision card option A):
+#: the outer skin is 0.060 in (1.52 mm) at every station and the cavity is poured with 2 lb/ft3
+#: foam, except the service paths the pod SCAD keeps open (hollow_cavity / nacelle_foam_core).
+#: The forward-biased ramp (0.100 in -> 0.315 in over Z 100-140, owner 2026-08-31) is RETIRED: its
+#: reasons were CG and nozzle clearance on the 1.5 in gear (retired 2026-09-06) and the trunnion
+#: load path, which CAVITY_TRUNNION_* keeps solid on its own.  The ramp code stays, flat.
+#: History: WALL_FWD 0.100 in (2.54 mm), WALL_AFT 0.315 in (8.00 mm), owner 2026-12-12.
+WALL_FWD = 0.060 * 25.4   # 0.060 in (1.524 mm), owner 2026-12-19
+WALL_AFT = 0.060 * 25.4   # 0.060 in (1.524 mm), owner 2026-12-19 (ramp retired, see above)
 RAMP_Z0 = 100.0
 RAMP_Z1 = 140.0
 
@@ -182,6 +189,26 @@ def skin_grid(side: str, dz: float = DZ, n_az: int = N_AZ):
 MIN_CAVITY = 1.0
 
 
+def normal_wall(zs, outer):
+    """Radial offset that leaves wall(z) of skin measured NORMAL to the skin (2026-12-19).
+
+    The cavity is the skin offset RADIALLY, so on a sloped or curved patch the true (normal)
+    skin is thinner by cos(slope), and the 48-facet ring cuts a further chord sagitta.  At the
+    0.060 in skin that left 1.03 to 1.3 mm on the first render (ray-measured).  The slope is
+    taken in the SCALED pod (radial K, axial A, nacelle_64_scale), where the wall is absolute.
+    """
+    import nacelle_64_scale as ns  # noqa: PLC0415  (single-source scale)
+    k, a = ns.get("P64_K"), ns.get("P64_A")
+    z = np.asarray(zs, dtype=float)
+    dth = 2 * np.pi / outer.shape[1]
+    dr_dz = np.gradient(outer, z, axis=0) * k / a
+    dr_ds = (np.roll(outer, -1, axis=1) - np.roll(outer, 1, axis=1)) / (2 * dth * outer)
+    n = np.sqrt(1.0 + dr_dz ** 2 + dr_ds ** 2)
+    sag = k * outer * (1 - np.cos(dth / 2))
+    w = np.array([wall(float(zz)) for zz in z])[:, None]
+    return w * np.minimum(n, 3.0) + sag    # slope capped at 70 deg: steeper rows are lip/ends
+
+
 def cavity_radii(zs, outer):
     """Outer cavity radius per (Z, azimuth).
 
@@ -190,9 +217,10 @@ def cavity_radii(zs, outer):
     """
     out = np.empty_like(outer)
     closed = False
+    wn = normal_wall(zs, outer)
     for k, z in enumerate(zs):
         inner = bore_r(float(z)) + DUCT_WALL
-        r = outer[k] - wall(float(z))
+        r = outer[k] - wn[k]
         open_frac = float((r >= inner + MIN_CAVITY).mean())
         # Closure is MONOTONIC aft of the first mostly-closed station.  Letting
         # individual azimuths open and shut again makes the cavity surface graze

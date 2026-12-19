@@ -79,6 +79,27 @@ def pinion_local(pinion: trimesh.Trimesh) -> trimesh.Trimesh:
     return p
 
 
+WELD_GRID = 3.0e-5   # mm
+
+
+def weld_pod(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
+    """Weld pod vertices onto a 3e-5 mm grid and drop the faces that collapse.
+
+    The pod render (manifold) carries sliver facets whose vertices are closer together than
+    float32 resolves at hull-frame coordinates (the nozzle-servo cover opening, local Z 143-148,
+    az -90).  bake_hull_frame.weld_float32 then merges them at float32 and the main body loses
+    watertightness (CI validate_stls: zero watertight bodies).  Welding in the local frame first
+    closes those pairs in float64 so the bake sees them as one vertex.  3e-5 mm = 1.2e-6 in; the
+    largest move is 1.5e-5 mm.  1e-5 and 1e-3 grids were tried 2026-12-19 and were worse (more
+    pinched edges); 1e-4 left 35 pinched edges against 15 here.
+    """
+    key = np.round(mesh.vertices / WELD_GRID).astype(np.int64)
+    uniq, inv = np.unique(key, axis=0, return_inverse=True)
+    f = inv.reshape(-1)[mesh.faces]
+    keep = (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])
+    return trimesh.Trimesh(vertices=uniq * WELD_GRID, faces=f[keep], process=False)
+
+
 def write(mesh: trimesh.Trimesh, rel: str) -> None:
     """Write an unbaked binary STL and report it."""
     out = STL / rel
@@ -101,8 +122,10 @@ def main() -> None:
     tr.apply_transform(P2L)
     pin = pinion_local(trimesh.load_mesh(a.pinion, force="mesh"))
     print(f"shaft R {SHAFT_R:.3f} mm, azimuth {SHAFT_AZ:.3f} deg")
-    write(trimesh.load_mesh(a.stbd_pod, force="mesh"), "nacelles/nacelle_stbd_64mm.stl")
-    write(trimesh.load_mesh(a.port_pod, force="mesh"), "nacelles/nacelle_port_64mm.stl")
+    write(weld_pod(trimesh.load_mesh(a.stbd_pod, force="mesh", process=False)),
+          "nacelles/nacelle_stbd_64mm.stl")
+    write(weld_pod(trimesh.load_mesh(a.port_pod, force="mesh", process=False)),
+          "nacelles/nacelle_port_64mm.stl")
     write(tr, "nacelles/nacelle_trunnion_64mm_stbd.stl")
     write(pin, "wings/wing_tilt_pinion_stbd.stl")
     for m, rel in ((tr, "nacelles/nacelle_trunnion_64mm_port.stl"),
