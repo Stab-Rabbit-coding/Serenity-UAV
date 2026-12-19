@@ -97,6 +97,22 @@ Each unit is one PR (`docs/SPRINT_GOVERNANCE.md`). Est. = sessions, optimistic /
   with its load basis, sets perimeters and extrusion width for a 0.060 in wall, and re-shells the
   hull, nacelle and wing skins (Blender hollowing pipeline). Exit: doc, checker, re-baked
   meshes. Est. 2/3/5.
+  - **Progress 2026-12-19 (owner: "Apply the 0.060\" skin + foam rule to the nacelles and
+    wings").** Wings done (WING-FDM-SKIN): neither wing is thicker than 1.02 in (25.9 mm), so
+    the 0.5 in layer is unavailable and the whole core is foam; shell 51.5 cm³ (3.14 in³) per
+    side, was 91.0 cm³ solid; foam 1.26 g per side; measured minimum skin 0.0596 in (1.513 mm).
+    Nacelles done (NAC-64-FDM-SKIN, owner option A: foam the annulus, keep the service paths
+    open): skin 0.060 in along the surface normal, foam 123.2 cm³ (3.95 g) per pod, pod shell
+    290.6 cm³, was 299.6; S1 and S2 checks unchanged, S3 pivot residual +0.28 mm. Open: the four
+    feed galleries are ASSUMED and the thinnest skin samples are unmeasured (NAC-64-FDM-SKIN-THIN).
+    Full record: service paths grown 0.071 in (1.8 mm) so a 0.060 in wall bounds each; lip ring
+    cavity poured with the annulus; five sealed scraps (up to 0.0004 in³) kept solid; foam
+    compartments 106.3, 14.1, 1.48 and 1.48 cm³; foam CG about 58.4 mm from the intake face;
+    S3 residual was +0.49 mm without the foam row and +0.28 mm with it; `prep_nacelle_64_bake.py`
+    welds the pod to a 3e-5 mm grid (the thin skin pinched the main body at float32, leaving the
+    CI validator zero watertight bodies; 1e-5 and 1e-3 grids were worse). Thinnest sample 0.87 mm
+    (0.034 in) at a concave corner, where nearest-point distance reads low.
+    The perimeter and extrusion-width rule waits on FDM-U1.
 - **FDM-U3 — DFM and orientation audit.** FDM versions of `sls_dfm_audit.py` and
   `sls_print_orientation.py`; prune the 17 stale rows. Exit: JSON plus per-part table. Est. 1/2/3.
 - **FDM-U4 — Forward hull split, ON HOLD** (owner 2026-12-19: do not split until the makerspace

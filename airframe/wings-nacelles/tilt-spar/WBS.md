@@ -253,7 +253,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
       its "fixed-wing glide" at the 70 % throttle cap is not available (V_min above V_NE), and the
       ~22 A shed saving is 50 mm basis.
     - Manual synced.
-- [ ] **SPAR-20-AERO** — The re-lofted section is **no longer S1223** (root
+- [x] **SPAR-20-AERO** — **CLOSED 2026-12-19 (owner): "Aero sign-off approved."** The owner accepts
+    the 2-D XFOIL polars (2026-12-14) and the 2-D RANS lean sweep (2026-12-15) below as meeting Brief O
+    O-3. The figures themselves keep their labels: the RANS sweep is a single mesh with no grid study
+    (UNVERIFIED), the tip is separated at every angle, and no lift figure for this wing may be quoted as
+    an S1223 match. Sign-off closes the gate, not those caveats. Original item: the re-lofted section is
+    **no longer S1223** (root
     12.1 → 17.6 % t/c, tip 18.9 → 25.5 %). Every aero figure citing this wing —
     including the 7.6 N lift figure at `wings_s1223_revo.scad` L35 — becomes
     **requires-verification** until CFD or bench data exists. Do not present the

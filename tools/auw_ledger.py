@@ -476,6 +476,17 @@ GAPS = [
     ("Wing-tip fairing foam core (stbd)", 0.38,
      ((-188.7, 376.9, 146.5), "nacelle64_wing_fairing.py foam centroid"),
      "fairing cavity x 2 lb/ft3 foam"),
+    # Wing foam cores (owner 2026-12-19, root AGENTS.md section 7 skin rule; FDM-U2): each wing
+    # is a 0.060 in (1.52 mm) skin with the whole core poured, two compartments split by the spar
+    # sleeve.  Core 39,456 mm3 x 2 lb/ft3 (32.04 kg/m3) = 1.26 g per side; centroid measured on
+    # the RENDER_FOAM_CORE render of wings_s1223_revo.scad, placed with the bake_hull_frame.py
+    # Wing_Port offset (starboard mirrored in X).  Poured from the FOAM-PU-2LB kit.
+    ("Wing foam core (port)", 1.26,
+     ((127.7, 350.1, 146.0), "wings_s1223_revo.scad RENDER_FOAM_CORE centroid"),
+     "wing core x 2 lb/ft3 foam"),
+    ("Wing foam core (stbd)", 1.26,
+     ((-127.7, 350.1, 146.0), "wings_s1223_revo.scad RENDER_FOAM_CORE centroid"),
+     "wing core x 2 lb/ft3 foam"),
     ("Node foil pouches x8", 8 * NODE_POUCH_G, "nodes",
      "middle_layout_fit.py M_CN4/M_FC4 convention"),
     ("FE can (1.0 mm 6061) + entry plate + hardware",

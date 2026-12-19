@@ -690,7 +690,7 @@
       "Supplier_PN_or_Search": "2 lb/cu ft two-part expanding foam kit (A+B)",
       "Est_Unit_Price_USD": "25.00",
       "Est_Total_Price_USD": "25.00",
-      "Notes": "~0.7L mixed fill; place EPS void formers for avionics bays + cargo before pouring; do NOT foam nacelle or open cargo bay"
+      "Notes": "~0.7L mixed fill; place EPS void formers for avionics bays + cargo before pouring; do NOT foam the open cargo bay (the nacelle annulus IS poured, 2026-12-19 owner option A); 2026-12-19 owner skin rule: also pours both wing cores (1.26 g each) and both nacelle annuli (3.95 g each, 123 cm3; ESC bays, disconnect bay, trunnion zone and the 10 AWG route kept open; counted in the nacelle roll-up, tools/nacelle_mass_cg_64.py)"
     },
     {
       "Ref": "WIRE-6AWG",
@@ -983,13 +983,13 @@
       "Description": "wing_port/stbd_s1223_revo.stl — Wing pair; section S1223/t17.7 (root) / S1223/t26.7 (tip) — Rev T1",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "101",
-      "Total_Mass_g": "202",
+      "Unit_Mass_g": "57.1",
+      "Total_Mass_g": "114.2",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG (20% CF) — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T1 (2026-08-29): 0.15mm / 40% gyroid / 4 walls. THE SECTION IS NOT AN S1223 — it is the S1223 CAMBER LINE with the thickness envelope scaled x1.46 (root) and x2.20 (tip) to swallow the D20.4 fixed CF spar. Re-derived from the tabulated UIUC coordinates (REF-CAD-006): max t/c 17.72%/26.71% at 19.8% chord; max camber 8.67% at 49.0% chord (UNSCALED — identical to baseline); LE radius 0.0533c/0.1211c. The Rev O note this replaces (t/c=12.14% max camber=8.65%; CL=1.55 at 3deg AoA) describes the TRUE S1223 and DOES NOT apply to this part: CL_max, L/D and the cruise-lift figure are all UNVERIFIED for the built section pending XFOIL/RANS at Re 1.3-1.8e5. Mass 118->124 g/side from the thicker skins. SCAD: airframe/openscad/wings/wings_s1223_revo.scad; spec: docs/WING_ATTACH_INTERFACE.md S4A Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 131.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev T1 (2026-08-29): 0.15mm / 40% gyroid / 4 walls. THE SECTION IS NOT AN S1223 — it is the S1223 CAMBER LINE with the thickness envelope scaled x1.46 (root) and x2.20 (tip) to swallow the D20.4 fixed CF spar. Re-derived from the tabulated UIUC coordinates (REF-CAD-006): max t/c 17.72%/26.71% at 19.8% chord; max camber 8.67% at 49.0% chord (UNSCALED — identical to baseline); LE radius 0.0533c/0.1211c. The Rev O note this replaces (t/c=12.14% max camber=8.65%; CL=1.55 at 3deg AoA) describes the TRUE S1223 and DOES NOT apply to this part: CL_max, L/D and the cruise-lift figure are all UNVERIFIED for the built section pending XFOIL/RANS at Re 1.3-1.8e5. Mass 118->124 g/side from the thicker skins. SCAD: airframe/openscad/wings/wings_s1223_revo.scad; spec: docs/WING_ATTACH_INTERFACE.md S4A Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 101 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NACELLE-PORT",
@@ -2621,13 +2621,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "332.6",
-      "Total_Mass_g": "665.2",
+      "Unit_Mass_g": "322.7",
+      "Total_Mass_g": "645.4",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. STALE: the published pod STLs predate the intake-cowl change; re-bake is open until the pivot converges (docs/handoffs/2026-11-02-nacelle-exterior-canon.md item b). Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 331 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 331 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",

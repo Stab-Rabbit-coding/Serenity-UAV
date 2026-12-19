@@ -364,12 +364,16 @@ inserts, open mouth.)
 - Est. 1 / 2 / 3.
 
 **S6 — Wings and spar.** Needs OD-9 (closed 2026-11-21: SPAR-25-5 superseded).
-- **Current status (2026-12-15): OPEN.** The exit is blocked by SPAR-20-ALLOW (procurement: the
-  named tube plus the ASTM D7264 path, Brief O) and SPAR-20-AERO (owner: whether the 2-D RANS lean
-  sweep, UNVERIFIED, meets Brief O-3). The RANS sprint is labelled "S7" in its handoff; it is not
-  plan S7 (winch). Current handoff: `docs/handoffs/2026-12-15-S7-wing-section-rans.md`; previous:
-  `docs/handoffs/2026-12-14-S6-sweep-close.md`.
+- **Current status (2026-12-19): OPEN on SPAR-20-ALLOW only** (procurement: the named tube plus the
+  ASTM D7264 path, Brief O). SPAR-20-AERO closed 2026-12-19 by the owner's aero sign-off (XFOIL and
+  the UNVERIFIED RANS sweep accepted as meeting O-3). The same day the wings were re-shelled to the
+  owner's FDM skin rule (0.060 in skin, foam core; FDM-U2 in plan 2026-12-19-001): both wings
+  re-render and validate watertight, `wing_internal_clearance.py` and `assembly_integrity_check.py`
+  PASS, and the ledger is re-run (hover_4000 6,976 g (15.38 lbm), T/W 1.22).
 - **History** (newest first):
+    - **Open, 2026-12-15.** The exit was blocked by SPAR-20-ALLOW and SPAR-20-AERO (owner: whether
+      the 2-D RANS lean sweep, UNVERIFIED, meets Brief O-3). The RANS sprint is labelled "S7" in its
+      handoff; it is not plan S7 (winch). Handoff: `docs/handoffs/2026-12-15-S7-wing-section-rans.md`.
     - **Open, 2026-12-14 sprint close (`docs/handoffs/2026-12-14-S6-sweep-close.md`).** Briefs O/P built; sweep
       groups B and A worked. Exit still blocked by SPAR-20-ALLOW (procurement) and SPAR-20-AERO (owner: O-3 by
       XFOIL or RANS). All open findings turned over to the child session.
