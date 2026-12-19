@@ -69,7 +69,7 @@ the gates, in the order they clear.
    it to a later theme, as the S6 exit text allows. SPAR-20-AERO is closed by the owner's sign-off
    and PR #338.
 2. **After PR #338 (nacelle re-shell):** the 12 re-scoped items and 12 agent items re-run on the
-   new pods. NAC-64-OD17-BREACH keeps its CAUTION until the both-sides re-measure passes.
+   new pods. NAC-64-OD17-BREACH passed its both-sides re-measure on 2026-12-19, and its CAUTION is withdrawn.
 3. **Owner decisions:** settled 2026-12-19 (update below).
 4. **Carry items** move to P1 to P3 with the owner. They are bench and procurement work, not
    agent work, so Theme N exits with them recorded as carried (plan rule 3).
@@ -133,7 +133,7 @@ FDM unit, or a repository.
 | 758 | NAC-64-ESC-BLISTER | CLOSED | Theme N S4 (done) | The blisters are the H1 housings. |
 | 824 | NAC-64-HOLLOW-SKIN-2 | Re-scope | FDM-U2 nacelle re-shell (PR #338) | The remaining thin-wall work targets the old SLS pod; new skin rule replaces it. |
 | 861 | Thin walls made by other cuts (44 cells) | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Voxel screen found real clusters; re-run on the re-shelled pod. |
-| 876 | NAC-64-OD17-BREACH | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Both-sides re-measure is owed on the new pods. The CAUTION stays until then. |
+| 876 | NAC-64-OD17-BREACH | Closed 2026-12-19 | Theme N (S4) | Re-measured on the re-baked pods (`tools/nacelle64_od17_skin_check.py`). One 0.040 in spot was fixed by extending the X3 pad to all four feeds. Every skin is now at least 0.063 in, and the CAUTION is withdrawn. |
 | 906 | NAC-64-SERVO-RAIL | Move | Theme D S27 (fuse BOM row); P3 (stall timeout) | Fuse part is a BOM row; the stall timeout under 100 ms is a bench setting. |
 | 914 | NAC-64-SERVO-PAIR | Agent, open | Theme N S2, after FDM-U2 | Choose the wire, draw the pod exit, add it to `--stage wires`. |
 | 956 | SERVO-01.c (U8 bench) | Carry | P3 (bench) | Flap load, fail-open, refit. |

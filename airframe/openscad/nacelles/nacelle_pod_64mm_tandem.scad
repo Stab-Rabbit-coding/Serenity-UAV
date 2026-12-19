@@ -2009,15 +2009,22 @@ OD17_PAD_SKIN = 0.060 * 25.4;  // inch value, owner 2026-12-12 (was 1.5 mm) --  
 OD17_PAD_TOL  = 0.1;                             // [mm] sphere faceting allowance ($fn 24)
 // Starts inside the bay: esc_disconnect_bay() (Zone B) trims it back to the pocket edge, so the
 // pad meets the pocket with no thin transition at Z 68.1.
-OD17_PAD_Z    = [ESC_DISC_Z + ESC_DISC_H / 2 - 3.0, 81.0];
+// 2026-12-19 (NAC-64-OD17-BREACH re-measure on the re-baked FDM pods,
+// tools/nacelle64_od17_skin_check.py): measured across the channel (not radially) the skin over
+// OD17_OFFS[1] (ESC B +) was 1.01 mm at Z 79, under the 0.060 in floor.  The pad now covers all
+// four wires to Z 92 under the same X3 rule: inside the shell it changes nothing; where the shell is thin it
+// stands proud (0.36 mm max).  Every channel's skin is then >= 1.60 mm.
+OD17_PAD_Z    = [ESC_DISC_Z + ESC_DISC_H / 2 - 3.0, 92.0];
 module od17_bminus_pad() {
-    pts = [for (q = od17_pts(OD17_OFFS[3])) if (q[2] >= OD17_PAD_Z[0] - 10 && q[2] <= OD17_PAD_Z[1] + 10) q];
-    intersection() {
-        for (i = [0 : len(pts) - 2])
-            hull() for (q = [pts[i], pts[i + 1]])
-                translate([PYLON_SIDE * q[0], q[1], q[2]])
-                    sphere(d = OD17_CH_D + 2 * (OD17_PAD_SKIN + OD17_PAD_TOL), $fn = 24);
-        translate([-100, -100, OD17_PAD_Z[0]]) cube([200, 200, OD17_PAD_Z[1] - OD17_PAD_Z[0]]);
+    for (w = OD17_OFFS) {
+        pts = [for (q = od17_pts(w)) if (q[2] >= OD17_PAD_Z[0] - 10 && q[2] <= OD17_PAD_Z[1] + 10) q];
+        intersection() {
+            for (i = [0 : len(pts) - 2])
+                hull() for (q = [pts[i], pts[i + 1]])
+                    translate([PYLON_SIDE * q[0], q[1], q[2]])
+                        sphere(d = OD17_CH_D + 2 * (OD17_PAD_SKIN + OD17_PAD_TOL), $fn = 24);
+            translate([-100, -100, OD17_PAD_Z[0]]) cube([200, 200, OD17_PAD_Z[1] - OD17_PAD_Z[0]]);
+        }
     }
 }
 

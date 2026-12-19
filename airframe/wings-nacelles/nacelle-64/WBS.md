@@ -892,7 +892,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                 breach, Brief I); ESC B power edge 0.40-0.60 mm at Z 90-101. Clusters on the crop azimuths and
                 small rim clusters can be artifacts (see the tool's LIMITS). Still open: fix with the pod owner,
                 then the service bureau's DFM as the release check.
-        - [ ] **NAC-64-OD17-BREACH — the OD-17 wire channels break through the inboard skin
+        - [x] **NAC-64-OD17-BREACH — the OD-17 wire channels break through the inboard skin
             (found 2026-11-22, S4.3; pre-existing since the 2026-11-11 channels).**  At Z 3.11-
             3.39 in (79-86 mm), az ~345 and ~7.5 deg, the four 10 AWG channels (Ø6.5 mm,
             `od17_wire_channels()`) run at r 40-43 mm where the canonical skin is ~43 mm: the
@@ -909,13 +909,13 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             two review cycles).  OWNER DECIDED
             2026-11-28: X3, an OD-17 amendment; skin non-load-bearing (1.5 mm floor); built at S4.5.
             - [x] X3 socket fill + ESC B - pad in the pod SCAD (eefc73a, 2026-11-28); radial skin
-                  >= 1.56 mm, no open length. Parent stays open for the both-sides re-measure at the
-                  re-bake after S5; the CAUTION applies to the published pods until then.
-            CAUTION: as published, the inboard skin is open over the 10 AWG power feed.  Airflow
-            into the open channel and chafe on its edges can damage the insulation; a short on the
-            feed loses a fan (aircraft loss; per AGENTS.md sec. 6 a WARNING only if people are
-            under the hover, as NAC-64-FUSE-COORD).  Do not fly until closed.  (Issued as a WARNING
-            2026-11-22; re-graded the same day.)
+                  >= 1.56 mm, no open length. CLOSED 2026-12-19 (PR 339): both-sides re-measure on
+                  the re-baked FDM pods (tools/nacelle64_od17_skin_check.py, across-channel, not radial).
+            Re-measure: no opening; ESC B + skin was 0.040 in (1.01 mm) at Z 3.11 in, so the X3 pad
+            now covers all four feeds to Z 92 (0.014 in proud max).  Min skin now 0.063 in (1.60 mm)
+            ESC B +, 0.064-0.068 in the others, all >= the 0.060 in floor; port = exact mirror.
+            CAUTION withdrawn: the published pods' inboard skin is closed over the 10 AWG feeds.
+            (Issued as a WARNING 2026-11-22; re-graded the same day; withdrawn 2026-12-19.)
             - [x] FRAME fix 2026-11-22: the check read the STBD cavity grid against the SCAD's
                   default render, which imports the LEFT shell and cuts HOLLOW_*_PORT (the two
                   grids differ by up to 12.7 mm unmirrored).  `--side` added (default PORT);
