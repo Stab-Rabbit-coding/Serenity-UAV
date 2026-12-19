@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-19",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -10466,7 +10466,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (262 items)",
+      "description": "Bill of materials, CSV (253 items)",
       "tags": [
         "bom",
         "specification"
@@ -10474,7 +10474,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (262 items)",
+      "description": "Bill of materials, JSON (253 items)",
       "tags": [
         "bom",
         "specification"
