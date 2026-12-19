@@ -1,7 +1,7 @@
 {
   "drawing": "SUAV-PRT-001",
-  "source_commit": "c0c99d9",
-  "sheets": 34,
+  "source_commit": "9aff4e9",
+  "sheets": 30,
   "material": "FDM PA12-CF (20 % CARBON FIBER), OD-27",
   "license": "CC BY-SA 4.0",
   "parts": [
@@ -622,94 +622,10 @@
       ]
     },
     {
-      "ref": "PRINT-CARGO-DOOR-PORT",
-      "stl": "airframe/stls/fuselage/cargo/cargo_door_port.stl",
-      "qty": 1,
-      "sheet": 23,
-      "scale": "1:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "ISO LOW PORT BOW",
-        "LEFT SIDE",
-        "FRONT",
-        "RIGHT SIDE",
-        "REAR",
-        "BOTTOM"
-      ],
-      "axes": "AXES: AIRCRAFT FRAME R2 (INSTALLED POSITION)",
-      "extent_mm": [
-        56.46,
-        106.0,
-        11.66
-      ],
-      "extent_in": [
-        2.223,
-        4.173,
-        0.459
-      ]
-    },
-    {
-      "ref": "PRINT-CARGO-DOOR-STBD",
-      "stl": "airframe/stls/fuselage/cargo/cargo_door_stbd.stl",
-      "qty": 1,
-      "sheet": 24,
-      "scale": "1:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "ISO LOW PORT BOW",
-        "LEFT SIDE",
-        "FRONT",
-        "RIGHT SIDE",
-        "REAR",
-        "BOTTOM"
-      ],
-      "axes": "AXES: AIRCRAFT FRAME R2 (INSTALLED POSITION)",
-      "extent_mm": [
-        50.46,
-        106.0,
-        10.97
-      ],
-      "extent_in": [
-        1.987,
-        4.173,
-        0.432
-      ]
-    },
-    {
-      "ref": "(hinge retention, ledger row)",
-      "stl": "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
-      "qty": 1,
-      "sheet": 25,
-      "scale": "1:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "ISO LOW PORT BOW",
-        "LEFT SIDE",
-        "FRONT",
-        "RIGHT SIDE",
-        "REAR",
-        "BOTTOM"
-      ],
-      "axes": "AXES: AIRCRAFT FRAME R2 (INSTALLED POSITION)",
-      "extent_mm": [
-        96.92,
-        132.0,
-        9.16
-      ],
-      "extent_in": [
-        3.816,
-        5.197,
-        0.36
-      ]
-    },
-    {
       "ref": "PRINT-VOID-FORMER-CARGO",
       "stl": "airframe/stls/fuselage/cargo/void_former_cargo_harness_trunk_port.stl",
       "qty": 1,
-      "sheet": 26,
+      "sheet": 23,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -737,7 +653,7 @@
       "ref": "PRINT-VOID-FORMER-CARGO",
       "stl": "airframe/stls/fuselage/cargo/void_former_cargo_harness_trunk_stbd.stl",
       "qty": 1,
-      "sheet": 27,
+      "sheet": 24,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -765,7 +681,7 @@
       "ref": "PRINT-VOID-FORMER-CARGO",
       "stl": "airframe/stls/fuselage/cargo/void_former_cargo_node_bay.stl",
       "qty": 1,
-      "sheet": 28,
+      "sheet": 25,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -793,7 +709,7 @@
       "ref": "PRINT-WING-TIP-FAIRING",
       "stl": "airframe/stls/wings/wing_tip_fairing_port.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -817,7 +733,7 @@
       "ref": "PRINT-WING-TIP-FAIRING",
       "stl": "airframe/stls/wings/wing_tip_fairing_stbd.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -841,7 +757,7 @@
       "ref": "PRINT-NAC64-CARTRIDGE",
       "stl": "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_port.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:2",
       "views": [
         "TOP",
@@ -865,7 +781,7 @@
       "ref": "PRINT-NAC64-CARTRIDGE",
       "stl": "airframe/stls/nacelles/edf_motor_mount_64mm_stage2_stbd.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:2",
       "views": [
         "TOP",
@@ -889,7 +805,7 @@
       "ref": "PRINT-NAC64-ESC-COVER",
       "stl": "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_logic.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -913,7 +829,7 @@
       "ref": "PRINT-NAC64-ESC-COVER",
       "stl": "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_a_power.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -937,7 +853,7 @@
       "ref": "PRINT-NAC64-ESC-COVER",
       "stl": "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_logic.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -961,7 +877,7 @@
       "ref": "PRINT-NAC64-ESC-COVER",
       "stl": "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_port_b_power.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -985,7 +901,7 @@
       "ref": "PRINT-NAC64-ESC-COVER",
       "stl": "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_logic.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1009,7 +925,7 @@
       "ref": "PRINT-NAC64-ESC-COVER",
       "stl": "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_a_power.stl",
       "qty": 1,
-      "sheet": 29,
+      "sheet": 26,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1033,7 +949,7 @@
       "ref": "PRINT-NAC64-ESC-COVER",
       "stl": "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic.stl",
       "qty": 1,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1057,7 +973,7 @@
       "ref": "PRINT-NAC64-ESC-COVER",
       "stl": "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "qty": 1,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1081,7 +997,7 @@
       "ref": "PRINT-NOZ64-THROAT",
       "stl": "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_port_print.stl",
       "qty": 1,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1105,7 +1021,7 @@
       "ref": "PRINT-NOZ64-THROAT",
       "stl": "airframe/stls/nacelles/nozzles/nacelle_nozzle_throat_64mm_stbd_print.stl",
       "qty": 1,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1129,7 +1045,7 @@
       "ref": "PRINT-NOZ64-RING",
       "stl": "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_port_print.stl",
       "qty": 1,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1153,7 +1069,7 @@
       "ref": "PRINT-NOZ64-RING",
       "stl": "airframe/stls/nacelles/nozzles/nacelle_nozzle_ring_64mm_stbd_print.stl",
       "qty": 1,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1177,7 +1093,7 @@
       "ref": "PRINT-NOZ64-FLAP",
       "stl": "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl",
       "qty": 8,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1201,7 +1117,7 @@
       "ref": "PRINT-NOZ64-FLAP-SEAL",
       "stl": "airframe/stls/nacelles/nozzles/nacelle_nozzle_flap_seal_64mm_print.stl",
       "qty": 8,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1225,7 +1141,7 @@
       "ref": "PRINT-NOZ64-BELLCRANK",
       "stl": "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port.stl",
       "qty": 1,
-      "sheet": 30,
+      "sheet": 27,
       "scale": "4:1",
       "views": [
         "TOP",
@@ -1249,7 +1165,7 @@
       "ref": "PRINT-NOZ64-BELLCRANK",
       "stl": "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl",
       "qty": 1,
-      "sheet": 31,
+      "sheet": 28,
       "scale": "4:1",
       "views": [
         "TOP",
@@ -1273,7 +1189,7 @@
       "ref": "PRINT-NOZ64-SERVO-COVER",
       "stl": "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl",
       "qty": 1,
-      "sheet": 31,
+      "sheet": 28,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -1297,7 +1213,7 @@
       "ref": "PRINT-NOZ64-SERVO-COVER",
       "stl": "airframe/stls/nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl",
       "qty": 1,
-      "sheet": 31,
+      "sheet": 28,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -1321,7 +1237,7 @@
       "ref": "PRINT-LG-FOOT",
       "stl": "airframe/stls/fuselage/landing-gear/lg_r6_common_foot.stl",
       "qty": 4,
-      "sheet": 31,
+      "sheet": 28,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -1345,7 +1261,7 @@
       "ref": "PRINT-TWIN-PACK-GATE",
       "stl": "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "qty": 1,
-      "sheet": 31,
+      "sheet": 28,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -1369,7 +1285,7 @@
       "ref": "PRINT-BAY-A-DRAWER",
       "stl": "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl",
       "qty": 1,
-      "sheet": 32,
+      "sheet": 29,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1393,7 +1309,7 @@
       "ref": "PRINT-BAY-A-GATE",
       "stl": "airframe/stls/fuselage/head/bay_a_cn1_gate.stl",
       "qty": 1,
-      "sheet": 32,
+      "sheet": 29,
       "scale": "4:1",
       "views": [
         "TOP",
@@ -1417,7 +1333,7 @@
       "ref": "PRINT-BAY-A-SHELF",
       "stl": "airframe/stls/fuselage/head/bay_a_fc1_shelf.stl",
       "qty": 1,
-      "sheet": 32,
+      "sheet": 29,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1441,7 +1357,7 @@
       "ref": "PRINT-TILT-BRACKET",
       "stl": "airframe/stls/fuselage/cargo/tilt_actuator_bracket_port.stl",
       "qty": 1,
-      "sheet": 32,
+      "sheet": 29,
       "scale": "1:2",
       "views": [
         "TOP",
@@ -1465,7 +1381,7 @@
       "ref": "PRINT-TILT-BRACKET",
       "stl": "airframe/stls/fuselage/cargo/tilt_actuator_bracket_stbd.stl",
       "qty": 1,
-      "sheet": 32,
+      "sheet": 29,
       "scale": "1:2",
       "views": [
         "TOP",
@@ -1489,7 +1405,7 @@
       "ref": "PRINT-TILT-WORM",
       "stl": "airframe/stls/fuselage/cargo/tilt_actuator_worm.stl",
       "qty": 2,
-      "sheet": 32,
+      "sheet": 29,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -1513,7 +1429,7 @@
       "ref": "PRINT-TILT-WHEEL",
       "stl": "airframe/stls/fuselage/cargo/tilt_actuator_wheel.stl",
       "qty": 2,
-      "sheet": 32,
+      "sheet": 29,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1537,7 +1453,7 @@
       "ref": "PRINT-TILT-BRAKE-GUIDE",
       "stl": "airframe/stls/fuselage/cargo/tilt_brake_guide.stl",
       "qty": 1,
-      "sheet": 33,
+      "sheet": 30,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -1561,7 +1477,7 @@
       "ref": "PRINT-TILT-BRAKE-GUIDE",
       "stl": "airframe/stls/fuselage/cargo/tilt_brake_guide_stbd.stl",
       "qty": 1,
-      "sheet": 33,
+      "sheet": 30,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -1585,7 +1501,7 @@
       "ref": "PRINT-CHIN-SHELF",
       "stl": "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
       "qty": 1,
-      "sheet": 33,
+      "sheet": 30,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1609,7 +1525,7 @@
       "ref": "PRINT-GPS-RETENTION",
       "stl": "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "qty": 1,
-      "sheet": 33,
+      "sheet": 30,
       "scale": "2:1",
       "views": [
         "TOP",
@@ -1633,7 +1549,7 @@
       "ref": "PRINT-FPV-BEZEL",
       "stl": "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "qty": 1,
-      "sheet": 33,
+      "sheet": 30,
       "scale": "4:1",
       "views": [
         "TOP",
@@ -1654,202 +1570,10 @@
       ]
     },
     {
-      "ref": "PRINT-CARGO-DOOR-SERVO-BKT",
-      "stl": "airframe/stls/fuselage/cargo/cargo_door_servo_bracket.stl",
-      "qty": 1,
-      "sheet": 33,
-      "scale": "2:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "FRONT",
-        "RIGHT SIDE"
-      ],
-      "axes": "AXES: FILE AXES (PART-LOCAL)",
-      "extent_mm": [
-        44.0,
-        28.0,
-        5.0
-      ],
-      "extent_in": [
-        1.732,
-        1.102,
-        0.197
-      ]
-    },
-    {
-      "ref": "PRINT-CARGO-RELEASE-BKT",
-      "stl": "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl",
-      "qty": 1,
-      "sheet": 33,
-      "scale": "2:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "FRONT",
-        "RIGHT SIDE"
-      ],
-      "axes": "AXES: FILE AXES (PART-LOCAL)",
-      "extent_mm": [
-        44.0,
-        28.0,
-        5.0
-      ],
-      "extent_in": [
-        1.732,
-        1.102,
-        0.197
-      ]
-    },
-    {
-      "ref": "PRINT-GW-DOOR-TRAY",
-      "stl": "airframe/stls/fuselage/cargo/gateway_door_tray.stl",
-      "qty": 1,
-      "sheet": 34,
-      "scale": "1:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "FRONT",
-        "RIGHT SIDE"
-      ],
-      "axes": "AXES: AIRCRAFT FRAME R2 (INSTALLED POSITION)",
-      "extent_mm": [
-        52.2,
-        15.25,
-        33.9
-      ],
-      "extent_in": [
-        2.055,
-        0.6,
-        1.335
-      ]
-    },
-    {
-      "ref": "PRINT-DOOR-LATCH-BRACKET",
-      "stl": "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
-      "qty": 1,
-      "sheet": 34,
-      "scale": "2:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "FRONT",
-        "RIGHT SIDE"
-      ],
-      "axes": "AXES: AIRCRAFT FRAME R2 (INSTALLED POSITION)",
-      "extent_mm": [
-        19.63,
-        24.54,
-        12.9
-      ],
-      "extent_in": [
-        0.773,
-        0.966,
-        0.508
-      ]
-    },
-    {
-      "ref": "PRINT-DOOR-LATCH-BRACKET",
-      "stl": "airframe/stls/fuselage/cargo/door_latch_bracket_stbd.stl",
-      "qty": 1,
-      "sheet": 34,
-      "scale": "4:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "FRONT",
-        "RIGHT SIDE"
-      ],
-      "axes": "AXES: AIRCRAFT FRAME R2 (INSTALLED POSITION)",
-      "extent_mm": [
-        15.0,
-        12.0,
-        7.0
-      ],
-      "extent_in": [
-        0.591,
-        0.472,
-        0.276
-      ]
-    },
-    {
-      "ref": "PRINT-DOOR-LATCH-CRANK",
-      "stl": "airframe/stls/fuselage/cargo/door_latch_crank_port.stl",
-      "qty": 1,
-      "sheet": 34,
-      "scale": "4:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "FRONT",
-        "RIGHT SIDE"
-      ],
-      "axes": "AXES: AIRCRAFT FRAME R2 (INSTALLED POSITION)",
-      "extent_mm": [
-        16.45,
-        20.61,
-        8.0
-      ],
-      "extent_in": [
-        0.648,
-        0.811,
-        0.315
-      ]
-    },
-    {
-      "ref": "PRINT-DOOR-LATCH-CRANK",
-      "stl": "airframe/stls/fuselage/cargo/door_latch_crank_stbd.stl",
-      "qty": 1,
-      "sheet": 34,
-      "scale": "4:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "FRONT",
-        "RIGHT SIDE"
-      ],
-      "axes": "AXES: AIRCRAFT FRAME R2 (INSTALLED POSITION)",
-      "extent_mm": [
-        10.38,
-        10.0,
-        8.0
-      ],
-      "extent_in": [
-        0.409,
-        0.394,
-        0.315
-      ]
-    },
-    {
-      "ref": "PRINT-DOOR-HORN",
-      "stl": "airframe/stls/fuselage/cargo/door_horn.stl",
-      "qty": 2,
-      "sheet": 34,
-      "scale": "4:1",
-      "views": [
-        "TOP",
-        "ISO HIGH PORT BOW",
-        "FRONT",
-        "RIGHT SIDE"
-      ],
-      "axes": "AXES: FILE AXES (PART-LOCAL)",
-      "extent_mm": [
-        11.0,
-        6.0,
-        14.0
-      ],
-      "extent_in": [
-        0.433,
-        0.236,
-        0.551
-      ]
-    },
-    {
       "ref": "PRINT-DORSAL-ANTENNA-FIN",
       "stl": "airframe/stls/fuselage/dorsal_antenna_fin.stl",
       "qty": 1,
-      "sheet": 34,
+      "sheet": 30,
       "scale": "1:1",
       "views": [
         "TOP",
@@ -1902,6 +1626,42 @@
     {
       "ref": "PRINT-NECK-INTAKE-FRAME",
       "reason": "only a deferred aft-EDF STL exists (deferred/aft-edf); BOM Qty 1 to be reviewed"
+    },
+    {
+      "ref": "PRINT-CARGO-DOOR-PORT",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
+    },
+    {
+      "ref": "PRINT-CARGO-DOOR-STBD",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
+    },
+    {
+      "ref": "(hinge retention, ledger row)",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
+    },
+    {
+      "ref": "PRINT-CARGO-DOOR-SERVO-BKT",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
+    },
+    {
+      "ref": "PRINT-CARGO-RELEASE-BKT",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
+    },
+    {
+      "ref": "PRINT-GW-DOOR-TRAY",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
+    },
+    {
+      "ref": "PRINT-DOOR-LATCH-BRACKET",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
+    },
+    {
+      "ref": "PRINT-DOOR-LATCH-CRANK",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
+    },
+    {
+      "ref": "PRINT-DOOR-HORN",
+      "reason": "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel"
     }
   ]
 }

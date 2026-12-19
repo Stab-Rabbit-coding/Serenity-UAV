@@ -117,9 +117,6 @@ PRINTED: tuple[tuple[str, str, int], ...] = (
     ("PRINT-BAY-A-SHELF", "fuselage/head/bay_a_fc1_shelf.stl", 1),
     ("PRINT-BAY-A-HATCH-COVER", "fuselage/head/bay_a_hatch_cover.stl", 1),
     ("PRINT-BAY-A-HATCH-FLANGE", "fuselage/head/bay_a_hatch_flange.stl", 1),
-    ("PRINT-CARGO-DOOR-PORT", "fuselage/cargo/cargo_door_port.stl", 1),
-    ("PRINT-CARGO-DOOR-STBD", "fuselage/cargo/cargo_door_stbd.stl", 1),
-    ("(hinge retention, ledger row)", "fuselage/cargo/cargo_hinge_retention.stl", 1),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_port.stl", 1),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_stbd.stl", 1),
     ("PRINT-TILT-WORM", "fuselage/cargo/tilt_actuator_worm.stl", 2),
@@ -129,19 +126,21 @@ PRINTED: tuple[tuple[str, str, int], ...] = (
     ("PRINT-CHIN-SHELF", "fuselage/cargo/chin_node_shelf.stl", 1),
     ("PRINT-GPS-RETENTION", "fuselage/cargo/cargo_gps_retention_ring.stl", 1),
     ("PRINT-FPV-BEZEL", "fuselage/cargo/cargo_fpv_bezel.stl", 1),
-    ("PRINT-CARGO-DOOR-SERVO-BKT", "fuselage/cargo/cargo_door_servo_bracket.stl", 1),
-    ("PRINT-CARGO-RELEASE-BKT", "fuselage/cargo/cargo_release_servo_bracket.stl", 1),
-    ("PRINT-GW-DOOR-TRAY", "fuselage/cargo/gateway_door_tray.stl", 1),
-    ("PRINT-DOOR-LATCH-BRACKET", "fuselage/cargo/door_latch_bracket_port.stl", 1),
-    ("PRINT-DOOR-LATCH-BRACKET", "fuselage/cargo/door_latch_bracket_stbd.stl", 1),
-    ("PRINT-DOOR-LATCH-CRANK", "fuselage/cargo/door_latch_crank_port.stl", 1),
-    ("PRINT-DOOR-LATCH-CRANK", "fuselage/cargo/door_latch_crank_stbd.stl", 1),
-    ("PRINT-DOOR-HORN", "fuselage/cargo/door_horn.stl", 2),
     ("PRINT-DORSAL-ANTENNA-FIN", "fuselage/dorsal_antenna_fin.stl", 1),
     ("PRINT-VOID-FORMER-CARGO", "fuselage/cargo/void_former_cargo_harness_trunk_port.stl", 1),
     ("PRINT-VOID-FORMER-CARGO", "fuselage/cargo/void_former_cargo_harness_trunk_stbd.stl", 1),
     ("PRINT-VOID-FORMER-CARGO", "fuselage/cargo/void_former_cargo_node_bay.stl", 1),
 )
+
+#: BOM rows still listed but retired by the 2026-11-16 design shift (plan 2026-11-15-002 KD5 and
+#: R12, TEDF-10): the cargo doors are fused into the skin and one belly service panel on captive
+#: quarter-turn fasteners replaces every door, hinge, servo and latch item.  Not drawn.
+RETIRED: tuple[tuple[str, str], ...] = tuple(
+    (ref, "retired 2026-11-16 (KD5/R12, TEDF-10): doors fused into the skin, belly service panel")
+    for ref in ("PRINT-CARGO-DOOR-PORT", "PRINT-CARGO-DOOR-STBD", "(hinge retention, ledger row)",
+                "PRINT-CARGO-DOOR-SERVO-BKT", "PRINT-CARGO-RELEASE-BKT",
+                "PRINT-GW-DOOR-TRAY", "PRINT-DOOR-LATCH-BRACKET",
+                "PRINT-DOOR-LATCH-CRANK", "PRINT-DOOR-HORN"))
 
 #: Active BOM printed rows with no published STL, so no drawing yet.
 NOT_DRAWN: tuple[tuple[str, str], ...] = (
@@ -474,7 +473,7 @@ def write_index(out: Path, index: list[dict], commit: str, n_sheets: int) -> Non
     (out / f"{DRAWING_NO}_index.json").write_text(json.dumps({
         "drawing": DRAWING_NO, "source_commit": commit, "sheets": n_sheets,
         "material": MATERIAL, "license": "CC BY-SA 4.0", "parts": index,
-        "not_drawn": [{"ref": r, "reason": why} for r, why in NOT_DRAWN]},
+        "not_drawn": [{"ref": r, "reason": why} for r, why in NOT_DRAWN + RETIRED]},
         indent=2) + "\n", encoding="utf-8")
     lines = [
         f"# {DRAWING_NO} — Printed-part drawing index",
@@ -496,6 +495,8 @@ def write_index(out: Path, index: list[dict], commit: str, n_sheets: int) -> Non
                      f"({em[0]:.1f} × {em[1]:.1f} × {em[2]:.1f}) |")
     lines += ["", "## Active BOM printed rows with no STL yet (not drawn)", ""]
     lines += [f"- {r}: {why}" for r, why in NOT_DRAWN]
+    lines += ["", "## BOM rows retired by the 2026-11-16 design shift (not drawn)", ""]
+    lines += [f"- {r}: {why}" for r, why in RETIRED]
     (out / f"{DRAWING_NO}_index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"[prt] wrote {out / (DRAWING_NO + '_index.md')}")
 
