@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 90386501.810181,
-   "T_W": 1.186859,
+   "I_pitch_gmm2": 89887087.07954,
+   "T_W": 1.21606,
    "cg": [
-    -0.149824,
-    356.244559,
-    157.768977
+    -0.165699,
+    356.36776,
+    158.60109
    ],
-   "k_pitch_mm": 112.131048,
-   "mass_g": 7188.724094
+   "k_pitch_mm": 113.188079,
+   "mass_g": 7016.102491
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90797672.447186,
-   "T_W": 1.170736,
+   "I_pitch_gmm2": 90294078.112355,
+   "T_W": 1.199139,
    "cg": [
-    -0.147788,
-    355.734535,
-    158.193234
+    -0.163394,
+    355.843648,
+    159.024062
    ],
-   "k_pitch_mm": 111.61984,
-   "mass_g": 7287.724094
+   "k_pitch_mm": 112.652038,
+   "mass_g": 7115.102491
   },
   "hover_4000": {
-   "I_pitch_gmm2": 90599402.005294,
-   "T_W": 1.20834,
+   "I_pitch_gmm2": 90084202.49654,
+   "T_W": 1.238622,
    "cg": [
-    -0.152535,
-    355.709948,
-    159.127722
+    -0.168773,
+    355.822038,
+    160.009323
    ],
-   "k_pitch_mm": 113.274432,
-   "mass_g": 7060.924094
+   "k_pitch_mm": 114.358438,
+   "mass_g": 6888.302491
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 100277128.417071,
-   "T_W": 1.205268,
+   "I_pitch_gmm2": 99758995.259889,
+   "T_W": 1.235393,
    "cg": [
-    -0.152148,
-    346.93664,
-    159.385063
+    -0.168333,
+    346.829151,
+    160.270799
    ],
-   "k_pitch_mm": 119.019279,
-   "mass_g": 7078.924094
+   "k_pitch_mm": 120.185821,
+   "mass_g": 6906.302491
   }
  },
  "cooling_airflow": {
@@ -85,7 +85,7 @@
  "nacelle_printed_unit_g": {
   "PRINT-NAC64-CARTRIDGE": 41.83,
   "PRINT-NAC64-ESC-COVER": 7.38,
-  "PRINT-NAC64-POD": 332.64,
+  "PRINT-NAC64-POD": 322.68,
   "PRINT-NAC64-TRUN-RETAINER": 1.93,
   "PRINT-NAC64-TRUNNION": 12.79,
   "PRINT-NOZ64-BELLCRANK": 0.4,
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.100277,
-  "I_lbm_in2": 342.664465,
+  "I_kg_m2": 0.099759,
+  "I_lbm_in2": 340.893913,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.685798
+  "k_pitch_in": 4.731725
  },
  "rows_hover": [
   {
@@ -224,24 +224,24 @@
   },
   {
    "cg": [
-    128.8,
-    353.7,
+    129.8,
+    356.5,
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 101.03,
+   "mass_g": 57.15,
    "name": "wing_port_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
   },
   {
    "cg": [
-    -128.8,
-    353.7,
+    -129.8,
+    356.5,
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 101.03,
+   "mass_g": 57.15,
    "name": "wing_stbd_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -268,42 +268,6 @@
    "mass_g": 23.26,
    "name": "wing_root_flange_stbd",
    "ref": "PRINT-WING-ROOT-FLANGE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    26.6,
-    360.4,
-    84.7
-   ],
-   "kind": "PRINT",
-   "mass_g": 14.8,
-   "name": "cargo_door_port",
-   "ref": "PRINT-CARGO-DOOR-PORT",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    -29.4,
-    360.3,
-    84.6
-   ],
-   "kind": "PRINT",
-   "mass_g": 13.39,
-   "name": "cargo_door_stbd",
-   "ref": "PRINT-CARGO-DOOR-STBD",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    0.0,
-    360.7,
-    85.0
-   ],
-   "kind": "PRINT",
-   "mass_g": 4.43,
-   "name": "cargo_hinge_retention",
-   "ref": "(hinge retention, merged-in part)",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
   },
   {
@@ -561,102 +525,6 @@
   {
    "cg": [
     0.0,
-    357.7,
-    88.0
-   ],
-   "kind": "PRINT",
-   "mass_g": 5.35,
-   "name": "cargo_door_servo_bracket",
-   "ref": "PRINT-CARGO-DOOR-SERVO-BKT",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: clamshell door aperture (hull_datums.CARGO_BAY_*)"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    200.0
-   ],
-   "kind": "PRINT",
-   "mass_g": 5.35,
-   "name": "cargo_release_servo_bracket",
-   "ref": "PRINT-CARGO-RELEASE-BKT",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: release at the hoist"
-  },
-  {
-   "cg": [
-    0.0,
-    305.7,
-    90.0
-   ],
-   "kind": "PRINT",
-   "mass_g": 5.26,
-   "name": "gateway_door_tray",
-   "ref": "PRINT-GW-DOOR-TRAY",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: fwd belly slab (CARGO_DOOR_GATEWAY_SPEC)"
-  },
-  {
-   "cg": [
-    49.5,
-    350.2,
-    96.4
-   ],
-   "kind": "PRINT",
-   "mass_g": 2.67,
-   "name": "door_latch_bracket_port",
-   "ref": "PRINT-DOOR-LATCH-BRACKET",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    -48.0,
-    345.0,
-    96.0
-   ],
-   "kind": "PRINT",
-   "mass_g": 1.35,
-   "name": "door_latch_bracket_stbd",
-   "ref": "PRINT-DOOR-LATCH-BRACKET",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    47.4,
-    347.9,
-    102.7
-   ],
-   "kind": "PRINT",
-   "mass_g": 1.02,
-   "name": "door_latch_crank_port",
-   "ref": "PRINT-DOOR-LATCH-CRANK",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    -45.4,
-    345.0,
-    103.4
-   ],
-   "kind": "PRINT",
-   "mass_g": 0.65,
-   "name": "door_latch_crank_stbd",
-   "ref": "PRINT-DOOR-LATCH-CRANK",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    0.0,
-    357.7,
-    88.0
-   ],
-   "kind": "PRINT",
-   "mass_g": 1.95,
-   "name": "door_horn",
-   "ref": "PRINT-DOOR-HORN",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station clamshell door aperture (hull_datums.CARGO_BAY_*)"
-  },
-  {
-   "cg": [
-    0.0,
     305.7,
     250.0
    ],
@@ -673,7 +541,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 1007.41,
+   "mass_g": 1001.43,
    "name": "Nacelle port rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -685,7 +553,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 1007.41,
+   "mass_g": 1001.43,
    "name": "Nacelle stbd rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -721,7 +589,7 @@
     88.0
    ],
    "kind": "BOM",
-   "mass_g": 27.0,
+   "mass_g": 9.0,
    "name": "SERVO-CARGO",
    "ref": "SERVO-CARGO",
    "source": "BOM Unit_Mass_g; clamshell door aperture (hull_datums.CARGO_BAY_*)"
@@ -1396,18 +1264,6 @@
    "mass_g": 5.0,
    "name": "FOAM-GASKET-CARGO",
    "ref": "FOAM-GASKET-CARGO",
-   "source": "BOM Unit_Mass_g; clamshell door aperture (hull_datums.CARGO_BAY_*)"
-  },
-  {
-   "cg": [
-    0.0,
-    357.7,
-    88.0
-   ],
-   "kind": "BOM",
-   "mass_g": 1.2,
-   "name": "PIN-3X10",
-   "ref": "PIN-3X10",
    "source": "BOM Unit_Mass_g; clamshell door aperture (hull_datums.CARGO_BAY_*)"
   },
   {
@@ -2540,6 +2396,30 @@
   },
   {
    "cg": [
+    127.7,
+    350.1,
+    146.0
+   ],
+   "kind": "GAP",
+   "mass_g": 1.26,
+   "name": "Wing foam core (port)",
+   "ref": "GAP",
+   "source": "wing core x 2 lb/ft3 foam; wings_s1223_revo.scad RENDER_FOAM_CORE centroid"
+  },
+  {
+   "cg": [
+    -127.7,
+    350.1,
+    146.0
+   ],
+   "kind": "GAP",
+   "mass_g": 1.26,
+   "name": "Wing foam core (stbd)",
+   "ref": "GAP",
+   "source": "wing core x 2 lb/ft3 foam; wings_s1223_revo.scad RENDER_FOAM_CORE centroid"
+  },
+  {
+   "cg": [
     -0.0,
     104.0,
     229.2
@@ -2816,10 +2696,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2664.738286,
-  "GAP": 395.3514,
-  "NACELLE": 2022.615111,
-  "PRINT": 1978.219297
+  "BOM": 2645.538286,
+  "GAP": 397.8714,
+  "NACELLE": 2010.650729,
+  "PRINT": 1834.242077
  },
  "thrust_gf": 8532.0,
  "unclassified": []

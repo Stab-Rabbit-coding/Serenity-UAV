@@ -15,6 +15,13 @@
 
 The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md`](../tilt-spar/WBS.md).
 
+- [x] **NAC-64-FDM-SKIN — pods re-shelled to the 0.060 in FDM skin.** DONE 2026-12-19 (owner: "Apply the
+    0.060\" skin + foam rule to the nacelles and wings"; "Foam it, keep service paths open"). Foam 123.2 cm³,
+    3.95 g per pod, service paths foam-free behind 0.071 in dams. **ASSUMED: the four feed galleries** (no
+    drawing fixes them). Skin 99.4 % at or above 0.057 in, thinnest 0.034 in; BOM `PRINT-NAC64-POD` 332.6 → 322.7 g. Open: NAC-64-ASM-POD-MANIFOLD. Record: plan 2026-12-19-001 FDM-U2.
+    - [ ] **NAC-64-FDM-SKIN-THIN** — measure true normal skin at the 473 samples under 0.057 in and
+          thicken any real shortfall; then draw the four feed galleries.
+
 - [ ] **NAC-64-SERVO-01 — radial nacelle scale-up for QX-Motor 64 mm tandem EDFs.**
     Owner decision, 2026-10-01: scale the nacelle cross-section radially relative
     to the unchanged aircraft, preserving the QMx canonical nacelle silhouette
@@ -96,9 +103,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         - [ ] **NAC-64-LEAD-FOAM** — pour-foam plan must keep the stage-1 lead conduit open.
     - [x] **NAC-64-NOZ-01 — 64 mm iris nozzle (plan U11) — GEOMETRY BUILT 2026-10-04.**
         **CLOSED 2026-12-19 (Theme N triage):** the "OPEN:" list is empty. The F1 iris was rebuilt in S5 (closed 2026-12-12); the remaining nozzle points are NAC-64-NOZ-TABBOSS, NAC-64-SERVO-HOLD, NAC-64-NOZ-LIFE, NAC-64-NOZ-WEARTEST, NAC-64-NOZ-FATIGUE and NAC-64-CANON-01.c.
-        `nacelle_nozzle_iris_64mm.scad` (include + radial-literal override; exit
-        24.0 / 33.6 mm; closed flap angle held at 16.96 deg; all 4 print parts
-        watertight single bodies). OPEN:
+        `nacelle_nozzle_iris_64mm.scad` (radial-literal override; exit 24.0 / 33.6 mm;
+        closed flap angle 16.96 deg; all 4 print parts watertight single bodies).
     - [ ] **★ NAC-64-PETAL-FUSE — owner rule 2026-10-19: "if the petals of the
         nacelles hit and break, they don't break the entire nacelle or wing with
         them."** The nozzle flaps are already the sacrificial level 2a in a crash
@@ -270,9 +276,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   PIN-3X18, PIN-2X4, the bellcrank and brake dowels, HALL-SCR-M2-BRASS and the pinion's
                   ISO 8752 spring pin (AGENTS.md section 5; only the QF2822 M3 and gearmotor M2.5 screws are
                   named exceptions).
-            - [x] **Stale servo item:** confirm the 2026-11-29 "AFT CM07 lug hole lands in the bellcrank
+            - [x] **Stale servo item:** confirm the 2026-11-29 "AFT CM07 lug hole lands in the bellcrank sweep" item (NAC-64-SERVO-F1B).
                 **CLOSED 2026-12-19 (Theme N triage):** NAC-64-SERVO-F1B is closed (2026-12-14) and the owner chose Brief L option 1, the rectangular nut (`docs/THEME_N_DECISION_BRIEFS.md` Brief L, 2026-12-06).
-                  sweep" item (NAC-64-SERVO-F1B) is closed by Brief L option 1 (#1-72 nut plate, 2026-12-06).
         - [ ] **NAC-64-NOZ-FATIGUE — CF-PA12 flexural fatigue coupons (ASTM D7774-22, flap depth, built flat)
             commissioned 2026-12-13** (`docs/coupon-requests/` section 3a). Closes the "no CF-PA12 S-N data" gap.
         - [x] **NAC-64-NOZ-BALANCE — REJECTED 2026-11-21 (owner): "keep the nozzle hinges aligned to the
@@ -1508,11 +1513,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             (2.1 % vs 4.2 %) — traded for canon. Pod shell mass -0.7 g
             (389.4 -> 388.7 g, PA CF), CG +0.09 mm.
         - [x] **NAC-64-CANON-01.b — re-bake the published pod STLs — DONE 2026-11-22** with the
-            NAC-64-HOLLOW-SKIN re-bake (pivot 118.2 converged).  Original item:
-            (`nacelle_{stbd,port}_64mm.stl`, `tools/prep_nacelle_64_bake.py` ->
-            `tools/bake_hull_frame.py`) from the new source. Held with
-            NAC-64-PIVOT-RC: the mass tool reports PIVOT_Z residual +9.1 mm at
-            HEAD as well (pre-existing), so bake once after the pivot converges.
+            NAC-64-HOLLOW-SKIN re-bake (pivot 118.2 converged). Tools: `tools/prep_nacelle_64_bake.py`
+            -> `tools/bake_hull_frame.py` (`nacelle_{stbd,port}_64mm.stl`).
         - [ ] **NAC-64-CANON-01.c — nozzle canon check.** The 64 mm iris (8
             shingled flaps in a housing ring) matches the canonical shingled
             exhaust can [REF-CAD-002 final-backside]; the canon notched petal
@@ -1539,8 +1541,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         N.m.s) across the 4.0 mm 6704ZZ span = **653 N (147 lbf) per bearing = 89 % of
         C0 730 N (JTEKT 6704-ZZ, REF-BRG-001), static safety factor 1.12** at
         ultimate (50 mm pod: 42 %, s0 2.40). The ~907 N "static rating" implied by
-        WING_ATTACH §4.3a is a DYNAMIC rating — corrected there. Actions:
-        Actions, worked 2026-10-03 (owner: "build in the properly sized bearings and
+        WING_ATTACH §4.3a is a DYNAMIC rating — corrected there. Actions, worked 2026-10-03 (owner: "build in the properly sized bearings and
         implement all four items"):
         (a) DONE — C0 0.730 kN confirmed on JTEKT's own 6704 ZZ page (REF-BRG-001);
             minimum fs 1.0 for an oscillating bearing with impact, from JTEKT CAT.

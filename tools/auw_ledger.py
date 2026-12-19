@@ -216,9 +216,9 @@ PRINTED = [
     # centreline, so it sits at the spar station; its exact Y on the spar is still open.
     # PRINT-SPAR-COLLAR retired 2026-12-12 (Brief M option M1): the clamp is integral to the hull
     # socket bosses, so its mass is in the cargo shell mesh; the #4-40 hardware is classified below.
-    ("PRINT-CARGO-DOOR-PORT", "fuselage/cargo/cargo_door_port.stl", 1, "hull"),
-    ("PRINT-CARGO-DOOR-STBD", "fuselage/cargo/cargo_door_stbd.stl", 1, "hull"),
-    ("(hinge retention, merged-in part)", "fuselage/cargo/cargo_hinge_retention.stl", 1, "hull"),
+    # Cargo doors, hinge retention, door and release servo brackets, door gateway tray, latch
+    # brackets, cranks, horns and PIN-3X10 removed 2026-12-19 (owner, plan 2026-11-15-002 KD5,
+    # R12, U14): the doors are fused into the skin; one belly service panel replaces them.
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_port.stl", 1, "hull"),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_stbd.stl", 1, "hull"),
     ("PRINT-TILT-WORM", "fuselage/cargo/tilt_actuator_worm.stl", 1, "hull"),
@@ -253,20 +253,6 @@ PRINTED = [
      ("st", (X_CL, 415.7, 225.0), "ESTIMATE: GPS cups Z >= 139 over the aft strip")),
     ("PRINT-FPV-BEZEL", "fuselage/cargo/cargo_fpv_bezel.stl", 1,
      ("st", (X_CL, 245.7, 140.0), "ESTIMATE: forward cargo")),
-    ("PRINT-CARGO-DOOR-SERVO-BKT", "fuselage/cargo/cargo_door_servo_bracket.stl", 1,
-     ("st", DOOR_ST[0], "ESTIMATE: " + DOOR_ST[1])),
-    ("PRINT-CARGO-RELEASE-BKT", "fuselage/cargo/cargo_release_servo_bracket.stl", 1,
-     ("st", (X_CL, clf.HOIST_Y, hd.BELLY_Z + 120.0), "ESTIMATE: release at the hoist")),  # R1 Z 120
-    ("PRINT-GW-DOOR-TRAY", "fuselage/cargo/gateway_door_tray.stl", 1,
-     ("st", GW_DOOR_ST[0], GW_DOOR_ST[1])),
-    # DOOR-REWORK (2026-10-26): brackets and cranks are rendered at their installed
-    # position (aircraft frame, FRAME_MARKER), so they are measured, not estimated.
-    ("PRINT-DOOR-LATCH-BRACKET", "fuselage/cargo/door_latch_bracket_port.stl", 1, "hull"),
-    ("PRINT-DOOR-LATCH-BRACKET", "fuselage/cargo/door_latch_bracket_stbd.stl", 1, "hull"),
-    ("PRINT-DOOR-LATCH-CRANK", "fuselage/cargo/door_latch_crank_port.stl", 1, "hull"),
-    ("PRINT-DOOR-LATCH-CRANK", "fuselage/cargo/door_latch_crank_stbd.stl", 1, "hull"),
-    ("PRINT-DOOR-HORN", "fuselage/cargo/door_horn.stl", 2,
-     ("st", DOOR_ST[0], DOOR_ST[1])),
     ("PRINT-DORSAL-ANTENNA-FIN", "fuselage/dorsal_antenna_fin.stl", 1,
      ("st", (X_CL, 305.7, 250.0), "ESTIMATE: dorsal, cargo")),
 ]
@@ -274,7 +260,7 @@ PRINTED = [
 # Non-printed installed rows: ref -> (qty, station, source).  A station of
 # "pivot" splits the quantity evenly across both nacelle pivots.
 INSTALLED: dict[str, tuple[int, Any]] = {
-    "SERVO-CARGO": (3, DOOR_ST),
+    "SERVO-CARGO": (1, DOOR_ST),   # payload release only (OQ10); door servos removed 2026-12-19
     "CAN-PERIPH-GW-DOOR": (1, GW_DOOR_ST),
     "PIN-3X18": (16, "pivot"),     # nozzle flap pins; not in the 64 mm roll-up
     "PIN-2X4": (16, "pivot"),
@@ -315,7 +301,6 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "PRINT-CARGO-WINCH-FAIRLEAD": (1, WINCH_ST),
     "PRINT-NODE-SADDLE": (2, NODE_ST["aft"]),           # SCAD only, no STL yet
     "FOAM-GASKET-CARGO": (1, DOOR_ST),
-    "PIN-3X10": (2, DOOR_ST),
     "CF-BAR-6X3": (1, KEEL_ST),
     "WIRE-6AWG": (1, WIRE_ST),
     "WIRE-10AWG": (1, WIRE_ST),
@@ -491,6 +476,17 @@ GAPS = [
     ("Wing-tip fairing foam core (stbd)", 0.38,
      ((-188.7, 376.9, 146.5), "nacelle64_wing_fairing.py foam centroid"),
      "fairing cavity x 2 lb/ft3 foam"),
+    # Wing foam cores (owner 2026-12-19, root AGENTS.md section 7 skin rule; FDM-U2): each wing
+    # is a 0.060 in (1.52 mm) skin with the whole core poured, two compartments split by the spar
+    # sleeve.  Core 39,456 mm3 x 2 lb/ft3 (32.04 kg/m3) = 1.26 g per side; centroid measured on
+    # the RENDER_FOAM_CORE render of wings_s1223_revo.scad, placed with the bake_hull_frame.py
+    # Wing_Port offset (starboard mirrored in X).  Poured from the FOAM-PU-2LB kit.
+    ("Wing foam core (port)", 1.26,
+     ((127.7, 350.1, 146.0), "wings_s1223_revo.scad RENDER_FOAM_CORE centroid"),
+     "wing core x 2 lb/ft3 foam"),
+    ("Wing foam core (stbd)", 1.26,
+     ((-127.7, 350.1, 146.0), "wings_s1223_revo.scad RENDER_FOAM_CORE centroid"),
+     "wing core x 2 lb/ft3 foam"),
     ("Node foil pouches x8", 8 * NODE_POUCH_G, "nodes",
      "middle_layout_fit.py M_CN4/M_FC4 convention"),
     ("FE can (1.0 mm 6061) + entry plate + hardware",

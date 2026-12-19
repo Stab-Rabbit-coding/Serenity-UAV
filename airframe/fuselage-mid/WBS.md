@@ -1437,12 +1437,27 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     Needs OD-22. Plan U9. (S47)
 - [ ] **TEDF-10** — [STD] Forward hull provisions: ramp louvres, fused doors, hatch,
     fairlead, inlets, window seat, ballast pockets. Needs OD-22. Plan U10. (S48)
+- [x] **DOOR-BOM-RETIRE** — retired cargo-door rows removed from the BOM and mass ledger ahead of
+    the hull rebuild (owner 2026-12-19, plan 002 U14 step 1): door shells, hinge retention, door
+    and release servo brackets, door gateway tray, latch brackets, cranks, horns, PIN-3X10, and
+    two of three SERVO-CARGO (release servo kept, OQ10); joints J-DOOR-LATCH-PIVOT and
+    J-GW-DOOR-TRAY dropped. Hover AUW 7,061 -> 6,986 g (15.57 -> 15.40 lbm). The hull mesh keeps
+    the door opening until TEDF-10 fuses the skin, so the ledger understates hull mass until then.
+    Still for U14: rename CAN-PERIPH-GW-DOOR to the RCS gateway; FOAM-GASKET-CARGO to the panel gasket.
 - [ ] **HATCH-FAST-1** — [STD] Belly service panel fasteners (owner direction 2026-11-16): captive
     quarter-turn panel fasteners in metal receptacles retained in the printed frame (no thread in the
     printed plastic), captive in the panel, panel tethered or hinged, rated cycle life set by the
     owner at G1 (planning figure 1,000 cycles, ASSUMED). Source and verify the exact part against
     its datasheet before naming it (requires verification). Part of TEDF-10/TEDF-11; bench test AE9
     in the P3 bench phase.
+    - 2026-12-19, owner (issue #335 thread): some cargo-bay requirements need parts attached to
+      the panel itself. The winch stays on the cargo-bay floor (KD7); the fairlead sits where the
+      load line leaves the belly (KD7: under the tilt pivot, Y 339.4 mm, inside the panel field
+      Y 298-424), so it may mount on the panel; boards such as the Cargo Observer are oriented
+      for airflow (`airframe/AGENTS.md` "No PCB is an air dam"). The owner states the fairlead
+      goes at the CG; KD7 records the pivot, chosen over the hover CG. Owner 2026-12-19: the
+      fairlead station and the panel attachments are Theme H work (S7 winch, S8 cargo), settled
+      there, not in the BOM cleanup.
 - [ ] **TEDF-11** — [STD] Separate parts: pusher shroud, valves, screen frame, flow
     guides, belly panel and its captive fasteners, window cover. Needs OD-22. Plan U11. (S49)
 - [ ] **TEDF-12** — [ADV] CFD case, still air and cruise. Plan U12. (S50)

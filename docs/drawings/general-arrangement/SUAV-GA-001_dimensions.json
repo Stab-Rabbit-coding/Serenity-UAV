@@ -1,0 +1,170 @@
+{
+  "drawing": "SUAV-GA-001",
+  "source_commit": "c9d76f4",
+  "parts": [
+    "fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz",
+    "fuselage/middle_rear_shell24_2mm_merged.stl.tar.gz",
+    "fuselage/cargo_middle_splice_collar.stl",
+    "fuselage/cargo/cargo_door_port.stl",
+    "fuselage/cargo/cargo_door_stbd.stl",
+    "wings/wing_port_s1223_revo.stl",
+    "wings/wing_stbd_s1223_revo.stl",
+    "fuselage/wing_root_flange_port.stl",
+    "fuselage/wing_root_flange_stbd.stl",
+    "wings/wing_tilt_pinion_port.stl",
+    "wings/wing_tilt_pinion_stbd.stl",
+    "nacelles/nacelle_port_64mm.stl",
+    "nacelles/nacelle_stbd_64mm.stl",
+    "nacelles/nacelle_trunnion_64mm_port.stl",
+    "nacelles/nacelle_trunnion_64mm_stbd.stl",
+    "nacelles/nozzles/nacelle_nozzle_assembly_64mm_port_preview.stl",
+    "nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl",
+    "nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl",
+    "nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl",
+    "fuselage/landing-gear/lg_r6_3_0in_hull_legs.stl",
+    "fuselage/landing-gear/lg_r6_3_0in_bay_fore-port.stl",
+    "fuselage/landing-gear/lg_r6_3_0in_bay_fore-stbd.stl",
+    "fuselage/landing-gear/lg_r6_3_0in_bay_aft-port.stl",
+    "fuselage/landing-gear/lg_r6_3_0in_bay_aft-stbd.stl"
+  ],
+  "units": "mm and in, frame R2 mesh extents",
+  "license": "CC BY-SA 4.0",
+  "dimensions": [
+    {
+      "sheet": 1,
+      "view": "FRONT",
+      "what": "overall, sheet horizontal",
+      "mm": 608.48,
+      "in": 23.956,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "FRONT",
+      "what": "overall, sheet vertical",
+      "mm": 267.97,
+      "in": 10.55,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "PORT",
+      "what": "overall, sheet horizontal",
+      "mm": 690.01,
+      "in": 27.166,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "PORT",
+      "what": "overall, sheet vertical",
+      "mm": 267.97,
+      "in": 10.55,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "REAR",
+      "what": "overall, sheet horizontal",
+      "mm": 608.48,
+      "in": 23.956,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "REAR",
+      "what": "overall, sheet vertical",
+      "mm": 267.97,
+      "in": 10.55,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "STBD",
+      "what": "overall, sheet horizontal",
+      "mm": 690.01,
+      "in": 27.166,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "STBD",
+      "what": "overall, sheet vertical",
+      "mm": 267.97,
+      "in": 10.55,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "TOP",
+      "what": "overall, sheet horizontal",
+      "mm": 690.01,
+      "in": 27.166,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "TOP",
+      "what": "overall, sheet vertical",
+      "mm": 608.48,
+      "in": 23.956,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "BOTTOM",
+      "what": "overall, sheet horizontal",
+      "mm": 690.01,
+      "in": 27.166,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "BOTTOM",
+      "what": "overall, sheet vertical",
+      "mm": 608.48,
+      "in": 23.956,
+      "group": "all"
+    },
+    {
+      "sheet": 1,
+      "view": "FRONT",
+      "what": "WING SPAN",
+      "mm": 386.1,
+      "in": 15.201,
+      "group": "wing"
+    },
+    {
+      "sheet": 1,
+      "view": "TOP",
+      "what": "HULL BEAM",
+      "mm": 197.96,
+      "in": 7.794,
+      "group": "hull"
+    },
+    {
+      "sheet": 2,
+      "view": "all",
+      "what": "overall length (Y)",
+      "mm": 690.01,
+      "in": 27.166,
+      "group": "all"
+    },
+    {
+      "sheet": 2,
+      "view": "all",
+      "what": "overall span (X)",
+      "mm": 608.48,
+      "in": 23.956,
+      "group": "all"
+    },
+    {
+      "sheet": 2,
+      "view": "all",
+      "what": "overall height (Z)",
+      "mm": 267.97,
+      "in": 10.55,
+      "group": "all"
+    }
+  ]
+}
