@@ -479,10 +479,10 @@ def nav_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
     twist, in the dorsal wall lune of the feed group.  Route from nacelle64_nav_route.py (single
     source).  Checks: bend radius >= 3 x the bore; the lune section fit (feeds, spar wall); gap to
     each pod-side feed (both pod-fixed); gap to each feed in the bore over the tilt sweep (lead and
-    feeds twist together); overlap with every part but the pod at tilt 0; the pod-side lead against the wing-fixed
-    parts over the sweep.  Overlap with the pod is the channel still to be cut (the pod SCAD has
-    no nav channel on this route yet), reported, not failed; the dam / skin / service-path check is
-    nacelle64_nav_route.py --pod-check.
+    feeds twist together); overlap with every part but the pod at tilt 0; the pod-side lead against
+    the wing-fixed parts over the sweep.  Overlap with the pod is the channel still to be cut (the
+    pod SCAD has no nav channel on this route yet), reported, not failed; the dam / skin /
+    service-path check is nacelle64_nav_route.py --pod-check.
     """
     import nacelle64_nav_route as nv  # noqa: PLC0415
     import nacelle64_optD_concept as d  # noqa: PLC0415
@@ -499,7 +499,8 @@ def nav_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
         "lune_gap_to_feeds_mm": round(nv.lune_gap_to_feeds_mm(), 2),
         "lune_gap_to_spar_wall_mm": round(nv.wall_gap_mm(), 2),
         "helix_slack_mm": round(nv.helix_slack_mm(), 2),
-        "gap_to_pod_feeds_mm": {k: round(float(lead.min_gap(w, 10.0)), 2) for k, w in feeds.items()},
+        "gap_to_pod_feeds_mm": {k: round(float(lead.min_gap(w, 10.0)), 2)
+                                for k, w in feeds.items()},
         "overlap_mm3": {k: round(float((lead ^ man[k]).volume()), 1) for k in solids
                         if (lead ^ man[k]).volume() > 0.5},
         "pod_channel_to_cut_mm3": round(float((lead ^ man["pod"]).volume()), 1) if "pod" in man
@@ -511,8 +512,8 @@ def nav_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
         sp = nv.spar_side_path(t, x_fuse=TRUNNION_X0 + 80.0)
         axis = to_man(d.tube(sp[sp[:, 0] <= TRUNNION_X0 + 70.0 + 1e-6], nv.LEAD_OD_MAX))
         for off in d.OFFS:
-            gmin = min(gmin, float(axis.min_gap(to_man(d.tube(d.spar_side_path(off, 0.0, t),
-                                                                 d.WIRE_D)), 5.0)))
+            feed = to_man(d.tube(d.spar_side_path(off, 0.0, t), d.WIRE_D))
+            gmin = min(gmin, float(axis.min_gap(feed, 5.0)))
     res["bore_gap_to_feeds_min_mm"] = round(gmin, 3)
     worst = 0.0
     for t in np.arange(TILT_MIN, TILT_MAX + 0.1, 5.0):
@@ -725,16 +726,19 @@ def main(argv: list[str] | None = None) -> int:
         n = w["nav"]
         print(f"\nnav-light lead, spar-bore cable twist (NAC-64-NAV-CROSS option A; lead OD "
               f"{inch(n['lead_od_max_mm'])} max, {n['lead_od_status']}):")
-        print(f"  tightest bend {inch(n['min_bend_radius_mm'])} vs {inch(n['min_bend_required_mm'])}"
+        print(f"  tightest bend {inch(n['min_bend_radius_mm'])} vs "
+              f"{inch(n['min_bend_required_mm'])}"
               f" (3 x bore){'  OK' if n['bend_ok'] else '  <-- BEND'}")
         print(f"  bore lune: lead to feeds {inch(n['lune_gap_to_feeds_mm'])}, to the spar wall "
-              f"{inch(n['lune_gap_to_spar_wall_mm'])}; over the sweep {inch(n['bore_gap_to_feeds_min_mm'])}"
+              f"{inch(n['lune_gap_to_spar_wall_mm'])}; over the sweep "
+              f"{inch(n['bore_gap_to_feeds_min_mm'])}"
               f"; helix slack needed {inch(n['helix_slack_mm'])}")
         print("  lead to pod-side feeds: "
               + ", ".join(f"{k} {inch(v)}" for k, v in n["gap_to_pod_feeds_mm"].items()))
+        cut = n["pod_channel_to_cut_mm3"]
         print(f"  overlap with parts other than the pod: {n['overlap_mm3'] or 'none'}; "
               f"pod material on the route (channel not yet cut): "
-              f"{cu_in(n['pod_channel_to_cut_mm3']) if n['pod_channel_to_cut_mm3'] is not None else 'pod not loaded'}")
+              f"{cu_in(cut) if cut is not None else 'pod not loaded'}")
         print(f"  pod-side lead vs wing-fixed parts over the sweep, worst: "
               f"{cu_in(n['sweep_vs_fixed_worst_mm3'])}   {'NAV OK' if n['ok'] else 'NAV FAIL'}")
     if args.json:
