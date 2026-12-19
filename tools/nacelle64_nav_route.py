@@ -284,7 +284,7 @@ def pod_check(pts: np.ndarray) -> dict:
         dam = dam + tubeman(r, NAV_WIRE_BORE + 2 * NAC_DAM_R)
     L = {g: man(tm[g]) for g in GROUPS}
     seg = np.linalg.norm(np.diff(pod, axis=0), axis=1)
-    out = {
+    out: dict = {
         "channel_runs": len(runs),
         "channel_length_mm": round(float(sum(np.linalg.norm(np.diff(r, axis=0), axis=1).sum()
                                              for r in runs)), 1),
@@ -310,7 +310,7 @@ def pod_check(pts: np.ndarray) -> dict:
 def report(pts: np.ndarray, spar: np.ndarray, pc: dict | None) -> dict:
     rb, at = min_bend(pts)
     pod = pts[pts[:, 0] < X0 - 0.5]
-    res = {
+    res: dict = {
         "lead_od_max_mm": LEAD_OD_MAX,
         "lune_offset_mm": LUNE_Y,
         "bore_gap_to_feeds_mm": round(lune_gap_to_feeds_mm(), 2),
