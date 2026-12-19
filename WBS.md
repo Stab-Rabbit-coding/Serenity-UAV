@@ -370,6 +370,24 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 - [ ] Lever rib over the CF frame (Y 572–620) + forward 2×M3 tie; CF plate bearing coupon (§10.3)
 - [ ] Skid-tip-to-hull measure-and-shim step at assembly, or owner accepts a 0.45 mm worst-case hull margin (§10.5)
 
+### 0.16 — Airframe SLS → FDM Reversion (owner 2026-12-19, issue #335; OD-26)
+
+→ detail: `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md`. Supersedes §0.13 as the flight-article print process; §0.13 stays as history.
+
+**Decision (design shift, root AGENTS.md §10 step 1).** Every flight-article printed part moves from SLS (DuraForm PA CF / PA11, service bureau) to FDM. **Why:** owner video call with CFD-USA, 2026-12-19 (owner report in issue #335 and the project thread; verbal, no written quote): use FDM rather than SLS unless the build is commercial; SLS certification testing would cost over $100,000, and each SLS printing of Serenity at least $7,000 and possibly $15,000. **Considered and rejected:** staying on SLS (cost, above). **Not yet evaluated:** SLS for any single part that cannot meet its margins in FDM (plan U6 lists it as a fallback, owner decision per part). **Affected:** all printed parts (77 rows in `docs/sls-study/sls_print_orientation.json`), root `AGENTS.md` §7, `tools/sls_*.py`, `tools/check_bom_mesh_sync.py`, `tools/auw_ledger.py`, BOM printed-part masses, `docs/MATSPEC_SLS_PA_CF.md`, `docs/SLS_MIN_WALL_THICKNESS.md`; OD-13 (SLS vendor) and OD-25 (SLS wall rule) are superseded.
+
+**Envelope finding (2026-12-19, trimesh extents of the published STLs):** the forward hull section `head_cargo_shell24_2mm_merged` is 7.79 × 17.11 × 7.93 in (198 × 435 × 202 mm), the only part larger than a 10 in (254 mm) cube; the aft section `middle_rear_shell24_2mm_merged` is 6.96 × 9.97 × 6.40 in (177 × 253 × 163 mm), 0.03 in (0.7 mm) inside 10 in; all 60 other rows with a published STL fit a 10 in cube. 17 orientation-table rows name STLs that are no longer in the tree (15 nacelle parts; the two hulls ship only as tarballs).
+
+- [x] Decision recorded here, OD-26 in plan §5, root `AGENTS.md` §7 rewritten for FDM (2026-12-19)
+- [ ] OD-27 (owner): FDM printer envelope (10 in desktop recommended) and flight material (CF-PETG 20 % CF [REF-MAT-002] by default)
+- [ ] FDM-U1 FDM material source `tools/fdm_materials.py`: cited XY and build-axis (Z) allowables and print density for the OD-27 material; any value without a source is UNVERIFIED, coupon test opened
+- [ ] FDM-U2 FDM wall and perimeter rule replacing OD-25 (`docs/SLS_MIN_WALL_THICKNESS.md`), by load category, as multiples of the extrusion width
+- [ ] FDM-U3 FDM DFM and orientation audit (bed fit, overhang and support, critical stress across layers) replacing `sls_dfm_audit.py` and `sls_print_orientation.py`; prune the 17 stale rows
+- [ ] FDM-U4 Split the forward hull for the OD-27 envelope at a collared joint (2-wall annulus and positive-stop shoulder, root §7); re-check the aft section's 0.03 in margin on the chosen printer
+- [ ] FDM-U5 Re-base BOM printed masses and the AUW ledger on the FDM density; `check_bom_mesh_sync.py` and hover/payload T/W re-reported (payload T/W is 1.17 against the 1.2 floor before this change)
+- [ ] FDM-U6 Re-run every margin tool on the FDM allowables; list each failure with its fix options (thicken, re-orient, metal or CF insert, or SLS for that part) for the owner
+- [ ] FDM-U7 Retire SLS-only rules and geometry (powder-escape holes kept only where they serve as foam-fill ports); archive the SLS material spec; refresh README, airframe README and build guide
+
 ---
 
 ### 0.15 — Mass Reduction (STANDING REQUIREMENT, always open; owner 2026-12-14)

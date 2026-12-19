@@ -1,0 +1,106 @@
+---
+title: Airframe SLS to FDM Reversion - Plan
+date: 2026-12-19
+type: feat
+artifact_contract: ce-unified-plan/v1
+artifact_readiness: requirements-only
+theme: H / N / G (all printed airframe parts); issue #335
+---
+
+# Airframe SLS to FDM Reversion - Plan
+
+License: CC BY-SA 4.0 — see LICENSES/CC-BY-SA 4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
+
+Author: Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (Stab-Rabbit-coding). Plan written by Claude
+(Anthropic, Claude Opus 5.5) under the author's direction, 2026-12-19.
+
+## Goal Capsule
+
+- Objective: every flight-article printed part of Serenity is specified, sized, massed and
+  checked for FDM printing, with no SLS-only rule, allowable or mass basis left in force.
+- Product authority: owner, issue #335 ("SLS is too expensive for this build. Switch to FDM
+  printing.") and the 2026-12-19 project-thread message reporting the CFD-USA video call.
+- Decision record: root `WBS.md` §0.16 (design-shift gate step 1, root `AGENTS.md` §10);
+  OD-26 decided, OD-27 open, in `docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md` §5.
+- Open blockers: OD-27 (printer envelope and flight material). U1 can start on the default
+  material (CF-PETG 20 % CF); U4 waits on the envelope.
+
+## Problem
+
+Rev U moved every printed part from FDM CF-PETG to SLS DuraForm PA CF / PA11 on 2026-11-01
+(`docs/SLS_MIGRATION.md`). The owner has since learned from CFD-USA (video call, 2026-12-19,
+owner report; verbal figures, no written quote) that SLS fits a commercial build, not this one:
+certification testing would cost over $100,000 and each SLS printing of the aircraft at least
+$7,000 and possibly $15,000. FDM is the process for this build.
+
+The SLS move changed more than the material name. It set the mass basis (1.11 g/cc solid,
+`tools/sls_materials.py`), the wall rule (OD-25, `docs/SLS_MIN_WALL_THICKNESS.md`), the print
+orientation table, the DFM audit, the hull split (two pieces sized for SLS machines), and the
+margin of every sizing tool. Each of those has to be redone for FDM, and FDM brings its own
+limits: bed size, layer-line (build-axis) weakness, overhangs and supports, and walls built from
+whole extrusion widths.
+
+## What is measured today (2026-12-19)
+
+Extents of the published STLs, measured with trimesh in the cloud container:
+
+| Part | Extents | Fits a 10 in (254 mm) cube? |
+| --- | --- | --- |
+| Forward hull `head_cargo_shell24_2mm_merged` | 7.79 × 17.11 × 7.93 in (198 × 435 × 202 mm) | No; length 17.11 in |
+| Aft hull `middle_rear_shell24_2mm_merged` | 6.96 × 9.97 × 6.40 in (177 × 253 × 163 mm) | Yes, by 0.03 in (0.7 mm) |
+| Other 60 rows of `docs/sls-study/sls_print_orientation.json` with a published STL | — | All yes |
+
+17 rows of that table name STLs not in the tree (15 nacelle parts; the two hulls ship only as
+tarballs). So the printer envelope governs one split (the forward hull) and one tight fit (the
+aft hull); it does not force splits elsewhere at 10 in or larger.
+
+Printed-mass basis: the legacy FDM ledger basis is 1.05 g/cc (`RHO_FDM_BULK_G_MM3` in
+`tools/sls_materials.py`), against 1.11 g/cc for PA CF. The source of the 1.05 figure is not
+cited in that file, so U1 shall replace it with a cited value before any mass is re-based.
+
+## Requirements
+
+- R1. One FDM material source (`tools/fdm_materials.py`) carries the flight material's density,
+  XY strength and modulus, and build-axis (Z) values, each cited [REF-ID §...]; a missing value
+  is written UNVERIFIED with its basis and a coupon-test item (root `AGENTS.md` §5).
+- R2. An FDM wall rule replaces OD-25, by load category and backing, stated in extrusion widths
+  and inches (mm).
+- R3. Every printed part has an FDM orientation chosen so its critical stress lies in the layer
+  plane, fits the OD-27 envelope, and has its support and overhang needs listed.
+- R4. The forward hull splits at a collared joint with a 2-wall contact annulus and a
+  positive-stop shoulder (root `AGENTS.md` §7), keeping the canonical outer mold line.
+- R5. BOM `Unit_Mass_g` for every printed part equals its mesh mass at the FDM density, the AUW
+  ledger is re-run, and hover and payload T/W are re-reported against the floors.
+- R6. Every margin tool is re-run on FDM allowables; each failure is listed with fix options.
+- R7. No SLS rule, allowable or mass basis remains in force; SLS documents are archived or marked
+  superseded with a pointer here.
+
+## Units of work
+
+Each unit is one PR (`docs/SPRINT_GOVERNANCE.md`). Est. = sessions, optimistic / likely / pessimistic.
+
+- **FDM-U1 — Material source.** Write `tools/fdm_materials.py` for CF-PETG 20 % CF
+  [REF-MAT-002] (or the OD-27 material). Find and catalog a published build-axis value or open
+  the coupon test. Exit: module, unit test, REFERENCES rows. Est. 1/1/2.
+- **FDM-U2 — Wall rule.** FDM replacement for `docs/SLS_MIN_WALL_THICKNESS.md`; update root §7.
+  Exit: doc and a checker. Est. 1/1/2.
+- **FDM-U3 — DFM and orientation audit.** FDM versions of `sls_dfm_audit.py` and
+  `sls_print_orientation.py`; prune the 17 stale rows. Exit: JSON plus per-part table. Est. 1/2/3.
+- **FDM-U4 — Forward hull split** (waits on OD-27). Split station, collar, shoulder, mesh gate,
+  re-bake, tarball. Exit: `validate_stls.py` and `assembly_integrity_check.py` pass. Est. 1/2/3.
+- **FDM-U5 — Mass re-base.** BOM, `check_bom_mesh_sync.py`, `auw_ledger.py`, T/W. Exit: CI green,
+  T/W reported. Est. 1/1/2.
+- **FDM-U6 — Margins.** Re-run every sizing tool on U1 values; owner decision brief for each
+  failure. Exit: pass/fail table. Est. 1/2/4.
+- **FDM-U7 — Retire SLS.** Archive SLS specs, update README, airframe README, current
+  specification and build guide. Exit: no live SLS rule (grep gate). Est. 1/1/2.
+
+## Risks
+
+- **Build-axis strength.** FDM parts are weakest across layers, and no build-axis CF-PETG value
+  is catalogued yet (REF-MAT-002 is flexural, print orientation not resolved). Margins may fail;
+  U6 carries the fix options.
+- **Mass.** Payload T/W is 1.17 against the 1.2 floor before this change (README flight envelope,
+  PR #333). Any FDM wall growth makes that worse; U5 reports it.
+- **Verbal cost figures.** The CFD-USA figures are the owner's report of a call, not a written
+  quote; they are recorded as the reason for the decision, not as a BOM price.

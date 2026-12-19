@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP  
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-19
 
 > **This file lists only currently-open (unchecked) tasks — one line each,
 > <=70 chars, no prose — for a fast "what's actually left" view.** Every
@@ -187,6 +187,18 @@
 - [ ] Re-run `tools/sls_auw_reconcile.py` after the above and update the…
 - [ ] Lever rib over the CF frame (Y 572–620) + forward 2×M3 tie
 - [ ] Skid-tip-to-hull measure-and-shim step at assembly, or owner accepts…
+
+### 0.16 — Airframe SLS → FDM Reversion (owner 2026-12-19, issue #335; OD-26)
+→ detail: `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md`. Supersedes §0.13 as the flight-article print process; §0.13 stays as history.
+
+- [ ] OD-27 (owner): FDM printer envelope (10 in desktop recommended) and…
+- [ ] FDM-U1 FDM material source `tools/fdm_materials.py`
+- [ ] FDM-U2 FDM wall and perimeter rule replacing OD-25…
+- [ ] FDM-U3 FDM DFM and orientation audit (bed fit, overhang and support…
+- [ ] FDM-U4 Split the forward hull for the OD-27 envelope at a collared…
+- [ ] FDM-U5 Re-base BOM printed masses and the AUW ledger on the FDM…
+- [ ] FDM-U6 Re-run every margin tool on the FDM allowables
+- [ ] FDM-U7 Retire SLS-only rules and geometry (powder-escape holes kept…
 
 ### 0.15 — Mass Reduction (STANDING REQUIREMENT, always open; owner 2026-12-14)
 

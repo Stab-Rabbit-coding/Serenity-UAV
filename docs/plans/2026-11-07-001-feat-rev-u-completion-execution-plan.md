@@ -179,7 +179,7 @@ shape, each with a picture and vectors where loads or motion are involved (owner
 | OD-10 | Commo RF: 1553 coupling, 49 MHz channel list, re-baselined RF current, antenna-shell bond | avionics "Owner:" items | S16 |
 | OD-11 | TPM path: SLB9672 vs OPTIGA Trust M on gateway + FE | avionics §1.9.2 | S18 |
 | OD-12 | 2026-10-18 branch reconciliation | avionics "Reconcile 2026-10-18" | S21 |
-| OD-13 | SLS vendor + quotes; source for part prices | BOM, §6.5 | S27 |
+| OD-13 | SLS vendor + quotes; source for part prices — **SUPERSEDED 2026-12-19 by OD-26 (FDM)** | BOM, §6.5 | S27 |
 | OD-14 | PE review of the Operator's Manual v0.1 | docs §0.10.3 | S28 |
 | OD-15 | Winch shed threshold vs maneuver envelope | fuselage-mid ★ | S7 |
 | OD-18 | NoNFO-Pilot-PB2 bus architecture — **DECIDED 2026-11-14: B+** | avionics §1.11 NFP-OD18 | S34 |
@@ -192,7 +192,9 @@ shape, each with a picture and vectors where loads or motion are involved (owner
 | OD-22 | Tail EDF cooling gate G1: aft CG window; RCS exhaust outlines, scoop and passage shapes, 50° ventral spacing and 25° cant; RCS valve concept; drive arrangement; louvre form and the minimum R27 pressure margin; GNSS antenna placement; thrust monitor sensor, pitch-excursion limit and trim authority bound; command node (NFP-TEDF-2) and the PACE assignment of the two added roles; minimum credited hover height; response to a tail EDF, RCS or intake-blockage fault and the GW-RCS failsafe state; payload-release servo; headline ledger configuration; Cargo Observer subject; hover endurance estimate — brief `docs/FUSELAGE_COOLING_LAYOUT_BRIEF.md` | TEDF-08 | S47 |
 | OD-23 | Tail EDF cooling gate G2: hover CG outside the OD-22 window on mesh-derived masses | TEDF-14 | S53 |
 | OD-24 | OD-17 follow-on: wires exit check, fairing CFD hold, unbound wires, fairing skin — **DECIDED 2026-11-11** (renumbered 2026-11-16 from a colliding "OD-18"; brief `docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md`) | WA-R10, OD17-FAIR-CFD, NAC-64-WIRE-QUAL | S2 |
-| OD-25 | SLS minimum-wall rule — **DECIDED 2026-11-11: option A** (renumbered 2026-11-16 from a colliding "OD-19"; `docs/SLS_MIN_WALL_THICKNESS.md`, `AGENTS.md` §7) | airframe OD-25 | S2 |
+| OD-25 | SLS minimum-wall rule — **DECIDED 2026-11-11: option A; SUPERSEDED 2026-12-19 by OD-26 (FDM wall rule, FDM-U2)** (renumbered 2026-11-16 from a colliding "OD-19"; `docs/SLS_MIN_WALL_THICKNESS.md`, `AGENTS.md` §7) | airframe OD-25 | S2 |
+| OD-26 | Print process for flight articles — **DECIDED 2026-12-19 (owner, issue #335): FDM, not SLS** (CFD-USA advice on SLS cost; root `WBS.md` §0.16, `AGENTS.md` §7, plan `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md`) | root §0.16 | FDM-U1 |
+| OD-27 | FDM printer envelope (sets the forward hull split) and flight FDM material (CF-PETG by default) | root §0.16 | FDM-U1 |
 | OD-16 | First-flight decisions D1–D4 and D6 (scope, nozzle datum, 3.0 in gear, hover T/W floor, XO board area; D5 decided) — D2 overlaps OD-9, D3 closes OD-5 | `docs/plans/2026-09-15-001-first-flight-readiness-plan.md` | S3 (D4 sets the T/W target), P4 |
 
 ## 6. Agent sprints
