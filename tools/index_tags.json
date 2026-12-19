@@ -11534,6 +11534,20 @@
       ],
       "archived": false
     },
+    "docs/drawings/parts/SUAV-PRT-001_index.json": {
+      "description": "JSON data (7 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/parts/SUAV-PRT-001_index.md": {
+      "description": "SUAV-PRT-001 \u2014 Printed-part drawing index",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/electrical_fault_margins.md": {
       "description": "Serenity UAV \u2014 Electrical Fault Margin Validation",
       "tags": [
@@ -19280,6 +19294,8 @@
       "docs/drawings/general-arrangement/SUAV-GA-001_sheet1.png",
       "docs/drawings/general-arrangement/SUAV-GA-001_sheet2.png",
       "docs/drawings/parts/SUAV-PRT-001.pdf",
+      "docs/drawings/parts/SUAV-PRT-001_index.json",
+      "docs/drawings/parts/SUAV-PRT-001_index.md",
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",

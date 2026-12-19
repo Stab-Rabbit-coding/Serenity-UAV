@@ -95,6 +95,22 @@ Needs Blender 4.0 or later on PATH; about 12 minutes on CPU at 300 dpi. Hull mes
 to 30,000 faces for the render only (`--decimate`); Freestyle exhausts a 16 GB container above
 that. Dimensions are always measured on the full meshes.
 
+## Printed-Part Drawings
+
+**File:** `tools/gen_part_drawings.py` (uses `tools/blender_drawing_views.py` and the sheet frame
+from `tools/gen_ga_drawings.py`)
+**Purpose:** drawing set SUAV-PRT-001 (issue #334): every printed STL in the active BOM with at
+least TOP, FRONT, RIGHT SIDE and an isometric; large or complex parts (4 in [101.6 mm] or longer,
+or over 20,000 faces) get all six views and high/low isometrics on their own sheet. Small parts
+share ANSI D sheets. Writes `docs/drawings/parts/SUAV-PRT-001.pdf` plus `_index.json` and
+`_index.md` (sheet, BOM ref, STL, qty, scale, extents, and the BOM rows with no STL yet).
+
+```sh
+/usr/bin/python3 tools/gen_part_drawings.py    # docs/drawings/parts/, about 75 minutes on CPU
+```
+
+The part list is the `PRINTED` tuple in the script; update it when the BOM printed rows change.
+
 ## Project/Archive Index Agent
 
 **File:** `tools/precommit_index.py`
