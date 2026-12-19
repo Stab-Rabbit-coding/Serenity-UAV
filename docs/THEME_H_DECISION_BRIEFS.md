@@ -1,0 +1,206 @@
+# Theme H Owner Decision Briefs
+
+License: CC BY-SA 4.0 — see LICENSES/CC-BY-SA-4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
+
+**Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (owner). Drafted by Claude (Anthropic,
+Claude Opus 5.5) under the owner's direction, 2026-12-19. Template: `docs/DOC_TEMPLATES.md`
+"Owner Decision Briefs".
+
+## Brief H1 — Mount the cargo winch on the belly panel, and where the fairlead goes (2026-12-19)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation produced with this skill **must be independently reviewed
+> and accepted by a properly qualified individual** — a licensed Professional Engineer or an
+> equivalently qualified authority for the jurisdiction and discipline — **before it is applied to
+> any system carrying risk to life or safety.**
+
+> [!CAUTION]
+> **This skill informs engineering judgment; it does not replace it.** Applying unreviewed results
+> to real equipment or hardware — even where no life-safety risk exists — carries a risk of
+> equipment damage or property loss.
+
+**Question.** Should the cargo winch mount to the removable belly service panel, with the fairlead
+through the panel and a quick-disconnect power and signal lead, and at which station should the
+fairlead sit: under the tilt pivot or at the CG?
+
+**Trigger.** Plan S44 (TEDF-06), run first in Theme H on the owner's choice of 2026-12-19. On main
+`a5f63b0`, `tools/cargo_duct_layout_fit.py` exits 1 (the Flight Engineer box fits nowhere; the
+Cargo Observer tray is 0.19 reachable against 0.5; the Observer tray, N2 and N4 stand across the
+stream). The owner proposed the panel-mounted winch on 2026-12-19 so that the winch comes away
+with the panel when the PCBs or batteries are serviced.
+
+**If nothing is decided.** S7 builds the winch on the hull floor with the fairlead under the
+pivot (plan 002 KD7, R14), and the owner's 2026-12-19 rule "fairlead at the CG" stays in conflict
+with R14.
+
+**Bound by.** Plan 002 KD5 and R12 (one gasketed belly panel, captive quarter-turn fasteners in
+metal receptacles, tethered); R14 (fairlead under the tilt pivot); R25 (the fairlead is an allowed
+orifice); R26 (line kept clear of the stream); AE6 (loaded CG no farther from the pivot than
+empty); KD7 (2026-11-15: the winch stays at Y 356.5 unless bench balance needs a move, and **the
+fairlead under the pivot was chosen over one under the empty hover CG, because a slung load then
+adds no pitching moment in hover**); the FE split plan
+`docs/plans/2026-11-19-001-feat-flight-engineer-split-relayout-plan.md` (two FE modules, panel grown
+to the flat bottom edge to edge, R10–R12, R16; OQ6 open); owner rules of 2026-12-19 (winch on the
+cargo bay floor, fairlead at the CG, PCBs in line with the airflow; stated in the project thread,
+not yet recorded in the repo). The owner's "fairlead at the CG" therefore reopens the KD7 choice.
+
+**Bottom line.** Recommend **H1-B: winch on the belly panel, fairlead through the panel under the
+tilt pivot (Y 339.4 mm), with a latched quick-disconnect lead.** It gives the service access the
+owner asked for and keeps KD7, R14 and AE6 as decided. H1-C (fairlead at the CG) is a deliberate
+reversal of KD7 and buys only a steeper line, which is not yet verified. Neither option fixes the
+S44 Flight Engineer finding by itself; that closes through the FE split plan (see "What we
+measured").
+
+### What we measured
+
+All runs: `tools/cargo_duct_layout_fit.py` on main `a5f63b0`, with variants made by patching the
+tool's inputs in a scratch script (`/tmp/brief/v2.py`–`v5.py`; not committed; the patches are
+listed so they can be repeated).
+
+1. **The winch is not what blocks the Flight Engineer box.** With the winch stack and its guard
+   removed from the bay, the 2.95 x 3.70 x 1.42 in (75 x 94 x 36 mm) FE box still fits nowhere
+   (blockers: hull height 416 candidates, Observer tray 282, N4 267, N2 263). Removing the Observer
+   as well still leaves it unplaced. It places only when N2 and N4 leave their present station
+   (then at X −47..28, Y 318–412, Z 175–211 mm, with the winch still on the floor). So the plan 002
+   fallback, KD7 (move the winch and Observer forward), does not solve the finding.
+2. **In the tool's greedy floor/roof fit, the bay does not hold the one-piece FE box, N2, N4, the winch and the Observer together.**
+   With N2 and N4 re-laid in line and placed by the tool, whichever goes first takes the space the
+   other needs (FE first: N2 and N4 unplaced; N2/N4 first: FE unplaced), with or without the winch.
+3. **The FE split plan, already owner-decided (2026-11-19), is the route.** It splits the FE into a
+   power module and a logic module and grows the panel to the flat bottom edge to edge. The tool
+   has not caught up: it still uses a one-piece FE box and a panel the width of the fused door field
+   (X ±42.5 mm, an ASSUMED value in the tool), and it places items only on the floor or the roof
+   (R10 asks for wall pockets). With the panel grown and the two modules (power 1.77 x 2.76 x
+   1.77 in (45 x 70 x 45 mm) from R2; logic 2.36 x 3.15 x 0.59 in (60 x 80 x 15 mm), ASSUMED), a
+   greedy floor/roof fit places the power module but not the logic module and the on-edge Observer
+   together. OQ6's wall-pocket packing is still unconfirmed in the tool.
+4. **The CG.** Ledger `current-specification/auw_ledger.json`: hover_twin_2200 CG Y 346.8 mm,
+   0.29 in (7.4 mm) aft of the pivot (Y 339.4, `hull_datums.SPAR_Y`); hover_4000 CG Y 355.8 mm,
+   0.65 in (16.4 mm) aft. "The CG" is therefore not one station: it moves 0.35 in (9.0 mm) with the
+   battery fitted.
+5. **The ledger carries the payload at the retired internal station** (Y 356.5 on the door crown,
+   `tools/auw_ledger.py` `PAYLOAD_ST`) and the winch rows at Z 223 mm (the retired roof winch); the
+   duct tool puts the winch spool at Z 119 mm. Both are stale.
+6. **Line geometry.** Fairlead under the pivot: the line runs 0.96 in (24.3 mm) from the drum
+   tangent (Y 347.0, Z 122.1) to the fairlead mouth (Y 339.4, Z 99.0), slanting forward, inside its
+   guard (R26 PASS). Fairlead at Y 346.8: the drum's forward edge is at Y 346.5, so the line would
+   drop almost vertically. This is NOT measured: the tool aims the line and guard at `PIVOT_Y`, and
+   the variant run moved only the fairlead and hook boxes, so its guard pass at Y 346.8 checked the
+   pivot-station line again (review finding 3).
+7. **Pitching moment, the measure KD7 uses.** The 8 oz (226.8 g) payload hung under the pivot adds
+   no moment about the thrust pivot. Hung at Y 346.8 its weight acts 0.29 in aft of the pivot:
+   8 oz x 0.29 in = 2.3 oz-in (0.0165 N-m), tail-down, which the hover trim has to hold. Against the trim authority this is unchecked. With the twin 2200 battery
+   and the fairlead at the CG, the loaded CG equals the empty CG, so AE6 is met with zero margin.
+
+### Options
+
+- **H1-A Floor winch, fairlead under the pivot (as planned).** Winch stack on its plinth on the
+  hull floor at Y 356.5; fairlead boss and hook recess in the hull belly at Y 339.4.
+- **H1-B Panel winch, fairlead under the pivot.** The same stack and plinth bolted to the inner
+  face of the belly panel (the panel spans Y 296–424, so it covers the winch footprint Y 342–392
+  and both fairlead stations); fairlead and hook recess moulded into the panel at Y 339.4; one
+  latched connector for the winch servo, catch solenoid and gateway lead.
+- **H1-C Panel winch, fairlead at the CG (owner's proposal).** As H1-B, with the fairlead and hook
+  recess at Y 346.8 (hover_twin_2200 CG). This reverses the KD7 choice of 2026-11-15 and rewords
+  R14; the CG also moves 0.35 in with the battery, so "at the CG" holds for one battery only.
+- **H1-D KD7 fallback: move the winch and the Observer forward.** Rejected by measurement 1: it
+  does not let the FE box fit.
+
+### Six checks
+
+![Brief H1 six checks](figures/brief_h1_six_checks.png)
+
+Figure: `tools/brief_h1_fig.py` (every number a sourced constant in the script).
+
+| Check | H1-A floor, pivot | H1-B panel, pivot | H1-C panel, CG |
+| --- | --- | --- | --- |
+| Statics and dynamics | Line load at the shed point 1.80 lbf (8.0 N) (slip clutch, `docs/CARGO_WINCH_SPECIFICATION.md`), x 2.0 snatch (ASSUMED) = 3.60 lbf (16.0 N); winch 0.29 lbm (130.5 g) x 3.0 g (ASSUMED) = 0.86 lbf (3.84 N). Into the hull floor. | Same 4.46 lbf (19.8 N) total, into the panel and then its fasteners: 0.45 lbf (2.0 N) each if 10 share, 2.23 lbf (9.9 N) each if 2 carry it all. | As H1-B. Vertical line: no fore-aft line component on the panel. |
+| Function | Winch stays in the bay when the panel is off; in one FE split packing the power module sits over 0.51 of its plan footprint above the winch, so the winch is in the way of it. | Winch, fairlead and hook come out with the panel; the bay floor is clear for PCB and battery work. Needs a connector that is mated every time the panel closes. | As H1-B. |
+| Structural integrity | Plinth on the 0.060 in PA12-CF20 skin with 0.5 in of foam; local boss needed. | Panel must take the winch load and stay flat to seal; doubler under the pedestals; fastener allowable unknown (part unsourced, R12). | As H1-B. |
+| Mechanism and component interactions | Line 0.96 in, slanted, inside guard (PASS). | As H1-A. Connector lead needs a service loop that clears the stream and the line. | Line near-vertical (geometry); guard fit NOT measured. Fairlead and hook against the panel gasket line not checked. |
+| Weight and balance | Baseline. Payload adds no pitching moment (under the pivot). Loaded CG: twin 2200 0.28 in aft of pivot; 4000 0.63 in aft. | +0.03 lbm (14 g) ESTIMATE (connector 4 g, panel doubler 10 g) at Y 356; CG shift 0.001 in (0.02 mm); heaviest_4000_payload T/W 1.199 to 1.197 (already under the 1.2 floor). Payload moment as H1-A: none. | Payload adds 2.3 oz-in (0.0165 N-m) tail-down about the pivot; loaded CG twin 2200 0.29 in (AE6 met, zero margin), 4000 0.64 in aft. Mass as H1-B. |
+| Canonical shape | Internal. | Internal; the fairlead and hook recess stay on the flush belly. | Internal; they move 0.29 in aft on the flush belly. |
+
+**Plain words.** Mounting the winch to the panel does not change how much room the winch takes in
+flight; it changes what you can reach when the panel is off. In hover the lift acts at the tilt
+pivot, so a load hung right under the pivot pulls straight down and adds no tipping moment; that
+is why KD7 put the fairlead there. Hung 0.29 in aft at the CG, the load tips the tail down a little
+and the trim has to hold it. The CG shift is tiny (about 0.01 in), but the moment, not the shift,
+is what the trim sees. Separately, the empty CG already sits 0.29–0.65 in aft of the pivot,
+depending on the battery.
+
+> [!CAUTION]
+> A quick-disconnect lead that comes apart in flight cuts power to the winch servo and catch
+> solenoid. Whether the geared servo holds the line unpowered is not verified (the winch spec says
+> such servos "typically" resist back-drive). An unlatched lead can therefore drop or pay out the
+> load and damage the aircraft. Use a positively latched connector and add a connector-mated check
+> to the pre-flight list.
+
+> [!WARNING]
+> A load dropped from the line can injure people below. Keep the existing rule of no slung-load
+> flight over people, and treat the connector latch and back-drive hold as flight-safety items
+> until they are tested.
+
+### Recommendation
+
+**H1-B**, conditional on two closures in S7: a sourced, latched connector, and a bench test that
+the panel and its fasteners carry 4.46 lbf (19.8 N), including peel about the hinge and latch line,
+without losing their seal. It does everything the owner's proposal asked for (winch and lead come
+away with the panel) and keeps KD7, R14 and AE6. Choose H1-C only if the owner means to reverse
+KD7; then the line geometry and the trim cost of 2.3 oz-in get measured first.
+Separately, record that the S44 FE finding closes through the FE split plan (OQ6 and tool items
+R10–R12), not through KD7.
+
+### Adversarial review
+
+Fresh-context reviewer, 1 cycle, verdict: **does not stand** as first drafted (H1-C); stands
+with changes as re-issued (H1-B recommended, H1-C as a KD7 reversal). A second review cycle on the
+re-issued brief has not run. **Strongest case against the first draft:** the owner had already
+decided this on the record. KD7 chose the fairlead under the pivot over one under the empty hover
+CG so that a slung load adds no pitching moment in hover. The draft called the change a wording
+fix, measured CG shift instead of moment about the thrust pivot, and supported its one geometric
+benefit with a guard pass that could not fail.
+
+| # | Challenge | Class | Response |
+| --- | --- | --- | --- |
+| 1 | KD7 already rejected the fairlead at the CG | fixed | KD7 quoted in "Bound by"; H1-C named a reversal; recommendation changed to H1-B. |
+| 2 | Balance judged by CG shift, not pitching moment; AE6 zero margin | fixed | Measurement 7 and the W&B row give the moment; trim authority check is in "Still unverified". |
+| 3 | Guard pass at Y 346.8 true by construction (line still aimed at `PIVOT_Y`) | fixed | Claim withdrawn; marked NOT measured. |
+| 4 | 4000 loaded CG at the CG is 0.64 in, not 0.65 | fixed | Table corrected. |
+| 6 | H1-B under-argued | fixed | Now the recommendation. |
+| 7 | Panel span Y 296–424 is the tool's panel field, width ASSUMED | open | Stated as the tool's field; grown panel per FE plan R12 still to model. |
+| 8 | Measurements 2–3 are greedy floor/roof fits | fixed | Stated below; it does not affect the H1 choice. |
+| 9 | Uniform fastener share optimistic; panel peels | open | Peel added to the bench test; allowable unsourced. |
+| 10 | "Fairlead at the CG" not recorded in the repo | fixed | Called an owner statement in the project thread, 2026-12-19. |
+| 11 | Connector CAUTION could be WARNING | rebutted | People-injury path is in the WARNING; the CAUTION covers aircraft and load damage. |
+| 12 | Fairlead and hook vs gasket line not checked | open | Added to "Still unverified". |
+
+### Still unverified
+
+- Fastener allowable and the panel's stiffness under the winch load: source the quarter-turn
+  part (R12), then a bench pull test.
+- Snatch factor 2.0 and vertical load factor 3.0 are ASSUMED; check against the V-n diagram.
+- Whether the unpowered servo holds the line (back-drive test).
+- Measurements 2 and 3 are greedy floor/roof fits (tool limit, FE plan R10); a wall-pocket packing
+  may differ.
+- H1-C only: the line and guard at Y 346.8 (patch `line_geometry`, the guard and the `belly_z`
+  probe, not `PIVOT_Y`, which also moves the spar plug), and the 2.3 oz-in against the hover trim.
+- The fairlead and hook recess against the panel gasket line and edges.
+- Logic module envelope (ASSUMED 60 x 80 x 15 mm) and the OQ6 packing in the tool.
+- The connector and lead masses (ESTIMATE).
+
+### If chosen
+
+1. S7: winch, plinth, fairlead and hook recess on the panel; source the latched connector
+   (fuselage-mid WBS, TEDF-06).
+2. H1-C only: record the KD7 reversal, reword plan 002 R14, and give the duct tool a fairlead station separate from `PIVOT_Y`.
+3. Ledger: put the payload at the fairlead station below the belly and the winch rows at their
+   real Z (auw_ledger.py `PAYLOAD_ST`, winch rows).
+4. Duct tool: implement the FE split plan's R10–R12 and confirm OQ6.
+5. Pre-flight check: connector mated and latched; build guide panel procedure.
+
+### Changelog
+
+- 2026-12-19 — Brief H1 drafted (owner request); re-issued after the adversarial review:
+  recommendation H1-C to H1-B.
