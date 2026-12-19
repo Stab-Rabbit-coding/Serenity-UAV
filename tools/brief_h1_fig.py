@@ -85,8 +85,9 @@ def main(out: str) -> None:
     x0, x1, y0, y1 = FE_POWER
     a.add_patch(Rectangle((y0, x0), y1 - y0, x1 - x0, color="#8e44ad", alpha=0.25,
                           label="FE power module above (one packing)"))
-    for y, lab, col, dy in ((PIVOT_Y, "pivot", "k", 30), (CG_TWIN2200, "CG twin 2200", "#c0392b",
-                             -30), (CG_4000, "CG 4000", "#d35400", -60)):
+    marks = ((PIVOT_Y, "pivot", "k", 30), (CG_TWIN2200, "CG twin 2200", "#c0392b", -30),
+             (CG_4000, "CG 4000", "#d35400", -60))
+    for y, lab, col, dy in marks:
         a.plot([y], [0], marker="o", color=col)
         a.annotate(lab, (y, 0), (y - 30, dy), fontsize=7, color=col,
                    arrowprops={"arrowstyle": "-", "color": col})

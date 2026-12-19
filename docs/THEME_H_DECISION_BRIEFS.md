@@ -45,6 +45,8 @@ to the flat bottom edge to edge, R10–R12, R16; OQ6 open); owner rules of 2026-
 cargo bay floor, fairlead at the CG, PCBs in line with the airflow; stated in the project thread,
 not yet recorded in the repo). The owner's "fairlead at the CG" therefore reopens the KD7 choice.
 
+**Owner decision (2026-12-19): H1-B chosen.**
+
 **Bottom line.** Recommend **H1-B: winch on the belly panel, fairlead through the panel under the
 tilt pivot (Y 339.4 mm), with a latched quick-disconnect lead.** It gives the service access the
 owner asked for and keeps KD7, R14 and AE6 as decided. H1-C (fairlead at the CG) is a deliberate
@@ -204,3 +206,4 @@ benefit with a guard pass that could not fail.
 
 - 2026-12-19 — Brief H1 drafted (owner request); re-issued after the adversarial review:
   recommendation H1-C to H1-B.
+- 2026-12-19 — Owner chose H1-B (decision card in the project thread).
