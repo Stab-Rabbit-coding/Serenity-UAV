@@ -89,6 +89,8 @@ Each unit is one PR (`docs/SPRINT_GOVERNANCE.md`). Est. = sessions, optimistic /
   catalog it, and carry its XY and build-axis (Z) properties and density. Derive the effective
   density and stiffness at the root §7 infill from a cited source, or mark them UNVERIFIED and
   open a coupon test. Exit: module, unit test, REFERENCES rows. Est. 1/2/3.
+  *Status 2026-12-19: done on the owner-supplied SUNLU PA12-CF TDS [REF-MAT-019]; Z values
+  ASSUMED (0.5) and coupons opened as FDM-U1-COUPON (root WBS §0.16).*
 - **FDM-U2 — Wall rule.** Owner rule 2026-12-19: wherever possible, every skin is 0.060 in
   (1.52 mm) PA12-CF backed by 0.5 in (12.7 mm) of 2 lbm/ft³ (32 kg/m³) pour foam (root §7). This
   unit replaces `docs/SLS_MIN_WALL_THICKNESS.md` with it, lists each wall that must stay thicker

@@ -832,6 +832,13 @@
       ],
       "archived": false
     },
+    "airframe/datasheets/SUNLU_PA12-CF_TDS_SL-TE-WI-108_A1.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/datasheets/StratasysDirect-LS-Nylon-12-CF-Datasheet-0317.pdf": {
       "description": "PDF document",
       "tags": [
@@ -17604,6 +17611,13 @@
       ],
       "archived": false
     },
+    "tools/fdm_materials.py": {
+      "description": "fdm_materials.py -- single source of FDM flight-material properties (OD-26/OD-27, WBS \u00a70.16",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/flight_envelope_endurance.py": {
       "description": "Flight-envelope and hover-endurance recompute for the split-battery aircraft.",
       "tags": [
@@ -18734,6 +18748,13 @@
     },
     "tools/tests/test_fasteners_sae.py": {
       "description": "Tests for tools/fasteners_sae.py, the Python view of airframe/openscad/fasteners_sae.scad.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_fdm_materials.py": {
+      "description": "Tests for tools/fdm_materials.py (FDM-U1): values match TDS SL-TE-WI-108 A/1 [REF-MAT-019].",
       "tags": [
         "build-tooling"
       ],
@@ -20500,6 +20521,7 @@
       "airframe/datasheets/PA-602-CF-Data-Sheet-2021.pdf",
       "airframe/datasheets/RW-PS-070-Stock-Plate-Panel-Angle-Tolerance-Sheet.pdf",
       "airframe/datasheets/Rhino-1411-4111-Infusion-Resin-TDS.pdf",
+      "airframe/datasheets/SUNLU_PA12-CF_TDS_SL-TE-WI-108_A1.pdf",
       "airframe/datasheets/StratasysDirect-LS-Nylon-12-CF-Datasheet-0317.pdf",
       "airframe/datasheets/T700GDataSheet.pdf",
       "airframe/diagrams/cargo-rear.png",
@@ -23479,6 +23501,7 @@
       "tools/export_landing_gear_stls.py",
       "tools/export_pcb_step.py",
       "tools/fasteners_sae.py",
+      "tools/fdm_materials.py",
       "tools/flight_envelope_endurance.py",
       "tools/frame_inventory.py",
       "tools/gear_box_concept_fit.py",
@@ -23631,6 +23654,7 @@
       "tools/tests/test_esc80_cooptimize.py",
       "tools/tests/test_export_pcb_step.py",
       "tools/tests/test_fasteners_sae.py",
+      "tools/tests/test_fdm_materials.py",
       "tools/tests/test_gen_ga_drawings.py",
       "tools/tests/test_gen_todo_date_stamp.py",
       "tools/tests/test_hover_trim_rcs.py",
