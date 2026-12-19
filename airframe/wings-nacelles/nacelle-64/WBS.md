@@ -264,7 +264,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   hull carry only the 4.4 mm running bore; the tip-pad boss (r 5 mm) cannot hold an 8 mm
                   flanged bushing with a 2.0 mm wall.
             - [ ] **NAC-64-ESC-RETAIN — how each OSESC-NAC hinged board pair is held in its bay.** Bays and
-                  covers exist; board retention is not specified.
+                  covers exist; board retention is not specified.  2026-12-19 finding: the boards have no fastener hole (Open-Secure-ESC #23); they are CAPTIVE, not held: free play 0.6 mm (0.024 in) per side (ESC_FIT), radial up to the 1.0 mm (0.039 in) cooling lane + 0.3 mm mount gap. Nothing clamps them against vibration. OWNER DECISION: RTV dots in the mount gap (recommended; keeps the lane open), edge pads under the cover, or board holes (Open-Secure-ESC change).
             - [ ] **NAC-64-SPAR-LEN — overall spar cut length.** Stub protrusion is set (20.5 mm,
                   `SPAR_TIP_PROTRUSION_64N`); the overall length after the OD-17 joint shift is not stated.
             - [x] **NAC-64-TRUN-C0 — re-run the trunnion bearing load for the 6804ZZ stack.**
