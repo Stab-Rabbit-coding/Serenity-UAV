@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-19",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -11207,6 +11207,16 @@
       ],
       "archived": false
     },
+    "docs/THEME_N_WBS_TRIAGE_2026-12-19.md": {
+      "description": "Theme N WBS Triage, 2026-12-19",
+      "tags": [
+        "documentation",
+        "emi-hardening",
+        "project-tracking",
+        "security"
+      ],
+      "archived": false
+    },
     "docs/TILT_ACTUATOR_OPTIONS.md": {
       "description": "Nacelle-Tilt Actuator Options \u2014 Rev T5 trade (GENERATED)",
       "tags": [
@@ -19158,6 +19168,7 @@
       "docs/THEME_N_DECISION_BRIEFS.md",
       "docs/THEME_N_LESSONS_LEARNED_2026-12-15.md",
       "docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md",
+      "docs/THEME_N_WBS_TRIAGE_2026-12-19.md",
       "docs/TILT_ACTUATOR_OPTIONS.md",
       "docs/TILT_ACTUATOR_SELECTION.md",
       "docs/TILT_DRIVE_CONTROL_SPEC.md",
@@ -19790,6 +19801,7 @@
       "docs/PHASED_BUILD_GUIDE.md",
       "docs/README.md",
       "docs/SLS_EMI_AND_WINGS_NOTE.md",
+      "docs/THEME_N_WBS_TRIAGE_2026-12-19.md",
       "docs/TILT_DRIVE_CONTROL_SPEC.md",
       "docs/TILT_ENCODER_WIRING_EMI_SPEC.md",
       "docs/TILT_SPAR_ANALYSIS.md",
@@ -20006,6 +20018,7 @@
       "docs/POWER_DISTRIBUTION.md",
       "docs/README.md",
       "docs/SPAR_COLLAR_DECISION_BRIEF.md",
+      "docs/THEME_N_WBS_TRIAGE_2026-12-19.md",
       "docs/TILT_DRIVE_CONTROL_SPEC.md",
       "docs/VERIFY_PLACEMENT_WORKFLOW.md",
       "docs/WBS.md",
@@ -20308,6 +20321,7 @@
       "current-specification/TODO.md",
       "deferred/TODO.md",
       "deferred/WBS.md",
+      "docs/THEME_N_WBS_TRIAGE_2026-12-19.md",
       "docs/TODO.md",
       "docs/WBS.md",
       "docs/WBS_FEDERATION.md",
