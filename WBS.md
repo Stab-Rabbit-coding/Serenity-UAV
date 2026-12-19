@@ -388,7 +388,7 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 - [ ] FDM-U3 FDM DFM and orientation audit (bed fit, overhang and support, critical stress across layers) replacing `sls_dfm_audit.py` and `sls_print_orientation.py`; prune the 17 stale rows
 - [ ] FDM-U4 (ON HOLD for OD-27a, owner 2026-12-19) Split the forward hull only if the confirmed envelope is shorter than 17.11 in at a collared joint (2-wall annulus and positive-stop shoulder, root §7); the aft section (9.97 in long) fits with 4.0 in (102 mm) to spare
 - [ ] FDM-U5 Re-base BOM printed masses and the AUW ledger on the FDM density; `check_bom_mesh_sync.py` and hover/payload T/W re-reported (payload T/W is 1.17 against the 1.2 floor before this change)
-- [ ] FDM-U6 Re-run every margin tool on the FDM allowables; list each failure with its fix options (thicken, re-orient, metal or CF insert, or SLS for that part) for the owner
+- [ ] FDM-U6 Re-run every margin tool on the FDM allowables; list each failure with its fix options (thicken, re-orient, metal or CF insert, or SLS for that part) for the owner — *first pass 2026-12-19 (`docs/FDM_U6_MARGIN_RECHECK.md`, `tools/fdm_whatif.py`): no margin falls on the ASSUMED 0.5 Z factor; 0.060 in skin passes only foam-backed; final after FDM-U1-COUPON and U2*
 - [ ] FDM-U7 Retire SLS-only rules and geometry (powder-escape holes kept only where they serve as foam-fill ports); archive the SLS material spec; refresh README, airframe README and build guide
 
 ---

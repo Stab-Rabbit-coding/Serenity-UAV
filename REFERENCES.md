@@ -2122,7 +2122,7 @@ which prints that caveat on every run.
 | **Values applied** | Density 1.08 g/cm³ (ISO 1183); tensile strength 86 ± 6 MPa and elongation 13.7 ± 2.5 % (ISO 527/2, X-Y); flexural strength 160 ± 30 MPa and modulus 5,800 ± 300 MPa (ISO 178, X-Y); notched Izod 11.3 kJ/m² (X-Y), unnotched Izod 4.8 kJ/m² (Z-X); HDT 175 °C at 0.45 MPa (ISO 75); Tg 99 °C; melt 190 °C; UL 94 HB at 1.5 mm; nozzle 260–280 °C, bed 60–70 °C, dry 80–110 °C. Specimens printed at 100 % infill, 90° raster, 290 °C, 45 mm/s. |
 | **Not provided** | Carbon-fiber content (the 20 % figure is from the product listing, UNVERIFIED); tensile modulus; any Z (build-axis) tensile or flexural value; compressive or bearing strength; CTE; water absorption. |
 
-**Used in:** `tools/fdm_materials.py` (FDM-U1, WBS §0.16).
+**Used in:** `tools/fdm_materials.py` (FDM-U1, WBS §0.16), `tools/fdm_whatif.py`, `docs/FDM_U6_MARGIN_RECHECK.md`.
 
 ---
 
