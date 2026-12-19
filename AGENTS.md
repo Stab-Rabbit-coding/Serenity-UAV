@@ -178,15 +178,17 @@ information, and never use an ad hoc label ("IMPORTANT:", "ATTENTION:").
 - **Print process (owner 2026-12-19, issue #335; WBS §0.16, OD-26):** flight-article printed
   parts are **FDM**, not SLS. The SLS DuraForm PA CF / PA11 process (2026-11-01 to 2026-12-19)
   is superseded; its record stays in `docs/SLS_MIGRATION.md` and `docs/MATSPEC_SLS_PA_CF.md`.
-- **FDM spec** until OD-27 names the flight material and printer envelope: CF-PETG, 20 % CF
-  [REF-MAT-002], 0.006 in (0.15 mm) layers, ≥4 perimeters, ≥40% infill load-bearing / 25%
-  non-structural. Replace any stray "PETG" with CF-PETG. The DaVinci Jr prototype is exempt.
+- **FDM spec:** CF-PETG, 20 % CF [REF-MAT-002], until OD-27 names the flight material and the
+  printer envelope (at least 14 × 14 × 13 in, owner 2026-12-19). 0.006 in (0.15 mm)
+  layers, ≥4 perimeters, ≥40% infill load-bearing / 25% non-structural. Replace any stray
+  "PETG" with CF-PETG. The DaVinci Jr prototype is exempt.
 - **Transition:** the SLS-basis masses, walls (OD-25) and allowables in `tools/sls_*.py` and the
   BOM remain the CI mass basis only until plan `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md`
   replaces them; they are not FDM flight margins. Every printed part's BOM `Unit_Mass_g` shall
   equal its mesh mass (`tools/check_bom_mesh_sync.py` gates this in CI; `--write` re-syncs).
 - **Hull:** two sections joined by one internal splice collar, each shipped as a gzip tarball;
-  a section larger than the OD-27 printer envelope splits again at a collared joint.
+  a section larger than the confirmed printer envelope (OD-27) splits at a collared joint;
+  no part is split before the owner confirms that envelope.
 - Exterior shell: hollow, watertight, no voids; fill with 2 lbm/ft³ (32 kg/m³) closed-cell foam;
   inter-section mating faces stay open for build access and cable routing.
 - Integrate brackets, bosses, and ribs into the shell print wherever feasible; design every

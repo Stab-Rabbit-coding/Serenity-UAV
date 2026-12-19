@@ -11499,6 +11499,34 @@
       ],
       "archived": false
     },
+    "docs/drawings/general-arrangement/SUAV-GA-001.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/general-arrangement/SUAV-GA-001_dimensions.json": {
+      "description": "JSON data (6 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/general-arrangement/SUAV-GA-001_sheet1.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/general-arrangement/SUAV-GA-001_sheet2.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/electrical_fault_margins.md": {
       "description": "Serenity UAV \u2014 Electrical Fault Margin Validation",
       "tags": [
@@ -13413,6 +13441,13 @@
     },
     "docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md": {
       "description": "Airframe SLS to FDM Reversion - Plan",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/plans/2026-12-19-002-feat-dimensioned-drawing-package-plan.md": {
+      "description": "Dimensioned Drawing Package - Plan",
       "tags": [
         "documentation"
       ],
@@ -17198,6 +17233,14 @@
       ],
       "archived": false
     },
+    "tools/blender_drawing_views.py": {
+      "description": "blender_drawing_views.py -- render orthographic line-art views of STL parts for drawings.",
+      "tags": [
+        "build-tooling",
+        "cad-mesh"
+      ],
+      "archived": false
+    },
     "tools/brief_g_esc_pivot_fig.py": {
       "description": "brief_g_esc_pivot_fig.py -- six-check figure for Owner Decision Brief G (ESC fit, pivot, F1).",
       "tags": [
@@ -17585,6 +17628,13 @@
     },
     "tools/gen_cargo_void_formers.py": {
       "description": "gen_cargo_void_formers.py -- Rev U (2026-11-07; carried forward from Rev T5e, 2026-09-16;",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/gen_ga_drawings.py": {
+      "description": "gen_ga_drawings.py -- general-arrangement drawing sheets for the whole aircraft (issue #334).",
       "tags": [
         "build-tooling"
       ],
@@ -18661,6 +18711,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_gen_ga_drawings.py": {
+      "description": "Tests for tools/gen_ga_drawings.py view geometry and dimension formatting.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_gen_todo_date_stamp.py": {
       "description": "Unit tests for the TODO.md date stamp in tools/gen_todo_from_wbs.py (action A7).",
       "tags": [
@@ -19204,6 +19261,10 @@
       "docs/coupon-requests/03_shapeways_pa12-carbon-reinforced.md",
       "docs/coupon-requests/04_crp-usa_windform-xt-2-0.md",
       "docs/coupon-requests/README.md",
+      "docs/drawings/general-arrangement/SUAV-GA-001.pdf",
+      "docs/drawings/general-arrangement/SUAV-GA-001_dimensions.json",
+      "docs/drawings/general-arrangement/SUAV-GA-001_sheet1.png",
+      "docs/drawings/general-arrangement/SUAV-GA-001_sheet2.png",
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
@@ -19464,6 +19525,7 @@
       "docs/plans/2026-12-04-1553-airframe-docs-sync-plan.md",
       "docs/plans/2026-12-12-001-feat-foam-core-wing-plan.md",
       "docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md",
+      "docs/plans/2026-12-19-002-feat-dimensioned-drawing-package-plan.md",
       "docs/plans/feedback-sweep-plan.md",
       "docs/procurement/pa12cf_us_sources_research.md",
       "docs/references/108090023_STS3215-C001_Datasheet.pdf",
@@ -21186,6 +21248,7 @@
       "gcs/skipper/hardware/gimbal/openscad/skipper_gimbal_pan.scad",
       "gcs/skipper/hardware/gimbal/openscad/skipper_gimbal_tilt.scad",
       "graphical-build-guide/shellview/port_wall.stl",
+      "tools/blender_drawing_views.py",
       "tools/purge_stale_fcstd_objects.py",
       "tools/scad_flatten.py"
     ],
@@ -23337,6 +23400,7 @@
       "tools/bay_a_thermal_budget.py",
       "tools/bhd02_option_study.py",
       "tools/bhd10_aft_strip_options.py",
+      "tools/blender_drawing_views.py",
       "tools/brief_g_esc_pivot_fig.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
@@ -23391,6 +23455,7 @@
       "tools/gen_bay_a_fwd_mounts.py",
       "tools/gen_build_guide_cards.py",
       "tools/gen_cargo_void_formers.py",
+      "tools/gen_ga_drawings.py",
       "tools/gen_head_cell_rail.py",
       "tools/gen_todo_from_wbs.py",
       "tools/generate_lg_a1b_housing.py",
@@ -23534,6 +23599,7 @@
       "tools/tests/test_esc80_cooptimize.py",
       "tools/tests/test_export_pcb_step.py",
       "tools/tests/test_fasteners_sae.py",
+      "tools/tests/test_gen_ga_drawings.py",
       "tools/tests/test_gen_todo_date_stamp.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",

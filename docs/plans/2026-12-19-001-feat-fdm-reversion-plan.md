@@ -22,8 +22,9 @@ Author: Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (Stab-Rabbit-coding). Plan wri
   printing.") and the 2026-12-19 project-thread message reporting the CFD-USA video call.
 - Decision record: root `WBS.md` §0.16 (design-shift gate step 1, root `AGENTS.md` §10);
   OD-26 decided, OD-27 open, in `docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md` §5.
-- Open blockers: OD-27 (printer envelope and flight material). U1 can start on the default
-  material (CF-PETG 20 % CF); U4 waits on the envelope.
+- OD-27 envelope: the owner's makerspace handles at least 14 × 14 × 13 in (355.6 × 355.6 ×
+  330.2 mm), possibly larger; the owner is confirming (2026-12-19). No part is split until then.
+  Also open: the flight FDM material; U1 starts on the default, CF-PETG 20 % CF.
 
 ## Problem
 
@@ -46,7 +47,7 @@ Extents of the published STLs, measured with trimesh in the cloud container:
 
 | Part | Extents | Fits a 10 in (254 mm) cube? |
 | --- | --- | --- |
-| Forward hull `head_cargo_shell24_2mm_merged` | 7.79 × 17.11 × 7.93 in (198 × 435 × 202 mm) | No; length 17.11 in |
+| Forward hull `head_cargo_shell24_2mm_merged` | 7.79 × 17.11 × 7.93 in (198 × 435 × 202 mm) | No; length 17.11 in (also over a 14 in envelope) |
 | Aft hull `middle_rear_shell24_2mm_merged` | 6.96 × 9.97 × 6.40 in (177 × 253 × 163 mm) | Yes, by 0.03 in (0.7 mm) |
 | Other 60 rows of `docs/sls-study/sls_print_orientation.json` with a published STL | — | All yes |
 
@@ -86,7 +87,9 @@ Each unit is one PR (`docs/SPRINT_GOVERNANCE.md`). Est. = sessions, optimistic /
   Exit: doc and a checker. Est. 1/1/2.
 - **FDM-U3 — DFM and orientation audit.** FDM versions of `sls_dfm_audit.py` and
   `sls_print_orientation.py`; prune the 17 stale rows. Exit: JSON plus per-part table. Est. 1/2/3.
-- **FDM-U4 — Forward hull split** (waits on OD-27). Split station, collar, shoulder, mesh gate,
+- **FDM-U4 — Forward hull split, ON HOLD** (owner 2026-12-19: do not split until the makerspace
+  envelope is confirmed). Needed only if the confirmed envelope is shorter than the 17.11 in
+  forward section; the aft section fits whole at 14 in. Split station, collar, shoulder, mesh gate,
   re-bake, tarball. Exit: `validate_stls.py` and `assembly_integrity_check.py` pass. Est. 1/2/3.
 - **FDM-U5 — Mass re-base.** BOM, `check_bom_mesh_sync.py`, `auw_ledger.py`, T/W. Exit: CI green,
   T/W reported. Est. 1/1/2.

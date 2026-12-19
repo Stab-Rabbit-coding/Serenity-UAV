@@ -379,11 +379,12 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 **Envelope finding (2026-12-19, trimesh extents of the published STLs):** the forward hull section `head_cargo_shell24_2mm_merged` is 7.79 × 17.11 × 7.93 in (198 × 435 × 202 mm), the only part larger than a 10 in (254 mm) cube; the aft section `middle_rear_shell24_2mm_merged` is 6.96 × 9.97 × 6.40 in (177 × 253 × 163 mm), 0.03 in (0.7 mm) inside 10 in; all 60 other rows with a published STL fit a 10 in cube. 17 orientation-table rows name STLs that are no longer in the tree (15 nacelle parts; the two hulls ship only as tarballs).
 
 - [x] Decision recorded here, OD-26 in plan §5, root `AGENTS.md` §7 rewritten for FDM (2026-12-19)
-- [ ] OD-27 (owner): FDM printer envelope (10 in desktop recommended) and flight material (CF-PETG 20 % CF [REF-MAT-002] by default)
+- [ ] OD-27a (owner): FDM printer envelope. Owner 2026-12-19: the makerspace handles **at least 14 × 14 × 13 in (355.6 × 355.6 × 330.2 mm)**, possibly larger; owner is confirming. At 14 in only the forward hull (17.11 in long) exceeds it. **Do not split any part until the owner confirms the envelope.**
+- [ ] OD-27b (owner): flight FDM material (CF-PETG 20 % CF [REF-MAT-002] until decided)
 - [ ] FDM-U1 FDM material source `tools/fdm_materials.py`: cited XY and build-axis (Z) allowables and print density for the OD-27 material; any value without a source is UNVERIFIED, coupon test opened
 - [ ] FDM-U2 FDM wall and perimeter rule replacing OD-25 (`docs/SLS_MIN_WALL_THICKNESS.md`), by load category, as multiples of the extrusion width
 - [ ] FDM-U3 FDM DFM and orientation audit (bed fit, overhang and support, critical stress across layers) replacing `sls_dfm_audit.py` and `sls_print_orientation.py`; prune the 17 stale rows
-- [ ] FDM-U4 Split the forward hull for the OD-27 envelope at a collared joint (2-wall annulus and positive-stop shoulder, root §7); re-check the aft section's 0.03 in margin on the chosen printer
+- [ ] FDM-U4 (ON HOLD for OD-27a, owner 2026-12-19) Split the forward hull only if the confirmed envelope is shorter than 17.11 in at a collared joint (2-wall annulus and positive-stop shoulder, root §7); the aft section (9.97 in long) fits with 4.0 in (102 mm) to spare
 - [ ] FDM-U5 Re-base BOM printed masses and the AUW ledger on the FDM density; `check_bom_mesh_sync.py` and hover/payload T/W re-reported (payload T/W is 1.17 against the 1.2 floor before this change)
 - [ ] FDM-U6 Re-run every margin tool on the FDM allowables; list each failure with its fix options (thicken, re-orient, metal or CF insert, or SLS for that part) for the owner
 - [ ] FDM-U7 Retire SLS-only rules and geometry (powder-escape holes kept only where they serve as foam-fill ports); archive the SLS material spec; refresh README, airframe README and build guide
@@ -943,6 +944,7 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [ ] Rewrite build-guide Phase 2/3 steps for the Rev T mechanism (after D2)
 - [x] Create bom_revQ.json + bom_revQ.csv
 - [x] 1.5.7 Consolidate CLAUDE.md/AGENTS.md into one AGENTS.md
+- [ ] 1.5.8 Dimensioned drawing package for print shops (issue #334): GA views, every printed part, every PCB — `docs/WBS.md` §1.8
 
 ### 1.6 — Rev Q: Repo-Wide Architecture Propagation
 → detail: `docs/WBS.md` §1.6

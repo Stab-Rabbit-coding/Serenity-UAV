@@ -78,6 +78,23 @@ Generates the canonical assembly `airframe/freecad/assembly/SerenityAssembly.FCS
 freecadcmd airframe/FreeCAD-scripts/serenity_assembly.py
 ```
 
+## General-Arrangement Drawings
+
+**Files:** `tools/gen_ga_drawings.py` (driver, sheet layout, dimensions) and
+`tools/blender_drawing_views.py` (Blender Cycles + Freestyle hidden-line views, run by the driver)
+**Purpose:** drawing SUAV-GA-001 (issue #334): six dimensioned principal views and eight
+isometrics on two ANSI D sheets, from the published frame-R2 STLs (same parts and identity
+placement as the FreeCAD assembly).
+
+```sh
+/usr/bin/python3 tools/gen_ga_drawings.py                       # docs/drawings/general-arrangement/
+/usr/bin/python3 tools/gen_ga_drawings.py --dpi 120 --out /tmp/ga   # quick draft
+```
+
+Needs Blender 4.0 or later on PATH; about 12 minutes on CPU at 300 dpi. Hull meshes are decimated
+to 30,000 faces for the render only (`--decimate`); Freestyle exhausts a 16 GB container above
+that. Dimensions are always measured on the full meshes.
+
 ## Project/Archive Index Agent
 
 **File:** `tools/precommit_index.py`

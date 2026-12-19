@@ -986,6 +986,22 @@ Open items (mirrored to root `TODO.md` §0.10.3 by `tools/gen_todo_from_wbs.py`)
 *No open items — baseline complete; retained for traceability.*
 
 
+## §1.8 — Dimensioned Drawing Package (issue #334, owner 2026-12-19)
+
+*(root `WBS.md` §1.5.8; plan `docs/plans/2026-12-19-002-feat-dimensioned-drawing-package-plan.md`)*
+
+Owner need (issue #334 and the 2026-12-19 CFD-USA call): print shops need 2D dimensioned engineering
+drawings to quote and plan the build; the lack of them made the requirements hard to communicate.
+Scope named in the issue: all six principal views, high and low isometrics from all four quadrants,
+and a dimensioned 2D drawing of every printed piece and every PCB.
+
+- [x] DRW-GA — general arrangement `docs/drawings/general-arrangement/SUAV-GA-001.pdf`: sheet 1 the six principal views (third-angle, overall plus hull, wing-span and beam dimensions, inches [mm]); sheet 2 eight isometrics (high/low × port bow, stbd bow, port quarter, stbd quarter); generator `tools/gen_ga_drawings.py` (2026-12-19)
+- [ ] DRW-GA-2 — add station dimensions to SUAV-GA-001 (wing and nacelle pivot station, gear track and wheelbase, nacelle centerline span) from `tools/hull_datums.py`, not from mesh extents
+- [ ] DRW-PART — one drawing per printed part (60 parts with published STLs, list in `docs/sls-study/sls_print_orientation.json` until FDM-U3 replaces it): three views + isometric, overall and mating-feature dimensions, material and FDM process note; hull sections first (the shop needs them to quote)
+- [ ] DRW-PCB — one fabrication drawing per PCB (Bus-Gateway, Commo, Encoder, FlightEngineer, Observer, Pilot, TACCO; NoNFO-Pilot-PB2 when its board exists): outline, mounting holes, thickness and stack-up, drill table, from `kicad-cli` exports
+- [ ] DRW-STD — catalog the drawing standards used (ASME Y14.3 views, Y14.5 dimensioning) in `REFERENCES.md` from a verified copy before any drawing cites a section
+- [ ] DRW-DUP — dorsal antenna fin STL has no frame-R2 header and sits at the origin; bake it to its installed position so the GA can show it
+
 ## §5.1 — FCC (external radio systems)
 
 *(root `WBS.md` §5.1)*
