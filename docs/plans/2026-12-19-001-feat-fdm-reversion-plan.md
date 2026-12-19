@@ -24,7 +24,9 @@ Author: Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (Stab-Rabbit-coding). Plan wri
   OD-26 decided, OD-27 open, in `docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md` §5.
 - OD-27 envelope: the owner's makerspace handles at least 14 × 14 × 13 in (355.6 × 355.6 ×
   330.2 mm), possibly larger; the owner is confirming (2026-12-19). No part is split until then.
-  Also open: the flight FDM material; U1 starts on the default, CF-PETG 20 % CF.
+- OD-27 material decided by the owner 2026-12-19: **FDM PA12-CF filament at 20 % infill** ("the
+  type of fdm filament that I want to build against"; the retail listing the owner gave is an
+  example of the type, not an endorsement, and is not a property source, root `AGENTS.md` §5).
 
 ## Problem
 
@@ -61,7 +63,7 @@ cited in that file, so U1 shall replace it with a cited value before any mass is
 
 ## Requirements
 
-- R1. One FDM material source (`tools/fdm_materials.py`) carries the flight material's density,
+- R1. One FDM material source (`tools/fdm_materials.py`) carries the PA12-CF flight material's density,
   XY strength and modulus, and build-axis (Z) values, each cited [REF-ID §...]; a missing value
   is written UNVERIFIED with its basis and a coupon-test item (root `AGENTS.md` §5).
 - R2. An FDM wall rule replaces OD-25, by load category and backing, stated in extrusion widths
@@ -80,9 +82,11 @@ cited in that file, so U1 shall replace it with a cited value before any mass is
 
 Each unit is one PR (`docs/SPRINT_GOVERNANCE.md`). Est. = sessions, optimistic / likely / pessimistic.
 
-- **FDM-U1 — Material source.** Write `tools/fdm_materials.py` for CF-PETG 20 % CF
-  [REF-MAT-002] (or the OD-27 material). Find and catalog a published build-axis value or open
-  the coupon test. Exit: module, unit test, REFERENCES rows. Est. 1/1/2.
+- **FDM-U1 — Material source.** Write `tools/fdm_materials.py` for PA12-CF FDM filament:
+  choose a representative filament whose manufacturer publishes a technical data sheet, catalog
+  it, and carry its XY and build-axis (Z) properties and density. Derive the effective density
+  and stiffness of 20 % infill from a cited source, or mark them UNVERIFIED and open a coupon
+  test. Exit: module, unit test, REFERENCES rows. Est. 1/2/3.
 - **FDM-U2 — Wall rule.** FDM replacement for `docs/SLS_MIN_WALL_THICKNESS.md`; update root §7.
   Exit: doc and a checker. Est. 1/1/2.
 - **FDM-U3 — DFM and orientation audit.** FDM versions of `sls_dfm_audit.py` and
@@ -100,8 +104,10 @@ Each unit is one PR (`docs/SPRINT_GOVERNANCE.md`). Est. = sessions, optimistic /
 
 ## Risks
 
-- **Build-axis strength.** FDM parts are weakest across layers, and no build-axis CF-PETG value
-  is catalogued yet (REF-MAT-002 is flexural, print orientation not resolved). Margins may fail;
+- **Build-axis strength.** FDM parts are weakest across layers, and no FDM PA12-CF value of any
+  kind is catalogued yet.
+- **20 % infill.** The owner's infill is below the old CF-PETG rule (40 % load-bearing). Solid
+  shells (perimeter-only walls) are unaffected; infilled load-bearing parts are checked in U6. Margins may fail;
   U6 carries the fix options.
 - **Mass.** Payload T/W is 1.17 against the 1.2 floor before this change (README flight envelope,
   PR #333). Any FDM wall growth makes that worse; U5 reports it.

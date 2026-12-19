@@ -380,8 +380,8 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 
 - [x] Decision recorded here, OD-26 in plan §5, root `AGENTS.md` §7 rewritten for FDM (2026-12-19)
 - [ ] OD-27a (owner): FDM printer envelope. Owner 2026-12-19: the makerspace handles **at least 14 × 14 × 13 in (355.6 × 355.6 × 330.2 mm)**, possibly larger; owner is confirming. At 14 in only the forward hull (17.11 in long) exceeds it. **Do not split any part until the owner confirms the envelope.**
-- [ ] OD-27b (owner): flight FDM material (CF-PETG 20 % CF [REF-MAT-002] until decided)
-- [ ] FDM-U1 FDM material source `tools/fdm_materials.py`: cited XY and build-axis (Z) allowables and print density for the OD-27 material; any value without a source is UNVERIFIED, coupon test opened
+- [x] OD-27b (owner 2026-12-19): flight FDM material is **PA12-CF filament at 20 % infill**. The owner gave a retail listing only as an example of the filament type, not an endorsement; per root §5 no property is taken from a seller listing. CF-PETG is retired as the flight material
+- [ ] FDM-U1 FDM material source `tools/fdm_materials.py` for PA12-CF FDM (OD-27b): pick a representative filament with a public manufacturer TDS, cited XY and build-axis (Z) allowables, filament density, and the effective density and stiffness of 20 % infill; any value without a source is UNVERIFIED, coupon test opened
 - [ ] FDM-U2 FDM wall and perimeter rule replacing OD-25 (`docs/SLS_MIN_WALL_THICKNESS.md`), by load category, as multiples of the extrusion width
 - [ ] FDM-U3 FDM DFM and orientation audit (bed fit, overhang and support, critical stress across layers) replacing `sls_dfm_audit.py` and `sls_print_orientation.py`; prune the 17 stale rows
 - [ ] FDM-U4 (ON HOLD for OD-27a, owner 2026-12-19) Split the forward hull only if the confirmed envelope is shorter than 17.11 in at a collared joint (2-wall annulus and positive-stop shoulder, root §7); the aft section (9.97 in long) fits with 4.0 in (102 mm) to spare

@@ -178,10 +178,10 @@ information, and never use an ad hoc label ("IMPORTANT:", "ATTENTION:").
 - **Print process (owner 2026-12-19, issue #335; WBS §0.16, OD-26):** flight-article printed
   parts are **FDM**, not SLS. The SLS DuraForm PA CF / PA11 process (2026-11-01 to 2026-12-19)
   is superseded; its record stays in `docs/SLS_MIGRATION.md` and `docs/MATSPEC_SLS_PA_CF.md`.
-- **FDM spec:** CF-PETG, 20 % CF [REF-MAT-002], until OD-27 names the flight material and the
-  printer envelope (at least 14 × 14 × 13 in, owner 2026-12-19). 0.006 in (0.15 mm)
-  layers, ≥4 perimeters, ≥40% infill load-bearing / 25% non-structural. Replace any stray
-  "PETG" with CF-PETG. The DaVinci Jr prototype is exempt.
+- **FDM spec (OD-27, owner 2026-12-19):** PA12-CF filament at 20 % infill. Properties come
+  only from a manufacturer TDS or a coupon test (§5), via `tools/fdm_materials.py` (FDM-U1).
+  CF-PETG (0.15 mm layers, ≥4 perimeters) is now for prototypes only; DaVinci Jr exempt.
+  Printer envelope: at least 14 × 14 × 13 in, owner confirming.
 - **Transition:** the SLS-basis masses, walls (OD-25) and allowables in `tools/sls_*.py` and the
   BOM remain the CI mass basis only until plan `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md`
   replaces them; they are not FDM flight margins. Every printed part's BOM `Unit_Mass_g` shall
