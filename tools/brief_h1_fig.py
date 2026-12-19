@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.join(HERE, "..", "..", "SecureControllers", ".claude", "skills", "decision-brief",
                      "scripts")
 sys.path.insert(0, SKILL)
-import brief_fig as bf  # noqa: E402
+import brief_fig as bf  # type: ignore[import-not-found]  # noqa: E402
 from matplotlib.patches import Circle, Rectangle  # noqa: E402
 
 # --- geometry, hull frame mm (cargo_duct_layout_fit.py, main a5f63b0) --------------------------
@@ -64,8 +64,8 @@ def main(out: str) -> None:
     bf.force(a, (367, 121), (0, -28), wt_n, f"winch {WINCH_G:.0f} g x {N_Z:.0f} g (ASSUMED)",
              color="#e67e22")
     tot = line_n + wt_n
-    for y in (300, 420):
-        bf.force(a, (y, 40), (0, 40), tot / 2, "edge fasteners", color="#27ae60")
+    for y_edge in (300.0, 420.0):
+        bf.force(a, (y_edge, 40), (0, 40), tot / 2, "edge fasteners", color="#27ae60")
     a.set_xlim(280, 440)
     a.set_ylim(20, 160)
     a.set_xlabel("Y, hull frame (mm)")
