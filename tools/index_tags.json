@@ -11527,6 +11527,13 @@
       ],
       "archived": false
     },
+    "docs/drawings/parts/SUAV-PRT-001.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/electrical_fault_margins.md": {
       "description": "Serenity UAV \u2014 Electrical Fault Margin Validation",
       "tags": [
@@ -17647,6 +17654,13 @@
       ],
       "archived": false
     },
+    "tools/gen_part_drawings.py": {
+      "description": "gen_part_drawings.py -- dimensioned 2D drawings of every printed STL (issue #334).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/gen_todo_from_wbs.py": {
       "description": "Regenerate a ``TODO.md`` (open work only) from its owning ``WBS.md``.",
       "tags": [
@@ -19265,6 +19279,7 @@
       "docs/drawings/general-arrangement/SUAV-GA-001_dimensions.json",
       "docs/drawings/general-arrangement/SUAV-GA-001_sheet1.png",
       "docs/drawings/general-arrangement/SUAV-GA-001_sheet2.png",
+      "docs/drawings/parts/SUAV-PRT-001.pdf",
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
@@ -23457,6 +23472,7 @@
       "tools/gen_cargo_void_formers.py",
       "tools/gen_ga_drawings.py",
       "tools/gen_head_cell_rail.py",
+      "tools/gen_part_drawings.py",
       "tools/gen_todo_from_wbs.py",
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",

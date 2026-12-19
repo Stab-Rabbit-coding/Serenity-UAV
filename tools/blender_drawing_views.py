@@ -7,7 +7,8 @@ Run by tools/gen_ga_drawings.py, never by hand:
 JOB.json (written by gen_ga_drawings.py) holds:
     parts      list of STL paths, all in the aircraft datum frame R2 (identity placement)
     decimate   target triangle count per part; larger parts get a Decimate (collapse) modifier
-    views      list of {name, right, up, dir, center, width_mm, height_mm, px_per_mm, out}
+    views      list of {name, right, up, dir, center, width_mm, height_mm, px_per_mm, out,
+               show (optional: indices into parts to render; default all)}
                right/up/dir are unit vectors in aircraft axes (X port, Y aft, Z up);
                the camera looks along dir; center is the view centre in aircraft mm.
 
@@ -63,8 +64,10 @@ def setup_scene(job):
     out = nodes.new("ShaderNodeOutputMaterial")
     mat.node_tree.links.new(emit.outputs["Emission"], out.inputs["Surface"])
 
+    objects = []
     for path in job["parts"]:
         obj = import_stl(path)
+        objects.append(obj)
         obj.data.materials.clear()
         obj.data.materials.append(mat)
         tris = len(obj.data.polygons)
@@ -103,11 +106,14 @@ def setup_scene(job):
     lineset.select_silhouette = True
     lineset.select_border = True
     lineset.select_crease = True
-    return scene
+    return scene, objects
 
 
-def render_view(scene, view):
+def render_view(scene, view, objects):
     """Place an orthographic camera for one view and write its PNG."""
+    show = set(view.get("show", range(len(objects))))
+    for i, obj in enumerate(objects):
+        obj.hide_render = i not in show
     right = Vector(view["right"])
     up = Vector(view["up"])
     look = Vector(view["dir"])
@@ -135,9 +141,9 @@ def render_view(scene, view):
 def main():
     """Render every view in the job."""
     job = load_job()
-    scene = setup_scene(job)
+    scene, objects = setup_scene(job)
     for view in job["views"]:
-        render_view(scene, view)
+        render_view(scene, view, objects)
 
 
 if __name__ == "__main__":

@@ -194,6 +194,7 @@ class Sheet:
         self.ax.set_ylim(0, SHEET_H)
         self.ax.set_axis_off()
         self.number, self.of = number, of
+        self.dim_size = 9
         self.ax.add_patch(plt.Rectangle((BORDER, BORDER), SHEET_W - 2 * BORDER,
                                         SHEET_H - 2 * BORDER, fill=False, lw=1.6))
 
@@ -217,7 +218,7 @@ class Sheet:
             self.ax.plot([x, x], [y_obj + 0.06 * sgn, y_dim + 0.12 * sgn], lw=0.5, c="k", zorder=2)
         self.ax.annotate("", (x1, y_dim), (x2, y_dim), zorder=2,
                          arrowprops={"arrowstyle": "<|-|>", "lw": 0.7, "mutation_scale": 9})
-        self.text((x1 + x2) / 2, y_dim + 0.07, label, size=9, ha="center", va="bottom",
+        self.text((x1 + x2) / 2, y_dim + 0.05, label, size=self.dim_size, ha="center", va="bottom",
                   bbox={"fc": "white", "ec": "none", "pad": 0.5})
 
     def dim_v(self, y1, y2, x_obj, x_dim, label) -> None:
@@ -227,24 +228,26 @@ class Sheet:
             self.ax.plot([x_obj + 0.06 * sgn, x_dim + 0.12 * sgn], [y, y], lw=0.5, c="k", zorder=2)
         self.ax.annotate("", (x_dim, y1), (x_dim, y2), zorder=2,
                          arrowprops={"arrowstyle": "<|-|>", "lw": 0.7, "mutation_scale": 9})
-        self.text(x_dim + 0.07 * sgn, (y1 + y2) / 2, label, size=9, rotation=90,
+        self.text(x_dim + 0.05 * sgn, (y1 + y2) / 2, label, size=self.dim_size, rotation=90,
                   ha="left" if sgn > 0 else "right", va="center",
                   bbox={"fc": "white", "ec": "none", "pad": 0.5})
 
-    def title_block(self, plt, title: str, scale: str, commit: str, notes: list[str]) -> None:
+    def title_block(self, plt, title: str, scale: str, commit: str, notes: list[str],
+                    drawing_no: str = DRAWING_NO, tool: str = "tools/gen_ga_drawings.py",
+                    datum: str = "DATUM: AIRCRAFT FRAME R2 (X PORT, Y AFT, Z UP; ORIGIN NOSE TIP, "
+                                 "GROUND PLANE)") -> None:
         """Title block in the lower-right corner, notes above it."""
         x0, y0 = SHEET_W - BORDER - TITLE_W, BORDER
         self.ax.add_patch(plt.Rectangle((x0, y0), TITLE_W, TITLE_H, fill=False, lw=1.2))
         rows = [
             ("SERENITY UAV", 13, "bold"),
             (title, 11, "bold"),
-            (f"DWG {DRAWING_NO}   SHEET {self.number} OF {self.of}   REV U   SCALE {scale}",
+            (f"DWG {drawing_no}   SHEET {self.number} OF {self.of}   REV U   SCALE {scale}",
              9, None),
             ("DIMENSIONS: INCHES [MILLIMETERS]   THIRD-ANGLE PROJECTION", 9, None),
-            ("DATUM: AIRCRAFT FRAME R2 (X PORT, Y AFT, Z UP; ORIGIN NOSE TIP, GROUND PLANE)",
-             8, None),
+            (datum, 8, None),
             ("AUTHOR: STEVE GRIFFING, PE(CSE) (Stab-Rabbit-coding)", 8, None),
-            ("DRAWN BY: CLAUDE OPUS 5.5 (ANTHROPIC) WITH tools/gen_ga_drawings.py", 8, None),
+            (f"DRAWN BY: CLAUDE OPUS 5.5 (ANTHROPIC) WITH {tool}", 8, None),
             (f"SOURCE: Serenity-UAV @ {commit}   DATE {dt.date.today().isoformat()}", 8, None),
             ("LICENSE: CC BY-SA 4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)", 8, None),
         ]

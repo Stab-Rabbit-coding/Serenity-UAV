@@ -194,7 +194,7 @@ shape, each with a picture and vectors where loads or motion are involved (owner
 | OD-24 | OD-17 follow-on: wires exit check, fairing CFD hold, unbound wires, fairing skin — **DECIDED 2026-11-11** (renumbered 2026-11-16 from a colliding "OD-18"; brief `docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md`) | WA-R10, OD17-FAIR-CFD, NAC-64-WIRE-QUAL | S2 |
 | OD-25 | SLS minimum-wall rule — **DECIDED 2026-11-11: option A; SUPERSEDED 2026-12-19 by OD-26 (FDM wall rule, FDM-U2)** (renumbered 2026-11-16 from a colliding "OD-19"; `docs/SLS_MIN_WALL_THICKNESS.md`, `AGENTS.md` §7) | airframe OD-25 | S2 |
 | OD-26 | Print process for flight articles — **DECIDED 2026-12-19 (owner, issue #335): FDM, not SLS** (CFD-USA advice on SLS cost; root `WBS.md` §0.16, `AGENTS.md` §7, plan `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md`) | root §0.16 | FDM-U1 |
-| OD-27 | FDM printer envelope (owner 2026-12-19: makerspace handles at least 14 × 14 × 13 in, possibly larger; owner confirming; no part is split until then) and flight FDM material — **material DECIDED 2026-12-19 (owner): PA12-CF filament, 20 % infill** | root §0.16 | FDM-U1 |
+| OD-27 | FDM printer envelope (owner 2026-12-19: makerspace handles at least 14 × 14 × 13 in, possibly larger; owner confirming; no part is split until then) and flight FDM material — **material DECIDED 2026-12-19 (owner): PA12-CF filament, 20 % carbon fiber** | root §0.16 | FDM-U1 |
 | OD-16 | First-flight decisions D1–D4 and D6 (scope, nozzle datum, 3.0 in gear, hover T/W floor, XO board area; D5 decided) — D2 overlaps OD-9, D3 closes OD-5 | `docs/plans/2026-09-15-001-first-flight-readiness-plan.md` | S3 (D4 sets the T/W target), P4 |
 
 ## 6. Agent sprints
