@@ -143,6 +143,8 @@ def nozzle_masses() -> dict[str, float]:
             for k, v in names.items()}
 
 
+NAC_FOAM_G = 3.95      # g per pod, poured foam (owner 2026-12-19 skin rule, option A)
+NAC_FOAM_Z = 58.4      # mm, axial CG of that foam from the intake face (RENDER_FOAM_CORE render)
 RHO_C510 = 8.86e-3   # g/mm3, C51000 phosphor bronze [REF-MAT-018]
 
 
@@ -210,6 +212,9 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
     phase = harness_50["6 x 16 AWG EDF phase leads"]
     return [
         ("Pod shell, 64 mm (MEASURED)", pod[0], pod[1], str(pod_stl)),
+        ("Pod pour foam, 2 lbm/ft3 (NAC-64-FDM-SKIN)", NAC_FOAM_G, NAC_FOAM_Z,
+         ("MEASURED 2026-12-19: RENDER_FOAM_CORE=true render of nacelle_pod_64mm_tandem.scad, "
+          "123.2 cm3 x 32.04e-6 g/mm3 (BOM FOAM-PU-2LB, 2 lbm/ft3); stbd 3.948 g, port 3.943 g")),
         ("Stage-2 cartridge (sleeve + stator + plate)", aft[0], aft[1], aft[2]),
         ("QF2822-2300KV motor 1", MOTOR_G, mid(MOTOR1),
          "SHEET 140 g (2300KV sheet) [REF-EDF-003]; CG at body midpoint, ASSUMED uniform"),

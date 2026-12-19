@@ -15,19 +15,21 @@
 
 The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md`](../tilt-spar/WBS.md).
 
-- [ ] **NAC-64-FDM-SKIN — re-shell the pods to the FDM skin rule (owner 2026-12-19).** Owner: "Apply the
-    0.060\" skin + foam rule to the nacelles and wings" (root `AGENTS.md` §7; root `WBS.md` §0.16
-    FDM-U2b). Today the pod's outer wall is 0.100 in (2.54 mm) forward of Z 100 mm, ramping to
-    0.315 in (8.0 mm) by Z 140 (`tools/nacelle_hollow_profile.py`), with an empty annulus and four
-    vented webs. Measured 2026-12-19 from the pod's skin grid: the annulus between the duct wall and
-    the skin is 0.21 to 0.75 in (5.2 to 19.0 mm) deep, so after a 0.060 in skin the foam fills it to
-    the duct wall nearly everywhere. Conflicts to settle before geometry changes: the BOM
-    `FOAM-PU-2LB` row says "do NOT foam nacelle"; the 4 × 10 AWG feed route (S2) and the ESC bays'
-    aspirated cooling air (louvres → bay → discharge ports) both run in that annulus. Owner choice
-    posted 2026-12-19 (recommended: foam the annulus, keep the ESC bays, disconnect bay, trunnion
-    keep-out and a printed 0.060 in conduit for the 10 AWG run foam-free). After the change: re-run S1
-    sweep, S2 `--stage wires`, S3 pivot (the aft ramp carried CG and trunnion-load reasons) and datum
-    drift, then re-bake both pods.
+- [x] **NAC-64-FDM-SKIN — pods re-shelled to the 0.060 in FDM skin.** DONE 2026-12-19 (owner: "Apply the
+    0.060\" skin + foam rule to the nacelles and wings"; chose "Foam it, keep service paths open").
+    Skin 0.060 in along the surface normal (`tools/nacelle_hollow_profile.py`; the 0.315 in aft ramp
+    is retired). Foam 123.2 cm³, 3.95 g per pod, four compartments, eight Ø0.157 in fill/vent holes
+    (sand flush after the pour); `RENDER_FOAM_CORE=true` renders it. Service paths stay foam-free
+    behind 0.071 in dams (ESC bays and ports, disconnect bay, trunnion, sleeve bore and keys, nozzle
+    ring, wire, drive and servo cuts). **ASSUMED: the four feed galleries** (disconnect bay to ESC
+    bays B power and A logic, A logic to A power, B power to B logic) are corridors I placed; no
+    drawing fixes them. Pods: one body, 290.6 cm³ (was 299.6), baked, 157 STLs validate. S1 sweep and
+    static, S2 wires and bay: identical to the old pod; S3 pivot residual +0.28 mm with the foam row
+    (tool trigger 0.25 mm, exit 1.0 mm). BOM `PRINT-NAC64-POD` 332.6 → 322.7 g (SLS basis, FDM-U5).
+    Skin: 99.4 % of 83,000 samples at or above 0.057 in; thinnest 0.034 in. The assembly check still
+    cannot load the raw pod (NAC-64-ASM-POD-MANIFOLD). Full record: plan 2026-12-19-001 FDM-U2.
+    - [ ] **NAC-64-FDM-SKIN-THIN** — measure true normal skin at the 473 samples under 0.057 in and
+          thicken any real shortfall; then draw the four feed galleries.
 
 - [ ] **NAC-64-SERVO-01 — radial nacelle scale-up for QX-Motor 64 mm tandem EDFs.**
     Owner decision, 2026-10-01: scale the nacelle cross-section radially relative
