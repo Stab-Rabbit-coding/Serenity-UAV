@@ -18,8 +18,7 @@
       "PRINT-TILT-BRAKE-GUIDE",
       "PRINT-BATT-CRADLE",
       "PRINT-NODE-SADDLE",
-      "PRINT-CHIN-SHELF",
-      "PRINT-GW-DOOR-TRAY"
+      "PRINT-CHIN-SHELF"
     ]
   },
   "exempt": {
@@ -722,37 +721,6 @@
       "notes": "Bellcrank load path is a recorded build blocker (docs/LG_BELLCRANK_LOAD_PATH_STUDY.md)."
     },
     {
-      "id": "J-DOOR-LATCH-PIVOT",
-      "name": "Door-latch bell-crank pivot pins",
-      "subsystem": "cargo",
-      "bom_refs": [
-        "PIN-3X10"
-      ],
-      "joint_class": "pinned",
-      "fasteners": [
-        {
-          "type": "SS dowel",
-          "size": "3x10",
-          "count": 2,
-          "material": "stainless"
-        }
-      ],
-      "members": [
-        {
-          "part": "door latch bracket",
-          "material": "CF-PETG",
-          "process": "FDM",
-          "orientation": "unknown"
-        }
-      ],
-      "retention": "pin",
-      "load_case": null,
-      "unknown_fields": [
-        "retention"
-      ],
-      "notes": ""
-    },
-    {
       "id": "J-BATT-CRADLE",
       "name": "Battery cradle to shell hangers",
       "subsystem": "cargo",
@@ -856,44 +824,6 @@
         },
         {
           "part": "floor bosses",
-          "material": "unknown",
-          "process": "unknown",
-          "orientation": "unknown"
-        }
-      ],
-      "retention": "torque",
-      "load_case": null,
-      "unknown_fields": [
-        "insert vs tapped",
-        "load case"
-      ],
-      "notes": ""
-    },
-    {
-      "id": "J-GW-DOOR-TRAY",
-      "name": "Door-servo gateway tray to belly slab",
-      "subsystem": "avionics",
-      "bom_refs": [
-        "PRINT-GW-DOOR-TRAY"
-      ],
-      "joint_class": "threaded",
-      "fasteners": [
-        {
-          "type": "M3 screw",
-          "size": "M3",
-          "count": 4,
-          "material": "unknown"
-        }
-      ],
-      "members": [
-        {
-          "part": "gateway tray",
-          "material": "CF-PETG",
-          "process": "FDM",
-          "orientation": "unknown"
-        },
-        {
-          "part": "belly-slab bosses",
           "material": "unknown",
           "process": "unknown",
           "orientation": "unknown"
