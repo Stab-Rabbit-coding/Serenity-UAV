@@ -27,8 +27,8 @@ License: CERN-OHL-W 2.0 -- see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier:
 import json
 import sys
 
-import bpy  # pylint: disable=import-error
-from mathutils import Matrix, Vector  # pylint: disable=import-error
+import bpy  # type: ignore[import-not-found]  # pylint: disable=import-error
+from mathutils import Matrix, Vector  # type: ignore[import-not-found]  # noqa: E501  # pylint: disable=import-error
 
 
 def load_job():

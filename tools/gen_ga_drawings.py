@@ -146,10 +146,14 @@ def stage_parts(tmp: Path) -> list[tuple[Path, str]]:
                 members = [m for m in tar.getmembers() if m.name.endswith(".stl")]
                 if len(members) != 1:
                     raise ValueError(f"{src}: expected one STL, found {len(members)}")
-                member = members[0]
-                member.name = Path(member.name).name
-                tar.extract(member, tmp, filter="data")
-                out.append((tmp / member.name, group))
+                # Copy the one member's bytes to a fixed name: no path from the archive is used.
+                dest = tmp / Path(members[0].name).name
+                stream = tar.extractfile(members[0])
+                if stream is None:
+                    raise ValueError(f"{src}: STL member is not a regular file")
+                with stream, open(dest, "wb") as fh:
+                    shutil.copyfileobj(stream, fh)
+                out.append((dest, group))
         else:
             out.append((src, group))
     return out
@@ -161,7 +165,7 @@ def load_vertices(parts: list[tuple[Path, str]]) -> dict[str, np.ndarray]:
 
     groups: dict[str, list[np.ndarray]] = {}
     for path, group in parts:
-        mesh = trimesh.load(path, force="mesh")
+        mesh = trimesh.load_mesh(path)
         groups.setdefault(group, []).append(np.asarray(mesh.vertices))
         print(f"[ga] loaded {path.name}: {len(mesh.faces)} faces", flush=True)
     verts = {g: np.vstack(v) for g, v in groups.items()}
