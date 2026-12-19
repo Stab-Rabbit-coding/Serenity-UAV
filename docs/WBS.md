@@ -997,11 +997,12 @@ and a dimensioned 2D drawing of every printed piece and every PCB.
 
 - [x] DRW-GA — general arrangement `docs/drawings/general-arrangement/SUAV-GA-001.pdf`: sheet 1 the six principal views (third-angle, overall plus hull, wing-span and beam dimensions, inches [mm]); sheet 2 eight isometrics (high/low × port bow, stbd bow, port quarter, stbd quarter); generator `tools/gen_ga_drawings.py` (2026-12-19)
 - [ ] DRW-GA-2 — add station dimensions to SUAV-GA-001 (wing and nacelle pivot station, gear track and wheelbase, nacelle centerline span) from `tools/hull_datums.py`, not from mesh extents
-- [x] DRW-PART-1 — printed-part set `docs/drawings/parts/SUAV-PRT-001.pdf` (34 ANSI D sheets, 73 STLs, index `SUAV-PRT-001_index.md`): every part has at least TOP, FRONT, RIGHT SIDE and an isometric; parts 4 in (101.6 mm) or longer or over 20,000 faces get all six views + high/low isometrics on their own sheet; overall extents inches [mm]; material FDM PA12-CF (20 % carbon fiber), OD-27; generator `tools/gen_part_drawings.py` (2026-12-19)
+- [x] DRW-PART-1 — printed-part set `docs/drawings/parts/SUAV-PRT-001.pdf` (30 ANSI D sheets, 62 STLs, index `SUAV-PRT-001_index.md`; retired cargo-door parts excluded 2026-12-19): every part has at least TOP, FRONT, RIGHT SIDE and an isometric; parts 4 in (101.6 mm) or longer or over 20,000 faces get all six views + high/low isometrics on their own sheet; overall extents inches [mm]; material FDM PA12-CF (20 % carbon fiber), OD-27; generator `tools/gen_part_drawings.py` (2026-12-19)
 - [ ] DRW-PART-2 — add mating-feature dimensions (splice-joint detail on the hull sections first, then hole patterns and bosses) from each part's SCAD parameters or `tools/hull_datums.py`; draw the 8 BOM printed rows that have no STL yet (winch set, node saddle, neck intake frame) once their STLs exist
 - [ ] DRW-PCB — one fabrication drawing per PCB (Bus-Gateway, Commo, Encoder, FlightEngineer, Observer, Pilot, TACCO; NoNFO-Pilot-PB2 when its board exists): outline, mounting holes, thickness and stack-up, drill table, from `kicad-cli` exports
 - [ ] DRW-STD — catalog the drawing standards used (ASME Y14.3 views, Y14.5 dimensioning) in `REFERENCES.md` from a verified copy before any drawing cites a section
 - [ ] DRW-DUP — dorsal antenna fin STL has no frame-R2 header and sits at the origin; bake it to its installed position so the GA can show it
+- [x] REF-MAT-019-URL — SUNLU PA12-CF data sheet SL-TE-WI-108 A/1 source recorded 2026-12-19: owner downloaded it from https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg (owner-supplied; not fetchable from the build container)
 
 ## §5.1 — FCC (external radio systems)
 

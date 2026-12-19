@@ -55,7 +55,7 @@ Each unit is one PR. Est. = sessions, optimistic / likely / pessimistic.
   splice-joint detail views. Generalize `gen_ga_drawings.py` to one part per sheet (three views +
   isometric, ANSI B or C by size). Est. 1/2/3.
 - **Status 2026-12-19:** first pass of DRW-PART-1/2 done: `docs/drawings/parts/SUAV-PRT-001.pdf`
-  (73 STLs, overall extents) from `tools/gen_part_drawings.py`; feature dimensions remain open.
+  (62 STLs, overall extents) from `tools/gen_part_drawings.py`; feature dimensions remain open.
 - **DRW-PART-2.** Remaining printed parts (about 57), batch-generated, with feature dimensions
   read from each part's SCAD parameters where they exist. Est. 2/3/5.
 - **DRW-PCB.** One fabrication drawing per board via `kicad-cli pcb export` (outline and

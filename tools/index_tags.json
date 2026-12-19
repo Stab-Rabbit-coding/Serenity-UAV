@@ -10905,6 +10905,13 @@
       ],
       "archived": false
     },
+    "docs/FDM_U6_MARGIN_RECHECK.md": {
+      "description": "FDM-U6 margin re-check, first pass (SLS PA CF \u2192 FDM PA12-CF)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/FIRST_FLIGHT_READINESS.md": {
       "description": "Serenity UAV \u2014 First-Flight Readiness: Open-Item Rollup",
       "tags": [
@@ -17618,6 +17625,13 @@
       ],
       "archived": false
     },
+    "tools/fdm_whatif.py": {
+      "description": "fdm_whatif.py -- run a Serenity sizing tool with sls_materials.PA_CF replaced by the FDM PA12-CF",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/flight_envelope_endurance.py": {
       "description": "Flight-envelope and hover-endurance recompute for the split-battery aircraft.",
       "tags": [
@@ -19231,6 +19245,7 @@
       "docs/DOC_TEMPLATES.md",
       "docs/ESC_RATING_OD3_BRIEF.md",
       "docs/ETHERNET_PHY_TRADE.md",
+      "docs/FDM_U6_MARGIN_RECHECK.md",
       "docs/FIRST_FLIGHT_READINESS.md",
       "docs/FIXED_NOZZLE_FALLBACK.md",
       "docs/LANDING_GEAR_ANALYSIS.md",
@@ -23502,6 +23517,7 @@
       "tools/export_pcb_step.py",
       "tools/fasteners_sae.py",
       "tools/fdm_materials.py",
+      "tools/fdm_whatif.py",
       "tools/flight_envelope_endurance.py",
       "tools/frame_inventory.py",
       "tools/gear_box_concept_fit.py",

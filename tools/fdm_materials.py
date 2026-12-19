@@ -9,8 +9,8 @@ airframe/datasheets/SUNLU_PA12-CF_TDS_SL-TE-WI-108_A1.pdf.
 
 Values are the TDS "typical values", verbatim (ISO methods).  What the TDS does NOT give, and how
 this module treats it:
-  * Fiber content: the TDS names the product "PA12-CF" only.  The 20 % figure comes from SUNLU's
-    product listing as relayed by a reseller -- UNVERIFIED from a manufacturer document.
+  * Fiber content: the TDS names the product "PA12-CF" only.  The owner confirmed (2026-12-19)
+    that this TDS is the one on SUNLU's PA12-CF20 product page; 20 % rests on that product name.
   * Test specimens: printed at 100 % infill, 90 deg raster, 290 C nozzle, 45 mm/s (TDS note [1]).
     So these are solid-wall values; they do not hold for a part printed at partial infill.
   * Orientation: every strength row is X-Y except the unnotched Izod (Z-X).  No Z (build-axis)
@@ -31,7 +31,7 @@ from typing import Any
 PA12_CF: dict[str, Any] = {
     "name": "SUNLU PA12-CF (FDM)", "ref": "REF-MAT-019",
     "tds": "SL-TE-WI-108 A/1",
-    "cf_content_pct": 20.0,          # UNVERIFIED: product listing via reseller, not the TDS
+    "cf_content_pct": 20.0,          # product name PA12-CF20 (owner-confirmed), not on the TDS
     "rho_g_cc": 1.08,                # ISO 1183, 23 C
     "tensile_ult_mpa": 86.0,         # ISO 527/2, X-Y, +/-6
     "tensile_mod_mpa": None,         # not published ("/")

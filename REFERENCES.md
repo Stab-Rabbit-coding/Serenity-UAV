@@ -2117,12 +2117,12 @@ which prints that caveat on every run.
 | --- | --- |
 | **Issuing body** | SUNLU (三绿; Sunlu (Guangdong) Technology Co., Ltd.). The PDF title metadata reads "KINGFA"; the sheet itself is headed 三绿物性表 ISO and its English text names Sunlu throughout. |
 | **Date** | Not printed on the sheet (form SL-PM-FM-001 A/1). |
-| **Source** | Owner-supplied PDF 2026-12-19, committed as `airframe/datasheets/SUNLU_PA12-CF_TDS_SL-TE-WI-108_A1.pdf` (4 pp., SHA-256 c242f445…0292). An official sunlu.com URL was not reachable from the build container (host not on the network allow-list) — **requires verification**. |
+| **Source** | Owner-supplied PDF 2026-12-19, committed as `airframe/datasheets/SUNLU_PA12-CF_TDS_SL-TE-WI-108_A1.pdf` (4 pp., SHA-256 c242f445…0292). Owner-confirmed 2026-12-19: downloaded from SUNLU's PA12-CF20 product page <https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg> (owner-supplied URL, tracking parameters removed). The page could not be fetched from the build container (store.sunlu.com not on its network allow-list), so the link rests on the owner's download. |
 | **Verified** | 2026-12-19: read page by page. Product name 尼龙 12-碳纤维 (PA12-CF). Supporting: Waltek reports WTF25F09237918R5C (RoHS, applicant Sunlu, 2025-09-15) and WTF25F07182730R1C (REACH SVHC, 2025-07-23) both list a "PA12-CF" sample and conclude Pass. |
 | **Values applied** | Density 1.08 g/cm³ (ISO 1183); tensile strength 86 ± 6 MPa and elongation 13.7 ± 2.5 % (ISO 527/2, X-Y); flexural strength 160 ± 30 MPa and modulus 5,800 ± 300 MPa (ISO 178, X-Y); notched Izod 11.3 kJ/m² (X-Y), unnotched Izod 4.8 kJ/m² (Z-X); HDT 175 °C at 0.45 MPa (ISO 75); Tg 99 °C; melt 190 °C; UL 94 HB at 1.5 mm; nozzle 260–280 °C, bed 60–70 °C, dry 80–110 °C. Specimens printed at 100 % infill, 90° raster, 290 °C, 45 mm/s. |
-| **Not provided** | Carbon-fiber content (the 20 % figure is from the product listing, UNVERIFIED); tensile modulus; any Z (build-axis) tensile or flexural value; compressive or bearing strength; CTE; water absorption. |
+| **Not provided** | Carbon-fiber content on the sheet itself (20 % rests on the product being sold as PA12-CF20, the page the owner took this TDS from); tensile modulus; any Z (build-axis) tensile or flexural value; compressive or bearing strength; CTE; water absorption. |
 
-**Used in:** `tools/fdm_materials.py` (FDM-U1, WBS §0.16).
+**Used in:** `tools/fdm_materials.py` (FDM-U1, WBS §0.16), `tools/fdm_whatif.py`, `docs/FDM_U6_MARGIN_RECHECK.md`.
 
 ---
 
