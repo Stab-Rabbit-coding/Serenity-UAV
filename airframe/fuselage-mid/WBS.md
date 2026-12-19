@@ -1407,6 +1407,15 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     Plan U6. (S44)
     - 2026-12-19, Brief H1 (`docs/THEME_H_DECISION_BRIEFS.md`): winch on the belly panel and the
       fairlead station; recommends H1-B (panel winch, fairlead under the pivot). Owner chose H1-B 2026-12-19; S7 builds it.
+    - 2026-12-19, duct tool brought to the FE split plan (R1, R2, R10-R12, R16; OQ6): two FE
+      modules, panel opening X +-39.5 mm on the measured flat bottom, wall pockets, R11 corridor,
+      N2/N4/Observer re-laid, winch on the panel. Both FE modules, N2, N4, speed controller,
+      gateway and three RCS servos place in line with the stream at or above 12.4 in2 at every
+      station (no station is pinched now). One FAIL: the Cargo Observer (20 x 74 x 62 mm on edge,
+      ASSUMED from OQ6) finds no floor station; the OQ6 station Y 368-430 overlaps the winch
+      (Y 342-392). A 1.50 in (38 mm) long Observer places at X -15..5, Y 372-410 and the tool
+      then passes every row. Owner decision pending. R11 corridor crosses the port worm wheel
+      (960 mm3): cables route round it (CAD).
     - 2026-11-19, owner rules (standing, `airframe/AGENTS.md` "Interior Air Path"): the stream keeps
       12.4 in2 (8,000 mm2) at every bay station and no PCB stands across it as an air dam; the
       tool gates both (`A_STREAM_MIN`, the in-line rows; 22 tests). Under them the kept N2/N4

@@ -16,10 +16,13 @@ What it does
      plan: the winch on the floor at Y 356.5 (R13; the stack of winch_packaging_fit.py), the
      fairlead on the belly under the tilt pivot (R14), the hook recess (R15) and a line guard
      between them (R26).  Moved forward as far as fit and function allow (R19, KD11): the
-     Flight Engineer box, the tail EDF speed controller, the RCS gateway and the three RCS
+     two Flight Engineer modules (FE split plan 2026-11-19, R1, R2), the re-laid Cargo
+     Observer and aft nodes N2/N4 (R16, OQ6; floor-bound Observer), the tail EDF speed
+     controller, the RCS gateway and the three RCS
      servos (owner option B, tools/rcs_jets.py) -- a search over orientation and position
      that takes the most forward station clearing the hull, every other envelope and the
-     stream free-area floor.
+     stream free-area floor, on the floor, the roof or a wall pocket at any height (R10).
+     The winch, fairlead and hook recess are on the belly panel (Brief H1, H1-B).
   3. CHECKS one limits list: every envelope clears the hull and its neighbours by the gap; the
      fairlead is under the pivot; the winch line runs inside its guard; the stream keeps the
      stated free area at every bay station (the duct floor of tools/tail_edf_flow.py); every
@@ -63,6 +66,7 @@ FS = os.path.join(REPO, "airframe", "stls", "fuselage")
 LEDGER = os.path.join(REPO, "current-specification", "auw_ledger.json")
 
 # --- raster and stations ----------------------------------------------------------------------
+Z_STEP = 4.0  # mm between wall-pocket heights tried (R10)
 PITCH = 1.0  # mm per pixel in each station's (X, Z) raster
 X0, X1, Z0, Z1 = -100.0, 100.0, 70.0, 290.0
 BAY_Y0, BAY_Y1 = 288.0, 432.0  # the bay stations gated for free area (aft of the ramp fairing)
@@ -76,8 +80,21 @@ SPAR_Z = hd.SPAR_Z
 WINCH_Y = 356.5  # R13 / KD7: the winch stays at its present station (cargo_layout_fit HOIST_Y)
 OBSERVER_Y0, OBSERVER_Y1 = 409.5, 429.5  # R20: the Cargo Observer stays (cargo_layout_fit)
 DOOR_X, DOOR_Y0, DOOR_Y1 = 50.5, 307.7, 413.7  # the fused clamshell doors (KD5), measured
-FE_BOX = (75.0, 94.0, 36.0)  # Flight Engineer unit: can 75 x 94 x 28 + 8 mm entry plate
-#                              (tools/middle_layout_fit.py FE_CAN_*, FE_PLATE_Y)
+FE_BOX = (75.0, 94.0, 36.0)  # the one-piece Flight Engineer (retired by the split, kept for
+#                              reference: tools/middle_layout_fit.py FE_CAN_*, FE_PLATE_Y)
+# Flight Engineer split (owner, 2026-11-19; docs/plans/2026-11-19-001-...-plan.md Summary, R1):
+FE_POWER = (45.0, 70.0, 45.0)  # bus-bar power module, "about 45 x 70 x 45 mm" (plan Summary, R2)
+FE_LOGIC = (60.0, 40.0, 18.0)  # logic module, "about 60 x 40 x 18 mm" (plan Summary)
+# Re-laid on edge under R16 (plan OQ6); envelopes from the kept boxes of cargo_layout_fit and OQ6:
+NODE_AFT = (58.0, 22.0, 47.0)  # N2/N4: 58 x 37 board, 22 along Y today, + 10 mm cable zone
+OBSERVER_EDGE = (20.0, 74.0, 62.0)  # trapezoid 69.85 x 58 grown 2 mm (Faraday can), 20 across
+#                                    (OQ6; ASSUMED)
+RELAID = ("node N2", "node N4", "observer")
+# The Cargo Observer looks down through its belly orifices (R25), so it sits on the floor: on
+# edge, wide end down (OQ6), or flat, in any in-line orientation (R16).
+FLOOR_ONLY = ("observer",)  # kept items that the split plan re-lays (R16, OQ6)
+# R11: the nacelle cable corridor, spar bore at each wall to the power module (plan R11)
+CORRIDOR = (-55.0, 55.0, 327.0, 352.0, 135.0, 159.0)
 CM07 = (20.5, 7.5, 19.0)  # KST CM07 case [REF-ACT-006]; the RCS valve servo (owner 2026-11-19)
 CM07_LUGS = 28.5  # mm over the mounting lugs (plan 2026-11-16-001 candidate table; verify)
 N_RCS_SERVOS = 3  # owner option B (tools/rcs_jets.py): two upper jets and one ventral
@@ -106,12 +123,22 @@ BOW_POCKET_TRAVEL = 2.0  # mm: PLACEHOLDER until U7 sizes the bow pocket (OQ8)
 BALLAST_RHO = 10.0  # g/cm^3, tungsten putty class (ASSUMED; no part sourced)
 REAR_BALLAST_Y = 640.0  # an aft ballast provision in the rear cone, aft of the tail motor
 REAR_BALLAST_CAP = 30.0  # g it is laid out to hold (ASSUMED; U13 cuts it)
-PANEL_X = DOOR_X  # the belly service panel stays inside the fused door field's width (ASSUMED)
+# The belly service panel spans the flat bottom of the cargo section edge to edge (FE split plan
+# KD3, R12).  Measured 2026-12-19 on this tool's floor_z(): the floor stays within 8 mm of the
+# centreline floor out to X +-45 mm at every bay station and rises 8-14 mm or more by X 50-55
+# (gear bays, wing roots); half-width 47.5 mm taken.  (Was DOOR_X, 50.5, ASSUMED.)
+PANEL_X = 47.5
+# Winch on the belly panel (owner, 2026-12-19, Brief H1 option H1-B,
+# docs/THEME_H_DECISION_BRIEFS.md): the stack, plinth, fairlead and hook recess are on the
+# panel's inner face and come away with it, on a latched quick-disconnect lead; the envelopes
+# below are unchanged (the panel is the belly at these stations).
+WINCH_ON_PANEL = True
 MASS = {"Flight Engineer box": 158.0,  # ledger "Flight Engineer" (BOM Unit_Mass_g)
         "tail speed controller": 52.7,  # OSESC-NAC roll-up estimate (ESC wire market survey)
         "RCS gateway": 6.0,  # as CAN-PERIPH-GW-DOOR (BOM)
         "RCS servo": 7.0}  # KST CM07 [REF-ACT-006]
 FE_FROM_Y = 467.7  # the Flight Engineer box today (ledger, middle-section neck)
+FE_POWER_SHARE = 0.5  # of the 158 g carried by the power module (ASSUMED; no split mass yet)
 TAIL_MOTOR_Y = 582.3  # tail EDF motor centre, Y 553.3..611.3 (tools/rear_cone_layout_fit.py)
 TAIL_MOTOR_Z = 165.25
 LEAD_SLACK = 40.0  # mm of lead slack and bend allowance
@@ -270,7 +297,7 @@ def kept_boxes() -> list[Box]:
     import cargo_layout_fit as clf
     out = []
     for name, item in clf.layout_t5().items():
-        if any(k in name for k in RETIRED) or item.get("skin_seat"):
+        if any(k in name for k in RETIRED) or item.get("skin_seat") or name.startswith(RELAID):
             continue
         (x0, y0, z0), (x1, y1, z1) = item["solid"].bounds
         if y1 < BAY_Y0 - 60.0 or y0 > BAY_Y1 + 10.0:
@@ -378,6 +405,7 @@ def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
         Box("hook recess (R15)", -HOOK_R, HOOK_R, PIVOT_Y - HOOK_R, PIVOT_Y + HOOK_R,
             belly_z, belly_z + HOOK_DEPTH, "recess"),
         guard_box(lg),
+        Box("nacelle cable corridor (R11)", *CORRIDOR, "corridor"),
     ]
     return out, {**w, "line": lg}  # type: ignore[dict-item]
 
@@ -453,7 +481,7 @@ def free_area(y: float, boxes: list[Box]) -> float:
         return 0.0
     occ = np.zeros_like(air)
     for b in boxes:
-        if b.at_y(y) and b.kind != "recess":
+        if b.at_y(y) and b.kind not in ("recess", "corridor"):
             occ |= box_mask(b)
     return float((air & ~occ).sum()) * PITCH * PITCH
 
@@ -494,19 +522,26 @@ def place_forward(name: str, size, placed: list[Box], y_lo=292.0, y_hi=430.0,
     """Most forward station (smallest Y) at which the item fits on the floor or on another
     face, clear of the hull, of every placed envelope and of the stream floor."""
     best: Box | None = None
-    for dx, dy, dz in orientations(size, is_pcb(name)):
+    orients = orientations(size, is_pcb(name))
+    for dx, dy, dz in orients:
         for y0 in np.arange(y_lo, y_hi - dy + 1e-9, y_step):
             if best is not None and y0 >= best.y0:
                 break
+            pcb = is_pcb(name)
             for xc in sorted(np.arange(-85.0 + dx / 2, 85.0 - dx / 2 + 1e-9, x_step),
-                             key=abs):
+                             key=lambda v: -abs(v) if pcb else abs(v)):
                 x0, x1 = xc - dx / 2, xc + dx / 2
                 zf = floor_z(x0, x1, float(y0), float(y0 + dy))
                 zc = ceiling_z(x0, x1, float(y0), float(y0 + dy))
                 found = None
                 # on the floor first; else hung from the roof (the retired cargo battery's
-                # place at the roof centre is free since Rev U)
-                for z0 in (zf, zc - dz):
+                # place at the roof centre is free since Rev U); else in a wall pocket at any
+                # height between (FE split plan R10)
+                zs = [zf, zc - dz] + ([float(z) for z in np.arange(zf + Z_STEP, zc - dz, Z_STEP)]
+                                      if math.isfinite(zf) and math.isfinite(zc) else [])
+                if name.startswith(FLOOR_ONLY):
+                    zs = zs[:1]
+                for z0 in zs:
                     if not math.isfinite(z0) or z0 < zf - 1e-9 or z0 + dz > zc + 1e-9:
                         continue
                     b = Box(name, x0, x1, float(y0), float(y0 + dy), z0, z0 + dz, "equipment",
@@ -556,8 +591,12 @@ def blockers(name: str, size, placed: list[Box], step=6.0) -> dict[str, int]:
 
 
 def moved_items() -> list[tuple[str, tuple[float, float, float]]]:
-    items = [("Flight Engineer box", FE_BOX), ("tail speed controller", ESC_BOX),
-             ("RCS gateway", GATEWAY_BOX)]
+    # The floor-bound Observer goes first, then the two FE modules (OQ6 packing order).
+    items = [("observer tray", OBSERVER_EDGE),
+             ("Flight Engineer power module", FE_POWER),
+             ("Flight Engineer logic module", FE_LOGIC),
+             ("node N2 FC2 (aft port)", NODE_AFT), ("node N4 FC3 (aft stbd)", NODE_AFT),
+             ("tail speed controller", ESC_BOX), ("RCS gateway", GATEWAY_BOX)]
     items += [(f"RCS servo {k + 1}", SERVO_BOX) for k in range(N_RCS_SERVOS)]
     return items
 
@@ -615,14 +654,17 @@ def ledger_hover():
 def cg_moves(boxes: list[Box]) -> dict[str, Any]:
     m0, y0 = ledger_hover()
     by = {b.name: b for b in boxes}
-    fe = by.get("Flight Engineer box")
     rows: list[tuple[str, float, float | None, float]] = []
     moment = 0.0
     dm = 0.0
-    if fe:
-        yc = 0.5 * (fe.y0 + fe.y1)
-        rows.append(("Flight Engineer box", MASS["Flight Engineer box"], FE_FROM_Y, yc))
-        moment += MASS["Flight Engineer box"] * (yc - FE_FROM_Y)
+    fe_m = MASS["Flight Engineer box"]
+    for name, share in (("Flight Engineer power module", FE_POWER_SHARE),
+                        ("Flight Engineer logic module", 1.0 - FE_POWER_SHARE)):
+        fe = by.get(name)
+        if fe and fe.kind != "unplaced":
+            yc = 0.5 * (fe.y0 + fe.y1)
+            rows.append((name, fe_m * share, FE_FROM_Y, yc))
+            moment += fe_m * share * (yc - FE_FROM_Y)
     for b in boxes:
         if b.name.startswith(("tail speed controller", "RCS gateway", "RCS servo")):
             key = "RCS servo" if b.name.startswith("RCS servo") else b.name
@@ -691,6 +733,7 @@ def evaluate() -> dict[str, Any]:
     inside = all(g.x0 + 1.0 <= p[0] <= g.x1 - 1.0 and g.y0 <= p[1] <= g.y1
                  and g.z0 <= p[2] <= g.z1 for p in pts)
     pairs = []
+    corridor_hits: list[tuple[str, float]] = []
     real = [b for b in placed if b.kind not in ("recess",)]
     for i, a in enumerate(real):
         for b in real[i + 1:]:
@@ -700,6 +743,11 @@ def evaluate() -> dict[str, Any]:
                 continue
             if a.name.startswith(LINE_SYSTEM) and b.name.startswith(LINE_SYSTEM):
                 continue  # the guard joins the drum to the fairlead; the recess is coaxial
+            if "corridor" in (a.kind, b.kind) and "kept" in (a.kind, b.kind):
+                if overlap(a, b) > 0.0:
+                    corridor_hits.append((a.name if a.kind == "kept" else b.name,
+                                          overlap(a, b)))
+                continue  # the cables route round kept hardware: a finding, printed below
             v = overlap(a, b)
             if v > 0.0:
                 pairs.append((a.name, b.name, v))
@@ -710,7 +758,7 @@ def evaluate() -> dict[str, Any]:
          "final": final, "belly_z": belly_z, "winch": w, "line_inside": inside,
          "placed": placed, "moved": moved, "why": why, "pairs": pairs, "screen": scr,
          "screen_cover": screen_coverage(scr, ramp_opening()), "panel": panel, "cg": cg,
-         "aft": aft_allowance(placed, cg),
+         "aft": aft_allowance(placed, cg), "corridor_hits": corridor_hits,
          "lead": motor_lead(placed) if any(b.name == "tail speed controller" and
                                            b.kind != "unplaced" for b in moved) else None}
     r["limits"] = limits(r)
@@ -767,7 +815,8 @@ def report(r) -> bool:
     print(f"ASSUMED: gap {GAP} mm; speed controller {ESC_BOX}; gateway {GATEWAY_BOX}; servo "
           f"envelope {SERVO_BOX} (KST CM07 {CM07} over lugs + horn and cable exit); "
           f"fairlead boss r {FAIRLEAD_R} x {FAIRLEAD_H}; hook recess r {HOOK_R} x {HOOK_DEPTH}; "
-          f"guard r {GUARD_R}; panel reach "
+          f"guard r {GUARD_R}; Observer on edge {OBSERVER_EDGE}; FE power share "
+          f"{FE_POWER_SHARE}; panel reach "
           f"{REACH}, land {PANEL_EDGE}, fastener pitch {FASTENER_PITCH}; masses {MASS}.")
     print(f"PLACEHOLDERS: bow pocket CG travel {BOW_POCKET_TRAVEL} mm (U7 sizes it); flow "
           "guides (U2 names the nodes and sizes them).")
@@ -777,7 +826,8 @@ def report(r) -> bool:
         f"Y{y:.0f} {r['baseline'][y]:.0f}->{r['final'][y]:.0f}" for y in r["stations"]))
     hand = ("as drawn" if r["winch"]["hand"] > 0
             else "mirrored (servo to starboard, clear of the port tilt drive)")
-    print(f"  winch stack {hand}, on a plinth over the hook recess")
+    print(f"  winch stack {hand}, on a plinth over the hook recess"
+          + (", all on the belly panel (Brief H1, H1-B)" if WINCH_ON_PANEL else ""))
     print(f"  belly floor under the pivot Z {r['belly_z']:.1f}; spool centre Z "
           f"{r['winch']['spool_z']:.1f}; line from the drum tangent (Y "
           f"{r['winch']['line']['tan_y']:.1f} Z {r['winch']['line']['tan_z']:.1f}) to the "
@@ -788,8 +838,8 @@ def report(r) -> bool:
         if b.kind == "unplaced":
             print(f"    {b.name}: NO station found in the bay.  What rejects the candidates "
                   f"(counts over a 6 mm grid, six orientations): {r['why'].get(b.name)}.  "
-                  "Plan 002 risk table: the fallback is the winch and Cargo Observer moves of "
-                  "KD7 (owner decision at G1).")
+                  "Brief H1 (2026-12-19) measured that the KD7 winch/Observer moves do not "
+                  "free the bay; the route is the FE split plan's packing (OQ6).")
             continue
         print(f"    {b.name}: X {b.x0:.1f}..{b.x1:.1f}, Y {b.y0:.1f}..{b.y1:.1f}, Z {b.z0:.1f}.."
               f"{b.z1:.1f}")
@@ -824,6 +874,11 @@ def report(r) -> bool:
         print(f"  speed controller to tail motor: {inch(ld['length_mm'])} per phase lead, 14 AWG "
               f"(ASSUMED); hover {HOVER_THROTTLE:.0%}: {ld['p_hover']:.0f} W, {ld['i_hover']:.1f} A"
               f" bus; drop over two leads {ld['drop_v']:.2f} V ({ld['drop_pct']:.1f} %)")
+    for name, v in r.get("corridor_hits", []):
+        print(f"  FINDING (R11): the nacelle cable corridor X {CORRIDOR[0]:.0f}.."
+              f"{CORRIDOR[1]:.0f}, Y "
+              f"{CORRIDOR[2]:.0f}..{CORRIDOR[3]:.0f}, Z {CORRIDOR[4]:.0f}..{CORRIDOR[5]:.0f} "
+              f"crosses the kept {name} ({v:.0f} mm3): the cables must route round it (CAD).")
     print("  R25 openings to outside air (the only ones allowed): ramp louvres, bow inlets, "
           "nozzle, RCS exhausts, belly panel seal, Bay A hatch seal, winch fairlead, Cargo "
           "Observer orifices.  FINDING: the wing-spar bore at the pivot opens the duct to the "
