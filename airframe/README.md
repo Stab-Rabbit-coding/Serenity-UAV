@@ -2,6 +2,12 @@
 
 > **Pre-shift figures (note 2026-11-17).** This document predates the 2026-11-16 design shift (`docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`): the tail EDF (QX 64 mm) and the RCS are part of the first build (Phase 5). "Former Phase 11" below means the pre-shift aft-EDF configuration (55 mm or 120 mm EDF, 3,130 g design case). Its figures are history, not current values; current values are in `current-specification/auw_ledger.json` and the plan.
 
+> [!NOTE]
+> **Print process changed to FDM (owner 2026-12-19, issue #335; OD-26).** Flight-article parts are
+> no longer SLS. SLS text below is the record until plan
+> `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md` re-sizes, re-masses and re-documents each
+> part for FDM (root `WBS.md` §0.16, root `AGENTS.md` §7).
+
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
 **Current design revision:** Rev U (2026-11-03, see `docs/WBS.md` §6.5 for changelog)
 **Last updated:** 2026-12-05 (documentation reconciliation, issue #318)
