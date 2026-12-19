@@ -20,7 +20,8 @@ Owner decision 2026-12-19 (NAC-64-NAV-CROSS option A): the WS2812C nav-light 3-c
                   7.4 mm arc into the existing nav groove (az 180), which it follows down to the
                   emitter pocket at NAV_LIGHT_Z;
   2. writes the pod-side polyline as an OpenSCAD include
-     (airframe/openscad/nacelles/nav_wire_route_64mm_path.scad) for nav_wire_route_64mm.scad;
+     (airframe/openscad/nacelles/nav_wire_route_64mm_path.scad); the pod SCAD includes it and cuts
+     nav_lead_channel() along it (owner 2026-12-19), and nav_wire_route_64mm.scad draws it;
   3. with --pod-check, renders the pod's service-path solids from the live pod SCAD and checks the
      channel-plus-dam envelope against them (skin and duct air, OD-17 channels, servo, motor leads,
      feed galleries, ESC bays and discharge channel).
@@ -52,7 +53,7 @@ Needs:   numpy, trimesh, manifold3d; OpenSCAD 2021+ with the manifold backend fo
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP (GitHub Stab-Rabbit-coding) -- owner decision
          and request 2026-12-19.
 AI note: Tool by Claude (Claude Opus 5.5, Anthropic), 2026-12-19, per AGENTS.md sec. 3.
-         Geometric; ENGINEERING REVIEW REQUIRED before the channel is cut into the pod.
+         Geometric; ENGINEERING REVIEW REQUIRED (the in-bay lay is ASSUMED).
 License: MIT -- see LICENSES/MIT (SPDX-License-Identifier: MIT)
 """
 

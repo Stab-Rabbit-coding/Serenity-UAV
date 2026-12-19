@@ -1116,10 +1116,10 @@
       "Unit_Mass_g": "8",
       "Total_Mass_g": "8",
       "Supplier": "Amazon / AliExpress",
-      "Supplier_PN_or_Search": "28AWG 3-core silicone wire 1m",
+      "Supplier_PN_or_Search": "28AWG 3-core silicone wire OD 2.2 mm max 1m",
       "Est_Unit_Price_USD": "2.50",
       "Est_Total_Price_USD": "2.50",
-      "Notes": "VCC / GND / DATA; routed through nacelle D-conduit and pylon hollow body; ~500mm per nacelle run"
+      "Notes": "VCC / GND / DATA; MAX OD 0.087 in (2.2 mm) per NAC-64-NAV-CROSS (fits the 0.094 in (2.4 mm) pod nav channel and the spar-bore lune beside the 4 x 10 AWG feeds); marketplace part with no maker OD (UNVERIFIED): measure before purchase; route fuselage -> spar-bore cable twist -> pod nav channel -> ESC A logic bay -> nav groove (nav_wire_route_64mm.scad); ~500mm per nacelle run"
     },
     {
       "Ref": "INSERT-M25-BRASS",
@@ -2621,13 +2621,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "322.7",
-      "Total_Mass_g": "645.4",
+      "Unit_Mass_g": "323.7",
+      "Total_Mass_g": "647.4",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 331 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 322.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",

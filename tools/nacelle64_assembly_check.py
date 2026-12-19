@@ -480,8 +480,8 @@ def nav_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
     source).  Checks: bend radius >= 3 x the bore; the lune section fit (feeds, spar wall); gap to
     each pod-side feed (both pod-fixed); gap to each feed in the bore over the tilt sweep (lead and
     feeds twist together); overlap with every part but the pod at tilt 0; the pod-side lead against
-    the wing-fixed parts over the sweep.  Overlap with the pod is the channel still to be cut (the
-    pod SCAD has no nav channel on this route yet), reported, not failed; the dam / skin /
+    the wing-fixed parts over the sweep.  Overlap with the pod is channel material not yet cut
+    (0 since nav_lead_channel() was cut, 2026-12-19), reported, not failed; the dam / skin /
     service-path check is nacelle64_nav_route.py --pod-check.
     """
     import nacelle64_nav_route as nv  # noqa: PLC0415
@@ -737,7 +737,7 @@ def main(argv: list[str] | None = None) -> int:
               + ", ".join(f"{k} {inch(v)}" for k, v in n["gap_to_pod_feeds_mm"].items()))
         cut = n["pod_channel_to_cut_mm3"]
         print(f"  overlap with parts other than the pod: {n['overlap_mm3'] or 'none'}; "
-              f"pod material on the route (channel not yet cut): "
+              f"pod material on the route (0 = channel cut): "
               f"{cu_in(cut) if cut is not None else 'pod not loaded'}")
         print(f"  pod-side lead vs wing-fixed parts over the sweep, worst: "
               f"{cu_in(n['sweep_vs_fixed_worst_mm3'])}   {'NAV OK' if n['ok'] else 'NAV FAIL'}")

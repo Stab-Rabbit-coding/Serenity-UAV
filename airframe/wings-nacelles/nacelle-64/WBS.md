@@ -246,9 +246,9 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   Pre-existing note: the cff9fb4 pod failed the same way (2026-12-14).
             - [ ] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found 2026-12-14).**
                   **OWNER DECIDED 2026-12-19:** spar-bore cable twist with the 4 x 10 AWG (option A). DRAWN 2026-12-19: `tools/nacelle64_nav_route.py`, `nav_wire_route_64mm.scad`, `--stage wires` NAV OK.
-                  Lead in the dorsal wall lune (the touching 2 x 2 feeds trap a centre-void lead: hit ESC A - 0.085 in), bend 0.289 in vs 0.283 in, slack 0.086 in at 141 deg;
-                  pod side crosses the ESC A logic bay (ASSUMED lay, owner review). Open: measure WIRE-28AWG-NAC OD (<= 0.087 in (2.2 mm)),
-                  cut the 3.17 in (80.3 mm) channel into the pod SCAD and re-bake, hull exit (ASSUMED).
+                  Lead in the dorsal wall lune (the touching 2 x 2 feeds trap a centre-void lead: hit ESC A - 0.085 in), bend 0.289 in vs 0.283 in, slack 0.086 in at 141 deg; crosses the ESC A logic bay (ASSUMED lay, owner review).
+                  CHANNEL CUT + PODS RE-BAKED 2026-12-19 (owner): `nav_lead_channel()` 0.094 in bore, 0 mm3 pod on the route, pod +1.0 g; BOM WIRE-28AWG-NAC max OD 0.087 in (2.2 mm).
+                  Open: measure the lead OD; fuselage run filed as fuselage-mid NAV-LEAD-FUSE (Theme H, S9).
             - [x] **NAC-64-TILT-STOPS — mechanical tilt hard stops.** DONE 2026-12-14 (owner: shaft-slot
                   ends). The wing-fixed 4 mm drive shaft is the stop pin; the trunnion flange's shaft slot
                   ends (`nacelle_trunnion_64mm.scad` SLOT_A0/A1) stop a loose brass sleeve

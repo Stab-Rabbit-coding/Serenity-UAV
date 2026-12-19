@@ -37,7 +37,7 @@
 
 P64_NO_RENDER = 1;                     // constants and modules only
 include <nacelle_pod_64mm_tandem.scad>
-include <nav_wire_route_64mm_path.scad>
+// nav_wire_route_64mm_path.scad (NAV_POD_PTS) comes in through the pod SCAD
 
 TILT      = 0;      // [-6:1:141] nacelle tilt, deg (hard stops -6 / +141)
 SWEEP     = false;  // draw the pod side at -6, 45, 95, 141 deg
