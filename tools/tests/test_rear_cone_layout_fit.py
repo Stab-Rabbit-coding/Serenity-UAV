@@ -204,10 +204,15 @@ def test_the_rotor_exit_swirl_is_reported_and_grows_with_pressure_rise():
     assert math.isclose(lo["v_theta"], lo["dp_fan"] / (tf.Inputs().rho * lo["u_m"]))
 
 
-def test_the_plate_stack_overhang_is_longer_than_the_stock_rotor_mounting():
-    assert rc.default_overhang() - rc.stock_overhang() == rc.PLATE_T + rc.ROTOR_GAP
-    assert (rc.critical_rpm(3.0, rc.BEARING_SPAN, rc.default_overhang(), rc.ROTOR_G)
-            < rc.critical_rpm(3.0, rc.BEARING_SPAN, rc.stock_overhang(), rc.ROTOR_G))
+def test_the_rotor_mounts_on_the_motor_face_by_owner_decision():
+    """Owner 2026-12-19: the rotor on the motor face; the plate stack would add plate + gap."""
+    assert rc.ROTOR_ON_FACE
+    assert rc.default_overhang() == rc.stock_overhang()
+    assert math.isclose((rc.BEARING_SET_IN + rc.ROTOR_CG_OUT) - rc.stock_overhang(),
+                        rc.PLATE_T + rc.ROTOR_GAP)
+    plate = rc.BEARING_SET_IN + rc.ROTOR_CG_OUT
+    assert (rc.critical_rpm(3.0, rc.BEARING_SPAN, plate, rc.ROTOR_G)
+            < rc.critical_rpm(3.0, rc.BEARING_SPAN, rc.default_overhang(), rc.ROTOR_G))
 
 
 def test_the_ventral_exhaust_rows_use_the_jets_own_station(ev, monkeypatch):
@@ -303,7 +308,8 @@ def test_every_limit_is_printed_and_a_failing_layout_exits_nonzero(ev, capsys):
     out = capsys.readouterr().out
     assert all(x[0] in out for x in ev["limits"])
     assert ok is all(rc.passed(x) for x in ev["limits"])
-    assert ok is False  # the first critical speed fails until NAC-64-FIT-02: the G1 brief
+    # rotor on the motor face (owner 2026-12-19): the layout passes, PROVISIONAL on the
+    # ASSUMED bearing span until NAC-64-FIT-02 measures it
 
 
 # --- review fixes and hand checks (2026-11-18) ---------------------------------------------
@@ -361,7 +367,7 @@ def test_json_output_is_written_and_loads(ev, tmp_path, monkeypatch, capsys):
     import json
     monkeypatch.setattr(rc, "evaluate", lambda: ev)
     out = tmp_path / "r.json"
-    assert rc.main(["--json", str(out)]) == 1
+    assert rc.main(["--json", str(out)]) == (0 if all(rc.passed(x) for x in ev["limits"]) else 1)
     capsys.readouterr()
     d = json.loads(out.read_text())
     assert "635/270" in d["ventral_band"] and len(d["limits"]) == len(ev["limits"])
