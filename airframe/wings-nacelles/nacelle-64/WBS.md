@@ -239,16 +239,16 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             - [ ] **NAC-64-FAIR-CFD — re-run the OD-17 junction CFD for the +6 % tip fairing.** The
                   I-C rim made the fairing thicker (outer half-thickness 30.0 -> 31.8 mm); the
                   junction drag figure is stale until re-run (tools/od17_junction_cfd).
-            - [ ] **NAC-64-ASM-POD-MANIFOLD — nacelle64_assembly_check.py cannot load the pod.** The
-                  local pod render is not one manifold even after fix_nonmanifold (pre-existing:
-                  the cff9fb4 pod fails the same way), so the tool aborts; loaded body by body,
-                  the pod comes in empty and its pod-relative checks are void. The wing-fixed wire
-                  check over the sweep ran and was 0 mm3 (2026-12-14).
+            - [x] **NAC-64-ASM-POD-MANIFOLD — nacelle64_assembly_check.py cannot load the pod.** CLOSED
+                  2026-12-19: the re-shelled pod render (PR 338) is one manifold as rendered, and only
+                  the fix_nonmanifold edge split broke it; load_parts now keeps the render when the split
+                  is not manifold. `--stage wires` loads all eleven parts (pod 17.74 in3 (290,643 mm3)).
+                  Pre-existing note: the cff9fb4 pod failed the same way (2026-12-14).
             - [ ] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found 2026-12-14).**
-                  **OWNER DECIDED 2026-12-19:** route it through the spar-bore centre twist with the 4 x 10 AWG (option A).
-                  Fit: WIRE-28AWG-NAC (OD UNVERIFIED, no maker data; the wing bore allows 0.126 in (3.2 mm)) and the F_NOZ pair fit
-                  the 0.224 in (5.7 mm) centre void. No EMI separation rule is written in the repo. Open: measure the lead OD,
-                  draw the pod-side exit (WA-R11 port ends under the solid flange), add it to `--stage wires`.
+                  **OWNER DECIDED 2026-12-19:** spar-bore cable twist with the 4 x 10 AWG (option A). DRAWN 2026-12-19: `tools/nacelle64_nav_route.py`, `nav_wire_route_64mm.scad`, `--stage wires` NAV OK.
+                  Lead in the dorsal wall lune (the touching 2 x 2 feeds trap a centre-void lead: hit ESC A - 0.085 in), bend 0.289 in vs 0.283 in, slack 0.086 in at 141 deg;
+                  pod side crosses the ESC A logic bay (ASSUMED lay, owner review). Open: measure WIRE-28AWG-NAC OD (<= 0.087 in (2.2 mm)),
+                  cut the 3.17 in (80.3 mm) channel into the pod SCAD and re-bake, hull exit (ASSUMED).
             - [x] **NAC-64-TILT-STOPS — mechanical tilt hard stops.** DONE 2026-12-14 (owner: shaft-slot
                   ends). The wing-fixed 4 mm drive shaft is the stop pin; the trunnion flange's shaft slot
                   ends (`nacelle_trunnion_64mm.scad` SLOT_A0/A1) stop a loose brass sleeve

@@ -225,7 +225,12 @@ def load_parts(pod_path: Path, trunnion_path: Path,
     """Parts in local frame for the starboard-geometry nacelle (pylon +X)."""
     h2l = hull_to_local("stbd")
     parts: dict[str, trimesh.Trimesh] = {}
-    parts["pod"] = fix_nonmanifold(trimesh.load(pod_path, force="mesh"))
+    raw = trimesh.load(pod_path, force="mesh")
+    parts["pod"] = fix_nonmanifold(raw)
+    try:                    # NAC-64-ASM-POD-MANIFOLD: a manifold render (the re-shelled pod,
+        to_man(parts["pod"])  # PR 338) is broken by the edge split; keep it as rendered then
+    except Exception:  # noqa: BLE001  (manifold3d raises a bare ManifoldError)
+        parts["pod"] = raw
     cart = trimesh.load(
         STL / "nacelles/edf_motor_mount_64mm_stage2_stbd_print.stl", force="mesh"
     )
@@ -465,7 +470,60 @@ def wire_check(man: dict[str, m.Manifold]) -> dict:
             wt = w.transform(tm)
             worst = max(worst, sum(float((wt ^ man[k]).volume()) for k in FIXED if k in man))
     out["sweep_wire_vs_fixed_worst_mm3"] = round(worst, 1)
+    out["nav"] = nav_check(man, wires)
     return out
+
+
+def nav_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
+    """NAC-64-NAV-CROSS option A (owner 2026-12-19): the nav-light lead through the spar-bore cable
+    twist, in the dorsal wall lune of the feed group.  Route from nacelle64_nav_route.py (single
+    source).  Checks: bend radius >= 3 x the bore; the lune section fit (feeds, spar wall); gap to
+    each pod-side feed (both pod-fixed); gap to each feed in the bore over the tilt sweep (lead and
+    feeds twist together); overlap with every part but the pod at tilt 0; the pod-side lead against the wing-fixed
+    parts over the sweep.  Overlap with the pod is the channel still to be cut (the pod SCAD has
+    no nav channel on this route yet), reported, not failed; the dam / skin / service-path check is
+    nacelle64_nav_route.py --pod-check.
+    """
+    import nacelle64_nav_route as nv  # noqa: PLC0415
+    import nacelle64_optD_concept as d  # noqa: PLC0415
+
+    pts = nv.pod_side_path()
+    pod_pts = pts[pts[:, 0] < TRUNNION_X0 + 6.0]          # from where the pod-side feeds begin
+    lead = to_man(d.tube(pod_pts, nv.LEAD_OD_MAX))
+    rb, at = nv.min_bend(pts)
+    solids = [k for k in man if k not in ("motor1", "motor2", "pod")]
+    res: dict = {
+        "lead_od_max_mm": nv.LEAD_OD_MAX, "lead_od_status": "UNVERIFIED (WIRE-28AWG-NAC)",
+        "min_bend_radius_mm": round(rb, 2), "min_bend_required_mm": nv.R_MIN,
+        "bend_ok": rb >= nv.R_MIN,
+        "lune_gap_to_feeds_mm": round(nv.lune_gap_to_feeds_mm(), 2),
+        "lune_gap_to_spar_wall_mm": round(nv.wall_gap_mm(), 2),
+        "helix_slack_mm": round(nv.helix_slack_mm(), 2),
+        "gap_to_pod_feeds_mm": {k: round(float(lead.min_gap(w, 10.0)), 2) for k, w in feeds.items()},
+        "overlap_mm3": {k: round(float((lead ^ man[k]).volume()), 1) for k in solids
+                        if (lead ^ man[k]).volume() > 0.5},
+        "pod_channel_to_cut_mm3": round(float((lead ^ man["pod"]).volume()), 1) if "pod" in man
+        else None,
+    }
+    # in the bore: lead and feeds twisting together from the wing end to the pod end
+    gmin = 99.0
+    for t in np.arange(TILT_MIN, TILT_MAX + 0.1, 15.0):
+        sp = nv.spar_side_path(t, x_fuse=TRUNNION_X0 + 80.0)
+        axis = to_man(d.tube(sp[sp[:, 0] <= TRUNNION_X0 + 70.0 + 1e-6], nv.LEAD_OD_MAX))
+        for off in d.OFFS:
+            gmin = min(gmin, float(axis.min_gap(to_man(d.tube(d.spar_side_path(off, 0.0, t),
+                                                                 d.WIRE_D)), 5.0)))
+    res["bore_gap_to_feeds_min_mm"] = round(gmin, 3)
+    worst = 0.0
+    for t in np.arange(TILT_MIN, TILT_MAX + 0.1, 5.0):
+        lt = lead.transform(np.asarray(tilt_matrix(t)[:3, :4], dtype=float))
+        worst = max(worst, sum(float((lt ^ man[k]).volume()) for k in FIXED if k in man))
+    res["sweep_vs_fixed_worst_mm3"] = round(worst, 1)
+    res["ok"] = bool(res["bend_ok"] and nv.lune_gap_to_feeds_mm() > 0 and nv.wall_gap_mm() > 0
+                     and not res["overlap_mm3"]
+                     and gmin >= 0.0 and min(res["gap_to_pod_feeds_mm"].values()) > 0.0
+                     and worst < 0.5)
+    return res
 
 
 def bay_check(pod: m.Manifold) -> dict:
@@ -664,6 +722,21 @@ def main(argv: list[str] | None = None) -> int:
               f"chamber: overlap {w['bundle_corridor_overlap_mm3'] or 'none'}")
         print(f"  pod-side wires vs wing-fixed parts over the sweep, worst: "
               f"{cu_in(w['sweep_wire_vs_fixed_worst_mm3'])}")
+        n = w["nav"]
+        print(f"\nnav-light lead, spar-bore cable twist (NAC-64-NAV-CROSS option A; lead OD "
+              f"{inch(n['lead_od_max_mm'])} max, {n['lead_od_status']}):")
+        print(f"  tightest bend {inch(n['min_bend_radius_mm'])} vs {inch(n['min_bend_required_mm'])}"
+              f" (3 x bore){'  OK' if n['bend_ok'] else '  <-- BEND'}")
+        print(f"  bore lune: lead to feeds {inch(n['lune_gap_to_feeds_mm'])}, to the spar wall "
+              f"{inch(n['lune_gap_to_spar_wall_mm'])}; over the sweep {inch(n['bore_gap_to_feeds_min_mm'])}"
+              f"; helix slack needed {inch(n['helix_slack_mm'])}")
+        print("  lead to pod-side feeds: "
+              + ", ".join(f"{k} {inch(v)}" for k, v in n["gap_to_pod_feeds_mm"].items()))
+        print(f"  overlap with parts other than the pod: {n['overlap_mm3'] or 'none'}; "
+              f"pod material on the route (channel not yet cut): "
+              f"{cu_in(n['pod_channel_to_cut_mm3']) if n['pod_channel_to_cut_mm3'] is not None else 'pod not loaded'}")
+        print(f"  pod-side lead vs wing-fixed parts over the sweep, worst: "
+              f"{cu_in(n['sweep_vs_fixed_worst_mm3'])}   {'NAV OK' if n['ok'] else 'NAV FAIL'}")
     if args.json:
         args.json.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     return 0
