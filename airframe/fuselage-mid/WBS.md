@@ -1414,7 +1414,9 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
       station (no station is pinched now). One FAIL: the Cargo Observer (20 x 74 x 62 mm on edge,
       ASSUMED from OQ6) finds no floor station; the OQ6 station Y 368-430 overlaps the winch
       (Y 342-392). A 1.50 in (38 mm) long Observer places at X -15..5, Y 372-410 and the tool
-      then passes every row. Owner decision pending. R11 corridor crosses the port worm wheel
+      then passes every row. Owner 2026-12-19: the Observer mounts on the belly panel, sensor
+      views aligned with the fairlead; the board re-size is Theme A (avionics WBS OBS-CARGO-RESIZE).
+      R11 corridor crosses the port worm wheel
       (960 mm3): cables route round it (CAD).
     - 2026-11-19, owner rules (standing, `airframe/AGENTS.md` "Interior Air Path"): the stream keeps
       12.4 in2 (8,000 mm2) at every bay station and no PCB stands across it as an air dam; the
