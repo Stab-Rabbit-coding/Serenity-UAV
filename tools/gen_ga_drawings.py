@@ -446,15 +446,23 @@ def sheet2(plt, verts, parts, tmp, args, commit, dims) -> Sheet:
     return sheet
 
 
+#: XMP namespace names.  These are fixed identifiers defined by the RDF, Dublin Core, XMP and
+#: ccREL specifications, compared as strings and never fetched, so they stay "http".
+NS_RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"  # DevSkim: ignore DS137138
+NS_DC = "http://purl.org/dc/elements/1.1/"  # DevSkim: ignore DS137138
+NS_XMP_RIGHTS = "http://ns.adobe.com/xap/1.0/rights/"  # DevSkim: ignore DS137138
+NS_CC = "http://creativecommons.org/ns#"  # DevSkim: ignore DS137138
+
+
 def add_xmp(png: Path) -> None:
     """Embed the CC BY-SA 4.0 licence in the PNG's XMP (root AGENTS.md section 3)."""
     from PIL import Image, PngImagePlugin  # pylint: disable=import-outside-toplevel
 
     xmp = ('<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF '
-           'xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description '
-           'xmlns:dc="http://purl.org/dc/elements/1.1/" '
-           'xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" '
-           'xmlns:cc="http://creativecommons.org/ns#">'
+           f'xmlns:rdf="{NS_RDF}"><rdf:Description '
+           f'xmlns:dc="{NS_DC}" '
+           f'xmlns:xmpRights="{NS_XMP_RIGHTS}" '
+           f'xmlns:cc="{NS_CC}">'
            '<dc:creator><rdf:Seq><rdf:li>Steve Griffing (Stab-Rabbit-coding); drawn with '
            'Claude Opus 5.5 (Anthropic)</rdf:li></rdf:Seq></dc:creator>'
            '<dc:rights><rdf:Alt><rdf:li xml:lang="x-default">CC BY-SA 4.0</rdf:li></rdf:Alt>'
