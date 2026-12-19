@@ -1405,6 +1405,8 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
 - [ ] **TEDF-06** — [STD] Cargo duct layout: Flight Engineer box forward, belly panel, fairlead
     under the pivot, screen, flow guides, line guard, pre-G1 bench fixtures, aft balance allowance.
     Plan U6. (S44)
+    - 2026-12-19, Brief H1 (`docs/THEME_H_DECISION_BRIEFS.md`): winch on the belly panel and the
+      fairlead station; recommends H1-B (panel winch, fairlead under the pivot). Owner chose H1-B 2026-12-19; S7 builds it.
     - 2026-11-19, owner rules (standing, `airframe/AGENTS.md` "Interior Air Path"): the stream keeps
       12.4 in2 (8,000 mm2) at every bay station and no PCB stands across it as an air dam; the
       tool gates both (`A_STREAM_MIN`, the in-line rows; 22 tests). Under them the kept N2/N4
