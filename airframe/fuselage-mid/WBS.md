@@ -784,6 +784,12 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     Slip reset recorded (spec 3.4 note: pawl spring 0.5 N planning, bench trim). Open: release drive has no free
     gateway output (all J_FLEX nets used; spec 8 note, Theme A); release firmware,
     solenoid pull vs pin friction and pawl re-seat bench tests.
+    Containment check vs the generated parts (2026-12-20): FM1 axle was 46 mm against 49 mm across the pedestal
+    outer faces, so no circlip room -> BOM SHAFT-SS-4MM now 55 mm (FIXED). FM2 steel sleeve bore in the spool (OK).
+    FM3 pedestal feet and the fairlead/anchor block through-bolt the panel with backing plates (OK). FM4 keeper bar
+    over the spool needs Z >= ring top (axle +15 = Z 134) and would enter the R11 cable corridor (Z 135-159, Y 327-352);
+    no seats yet (OPEN: route the bar aft of Y 352 or move the corridor). FM5 slip collar no longer exists (pawl
+    spring set-screw seat): set screw needs its own capture (OPEN).
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
     still FAILS on pre-existing items: tilt controller board vs hull (83 mm3) and vs worm (1,003 mm3
     each side, TC-BOARD), chin nodes N1/N3 vs hull (11 mm3), gap-only on the chin shelf and N4.

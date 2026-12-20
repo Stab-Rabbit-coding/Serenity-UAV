@@ -473,16 +473,16 @@
     },
     {
       "Ref": "SHAFT-SS-4MM",
-      "Description": "4mm OD A2 stainless rod, 46mm — winch fixed spool axle",
+      "Description": "4mm OD A2 stainless rod, 55mm — winch fixed spool axle",
       "Category": "Structural Hardware",
       "Qty": "1",
-      "Unit_Mass_g": "4.6",
-      "Total_Mass_g": "4.6",
+      "Unit_Mass_g": "5.5",
+      "Total_Mass_g": "5.5",
       "Supplier": "Amazon / AliExpress / McMaster-Carr",
-      "Supplier_PN_or_Search": "4mm A2 stainless steel rod 46mm",
+      "Supplier_PN_or_Search": "4mm A2 stainless steel rod 55mm (circlip grooves 0.5 mm deep, 1.5 mm outboard of each pedestal)",
       "Est_Unit_Price_USD": "2.00",
       "Est_Total_Price_USD": "2.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.2; stationary, clamped at both pedestals; new stock item (project's stocked 3mm CF rod is unsuitable in a press-fit bearing race)"
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.2; stationary, clamped at both pedestals; new stock item (project's stocked 3mm CF rod is unsuitable in a press-fit bearing race); S7 2026-12-20: lengthened from 46 mm -- pedestal outer faces span 49 mm (X -24..25), so a 46 mm axle left no room for the FM1 circlips"
     },
     {
       "Ref": "SPRING-PAWL",
