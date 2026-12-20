@@ -33,6 +33,7 @@ import collections
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import manifold3d as m
 import numpy as np
@@ -59,6 +60,11 @@ TILT_MIN, TILT_MAX = -5.0, 135.0                 # deg, 0 = duct axis horizontal
 BUNDLE_D = 13.28
 CLEARANCE = 1.5                                  # radial, so the bundle can twist
 SPAR_OD, SPAR_ID = 20.0, 16.3
+BRG_OD, BRG_ID, BRG_W = 32.0, 20.0, 14.0         # 2 x 6804-ZZ [REF-BRG-002], one envelope
+HULL_SHELLS = ("fuselage/head_shell24_2mm_repaired.stl",   # published in the hull frame
+               "fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
+               "fuselage/middle_shell24_2mm_repaired.stl",
+               "fuselage/rear_shell24_2mm_repaired.stl")
 DISC_Z = 51.0 * ns.get("P64_A")                  # ESC disconnect bay centre Z
 DISC_W, DISC_H, DISC_D = 30.0, 14.0, 6.0
 FACE_X = 34.0 * ns.get("P64_K")                  # pylon face |X| (43.6)
@@ -251,6 +257,9 @@ def load_parts(pod_path: Path, trunnion_path: Path,
         parts[nm] = xform(can, mat4([[1, 0, 0, 0], [0, 1, 0, 0], [
                           0, 0, 1, zf + 3.0 + 29.0], [0, 0, 0, 1]]))
     parts["spar"] = tube(TRUNNION_X0, 130.0, SPAR_OD, SPAR_ID)
+    # NAC-64-ASM-04 (2026-12-19): the 2 x 6804-ZZ pair (20 x 32 x 7, REF-BRG-002) as one envelope
+    # on the spar stub, trunnion 0..14 mm (nacelle_trunnion_64mm.scad header: the O32 H7 seat).
+    parts["brg6804"] = tube(TRUNNION_X0, BRG_W, BRG_OD, BRG_ID)
     wing = trimesh.load(STL / "wings/wing_stbd_s1223_revo.stl", force="mesh")
     parts["wing"] = xform(wing, h2l)
     pin = trimesh.load(STL / "wings/wing_tilt_pinion_stbd.stl", force="mesh")
@@ -263,7 +272,8 @@ def load_parts(pod_path: Path, trunnion_path: Path,
     return parts
 
 
-TILTING = ["pod", "cartridge", "motor1", "motor2", "nozzle_throat", "nozzle_ring", "trunnion"]
+TILTING = ["pod", "cartridge", "motor1", "motor2", "nozzle_throat", "nozzle_ring", "trunnion",
+           "brg6804"]
 # NAC-64-ASM-04 (S5 2026-12-06): optional moving-mechanism parts (--extra NAME=STL, nacelle-local),
 # e.g. the iris with the flaps closed and open and the servo drive preview; they tilt with the pod
 # and join the sweep against the wing-fixed parts, but not the static matrix (they mesh by design).
@@ -294,6 +304,19 @@ def sweep(man: dict[str, m.Manifold], angles) -> list[dict]:
                     row[f"{a}|{b}"] = round(v, 1)
         rows.append(row)
     return rows
+
+
+def hull_gap(man: dict[str, m.Manifold]) -> dict:
+    """NAC-64-ASM-04: lateral gap from the tilting group to the hull shells (stbd).  Tilt is a
+    rotation about the local X axis (rot_x), so no tilt changes a part's local X: the smallest
+    hull X minus the largest tilting-group X bounds the clearance at EVERY tilt angle."""
+    h2l = hull_to_local("stbd")
+    hull_x = min(float(trimesh.transform_points(
+        trimesh.load(STL / p, force="mesh").vertices, h2l)[:, 0].min()) for p in HULL_SHELLS)
+    part_x = {k: float(np.asarray(man[k].bounding_box()[3])) for k in TILTING if k in man}
+    worst = max(part_x, key=lambda k: part_x[k])
+    return {"hull_min_x_mm": round(hull_x, 2), "tilting_max_x_mm": round(part_x[worst], 2),
+            "nearest_part": worst, "gap_mm": round(hull_x - part_x[worst], 2)}
 
 
 def raster(man: m.Manifold, grid: dict, fill_holes: bool = False) -> np.ndarray:
@@ -471,6 +494,7 @@ def wire_check(man: dict[str, m.Manifold]) -> dict:
             worst = max(worst, sum(float((wt ^ man[k]).volume()) for k in FIXED if k in man))
     out["sweep_wire_vs_fixed_worst_mm3"] = round(worst, 1)
     out["nav"] = nav_check(man, wires)
+    out["lune"] = lune_check(man, wires)
     return out
 
 
@@ -524,6 +548,77 @@ def nav_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
                      and not res["overlap_mm3"]
                      and gmin >= 0.0 and min(res["gap_to_pod_feeds_mm"].values()) > 0.0
                      and worst < 0.5)
+    return res
+
+
+def lune_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
+    """NAC-64-SERVO-PAIR option A (owner 2026-12-20): servo data, servo power and ESC command
+    leads, one per free wall lune of the spar-bore cable twist (ventral, fore, aft).  Pod-side
+    paths from nacelle64_lune_leads.py (generated lune_leads_64mm_path.scad, single source).
+    Checks, per lead, as nav_check: bend >= 3 x bore; gap to each pod-side feed and to the nav
+    lead; overlap with every part but the pod at tilt 0; pod material on the route (0 = channel
+    cut); in the bore, gap to the feeds and to the other lune leads over the tilt sweep; pod-side
+    lead against the wing-fixed parts over the sweep.  The lune section fit is the nav lead's
+    (the four lunes are alike).  Dam / skin / gallery checks: nacelle64_lune_leads.py.
+    """
+    import nacelle64_lune_leads as ll  # noqa: PLC0415
+    import nacelle64_nav_route as nv  # noqa: PLC0415
+    import nacelle64_optD_concept as d  # noqa: PLC0415
+
+    paths, stub = ll.load_paths()
+    nav = to_man(d.tube(nv.pod_side_path()[nv.pod_side_path()[:, 0] < TRUNNION_X0 + 6.0],
+                        nv.LEAD_OD_MAX))
+    solids = [k for k in man if k not in ("motor1", "motor2", "pod")]
+    res: dict = {"lead_od_max_mm": ll.LEAD_OD_MAX, "min_bend_required_mm": ll.R_MIN,
+                 "lune_gap_to_feeds_mm": round(nv.lune_gap_to_feeds_mm(), 2),
+                 "lune_gap_to_spar_wall_mm": round(nv.wall_gap_mm(), 2), "leads": {}}
+    leads: dict[str, m.Manifold] = {}
+    ok = True
+    for name, pts in paths.items():
+        lead = to_man(d.tube(pts, ll.LEAD_OD_MAX))
+        leads[name] = lead
+        r: dict[str, Any] = {
+            "lune": ll.LEADS[name][0], "min_bend_radius_mm": round(ll.min_bend_mm(pts), 2),
+            "gap_to_pod_feeds_mm": {k: round(float(lead.min_gap(w, 10.0)), 2)
+                                    for k, w in feeds.items()},
+            "gap_to_nav_lead_mm": round(float(lead.min_gap(nav, 10.0)), 2),
+            "overlap_mm3": {k: round(float((lead ^ man[k]).volume()), 1) for k in solids
+                            if (lead ^ man[k]).volume() > 0.5},
+            "pod_channel_to_cut_mm3": round(float((lead ^ man["pod"]).volume()), 1)
+            if "pod" in man else None}
+        worst = 0.0
+        for t in np.arange(TILT_MIN, TILT_MAX + 0.1, 5.0):
+            lt = lead.transform(np.asarray(tilt_matrix(t)[:3, :4], dtype=float))
+            worst = max(worst, sum(float((lt ^ man[k]).volume()) for k in FIXED if k in man))
+        r["sweep_vs_fixed_worst_mm3"] = round(worst, 1)
+        r["ok"] = bool(r["min_bend_radius_mm"] >= ll.R_MIN and not r["overlap_mm3"]
+                       and min(r["gap_to_pod_feeds_mm"].values()) > 0.0
+                       and r["gap_to_nav_lead_mm"] > 0.0 and worst < 0.5
+                       and (r["pod_channel_to_cut_mm3"] or 0.0) < 0.5)
+        ok &= r["ok"]
+        res["leads"][name] = r
+    names = list(leads)
+    res["lead_gap_mm"] = {f"{names[i]}|{names[j]}": round(float(
+        leads[names[i]].min_gap(leads[names[j]], 10.0)), 2)
+        for i in range(len(names)) for j in range(i + 1, len(names))}
+    # the servo stub carries both servo leads; it must not break into a feed
+    st = to_man(d.tube(stub, ll.SERVO_STUB_BORE))
+    res["servo_stub_gap_to_pod_feeds_mm"] = round(min(float(st.min_gap(w, 10.0))
+                                                      for w in feeds.values()), 2)
+    # in the bore: every lune lead, the nav lead and the four feeds twist together
+    gmin = 99.0
+    for t in np.arange(TILT_MIN, TILT_MAX + 0.1, 15.0):
+        tubes = [to_man(d.tube(ll.spar_side_path(dy, dz, t), ll.LEAD_OD_MAX))
+                 for _, dy, dz in ll.LEADS.values()]
+        tubes.append(to_man(d.tube(nv.spar_side_path(t, x_fuse=TRUNNION_X0 + 80.0),
+                                   nv.LEAD_OD_MAX)))
+        fd = [to_man(d.tube(d.spar_side_path(off, 0.0, t), d.WIRE_D)) for off in d.OFFS]
+        for i, u in enumerate(tubes):
+            for v in fd + tubes[i + 1:]:
+                gmin = min(gmin, float(u.min_gap(v, 5.0)))
+    res["bore_gap_min_mm"] = round(gmin, 3)
+    res["ok"] = bool(ok and gmin >= 0.0 and min(res["lead_gap_mm"].values()) > 0.0
+                     and res["servo_stub_gap_to_pod_feeds_mm"] > 0.0)
     return res
 
 
@@ -618,7 +713,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--figs", type=Path, help="write section figures to this directory")
     ap.add_argument("--extra", action="append",
                     help="NAME=STL: a nacelle-local moving part swept with the pod (ASM-04)")
-    ap.add_argument("--stage", choices=("static", "sweep", "cable", "bay", "wires", "all"),
+    ap.add_argument("--stage", choices=("static", "sweep", "cable", "bay", "wires", "hull", "all"),
                     default="all")
     args = ap.parse_args(argv)
 
@@ -671,6 +766,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.figs:
             for f in figures(man, swept, args.figs):
                 print("figure:", f)
+    if args.stage in ("hull", "all"):
+        res["hull"] = hull_gap(man)
+        h = res["hull"]
+        print(f"\nhull clearance at any tilt (tilt keeps local X): {inch(h['gap_mm'])} "
+              f"({h['nearest_part']} to the hull shells)")
     if args.stage in ("bay", "all"):
         bay = bay_check(man["pod"])
         res["bay"] = bay
@@ -741,6 +841,24 @@ def main(argv: list[str] | None = None) -> int:
               f"{cu_in(cut) if cut is not None else 'pod not loaded'}")
         print(f"  pod-side lead vs wing-fixed parts over the sweep, worst: "
               f"{cu_in(n['sweep_vs_fixed_worst_mm3'])}   {'NAV OK' if n['ok'] else 'NAV FAIL'}")
+        lu = w["lune"]
+        print(f"\nservo + ESC command leads, free spar lunes (NAC-64-SERVO-PAIR option A; lead OD "
+              f"{inch(lu['lead_od_max_mm'])} max, UNVERIFIED; bend >= "
+              f"{inch(lu['min_bend_required_mm'])}):")
+        for nm, r in lu["leads"].items():
+            cut = r["pod_channel_to_cut_mm3"]
+            print(f"  {nm:10s} {r['lune']:7s} lune: bend {inch(r['min_bend_radius_mm'])}, to feeds "
+                  f"{inch(min(r['gap_to_pod_feeds_mm'].values()))}, to nav lead "
+                  f"{inch(r['gap_to_nav_lead_mm'])}{'+' if r['gap_to_nav_lead_mm'] >= 10 else ''}, "
+                  f"pod material "
+                  f"{cu_in(cut) if cut is not None else 'pod not loaded'}, other parts "
+                  f"{r['overlap_mm3'] or 'none'}, sweep {cu_in(r['sweep_vs_fixed_worst_mm3'])}"
+                  f"{'  OK' if r['ok'] else '  <-- CHECK'}")
+        print("  lead-to-lead gap: "
+              + ", ".join(f"{k} {inch(v)}" for k, v in lu["lead_gap_mm"].items()))
+        print(f"  servo stub to feeds {inch(lu['servo_stub_gap_to_pod_feeds_mm'])}; in the bore, "
+              f"every lead and feed over the sweep {inch(lu['bore_gap_min_mm'])}   "
+              f"{'LUNE OK' if lu['ok'] else 'LUNE FAIL'}")
     if args.json:
         args.json.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     return 0

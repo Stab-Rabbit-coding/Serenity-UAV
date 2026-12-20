@@ -326,9 +326,9 @@ The wing is fitted to the hull in Phase 3 step 1, after the foam pour region is 
    (`SOL-TILT-BRAKE`) in its saddle.
 3. **Press the diametric magnet** (`MAG-6X2.5-DIA`) into the worm's brake-collar pocket. The worm
    itself goes on the gearmotor in Phase 3, and the 40T wheel goes on the tilt shaft in Phase 3.
-4. **Tilt-shaft bushings** (`BUSH-TILT-4MM`, 4 × 8 × 5 mm flanged bronze, 2 per side): their seats
-   are **not yet drawn** in the wing or the hull (OPEN, WBS NAC-64-TILT-BUSH; the wing has only a
-   0.17 in (4.4 mm) running bore). When the seats exist, press the inboard bushings **before the
+4. **Tilt-shaft bushings**, one pair per side: the inboard `BUSH-TILT-4MM` (4 × 8 × 5 mm flanged
+   bronze) seat in the hull is **not yet drawn** (OPEN, WBS NAC-64-TILT-BUSH); bond the outboard
+   `BUSH-TILT-4X6` (4 × 6 × 5 mm plain bronze) flush into its 0.238 in (6.05 mm) seat in the wing-tip boss. When the seats exist, press the inboard bushings **before the
    foam pour**, because foam closes their access.
 
 Then install the four conforming landing-gear bays in their sponson rebates (port and starboard are

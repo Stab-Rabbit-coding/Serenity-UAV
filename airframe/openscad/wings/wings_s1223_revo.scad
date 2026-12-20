@@ -758,7 +758,17 @@ TIP_PAD_R             =  14.0;   // [mm] pad radius at the spar — Ø20.4 bore 
 TIP_PAD_SENS_R        =   7.5;   // [mm] pad radius at the AK7455 pocket centre.
                                  //      Covers the 10 × 8 board: half-diagonal
                                  //      sqrt(5² + 4²) = 6.40, + 1.1 rim.
-TIP_PAD_SHAFT_R       =   5.0;   // [mm] pad radius at the drive-shaft exit.
+// NAC-64-TILT-BUSH, owner 2026-12-19 option B: the outboard tilt-shaft bushing
+// is a PLAIN 4 x 6 x 5 mm bronze sleeve (BOM BUSH-TILT-4X6, PN UNVERIFIED),
+// bonded flush in the pad face.  The tip section here is only 8.06 mm (0.317
+// in) deep, so the seat sits in a boss that continues lobe C inboard, inside
+// the wing-tip fairing cavity.  A 4 x 8 sleeve would leave 0.28 mm to the
+// AK7455 PCB pocket; this one leaves 1.28 mm (0.050 in).
+TIP_BUSH_D            =   6.05;  // [mm] 0.238 in seat, slip fit + bond (6 mm OD)
+TIP_BUSH_L            =   5.0;   // [mm] sleeve length (ASSUMED until the part is bought)
+TIP_BUSH_WALL         =   2.0;   // [mm] wall round the seat and under its floor
+TIP_PAD_SHAFT_R       =   TIP_BUSH_D / 2 + TIP_BUSH_WALL + 0.025;   // 5.05
+                                 // [mm] pad radius at the drive-shaft exit (was 5.0).
                                  //      The shaft leaves the tip face at station
                                  //      53.6, where the section is ~11.4 mm deep
                                  //      and the skin alone is no bushing seat.
@@ -1139,7 +1149,10 @@ WING_FOAM_MIN_GAP = 0.040 * 25.4;  // [mm] 1.016 mm: thinnest core the foam is p
                                    //      into.  ESTIMATE: no PU pour-foam flow data
                                    //      for gaps this narrow; the wedge aft of it is
                                    //      printed solid (a few grams).  FDM-U2 coupon.
-WING_TIP_SOLID    = 4.0 - TIP_PAD_PROUD + 0.060 * 25.4;
+WING_TIP_SOLID    = max(4.0, TIP_BUSH_L) - TIP_PAD_PROUD + 0.060 * 25.4;
+                                   // [mm] 4.52 since NAC-64-TILT-BUSH 2026-12-19:
+                                   //      the bushing seat (5.0 below the pad face)
+                                   //      is now the deepest tip-face feature.
                                    // [mm] 3.52: deepest tip-face feature (AK7455
                                    //      pilot holes, 4.0 below the pad face) plus
                                    //      one skin, so no pocket breaks into foam
@@ -1545,6 +1558,17 @@ module tilt_shaft_bore(grow = 0) {
 
 
 // =============================================================================
+// ── Module: wing_tip_shaft_bushing_seat — NAC-64-TILT-BUSH (2026-12-19) ──────
+// =============================================================================
+// Outboard BUSH-TILT-4X6 seat: Ø6.05 x TIP_BUSH_L from the pad face, flush.
+module wing_tip_shaft_bushing_seat() {
+    face_z = WING_SEMI_SPAN + TIP_PAD_PROUD;
+    translate([SHAFT_BORE_STATION, shaft_y(), face_z - TIP_BUSH_L])
+        cylinder(d = TIP_BUSH_D, h = TIP_BUSH_L + 1.0, $fn = 48);
+}
+
+
+// =============================================================================
 // ── Module: pylon_mount_pocket ────────────────────────────────────────────────
 // =============================================================================
 // Rectangular slot at the wing tip face (Z = WING_SEMI_SPAN - WING_SLOT_DEPTH).
@@ -1612,6 +1636,11 @@ module wing_tip_nacelle_mount_pad() {
             cylinder(r = TIP_PAD_SHAFT_R, h = TIP_PAD_PROUD, $fn = 48); // shaft
 
     }
+    // NAC-64-TILT-BUSH boss: lobe C continued inboard on the shaft axis, one
+    // TIP_BUSH_WALL below the seat floor (inside the tip-fairing cavity).
+    boss_d = TIP_BUSH_L - TIP_PAD_PROUD + TIP_BUSH_WALL;
+    translate([SHAFT_BORE_STATION, shaft_y(), spar_z - boss_d])
+        cylinder(r = TIP_PAD_SHAFT_R, h = boss_d + 0.01, $fn = 48);
 }
 
 
@@ -1957,6 +1986,7 @@ module wing_one_side() {
 
         // ── Nacelle tilt drive shaft, aft of the spar ─────────────────────
         tilt_shaft_bore();
+        wing_tip_shaft_bushing_seat();
 
         // ── AK7455 encoder seat + its dedicated shielded cableway ─────────
         wing_tip_hall_sensor_pocket();

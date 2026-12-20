@@ -305,6 +305,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "WIRE-6AWG": (1, WIRE_ST),
     "WIRE-10AWG": (1, WIRE_ST),
     "WIRE-28AWG-STP": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-length signal run")),
+    "WIRE-26AWG-NSV-PWR": (2, WIRE_ST),                # nozzle-servo power pair, per nacelle
     "CONDUIT-PTFE": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-hull-length conduit")),
     "LED-WS2812C-NAC": (4, "pivot"),
     "INSERT-M3-WING": (8, SPAR_ST),
@@ -336,7 +337,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "MAG-6X2.5-DIA": (2, "tilt"),
     "SPAR-CF-20X16": (2, SPAR_ST),
     "SHAFT-TILT-4MM": (2, SHAFT_ST),
-    "BUSH-TILT-4MM": (4, SHAFT_ST),
+    "BUSH-TILT-4MM": (2, SHAFT_ST),  # inboard pair (owner 2026-12-19, B)
+    "BUSH-TILT-4X6": (2, "pivot"),                     # outboard pair in the wing-tip bosses
     "GEAR-TILT-FUS-38T": (4, SHAFT_ST),
     "SCREW-M3-BUTTON-8": (44, "pivot"),   # BOM qty since the SAE fit (2026-12-12); was 24
     # 2026-12-14 Theme N build-guide review: hardware the guide now names (BOM rows added).

@@ -19,8 +19,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
     0.060\" skin + foam rule to the nacelles and wings"; "Foam it, keep service paths open"). Foam 123.2 cm³,
     3.95 g per pod, service paths foam-free behind 0.071 in dams. **ASSUMED: the four feed galleries** (no
     drawing fixes them). Skin 99.4 % at or above 0.057 in, thinnest 0.034 in; BOM `PRINT-NAC64-POD` 332.6 → 322.7 g. Open: NAC-64-ASM-POD-MANIFOLD. Record: plan 2026-12-19-001 FDM-U2.
-    - [ ] **NAC-64-FDM-SKIN-THIN** — measure true normal skin at the 473 samples under 0.057 in and
-          thicken any real shortfall; then draw the four feed galleries.
+    - [ ] **NAC-64-FDM-SKIN-THIN** — measure true normal skin at the 473 samples under 0.057 in and thicken any real shortfall; then draw the four feed galleries (per NAC-64-ESC-A-FEED).
+    - [ ] **NAC-64-ESC-A-FEED** — ESC A's 10 AWG jumpers have no legal path (logic-bay fit, 2026-12-20); C1 does not fit. Owner decision pending: [Brief Q](../../../docs/THEME_N_DECISION_BRIEFS.md) (recommends Q6, thin-wall ETFE jumpers from the built bay, no pad; reviewed twice).
 
 - [ ] **NAC-64-SERVO-01 — radial nacelle scale-up for QX-Motor 64 mm tandem EDFs.**
     Owner decision, 2026-10-01: scale the nacelle cross-section radially relative
@@ -244,11 +244,11 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   the fix_nonmanifold edge split broke it; load_parts now keeps the render when the split
                   is not manifold. `--stage wires` loads all eleven parts (pod 17.74 in3 (290,643 mm3)).
                   Pre-existing note: the cff9fb4 pod failed the same way (2026-12-14).
-            - [ ] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found 2026-12-14).**
+            - [x] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found 2026-12-14).**
                   **OWNER DECIDED 2026-12-19:** spar-bore cable twist with the 4 x 10 AWG (option A). DRAWN 2026-12-19: `tools/nacelle64_nav_route.py`, `nav_wire_route_64mm.scad`, `--stage wires` NAV OK.
                   Lead in the dorsal wall lune (the touching 2 x 2 feeds trap a centre-void lead: hit ESC A - 0.085 in), bend 0.289 in vs 0.283 in, slack 0.086 in at 141 deg; crosses the ESC A logic bay (ASSUMED lay, owner review).
                   CHANNEL CUT + PODS RE-BAKED 2026-12-19 (owner): `nav_lead_channel()` 0.094 in bore, 0 mm3 pod on the route, pod +1.0 g; BOM WIRE-28AWG-NAC max OD 0.087 in (2.2 mm).
-                  Open: measure the lead OD; fuselage run filed as fuselage-mid NAV-LEAD-FUSE (Theme H, S9).
+                  CLOSED 2026-12-19 (owner): the BOM max OD 0.087 in (2.2 mm) is the purchase spec, so no lead measurement is owed; fuselage run is fuselage-mid NAV-LEAD-FUSE (Theme H, S9).
             - [x] **NAC-64-TILT-STOPS — mechanical tilt hard stops.** DONE 2026-12-14 (owner: shaft-slot
                   ends). The wing-fixed 4 mm drive shaft is the stop pin; the trunnion flange's shaft slot
                   ends (`nacelle_trunnion_64mm.scad` SLOT_A0/A1) stop a loose brass sleeve
@@ -262,7 +262,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   MASS-01 (2026-12-14): +0.2 g per side (brass sleeve); omitting it puts steel on PA-CF at the 145 N stall bound. AUW 6,737.8 → 6,738.3 g.
             - [ ] **NAC-64-TILT-BUSH — seats for the 4 x BUSH-TILT-4MM (4 x 8 x 5 mm) bushings.** The wing and
                   hull carry only the 4.4 mm running bore; the tip-pad boss (r 5 mm) cannot hold an 8 mm
-                  flanged bushing with a 2.0 mm wall.
+                  flanged bushing with a 2.0 mm wall.  2026-12-19 (wing render + baked parts): the tip section at station 53.6 is 0.317 in (8.06 mm) deep, equal to the bushing OD, so no seat fits inside the airfoil; an inboard boss on the shaft axis fits inside the tip-fairing cavity (12.3 mm above / 16.8 mm below the axis). A flush 8 mm seat leaves 0.011 in (0.28 mm) to the AK7455 PCB pocket and 0.035 in (0.89 mm) to its screw pilot; the trunnion flange is 0.059 in (1.5 mm) off the pad face, so a proud flange does not fit. OWNER CHOSE (B) 2026-12-19: WING SEAT DONE: BUSH-TILT-4X6 plain sleeve, 0.238 in seat 5 mm deep in a lobe-C boss (wall 2.02 mm, floor 2.0, 0.050 in web to the PCB pocket, 0.068 in to the fairing); wings re-baked, ledger/BOM synced. Still open: the INBOARD 4 x 8 seat in the hull/root flange (Theme H).
             - [ ] **NAC-64-ESC-RETAIN — how each OSESC-NAC hinged board pair is held in its bay.** Bays and
                   covers exist; board retention is not specified.  2026-12-19 finding: the boards have no fastener hole (Open-Secure-ESC #23); they are CAPTIVE, not held: free play 0.6 mm (0.024 in) per side (ESC_FIT), radial up to the 1.0 mm (0.039 in) cooling lane + 0.3 mm mount gap. Nothing clamps them against vibration. OWNER DECISION: RTV dots in the mount gap (recommended; keeps the lane open), edge pads under the cover, or board holes (Open-Secure-ESC change).
             - [ ] **NAC-64-SPAR-LEN — overall spar cut length.** Stub protrusion is set (20.5 mm,
@@ -930,16 +930,16 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             figure missed the third cargo SG90); F_NOZ sized at 1 A slow-blow
             (ESTIMATE). Still open: pick the fuse part (BOM row) and set the servo stall timeout under
             100 ms on the bench.
-        - [ ] **NAC-64-SERVO-PAIR — the nozzle-servo power pair is not in the spar-bore census.**
+        - [x] **NAC-64-SERVO-PAIR — the nozzle-servo power pair is not in the spar-bore census.**
             The F_NOZ pair (0.67 A stall) must cross the tilt joint with the 4 x 10 AWG, signal and
             nav conductors; add it to the census and the OD-17 wire checks.
-            **2026-12-14 sweep, bore census (computed):** in the 0.642 in (16.3 mm) spar ID the four
-            Daburn 2617/10 (0.209 in / 5.30 mm, REF-PWR-016) lie against the wall at 90 deg and leave a
-            centre void 0.224 in (5.7 mm) across and four wall lunes 0.150 in (3.8 mm) across. A 24-26 AWG
-            F_NOZ pair (each about 0.05 in (1.3 mm) OD, ASSUMED: no wire chosen) fits in the centre void,
-            on the torsion axis, so it takes the 140 deg tilt as twist with the least strain. Still open:
-            choose the wire, and draw its pod-side exit (the OD-17 channels are sized for one 10 AWG each;
-            candidates are the WA-R11 nav port or a separate port), then add it to `--stage wires`.
+            **2026-12-20, owner option A: one lead per free spar lune (CLOSED).** The centre void traps a
+            lead (nav lead hit ESC A- by 2.17 mm), so servo data (ventral), servo power (fore) and the ESC
+            command 2-pair, CAN-FD + RS-485 (aft) each take a wall lune, MAX OD 0.087 in (2.2 mm), with their own 0.094 in
+            pod channel to the feed galleries (leads laid loose there and in the A logic bay: ASSUMED) and
+            a 0.197 in stub to the servo pocket. `tools/nacelle64_lune_leads.py` PASS (bends >= 0.339 in);
+            `--stage wires` LUNE OK (bore gap 0.041 in over the sweep). BOM WIRE-26AWG-NSV-PWR (26 AWG
+            ASSUMED, OD UNVERIFIED); pods re-baked. Fuselage legs: Theme H with FEED-10AWG-FUSE.
         *Original entry:* DESIGNED + FIT-CLOSED 2026-10-04
         (Claude Opus 5.5; owner decisions: servo in the canonical dorsal spine,
         bellcrank, fixed shroud on the pod, slide-off nozzle module, KST X06,
@@ -1202,8 +1202,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         - Rotors, motors and ESC boards have placed reference envelopes
           (`nacelle_internals_ref_64mm.scad`): 0 mm3 against both pods and all covers.
         - Hover ground clearance on the 3.0 in gear is +1.26 in (`nacelle_mass_cg_64.py`).
-        - Still open: 6804 bearings, phase and nav leads, hull clearance at tilt (needs the hull
-          in the tool's frame).
+        - 2026-12-19: 6804 pair (brg6804, tilting) seats with 0 mm3 on trunnion and spar, 0.177 in to the wing, 0.130 in to the pinion; `--stage hull`: 3.137 in (79.7 mm) trunnion-to-hull at EVERY tilt (tilt keeps local X); nav lead in `--stage wires` (PR 339).
+          Still open: phase leads (motor to ESC bay) are only the pod's service-path voids; no explicit lead check yet.
         Original: Not yet in
         `tools/nacelle64_assembly_check.py`: nozzle flaps and servo linkage
         (published placement needed), rotors, ESC boards and covers (unpublished,
