@@ -8342,6 +8342,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/scripts/placement_by_function.py": {
+      "description": "Re-place support parts of the Observer TRIAL board next to the pins they serve.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/scripts/placement_plan.py": {
       "description": "Zone-level placement plan for the resized Cargo Observer (OBS-CARGO-RESIZE).",
       "tags": [
@@ -22581,6 +22589,7 @@
       "avionics/kicad/Observer/scripts/mod_observer_ds_pcb.py",
       "avionics/kicad/Observer/scripts/mod_observer_som_place.py",
       "avionics/kicad/Observer/scripts/mod_observer_trapezoid.py",
+      "avionics/kicad/Observer/scripts/placement_by_function.py",
       "avionics/kicad/Observer/scripts/placement_plan.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
       "avionics/kicad/Observer/scripts/step_heights.py",
@@ -23054,6 +23063,7 @@
       "avionics/kicad/Observer/scripts/mod_observer_ds_pcb.py",
       "avionics/kicad/Observer/scripts/mod_observer_som_place.py",
       "avionics/kicad/Observer/scripts/mod_observer_trapezoid.py",
+      "avionics/kicad/Observer/scripts/placement_by_function.py",
       "avionics/kicad/Observer/scripts/placement_plan.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
       "avionics/kicad/Observer/scripts/step_heights.py",
