@@ -179,6 +179,11 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
 - [ ] **NAC-MOULD-01 — nacelle mould-line conformance + nozzle shortening.**
     **2026-12-14 sweep:** (a) superseded by F1 (hinge at the canonical root, flaps 46.6 mm); (c) done by
     NAC-64-CANON-01.a (cowl faired into the canon). Still open: (b) the housing ovalising at the aft end.
+    **2026-12-19 re-measure (PR 339, F1 throat vs the canonical shell in the pod frame, sections every 15 deg):**
+    the housing stands at most 0.096 in (2.43 mm) proud at az 105 (ventral), Z 6.32-6.65 in (160.5-169 mm), and
+    0.065 in (1.65 mm) at az 195, Z 6.89 in (175 mm); was 3.2 / 3.9 mm. At az 105 the canonical radius (~40.2 mm)
+    is inside the 40.6 mm ring bore, so the 2.0 mm wall cannot follow it without a smaller ring. OWNER DECISION:
+    accept the residual as documented (recommended, as OQ1 did for the overhang) or re-size the ring.
     Owning plan: `docs/plans/2026-08-29-005-nacelle-mould-line-conformance-plan.md`
     (requirements-only). Three deviations from the canonical shell, one of them
     a flight-safety item: (a) flaps 40 → **30 mm** to cut the aft overhang

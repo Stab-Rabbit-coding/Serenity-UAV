@@ -174,7 +174,8 @@ Governing achievable case: the built drive's 144 °/s with the TILT-CTL-05 accel
 | 50T m0.8 tip ring, Lewis, printed | FOS 12.0 against inertia torque | pass (≥ 4) |
 | Ø4 mm drive shaft torsion | 5.1 MPa | negligible; grade not recorded |
 | Gyroscopic moment | 0.393 N·m ult; normal to the tilt axis, so it loads the bearings, not the drive | — |
-| **2 × 6704-ZZ trunnion bearings, 4.0 mm span** | **653 N (147 lbf) per bearing = 89 % of C0 730 N [REF-BRG-001]; s0 1.12** | **thin; owner decision** |
+| 2 × 6704-ZZ trunnion bearings, 4.0 mm span (retired) | 653 N (147 lbf) per bearing = 89 % of C0 730 N [REF-BRG-001]; s0 1.12 | superseded by the 6804-ZZ pair below |
+| **2 × 6804-ZZ trunnion bearings (built), 14.0 mm stack, 7.0 mm span** | **P0 718 N (161 lbf) = 29 % of C0r 2,450 N [REF-BRG-002]; fs 3.41 at ultimate, bounding aero (re-run 2026-12-19)** | **pass (target 2.0)** |
 
 The 50 mm pod's bearings are at 42 % (s0 2.40). The bearing is the critical item because thrust
 doubles, the arm grows by the 7.14 mm axis shift, and the gyroscopic moment adds on the same
@@ -285,8 +286,9 @@ ESCs service through their covers, and the 10 AWG feeds at the disconnect bay.
 ## 7. Open items raised by this record
 
 
-- **Trunnion bearings at s0 1.12** (§5b, WBS NAC-64-TILT-01): confirm C0 on the JTEKT
-  catalogue, measure rotor spin data and the aero moment, then decide span or bearing.
+- **Trunnion bearings** (§5b, WBS NAC-64-TILT-01): the built 6804-ZZ pair passes at fs 3.41
+  (2026-12-19, NAC-64-TRUN-C0 closed). Still open: confirm C0r on the JTEKT catalogue page (the
+  host was blocked in the re-run) and measure rotor spin data (NAC-64-FIT-02, physical block P2).
 - **Stator-as-mount sleeves** are not yet drawn (NAC-64-GEOM-01); 80 A ESC bay fit
   (NAC-64-ESC-80A).
 - **Zero-volume slivers in the render:** where the ESC cooling ports graze

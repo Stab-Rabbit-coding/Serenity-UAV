@@ -20,7 +20,6 @@
 ##### 1.1.3.8 *Rev S4c — hinged ESC bays, access covers, 90° motor pattern*
 → full detail: `WBS.md` §1.1.3.8
 
-- [ ] [OPEN — NEW, and it is a safety item] The bay is now an unfiltered…
 - [ ] [OPEN — the flow, not the geometry] Bay velocity is not verified
 
 ##### 1.1.3.6 *Tilt-Angle Feedback — Hall Sensor at the Wing/Nacelle Joint*

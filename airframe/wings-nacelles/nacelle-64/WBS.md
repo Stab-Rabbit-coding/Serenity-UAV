@@ -16,18 +16,9 @@
 The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md`](../tilt-spar/WBS.md).
 
 - [x] **NAC-64-FDM-SKIN — pods re-shelled to the 0.060 in FDM skin.** DONE 2026-12-19 (owner: "Apply the
-    0.060\" skin + foam rule to the nacelles and wings"; chose "Foam it, keep service paths open").
-    Skin 0.060 in along the surface normal (`tools/nacelle_hollow_profile.py`; the 0.315 in aft ramp
-    is retired). Foam 123.2 cm³, 3.95 g per pod, four compartments, eight Ø0.157 in fill/vent holes
-    (sand flush after the pour); `RENDER_FOAM_CORE=true` renders it. Service paths stay foam-free
-    behind 0.071 in dams (ESC bays and ports, disconnect bay, trunnion, sleeve bore and keys, nozzle
-    ring, wire, drive and servo cuts). **ASSUMED: the four feed galleries** (disconnect bay to ESC
-    bays B power and A logic, A logic to A power, B power to B logic) are corridors I placed; no
-    drawing fixes them. Pods: one body, 290.6 cm³ (was 299.6), baked, 157 STLs validate. S1 sweep and
-    static, S2 wires and bay: identical to the old pod; S3 pivot residual +0.28 mm with the foam row
-    (tool trigger 0.25 mm, exit 1.0 mm). BOM `PRINT-NAC64-POD` 332.6 → 322.7 g (SLS basis, FDM-U5).
-    Skin: 99.4 % of 83,000 samples at or above 0.057 in; thinnest 0.034 in. The assembly check still
-    cannot load the raw pod (NAC-64-ASM-POD-MANIFOLD). Full record: plan 2026-12-19-001 FDM-U2.
+    0.060\" skin + foam rule to the nacelles and wings"; "Foam it, keep service paths open"). Foam 123.2 cm³,
+    3.95 g per pod, service paths foam-free behind 0.071 in dams. **ASSUMED: the four feed galleries** (no
+    drawing fixes them). Skin 99.4 % at or above 0.057 in, thinnest 0.034 in; BOM `PRINT-NAC64-POD` 332.6 → 322.7 g. Open: NAC-64-ASM-POD-MANIFOLD. Record: plan 2026-12-19-001 FDM-U2.
     - [ ] **NAC-64-FDM-SKIN-THIN** — measure true normal skin at the 473 samples under 0.057 in and
           thicken any real shortfall; then draw the four feed galleries.
 
@@ -110,10 +101,10 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         - [ ] **NAC-64-VANE-CFD** — confirm the 12 deg stator inlet angle (measured
             loaded rpm / swirl survey), both stages.
         - [ ] **NAC-64-LEAD-FOAM** — pour-foam plan must keep the stage-1 lead conduit open.
-    - [ ] **NAC-64-NOZ-01 — 64 mm iris nozzle (plan U11) — GEOMETRY BUILT 2026-10-04.**
-        `nacelle_nozzle_iris_64mm.scad` (include + radial-literal override; exit
-        24.0 / 33.6 mm; closed flap angle held at 16.96 deg; all 4 print parts
-        watertight single bodies). OPEN:
+    - [x] **NAC-64-NOZ-01 — 64 mm iris nozzle (plan U11) — GEOMETRY BUILT 2026-10-04.**
+        **CLOSED 2026-12-19 (Theme N triage):** the "OPEN:" list is empty. The F1 iris was rebuilt in S5 (closed 2026-12-12); the remaining nozzle points are NAC-64-NOZ-TABBOSS, NAC-64-SERVO-HOLD, NAC-64-NOZ-LIFE, NAC-64-NOZ-WEARTEST, NAC-64-NOZ-FATIGUE and NAC-64-CANON-01.c.
+        `nacelle_nozzle_iris_64mm.scad` (radial-literal override; exit 24.0 / 33.6 mm;
+        closed flap angle 16.96 deg; all 4 print parts watertight single bodies).
     - [ ] **★ NAC-64-PETAL-FUSE — owner rule 2026-10-19: "if the petals of the
         nacelles hit and break, they don't break the entire nacelle or wing with
         them."** The nozzle flaps are already the sacrificial level 2a in a crash
@@ -187,9 +178,9 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                 hinge boss intersect by ~1,600-1,800 mm3 (0.10-0.11 in3) at every angle; predates
                 the exit change.  Resolve the modelling interference (relieve the boss or route the
                 tab) before print; check with a flap x housing boolean at open, mid and closed.
-                **2026-12-14 sweep, re-measured on F1** (`nozzle64_iris_clash.py`, fresh renders): flap x
-                throat 1,650-1,780 mm3 at every pose, still open; flap x flap 52 mm3 at closed falling to 0 by
-                mid-stroke (confirm it is the intended shingle lap). Handed to the session holding the iris SCAD.
+                **2026-12-19 diagnosis (PR 339):** above the ring cavity (Z > 0.35 in) the housing is a SOLID deck, and each flap's lever tab
+                runs through it AND through the central hinge boss (both at the flap centre plane). A swept-flap relief pocket cut in a trial
+                removed ~200 of the ~215 mm3 per flap; the tab-in-boss rest is a hinge-layout choice. OWNER DECISION: (A) swap to a flap centre knuckle between two housing lugs, or (B) move the tab beside the boss and re-derive the cam. Then cut the relief. Figure: `docs/figures/nozzle64_tabboss_section.png`.
         - [x] **NAC-64-NOZ-FLAP-T — flaps 0.115 in (2.921 mm), DuraForm PA CF, printed FLAT (owner 2026-12-13).**
             Stiffness-sized to a 0.0067 in (0.17 mm) tip deflection under the refined-CFD load
             (`docs/NOZZLE_64MM_LOAD_STUDY.md` section 8). Flaps and previews re-published; pivot
@@ -248,16 +239,16 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             - [ ] **NAC-64-FAIR-CFD — re-run the OD-17 junction CFD for the +6 % tip fairing.** The
                   I-C rim made the fairing thicker (outer half-thickness 30.0 -> 31.8 mm); the
                   junction drag figure is stale until re-run (tools/od17_junction_cfd).
-            - [ ] **NAC-64-ASM-POD-MANIFOLD — nacelle64_assembly_check.py cannot load the pod.** The
-                  local pod render is not one manifold even after fix_nonmanifold (pre-existing:
-                  the cff9fb4 pod fails the same way), so the tool aborts; loaded body by body,
-                  the pod comes in empty and its pod-relative checks are void. The wing-fixed wire
-                  check over the sweep ran and was 0 mm3 (2026-12-14).
-            - [ ] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found
-                  2026-12-14).** The pod's WA-R11 nav port (az 210 deg) ends under the trunnion flange,
-                  which is solid there, and no design takes the wing-fixed lead through 147 deg of
-                  relative rotation. Needs a crossing design (slot or clock-spring loop in the joint
-                  gap, or a route through the spar bore against the EMI separation rule).
+            - [x] **NAC-64-ASM-POD-MANIFOLD — nacelle64_assembly_check.py cannot load the pod.** CLOSED
+                  2026-12-19: the re-shelled pod render (PR 338) is one manifold as rendered, and only
+                  the fix_nonmanifold edge split broke it; load_parts now keeps the render when the split
+                  is not manifold. `--stage wires` loads all eleven parts (pod 17.74 in3 (290,643 mm3)).
+                  Pre-existing note: the cff9fb4 pod failed the same way (2026-12-14).
+            - [ ] **NAC-64-NAV-CROSS — the nav 3-core has no path across the tilt joint (found 2026-12-14).**
+                  **OWNER DECIDED 2026-12-19:** spar-bore cable twist with the 4 x 10 AWG (option A). DRAWN 2026-12-19: `tools/nacelle64_nav_route.py`, `nav_wire_route_64mm.scad`, `--stage wires` NAV OK.
+                  Lead in the dorsal wall lune (the touching 2 x 2 feeds trap a centre-void lead: hit ESC A - 0.085 in), bend 0.289 in vs 0.283 in, slack 0.086 in at 141 deg; crosses the ESC A logic bay (ASSUMED lay, owner review).
+                  CHANNEL CUT + PODS RE-BAKED 2026-12-19 (owner): `nav_lead_channel()` 0.094 in bore, 0 mm3 pod on the route, pod +1.0 g; BOM WIRE-28AWG-NAC max OD 0.087 in (2.2 mm).
+                  Open: measure the lead OD; fuselage run filed as fuselage-mid NAV-LEAD-FUSE (Theme H, S9).
             - [x] **NAC-64-TILT-STOPS — mechanical tilt hard stops.** DONE 2026-12-14 (owner: shaft-slot
                   ends). The wing-fixed 4 mm drive shaft is the stop pin; the trunnion flange's shaft slot
                   ends (`nacelle_trunnion_64mm.scad` SLOT_A0/A1) stop a loose brass sleeve
@@ -273,18 +264,20 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   hull carry only the 4.4 mm running bore; the tip-pad boss (r 5 mm) cannot hold an 8 mm
                   flanged bushing with a 2.0 mm wall.
             - [ ] **NAC-64-ESC-RETAIN — how each OSESC-NAC hinged board pair is held in its bay.** Bays and
-                  covers exist; board retention is not specified.
+                  covers exist; board retention is not specified.  2026-12-19 finding: the boards have no fastener hole (Open-Secure-ESC #23); they are CAPTIVE, not held: free play 0.6 mm (0.024 in) per side (ESC_FIT), radial up to the 1.0 mm (0.039 in) cooling lane + 0.3 mm mount gap. Nothing clamps them against vibration. OWNER DECISION: RTV dots in the mount gap (recommended; keeps the lane open), edge pads under the cover, or board holes (Open-Secure-ESC change).
             - [ ] **NAC-64-SPAR-LEN — overall spar cut length.** Stub protrusion is set (20.5 mm,
-                  `SPAR_TIP_PROTRUSION_64N`); the overall length after the OD-17 joint shift is not stated.
-            - [ ] **NAC-64-TRUN-C0 — re-run the trunnion bearing load for the 6804ZZ stack.**
+                  `SPAR_TIP_PROTRUSION_64N`); the overall length after the OD-17 joint shift is not stated.  2026-12-19 (baked parts, hull frame): spar tip X -195.05 mm, wall skin -81.33, socket 18.5 mm inboard -> 132.2 mm (5.20 in) per side. The BOM's ~173 mm run and the wing SCAD's 'bay at X -100' note disagree with this; confirm the socket datum with the fuselage owner (Theme H) before the cut.
+            - [x] **NAC-64-TRUN-C0 — re-run the trunnion bearing load for the 6804ZZ stack.**
+                  **CLOSED 2026-12-19 (Theme N triage):** `nacelle_tilt_dynamics.py` re-run on a fresh pod render: 2 x 6804-ZZ,
+                  P0 718 N vs C0r 2,450 N [REF-BRG-002], fs 3.41 (target 2.0), PASS; rotor data ASSUMED (FIT-02). Verification doc 5b updated.
                   `docs/NACELLE_64MM_VERIFICATION.md` §5b still carries the retired 6704ZZ pair (653 N per
                   bearing, 89 % of C0).
-            - [ ] **NAC-64-SAE-PINS — SAE substitution review for the remaining metric pins and screws:**
-                  PIN-3X18, PIN-2X4, the bellcrank and brake dowels, HALL-SCR-M2-BRASS and the pinion's
-                  ISO 8752 spring pin (AGENTS.md section 5; only the QF2822 M3 and gearmotor M2.5 screws are
-                  named exceptions).
-            - [ ] **Stale servo item:** confirm the 2026-11-29 "AFT CM07 lug hole lands in the bellcrank
-                  sweep" item (NAC-64-SERVO-F1B) is closed by Brief L option 1 (#1-72 nut plate, 2026-12-06).
+            - [x] **NAC-64-SAE-PINS — SAE substitution review for the remaining metric pins and screws:**
+                  DONE 2026-12-19 (PR 339, BOM ids kept): hinge 1/8 in, follower 3/32 in, bellcrank 1/16 in dowels
+                  (ASME B18.8.2); pinion 1/16 in spring pin; Hall screws #2-56 brass (ENC-NACELLE-1 holes 0.089 in, DRC
+                  0 errors). Parts re-rendered/baked, clash + drive checks pass. Brake PIN-2X22 moved to Theme C (cargo bay).
+            - [x] **Stale servo item:** confirm the 2026-11-29 "AFT CM07 lug hole lands in the bellcrank sweep" item (NAC-64-SERVO-F1B).
+                **CLOSED 2026-12-19 (Theme N triage):** NAC-64-SERVO-F1B is closed (2026-12-14) and the owner chose Brief L option 1, the rectangular nut (`docs/THEME_N_DECISION_BRIEFS.md` Brief L, 2026-12-06).
         - [ ] **NAC-64-NOZ-FATIGUE — CF-PA12 flexural fatigue coupons (ASTM D7774-22, flap depth, built flat)
             commissioned 2026-12-13** (`docs/coupon-requests/` section 3a). Closes the "no CF-PA12 S-N data" gap.
         - [x] **NAC-64-NOZ-BALANCE — REJECTED 2026-11-21 (owner): "keep the nozzle hinges aligned to the
@@ -549,7 +542,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   0.115 in, printed flat, NAC-64-NOZ-FLAP-T);
                   bellcrank bosses and the CM07 pocket-to-liner wall are joint/boss walls (the
                   study excludes them: insert wall >= 2.0 mm rule).
-        - [ ] **NAC-64-NOZ-ROOT-ESC — F1 x A1: the 70 A ESC does not fit the OD-3 bays under F1
+        - [x] **NAC-64-NOZ-ROOT-ESC — F1 x A1: the 70 A ESC does not fit the OD-3 bays under F1
+            **CLOSED 2026-12-19 (Theme N triage):** G1 was decided 2026-11-22 and built; the two open sub-items below are closed, and Open-Secure-ESC #23 closed 2026-12-13 with the final bay specs.
             (2026-11-22; owner decision: shorter 70 A board; space requirements in
             Stab-Rabbit-coding/Open-Secure-ESC issue #23).**
             `tools/esc80_cooptimize.py tools/esc70_design_f1.json` (bays end by Z 158.25, servo
@@ -566,7 +560,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             flight gear.  **Owner decision 2026-11-22: G1** (brief G,
             docs/THEME_N_DECISION_BRIEFS.md): bays forward to the Z 47.9 web, pivot to
             Z 109.73.  Issue #23 updated to the G1 per-bay envelope (2026-11-22).
-            - [ ] Lead slot re-sited to the ESC-B bay azimuth, ending at the F1 pocket face
+            - [x] Lead slot re-sited to the ESC-B bay azimuth, ending at the F1 pocket face
+                **CLOSED 2026-12-19 (Theme N triage):** superseded by the G1 lead re-clock (NAC-64-ESC-BAYS: motor 1 to ESC B power via the stage-1 conduit, motor 2 to ESC A power via the stage-2 slot, `lead_az` 78 / 210). Print and fit gates stay with NAC-64-ESC-BAYS.
                   (Z 160.25); B80 re-checked.
             - [x] PIVOT_Z_64 -> 109.73 via PIVOT-RC; hull re-bake; tilt-sweep (-5..+135 deg),
                 **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded: the pivot was re-converged on the built F1 design (PIVOT_Z_64_F1 107.25 mm, 2026-12-13; residual +0.03 mm), with tilt sweep and ledger.
@@ -602,7 +597,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   - Gravity moment on the tilt drive is at most 0.077 lbf.in (0.0086 N.m).
                   - ESTIMATE: ESC, cover and drive rows are placed at their azimuths; harness rows
                     are left out.
-            - [ ] Await the shorter-board layout from Open-Secure-ESC issue #23.
+            - [x] Await the shorter-board layout from Open-Secure-ESC issue #23.
+                **CLOSED 2026-12-19 (Theme N triage):** Open-Secure-ESC #23 closed 2026-12-13 after the 2026-12-07 envelope update and the 2026-12-13 final bay specs; the 70 A boards were placed and routed on the full rectangles (Open-Secure-ESC PR #35, merged 2026-12-07).
         - [ ] **NAC-64-ESC-BAYS — G1 four-bay layout built into the pod SCAD (S4.1/S4.2, 2026-11-22).**
             - [x] Power-bay part height 0.079 -> 0.104 in (2.0 -> 2.64 mm), owner 2026-12-06: "The ESC
                   needs 0.104 in of height for its isolators in bay B"; ESC A follows (one board
@@ -687,7 +683,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   sits in the 0.3 mm mount gap and the 1.1 mm bottom-side parts zone, not the PCB
                   (r 38.6).  Requirement on the board, not the airframe: **no bottom-side parts
                   7.3-11.3 mm from the hinge** on that panel (rib + 0.5 mm each side).
-        - [ ] **NAC-64-ESC-OUTLINE — the ESC board outline the G1 bays actually hold (S4.4,
+        - [x] **NAC-64-ESC-OUTLINE — the ESC board outline the G1 bays actually hold (S4.4,
+            **CLOSED 2026-12-19 (Theme N triage):** the outline was measured, `ring_width_fit` was fixed (2026-12-14), the envelope was re-issued to Open-Secure-ESC #23 (2026-12-06 and 2026-12-07 comments), and the H1 housings (ESC A and ESC B) now give full panel rectangles.
             2026-11-23).**  `tools/nacelle64_esc_outline.py` (+ tests) measures each bay against
             the printed covers: rigid panels at nominal tilt, rays along the panel normal, allowed
             stack = distance to the cover's inner face - 0.4 mm clearance, usable width = the run
@@ -705,7 +702,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             - [x] Fix `ring_width_fit` to the rigid-panel model (or retire it for this tool's
                 **CLOSED 2026-12-14 (Theme N sweep, group A):** `ring_width_fit` now keeps the nominal tilt and cuts back the far edge (hinge corner fixed); test replaced with a rigid-panel case. Re-run on `esc70_design_f1.json`: "no usable bay span" before and after (the ESC-SKIN-RAY result stands); the as-built per-face outlines stay those of `nacelle64_esc_outline.py`, which already used the rigid model.
                   outline) and re-run the margins.
-            - [ ] Re-issue Open-Secure-ESC issue #23's envelope: ESC A outline (this table), ESC B
+            - [x] Re-issue Open-Secure-ESC issue #23's envelope: ESC A outline (this table), ESC B
+                **CLOSED 2026-12-19 (Theme N triage):** re-issued on Open-Secure-ESC #23: comment 7461210877 (2026-12-06) and comment 7470357602 (2026-12-07, which governs). Both ESC A bays are full rectangles under the H1 housings. The key-rib rule is recorded under NAC-64-ESC-BAYS (no bottom-side parts 7.3-11.3 mm from the hinge on ESC B logic).
                   full rectangles under the H1 housings, the key-rib keep-out, and the shortfall.
             - [x] H1 housings as ESC B's covers (2026-11-22, `nacelle_esc_cover_64mm.scad`
                   RENDER_BAY 2 / 3): the generator's housing solid
@@ -725,9 +723,11 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   B logic).  ESC A covers' only interference is the board corners (below).
                   The Rev-T cover pair was replaced by four per side (A/B power and logic) on
                   2026-12-01; cover fit and print-orientation gates remain open (S4.5).
-            - [ ] Cavity slivers + trunnion collar wall (NAC-64-HOLLOW-SKIN-2, S4.3); re-bake and
+            - [x] Cavity slivers + trunnion collar wall (NAC-64-HOLLOW-SKIN-2, S4.3); re-bake and
+                **CLOSED 2026-12-19 (Theme N triage):** the cavity gate passed (0 open, 0 thin cells made by the cavity), the trunnion collar lip was built (1.99 mm), and every 64 mm part was re-baked 2026-12-13. The thin walls made by other cuts stay under NAC-64-HOLLOW-SKIN-2.
                   gates (S4.5).
-        - [ ] **NAC-64-ESC-KEEPOUT-FRAME — inboard / nav keep-outs were mirrored; G1's ESC A power
+        - [x] **NAC-64-ESC-KEEPOUT-FRAME — inboard / nav keep-outs were mirrored; G1's ESC A power
+            **CLOSED 2026-12-19 (Theme N triage):** keep-outs fixed 2026-11-22, brief A superseded 2026-12-14, and the ESC A shortfall carried into #23 is gone: both ESC A bays are full rectangles under the H1 housings (Open-Secure-ESC #23, 2026-12-07).
             bay sat in the trunnion gear cavity (found 2026-11-22, S4.1).**  The bay optimiser
             (`tools/esc80_cooptimize.py`) works on the LEFT shell in the pod's render frame, where
             the inboard face (trunnion, disconnect bay; PYLON_SIDE +1) is az 0 and the nav light
@@ -746,13 +746,15 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   Inside the canonical skin the ventral sector (az 60-160) holds no bay at all,
                   so ESC B stays H1-housed.  `nacelle64_esc_housing.G1_BAYS` and
                   `esc_f1_pivot_iter.G1_ESC_Z` updated.
-            - [ ] ESC A's logic shortfall grows from 0.94 to 1.78 mm: carry into the issue #23
+            - [x] ESC A's logic shortfall grows from 0.94 to 1.78 mm: carry into the issue #23
+                **CLOSED 2026-12-19 (Theme N triage):** the H1 housings on ESC A (owner 2026-12-06) removed the trims; the 2026-12-07 envelope on #23 carries the full rectangle, 1,292 mm2 per face for ESC A logic.
                   envelope re-issue (S4).
             - [x] `tools/esc70_design.json` (OD-3, brief A) carries the same mirrored keep-outs;
                 **CLOSED 2026-12-14 (Theme N sweep, group B):** superseded for bay positions by G1, as the item says; brief A is not re-cited.
                   brief A's bay figures were computed with them.  Superseded for bay positions by
                   G1; re-run brief A only if OD-3 numbers are cited again.
-        - [ ] **NAC-64-ESC-SKIN-RAY — BLOCKER (found 2026-11-22): the ESC bay tools read the
+        - [x] **NAC-64-ESC-SKIN-RAY — BLOCKER (found 2026-11-22): the ESC bay tools read the
+            **CLOSED 2026-12-19 (Theme N triage):** the ray fix is in, the owner chose H1 (2026-11-22), and the blister item below is closed.
             skin on the wrong side of the pod.**  `esc80_cooptimize.skin64()` and
             `nacelle_esc_bay_fit.skin_grid()` cast each ray from r 250 inward, through the axis,
             and kept the LARGEST hit radius, so skin(az) = max(skin(az), skin(az + 180)): the
@@ -771,7 +773,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   blister 2.6-6.2 mm, recommended; H2 shrink; H3 bigger nacelle; H4 off-pod).
                   **Owner decision 2026-11-22: H1**, blister styled canonical from REF-CAD-003 /
                   REF-CAD-002.
-            - [ ] NAC-64-ESC-BLISTER: canonical-styled ventral blisters over ESC B's G1 bays;
+            - [x] NAC-64-ESC-BLISTER: canonical-styled ventral blisters over ESC B's G1 bays;
+                **CLOSED 2026-12-19 (Theme N triage):** the ventral blisters are the H1 housings, built as the ESC B covers (2026-11-22) and as the ESC A covers (owner 2026-12-06). ESC A corners are inside the housing rectangle. The ESC B logic x stage-2 cartridge clash was closed as a board rule (no bottom-side parts 7.3-11.3 mm from the hinge), recorded under NAC-64-ESC-BAYS.
                   ESC A panel corners trimmed; ESC B logic x stage-2 cartridge clash (19.1 mm3)
                   re-sited.
                   Generator 2026-11-22: `tools/nacelle64_esc_housing.py` (+ tests) -- plate
@@ -889,7 +892,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                 breach, Brief I); ESC B power edge 0.40-0.60 mm at Z 90-101. Clusters on the crop azimuths and
                 small rim clusters can be artifacts (see the tool's LIMITS). Still open: fix with the pod owner,
                 then the service bureau's DFM as the release check.
-        - [ ] **NAC-64-OD17-BREACH — the OD-17 wire channels break through the inboard skin
+        - [x] **NAC-64-OD17-BREACH — the OD-17 wire channels break through the inboard skin
             (found 2026-11-22, S4.3; pre-existing since the 2026-11-11 channels).**  At Z 3.11-
             3.39 in (79-86 mm), az ~345 and ~7.5 deg, the four 10 AWG channels (Ø6.5 mm,
             `od17_wire_channels()`) run at r 40-43 mm where the canonical skin is ~43 mm: the
@@ -906,13 +909,13 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             two review cycles).  OWNER DECIDED
             2026-11-28: X3, an OD-17 amendment; skin non-load-bearing (1.5 mm floor); built at S4.5.
             - [x] X3 socket fill + ESC B - pad in the pod SCAD (eefc73a, 2026-11-28); radial skin
-                  >= 1.56 mm, no open length. Parent stays open for the both-sides re-measure at the
-                  re-bake after S5; the CAUTION applies to the published pods until then.
-            CAUTION: as published, the inboard skin is open over the 10 AWG power feed.  Airflow
-            into the open channel and chafe on its edges can damage the insulation; a short on the
-            feed loses a fan (aircraft loss; per AGENTS.md sec. 6 a WARNING only if people are
-            under the hover, as NAC-64-FUSE-COORD).  Do not fly until closed.  (Issued as a WARNING
-            2026-11-22; re-graded the same day.)
+                  >= 1.56 mm, no open length. CLOSED 2026-12-19 (PR 339): both-sides re-measure on
+                  the re-baked FDM pods (tools/nacelle64_od17_skin_check.py, across-channel, not radial).
+            Re-measure: no opening; ESC B + skin was 0.040 in (1.01 mm) at Z 3.11 in, so the X3 pad
+            now covers all four feeds to Z 92 (0.014 in proud max).  Min skin now 0.063 in (1.60 mm)
+            ESC B +, 0.064-0.068 in the others, all >= the 0.060 in floor; port = exact mirror.
+            CAUTION withdrawn: skin closed over the 10 AWG feeds. Owner 2026-12-20: keep non-load-bearing, 0.060 in floor.
+            (Issued as a WARNING 2026-11-22; re-graded the same day; withdrawn 2026-12-19.)
             - [x] FRAME fix 2026-11-22: the check read the STBD cavity grid against the SCAD's
                   default render, which imports the LEFT shell and cuts HOLLOW_*_PORT (the two
                   grids differ by up to 12.7 mm unmirrored).  `--side` added (default PORT);
@@ -1223,7 +1226,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         - [x] Gates re-run on the converted parts: drive tool, ESC webs both sides, housings A and
               B; the pods, trunnions, pinions and covers were re-baked.
         - [x] NAMED EXCEPTION: the QF2822 motor's own M3 mount threads.
-        - [ ] **Owner decision (HELD at M3):**
+        - [x] **Owner decision (HELD at M3):** CLOSED 2026-12-19 (triage): decided 2026-12-12 by the fit choices below.
               - ESC bay cover screws, inserts and disconnect studs. A #4-40 insert grows the boss to
                 7.54 mm and drops the servo-pocket ESC web to 2.55 mm, below 2.6 mm.
               - Stage-2 motor-mount retention inserts. 0.88 mm would remain to the bore, below the
@@ -1281,7 +1284,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         HET-matched rotor: no thrust gain over the QX QF2822 on 6S at equal current margin;
         Ø4 shafts vs the QX 3 mm hub; no published bolt pattern [REF-EDF-004]. Stages stay
         CO-ROTATING within each nacelle (port/stbd mirrored). Revisit only with 8S.
-    - [ ] **OD-3 DECIDED 2026-11-12 (owner): the 70 A Open-Secure-ESC (`tools/esc70_design.json`) is
+    - [x] **OD-3 DECIDED 2026-11-12 (owner): the 70 A Open-Secure-ESC (`tools/esc70_design.json`) is
+        **CLOSED 2026-12-19 (Theme N triage):** a decision record. The 70 A Open-Secure-ESC was accepted 2026-11-12; its conditions are tracked under NAC-64-ESC70-QUAL and NAC-64-FUSE-COORD.
         accepted for the QF2822-2300KV; the 80 A builds below are not pursued.** Basis: independent
         assessment 2026-11-12 (electrical-engineering skill; Owner Decision Brief with the six checks
         and figures: `docs/ESC_RATING_OD3_BRIEF.md`, figures by `tools/od3_esc_figures.py`): demand is 44 A sustained (worst-loaded fan),
@@ -1509,16 +1513,13 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             (2.1 % vs 4.2 %) — traded for canon. Pod shell mass -0.7 g
             (389.4 -> 388.7 g, PA CF), CG +0.09 mm.
         - [x] **NAC-64-CANON-01.b — re-bake the published pod STLs — DONE 2026-11-22** with the
-            NAC-64-HOLLOW-SKIN re-bake (pivot 118.2 converged).  Original item:
-            (`nacelle_{stbd,port}_64mm.stl`, `tools/prep_nacelle_64_bake.py` ->
-            `tools/bake_hull_frame.py`) from the new source. Held with
-            NAC-64-PIVOT-RC: the mass tool reports PIVOT_Z residual +9.1 mm at
-            HEAD as well (pre-existing), so bake once after the pivot converges.
+            NAC-64-HOLLOW-SKIN re-bake (pivot 118.2 converged). Tools: `tools/prep_nacelle_64_bake.py`
+            -> `tools/bake_hull_frame.py` (`nacelle_{stbd,port}_64mm.stl`).
         - [ ] **NAC-64-CANON-01.c — nozzle canon check.** The 64 mm iris (8
             shingled flaps in a housing ring) matches the canonical shingled
             exhaust can [REF-CAD-002 final-backside]; the canon notched petal
             trailing edge is NOT modelled — evaluate only with the 75-105 %
-            area schedule held (`airframe/AGENTS.md` "Nacelle Nozzle Drive").
+            area schedule held (`airframe/AGENTS.md` "Nacelle Nozzle Drive"). 2026-12-19: OWNER DECISION: model the canon notches (area schedule held) or keep the plain edge.
         - [ ] **NAC-64-CANON-01.d — SLS powder escape for the lip-ring cavity**
             (4 x 0.12 in (3 mm) vents, ~0.6 in (15 mm) long): meets the >0.08 in
             (2 mm) hole rule of the 3D Systems SLS Design Guide (June 2019,
@@ -1540,8 +1541,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         N.m.s) across the 4.0 mm 6704ZZ span = **653 N (147 lbf) per bearing = 89 % of
         C0 730 N (JTEKT 6704-ZZ, REF-BRG-001), static safety factor 1.12** at
         ultimate (50 mm pod: 42 %, s0 2.40). The ~907 N "static rating" implied by
-        WING_ATTACH §4.3a is a DYNAMIC rating — corrected there. Actions:
-        Actions, worked 2026-10-03 (owner: "build in the properly sized bearings and
+        WING_ATTACH §4.3a is a DYNAMIC rating — corrected there. Actions, worked 2026-10-03 (owner: "build in the properly sized bearings and
         implement all four items"):
         (a) DONE — C0 0.730 kN confirmed on JTEKT's own 6704 ZZ page (REF-BRG-001);
             minimum fs 1.0 for an oscillating bearing with impact, from JTEKT CAT.

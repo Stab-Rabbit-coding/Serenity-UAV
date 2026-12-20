@@ -135,29 +135,29 @@
     },
     {
       "Ref": "PIN-3X18",
-      "Description": "3mm OD × 18mm stainless dowel pin — nacelle nozzle flap tangential hinge (Rev S)",
+      "Description": "1/8 in OD x 5/8 in stainless dowel pin (ASME B18.8.2) — nozzle flap tangential hinge; id kept from the 3 x 18 mm pin",
       "Category": "Hardware",
       "Qty": "16",
-      "Unit_Mass_g": "0.9",
-      "Total_Mass_g": "14.4",
-      "Supplier": "McMaster-Carr / Amazon",
-      "Supplier_PN_or_Search": "Stainless dowel pin 3mm x 18mm, McMaster 91585A476 or equiv",
+      "Unit_Mass_g": "1.0",
+      "Total_Mass_g": "16",
+      "Supplier": "McMaster-Carr / any ASME B18.8.2 source",
+      "Supplier_PN_or_Search": "1/8 in x 5/8 in 18-8 or 316 stainless dowel pin (part number UNVERIFIED; supplier site not reachable from the build container)",
       "Est_Unit_Price_USD": "0.60",
       "Est_Total_Price_USD": "9.60",
-      "Notes": "8 per nacelle × 2; tangential hinge for the Rev R2/S overlapping conical flaps (nacelle_nozzle_iris.scad). Rear nozzle is the fixed canonical elliptical exit (no petals) so it needs no hinge pins."
+      "Notes": "SAE 2026-12-19 (NAC-64-SAE-PINS; was 3 x 18 mm). Bore HINGE_BORE_D = pin + 0.2 mm. Clevis span 0.49 in so 5/8 in is the shortest length that spans it. Mass = pi/4 x 3.175^2 x 15.875 mm3 x 7.9 g/cm3 (ESTIMATE). 8 per nacelle × 2; tangential hinge for the Rev R2/S overlapping conical flaps (nacelle_nozzle_iris.scad). Rear nozzle is the fixed canonical elliptical exit (no petals) so it needs no hinge pins."
     },
     {
       "Ref": "PIN-2X4",
-      "Description": "2mm OD × 4mm stainless dowel pin — nacelle nozzle flap cam follower (Rev S)",
+      "Description": "3/32 in OD x 3/16 in stainless dowel pin (ASME B18.8.2) — nozzle flap cam follower; id kept from the 2 x 4 mm pin",
       "Category": "Hardware",
       "Qty": "16",
-      "Unit_Mass_g": "0.1",
-      "Total_Mass_g": "1.6",
-      "Supplier": "McMaster-Carr / Amazon",
-      "Supplier_PN_or_Search": "Stainless dowel pin 2mm x 4mm, McMaster 91585A302 or equiv",
+      "Unit_Mass_g": "0.2",
+      "Total_Mass_g": "3.2",
+      "Supplier": "McMaster-Carr / any ASME B18.8.2 source",
+      "Supplier_PN_or_Search": "3/32 in x 3/16 in stainless dowel pin (part number UNVERIFIED)",
       "Est_Unit_Price_USD": "0.40",
       "Est_Total_Price_USD": "6.40",
-      "Notes": "8 per nacelle × 2; follower pin rides the unison-ring spiral face-cam slot that drives each flap — REPLACES the retired Rev R1 0.8mm piano-wire iris link ring (the Rev R2/S drive is a rotating spiral cam, no bent wire)."
+      "Notes": "SAE 2026-12-19 (NAC-64-SAE-PINS; was 2 x 4 mm). Spiral slot = pin + 0.4 mm; iris clash check unchanged (nozzle64_iris_clash.py F1). The extra 0.03 in of length presses deeper into the flap tab (fit UNVERIFIED). 8 per nacelle × 2; follower pin rides the unison-ring spiral face-cam slot that drives each flap — REPLACES the retired Rev R1 0.8mm piano-wire iris link ring (the Rev R2/S drive is a rotating spiral cam, no bent wire)."
     },
     {
       "Ref": "SECTOR-GEAR-M05",
@@ -1116,10 +1116,10 @@
       "Unit_Mass_g": "8",
       "Total_Mass_g": "8",
       "Supplier": "Amazon / AliExpress",
-      "Supplier_PN_or_Search": "28AWG 3-core silicone wire 1m",
+      "Supplier_PN_or_Search": "28AWG 3-core silicone wire OD 2.2 mm max 1m",
       "Est_Unit_Price_USD": "2.50",
       "Est_Total_Price_USD": "2.50",
-      "Notes": "VCC / GND / DATA; routed through nacelle D-conduit and pylon hollow body; ~500mm per nacelle run"
+      "Notes": "VCC / GND / DATA; MAX OD 0.087 in (2.2 mm) per NAC-64-NAV-CROSS (fits the 0.094 in (2.4 mm) pod nav channel and the spar-bore lune beside the 4 x 10 AWG feeds); marketplace part with no maker OD (UNVERIFIED): measure before purchase; route fuselage -> spar-bore cable twist -> pod nav channel -> ESC A logic bay -> nav groove (nav_wire_route_64mm.scad); ~500mm per nacelle run"
     },
     {
       "Ref": "INSERT-M25-BRASS",
@@ -2254,16 +2254,16 @@
     },
     {
       "Ref": "HALL-SCR-M2-BRASS",
-      "Description": "M2 x 6mm brass pan-head screw — NON-FERROUS Hall-sensor PCB + hub fasteners",
+      "Description": "#2-56 x 1/4 in brass pan-head screw — NON-FERROUS Hall-sensor PCB + hub fasteners; id kept from the M2 screw",
       "Category": "Hardware",
       "Qty": "8",
       "Unit_Mass_g": "0.3",
       "Total_Mass_g": "2.4",
-      "Supplier": "Amazon / McMaster-Carr",
-      "Supplier_PN_or_Search": "M2 6mm brass machine screw",
+      "Supplier": "McMaster-Carr / Amazon",
+      "Supplier_PN_or_Search": "#2-56 x 1/4 in brass pan head machine screw (part number UNVERIFIED)",
       "Est_Unit_Price_USD": "0.15",
       "Est_Total_Price_USD": "1.20",
-      "Notes": "Rev R2c: 2 per sensor PCB + 2 spare per side; MUST be brass/316/nylon (NOT steel) within the ~10mm keep-out of the encoder IC — ferrous fasteners corrupt the angle read (docs §3.5 / EMI WBS §1.4.6)."
+      "Notes": "SAE 2026-12-19 (NAC-64-SAE-PINS; was M2 x 6 mm): board holes 0.089 in (2.26 mm) close fit (ENC-NACELLE-1; DRC 0 errors) and wing-pad pilots 0.070 in. Rev R2c: 2 per sensor PCB + 2 spare per side; MUST be brass/316/nylon (NOT steel) within the ~10mm keep-out of the encoder IC — ferrous fasteners corrupt the angle read (docs §3.5 / EMI WBS §1.4.6)."
     },
     {
       "Ref": "GM-TILT-25D",
@@ -2621,13 +2621,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "322.7",
-      "Total_Mass_g": "645.4",
+      "Unit_Mass_g": "323.7",
+      "Total_Mass_g": "647.4",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 331 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 322.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",
@@ -2699,13 +2699,13 @@
       "Description": "nacelle_nozzle_ring_64mm_{port,stbd}.stl — unison ring with spiral cams (handed)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "6.7",
-      "Total_Mass_g": "13.4",
+      "Unit_Mass_g": "6.6",
+      "Total_Mass_g": "13.2",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW. Export: NZ_PART=ring. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 8.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW. Export: NZ_PART=ring. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 6.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NOZ64-FLAP",
@@ -3216,16 +3216,16 @@
     },
     {
       "Ref": "PIN-2X12-BELLCRANK",
-      "Description": "Ø2 x 12 mm steel dowel — F1-B bellcrank pivot, pressed into the pocket floor boss",
+      "Description": "1/16 in OD x 1/2 in steel dowel (ASME B18.8.2) — F1-B bellcrank pivot; pressed into the pocket floor boss; id kept from the 2 x 12 mm pin",
       "Category": "Hardware",
       "Qty": "2",
-      "Unit_Mass_g": "0.3",
-      "Total_Mass_g": "0.6",
-      "Supplier": "McMaster-Carr / Misumi",
-      "Supplier_PN_or_Search": "2 x 12 mm dowel pin",
+      "Unit_Mass_g": "0.2",
+      "Total_Mass_g": "0.4",
+      "Supplier": "McMaster-Carr / any ASME B18.8.2 source",
+      "Supplier_PN_or_Search": "1/16 in x 1/2 in hardened steel dowel pin (part number UNVERIFIED)",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "2026-12-14 Theme N build-guide review (owner walk-through): Metric (SAE review NAC-64-SAE-PINS). Mass = Ø2 x 12 mm x 7.85 g/cm3. In the nacelle roll-up lump (pins)."
+      "Notes": "SAE 2026-12-19 (NAC-64-SAE-PINS; was 2 x 12 mm). Hub unchanged at 0.240 in (6.1 mm) with a 2.2 mm wall; nozzle64_f1_drive.py PASS. Bearing on the 3.0 mm plate about 700 psi (4.8 MPa) at the 23 N peak (ESTIMATE). Mass = pi/4 x 1.588^2 x 12.7 mm3 x 7.85 g/cm3. 2026-12-14 Theme N build-guide review (owner walk-through): Metric (SAE review NAC-64-SAE-PINS). Mass = Ø2 x 12 mm x 7.85 g/cm3. In the nacelle roll-up lump (pins)."
     },
     {
       "Ref": "PINION-TILT-14T",
@@ -3242,16 +3242,16 @@
     },
     {
       "Ref": "PIN-SPRING-15X8",
-      "Description": "ISO 8752 Ø1.5 x 8 mm slotted spring pin — pinion to tilt shaft, cross-drilled",
+      "Description": "1/16 in x 5/16 in slotted spring pin (ASME B18.8.2) — pinion to tilt shaft; cross-drilled; id kept from the ISO 8752 1.5 x 8 mm pin",
       "Category": "Hardware",
       "Qty": "2",
       "Unit_Mass_g": "0.1",
       "Total_Mass_g": "0.2",
-      "Supplier": "McMaster-Carr",
-      "Supplier_PN_or_Search": "1.5 x 8 mm slotted spring pin",
+      "Supplier": "McMaster-Carr / any ASME B18.8.2 source",
+      "Supplier_PN_or_Search": "1/16 in x 5/16 in slotted spring pin (part number UNVERIFIED)",
       "Est_Unit_Price_USD": "",
       "Est_Total_Price_USD": "",
-      "Notes": "2026-12-14 Theme N build-guide review (owner walk-through): wing_tilt_pinion.scad RETENTION. Metric (SAE review NAC-64-SAE-PINS). Mass ESTIMATE. Counted at the pivot."
+      "Notes": "SAE 2026-12-19 (NAC-64-SAE-PINS; was ISO 8752 1.5 x 8 mm). 2026-12-14 Theme N build-guide review (owner walk-through): wing_tilt_pinion.scad RETENTION. Metric (SAE review NAC-64-SAE-PINS). Mass ESTIMATE. Counted at the pivot."
     },
     {
       "Ref": "SCREW-M25-GM-TILT",

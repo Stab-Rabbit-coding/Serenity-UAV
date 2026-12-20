@@ -214,6 +214,14 @@ def check_drc(pcb_path, verbose=False):
                 hard += 1
                 if verbose:
                     print(f"    HARD ({vtype or sev}): {v.get('description', v)}")
+                    # Name each item and where it sits, so a CI-only finding
+                    # (runner kicad-cli newer than the local one) can be found.
+                    for item in v.get("items", []):
+                        pos = item.get("pos", {})
+                        print(
+                            f"      @ ({pos.get('x', '?')}, {pos.get('y', '?')}) mm: "
+                            f"{item.get('description', '')}"
+                        )
             else:
                 soft += 1
     return hard, soft

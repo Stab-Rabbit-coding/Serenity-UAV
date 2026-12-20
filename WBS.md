@@ -123,6 +123,7 @@
 - [ ] ★ BRK-4 — brake solenoid part selection (Ø12×24 pull, 3 N, 6 V) — SOL-TILT-BRAKE
 - [ ] BRK-4a — record the solenoid hold-in / dropout voltage (controller rail-droop threshold)
 - [ ] BRK-5 — bench: pin-engaged hold, release under load, drift ≤ 0.63° (spec §7.3; 23.8:1 train)
+- [ ] BRK-7 — SAE pin: convert PIN-2X22 (Ø2 x 22 mm brake pin; `tilt_brake.scad` PIN_D, guide bore and collar slots) to a 3/32 in dowel or name it an exception (moved from NAC-64-SAE-PINS 2026-12-19; Theme C, cargo bay)
 - [ ] BRK-6 — bench: engage into motion at max slew (MCU-reset case); pin and castellation survival
 - [ ] TILT-CTL-07 — owner to confirm the adopted rate ≥ 120 °/s, ≥ 4 Hz at ±5° (Rev T5e delivers 144 °/s no-load, 111 °/s at max efficiency)
 - [x] TILT-CTL-08 — CLOSED 2026-09-17: controller = Open-Secure-ESC build 6s/10A/BRUSHED_CAN_485_isolation (REF-ESC-001); LibreServo CR superseded

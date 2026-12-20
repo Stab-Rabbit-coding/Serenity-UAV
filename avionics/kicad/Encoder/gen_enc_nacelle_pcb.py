@@ -13,7 +13,8 @@ Board summary (all dimensions mm; KiCad canvas coordinates, Y grows downward):
     * U1 AK7455 QFN24 at (23.5, 27.9) rot 270 — SPI pins face the pigtail.
     * C1 100 nF 0402 beside VDD pin 11 (left edge); C2 1 uF 0402 right side.
     * P1 7x direct-solder wire lands at the top edge (Serenity-Custom lib).
-    * MH1/MH2 M2 self-tap clearance holes (2.2 NPTH, compact courtyard).
+    * MH1/MH2 #2-56 close-fit clearance holes (0.089 in / 2.26 NPTH, compact courtyard;
+      SAE 2026-12-19, was M2 2.2).
     * 2-layer, GND pour on BOTH layers; signals on F.Cu; +3V3 spine and the
       ERROR return run on B.Cu; 6 vias total (0.6/0.3).
 
@@ -75,13 +76,13 @@ PLACE = {
     ),
     "MH1": (
         str(HERE / "Serenity-Custom.pretty"),
-        "MountingHole_2.2mm_M2_SelfTap_Compact",
+        "MountingHole_2.26mm_2-56_Compact",
         (21.4, 32.2),
         0,
     ),
     "MH2": (
         str(HERE / "Serenity-Custom.pretty"),
-        "MountingHole_2.2mm_M2_SelfTap_Compact",
+        "MountingHole_2.26mm_2-56_Compact",
         (25.6, 32.2),
         0,
     ),
@@ -91,8 +92,8 @@ VALUES = {
     "C1": "100nF",
     "C2": "1uF",
     "P1": "PIGTAIL_7W",
-    "MH1": "M2_SELF_TAP",
-    "MH2": "M2_SELF_TAP",
+    "MH1": "2-56_CLEARANCE",
+    "MH2": "2-56_CLEARANCE",
 }
 
 # ---------------------------------------------------------------------------
@@ -149,8 +150,13 @@ VIAS = [
     ("GND", (23.5, 33.3)),       # bottom-centre pour stitch
 ]
 
-# Board outline: rounded rectangle X0..X1 / Y0..Y1, corner radius R.
+# Board outline: rounded rectangle X0..X1 / Y0..Y1, corner radius R at the
+# lower (hole-end) corners and RT at the upper (P1) corners.  RT 0.5 mm (Reep
+# 2026-12-19): with R 1.0 the P1 pad 1/7 outer corners sit 0.18 mm from the
+# corner arcs (KiCad 9.0.8 DRC), under the 0.3 mm copper-edge rule; at 0.5 mm
+# they clear by 0.35 mm.
 X0, Y0, X1, Y1, R = 20.0, 20.0, 27.0, 34.0, 1.0
+RT = 0.5
 
 
 def u():
@@ -167,17 +173,17 @@ def outline_records():
     """Rounded-rect Edge.Cuts: 4 straight edges + 4 quarter-arc corners."""
     k = 0.29289321881  # 1 - cos(45 deg): arc mid-point inset factor
     lines = [
-        ((X0 + R, Y0), (X1 - R, Y0)),
-        ((X1, Y0 + R), (X1, Y1 - R)),
+        ((X0 + RT, Y0), (X1 - RT, Y0)),
+        ((X1, Y0 + RT), (X1, Y1 - R)),
         ((X1 - R, Y1), (X0 + R, Y1)),
-        ((X0, Y1 - R), (X0, Y0 + R)),
+        ((X0, Y1 - R), (X0, Y0 + RT)),
     ]
     arcs = [
         # (start, mid, end) — counter-clockwise in canvas terms
-        ((X1 - R, Y0), (X1 - R * k, Y0 + R * k), (X1, Y0 + R)),
+        ((X1 - RT, Y0), (X1 - RT * k, Y0 + RT * k), (X1, Y0 + RT)),
         ((X1, Y1 - R), (X1 - R * k, Y1 - R * k), (X1 - R, Y1)),
         ((X0 + R, Y1), (X0 + R * k, Y1 - R * k), (X0, Y1 - R)),
-        ((X0, Y0 + R), (X0 + R * k, Y0 + R * k), (X0 + R, Y0)),
+        ((X0, Y0 + RT), (X0 + RT * k, Y0 + RT * k), (X0 + RT, Y0)),
     ]
     out = []
     for (sx, sy), (ex, ey) in lines:
@@ -352,8 +358,8 @@ def inject_pad_nets(padnet):
         "C1": "Capacitor_SMD:C_0402_1005Metric",
         "C2": "Capacitor_SMD:C_0402_1005Metric",
         "P1": "Serenity-Custom:Pigtail_7W_DirectSolder",
-        "MH1": "Serenity-Custom:MountingHole_2.2mm_M2_SelfTap_Compact",
-        "MH2": "Serenity-Custom:MountingHole_2.2mm_M2_SelfTap_Compact",
+        "MH1": "Serenity-Custom:MountingHole_2.26mm_2-56_Compact",
+        "MH2": "Serenity-Custom:MountingHole_2.26mm_2-56_Compact",
     }
     src = BOARD.read_text()
 

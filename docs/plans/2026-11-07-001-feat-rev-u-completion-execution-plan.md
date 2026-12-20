@@ -451,7 +451,7 @@ HULL-LEAK-04, PRINT-GW-DOOR-TRAY hardware.
 - Est. 1 / 1 / 2.
 
 **S9 — Bay A forward and cargo-bay furniture.** *Changed 2026-11-16 (Theme C): GPS-ANT placement is a G1 trade, the bow under the bridge window against its alternatives (S44, S46, S48); the cargo bay furniture follows the cargo duct layout of S44; the Bay A fan is not built.* BAYA-FWD-05..11, NODE-SADDLE, OBS-CARGO, HARN-CLIP/BHD,
-GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY.
+GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from the spar exit to its driver; added 2026-12-19, owner).
 - Exit: each part placed in the hull frame with 0 in³ (0 mm³) clash in `assembly_integrity_check.py`; BOM NOT
   COVERED −1 (node saddle). −12.
 - Est. 1 / 2 / 2.
