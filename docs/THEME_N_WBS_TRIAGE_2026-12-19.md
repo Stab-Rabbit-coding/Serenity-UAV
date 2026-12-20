@@ -151,7 +151,7 @@ FDM unit, or a repository.
 | 1452 | NAC-64-ESC-80A.h | Move | Open-Secure-ESC repository | MCU package and IRFB4110 sheet are board-repo items [OSE 49]; keep a pointer here. |
 | 1478 | NAC-64-LIP-02 | Carry | P3 (bench) | Static thrust and inlet taps; the cruise CFD case can run any time after FDM-U2. |
 | 1482 | NAC-64-CANON-01 (umbrella) | Umbrella | Theme N S5 follow-on | Two open sub-items. |
-| 1501 | NAC-64-CANON-01.c | Agent, open | Theme N S5 follow-on | Evaluate the notched petal trailing edge with the 75-105 % area schedule held. |
+| 1501 | NAC-64-CANON-01.c | Owner decision | Theme N S5 follow-on | Matching the canon's notched edge is the owner's call. If it is modelled, the 75-105 % area schedule must be held. |
 | 1506 | NAC-64-CANON-01.d | Re-scope | FDM-U7 (retire SLS) | Powder-escape vents are an SLS concern; OD-26 makes the flight build FDM. |
 | 1513 | NAC-64-TILT-01 | Carry | P2 (rotor data); bearing check done | Bearing row passes (TRUN-C0). Rotor spin data stay ASSUMED until a rotor is weighed. |
 
@@ -159,7 +159,7 @@ FDM unit, or a repository.
 
 | Line | Item | State | Destination | Why |
 | ---: | --- | --- | --- | --- |
-| 179 | NAC-MOULD-01 | Agent, open | Theme N S5 follow-on, after FDM-U2 | Only (b), the housing ovalising at the aft end, is left. |
+| 179 | NAC-MOULD-01 | Owner decision | Theme N S5 follow-on | Re-measured 2026-12-19: the housing is at most 0.096 in proud, and the ring bore stops the wall from following the mould line. The owner accepts the residual or re-sizes the ring. |
 | 232 | NAC-64-TANDEM-FACTOR | Carry | P3 (thrust stand) | Ledger uses the owner 0.9 until a stand test. |
 | 256 | SPAR-20-AERO | Owner closed | PR #338 | Owner sign-off 2026-12-19; PR #338 closes the box. |
 | 280 | SPAR-20-ALLOW | Blocker | Theme N S6 exit; P1 | Buy a tube whose maker publishes flexural data; ASTM D7264 coupon before flight. |

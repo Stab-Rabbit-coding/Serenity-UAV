@@ -12059,6 +12059,13 @@
       ],
       "archived": false
     },
+    "docs/figures/nozzle64_tabboss_section.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/od3_esc_current.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -19447,6 +19454,7 @@
       "docs/figures/nozzle64_flap_loads_f1.png",
       "docs/figures/nozzle64_flap_sizing_cfd.json",
       "docs/figures/nozzle64_linkage_ma.png",
+      "docs/figures/nozzle64_tabboss_section.png",
       "docs/figures/od3_esc_current.png",
       "docs/figures/od3_esc_fit_mass.png",
       "docs/figures/od3_esc_path.png",

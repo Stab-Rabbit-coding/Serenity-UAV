@@ -1519,7 +1519,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             shingled flaps in a housing ring) matches the canonical shingled
             exhaust can [REF-CAD-002 final-backside]; the canon notched petal
             trailing edge is NOT modelled — evaluate only with the 75-105 %
-            area schedule held (`airframe/AGENTS.md` "Nacelle Nozzle Drive").
+            area schedule held (`airframe/AGENTS.md` "Nacelle Nozzle Drive"). 2026-12-19: OWNER DECISION: model the canon notches (area schedule held) or keep the plain edge.
         - [ ] **NAC-64-CANON-01.d — SLS powder escape for the lip-ring cavity**
             (4 x 0.12 in (3 mm) vents, ~0.6 in (15 mm) long): meets the >0.08 in
             (2 mm) hole rule of the 3D Systems SLS Design Guide (June 2019,
