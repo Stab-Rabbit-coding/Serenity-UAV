@@ -7855,6 +7855,15 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md": {
+      "description": "Cargo Observer resize for the belly panel (OBS-CARGO-RESIZE, Theme A)",
+      "tags": [
+        "avionics-hardware",
+        "documentation",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md": {
       "description": "Observer \u2194 phyCORE-AM62A SoM \u2014 Pad-Level Net Map",
       "tags": [
@@ -8200,6 +8209,14 @@
     },
     "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py": {
       "description": "apply_nose_outline_r2.py -- reshape the Observer board outline and slot",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/area_budget.py": {
+      "description": "outline area (shoelace)",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -19267,6 +19284,7 @@
       "avionics/kicad/FlightEngineer/GENERATOR_DRIFT_ANALYSIS.md",
       "avionics/kicad/HI6138_FOOTPRINT_VERIFICATION.md",
       "avionics/kicad/NoNFO-Pilot-PB2/README.md",
+      "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md",
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/PCBNEW_SWIG_BUG.md",
@@ -22459,6 +22477,7 @@
       "avionics/kicad/HI6138_FOOTPRINT_VERIFICATION.md",
       "avionics/kicad/NoNFO-Pilot-PB2/README.md",
       "avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json",
+      "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md",
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/Observer.pretty/DS_Camera_9P.kicad_mod",
@@ -22500,6 +22519,7 @@
       "avionics/kicad/Observer/observer/WBS.md",
       "avionics/kicad/Observer/observer_nose_envelope.json",
       "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py",
+      "avionics/kicad/Observer/scripts/area_budget.py",
       "avionics/kicad/Observer/scripts/gen_observer.py",
       "avionics/kicad/Observer/scripts/gen_observer_bth060_footprint.py",
       "avionics/kicad/Observer/scripts/gen_observer_carrier_pcb.py",
@@ -22927,6 +22947,7 @@
       "avionics/kicad/HI6138_FOOTPRINT_VERIFICATION.md",
       "avionics/kicad/NoNFO-Pilot-PB2/README.md",
       "avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json",
+      "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md",
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/Observer.pretty/DS_Camera_9P.kicad_mod",
@@ -22968,6 +22989,7 @@
       "avionics/kicad/Observer/observer/WBS.md",
       "avionics/kicad/Observer/observer_nose_envelope.json",
       "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py",
+      "avionics/kicad/Observer/scripts/area_budget.py",
       "avionics/kicad/Observer/scripts/gen_observer.py",
       "avionics/kicad/Observer/scripts/gen_observer_bth060_footprint.py",
       "avionics/kicad/Observer/scripts/gen_observer_carrier_pcb.py",
