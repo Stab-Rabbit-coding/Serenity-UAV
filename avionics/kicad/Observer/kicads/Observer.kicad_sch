@@ -6047,7 +6047,7 @@
   (global_label "CANFD_L" (shape bidirectional) (at 134.8400 352.4600 180)
     (effects (font (size 1.27 1.27)))
     (uuid "157441a5-c76c-54c2-a509-f81d5c741afe"))
-  (global_label "PGND" (shape bidirectional) (at 145.0000 365.1600 270)
+  (global_label "CANFD_ISOGND" (shape bidirectional) (at 145.0000 365.1600 270)
     (effects (font (size 1.27 1.27)))
     (uuid "7d0a68bf-d9c0-5b0e-ba53-606ba6de7883"))
   (global_label "ETH_IN_TXP" (shape bidirectional) (at 320.0000 319.8400 90)

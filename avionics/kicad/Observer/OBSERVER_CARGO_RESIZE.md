@@ -226,7 +226,9 @@ hand-edited board had +3V3 on pads 7 (GPIO_02) and 8 instead, leaving VDD pads 1
 Both Observer builds (nose and cargo bay) take their netlist from the one `Observer.kicad_sch`, so
 the change applies to both and they cannot drift.
 - D5 (CAN): PRTR5V0U2X -> TI ESD2CANFD24-Q1 (SOT-23 DBZ, 24 V working, 2.5 pF typical; TI
-  SLVSFW5D Fig. 4-1, Table 4-1). Pins 1/2 = CANFD_H/CANFD_L, pin 3 = PGND (unchanged ground).
+  SLVSFW5D Fig. 4-1, Table 4-1). Pins 1/2 = CANFD_H/CANFD_L, pin 3 = CANFD_ISOGND (owner 2026-12-20: TVS on the isolated
+  bus ground per TI ISOW1044 SLLSFF7A Features "ESD bus protection w.r.t GND2" and Fig. 11-1; bus
+  isolation kept, CANFD_ISOGND does not leave the board).
 - Ethernet line side: each PRTR5V0U2X (T1_D1, T1_D2, T2_D1, T2_D2) -> one Infineon
   ESD101-B1-02ELS per line (adds T*_D*N for the N line), line to GND, no supply rail.
 - `Observer.kicad_dru` gains a scoped 0.12 mm rule for the 0201 ESD101 pad gap (0.14 mm by land

@@ -151,7 +151,7 @@ parts and footprints from this project's own `gen_cape_a2.py`/`gen_cape_a2_pcb.p
   array (D1-4, shunt to GND) → JST-GH 5-pin connector (J_ETH_IN/J_ETH_OUT — GND + 4 signal,
   matching Pilot's real `JST_GH_SM05B-GHS-TB` footprint, not a fabricated 6-pin).
 - **CAN-FD bus**: U4 (ISOW1044BDFMR, isolated) → **SRF2012-100Y** CMC (CMC5) → **PRTR5V0U2X**
-  TVS (D5, shunt to chassis PGND) → J_CANFD.
+  TVS (D5, ESD2CANFD24-Q1, shunt to isolated CANFD_ISOGND) → J_CANFD.
 - Each Ethernet port previously modeled only ONE differential pair (a real bug — 10/100BASE-TX
   needs both TX and RX pairs); fixed alongside adding the hardening chain.
 

@@ -37,7 +37,7 @@
    "pins": {
     "1": "CANFD_H",
     "2": "CANFD_L",
-    "3": "PGND"
+    "3": "CANFD_ISOGND"
    }
   },
   "T1_D1": {
