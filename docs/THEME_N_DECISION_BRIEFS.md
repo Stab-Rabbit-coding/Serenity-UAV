@@ -2125,11 +2125,12 @@ analytical, the ambient is ASSUMED, and k is not published.
 
 > [!CAUTION]
 > A 10 AWG feed that runs under a skin thinner than the rule, or rubs another service path, can
-> chafe through its insulation. A shorted feed stops one fan (aircraft loss in hover; a WARNING
-> only if people are under the hover). A wrong choice here also costs a re-print of both pods.
+> chafe through its insulation. A shorted feed stops one fan and, fed by the battery, can start
+> an insulation fire in the nacelle (aircraft loss; a WARNING only if people are under the hover
+> or near the aircraft). A wrong choice here also costs a re-print of both pods.
 
-**Status: DRAFT — UNDER REVIEW** (review cycle 1 reconciled below; cycle 2 pending; owner decision
-pending).
+**Status: owner decision pending.** Adversarial review: cycle 1 "does not stand", cycle 2 "stands
+with changes"; both reconciled below.
 
 **Question.** How should each nacelle's four 10 AWG power conductors get from the tilt joint to the
 two ESC power boards (A power at az 210, Z 4.37–6.20 in (111.1–157.4 mm); B power at az 78,
@@ -2138,8 +2139,8 @@ Z 2.89–5.26 in (73.4–133.7 mm))?
 **Trigger.** The ESC A logic-bay fit check (owner request, 2026-12-20) found that ESC A's two power
 jumpers have no legal path from the disconnect bay: the only open way runs through the forward ring
 (0.157 in (4.0 mm) throat after the owner's option A passage, commit 26112fa) and over the A logic
-board (0.205 in (5.2 mm) including the cooling lane), both under the 0.207 in (5.30 mm) Daburn
-2617/10 OD [REF-PWR-016]. The owner then chose to re-site the disconnect bay aft (option C) at the
+board (0.205 in (5.2 mm) including the cooling lane), both under the 0.207 in (5.3 mm) nominal OD
+of Daburn 2617/10 [REF-PWR-016]. The owner then chose to re-site the disconnect bay aft (option C) at the
 outboard flank, az 156 (site C1). The next check showed C1 does not fit as described, and the owner
 asked for this brief: "Do a full /decision-brief taking everything into consideration."
 
@@ -2163,16 +2164,17 @@ asked for this brief: "Do a full /decision-brief taking everything into consider
 - Brief I X3 (owner 2026-11-28): the largest outward pad accepted so far is 0.038 in (0.96 mm).
 - NAC-64-DESIGN-AMPS: 44 A sustained per fan (ESTIMATE), 57–63 A short-time.
 
-**Bottom line (DRAFT — UNDER REVIEW).** Recommend **Q6: keep the built disconnect bay and studs,
-and make the four in-pod jumpers thin-wall 10 AWG ETFE (GS22759-34-10, per AS22759/34, 0.134 ±
-0.004 in (3.40 ± 0.10 mm) OD)** instead of silicone. The B pair goes straight in ventrally (1.1 and
-1.2 in (28 and 32 mm)) with margin on every rule. The A pair cannot use the gap behind the H1
-housing (the servo stub and lune leads are there), so it wraps the forward ring to the outboard side
-(6.1 and 6.5 in (156 and 165 mm)) and needs a **0.020 in (0.51 mm) outward skin pad over 0.17 in
-(4.2 mm)**, inside the Brief I precedent. The only other option that routes all four wires, Q4
-(swap ESC A's boards), needs a 0.029 in (0.73 mm) pad plus bay, vane and housing rework, and is
-19 g (0.68 oz) heavier per nacelle. Q1 and Q5 have no legal route for ESC A; Q2 and Q3 change the
-mould line by 0.100–0.143 in (2.5–3.6 mm).
+**Bottom line.** Recommend **Q6: keep the built disconnect bay and studs, and make the four in-pod
+jumpers thin-wall 10 AWG ETFE (GS22759-34-10, per AS22759/34, 0.134 ± 0.004 in (3.40 ± 0.10 mm)
+OD)** instead of silicone. A 0.134 in wire needs a 0.177 in (4.5 mm) channel instead of 0.256 in
+(6.5 mm), and with that all four jumpers route with margin on every rule on the exact mesh (skin
++0.013 in (+0.32 mm) worst, dam +0.024 in (+0.61 mm)), with **no outward pad and no rework of a
+decided part**. The B pair goes in ventrally (1.5 and 2.6 in (37 and 66 mm)); the A pair cannot use
+the gap behind the H1 housing (the servo stub and lune leads are there), so it runs ventrally round
+the forward ring and up the outboard flank (7.0 in (177 mm) each). The same wire in the swapped
+layout (Q4e) also fits, 3 g (0.12 oz) lighter per nacelle, but needs the ESC A slot, the motor-2
+lead vane and the H1 housing redrawn. Silicone jumpers fit only with a pad (Q4, 0.029 in) or not
+at all (Q1, Q5); Q2 and Q3 change the mould line by 0.100–0.143 in (2.5–3.6 mm).
 
 ### Brief Q: what we measured
 
@@ -2186,8 +2188,8 @@ the lune leads of f05fb1b):
   the stud) and ends in the forward 0.47 in (12 mm) of its power bay, end or side (the battery pads
   J5A/J5B sit 0.18 in (4.6 mm) behind the board's forward edge). It reports the largest channel
   that connects and the shortest centreline at that radius (string-pulled: a length lower bound).
-  Q6 is routed **at** the rule radius, so "fits the rule" is true for it by construction; the exact
-  check below is what tests it.
+  Every option, Q6 included, is routed at the largest radius that connects (the widest clearance);
+  the exact check below is what tests the rules.
 - `tools/nacelle64_esc_feed_exact.py` re-measures each centreline every 0.010 in (0.25 mm) against
   the rendered **meshes** (exact point-to-triangle distance). The voxel margins were optimistic by
   up to 0.03 in (0.7 mm) where a taut path cuts a corner, so the verdicts use the exact numbers.
@@ -2196,33 +2198,35 @@ the lune leads of f05fb1b):
 Exemptions, and why: points inside the open disconnect pocket are not checked (the lugs sit on
 their studs there); the target bay's wall is exempt within 0.32 in (8.05 mm) of the path's end (the
 wire enters its bay); Q4's A pair may cut the H1 housing wall at the az 268 slot (that is the
-option); the feed galleries are **not** obstacles (power may use them; the loose signal leads laid
-in them are not modelled).
+option); the feed galleries are **not** obstacles (they were drawn for the feeds; the loose signal
+leads laid in them are not modelled). In Q6 the B pair runs 1.2–1.5 in (31–37 mm) in the
+disconnect-to-B gallery and the A pair only its first 0.4–0.5 in (10–12 mm) at the pocket mouth.
 
 ![Brief Q check sheet](figures/brief_q_esc_feed_checks.png)
 
 ### Brief Q: the options
 
-| | Q1 Keep the bay, silicone jumpers | Q2 C1: bay at the outboard flank, az 160 | Q3 Raise the H1 housing 0.10 in | Q4 Swap ESC A's power and logic bays | Q5 No disconnect bay: feeds straight to the boards | **Q6 Keep the bay, thin-wall ETFE jumpers** |
-| --- | --- | --- | --- | --- | --- | --- |
-| What changes | jumper channels only | new outboard pocket, insert, cover; all 4 feeds round the forward ring | housing top +0.10 in (2.5 mm); power laid over the A logic board | A power board to the az 268 slot; vane 210 → 268; motor-2 slot; housing | feeds run on from the bend chamber; NAC-64-ASM-03 bay retired | jumper channels; new BOM wire row |
+| | Q1 Keep the bay, silicone jumpers | Q2 C1: bay at the outboard flank, az 160 | Q3 Raise the H1 housing 0.10 in | Q4 Swap ESC A's power and logic bays | Q4e Q4 with ETFE jumpers | Q5 No disconnect bay: feeds straight to the boards | **Q6 Keep the bay, thin-wall ETFE jumpers** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| What changes | jumper channels only | new outboard pocket, insert, cover; all 4 feeds round the forward ring | housing top +0.10 in (2.5 mm); power laid over the A logic board | A power board to the az 268 slot; vane 210 → 268; motor-2 slot; housing | as Q4, plus a new BOM wire row | feeds run on from the bend chamber; NAC-64-ASM-03 bay retired | jumper channels; new BOM wire row |
 
 ### Brief Q: the checks
 
-| Check | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Electrical** (I²R in one pod at 44 A, all 4 conductors) | 5.2 W | 6.2 W (jumpers not routed) | not measured | 5.5 W | no route | **4.8 W** |
-| **Function** (all 4 wires reach their pads) | **no**: A− best channel r 0.070 in (1.77 mm) vs 0.128 in (3.25 mm) rule | yes, all 4 round the ring, 7.6–10.9 in (192–278 mm) vs 2.3–2.7 in (59–68 mm) today | not re-measured | yes; 3 of 4 wrap (6.1–7.3 in (155–184 mm)) | **no**: only B+ routes | **yes**: B pair 1.1–1.2 in; A pair wraps (6.1, 6.5 in) |
-| **Structural integrity** (worst exact margin; skin 0.060 in, dam 0.071 in) | skin −0.060 in (−1.53 mm), dam −0.074 in (−1.87 mm), duct −0.056 in (−1.42 mm) | ring skin −0.062 in (−1.57 mm, voxel) | not measured | skin −0.029 in (−0.73 mm) over 0.72 in (18 mm); B dam +0.008 in | — | skin −0.020 in (−0.51 mm) over 0.17 in (4.2 mm); dam −0.015 in (−0.38 mm) |
-| **Mechanism / interactions** | — | crosses the ring webs, motor-1 conduit, nav light at az 180 | power over a live logic board | stator vane and motor-2 lead (NAC-64-LEAD-AZ) reopened; slot +0.31 in (7.9 mm) | — | A pair runs beside the A power bay's forward wall and the H1 housing's forward lip |
-| **Weight** (10 AWG in one pod) | 53 g (1.86 oz) | 63 g (2.23 oz) | not measured | 55 g (1.95 oz) | — | **36 g (1.27 oz)** |
-| **Harness, fastener, mounting fit** | built studs | stack needs r 1.875 in (47.6 mm); skin r 1.732–1.831 in (44.0–46.5 mm) | not re-measured | built studs | 4 new disconnects (no part chosen) | built studs; lug crimped in the pocket after threading (sequence UNVERIFIED) |
-| **Thermal** | wire temperature in a foam-walled channel NOT computed for any option; NAC-64-FEED-THERM tests only the spar run | | | | | ETFE 150 °C (302 °F), same rating as the silicone |
-| **Canonical shape** (outward pad to restore 0.060 in skin, or the part) | 0.060 in (1.53 mm), and still no A− route | 0.143 in (3.6 mm) cover | 0.100 in (2.5 mm) housing | 0.029 in (0.73 mm) pad | — | **0.020 in (0.51 mm) pad** |
+| Check | Q1 | Q2 | Q3 | Q4 | Q4e | Q5 | Q6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Electrical** (I²R in one pod at 44 A, all 4 conductors) | 5.2 W | 6.2 W (jumpers not routed) | not measured | 5.5 W | 4.9 W | no route | **5.4 W** |
+| **Function** (all 4 wires reach their pads) | **no**: A− best channel r 0.070 in (1.77 mm, B first) or 0.117 in (2.96 mm, A first) vs 0.128 in (3.25 mm) rule | yes, all 4 round the ring, 7.6–10.9 in (192–278 mm) vs 2.3–2.7 in (59–68 mm) today | not re-measured | yes; 3 of 4 wrap, 6.1–7.3 in (155–184 mm) | yes; A− 1.0 in (26 mm) into the slot, A+ and B− wrap | **no**: only B+ routes | **yes**: B 1.5, 2.6 in; A 7.0 in each |
+| **Structural integrity** (worst exact margin; skin 0.060 in, dam 0.071 in) | skin −0.060 in (−1.53 mm), dam −0.074 in (−1.87 mm), duct −0.056 in (−1.42 mm) | ring skin −0.062 in (−1.57 mm, voxel) | not measured | skin −0.029 in (−0.73 mm) over 0.72 in (18 mm); B dam +0.008 in | skin +0.017 in (+0.43 mm); B dam +0.039 in; A+/B− spacing −0.004 in (−0.10 mm) at one point | — | **skin +0.013 in (+0.32 mm), dam +0.024 in (+0.61 mm), duct +0.019 in (+0.47 mm)** |
+| **Mechanism / interactions** | — | crosses the ring webs, motor-1 conduit, nav light at az 180 | power over a live logic board | stator vane and motor-2 lead (NAC-64-LEAD-AZ) reopened; slot +0.31 in (7.9 mm) | as Q4 | — | none reopened; A pair passes forward of B power and up the outboard flank |
+| **Weight** (10 AWG in one pod) | 53 g (1.86 oz) | 63 g (2.23 oz) | not measured | 55 g (1.95 oz) | 37 g (1.29 oz) | — | **40 g (1.40 oz)** |
+| **Harness, fastener, mounting fit** | built studs | stack needs r 1.875 in (47.6 mm); skin r 1.732–1.831 in (44.0–46.5 mm) | not re-measured | built studs | built studs | 4 new disconnects (no part chosen) | built studs; lug crimped in the pocket after threading (sequence UNVERIFIED) |
+| **Thermal** | wire temperature in a foam-walled channel NOT computed for any option; NAC-64-FEED-THERM tests only the spar run | | | | | | ETFE rated 150 °C (302 °F) [verified_feed_wire.md Q2], as the silicone [REF-PWR-016] |
+| **Canonical shape** (outward pad to restore 0.060 in skin, or the part) | 0.060 in (1.53 mm), and still no A− route | 0.143 in (3.6 mm) cover | 0.100 in (2.5 mm) housing | 0.029 in (0.73 mm) pad | none | — | **none** |
 
-Copper lengths are string-pulled lower bounds from the stud, with the better routing order (B pair
-first for Q1 and Q4; Q6 gives the same routes in both orders; Q5 routes no more than one wire in
-either). Port pods are the X-mirror (NAC-64-LEAD-AZ), so each number is per nacelle. Masses use
+Copper lengths are string-pulled lower bounds from the stud, not bend-smoothed, with the better
+routing order (B pair first for Q1, Q4 and Q5; A pair first for Q4e and Q6, whose B-first routes
+also pass every rule, with skin +0.007 in (+0.17 mm) worst). Q4 and Q4e dam margins are for the B
+pair only, because their A pair is meant to cut the housing at the slot. Port pods are the X-mirror (NAC-64-LEAD-AZ), so each number is per nacelle. Masses use
 69.5 g/m for Daburn 2617/10 (BOM WIRE-10AWG) and the Glenair maximum 32.4 lbm/1000 ft (48.2 g/m)
 for GS22759-34-10; resistances 1.08 Ω/1000 ft nominal and 1.26 Ω/1000 ft maximum (mixing nominal
 and maximum is conservative for Q6). The Glenair values are from
@@ -2249,25 +2253,29 @@ Q2, read on the manufacturer's sheet on 2026-11-11.
   The power board (1.81 in (46 mm) long) does not fit the 1.50 in (38 mm) logic slot, so the slot
   grows 0.31 in, the motor-2 lead vane moves 210 → 268 (reopening NAC-64-LEAD-AZ) and the housing is
   reshaped and cut for the entry; none of that is drawn.
+- **Q4e (swap, ETFE).** The thin wire lets A− drop straight into the slot (1.0 in) and removes the
+  pad; the same rework as Q4 remains, and A+ and B− touch at one point (0.004 in under the one-OD
+  spacing, inside the grid's error).
 - **Q5 (no disconnect bay).** From the crowded bend chamber only B+ finds a legal route. It would
   also retire NAC-64-ASM-03 and need four unchosen in-line disconnects.
 - **Q6 (keep the bay, thin-wall ETFE).** The studs already split the twisting spar run (silicone,
-  OD-17) from the pod run, which never twists. A 0.134 in jumper needs a 0.177 in (4.5 mm) channel
-  instead of 0.256 in (6.5 mm). The B pair goes straight in with skin +0.016 in (+0.40 mm) and dam
-  +0.052 in (+1.32 mm). The A pair wraps the ring: A− is 0.020 in short of skin at az 170,
-  Z 3.30 in (83.7 mm), over 0.17 in; A+ runs 2.1 in (54 mm) along the A power bay's own forward wall
-  to its entry, 0.015 in inside the dam to that wall, and passes the H1 housing's forward lip 0.005 in
-  (0.13 mm) inside the dam over 0.68 in (17 mm). The pad fixes the skin; the two dam shortfalls are
-  to the target bay's own wall and inside the grid's error.
+  OD-17) from the pod run, which never twists, so the pod run can use a different wire. The B pair
+  goes straight in ventrally. The A pair leaves the pocket mouth ventrally, crosses the forward ring
+  at Z 1.6–1.9 in (40–47 mm), forward of the B power bay, rises up the outboard flank at az 155–157
+  to Z 3.6 in (92 mm), and enters A power from its outboard side at az 188, Z 4.4 in (111 mm). Its
+  tightest points are skin +0.013 in at az 134, Z 3.39 in (86 mm), and dam +0.024 in at az 173, Z 3.99 in
+  (101 mm). It stays clear of the A logic bay, the H1 housing, its cover
+  rebate and the 26112fa passage.
 
 ### Brief Q: recommendation
 
-**Q6**, because it is the only option that routes all four conductors without reworking a decided
-part (OD-17, NAC-64-LEAD-AZ, NAC-64-ASM-03, the lune leads), with the smallest outward pad
-(0.020 in) and the least copper (36 g (1.27 oz) per nacelle, 77 g (2.71 oz) per aircraft less than
-Q4). It reopens the owner's 2026-12-20 option C / C1 choice, which was made before C1 was checked.
+**Q6**, because it routes all four conductors with margin on every rule, needs no outward pad, and
+reworks no decided part (OD-17, NAC-64-LEAD-AZ, NAC-64-ASM-03, the lune leads, the H1 housing). It
+is 15 g (0.55 oz) per nacelle, 62 g (2.19 oz) per aircraft, lighter than the silicone swap (Q4). It
+reopens the owner's 2026-12-20 option C / C1 choice, which was made before C1 was checked.
 
-Second choice: **Q4**, if the owner prefers one wire type in the pod.
+Second choice: **Q4e**, if the owner would rather have ESC A's power board in the dorsal slot; it is
+3 g (0.12 oz) lighter per nacelle than Q6 but costs the bay, vane and housing rework.
 
 ### Brief Q: adversarial review
 
@@ -2285,15 +2293,32 @@ Second choice: **Q4**, if the owner prefers one wire type in the pod.
 | 8 | Missing options: re-route the servo stub; ETFE through the 26112fa passage; side entry | **rebutted / open** | side entry now allowed. Passage: 0.157 in throat against a 0.138 in maximum ETFE OD leaves 0.010 in (0.24 mm) a side, under the rule, and then lies on the live A logic board as in Q3. Moving the stub reopens the gap only for a stub that still has to cross the A jumpers; not measured (open) |
 | 11 | Missing metric conversions | **fixed** | |
 
-Strongest case against Q6: the A pair's route rests on a taut path whose bends are not yet smoothed,
-and smoothing moves the wire toward the skin, so the pad may have to grow past 0.020 in; it also adds
-a second, stiffer wire type (37 × 26 strands against the silicone's 105 × 30) whose lug and pad joints
-need strain relief that is not designed.
+**Cycle 2** (fresh-context reviewer, verdict "stands with changes"). Findings and answers:
+
+| # | Finding | Class | Response |
+| --- | --- | --- | --- |
+| 1 | The 0.020 in pad came from routing Q6 at the rule radius; a widest-clearance route needs no pad | **fixed** | Q6 now routed like the others; every rule passes with margin, no pad |
+| 2 | The A+ "own bay wall" shortfall was really the A logic cover's rebate at Z 2.3 in | **fixed** | the new A route stays clear of the rebate (dam +0.024 in worst) |
+| 3 | The at-rule A+ lay in the signal gallery and the 26112fa passage | **fixed** | the new A pair uses only 0.4–0.5 in of gallery at the pocket mouth; the passage stays for signal leads |
+| 4 | Unreported shortfalls (pocket-mouth skin, nav pocket) | **fixed** | the new routes have none; every margin in the table is the worst of its rule |
+| 5 | Q4 with ETFE is missing; the weight comparison mixed wire types | **fixed** | Q4e added and measured |
+| 6 | The B pair's smallest margins are duct and spacing, under one voxel | **fixed** | the worst of every rule is now quoted (duct +0.019 in) |
+| 7 | Bends not smoothed | **open** | below |
+| 8 | Lug start and install not modelled; galleries free; pocket not checked | **open** | below |
+| 9 | Q1 quoted from one order only; ETFE over the A logic board not measured | **fixed / rebutted** | both Q1 orders now quoted; Q6 no longer needs the board lane, and a power wire over a live logic board is the same objection as Q3 |
+| 10 | Conversion, stale comment, uncited rating, CAUTION scope | **fixed** | |
+
+Strongest case against Q6: it adds a second, stiffer wire type in the pod (37 × 26 strands against
+the silicone's 105 × 30) whose lugs and solder joints need strain relief that is not designed, and
+its A pair is a long 7.0 in run whose bends are not yet smoothed; smoothing moves the wire by up to
+0.05 in (1.3 mm) at the corners, more than some of the margins.
 
 ### Brief Q: still unverified
 
 - Bends: every route is a taut polyline; none is checked against 3 × OD (0.40 in (10.2 mm) for the
-  ETFE, 0.65 in (16.5 mm) for the silicone).
+  ETFE, 0.65 in (16.5 mm) for the silicone). Smoothing shifts corners 0.02–0.05 in (0.45–1.3 mm).
+- The lug's own length (0.35 in (9 mm) barrel) and direction inside the 0.55 in (14 mm) pocket are
+  not modelled; points inside the pocket are not checked.
 - The loose signal leads in the feed galleries share space with the B pair (ASSUMED to fit).
 - Lug install: a 10 AWG lug cannot pass a 0.177 in channel, so it is crimped in the 0.55 in (14 mm)
   pocket after threading; tool access UNVERIFIED.
@@ -2306,18 +2331,18 @@ need strain relief that is not designed.
 ### Brief Q: if chosen
 
 - **Q6:** draw the four 0.177 in jumper channels from the Q6 routes, smooth them to ≥ 0.40 in bend,
-  add the A-wrap skin pad, run the exact and bend checks, re-bake both pods; BOM row
+  run the exact and bend checks (a pad only if smoothing needs one), re-bake both pods; BOM row
   WIRE-10AWG-ETFE-JMP, lugs and heat-shrink strain relief; decide whether the 26112fa passage is
   filled or kept for signal leads; close NAC-64-ESC-A-FEED; update the assembly check.
-- **Q4:** redraw the A slots, vane and motor-2 lead (NAC-64-LEAD-AZ), the housing and the pad; then
-  the channel work above with silicone.
+- **Q4 / Q4e:** redraw the A slots, vane and motor-2 lead (NAC-64-LEAD-AZ) and the housing (and, for
+  Q4, the pad); then the channel work above.
 - **Q2, Q3:** an OML change past the 0.038 in precedent and a CFD drag check (as for OD-17 item 2).
 
 Regenerate (VOX is written by the first run):
 
 ```bash
 /usr/bin/python3 tools/nacelle64_esc_feed_options.py --cache VOX.npz --only Q1,Q2,Q4,Q5 --json A.json --paths A.npz
-/usr/bin/python3 tools/nacelle64_esc_feed_options.py --cache VOX.npz --only Q6 --json B.json --paths B.npz
+/usr/bin/python3 tools/nacelle64_esc_feed_options.py --cache VOX.npz --only Q4e,Q6 --json B.json --paths B.npz
 /usr/bin/python3 tools/nacelle64_esc_feed_exact.py --paths A.npz --cache VOX.npz --od 5.5 --json EA.json
 /usr/bin/python3 tools/nacelle64_esc_feed_exact.py --paths B.npz --cache VOX.npz --od 3.5 --json EB.json
 ```
@@ -2393,3 +2418,4 @@ Merge A/B and EA/EB into the two committed JSON files, then run `tools/brief_q_e
 - 2026-12-06 — Brief L cycle 1 reconciled: walls given as ranges, L3 (M1.6, pilot shifted, slip fit) added and measured at 1.15 mm, L4 cover clamp assessed; recommendation changed to L3 with L1 in the same coupon. Cycle 2 pending.
 - 2026-12-20 — Brief Q drafted (how the 10 AWG power reaches ESC A's power bay; Q1–Q6, every wire routed in turn and checked on the exact mesh). Recommends Q6, thin-wall ETFE jumpers from the built disconnect bay. DRAFT; adversarial review pending.
 - 2026-12-20 — Brief Q review cycle 1 ("does not stand": the servo stub and lune leads fill the gap the A pair used) reconciled: lune leads added as obstacles, every option re-run. Q1 and Q5 no longer route ESC A; Q6 still recommended, now with the A pair round the forward ring and a 0.020 in skin pad. Cycle 2 pending.
+- 2026-12-20 — Brief Q review cycle 2 ("stands with changes") reconciled: Q6 routed at the widest clearance passes every rule with no pad; Q4e (swap with ETFE jumpers) added. Q6 recommended; owner decision pending.

@@ -40,7 +40,9 @@ BAYS = {"A power": (210, 111.1, 157.4), "A logic": (268, 67.4, 105.4),
         "B power": (78, 73.4, 133.7), "B logic": (136, 135.4, 157.4)}
 DISC = (0.0, 61.09 - 7.0, 61.09 + 7.0)          # disconnect bay (ESC_DISC_Z +/- H/2), pylon face
 COL = {"Q1": "#1f77b4", "Q2": "#d62728", "Q3": "#9467bd", "Q4": "#ff7f0e", "Q5": "#2ca02c",
-       "Q6": "#17becf"}
+       "Q6": "#17becf", "Q4e": "#bcbd22"}
+# routing order shown per option: the order with the better exact result (Brief Q)
+ORD = {"Q1": "B first", "Q4": "B first", "Q5": "B first", "Q6": "A first", "Q4e": "A first"}
 W4 = ("ESC A +", "ESC A -", "ESC B +", "ESC B -")
 
 
@@ -72,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     jg, jo = ru["q6_g_per_m"], ru["q6_ohm_per_m"]
 
     fig, ax = plt.subplots(2, 4, figsize=(24, 12.5))
-    titles = ["1  Electrical engineering", "2  Function: routes, B pair routed first (starboard)",
+    titles = ["1  Electrical engineering", "2  Function: routes (starboard), better routing order",
               "3  Structural integrity: worst skin and dam margin, exact mesh",
               "4  Mechanism and component interactions", "5  Weight and balance: pod copper",
               "6  Harness, fastener and mounting fit", "7  Thermal load",
@@ -82,18 +84,19 @@ def main(argv: list[str] | None = None) -> int:
     fig.suptitle("Brief Q - how the 10 AWG ESC power reaches the ESC power bays (64 mm nacelle).  "
                  + STAMP, fontsize=12)
 
-    # copper per nacelle (mm): silicone feeds as built + jumpers (B pair routed first)
+    # copper per nacelle (mm): silicone feeds as built + jumpers (order per ORD)
     feeds = sum(R["Q2"][k]["old_length_mm"] for k in R["Q2"] if k != "depth")
 
-    def ln(opt, names, order="B first"):
-        return sum(R[opt][order][n].get("length_lb_mm", float("nan")) for n in names)
+    def ln(opt, names):
+        return sum(R[opt][ORD[opt]][n].get("length_lb_mm", float("nan")) for n in names)
     sil = {"Q1": feeds + ln("Q1", W4), "Q2": sum(R["Q2"][k]["length_mm"] for k in W4),
-           "Q4": feeds + ln("Q4", W4), "Q5": ln("Q5", W4), "Q6": feeds}
-    etfe = {"Q6": ln("Q6", W4)}
+           "Q4": feeds + ln("Q4", W4), "Q4e": feeds, "Q5": ln("Q5", W4), "Q6": feeds}
+    etfe = {"Q6": ln("Q6", W4), "Q4e": ln("Q4e", W4)}
     ks = list(sil)
     lab = {"Q1": "Q1 keep bay,\nsilicone jumpers", "Q2": "Q2 C1 flank\n(jumpers not routed)",
            "Q4": "Q4 swap A boards\n(motor-2 leads not drawn)",
            "Q5": "Q5 direct from chamber\n(3 of 4 wires: no route)",
+           "Q4e": "Q4e swap A boards,\nETFE jumpers",
            "Q6": "Q6 keep bay,\nthin-wall ETFE jumpers"}
     loss = {k: sil[k] / 1000 * opm * amp ** 2 + etfe.get(k, 0) / 1000 * jo * amp ** 2 for k in ks}
     mass = {k: sil[k] / 1000 * gpm + etfe.get(k, 0) / 1000 * jg for k in ks}
@@ -121,8 +124,8 @@ def main(argv: list[str] | None = None) -> int:
     f.text(0, 130, "bend chamber", ha="center", fontsize=7)
     seen = set()
     for key, p in P.items():
-        opt = key[:2]
-        if opt == "Q2" or ("B_first" not in key):
+        opt = key.split("_")[0]
+        if opt in ("Q2", "Q4e") or (ORD[opt].replace(" ", "_") not in key):
             continue
         azs = wrap(np.degrees(np.arctan2(p[:, 1], p[:, 0])))
         f.plot(azs, p[:, 2], color=COL[opt], lw=2.2 if opt == "Q6" else 1.1,
@@ -138,13 +141,14 @@ def main(argv: list[str] | None = None) -> int:
 
     # 3 structural: exact-mesh worst margin per option (B pair first), skin and dam
     st = ax[0, 2]
-    opts = ["Q1", "Q4", "Q5", "Q6"]
+    opts = ["Q1", "Q4", "Q4e", "Q5", "Q6"]
     xs = np.arange(len(opts))
     for j, (rule, col) in enumerate((("skin", "#555"), ("dam", "#bbb"))):
         v = []
         for o in opts:
-            ks_ = [f"{o}_B_first_{n.replace(' ', '_')}" for n in W4]
-            if o == "Q4" and rule == "dam":    # A pair enters the housing on purpose (slot)
+            od = ORD[o].replace(" ", "_")
+            ks_ = [f"{o}_{od}_{n.replace(' ', '_')}" for n in W4]
+            if o in ("Q4", "Q4e") and rule == "dam":    # A pair enters the housing (slot)
                 ks_ = ks_[2:]
             v.append(min(E[k][rule]["min_mm"] for k in ks_) / MM
                      if all(k in E for k in ks_) else float("nan"))
@@ -160,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
     st.set_ylabel("worst margin over the 4 wires (in); < 0 = short of the rule")
     st.legend(fontsize=7, loc="upper right")
     st.set_xlabel("rules: skin 0.060 in, dam 0.071 in to other service paths\n"
-                  "Q4 dam: B pair only (the A pair is meant to cut into the housing)")
+                  "Q4/Q4e dam: B pair only (the A pair is meant to cut into the housing)")
 
     # 4 mechanism
     m = ax[0, 3]
@@ -174,17 +178,18 @@ def main(argv: list[str] | None = None) -> int:
         "Q3  H1 housing raised 0.10 in; power over the A logic board (not re-measured)",
         "Q4  A power board to the az 268 slot (+0.31 in), stator vane 210 -> 268",
         "    (NAC-64-LEAD-AZ), motor-2 slot, housing reshaped; A pair wraps",
+        "Q4e as Q4 with ETFE jumpers: A- 1.0 in into the slot, A+ wraps",
         "Q5  only B+ routes; disconnect bay retired (NAC-64-ASM-03)",
-        "Q6  as Q1 hardware; jumpers 0.134 in ETFE: B pair ventral (1.1, 1.2 in),",
-        "    A pair round the forward ring (6.1, 6.5 in). Static wire: no twist.",
-        "    Second wire type in the pod (BOM row, crimp/solder tooling)"]),
+        "Q6  as Q1 hardware; jumpers 0.134 in ETFE: B+ 1.5 in, B- 2.6 in ventral;",
+        "    A pair ventral round the forward ring and up the outboard flank",
+        "    (7.0 in each). Static wire: no twist. Second wire type in the pod"]),
         va="top", fontsize=7, family="monospace")
 
     # 5 weight
     bars(ax[1, 0], [lab[k] for k in ks], [mass[k] for k in ks], unit="g", fmt="{:.0f}",
          colors=[COL[k] for k in ks])
     ax[1, 0].set_xlabel(f"10 AWG in one pod (g): silicone {gpm} g/m, ETFE {jg} g/m max\n"
-                        "lengths are lower bounds (string-pulled), B pair routed first")
+                        "lengths are lower bounds (string-pulled, not bend-smoothed)")
 
     # 6 harness fit: C1 pocket stack vs skin
     dep = R["Q2"]["depth"]
@@ -220,11 +225,13 @@ def main(argv: list[str] | None = None) -> int:
 
     # 8 canonical shape: outward departure = a pad that restores the 0.060 in skin, or the part
     pad = {}
-    for o in ("Q1", "Q4", "Q6"):
-        pad[o] = max(0.0, -min(E[f"{o}_B_first_{n.replace(' ', '_')}"]["skin"]["min_mm"]
+    for o in ("Q1", "Q4", "Q4e", "Q6"):
+        pad[o] = max(0.0, -min(E[f"{o}_{ORD[o].replace(' ', '_')}_{n.replace(' ', '_')}"]
+                               ["skin"]["min_mm"]
                                for n in W4)) / MM
     oml = [("Q1 skin pad", pad["Q1"]), ("Q2 cover, max", dep["cover_proud_in"][1]),
-           ("Q3 housing top", 0.100), ("Q4 skin pad", pad["Q4"]), ("Q6 skin pad", pad["Q6"])]
+           ("Q3 housing top", 0.100), ("Q4 skin pad", pad["Q4"]),
+           ("Q4e skin pad", pad["Q4e"]), ("Q6 skin pad", pad["Q6"])]
     bars(ax[1, 3], [o[0] for o in oml], [o[1] for o in oml], limit=0.038, unit="in",
          higher_ok=False)
     ax[1, 3].set_xlabel("outward departure from today's mould line (in); a pad restores the\n"

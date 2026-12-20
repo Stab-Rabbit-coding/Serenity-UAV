@@ -18,6 +18,7 @@ service paths so the brief's numbers are reproducible:
   Q3  raise the ESC A housing (measured in the 2026-12-20 bay-fit study; not here);
   Q4  swap ESC A's power and logic bays: A power board in the az 268 slot;
   Q6  as Q1, but the in-pod jumpers are thin-wall 10 AWG ETFE (GS22759-34-10, 0.138 in max OD);
+  Q4e as Q4 with the Q6 ETFE jumpers;
   Q5  no shared disconnect bay: each ESC's pair runs straight from the bend chamber to its power
       bay.
 For each corridor the tool reports the LARGEST channel radius that connects start and goal
@@ -88,7 +89,7 @@ I_SUST = 44.0                       # sustained design A per fan, NAC-64-DESIGN-
 
 # Q1 jumpers: stud row as built (STUD_Y), barrel leaves the stud forward (-Z); target = the
 # forward end of the ESC's power bay (bay table ESC_BAYS: A power az 210 Z 111.1, B power az 78
-# Z 73.4), a 6 mm entry window.
+# Z 73.4); the entry window is set in main().
 JUMPERS = {"ESC A +": (-3.75, 210.0, 111.1), "ESC A -": (-11.25, 210.0, 111.1),
            "ESC B +": (3.75, 78.0, 73.4), "ESC B -": (11.25, 78.0, 73.4)}
 ORDER = ("ESC A -", "ESC A +", "ESC B -", "ESC B +")
@@ -374,7 +375,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cache", type=Path, default=None, help="voxel group cache (npz)")
     ap.add_argument("--json", type=Path, default=None)
     ap.add_argument("--paths", type=Path, default=None, help="write route polylines (npz)")
-    ap.add_argument("--only", default="", help="comma list of Q1,Q2,Q4,Q5,Q6 (default all)")
+    ap.add_argument("--only", default="", help="comma list of Q1,Q2,Q4,Q4e,Q5,Q6 (default all)")
     args = ap.parse_args(argv)
     from scipy import ndimage  # noqa: PLC0415
     V = load_groups(args.cache)
@@ -394,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
     # each jumper starts AT its own stud (the ring lug turns freely about the stud) and may run
     # inside the open pocket before it leaves through the pocket wall
     barrel = {nm: (X_LUG, ys, DISC_Z) for nm, (ys, _, _) in JUMPERS.items()}
-    only = set(args.only.split(",")) if args.only else {"Q1", "Q2", "Q4", "Q5", "Q6"}
+    only = set(args.only.split(",")) if args.only else {"Q1", "Q2", "Q4", "Q4e", "Q5", "Q6"}
 
     def bay(nm, goal):
         return (nm, goal, [barrel[nm]])
@@ -427,20 +428,22 @@ def main(argv: list[str] | None = None) -> int:
         print("Q2 done", flush=True)
     # Q4: ESC A power board in the az 268 slot (entry under the housing allowed: only servo/nav
     # paths keep their dam near the slot); then the B pair as in Q1, after the A pair.
-    if "Q4" in only:
+    for q4, w4 in (("Q4", WIRE), ("Q4e", J_OD)):     # Q4e: the same swap with ETFE jumpers
+        if q4 not in only:
+            continue
         sig = V["servo"] | V["rest"] | V["lune"]
         near4 = (ndimage.distance_transform_edt(~sig) * PITCH).astype(np.float32)
         g4 = window(V, 268.0, 67.4, half=40.0, dz=38.0)
-        res["Q4"] = {}
+        res[q4] = {}
         for tag, seq in (("A first", ("ESC A -", "ESC A +") + B_),
                          ("B first", B_ + ("ESC A -", "ESC A +"))):
             blk = None
             for grp in (seq[:2], seq[2:]):
                 kw = dict(near_ok=near4) if grp[0] in A_ else {}
                 r_, p_, blk = in_turn(V, D, [bay(n, g4 if n in A_ else gB) for n in grp],
-                                      0.0, blk=blk, from_bay=True, **kw)
-                res["Q4"].setdefault(tag, {}).update(r_)
-                paths.update({f"Q4 {tag} {n}": p for n, p in p_.items()})
+                                      0.0, blk=blk, wire=w4, from_bay=True, **kw)
+                res[q4].setdefault(tag, {}).update(r_)
+                paths.update({f"{q4} {tag} {n}": p for n, p in p_.items()})
         print("Q4 done", flush=True)
     # Q5: feeds straight from the bend chamber to each power bay (any entry along the slot)
     if "Q5" in only:
@@ -459,8 +462,8 @@ def main(argv: list[str] | None = None) -> int:
         res["Q6"] = {}
         for tag, seq in (("A first", A_ + B_), ("B first", B_ + A_)):
             specs = [bay(n, gA if n in A_ else gB) for n in seq]
-            # routed AT the rule radius (shortest legal path), not at the largest radius
-            r_, p_, _ = in_turn(V, D, specs, 0.0, wire=J_OD, at_rule=True, from_bay=True)
+            # routed at the LARGEST radius that connects (widest clearance), like the others
+            r_, p_, _ = in_turn(V, D, specs, 0.0, wire=J_OD, from_bay=True)
             res["Q6"][tag] = r_
             paths.update({f"Q6 {tag} {n}": p for n, p in p_.items()})
         print("Q6 done", flush=True)
