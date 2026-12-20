@@ -25,7 +25,7 @@ spec.loader.exec_module(plan)
 MM = 1_000_000
 # extra room (mm, total across the part) left round big ICs so support parts fit beside pins
 HALO = {"U2": 3.2, "U3": 2.4, "U5": 1.6, "U4": 1.0, "U6": 1.0,
-        "U_REG_3V3": 2.0, "U_REG_1V2": 2.0, "U_REG_2V5": 2.0,
+        "U_REG_3V3": 2.6, "U_REG_1V2": 2.6, "U_REG_2V5": 2.0,
         "J_ETH_IN": 3.0, "J_ETH_OUT": 3.0}
 
 

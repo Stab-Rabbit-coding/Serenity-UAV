@@ -68,6 +68,31 @@ ANCHORS = {
 }
 
 
+# Distance tolerance (mm, pad to pin) and weight by how much the part's job suffers with distance.
+# A: switching/isolated-converter loops and core tank caps; B: LDO caps, crystal;
+# C: feedback/bias nodes and connector protection; D: static pull-ups and DC parts.
+# Sources: TLV62569 SLVSDV3 sec 10.1 p13 (caps + inductor as close as possible);
+# ISOW1044 p36 and ISOW1412 (10 nF bypass < 1 mm); MSPM0G3519-Q1 p100 (VCORE tank close);
+# TLV757P p21 (in/out caps close); PRTR5V0U2X p6 and ESD2CAN p13 (as close to connector);
+# crystal load caps within 90 mil = 2.3 mm (Intel 82575 guide, general reference only).
+# Tier C/D numbers are engineering judgment where no datasheet gives a figure.
+TIER = {"A": (1.0, 4.0), "B": (2.0, 3.0), "C": (3.0, 2.0), "D": (5.0, 1.0)}
+TIER_OF = {
+    "C_VISO": "A", "C_ADM1": "A", "C_ADM2": "A", "C_VCORE": "A",
+    "U_REG_3V3_CI": "A", "U_REG_1V2_CI": "A", "U_REG_3V3_L": "A", "U_REG_1V2_L": "A",
+    "U_REG_3V3_CO": "A", "U_REG_1V2_CO": "A",
+    "C_2V5I": "B", "C_2V5O": "B", "Y1": "B",
+    "R_FB3T": "C", "R_FB3B": "C", "R_FB1T": "C", "R_FB1B": "C", "R_ISET": "C", "R_REXT": "C",
+    "D5": "C", "CMC5": "C", "T1_D1": "C", "T1_D2": "C", "T2_D1": "C", "T2_D2": "C",
+    "T1_CMC1": "C", "T1_CMC2": "C", "T2_CMC1": "C", "T2_CMC2": "C",
+}
+
+
+def tol(ref: str) -> tuple[float, float]:
+    """(target mm, weight); parts not listed are tier D."""
+    return TIER[TIER_OF.get(ref, "D")]
+
+
 class Rect:
     def __init__(self, x0: float, y0: float, x1: float, y1: float) -> None:
         self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
@@ -99,26 +124,33 @@ def pad_on_net(fp: Any, net: str) -> list[Any]:
 
 
 def excess(report: list[Any]) -> float:
-    """Sum of distance beyond 1 mm; an unplaced part counts as 30 mm."""
-    return sum(30.0 if d is None else max(0.0, d - 1.0) for _, _, d, _ in report)
+    """Weighted distance beyond each part's tolerance; an unplaced part counts as 30 mm."""
+    total = 0.0
+    for ref, _, d, _ in report:
+        target, weight = tol(ref)
+        total += weight * (30.0 if d is None else max(0.0, d - target))
+    return total
 
 
 def main() -> None:
     src, dst = sys.argv[1], sys.argv[2]
-    late = ("Q1", "R1", "R2", "D5", "CMC5", "C_ISO", "J_CHASSIS_R", "R_SHIELD", "T1_", "T2_")
-    order = sorted(ANCHORS, key=lambda r: not r.startswith(late))
+    # most distance-sensitive parts pick first
+    order = sorted(ANCHORS, key=lambda r: -tol(r)[1])
     best = place(src, order)
     # second pass: the parts that landed farthest get first pick of the free space
     # then worst-first passes: the parts that landed farthest get first pick of the space
     for _ in range(PASSES):
-        dist = {ref: (99.0 if d is None else d) for ref, _, d, _ in best[1]}
-        again = place(src, sorted(ANCHORS, key=lambda r: -dist[r]))
+        over = {ref: tol(ref)[1] * (30.0 if d is None else max(0.0, d - tol(ref)[0]))
+                for ref, _, d, _ in best[1]}
+        again = place(src, sorted(ANCHORS, key=lambda r: (-over[r], -tol(r)[1])))
         if excess(again[1]) < excess(best[1]):
             best = again
     board, report = best
     pcbnew.SaveBoard(dst, board)
     for ref, a, d, note in report:
-        print(f"{ref:14s} -> {a:12s} {'' if d is None else f'{d:5.2f} mm'} {note}")
+        t, w = tol(ref)
+        print(f"{ref:14s} -> {a:12s} {'' if d is None else f'{d:5.2f} mm'} {note} tol {t} w {w}")
+    print(f"WEIGHTED {excess(report):.2f}")
 
 
 def place(src: str, order: list[str]) -> tuple[Any, list[Any]]:
@@ -162,6 +194,8 @@ def place(src: str, order: list[str]) -> tuple[Any, list[Any]]:
 
         def search_pad(want_back: bool, ap: Any) -> Any:
             ax, ay = ap.GetPosition().x / MM, ap.GetPosition().y / MM
+            abb = ap.GetBoundingBox()
+            aw, ah = abb.GetWidth() / MM, abb.GetHeight() / MM
             if fp.IsFlipped() != want_back:
                 fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             cur = fp.GetPosition()
@@ -170,21 +204,27 @@ def place(src: str, order: list[str]) -> tuple[Any, list[Any]]:
                 fp.SetOrientationDegrees(rot)
                 fp.SetPosition(cur)
                 r = rect_of(fp)
-                own = pad_on_net(fp, own_net)[0].GetPosition()
+                op = pad_on_net(fp, own_net)[0]
+                own = op.GetPosition()
+                obb = op.GetBoundingBox()
                 offs[rot] = (r, (r.x0 + r.x1) / 2 - cur.x / MM, (r.y0 + r.y1) / 2 - cur.y / MM,
-                             own.x / MM - cur.x / MM, own.y / MM - cur.y / MM)
+                             own.x / MM - cur.x / MM, own.y / MM - cur.y / MM,
+                             obb.GetWidth() / MM, obb.GetHeight() / MM)
             blockers = [r for k, r in placed.items() if fps[k].IsFlipped() == want_back]
             for dx, dy in CANDS:
                 cx, cy2 = ax + dx, ay + dy
                 best = None
-                for rot, (r, ox, oy, px, py) in offs.items():
+                for rot, (r, ox, oy, px, py, pw, ph) in offs.items():
                     w, h = r.x1 - r.x0, r.y1 - r.y0
                     nr = Rect(cx - w / 2, cy2 - h / 2, cx + w / 2, cy2 + h / 2)
                     if nr.x0 < ox0 or nr.y0 < oy0 or nr.x1 > ox1 or nr.y1 > oy1:
                         continue
                     if any(nr.hit(b, 0.05) for b in blockers) or any(nr.hit(h_) for h_ in holes):
                         continue
-                    d = ((cx - ox + px) - ax) ** 2 + ((cy2 - oy + py) - ay) ** 2
+                    # copper gap between the two pads (axis-aligned boxes), squared
+                    gx = max(0.0, abs(cx - ox + px - ax) - (pw + aw) / 2)
+                    gy = max(0.0, abs(cy2 - oy + py - ay) - (ph + ah) / 2)
+                    d = gx ** 2 + gy ** 2
                     if best is None or d < best[0]:
                         best = (d, rot, cx - ox, cy2 - oy, nr)
                 if best:

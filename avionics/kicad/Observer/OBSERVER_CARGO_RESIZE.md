@@ -160,3 +160,24 @@ Kept: worst-first second pass (70.2), Ethernet connector halo 3.0 mm (54.6), U2 
 with U4 at 1.0 mm (48.8), 0.1 mm search grid (46.0). Reverted: extra re-order passes (no gain),
 5.0 mm connector halo (two courtyard overlaps). Final: median 1.55 mm, worst 5.9 mm, 5 parts
 over 4 mm, all Ethernet/CAN TVS diodes 4.0 to 5.9 mm from their connector pins.
+
+### Distance tolerances by function, 2026-12-20 (Reep)
+
+The placement score now weights each part by how much its job suffers with distance, and
+measures the copper gap between the part's pad and the pin it serves (not center to center).
+Tiers live in `placement_by_function.py` (`TIER`, `TIER_OF`) with their sources:
+
+| Tier | Gap target | Weight | Parts | Source |
+| --- | --- | --- | --- | --- |
+| A | 0.039 in (1.0 mm) | 4 | isolated-converter bypass (C_VISO, C_ADM1/2), buck in/out caps and inductors, MCU VCORE tank | ISOW1044 p36 and ISOW1412 (< 1 mm); TLV62569 sec 10.1 p13; MSPM0G3519-Q1 p100 |
+| B | 0.079 in (2.0 mm) | 3 | LDO caps, 25 MHz crystal | TLV757P p21; crystal 90 mil guidance is from an Intel 82575 guide (general, not Microchip) |
+| C | 0.118 in (3.0 mm) | 2 | feedback dividers, KSZ ISET/REXT, connector TVS and chokes | PRTR5V0U2X p6, ESD2CAN p13 ("as close to connector as possible"); FB/ISET figures are engineering judgment |
+| D | 0.197 in (5.0 mm) | 1 | pull-ups, PG, reset, laser gate, termination, shield/chassis | engineering judgment |
+
+Not verified: Microchip KSZ9477 hardware design checklist DS00004151A sec 4-5 (crystal, ISET) was
+found online but not read; no distance figure is claimed from it.
+
+Result (gap metric, regulator halo 2.6 mm): 9 of 10 tier A parts within 1 mm (U_REG_1V2_L at
+1.29 mm); every tier B part within 2 mm; the four Ethernet TVS arrays sit 4.25 to 4.61 mm from
+the connector pins because the pin row faces the board edge, so the TVS must sit beside the
+connector. Weighted score 11.45 (lower is better). No courtyard, hole or edge DRC findings.
