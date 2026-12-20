@@ -513,8 +513,16 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
     - [ ] Fatigue life: needs a strain-life curve for the strand temper; none was reachable
           (copper.org's property table is on a host outside the network allowlist). Measure it on the
           NAC-64-WIRE-QUAL bench at 0.44 % strand shear.
-    - [ ] Real twist length available in the spar bore, and the wing-side exit (not drawn): S6 wing
-          work.
+    - [x] Real twist length available in the spar bore, and the wing-side exit: S6 wing
+          work.  DONE 2026-12-19 (baked parts; `nacelle64_wire_twist.py --length 126.2`): the wires
+          leave the bore at the spar's INBOARD MOUTH (wing-side exit; the fuselage run onward is
+          Theme H, with NAV-LEAD-FUSE). Pod anchor local X 66.8 (spar tip 60.81 + 6) to the inboard
+          end 193.0 (tip + NAC-64-SPAR-LEN 132.2) gives up to **4.97 in (126 mm)** of free twist,
+          not 2.76 in (70 mm). At 126 mm: strand shear 0.25 % (was 0.44 %), bundle torque about
+          1.3 lbf*in (0.15 N*m), helix slack 0.014 in (0.36 mm) per wire. Still above the 0.10 %
+          target (needs 12.2 in (310 mm), more than the spar holds), so the WIRE-QUAL bench stays the
+          gate. Bind the wires to the wing only at the inboard mouth, never along the bore.
+          PROVISIONAL on the SPAR-LEN socket datum (Theme H).
 - [x] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** DONE 2026-11-29: as-built glove
     1.145 N (0.257 lbf) vs as-built end plate 0.806 N (0.181 lbf), +42 %; the glove does not win, OD-17
     end plate stands (brief, "Blockage sensitivity and the as-built glove retest"). Was RUNNING 2026-11-28: as-built
