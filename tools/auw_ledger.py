@@ -295,8 +295,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "FUSE-MAIN-150A": (1, FE_ST),
     "FUSE-ESC-40A": (4, FE_ST),
     "SHUNT-1MOHM": (5, FE_ST),
-    "SPT5425LV-WINCH-LS2": (0, WINCH_ST),   # replaced 2026-12-20 by STS3032-C036-WINCH
-    "STS3032-C036-WINCH": (1, WINCH_ST),
+    "SPT5425LV-WINCH-LS2": (0, WINCH_ST),   # replaced 2026-12-20 by STS3032-WINCH
+    "STS3032-WINCH": (1, WINCH_ST),
     "SOL-CATCH-5V": (1, WINCH_ST),
     "BRG-MR84ZZ": (2, WINCH_ST),
     "SHAFT-SS-4MM": (1, WINCH_ST),

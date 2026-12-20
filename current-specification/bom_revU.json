@@ -443,20 +443,20 @@
       "Supplier_PN_or_Search": "SPT5425LV 25kg digital servo metal gear",
       "Est_Unit_Price_USD": "13.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "REPLACED 2026-12-20 by STS3032-C036-WINCH (owner): its 40.5 mm body cut the starboard lower hull wall with the spool on the centreline. 2026-08-02 (docs/CARGO_WINCH_SPECIFICATION.md Rev C): supersedes both the retired N20-WINCH gearmotor (Rev P/Q/R) and the never-procured STS3215 (Rev B) in this reconciled BOM — see REFERENCES.md REF-SENSOR-012 (superseded) and REF-SENSOR-013/014. Drives the both-ends-supported spool through a lost-motion dog coupler (torque only, no radial load); paired with the LC-ADC (ADS1231) load cell for line tension and AK7455 for true spool position. ⚠ Stall current not yet published — see REFERENCES.md Open Standards Verification Items."
+      "Notes": "REPLACED 2026-12-20 by STS3032-WINCH (owner): its 40.5 mm body cut the starboard lower hull wall with the spool on the centreline. 2026-08-02 (docs/CARGO_WINCH_SPECIFICATION.md Rev C): supersedes both the retired N20-WINCH gearmotor (Rev P/Q/R) and the never-procured STS3215 (Rev B) in this reconciled BOM — see REFERENCES.md REF-SENSOR-012 (superseded) and REF-SENSOR-013/014. Drives the both-ends-supported spool through a lost-motion dog coupler (torque only, no radial load); paired with the LC-ADC (ADS1231) load cell for line tension and AK7455 for true spool position. ⚠ Stall current not yet published — see REFERENCES.md Open Standards Verification Items."
     },
     {
-      "Ref": "STS3032-C036-WINCH",
-      "Description": "Cargo winch servo — Feetech STS3032-C036, dual-shaft, 12-bit magnetic encoder 360 deg, TTL half-duplex serial bus, 4.5 kgf·cm stall @ 6 V",
+      "Ref": "STS3032-WINCH",
+      "Description": "Cargo winch servo — Feetech STS3032 standard single-shaft, 12-bit magnetic encoder 360 deg, TTL half-duplex serial bus, 4.5 kgf·cm stall @ 6 V",
       "Category": "Cargo",
       "Qty": "1",
       "Unit_Mass_g": "20.6",
       "Total_Mass_g": "20.6",
       "Supplier": "Feetech (feetech.cn) / distributors",
-      "Supplier_PN_or_Search": "STS3032-C036",
+      "Supplier_PN_or_Search": "STS3032",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "REF-SENSOR-070 (Feetech spec A/0, dated 2024-01-12): 32x12x27.5 body, 37.2 mm flange to flange, 25T OD 4.95 output, 1.2 A stall @ 6 V, 3.5 kgf·cm @ 4.8 V; about 4.0 kgf·cm at RAIL-2 5.4 V by linear interpolation (ESTIMATE) vs 3.2 required (spec 4.2). Price not sourced. Owner 2026-12-20: spool and fairlead stay on the centreline."
+      "Notes": "REF-SENSOR-071 (Feetech spec A/0, dated 2020-06-08): 31.9 mm along shaft, ears 32 mm, 23 x 12 mm body, 25T OD 4.95 output, 1.2 A stall @ 6 V, 3.5 kgf·cm @ 4.8 V; about 4.0 kgf·cm at RAIL-2 5.4 V by linear interpolation (ESTIMATE) vs 3.2 required. Price not sourced. Owner 2026-12-20 chose standard STS3032 over C036; spool and fairlead on the centreline."
     },
     {
       "Ref": "SOL-CATCH-5V",
@@ -1555,13 +1555,13 @@
       "Description": "cargo_winch_pedestal_port.stl — Port axle clamp + bearing seat + SPT5425LV case cradle, CF-PETG",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "31.1",
-      "Total_Mass_g": "31.1",
+      "Unit_Mass_g": "38.1",
+      "Total_Mass_g": "38.1",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_motor_mount.stl (N20 cantilever mount, violated both-ends spool support). Servo case cradle parameterised on the SPT5425LV 40.5x20x40.5mm envelope (REF-SENSOR-013). NOT YET GENERATED — generator implementation open (airframe/fuselage-mid/WBS.md §1.1.1.2.1a item 11); mesh-validate per root AGENTS.md §7 before committing an STL. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 20.6 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_motor_mount.stl (N20 cantilever mount, violated both-ends spool support). Servo case cradle parameterised on the SPT5425LV 40.5x20x40.5mm envelope (REF-SENSOR-013). NOT YET GENERATED — generator implementation open (airframe/fuselage-mid/WBS.md §1.1.1.2.1a item 11); mesh-validate per root AGENTS.md §7 before committing an STL. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 31.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",

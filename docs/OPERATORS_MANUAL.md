@@ -1,15 +1,15 @@
 <!-- SYNC-STAMP
-parent commit: 12e75ba
-source digest: 702f1edbe89c
-current-specification/auw_ledger.json: fccb3881ae
+parent commit: f45007a
+source digest: 9315e49b4614
+current-specification/auw_ledger.json: c9e0b2573f
 current-specification/flight_limits.json: 1c66f71728
-docs/CARGO_WINCH_SPECIFICATION.md: f01ce1a97f
+docs/CARGO_WINCH_SPECIFICATION.md: 6f60bd2fc8
 docs/FIRST_FLIGHT_READINESS.md: b24b714027
 docs/POWER_DISTRIBUTION.md: 1f7533e9d9
 docs/failsafe_thresholds.md: 6af0586b02
 docs/flight_envelope.md: a9b79bfed0
 graphical-build-guide/flight-phases/WBS.md: 9038ee40ce
-tools/auw_ledger.py: 7affa45620
+tools/auw_ledger.py: c21f7571fe
 tools/flight_envelope_endurance.py: ca7e5b160e
 -->
 <!-- markdownlint-disable MD033 MD036 MD041 -->
@@ -211,7 +211,7 @@ aircraft with PACE (Primary / Alternate / Contingency / Emergency) failover [roo
 | Rated thrust per fan | 5.22 lbf (83.60 ozf, 2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle | [REF-EDF-003] second sheet |
 | Total nacelle thrust | 18.81 lbf (8,532 gf, 83.7 N) — includes the 0.9 tandem factor (ASSUMED until a thrust-stand test) | `current-specification/flight_limits.json` |
 | Battery | 6S, two cells (4.4 Ah pair) on a payload mission | `docs/flight_envelope.md`; `docs/BATTERY_SPLIT_OPTIONS.md` |
-| AUW, two cells + 8.0 oz payload | 15.65 lbm (7,097 g) — **provisional** | `docs/flight_envelope.md` |
+| AUW, two cells + 8.0 oz payload | 15.66 lbm (7,104 g) — **provisional** | `docs/flight_envelope.md` |
 | T/W, two cells + payload | 1.20 (design floor 1.2) | computed |
 | Nacelle tilt range | −5° to +135° (140° span); **0° = horizontal (cruise), 90° = vertical (hover)** | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Payload | 8.0 oz (226.8 g) in a 4 in × 3 in × 3 in (102 × 76 × 76 mm) bay | `README.md` |
@@ -377,7 +377,7 @@ The aircraft shall be operated under 14 CFR Part 107 [REF-FAA-002]:
 | Cloud clearance | ≥ 500 ft below, ≥ 2,000 ft horizontal | [REF-FAA-002 §107.51(d)] |
 | Operating hours | Daylight, or civil twilight with anti-collision lighting | [REF-FAA-002 §107.29] |
 | Line of sight | Unaided VLOS by the RPIC or VO throughout the flight | [REF-FAA-002 §107.31] |
-| Registration | Required above 0.55 lbm (250 g); this aircraft is 15.65 lbm | [REF-FAA-001 §48.25] |
+| Registration | Required above 0.55 lbm (250 g); this aircraft is 15.66 lbm | [REF-FAA-001 §48.25] |
 <!-- /AUTO:reg_limits -->
 
 > **NOTE**
@@ -395,12 +395,12 @@ The aircraft shall be operated under 14 CFR Part 107 [REF-FAA-002]:
 | Never-exceed speed | 87 kt | The regulatory ceiling. **Not an aerodynamic limit.** Actual top speed not established. |
 | Tilt range | −5° to +135° | Hard stops; above θ_hover the vertical T/W falls to 0.85 at +135° (Ch. 11) |
 | Minimum T/W for flight | 1.2 (hover control floor, WA-R18) | `docs/flight_envelope.md` §3.2 |
-| Density altitude at T/W = 1.2 | about 100 ft | First-order estimate; a hot-day launch at a moderate-elevation site can reach it |
+| Density altitude at T/W = 1.2 | about 0 ft | First-order estimate; a hot-day launch at a moderate-elevation site can reach it |
 | Transition sweep (90° ↔ 0°) | **Initiate no lower than 20 ft (6.1 m) AGL** | Conservative pre-validation policy [`docs/flight_envelope.md` §5] |
 | Phase 5 first-flight transition | ≥ 8 m (26 ft) AGL | `graphical-build-guide/flight-phases/WBS.md` Phase 5 |
 | Payload | ≤ 8.0 oz (226.8 g); the third battery cell shall not be carried on a payload mission | `docs/flight_envelope.md` |
 | 64 mm EDF RPM redline | **Not established** | `docs/flight_envelope.md` §2.2 |
-| Crosswind | **Not established** (hover bank-authority bound ≈ 33.7° is not a limit) | `docs/flight_envelope.md` §4 |
+| Crosswind | **Not established** (hover bank-authority bound ≈ 33.6° is not a limit) | `docs/flight_envelope.md` §4 |
 | Stall speed | **Not established** — CL_max unknown for the built wing section | `docs/flight_envelope.md` banner |
 <!-- /AUTO:design_limits -->
 
@@ -486,7 +486,7 @@ The RPIC shall, before every flight:
 
 1. Confirm the site, time and weather meet Ch. 3.1: daylight (or twilight with lights), 3 SM
    visibility, cloud clearance, no operation beyond VLOS.
-2. Compute density altitude. Do not fly if it exceeds about <!--V:da_floor-->100<!--/V--> ft (Ch. 3.2).
+2. Compute density altitude. Do not fly if it exceeds about <!--V:da_floor-->0<!--/V--> ft (Ch. 3.2).
 3. Plan the flight to end **well before** the return-to-home trigger (Ch. 3.4). **Do not plan to
    the trigger.**
 4. Brief the VO on limits, the landing area, the emergency landing area and the abort call.
@@ -643,16 +643,16 @@ before the next.
 1. Climb to at least 8 m (26 ft) AGL for the first flights (never below 20 ft / 6.1 m).
 2. Sweep the nacelles from 90° toward 0° gradually while watching altitude and the ESC
    temperatures.
-3. Below **about <!--V:theta_pl-->56.3<!--/V-->° tilt**, thrust alone cannot support the aircraft; the wings must be carrying
-   weight, which needs **airspeed of <!--V:vmin_pl_40-->50.6<!--/V-->–<!--V:vmin_pl_20-->81.5<!--/V--> kt between 40° and 20° tilt** on the design table
+3. Below **about <!--V:theta_pl-->56.4<!--/V-->° tilt**, thrust alone cannot support the aircraft; the wings must be carrying
+   weight, which needs **airspeed of <!--V:vmin_pl_40-->50.8<!--/V-->–<!--V:vmin_pl_20-->81.6<!--/V--> kt between 40° and 20° tilt** on the design table
    (CL_max unverified) [`docs/flight_envelope.md` §1].
 
 > **CAUTION** *(WARNING if people are under or near the aircraft.)*
 >
-> **Below about <!--V:theta_pl-->56.3<!--/V-->° nacelle tilt (two cells with payload), the aircraft cannot hold altitude on
+> **Below about <!--V:theta_pl-->56.4<!--/V-->° nacelle tilt (two cells with payload), the aircraft cannot hold altitude on
 > thrust alone**, and the design table shows wing-borne flight needs airspeeds this airframe is
 > not expected to reach. At 0° the minimum speed is above the <!--V:vne-->87<!--/V--> kt Part 107 ceiling
-> [`docs/flight_envelope.md` §1]. The RPIC shall not leave hover-class tilt (≥ <!--V:theta_pl-->56.3<!--/V-->°) in any step
+> [`docs/flight_envelope.md` §1]. The RPIC shall not leave hover-class tilt (≥ <!--V:theta_pl-->56.4<!--/V-->°) in any step
 > of the Phase 5 ladder unless the flight-test cards for that step state the expected altitude
 > loss and the ESC, battery and tether margins. The Phase 5 forward-flight circuit is a design
 > goal that **conflicts with this table** and shall be resolved by the owner (Appendix B).
@@ -723,15 +723,15 @@ The payload shall be secured and its mass recorded before loading.
 | 120° | 1.04 | Backing thrust |
 | 130° | 0.92 | Backing thrust |
 | +135° (hard stop) | **0.85** | Thin margin over weight — hold only briefly |
-| ≈ 56.3° | 1.00 | Critical angle: thrust equals weight |
+| ≈ 56.4° | 1.00 | Critical angle: thrust equals weight |
 <!-- /AUTO:tilt_table -->
 
-- **Hover bank authority.** The thrust margin allows at most about <!--V:bank_pl-->33.7<!--/V-->° of bank at full hover
+- **Hover bank authority.** The thrust margin allows at most about <!--V:bank_pl-->33.6<!--/V-->° of bank at full hover
   weight. That is a control-authority bound, **not** a crosswind limit.
 - **Reynolds number.** The wing runs at Re about 1.8 × 10⁵ at 40 kt. The laminar separation bubble
   may influence stall, which is unmeasured.
 - **Wing lift.** At 0° tilt, the wings alone cannot carry weight below about 100 kt.
-  Sustained forward flight below about <!--V:theta_pl-->56.3<!--/V-->° tilt is therefore not available (Ch. 8.3 WARNING).
+  Sustained forward flight below about <!--V:theta_pl-->56.4<!--/V-->° tilt is therefore not available (Ch. 8.3 WARNING).
 - **Crosswind and gust response:** not established; Phase 9 data fill it.
 
 ---
@@ -891,15 +891,15 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 <!-- AUTO:performance -->
 | Parameter | Value | Status |
 | --- | --- | --- |
-| AUW, two cells + payload | 15.65 lbm (7,097 g) | Provisional |
-| AUW, two cells, no payload | 15.15 lbm (6,871 g) | Provisional |
+| AUW, two cells + payload | 15.66 lbm (7,104 g) | Provisional |
+| AUW, two cells, no payload | 15.16 lbm (6,878 g) | Provisional |
 | T/W (payload / no payload) | 1.20 / 1.24 | Computed; no tandem loss |
 | Hover current, two cells + payload | 199 A planning (191 A nominal) | Computed |
 | Hover endurance to RTH trigger | 56 s planning (66 s nominal) with payload; 58 s / 70 s without | Computed |
 | Hover endurance, three cells, no payload | 76 s planning (90 s nominal) | Computed |
 | Derived mission endurance target | 318 s | **Not met** |
-| Critical tilt angle | 56.3° (53.6° without payload) | Computed |
-| Hover bank bound | 33.7° | Control-authority bound |
+| Critical tilt angle | 56.4° (53.7° without payload) | Computed |
+| Hover bank bound | 33.6° | Control-authority bound |
 | Max demonstrated crosswind | Not established | Phase 9 target ≥ 10 kt hover |
 | Transition altitude excursion target | ≤ 0.5 m | Post-tuning target; not demonstrated |
 <!-- /AUTO:performance -->
@@ -946,7 +946,7 @@ The manual shall not be released for flight while any gate below is open.
 
 | # | Blocker | Effect on this manual |
 | --- | --- | --- |
-| 1 | Mass truth: AUW may exceed <!--V:auw_pl_g-->7,097<!--/V--> g; T/W may be below <!--V:tw_floor-->1.2<!--/V--> | Ch. 1, 3, 5, 14 |
+| 1 | Mass truth: AUW may exceed <!--V:auw_pl_g-->7,104<!--/V--> g; T/W may be below <!--V:tw_floor-->1.2<!--/V--> | Ch. 1, 3, 5, 14 |
 | 2 | Nozzle drive datum | Ch. 2.2, 12.8 |
 | 3 | Tilt actuator and non-self-locking train | Ch. 2.2, 12.8 |
 | 4 | Landing gear not cleared | Ch. 2.1, 8.4 |
@@ -957,8 +957,8 @@ The manual shall not be released for flight while any gate below is open.
 ### B.2 Conflicts this draft found
 
 1. **Transition vs. the V_min table.** Phase 5 calls for sweeping to 0° tilt and a forward-flight
-   lap; `docs/flight_envelope.md` says wing-borne flight needs <!--V:vmin_pl_40-->50.6<!--/V-->–100 kt that the airframe is not
-   expected to reach, and thrust alone cannot hold altitude below about <!--V:theta_pl-->56.3<!--/V-->°. Owner decision needed
+   lap; `docs/flight_envelope.md` says wing-borne flight needs <!--V:vmin_pl_40-->50.8<!--/V-->–100 kt that the airframe is not
+   expected to reach, and thrust alone cannot hold altitude below about <!--V:theta_pl-->56.4<!--/V-->°. Owner decision needed
    on what the first transition actually demonstrates.
 2. **Endurance.** <!--V:t_PLANNING_pl-->56<!--/V--> s hover to the RTH trigger against a <!--V:target_s-->318<!--/V--> s mission need.
 3. **ESC thermal limit.** 100 °C (firmware) vs 85/95 °C (failsafe document).

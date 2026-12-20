@@ -278,8 +278,8 @@ PED_T_PORT, PED_T_STBD = 6.0, 9.5                   # winch_packaging_fit stack 
 PED_Y = 24.0                                        # ASSUMED pedestal length along Y
 PED_FOOT_T, PED_FOOT_Y = 4.0, 40.0                  # ASSUMED foot on the panel, through-bolted
 M3_CLR = 3.4                                        # M3 clearance (through-bolt, FM3)
-SERVO_ENV = (37.2, 23.0, 19.0)                      # REF-SENSOR-070 STS3032-C036 (X shaft, Y, Z)
-SERVO_Y0 = -11.5                                    # REF-SENSOR-070: output on the body axis
+SERVO_ENV = (31.9, 32.0, 12.0)                      # REF-SENSOR-071 STS3032 (X shaft, Y ears, Z thick); 4 x D2.5 ear holes, ears 20.5-22 mm from bottom
+SERVO_Y0 = -8.21                                    # REF-SENSOR-071: output 8.21 mm from the forward ear end, long side aft
 CRADLE_WALL = 2.0                                   # ASSUMED
 SOL_D, SOL_L = 12.0, 24.0                           # winch_packaging_fit catch solenoid
 SOL_Y0 = 12.0
@@ -352,7 +352,7 @@ def _pedestal_block(t, x_c):
 
 
 def make_winch_pedestal_port():
-    """Port pedestal (X 19..25) + STS3032-C036 cradle (X 25..62.2, REF-SENSOR-070).  The servo
+    """Port pedestal (X 19..25) + STS3032 cradle (X 25..62.2, REF-SENSOR-070).  The servo
     is coaxial with the spool; its second output shaft (dual-shaft C036) points outboard, unused."""
     ped = _pedestal_block(PED_T_PORT, 22.0)
     sx, sy, sz = SERVO_ENV
@@ -407,7 +407,7 @@ def make_winch_dog_coupler():
     return bsub(bunion(hub, *pins), bore, screw, axle)
 
 
-#: Single line, fairlead on the centreline (owner 2026-12-20): the STS3032-C036 servo
+#: Single line, fairlead on the centreline (owner 2026-12-20): the STS3032 servo
 #: (REF-SENSOR-070) is slim enough that the spool stays centred over the fairlead.
 #: Part frame = hull
 #: X about the centreline, Y about the tilt pivot.

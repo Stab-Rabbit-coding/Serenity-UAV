@@ -98,10 +98,11 @@ payload hanging under the aircraft. This is the concrete reason R3 exists.
 
 ### 3.1 Motor — SPT5425LV + LibreServo v2 (Rev C; supersedes the Rev B STS3215 selection)
 
-> **SUPERSEDED 2026-12-20 (owner): Feetech STS3032-C036 (REF-SENSOR-070).** On the
+> **SUPERSEDED 2026-12-20 (owner): Feetech STS3032, standard single-shaft (REF-SENSOR-071;
+> the dual-shaft C036, REF-SENSOR-070, was also offered and also fits).** On the
 > belly panel the SPT5425LV's 40.5 mm body cut the starboard lower hull wall with the
-> spool on the centreline (`tools/winch_packaging_fit.py`). The STS3032-C036 is
-> 37.2 mm flange to flange in a 23 x 19 mm section and clears the hull and every other
+> spool on the centreline (`tools/winch_packaging_fit.py`). The STS3032 is
+> 31.9 mm along the shaft, 32 x 12 mm across the ears, mounted long side aft, and clears the hull and every other
 > cargo item with the spool and the fairlead on the centreline. Stall 4.5 kgf·cm at
 > 6 V and 3.5 at 4.8 V, so about 4.0 kgf·cm at RAIL-2 5.4 V (linear interpolation,
 > ESTIMATE) against the 3.2 kgf·cm requirement (§4.2); rated 1.5 kgf·cm at 6 V against
@@ -1062,7 +1063,7 @@ See §3.3. All six are new STLs from
 > the hull (entanglement). Owner rule: the line shall fail safe with a controlled,
 > not catastrophic, shed that avoids entanglement; the single line does this with
 > no power (slip pays out tooth by tooth, then the line leaves the drum, §3.6).
-> With the STS3032-C036 servo (§3.1 note) the winch and the fairlead are on the
+> With the STS3032 servo (§3.1 note) the winch and the fairlead are on the
 > centerline, so the slung load adds no roll trim. Slip stays 8.0 N; pawl spring 1.0 N.
 > The withdrawn 2:1 text follows for the record.
 >

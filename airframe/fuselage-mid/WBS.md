@@ -779,7 +779,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     shall fail safe with a controlled shed that avoids entanglement; an anchored end cannot shed a snag without
     power). Single line, winch and fairlead 0.30 in port, slip 8.0 N; payload CG 0.30 in port (about 2.4 oz-in roll
     trim, ESTIMATE). Snatch parts and anchor hardware removed; heaviest payload T/W back to 1.20.
-    FINAL 2026-12-20 (owner): servo -> Feetech STS3032-C036 (REF-SENSOR-070, owner-supplied spec); it clears the hull
+    FINAL 2026-12-20 (owner): servo -> Feetech STS3032 standard (REF-SENSOR-071; owner chose over C036); clears hull
     centred, so winch, fairlead and payload are back on the centreline (WINCH_X 0). Saves 39 g. Open: price, cradle
     retention strap, confirm the TTL bus on J_FLEX (spec 5.1.1), torque at 5.4 V is an interpolation.
     FINDING: with 39 g less aft of the pivot, hover_trim_rcs projected CG is 1.263 mm aft of the pivot against the
