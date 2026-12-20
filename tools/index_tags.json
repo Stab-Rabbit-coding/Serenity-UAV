@@ -2589,6 +2589,22 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_winch_motor_mount.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -2597,7 +2613,39 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_winch_pawl.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_pedestal_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_winch_spool.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -20769,8 +20817,14 @@
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_motor_mount.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pawl.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pedestal_port.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
@@ -21157,8 +21211,14 @@
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_motor_mount.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pawl.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pedestal_port.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
