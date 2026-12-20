@@ -1026,6 +1026,12 @@ See §3.3. All six are new STLs from
 > so flight with a slung load is limited to 2.5 g load factor, which keeps
 > margin below the shed point. This load-factor limit belongs in the operating
 > limits of the Operator's Manual.
+>
+> **Belly panel fastener minimum spec (owner 2026-12-20):** with the winch on the
+> panel (H1-B), each captive quarter-turn fastener and its receptacle shall carry
+> at least 5.32 lbf (23.7 N) ultimate tension, and shall hold 21.9 lbf (97.5 N)
+> at line break without the panel releasing. Source: `tools/belly_panel_fastener_load.py`
+> (WBS HATCH-FAST-1). Fastener selection is a Theme H deliverable.
 
 1. **★ CONTAINMENT — implement all five FM fixes before any flight with a slung
    load (§3.10.3).** Circlip grooves + external circlips (FM1, replaces the

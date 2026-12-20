@@ -17316,6 +17316,13 @@
       ],
       "archived": false
     },
+    "tools/belly_panel_fastener_load.py": {
+      "description": "Belly service panel fastener loads with the winch and Cargo Observer on the panel (H1-B).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/bhd02_option_study.py": {
       "description": "BHD-02 option study: geometry and loads for the three owner decisions.",
       "tags": [
@@ -18752,6 +18759,13 @@
     },
     "tools/tests/test_bay_a_thermal_budget.py": {
       "description": "test_bay_a_thermal_budget.py -- lumped thermal network for the Bay A",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_belly_panel_fastener_load.py": {
+      "description": "Tests for tools/belly_panel_fastener_load.py.",
       "tags": [
         "build-tooling"
       ],
@@ -23549,6 +23563,7 @@
       "tools/auw_ledger.py",
       "tools/bake_hull_frame.py",
       "tools/bay_a_thermal_budget.py",
+      "tools/belly_panel_fastener_load.py",
       "tools/bhd02_option_study.py",
       "tools/bhd10_aft_strip_options.py",
       "tools/blender_drawing_views.py",
@@ -23743,6 +23758,7 @@
       "tools/tests/test_bay_a_fwd_mounts.py",
       "tools/tests/test_bay_a_fwd_routes.py",
       "tools/tests/test_bay_a_thermal_budget.py",
+      "tools/tests/test_belly_panel_fastener_load.py",
       "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_cargo_duct_layout_fit.py",
       "tools/tests/test_check_agents_size.py",
