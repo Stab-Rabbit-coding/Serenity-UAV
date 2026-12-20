@@ -776,7 +776,9 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     other cargo items but puts the drum off the fairlead plane. DECIDED 2026-12-20 (owner): winch AND fairlead
     (and hook recess, line guard) shift 0.30 in to port (WINCH_X 7.5); winch_packaging_fit PASS, duct tool fails only on
     the Observer (Theme A resize). Ledger lateral CG -0.2 -> 0.0 mm. Snatch-block 2:1 rig (owner ask) awaits a choice on
-    the anchor release, slip setting and reach.
+    the anchor release, slip setting and reach. DECIDED 2026-12-20 (owner): 2:1 with a solenoid
+    release at the anchor (X -7.5, 0.30 in stbd), slip reset to 4.0 N line tension (load sheds at 8.0 N), reach about
+    2.4 ft; spec section 8 note. Open: snatch block + anchor release parts, slip collar reset, release wiring.
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
     still FAILS on pre-existing items: tilt controller board vs hull (83 mm3) and vs worm (1,003 mm3
     each side, TC-BOARD), chin nodes N1/N3 vs hull (11 mm3), gap-only on the chin shelf and N4.

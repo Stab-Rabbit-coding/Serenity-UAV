@@ -1,9 +1,9 @@
 <!-- SYNC-STAMP
-parent commit: e58385c
-source digest: c274456b4190
+parent commit: da6e188
+source digest: 4bdf853016c3
 current-specification/auw_ledger.json: 8d3e149bbd
 current-specification/flight_limits.json: 1c66f71728
-docs/CARGO_WINCH_SPECIFICATION.md: 99199bd6ce
+docs/CARGO_WINCH_SPECIFICATION.md: a009c45e55
 docs/FIRST_FLIGHT_READINESS.md: b24b714027
 docs/POWER_DISTRIBUTION.md: 1f7533e9d9
 docs/failsafe_thresholds.md: 6af0586b02

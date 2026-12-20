@@ -1032,6 +1032,26 @@ See §3.3. All six are new STLs from
 > at least 5.32 lbf (23.7 N) ultimate tension, and shall hold 21.9 lbf (97.5 N)
 > at line break without the panel releasing. Source: `tools/belly_panel_fastener_load.py`
 > (WBS HATCH-FAST-1). Fastener selection is a Theme H deliverable.
+>
+> **2:1 snatch-block rig (owner 2026-12-20, supersedes the single-line hoist
+> where they differ):** the winch and fairlead sit 0.30 in (7.5 mm) to port of the
+> centerline (servo clearance to the starboard wall). The line runs from the
+> drum through the fairlead, down round a snatch block on the cargo hook, and
+> back up to an anchor on the hull 0.30 in to starboard, so the load hangs on
+> the centerline. Consequences, each a requirement until the hardware is built:
+> 1. **Anchor release (R5).** A fixed anchor would hold a snagged load after the
+>    line pays off the spool. The anchor shall carry its own fail-safe solenoid
+>    release, fired by the same shed command and by loss of power, as §3.5.
+> 2. **Slip setting.** Each line carries half the load, so the slip shall be
+>    reset to 4.0 N (0.90 lbf) of line tension to keep shedding the load at
+>    8.0 N (1.80 lbf), the OD-15 point; the 2.5 g slung-flight limit stands.
+> 3. **Reach.** The 1,500 mm of line gives about 2.4 ft of hook travel (half
+>    the line less the fairlead-to-anchor run). More line, if needed, fits the
+>    4.8 mm of unused drum width (to be checked).
+> 4. **Hoist speed** halves at the hook for the same spool speed.
+> 5. **Belly panel:** the anchor is a second load point beside the fairlead;
+>    the fastener minimum spec is unchanged (total load the same).
+> Parts to design (S7): snatch block on the hook, anchor boss with release.
 
 1. **★ CONTAINMENT — implement all five FM fixes before any flight with a slung
    load (§3.10.3).** Circlip grooves + external circlips (FM1, replaces the
