@@ -746,7 +746,7 @@
     },
     {
       "Ref": "WIRE-28AWG-STP",
-      "Description": "28AWG shielded twisted pair — servo signal + DSHOT leads",
+      "Description": "28AWG shielded twisted pair — servo signal + ESC command leads",
       "Category": "Wiring",
       "Qty": "1",
       "Unit_Mass_g": "20",
@@ -755,7 +755,20 @@
       "Supplier_PN_or_Search": "28AWG shielded twisted pair signal cable 5m",
       "Est_Unit_Price_USD": "15.00",
       "Est_Total_Price_USD": "15.00",
-      "Notes": "Minimise EMI near avionics bays; use shielded for DSHOT and servo signal runs"
+      "Notes": "Minimise EMI near avionics bays; use shielded for ESC command (CAN-FD + RS-485; Open-Secure-ESC J2/J3) and servo signal runs; NAC-64-SERVO-PAIR option A (owner 2026-12-20): each nacelle run must be MAX OD 0.087 in (2.2 mm) to fit its spar-bore wall lune and the 0.094 in (2.4 mm) pod lune channel - servo RS-485 data pair in the ventral lune; ESC command as one 2-pair cable (CAN-FD pair + RS-485 pair, both ESCs on each bus: ASSUMED) in the aft lune; split in the disconnect bay (ASSUMED); OD UNVERIFIED: measure before purchase (tools/nacelle64_lune_leads.py)"
+    },
+    {
+      "Ref": "WIRE-26AWG-NSV-PWR",
+      "Description": "26 AWG 2-core twisted power pair — nacelle nozzle-servo F_NOZ feed (one per nacelle; spar-bore fore lune)",
+      "Category": "Wiring",
+      "Qty": "2",
+      "Unit_Mass_g": "2.3",
+      "Total_Mass_g": "4.6",
+      "Supplier": "DigiKey / Mouser",
+      "Supplier_PN_or_Search": "26 AWG 2-conductor silicone or PTFE pair OD 0.087 in (2.2 mm) max",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "NAC-64-SERVO-PAIR option A (owner 2026-12-20): Flight Engineer 6 V servo BEC -> spar-bore fore wall lune -> pod lune channel -> feed gallery -> ESC A logic bay -> servo stub -> KST CM07. MAX OD 0.087 in (2.2 mm) to fit the lune and the 0.094 in (2.4 mm) channel. Gauge 26 AWG ASSUMED (no part chosen; OD UNVERIFIED): 0.134 ohm/m computed from the ASTM B258 diameter (0.0159 in / 0.405 mm) and 100 % IACS copper; a 3.3 ft (1.0 m) run ASSUMED (fuselage leg set in Theme H) gives 0.18 V loop drop at the 0.67 A CM07 stall. Mass = copper-only lower bound 2 x 0.1288 mm2 x 1.0 m x 8.89 g/cm3 = 2.3 g per pair (ESTIMATE). Paths: lune_leads_64mm_path.scad."
     },
     {
       "Ref": "CONDUIT-PTFE",
@@ -996,13 +1009,13 @@
       "Description": "wing_port/stbd_s1223_revo.stl — Wing pair; section S1223/t17.7 (root) / S1223/t26.7 (tip) — Rev T1",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "57.1",
-      "Total_Mass_g": "114.2",
+      "Unit_Mass_g": "57.5",
+      "Total_Mass_g": "115",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG (20% CF) — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T1 (2026-08-29): 0.15mm / 40% gyroid / 4 walls. THE SECTION IS NOT AN S1223 — it is the S1223 CAMBER LINE with the thickness envelope scaled x1.46 (root) and x2.20 (tip) to swallow the D20.4 fixed CF spar. Re-derived from the tabulated UIUC coordinates (REF-CAD-006): max t/c 17.72%/26.71% at 19.8% chord; max camber 8.67% at 49.0% chord (UNSCALED — identical to baseline); LE radius 0.0533c/0.1211c. The Rev O note this replaces (t/c=12.14% max camber=8.65%; CL=1.55 at 3deg AoA) describes the TRUE S1223 and DOES NOT apply to this part: CL_max, L/D and the cruise-lift figure are all UNVERIFIED for the built section pending XFOIL/RANS at Re 1.3-1.8e5. Mass 118->124 g/side from the thicker skins. SCAD: airframe/openscad/wings/wings_s1223_revo.scad; spec: docs/WING_ATTACH_INTERFACE.md S4A Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 101 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev T1 (2026-08-29): 0.15mm / 40% gyroid / 4 walls. THE SECTION IS NOT AN S1223 — it is the S1223 CAMBER LINE with the thickness envelope scaled x1.46 (root) and x2.20 (tip) to swallow the D20.4 fixed CF spar. Re-derived from the tabulated UIUC coordinates (REF-CAD-006): max t/c 17.72%/26.71% at 19.8% chord; max camber 8.67% at 49.0% chord (UNSCALED — identical to baseline); LE radius 0.0533c/0.1211c. The Rev O note this replaces (t/c=12.14% max camber=8.65%; CL=1.55 at 3deg AoA) describes the TRUE S1223 and DOES NOT apply to this part: CL_max, L/D and the cruise-lift figure are all UNVERIFIED for the built section pending XFOIL/RANS at Re 1.3-1.8e5. Mass 118->124 g/side from the thicker skins. SCAD: airframe/openscad/wings/wings_s1223_revo.scad; spec: docs/WING_ATTACH_INTERFACE.md S4A Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 57.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NACELLE-PORT",
@@ -2516,14 +2529,27 @@
       "Ref": "BUSH-TILT-4MM",
       "Description": "Flanged bronze sleeve bushing 4mm ID x 8mm OD x 5mm — tilt drive shaft support",
       "Category": "Bearing",
-      "Qty": "4",
+      "Qty": "2",
       "Unit_Mass_g": "1.5",
-      "Total_Mass_g": "6",
+      "Total_Mass_g": "3.0",
       "Supplier": "Igus / McMaster-Carr / Misumi",
       "Supplier_PN_or_Search": "flanged oil-impregnated bronze sleeve bearing 4x8x5mm",
       "Est_Unit_Price_USD": "1.50",
-      "Est_Total_Price_USD": "6.00",
-      "Notes": "Rev T1c (2026-08-30). Two per side: one in the fuselage root flange, one in the wing tip rib. FUSELAGE SEAT GETS NO BOSS OF ITS OWN, and that is a finding not an omission: the boss-margin rule (bore + 2 x 4.85) wants Ø17.75, but the root mortise forward face is only 4.50 mm from the shaft axis, so any compliant boss is cut in half by the mortise -- and shrinking it to fit leaves 0.48 mm of wall, under this repo 1.16 mm floor. The bonded root flange (PRINT-WING-ROOT-FLANGE) solves it for free: 5 mm of solid material on the inner wall face plus 2 mm of skin behind it gives 7 mm of bearing length, more than a boss would have. Seat Ø8.05 slip fit, bonded with West System 105/206. NOT a rolling bearing: the duty is a slow-oscillating 0.050 N.m shaft, where a sleeve bushing outlives a miniature ball race and costs a quarter as much."
+      "Est_Total_Price_USD": "3.00",
+      "Notes": "** OWNER 2026-12-19 (NAC-64-TILT-BUSH option B): INBOARD (fuselage root flange) bushings only; the outboard wing-tip pair is now BUSH-TILT-4X6. ** Rev T1c (2026-08-30). Two per side: one in the fuselage root flange, one in the wing tip rib. FUSELAGE SEAT GETS NO BOSS OF ITS OWN, and that is a finding not an omission: the boss-margin rule (bore + 2 x 4.85) wants Ø17.75, but the root mortise forward face is only 4.50 mm from the shaft axis, so any compliant boss is cut in half by the mortise -- and shrinking it to fit leaves 0.48 mm of wall, under this repo 1.16 mm floor. The bonded root flange (PRINT-WING-ROOT-FLANGE) solves it for free: 5 mm of solid material on the inner wall face plus 2 mm of skin behind it gives 7 mm of bearing length, more than a boss would have. Seat Ø8.05 slip fit, bonded with West System 105/206. NOT a rolling bearing: the duty is a slow-oscillating 0.050 N.m shaft, where a sleeve bushing outlives a miniature ball race and costs a quarter as much."
+    },
+    {
+      "Ref": "BUSH-TILT-4X6",
+      "Description": "Plain bronze sleeve bushing 4mm ID x 6mm OD x 5mm -- outboard tilt-shaft support in the wing-tip boss",
+      "Category": "Bearing",
+      "Qty": "2",
+      "Unit_Mass_g": "0.6",
+      "Total_Mass_g": "1.2",
+      "Supplier": "Igus / McMaster-Carr / Misumi",
+      "Supplier_PN_or_Search": "plain oil-impregnated bronze sleeve bearing 4x6x5mm (PN UNVERIFIED)",
+      "Est_Unit_Price_USD": "1.00",
+      "Est_Total_Price_USD": "2.00",
+      "Notes": "OWNER 2026-12-19 (NAC-64-TILT-BUSH option B). Bonded flush in a 6.05 mm (0.238 in) seat, 5 mm deep, in the wing-tip boss (wings_s1223_revo.scad wing_tip_shaft_bushing_seat). The tip section at station 53.6 is 8.06 mm (0.317 in) deep, so a 4x8 sleeve would leave 0.28 mm to the AK7455 PCB pocket; this leaves 1.28 mm (0.050 in), wall 2.0 mm. Mass ESTIMATE: 78.5 mm3 at the density implied by the BUSH-TILT-4MM row; length 5 mm ASSUMED until bought. No supplier datasheet held: PN and dimensions UNVERIFIED."
     },
     {
       "Ref": "GEAR-TILT-FUS-38T",
@@ -2634,13 +2660,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "323.7",
-      "Total_Mass_g": "647.4",
+      "Unit_Mass_g": "320.4",
+      "Total_Mass_g": "640.8",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 322.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 323.9 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",

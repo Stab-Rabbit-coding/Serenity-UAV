@@ -108,8 +108,8 @@ FDM unit, or a repository.
 | 200 | Theme N build-guide review (umbrella) | Umbrella | Theme B, S29; kids below | Nine open sub-items; each is an open step in the build guide. |
 | 232 | NAC-64-FAIR-CFD | Re-scope | Theme N S2, after FDM-U2 | Re-run the OD-17 junction CFD once the tip fairing is re-skinned. |
 | 235 | NAC-64-ASM-POD-MANIFOLD | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Re-shelled pods are new meshes; re-test the loader on them. |
-| 240 | NAC-64-NAV-CROSS | Agent, open | Theme N S2 | Owner decided 2026-12-19: through the spar-bore centre twist. Measure the lead OD, draw the pod exit, add to `--stage wires`. |
-| 256 | NAC-64-TILT-BUSH | Agent, open | Theme N S6, after PR #338 | Bushing seats need the wing tip pad; PR #338 rebuilds the wing. |
+| 240 | NAC-64-NAV-CROSS | Closed 2026-12-19 | Theme N S2 | Routed through the spar-bore centre twist, channel cut, pods re-baked (PR 339). Owner: the BOM max OD 0.087 in (2.2 mm) is the purchase spec; no measurement owed. |
+| 256 | NAC-64-TILT-BUSH | Wing side closed 2026-12-19 | Theme N S6; hull seat Theme H | Owner chose B: 4 x 6 plain sleeve in a wing-tip boss (drawn, baked). The inboard hull seat stays open. |
 | 259 | NAC-64-ESC-RETAIN | Owner decision | Theme N S4 follow-on | Checked 2026-12-19: the boards are captive, not held, with 0.024 in of play per side. The owner chooses the retention; RTV dots in the mount gap are recommended. |
 | 261 | NAC-64-SPAR-LEN | Agent, open | Theme N S6, after PR #338 | Cut length follows the wing root and the OD-17 joint shift; compute on the re-shelled wing. |
 | 263 | NAC-64-TRUN-C0 | CLOSED | Theme N S6 (done) | Re-run: fs 3.41 on 2 x 6804-ZZ. |
@@ -135,14 +135,14 @@ FDM unit, or a repository.
 | 861 | Thin walls made by other cuts (44 cells) | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Voxel screen found real clusters; re-run on the re-shelled pod. |
 | 876 | NAC-64-OD17-BREACH | Closed 2026-12-19 | Theme N (S4) | Re-measured on the re-baked pods (`tools/nacelle64_od17_skin_check.py`). One 0.040 in spot was fixed by extending the X3 pad to all four feeds. Every skin is now at least 0.063 in, and the CAUTION is withdrawn. |
 | 906 | NAC-64-SERVO-RAIL | Move | Theme D S27 (fuse BOM row); P3 (stall timeout) | Fuse part is a BOM row; the stall timeout under 100 ms is a bench setting. |
-| 914 | NAC-64-SERVO-PAIR | Agent, open | Theme N S2, after FDM-U2 | Choose the wire, draw the pod exit, add it to `--stage wires`. |
+| 914 | NAC-64-SERVO-PAIR | Closed 2026-12-20 | Theme N S2 | Owner option A: servo data, servo power and DSHOT leads one per free spar lune, pod channels cut (`tools/nacelle64_lune_leads.py`), `--stage wires` LUNE OK; BOM WIRE-26AWG-NSV-PWR. |
 | 956 | SERVO-01.c (U8 bench) | Carry | P3 (bench) | Flap load, fail-open, refit. |
 | 970 | NAC-64-GW-V2 | Move | Theme A, S18 (gateway) | Gateway spec and board; command path per KTD4 of the nozzle-servo plan. |
 | 974 | CENSUS-01 | Move | Theme H, S11 (FreeCAD catalog run) | Needs FreeCAD on the owner workstation; the cloud container has none. |
 | 1012 | NAC-64-ESC-COVER-RENDER | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Covers regenerate on the new skin; fix the offset-grid self-touch there. |
 | 1022 | NAC-64-BAYB-SHROUD | Carry | Theme N S4 gates: FDM-U3, then P2 | Decision A1 is built through NAC-64-ESC-BAYS; doublers, discharge slots and webs close with its gates. |
 | 1069 | NAC-64-SPECK | Re-scope | FDM-U2 nacelle re-shell (PR #338) | A zero-volume sliver in the old pod. |
-| 1177 | NAC-64-ASM-04 | Agent, open | Theme N S5 follow-on, after FDM-U2 | Add 6804 bearings, phase and nav leads, and hull clearance at tilt to the check. |
+| 1177 | NAC-64-ASM-04 | Agent, open (narrowed 2026-12-19) | Theme N S5 follow-on | 6804 pair, hull clearance at tilt (3.137 in) and the nav lead are in the check; phase leads remain. |
 | 1194 | NAC-64-SAE (nacelle batch) | Umbrella | Theme N S5 follow-on | One owner decision held (below). |
 | 1210 | NAC-64-SAE owner decision (held at M3) | CLOSED | Theme N S5 (done) | Already decided 2026-12-12 by the fit choices under it (#2-56 covers, #6-32 studs); the box was never checked. |
 | 1248 | NAC-64-SVC-01 | Carry | Theme B, S29 and P2 | Install and remove path is adopted; the build guide must carry it and a fit trial proves it. |
@@ -163,7 +163,7 @@ FDM unit, or a repository.
 | 232 | NAC-64-TANDEM-FACTOR | Carry | P3 (thrust stand) | Ledger uses the owner 0.9 until a stand test. |
 | 256 | SPAR-20-AERO | Owner closed | PR #338 | Owner sign-off 2026-12-19; PR #338 closes the box. |
 | 280 | SPAR-20-ALLOW | Blocker | Theme N S6 exit; P1 | Buy a tube whose maker publishes flexural data; ASTM D7264 coupon before flight. |
-| 297 | WIRE-10AWG-MASS | Agent, open | Theme N S6, then Theme D S27 | The wing-side run is not drawn; re-derive length and mass, then the BOM row. |
+| 297 | WIRE-10AWG-MASS | Re-scoped 2026-12-19 | Theme H S9 | Nacelle + spar share set (1.54 m, 107 g lower bound); fuselage run filed as fuselage-mid FEED-10AWG-FUSE; BOM row updates once. |
 | 305 | NAC-64-WIRE-QUAL | Carry | P3 (bench), owner | Twist cycle test on the real spar length. |
 | 313 | NAC-64-FEED-THERM | Carry | P3 (bench); P1 (spar resin Tg) | Load-bank the four feed conductors in the spar. |
 | 320 | NAC-64-DESIGN-AMPS | Move | Theme F, S22; Theme C, S53 | Needs the flight-control allocation and the hover CG offset. |
@@ -172,7 +172,7 @@ FDM unit, or a repository.
 | 475 | OD17-FALLBACK-CLR | Dormant | Waits on NAC-64-WIRE-QUAL (P3) | Applies only if the wire qualification fails. |
 | 486 | NAC-64-WIRE-TWIST | Umbrella | Theme N S6; P3 | Two open sub-items below. |
 | 503 | Wire fatigue life (strain-life curve) | Carry | P3 (bench) | No strain-life curve for the strand temper was found. |
-| 506 | Real twist length and wing-side exit | Agent, open | Theme N S6, after PR #338 | Wing-side exit is not drawn. |
+| 506 | Real twist length and wing-side exit | Closed 2026-12-19 | Theme N S6 | Exit at the spar inboard mouth; 4.97 in (126 mm) free twist, 0.25 % strand shear; provisional on the SPAR-LEN datum. |
 
 ### `airframe/wings-nacelles/nacelles/WBS.md` (6)
 

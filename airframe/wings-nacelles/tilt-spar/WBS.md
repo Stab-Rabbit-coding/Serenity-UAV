@@ -312,6 +312,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     80 g). Also: the BOM previously named XT30 connectors on this wire; XT30 class is about 30 A,
     below the 44 A design current, and the drawn route ends at M3 stud ring terminals in the bay.
     Settle the Flight Engineer-end termination with the fuse study (NAC-64-FUSE-COORD).
+    2026-12-19 (Theme N part, baked parts): the nacelle + spar share is now set. Per nacelle,
+    pod runs 2 x 61.7 + 2 x 70.7 mm plus 4 x 126.2 mm in the spar (pod anchor to the spar
+    inboard mouth, NAC-64-WIRE-TWIST) = 769.6 mm; both nacelles 1.54 m (5.05 ft) = **107 g
+    LOWER BOUND** at 69.5 g/m, already above the 80 g row, before the fuselage run. The run from the
+    spar mouths to the Flight Engineer is fuselage work: filed as fuselage-mid FEED-10AWG-FUSE
+    (Theme H, S9). Update the BOM/ledger row once that run is drawn (one change, not two).
 - [ ] **NAC-64-WIRE-QUAL** — Owner OD-24 item 3 (2026-11-11): the four feed wires run **unbound**.
     Qualify the chosen 10 AWG wire by a cycle test on the real spar length: 140 deg twist per tilt
     cycle **plus the installed 0.65 in (16.5 mm) centreline channel bend**, to the service life. Ask
@@ -513,8 +519,16 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
     - [ ] Fatigue life: needs a strain-life curve for the strand temper; none was reachable
           (copper.org's property table is on a host outside the network allowlist). Measure it on the
           NAC-64-WIRE-QUAL bench at 0.44 % strand shear.
-    - [ ] Real twist length available in the spar bore, and the wing-side exit (not drawn): S6 wing
-          work.
+    - [x] Real twist length available in the spar bore, and the wing-side exit: S6 wing
+          work.  DONE 2026-12-19 (baked parts; `nacelle64_wire_twist.py --length 126.2`): the wires
+          leave the bore at the spar's INBOARD MOUTH (wing-side exit; the fuselage run onward is
+          Theme H, with NAV-LEAD-FUSE). Pod anchor local X 66.8 (spar tip 60.81 + 6) to the inboard
+          end 193.0 (tip + NAC-64-SPAR-LEN 132.2) gives up to **4.97 in (126 mm)** of free twist,
+          not 2.76 in (70 mm). At 126 mm: strand shear 0.25 % (was 0.44 %), bundle torque about
+          1.3 lbf*in (0.15 N*m), helix slack 0.014 in (0.36 mm) per wire. Still above the 0.10 %
+          target (needs 12.2 in (310 mm), more than the spar holds), so the WIRE-QUAL bench stays the
+          gate. Bind the wires to the wing only at the inboard mouth, never along the bore.
+          PROVISIONAL on the SPAR-LEN socket datum (Theme H).
 - [x] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** DONE 2026-11-29: as-built glove
     1.145 N (0.257 lbf) vs as-built end plate 0.806 N (0.181 lbf), +42 %; the glove does not win, OD-17
     end plate stands (brief, "Blockage sensitivity and the as-built glove retest"). Was RUNNING 2026-11-28: as-built
