@@ -1,12 +1,14 @@
 import re,sys
 s=open('/home/user/Serenity-UAV/avionics/kicad/Observer/kicads/Observer.kicad_pcb').read()
 fps=[m.start() for m in re.finditer(r'\n\t\(footprint ',s)]
-tot={'F.Cu':0,'B.Cu':0};rows=[]
+tot={'F.Cu':0.0,'B.Cu':0.0};rows=[]
 M=0.25 # courtyard margin per side, mm
 for i,a in enumerate(fps):
     b=fps[i+1] if i+1<len(fps) else s.find('\n\t(gr_',a); blk=s[a:b]
-    ref=re.search(r'\(property "Reference" "([^"]*)"',blk).group(1)
-    lay=re.search(r'\(layer "([^"]+)"',blk).group(1)
+    mref=re.search(r'\(property "Reference" "([^"]*)"',blk)
+    mlay=re.search(r'\(layer "([^"]+)"',blk)
+    if mref is None or mlay is None: continue
+    ref=mref.group(1);lay=mlay.group(1)
     xs=[];ys=[]
     for m in re.finditer(r'\(pad .*?\(at ([-\d.]+) ([-\d.]+)[^)]*\)\s*\(size ([-\d.]+) ([-\d.]+)\)',blk,re.S):
         x,y,w,h=map(float,m.groups());xs+=[x-w/2,x+w/2];ys+=[y-h/2,y+h/2]
