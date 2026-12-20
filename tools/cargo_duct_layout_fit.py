@@ -344,20 +344,24 @@ def winch_boxes(z_floor: float, hand: int = 1) -> tuple[list[Box], dict[str, flo
     centreline; hand -1 mirrors it (servo to starboard).  The line runs from the drum's
     forward-bottom tangent to the fairlead."""
     import winch_packaging_fit as wp
-    rmax = max(e[4] for e in wp.ELEMENTS if e[1] == "cyl")
-    zmin_box = min(e[6] for e in wp.ELEMENTS if e[1] == "box")
+    rmax = max(e[4] for e in wp.ELEMENTS_SPEC if e[1] == "cyl")
+    zmin_box = min(e[6] for e in wp.ELEMENTS_SPEC if e[1] == "box")
     oz = z_floor + max(rmax, -zmin_box) + wp.CLEARANCE_MM
     out = []
-    for name, kind, x0, x1, a, b, c, d in wp.ELEMENTS:
+    # S7 2026-12-20: the stack sits wp.WINCH_X off the centreline, away from its servo side, so
+    # the servo's outboard end clears the lower wall (winch_packaging_fit.py WINCH_X).
+    shift = -hand * wp.WINCH_X
+    for name, kind, x0, x1, a, b, c, d in wp.ELEMENTS_SPEC:
         if hand < 0:
             x0, x1 = -x1, -x0
+        x0, x1 = x0 + shift, x1 + shift
         if kind == "cyl":
             out.append(Box(f"winch {name}", x0, x1, WINCH_Y - a, WINCH_Y + a, oz - a, oz + a,
                            "fixed", serviceable=True))
         else:
             out.append(Box(f"winch {name}", x0, x1, WINCH_Y + a, WINCH_Y + b, oz + c, oz + d,
                            "fixed", serviceable=True))
-    drum_r = next(e[4] for e in wp.ELEMENTS if e[0] == "drum")
+    drum_r = next(e[4] for e in wp.ELEMENTS_SPEC if e[0] == "drum")
     return out, {"spool_z": oz, "drum_r": drum_r}
 
 

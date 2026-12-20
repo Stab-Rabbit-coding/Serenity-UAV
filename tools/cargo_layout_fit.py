@@ -474,7 +474,16 @@ GW_BOSS_DX, GW_BOSS_H2 = 19.0, 3.5  # boss (X offset from X_CL, half-size; 7 x 7
 # meet edge-to-edge at Y -9.5
 GW_BOSS_Y = (292.70, 299.70)  # R1 (-13, -6)
 GW_BOSS = tuple((sx * GW_BOSS_DX, by) for by in GW_BOSS_Y for sx in (-1, 1))  # (dX, Y)
-GW_DOOR_PLACED = True
+# Theme C KD5 / plan 2026-11-15-002 R12 (owner 2026-11-16, door BOM rows removed 2026-12-19):
+# the cargo doors are fused shut, so the door gateway tray is retired here.  The RCS gateway that
+# replaces it is placed and checked by cargo_duct_layout_fit.py.
+GW_DOOR_PLACED = False
+# H1-B (owner 2026-12-19, docs/THEME_H_DECISION_BRIEFS.md): no internal cargo; the winch and the
+# fairlead sit on the belly service panel and the payload rides OUTSIDE the hull under the tilt
+# pivot.  The internal payload box, twin hoist lines and roof winch reservation are retired; the
+# panel winch stack, line and fairlead are checked by cargo_duct_layout_fit.py.  HOIST_Y,
+# PAYLOAD, DOOR_CROWN_Z etc. stay defined because other tools import them.
+INTERNAL_PAYLOAD = False
 
 
 def layout_t5():
@@ -772,36 +781,41 @@ def layout_t5():
                 + tuple(f"door gateway boss {j}" for j in range(4)),
             )
     # --- mission payload + twin-line bridle hoist (Phase 7 reserve) ----------
-    L["payload"] = dict(
-        solid=box(
-            BATT_XC - PAYLOAD[0] / 2,
-            BATT_XC + PAYLOAD[0] / 2,
-            HOIST_Y - PAYLOAD[1] / 2,
-            HOIST_Y + PAYLOAD[1] / 2,
-            DOOR_CROWN_Z,
-            DOOR_CROWN_Z + PAYLOAD[2],
-        ),
-        keepout=True,
-        gap=2.0,
-    )
-    for i, hx in enumerate(HOIST_XS):
-        L[f"hoist line {i}"] = dict(
-            solid=cyl("z", hx, HOIST_Y, DOOR_CROWN_Z + PAYLOAD[2], SPOOL_Z0 + DRUM_D / 2, LINE_R),
-            keepout=True,
-            mates=("payload",),
-        )
-        L[f"winch drum {i} (Phase 7)"] = dict(
-            solid=cyl(
-                "x", HOIST_Y, SPOOL_Z0 + DRUM_D / 2, hx - DRUM_L / 2, hx + DRUM_L / 2, DRUM_D / 2
+    if INTERNAL_PAYLOAD:  # retired by H1-B, see INTERNAL_PAYLOAD
+        L["payload"] = dict(
+            solid=box(
+                BATT_XC - PAYLOAD[0] / 2,
+                BATT_XC + PAYLOAD[0] / 2,
+                HOIST_Y - PAYLOAD[1] / 2,
+                HOIST_Y + PAYLOAD[1] / 2,
+                DOOR_CROWN_Z,
+                DOOR_CROWN_Z + PAYLOAD[2],
             ),
             keepout=True,
-            mates=(f"hoist line {i}",),
+            gap=2.0,
         )
-    L["winch axle (Phase 7)"] = dict(
-        solid=cyl("x", HOIST_Y, SPOOL_Z0 + DRUM_D / 2, HOIST_XS[0] - 14.0, HOIST_XS[1] + 14.0, 2.0),
-        keepout=True,
-        mates=("winch drum 0 (Phase 7)", "winch drum 1 (Phase 7)", "hoist line 0", "hoist line 1"),
-    )
+        for i, hx in enumerate(HOIST_XS):
+            L[f"hoist line {i}"] = dict(
+                solid=cyl("z", hx, HOIST_Y, DOOR_CROWN_Z + PAYLOAD[2], SPOOL_Z0 + DRUM_D / 2,
+                          LINE_R),
+                keepout=True,
+                mates=("payload",),
+            )
+            L[f"winch drum {i} (Phase 7)"] = dict(
+                solid=cyl(
+                    "x", HOIST_Y, SPOOL_Z0 + DRUM_D / 2, hx - DRUM_L / 2, hx + DRUM_L / 2,
+                    DRUM_D / 2
+                ),
+                keepout=True,
+                mates=(f"hoist line {i}",),
+            )
+        L["winch axle (Phase 7)"] = dict(
+            solid=cyl("x", HOIST_Y, SPOOL_Z0 + DRUM_D / 2, HOIST_XS[0] - 14.0,
+                      HOIST_XS[1] + 14.0, 2.0),
+            keepout=True,
+            mates=("winch drum 0 (Phase 7)", "winch drum 1 (Phase 7)", "hoist line 0",
+                   "hoist line 1"),
+        )
     # --- ramp fairing (fused skin plate; expected to sit ON the flank skin) --
     L["ramp fairing"] = dict(
         solid=box(

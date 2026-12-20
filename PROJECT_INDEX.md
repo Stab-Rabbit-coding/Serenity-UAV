@@ -3538,7 +3538,7 @@ build_landing_gear_views.py — RETIRED 2026-07-21 -- Rev R5 tool, superseded by
 cargo_bay_envelope.py — Measure the cargo bay's usable interior envelope, and gate the mission payload. [build-tooling]
 cargo_bulkhead_context.py — In-context fit of the port and starboard cargo-bay bulkheads (side walls). [build-tooling, security]
 cargo_duct_layout_fit.py — Python script [build-tooling]
-cargo_layout_fit.py — cargo_layout_fit.py -- measure a proposed cargo-section equipment layout [build-tooling]
+cargo_layout_fit.py — Python script [build-tooling]
 cargo_observer_sensor_fit.py — cargo_observer_sensor_fit.py -- place the cargo Observer's remote sensor [build-tooling, sensors-vision]
 cfd_internal_air_domain.py — cfd_internal_air_domain.py -- voxel air domain of the fuselage interior for [build-tooling]
 cg_mass_reduction_study.py — cg_mass_reduction_study.py -- rank mass reductions aft of the hover thrust [build-tooling]

@@ -26,7 +26,8 @@ Stack along X, relative to the spool centre (starboard = -X; all from the spec):
 The servo shaft offset along its length and the solenoid placement are ASSUMED (flagged below).
 
 Usage:
-    python3 tools/winch_packaging_fit.py            # report at the layout reservation, then search
+    python3 tools/winch_packaging_fit.py            # report at the H1-B panel station
+    python3 tools/winch_packaging_fit.py --search   # + the retired roof-band search
     python3 tools/winch_packaging_fit.py --at X Y Z # test one placement (spool centre, mm)
 Exit 0 = the spec stack fits at the placement tested / found; 1 = it does not.
 
@@ -52,14 +53,27 @@ ROOT = Path(__file__).resolve().parent.parent
 HULL_TAR = ROOT / "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz"
 SLICE_MM = 2.0
 CLEARANCE_MM = 1.0
-#: The layout reservation: single line over the payload centre (tools/cargo_layout_fit.py).
+#: H1-B station (owner 2026-12-19): the winch sits on the belly service panel, drum on the
+#: centreline at Y 356.5 with its axle at Z 119.0 over the belly at Z 89.0, line to the fairlead
+#: under the tilt pivot.  Numbers from tools/cargo_duct_layout_fit.py evaluate() (winch_boxes,
+#: WINCH_Y) on main after PR 341; not imported because that run takes minutes.
 HOIST_Y = 356.5
-AXLE_Z = 221.4
-PAYLOAD_TOP_Z = 167.2   # DOOR_CROWN_Z 91 + payload height 76.2
+AXLE_Z = 119.0
+#: S7 2026-12-20 FINDING: on the centreline the mirrored servo's outboard end (X -59..-66.5,
+#: Z 108-123, Y 370-386) cuts the starboard lower wall, up to 0.05 in2 (31 mm2) per slice; no
+#: Y 346-362 or Z 119-131 clears it.  A 7.5 mm (0.30 in) shift to port clears the hull and every
+#: other cargo-layout item, but then the line leaves the drum 7.5 mm off the fairlead plane (the
+#: dog coupler also enters the centreline line guard).  Owner decision pending; WINCH_X stays 0.
+WINCH_X = 0.0
+#: The duct tool mirrors the stack (hand -1) so the servo sits to STARBOARD, clear of the port
+#: tilt drive.  The element names below keep the spec's port/stbd labels for the UNMIRRORED stack.
+HAND = -1
+#: Retired 2026-12-19 (H1-B): the roof reservation over the internal payload, Z 221.4.
+ROOF_AXLE_Z = 221.4
 
 # (name, kind, x0, x1, y0, y1, z0, z1)  kind "cyl" = prism along X of radius R about (y,z)=(0,0)
 # Boxes use y/z extents relative to the axle; cylinders use R in the y1 slot.
-ELEMENTS = [
+ELEMENTS_SPEC = [
     ("stbd pedestal", "box", -24.0, -14.5, -14.0, 14.0, -10.0, 15.0),
     ("ratchet ring", "cyl", -14.0, -11.0, 15.0, 0, 0, 0),
     ("stbd flange", "cyl", -11.0, -9.0, 13.0, 0, 0, 0),
@@ -70,6 +84,8 @@ ELEMENTS = [
     ("servo", "box", 25.0, 65.5, -12.0, 28.5, -10.0, 10.0),
     ("catch solenoid", "box", -24.0, -12.0, 12.0, 36.0, -6.0, 6.0),
 ]
+ELEMENTS = ([(n, k, -x1, -x0, a, b, c, d) for n, k, x0, x1, a, b, c, d in ELEMENTS_SPEC]
+            if HAND < 0 else list(ELEMENTS_SPEC))
 
 
 def inch(mm: float) -> str:
@@ -194,14 +210,24 @@ def report(walls, ox, oy, oz) -> bool:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--at", nargs=3, type=float, metavar=("X", "Y", "Z"))
+    ap.add_argument("--search", action="store_true",
+                    help="also run the retired roof-band placement search (informational)")
     args = ap.parse_args(argv)
     hull = load_hull()
     ys = np.arange(300.0, 420.0, SLICE_MM)
     walls = wall_polygons(hull, ys)
     if args.at:
         return 0 if report(walls, *args.at) else 1
-    print("1) Layout reservation: single line on the payload centre line")
-    ok0 = report(walls, 0.0, HOIST_Y, AXLE_Z)
+    print("1) H1-B panel station: drum on the centreline, axle over the belly panel"
+          + (" (stack mirrored, servo to starboard)" if HAND < 0 else ""))
+    ok0 = report(walls, WINCH_X, HOIST_Y, AXLE_Z)
+    hits0 = others_overlap(WINCH_X, HOIST_Y, AXLE_Z)
+    for k, v in hits0.items():
+        print(f"   CLASH with other equipment: {k}: {cu_in(v)}")
+    ok0 = ok0 and not hits0
+    print(f"   RESULT at the panel station: {'PASS' if ok0 else 'FAIL'}")
+    if not args.search:
+        return 0 if ok0 else 1
     print("\n2) Search for any placement where the whole spec stack is clear of the hull")
     best = []
     for oz in np.arange(190.0, 232.0, 2.0):
@@ -233,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
                   f"{inch(off)} from the payload centre   {tag}")
             for k, v in list(hits.items())[:3]:
                 print(f"         {k}: {cu_in(v)}")
-    return 0 if (ok0 or best) else 1
+    return 0 if ok0 else 1
 
 
 if __name__ == "__main__":
