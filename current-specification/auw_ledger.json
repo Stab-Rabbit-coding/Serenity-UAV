@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89889361.825218,
-   "T_W": 1.215134,
+   "I_pitch_gmm2": 89890183.343172,
+   "T_W": 1.215315,
    "cg": [
-    -0.165573,
-    356.354844,
-    158.592147
+    -0.165598,
+    356.346083,
+    158.592685
    ],
-   "k_pitch_mm": 113.146432,
-   "mass_g": 7021.446155
+   "k_pitch_mm": 113.15535,
+   "mass_g": 7020.403574
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90296313.392515,
-   "T_W": 1.19824,
+   "I_pitch_gmm2": 90297066.839708,
+   "T_W": 1.198415,
    "cg": [
-    -0.163271,
-    355.831306,
-    159.014927
+    -0.163295,
+    355.822589,
+    159.015519
    ],
-   "k_pitch_mm": 112.611153,
-   "mass_g": 7120.446155
+   "k_pitch_mm": 112.619868,
+   "mass_g": 7119.403574
   },
   "hover_4000": {
-   "I_pitch_gmm2": 90086567.192118,
-   "T_W": 1.237661,
+   "I_pitch_gmm2": 90087308.582041,
+   "T_W": 1.237849,
    "cg": [
-    -0.168643,
-    355.809306,
-    159.999124
+    -0.168668,
+    355.800299,
+    159.999884
    ],
-   "k_pitch_mm": 114.315607,
-   "mass_g": 6893.646155
+   "k_pitch_mm": 114.324722,
+   "mass_g": 6892.603574
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99760251.506807,
-   "T_W": 1.234438,
+   "I_pitch_gmm2": 99759790.069261,
+   "T_W": 1.234624,
    "cg": [
-    -0.168203,
-    346.823405,
-    160.260424
+    -0.168229,
+    346.813066,
+    160.261222
    ],
-   "k_pitch_mm": 120.140108,
-   "mass_g": 6911.646155
+   "k_pitch_mm": 120.148893,
+   "mass_g": 6910.603574
   }
  },
  "cooling_airflow": {
@@ -97,9 +97,9 @@
  },
  "pitch_inertia": {
   "I_kg_m2": 0.09976,
-  "I_lbm_in2": 340.898206,
+  "I_lbm_in2": 340.896629,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.729926
+  "k_pitch_in": 4.730271
  },
  "rows_hover": [
   {
@@ -224,24 +224,24 @@
   },
   {
    "cg": [
-    129.8,
-    356.5,
+    130.1,
+    356.4,
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 57.15,
+   "mass_g": 57.53,
    "name": "wing_port_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
   },
   {
    "cg": [
-    -129.8,
-    356.5,
+    -130.1,
+    356.4,
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 57.15,
+   "mass_g": 57.53,
    "name": "wing_stbd_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -1801,10 +1801,34 @@
     149.1
    ],
    "kind": "BOM",
-   "mass_g": 6.0,
+   "mass_g": 3.0,
    "name": "BUSH-TILT-4MM",
    "ref": "BUSH-TILT-4MM",
    "source": "BOM Unit_Mass_g; cargo_layout_fit SHAFT_Y/Z"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "BUSH-TILT-4X6 (port)",
+   "ref": "BUSH-TILT-4X6",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "BUSH-TILT-4X6 (stbd)",
+   "ref": "BUSH-TILT-4X6",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
   },
   {
    "cg": [
@@ -2696,10 +2720,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2648.738286,
+  "BOM": 2646.938286,
   "GAP": 397.8714,
   "NACELLE": 2012.795277,
-  "PRINT": 1834.241192
+  "PRINT": 1834.998611
  },
  "thrust_gf": 8532.0,
  "unclassified": []

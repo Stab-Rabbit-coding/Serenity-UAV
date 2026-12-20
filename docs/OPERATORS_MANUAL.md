@@ -1,7 +1,7 @@
 <!-- SYNC-STAMP
-parent commit: 33e7908
-source digest: 3bb851a17f90
-current-specification/auw_ledger.json: 84997087bf
+parent commit: 0b7cbed
+source digest: 02968659e8d7
+current-specification/auw_ledger.json: f1c90c29cb
 current-specification/flight_limits.json: 1c66f71728
 docs/CARGO_WINCH_SPECIFICATION.md: b75130320e
 docs/FIRST_FLIGHT_READINESS.md: b24b714027
@@ -9,7 +9,7 @@ docs/POWER_DISTRIBUTION.md: 1f7533e9d9
 docs/failsafe_thresholds.md: 6af0586b02
 docs/flight_envelope.md: a9b79bfed0
 graphical-build-guide/flight-phases/WBS.md: 9038ee40ce
-tools/auw_ledger.py: 3b9d8390f2
+tools/auw_ledger.py: 6cafc77e91
 tools/flight_envelope_endurance.py: ca7e5b160e
 -->
 <!-- markdownlint-disable MD033 MD036 MD041 -->
@@ -211,7 +211,7 @@ aircraft with PACE (Primary / Alternate / Contingency / Emergency) failover [roo
 | Rated thrust per fan | 5.22 lbf (83.60 ozf, 2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle | [REF-EDF-003] second sheet |
 | Total nacelle thrust | 18.81 lbf (8,532 gf, 83.7 N) — includes the 0.9 tandem factor (ASSUMED until a thrust-stand test) | `current-specification/flight_limits.json` |
 | Battery | 6S, two cells (4.4 Ah pair) on a payload mission | `docs/flight_envelope.md`; `docs/BATTERY_SPLIT_OPTIONS.md` |
-| AUW, two cells + 8.0 oz payload | 15.74 lbm (7,138 g) — **provisional** | `docs/flight_envelope.md` |
+| AUW, two cells + 8.0 oz payload | 15.74 lbm (7,137 g) — **provisional** | `docs/flight_envelope.md` |
 | T/W, two cells + payload | 1.20 (design floor 1.2) | computed |
 | Nacelle tilt range | −5° to +135° (140° span); **0° = horizontal (cruise), 90° = vertical (hover)** | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Payload | 8.0 oz (226.8 g) in a 4 in × 3 in × 3 in (102 × 76 × 76 mm) bay | `README.md` |
@@ -308,7 +308,7 @@ read by an off-axis AK7455 angle encoder. A servo-driven iris nozzle trims exhau
 
 > **WARNING**
 >
-> The design hover current is about <!--V:i_PLANNING_pl-->201<!--/V--> A on the planning case (<!--V:i_NOMINAL_pl-->193<!--/V--> A nominal)
+> The design hover current is about <!--V:i_PLANNING_pl-->200<!--/V--> A on the planning case (<!--V:i_NOMINAL_pl-->192<!--/V--> A nominal)
 > [`docs/flight_envelope.md` §6.1]. Connectors, fuses and wiring carry this current. A loose
 > or damaged main connector can cause fire. Inspect it every flight (Ch. 6).
 
@@ -891,10 +891,10 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 <!-- AUTO:performance -->
 | Parameter | Value | Status |
 | --- | --- | --- |
-| AUW, two cells + payload | 15.74 lbm (7,138 g) | Provisional |
-| AUW, two cells, no payload | 15.24 lbm (6,912 g) | Provisional |
+| AUW, two cells + payload | 15.74 lbm (7,137 g) | Provisional |
+| AUW, two cells, no payload | 15.24 lbm (6,911 g) | Provisional |
 | T/W (payload / no payload) | 1.20 / 1.23 | Computed; no tandem loss |
-| Hover current, two cells + payload | 201 A planning (193 A nominal) | Computed |
+| Hover current, two cells + payload | 200 A planning (192 A nominal) | Computed |
 | Hover endurance to RTH trigger | 55 s planning (66 s nominal) with payload; 58 s / 69 s without | Computed |
 | Hover endurance, three cells, no payload | 75 s planning (90 s nominal) | Computed |
 | Derived mission endurance target | 318 s | **Not met** |
@@ -946,7 +946,7 @@ The manual shall not be released for flight while any gate below is open.
 
 | # | Blocker | Effect on this manual |
 | --- | --- | --- |
-| 1 | Mass truth: AUW may exceed <!--V:auw_pl_g-->7,138<!--/V--> g; T/W may be below <!--V:tw_floor-->1.2<!--/V--> | Ch. 1, 3, 5, 14 |
+| 1 | Mass truth: AUW may exceed <!--V:auw_pl_g-->7,137<!--/V--> g; T/W may be below <!--V:tw_floor-->1.2<!--/V--> | Ch. 1, 3, 5, 14 |
 | 2 | Nozzle drive datum | Ch. 2.2, 12.8 |
 | 3 | Tilt actuator and non-self-locking train | Ch. 2.2, 12.8 |
 | 4 | Landing gear not cleared | Ch. 2.1, 8.4 |

@@ -109,7 +109,7 @@ FDM unit, or a repository.
 | 232 | NAC-64-FAIR-CFD | Re-scope | Theme N S2, after FDM-U2 | Re-run the OD-17 junction CFD once the tip fairing is re-skinned. |
 | 235 | NAC-64-ASM-POD-MANIFOLD | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Re-shelled pods are new meshes; re-test the loader on them. |
 | 240 | NAC-64-NAV-CROSS | Closed 2026-12-19 | Theme N S2 | Routed through the spar-bore centre twist, channel cut, pods re-baked (PR 339). Owner: the BOM max OD 0.087 in (2.2 mm) is the purchase spec; no measurement owed. |
-| 256 | NAC-64-TILT-BUSH | Owner decision | Theme N S6 | Tip section 0.317 in deep = bushing OD; options A/B/C put to the owner 2026-12-19. |
+| 256 | NAC-64-TILT-BUSH | Wing side closed 2026-12-19 | Theme N S6; hull seat Theme H | Owner chose B: 4 x 6 plain sleeve in a wing-tip boss (drawn, baked). The inboard hull seat stays open. |
 | 259 | NAC-64-ESC-RETAIN | Owner decision | Theme N S4 follow-on | Checked 2026-12-19: the boards are captive, not held, with 0.024 in of play per side. The owner chooses the retention; RTV dots in the mount gap are recommended. |
 | 261 | NAC-64-SPAR-LEN | Agent, open | Theme N S6, after PR #338 | Cut length follows the wing root and the OD-17 joint shift; compute on the re-shelled wing. |
 | 263 | NAC-64-TRUN-C0 | CLOSED | Theme N S6 (done) | Re-run: fs 3.41 on 2 x 6804-ZZ. |
