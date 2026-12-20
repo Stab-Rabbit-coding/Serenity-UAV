@@ -130,11 +130,19 @@ def build():
     # Forward edge column (u = EDGE): the two side-entry Ethernet connectors on the front,
     # rotated so the long side lies along v, then power and CAN FD on the front.
     v = 8.0
+    conn_mid = {}
     for ref in ("J_ETH_IN", "J_ETH_OUT", "J_PWR", "J_CANFD"):
         w, h = parts.pop(ref)
         long_side, short_side = max(w, h), min(w, h)
         fixed(front, ref, EDGE, v, short_side, long_side)
+        conn_mid[ref] = (EDGE + short_side, v + long_side / 2)
         v += long_side + 0.6
+    # Ethernet magnetics on the back, each as near its own connector as it fits, so the
+    # line-side pairs stay short (connector, TVS and choke are on the front above them).
+    for ref, conn in (("T1", "J_ETH_IN"), ("T2", "J_ETH_OUT")):
+        w, h = parts.pop(ref)
+        if not back.first_fit(ref, w, h, near=conn_mid[conn]):
+            failed.append(ref)
     # RS-485 pair on the back, as close to the forward edge as they fit.
     for ref in ("J_RS485_IN", "J_RS485_OUT"):
         w, h = parts.pop(ref)

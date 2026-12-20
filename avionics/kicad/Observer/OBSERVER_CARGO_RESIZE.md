@@ -198,3 +198,15 @@ connector. Weighted score 11.45 (lower is better). No courtyard, hole or edge DR
   escape), POWER 0.5 mm for the supply rails.
 - Outline corners: 2.2 mm (0.087 in) radius, concentric with the corner holes
   (`CORNER_R` in `placement_trial.py`); no new DRC findings.
+
+## Test points and Ethernet pair routing (trial, 2026-12-20)
+
+- `scripts/add_testpoints.py` adds 22 back-side 1.0 mm test pads: GND x2, PGND, +5V, +3V3, +1V2, +2V5,
+  both isolated supplies and grounds, the power-good and reset lines (+3V3_PG, +1V2_PG, SOC_PORZ,
+  MCU_NRST), CAN-FD H/L, RS-485 A/B, ToF UART TX/RX and RS485_FLT_N. They are on the trial board only;
+  the schematic (`gen_observer.py`) does not carry them yet.
+- `placement_by_function.py` places each test pad near its net; DRC 0 errors on the placed trial.
+- Coupled-pair Ethernet routing by a scripted grid router reached 15 of 16 hops but left shorts and
+  clearance errors at the diagonal CMC pins and the polarity-swap vias, so it was backed out. The
+  pairs are to be routed with the KiCad interactive diff-pair router or a reworked breakout. The
+  0.15 mm rule stays scoped to the U2, U_SOM and U5 courtyards only.

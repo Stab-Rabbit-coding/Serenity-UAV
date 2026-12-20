@@ -134,6 +134,11 @@ def excess(report: list[Any]) -> float:
 
 def main() -> None:
     src, dst = sys.argv[1], sys.argv[2]
+    # test points (TP_*) sit on the back, next to the nearest pad of their net on any part
+    for f in pcbnew.LoadBoard(src).GetFootprints():
+        if f.GetReference().startswith("TP_"):
+            net = next(iter(f.Pads())).GetNetname()
+            ANCHORS[f.GetReference()] = ("*", net, net)
     # most distance-sensitive parts pick first
     order = sorted(ANCHORS, key=lambda r: -tol(r)[1])
     best = place(src, order)
@@ -179,8 +184,15 @@ def place(src: str, order: list[str]) -> tuple[Any, list[Any]]:
     for ref in order:
         anchor_ref, anchor_net, own_net = ANCHORS[ref]
         fp = fps[ref]
-        anchor = fps[anchor_ref]
-        pads = pad_on_net(anchor, anchor_net)
+        if anchor_ref == "*":
+            anchor = None
+            pads = [p for k, f in fps.items() if not k.startswith(("TP_", "MH"))
+                    for p in pad_on_net(f, anchor_net)]
+            # many-pad nets (GND): try a handful spread round the board, not every pad
+            pads = pads[:: max(1, len(pads) // 6)][:6]
+        else:
+            anchor = fps[anchor_ref]
+            pads = pad_on_net(anchor, anchor_net)
         if not pads or not pad_on_net(fp, own_net):
             report.append((ref, anchor_ref, None, "no pad on net"))
             placed[ref] = rect_of(fp)
@@ -231,7 +243,7 @@ def place(src: str, order: list[str]) -> tuple[Any, list[Any]]:
                     return best
             return None
 
-        want_back = anchor.IsFlipped()
+        want_back = True if anchor is None else anchor.IsFlipped()
         done = search(want_back)
         if (ref.startswith(("R", "C_", "U_REG_", "Y")) and not ref.endswith("_L")
                 and (done is None or done[0] ** 0.5 > 4.0)):
