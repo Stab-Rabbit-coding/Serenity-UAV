@@ -181,3 +181,20 @@ Result (gap metric, regulator halo 2.6 mm): 9 of 10 tier A parts within 1 mm (U_
 1.29 mm); every tier B part within 2 mm; the four Ethernet TVS arrays sit 4.25 to 4.61 mm from
 the connector pins because the pin row faces the board edge, so the TVS must sit beside the
 connector. Weighted score 11.45 (lower is better). No courtyard, hole or edge DRC findings.
+
+### ERC/DRC gate, first autoroute, corner radius, 2026-12-20 (Reep)
+
+- ERC: 5 errors were orphan power symbols beside the TVS arrays (the pins already reach
+  GND/PGND by label); removed, netlist unchanged, errors now 0. 139 warnings remain: 75 symbols
+  with no library nickname, 63 off-grid wire ends, and RS485_FLT_N labeled at U6 only (the
+  isolator fault flag reaches no processor; owner question).
+- Trial DRC with the project `Observer.kicad_dru`: 0 errors before routing; warnings are silk
+  and library-table only.
+- FreeRouting 1.9.0 (headless under Xvfb, single thread, 20 passes, about 8 min): with GND on
+  layer 2 and layers 1, 3 and 4 as signal layers, 221 of 311 connections routed, 112 vias,
+  6 copper-to-edge errors (the router does not honor the 0.5 mm edge rule). Ethernet pairs
+  were routed as single tracks; they need hand routing as 100 ohm pairs.
+- Trial net classes (trial only): Default 0.15 mm track and clearance (KSZ9477 0.4 mm pitch
+  escape), POWER 0.5 mm for the supply rails.
+- Outline corners: 2.2 mm (0.087 in) radius, concentric with the corner holes
+  (`CORNER_R` in `placement_trial.py`); no new DRC findings.

@@ -10,6 +10,7 @@ old outline. Nothing is routed. Output is for review, not for fabrication.
 """
 import importlib.util
 import sys
+from typing import Any
 from pathlib import Path
 
 import pcbnew  # type: ignore[import-not-found]
@@ -23,6 +24,8 @@ sys.argv = [sys.argv[0]] + sys.argv[2:]
 spec.loader.exec_module(plan)
 
 MM = 1_000_000
+# corner radius, mm: 2.2 mm (0.087 in) puts each arc concentric with its corner hole
+CORNER_R = 2.2
 # extra room (mm, total across the part) left round big ICs so support parts fit beside pins
 HALO = {"U2": 3.2, "U3": 2.4, "U5": 1.6, "U4": 1.0, "U6": 1.0,
         "U_REG_3V3": 2.6, "U_REG_1V2": 2.6, "U_REG_2V5": 2.0,
@@ -101,6 +104,35 @@ def courtyard_size(fp):
     return box.GetWidth() / MM, box.GetHeight() / MM
 
 
+def add_outline(board: Any, x0: int, y0: int, W: float, H: float, r: float) -> None:
+    """W x H mm outline with corner radius r mm (arcs concentric with the corner holes)."""
+    def pt(u: float, v: float) -> Any:
+        return pcbnew.VECTOR2I(int(x0 + u * MM), int(y0 + (H - v) * MM))
+
+    def shape(kind: Any) -> Any:
+        sh = pcbnew.PCB_SHAPE(board)
+        sh.SetShape(kind)
+        sh.SetLayer(pcbnew.Edge_Cuts)
+        sh.SetWidth(int(0.1 * MM))
+        return sh
+
+    for a, b in (((r, 0), (W - r, 0)), ((W, r), (W, H - r)),
+                 ((W - r, H), (r, H)), ((0, H - r), (0, r))):
+        seg = shape(pcbnew.SHAPE_T_SEGMENT)
+        seg.SetStart(pt(*a))
+        seg.SetEnd(pt(*b))
+        board.Add(seg)
+    # arcs by start, middle and end points (unambiguous direction)
+    k = r * (1 - 0.5 ** 0.5)
+    for st, mid, en in (((0, r), (k, k), (r, 0)),
+                        ((W - r, 0), (W - k, k), (W, r)),
+                        ((W, H - r), (W - k, H - k), (W - r, H)),
+                        ((r, H), (k, H - k), (0, H - r))):
+        arc = shape(pcbnew.SHAPE_T_ARC)
+        arc.SetArcGeometry(pt(*st), pt(*mid), pt(*en))
+        board.Add(arc)
+
+
 def main(out: str) -> None:
     W, H = plan.W, plan.H
     src = (HERE.parent / "kicads" / "Observer.kicad_pcb").read_text()
@@ -108,16 +140,7 @@ def main(out: str) -> None:
     tmp.write_text(strip_blocks(src))
     board = pcbnew.LoadBoard(str(tmp))
     x0, y0 = 200 * MM, 130 * MM  # board origin: forward edge at x0, panel edge at y0 + H
-    corners = [(0, 0), (W, 0), (W, H), (0, H)]
-    for i in range(4):
-        a, b = corners[i], corners[(i + 1) % 4]
-        seg = pcbnew.PCB_SHAPE(board)
-        seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
-        seg.SetLayer(pcbnew.Edge_Cuts)
-        seg.SetWidth(int(0.1 * MM))
-        seg.SetStart(pcbnew.VECTOR2I(int(x0 + a[0] * MM), int(y0 + (H - a[1]) * MM)))
-        seg.SetEnd(pcbnew.VECTOR2I(int(x0 + b[0] * MM), int(y0 + (H - b[1]) * MM)))
-        board.Add(seg)
+    add_outline(board, x0, y0, W, H, CORNER_R)
     fps = {f.GetReference(): f for f in board.GetFootprints()}
     for ref, fp in fps.items():
         fp.SetOrientationDegrees(0)
