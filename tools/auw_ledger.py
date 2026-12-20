@@ -157,9 +157,9 @@ BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
 # fairlead, box centre 1.5 in below the belly (ESTIMATE).
 WINCH_ST = ((X_CL + 7.5, 356.5, 119.0),  # 0.30 in port, owner 2026-12-20
             "cargo_duct_layout_fit winch on the belly panel (H1-B)")
-FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 94.0),
-               "fairlead/anchor block on the belly panel under the tilt pivot (2:1 rig)")
-PAYLOAD_ST = ((X_CL, hd.SPAR_Y, 89.0 - 38.1),
+FAIRLEAD_ST = ((X_CL + 7.5, hd.SPAR_Y, 94.0),
+               "fairlead on the belly panel under the tilt pivot, 0.30 in port (owner 2026-12-20)")
+PAYLOAD_ST = ((X_CL + 7.5, hd.SPAR_Y, 89.0 - 38.1),
               "ESTIMATE: stowed under the fairlead at the tilt pivot (H1-B, KD7)")
 TILT_ST = {"port": ((45.85, 353.3, 181.0), "tilt bracket centroid (placed STL)"),
            "stbd": ((-45.15, 353.3, 181.0), "tilt bracket centroid (placed STL)")}  # R2
@@ -238,10 +238,6 @@ PRINTED = [
      ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
     ("PRINT-CARGO-WINCH-FAIRLEAD", "fuselage/cargo/cargo_winch_fairlead.stl", 1,
      ("st", FAIRLEAD_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
-    ("PRINT-CARGO-SNATCH-SHEAVE", "fuselage/cargo/cargo_snatch_sheave.stl", 1,
-     ("st", PAYLOAD_ST[0], "2:1 rig snatch block on the cargo hook (owner 2026-12-20)")),
-    ("PRINT-CARGO-SNATCH-CHEEK", "fuselage/cargo/cargo_snatch_cheek.stl", 2,
-     ("st", PAYLOAD_ST[0], "2:1 rig snatch block on the cargo hook (owner 2026-12-20)")),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_port.stl", 1, "hull"),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_stbd.stl", 1, "hull"),
     ("PRINT-TILT-WORM", "fuselage/cargo/tilt_actuator_worm.stl", 1, "hull"),
@@ -302,10 +298,6 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SHUNT-1MOHM": (5, FE_ST),
     "SPT5425LV-WINCH-LS2": (1, WINCH_ST),
     "SOL-CATCH-5V": (1, WINCH_ST),
-    "SOL-ANCHOR-5V": (1, FAIRLEAD_ST),          # 2:1 rig anchor release (owner 2026-12-20)
-    "PIN-ANCHOR-2MM": (1, FAIRLEAD_ST),
-    "SPRING-ANCHOR-PIN": (1, FAIRLEAD_ST),
-    "SCREW-M3-SHEAVE": (1, PAYLOAD_ST),
     "BRG-MR84ZZ": (2, WINCH_ST),
     "SHAFT-SS-4MM": (1, WINCH_ST),
     "SPRING-PAWL": (1, WINCH_ST),

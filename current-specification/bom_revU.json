@@ -486,7 +486,7 @@
     },
     {
       "Ref": "SPRING-PAWL",
-      "Description": "Compression spring, 0.5N +/-0.1N installed (2:1 rig; was 1.0N) — winch ratchet pawl",
+      "Description": "Compression spring, 1.0N +/-0.2N installed — winch ratchet pawl",
       "Category": "Hardware",
       "Qty": "1",
       "Unit_Mass_g": "1",
@@ -495,7 +495,7 @@
       "Supplier_PN_or_Search": "small stainless compression spring 1N",
       "Est_Unit_Price_USD": "1.00",
       "Est_Total_Price_USD": "1.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.4; seated in a set-screw-adjustable seat in the starboard pedestal for bench trim of the slip threshold; 2:1 rig (owner 2026-12-20) halves the slip to 4.0 N line tension, spec 3.4 reset note"
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.4; seated in a set-screw-adjustable seat in the starboard pedestal for bench trim of the slip threshold"
     },
     {
       "Ref": "DOWEL-M2-10",
@@ -1591,94 +1591,16 @@
     },
     {
       "Ref": "PRINT-CARGO-WINCH-FAIRLEAD",
-      "Description": "cargo_winch_fairlead.stl — fairlead + line-end anchor block (2:1 rig): fairlead X +7.5, anchor with release pin X -7.5",
+      "Description": "cargo_winch_fairlead.stl — line exit fairlead, 10 mm lip radius, at X +7.5 (0.30 in port) under the tilt pivot",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "8.5",
-      "Total_Mass_g": "8.5",
+      "Unit_Mass_g": "3",
+      "Total_Mass_g": "3",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "PETG — see FIL-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.3 and §8 2:1 rig note (owner 2026-12-20) Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
-    },
-    {
-      "Ref": "PRINT-CARGO-SNATCH-SHEAVE",
-      "Description": "cargo_snatch_sheave.stl — 16 mm OD grooved sheave for the 2:1 snatch block on the cargo hook",
-      "Category": "Printed Part",
-      "Qty": "1",
-      "Unit_Mass_g": "0.8",
-      "Total_Mass_g": "0.8",
-      "Supplier": "In-house 3D print",
-      "Supplier_PN_or_Search": "PA12-CF — see FDM plan 2026-12-19-001",
-      "Est_Unit_Price_USD": "0.00",
-      "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §8 2:1 rig note (owner 2026-12-20); D/d 28 ASSUMED Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
-    },
-    {
-      "Ref": "PRINT-CARGO-SNATCH-CHEEK",
-      "Description": "cargo_snatch_cheek.stl — snatch block cheek with hook eye (print 2)",
-      "Category": "Printed Part",
-      "Qty": "2",
-      "Unit_Mass_g": "1",
-      "Total_Mass_g": "2",
-      "Supplier": "In-house 3D print",
-      "Supplier_PN_or_Search": "PA12-CF — see FDM plan 2026-12-19-001",
-      "Est_Unit_Price_USD": "0.00",
-      "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §8 2:1 rig note (owner 2026-12-20)"
-    },
-    {
-      "Ref": "SCREW-M3-SHEAVE",
-      "Description": "M3 x 10 A2 stainless shoulder screw or SHCS + nylock + 2 washers — snatch sheave pin",
-      "Category": "Hardware",
-      "Qty": "1",
-      "Unit_Mass_g": "1.5",
-      "Total_Mass_g": "1.5",
-      "Supplier": "Amazon / McMaster-Carr",
-      "Supplier_PN_or_Search": "M3 shoulder screw stainless",
-      "Est_Unit_Price_USD": "0.50",
-      "Est_Total_Price_USD": "0.50",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §8 2:1 rig note (owner 2026-12-20); mass ESTIMATE"
-    },
-    {
-      "Ref": "SOL-ANCHOR-5V",
-      "Description": "Pull solenoid, >=2.5 N @ 3 mm stroke, 5 V — 2:1 line-end anchor release",
-      "Category": "Cargo",
-      "Qty": "1",
-      "Unit_Mass_g": "15",
-      "Total_Mass_g": "15",
-      "Supplier": "Amazon / AliExpress",
-      "Supplier_PN_or_Search": "5V pull-type linear solenoid 3mm stroke 2.5N",
-      "Est_Unit_Price_USD": "4.00",
-      "Est_Total_Price_USD": "4.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §8 2:1 rig note (owner 2026-12-20); same type as SOL-CATCH-5V; de-energised = pin IN, load held (fail-safe); pull force vs anchor pin friction to be bench tested"
-    },
-    {
-      "Ref": "PIN-ANCHOR-2MM",
-      "Description": "2 mm x 12 mm A2 stainless dowel — anchor release pin",
-      "Category": "Hardware",
-      "Qty": "1",
-      "Unit_Mass_g": "0.3",
-      "Total_Mass_g": "0.3",
-      "Supplier": "Amazon / McMaster-Carr",
-      "Supplier_PN_or_Search": "2mm x 12mm stainless dowel pin",
-      "Est_Unit_Price_USD": "0.50",
-      "Est_Total_Price_USD": "0.50",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §8 2:1 rig note (owner 2026-12-20)"
-    },
-    {
-      "Ref": "SPRING-ANCHOR-PIN",
-      "Description": "Compression spring ~1 N — holds the anchor release pin in",
-      "Category": "Hardware",
-      "Qty": "1",
-      "Unit_Mass_g": "1",
-      "Total_Mass_g": "1",
-      "Supplier": "Amazon / McMaster-Carr",
-      "Supplier_PN_or_Search": "small stainless compression spring 1N",
-      "Est_Unit_Price_USD": "1.00",
-      "Est_Total_Price_USD": "1.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §8 2:1 rig note (owner 2026-12-20); rate ASSUMED, set by the solenoid pull"
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.3 and §8 note (single line, owner 2026-12-20) Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 8.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-GPS-RETENTION",

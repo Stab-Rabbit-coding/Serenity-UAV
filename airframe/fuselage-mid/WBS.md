@@ -775,15 +775,10 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     slice); no Y 346-362 or Z 119-131 clears it. A 0.30 in (7.5 mm) port shift clears the hull and all
     other cargo items but puts the drum off the fairlead plane. DECIDED 2026-12-20 (owner): winch AND fairlead
     (and hook recess, line guard) shift 0.30 in to port (WINCH_X 7.5); winch_packaging_fit PASS, duct tool fails only on
-    the Observer (Theme A resize). Ledger lateral CG -0.2 -> 0.0 mm. Snatch-block 2:1 rig (owner ask) awaits a choice on
-    the anchor release, slip setting and reach. DECIDED 2026-12-20 (owner): 2:1 with a solenoid
-    release at the anchor (X -7.5, 0.30 in stbd), slip reset to 4.0 N line tension (load sheds at 8.0 N), reach about
-    2.4 ft; spec section 8 note. Parts generated 2026-12-20: fairlead+anchor block (44 x 48 mm flange, solenoid saddle forward),
-    snatch sheave and cheeks; BOM SOL-ANCHOR-5V, PIN-ANCHOR-2MM, SPRING-ANCHOR-PIN, SCREW-M3-SHEAVE. Rig adds 26 g: heaviest
-    payload case T/W 1.196 < 1.2 floor (max AUW 7,110 g vs 7,131 g); HULL-FDM-SKIN density fix alone recovers about 51 g.
-    Slip reset recorded (spec 3.4 note: pawl spring 0.5 N planning, bench trim). Open: release drive has no free
-    gateway output (all J_FLEX nets used; spec 8 note, Theme A); release firmware,
-    solenoid pull vs pin friction and pawl re-seat bench tests.
+    the Observer (Theme A resize). Ledger lateral CG -0.2 -> 0.0 mm. Snatch-block 2:1 rig was chosen, then WITHDRAWN 2026-12-20 (owner rule: the line
+    shall fail safe with a controlled shed that avoids entanglement; an anchored end cannot shed a snag without
+    power). Single line, winch and fairlead 0.30 in port, slip 8.0 N; payload CG 0.30 in port (about 2.4 oz-in roll
+    trim, ESTIMATE). Snatch parts and anchor hardware removed; heaviest payload T/W back to 1.20.
     Containment check vs the generated parts (2026-12-20): FM1 axle was 46 mm against 49 mm across the pedestal
     outer faces, so no circlip room -> BOM SHAFT-SS-4MM now 55 mm (FIXED). FM2 steel sleeve bore in the spool (OK).
     FM3 pedestal feet and the fairlead/anchor block through-bolt the panel with backing plates (OK). FM4 keeper bar

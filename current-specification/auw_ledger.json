@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 91821061.904446,
-   "T_W": 1.213124,
+   "I_pitch_gmm2": 91692428.242795,
+   "T_W": 1.217652,
    "cg": [
-    0.020696,
-    355.745872,
-    153.084838
+    0.266691,
+    355.806894,
+    153.331849
    ],
-   "k_pitch_mm": 114.261063,
-   "mass_g": 7033.083803
+   "k_pitch_mm": 114.393931,
+   "mass_g": 7006.925613
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 92259236.594459,
-   "T_W": 1.196284,
+   "I_pitch_gmm2": 92129305.083127,
+   "T_W": 1.200688,
    "cg": [
-    0.020408,
-    355.23164,
-    153.583374
+    0.262975,
+    355.289919,
+    153.828779
    ],
-   "k_pitch_mm": 113.735675,
-   "mass_g": 7132.083803
+   "k_pitch_mm": 113.864559,
+   "mass_g": 7105.925613
   },
   "hover_4000": {
-   "I_pitch_gmm2": 89730630.748444,
-   "T_W": 1.235576,
+   "I_pitch_gmm2": 89588139.171516,
+   "T_W": 1.240274,
    "cg": [
-    0.021079,
-    355.751621,
-    156.95595
+    0.024376,
+    355.813799,
+    157.222269
    ],
-   "k_pitch_mm": 113.99337,
-   "mass_g": 6905.283803
+   "k_pitch_mm": 114.119179,
+   "mass_g": 6879.125613
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99409237.144992,
-   "T_W": 1.232363,
+   "I_pitch_gmm2": 99271346.584036,
+   "T_W": 1.237037,
    "cg": [
-    0.021024,
-    346.780975,
-    157.224723
+    0.024312,
+    346.808968,
+    157.491367
    ],
-   "k_pitch_mm": 119.827722,
-   "mass_g": 6923.283803
+   "k_pitch_mm": 119.971445,
+   "mass_g": 6897.125613
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.099409,
-  "I_lbm_in2": 339.698729,
+  "I_kg_m2": 0.099271,
+  "I_lbm_in2": 339.227533,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.717627
+  "k_pitch_in": 4.723285
  },
  "rows_hover": [
   {
@@ -332,39 +332,15 @@
   },
   {
    "cg": [
-    0.0,
+    7.5,
     339.4,
     94.0
    ],
    "kind": "PRINT",
-   "mass_g": 8.51,
+   "mass_g": 2.95,
    "name": "cargo_winch_fairlead",
    "ref": "PRINT-CARGO-WINCH-FAIRLEAD",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
-  },
-  {
-   "cg": [
-    0.0,
-    339.4,
-    50.9
-   ],
-   "kind": "PRINT",
-   "mass_g": 0.79,
-   "name": "cargo_snatch_sheave",
-   "ref": "PRINT-CARGO-SNATCH-SHEAVE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station 2:1 rig snatch block on the cargo hook (owner 2026-12-20)"
-  },
-  {
-   "cg": [
-    0.0,
-    339.4,
-    50.9
-   ],
-   "kind": "PRINT",
-   "mass_g": 2.01,
-   "name": "cargo_snatch_cheek",
-   "ref": "PRINT-CARGO-SNATCH-CHEEK",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station 2:1 rig snatch block on the cargo hook (owner 2026-12-20)"
   },
   {
    "cg": [
@@ -1109,54 +1085,6 @@
    "name": "SOL-CATCH-5V",
    "ref": "SOL-CATCH-5V",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
-  },
-  {
-   "cg": [
-    0.0,
-    339.4,
-    94.0
-   ],
-   "kind": "BOM",
-   "mass_g": 15.0,
-   "name": "SOL-ANCHOR-5V",
-   "ref": "SOL-ANCHOR-5V",
-   "source": "BOM Unit_Mass_g; fairlead/anchor block on the belly panel under the tilt pivot (2:1 rig)"
-  },
-  {
-   "cg": [
-    0.0,
-    339.4,
-    94.0
-   ],
-   "kind": "BOM",
-   "mass_g": 0.3,
-   "name": "PIN-ANCHOR-2MM",
-   "ref": "PIN-ANCHOR-2MM",
-   "source": "BOM Unit_Mass_g; fairlead/anchor block on the belly panel under the tilt pivot (2:1 rig)"
-  },
-  {
-   "cg": [
-    0.0,
-    339.4,
-    94.0
-   ],
-   "kind": "BOM",
-   "mass_g": 1.0,
-   "name": "SPRING-ANCHOR-PIN",
-   "ref": "SPRING-ANCHOR-PIN",
-   "source": "BOM Unit_Mass_g; fairlead/anchor block on the belly panel under the tilt pivot (2:1 rig)"
-  },
-  {
-   "cg": [
-    0.0,
-    339.4,
-    50.9
-   ],
-   "kind": "BOM",
-   "mass_g": 1.5,
-   "name": "SCREW-M3-SHEAVE",
-   "ref": "SCREW-M3-SHEAVE",
-   "source": "BOM Unit_Mass_g; ESTIMATE: stowed under the fairlead at the tilt pivot (H1-B, KD7)"
   },
   {
    "cg": [
@@ -2768,10 +2696,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2598.695429,
+  "BOM": 2580.895429,
   "GAP": 397.8714,
   "NACELLE": 2010.650729,
-  "PRINT": 1898.066246
+  "PRINT": 1889.708056
  },
  "thrust_gf": 8532.0,
  "unclassified": []

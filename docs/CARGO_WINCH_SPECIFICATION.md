@@ -287,7 +287,8 @@ a **set-screw-adjustable** seat in the starboard pedestal so the slip threshold
 can be trimmed on the bench, because printed-part friction cannot be predicted
 closer than about ±30 %.
 
-> **2:1 rig reset (owner 2026-12-20, §8 note):** the slip shall shed at 4.0 N
+> **WITHDRAWN 2026-12-20 with the 2:1 rig (single line restored; slip stays
+> 8.0 N, spring 1.0 N).** Former note: the slip shall shed at 4.0 N
 > (0.90 lbf) of line tension, half the single-line 8.0 N, so the load still sheds
 > at 8.0 N (1.80 lbf). The cam-out tooth force scales with the pawl spring force
 > for a fixed undercut and lever ratio (friction held constant), so the planning
@@ -1043,8 +1044,17 @@ See §3.3. All six are new STLs from
 > at line break without the panel releasing. Source: `tools/belly_panel_fastener_load.py`
 > (WBS HATCH-FAST-1). Fastener selection is a Theme H deliverable.
 >
-> **2:1 snatch-block rig (owner 2026-12-20, supersedes the single-line hoist
-> where they differ):** the winch and fairlead sit 0.30 in (7.5 mm) to port of the
+> **SUPERSEDED 2026-12-20 (owner): single line restored.** A fixed or commanded
+> anchor cannot shed a snag without power, so the paid-out line would stay tied to
+> the hull (entanglement). Owner rule: the line shall fail safe with a controlled,
+> not catastrophic, shed that avoids entanglement; the single line does this with
+> no power (slip pays out tooth by tooth, then the line leaves the drum, §3.6).
+> The winch and the fairlead stay 0.30 in (7.5 mm) to port of the centerline
+> (servo clearance), so the slung load hangs 0.30 in to port: about 2.4 oz-in of
+> roll trim with the 8 oz payload (ESTIMATE). Slip stays 8.0 N; pawl spring 1.0 N.
+> The withdrawn 2:1 text follows for the record.
+>
+> ~~2:1 snatch-block rig (owner 2026-12-20):~~ the winch and fairlead sit 0.30 in (7.5 mm) to port of the
 > centerline (servo clearance to the starboard wall). The line runs from the
 > drum through the fairlead, down round a snatch block on the cargo hook, and
 > back up to an anchor on the hull 0.30 in to starboard, so the load hangs on
@@ -1068,7 +1078,7 @@ See §3.3. All six are new STLs from
 >    the fastener minimum spec is unchanged (total load the same).
 > Parts to design (S7): snatch block on the hook, anchor boss with release.
 >
-> **Open (2026-12-20): anchor release drive.** Every `J_FLEX` net on the winch
+> **CLOSED 2026-12-20 (2:1 rig withdrawn, no anchor):** ~~Open: anchor release drive.~~ Every `J_FLEX` net on the winch
 > gateway is in use (§5.1), so the second solenoid has no output. It cannot share
 > the catch FET: the catch retracts on every pay-out, and the anchor must open
 > only on a shed. It needs one more switched output (a second AO3400 + SS34 and

@@ -406,13 +406,10 @@ def make_winch_dog_coupler():
     return bsub(bunion(hub, *pins), bore, screw, axle)
 
 
-#: 2:1 rig (owner 2026-12-20, spec section 8 note): fairlead at X +7.5 (port, over the shifted
-#: drum) and the line-end anchor at X -7.5 (starboard), both at the tilt pivot Y; the snatch block
-#: on the hook hangs between them on the centreline.  Part frame = hull X, Y about the pivot.
+#: Single line (owner 2026-12-20, after the 2:1 snatch-block rig was withdrawn): the fairlead
+#: sits at X +7.5 over the drum, which moved 0.30 in to port to clear the servo.  Part frame = hull
+#: X about the centreline, Y about the tilt pivot.
 LINE_X = 7.5                                         # winch_packaging_fit.WINCH_X
-BLOCK_PLATE = (-22.0, 22.0, -38.0, 10.0)             # x0, x1, y0, y1 of the panel flange (ASSUMED)
-REL_PIN_D, REL_PIN_Z = 2.2, 6.0                      # release pin bore across the anchor (ASSUMED)
-ANCHOR_BORE_D = 3.2                                  # line-end eye splice passes up through it
 
 
 def _fairlead_boss():
@@ -430,60 +427,14 @@ def _fairlead_boss():
 
 
 def make_winch_fairlead():
-    """Fairlead + anchor block through the belly panel under the tilt pivot (2:1 rig).
-
-    Port boss (X +7.5): the fairlead, throat 3 mm with a 10 mm lip radius flaring to both
-    faces (spec 3.3).  Starboard boss (X -7.5): the line-end anchor -- the eye splice comes up
-    the 3.2 mm bore and a 2.2 mm release pin crosses it at Z 6 along Y.  A spring holds the
-    pin in (load held, de-energised = safe, spec 3.5); the pull solenoid in the saddle
-    FORWARD of the boss (clear of the winch stack aft of the pivot) withdraws it on the shed
-    command.  One flange, four M3 through-bolts (FM3)."""
-    x0, x1, y0, y1 = BLOCK_PLATE
+    """Fairlead boss through the belly panel under the tilt pivot at X +7.5: throat 3 mm with a
+    10 mm lip radius flaring to both faces (spec 3.3), bolt flange on the panel (FM3)."""
     t = FAIRLEAD_FLANGE_T
-    plate = moved(box(x1 - x0, y1 - y0, t), _T((x0 + x1) / 2, (y0 + y1) / 2, t / 2))
-    fair = moved(_fairlead_boss(), _T(LINE_X, 0, 0))
-    anchor = moved(cyl(FAIRLEAD_BOSS_R, FAIRLEAD_H), _T(-LINE_X, 0, FAIRLEAD_H / 2))
-    # solenoid saddle: block with a trough on the pin axis, aft of the anchor boss
-    # forward of the boss, clear of the winch
-    sy1, sy0 = -(FAIRLEAD_BOSS_R + 1.0), -(FAIRLEAD_BOSS_R + 1.0 + SOL_L)
-    saddle = moved(box(SOL_D + 4.0, sy1 - sy0, REL_PIN_Z + 2.0),
-                   _T(-LINE_X, (sy0 + sy1) / 2, (REL_PIN_Z + 2.0) / 2))
-    trough = moved(cyl_y(SOL_D / 2 + 0.2, sy1 - sy0 + 0.2), _T(-LINE_X, (sy0 + sy1) / 2, REL_PIN_Z))
-    body = bunion(plate, fair, anchor, bsub(saddle, trough))
-    cut = [moved(cyl(FAIRLEAD_THROAT_D / 2 + 1.4, t * 3), _T(LINE_X, 0, 0)),
-           moved(cyl(ANCHOR_BORE_D / 2, FAIRLEAD_H * 3), _T(-LINE_X, 0, 0)),
-           moved(cyl_y(REL_PIN_D / 2, 2 * FAIRLEAD_BOSS_R + 4.0), _T(-LINE_X, 0, REL_PIN_Z))]
-    cut += [moved(cyl(M3_CLR / 2, t * 3), _T(bx, by, 0))
-            for bx in (x0 + 4.0, x1 - 4.0) for by in (y0 + 4.0, y1 - 4.0)]
-    return bsub(body, *cut)
-
-
-#: Snatch block on the cargo hook (2:1 rig).  Sheave pitch diameter 14 mm = 28 x the 0.5 mm
-#: Dyneema line (ASSUMED adequate; no D/d rule cited for SK75 in REFERENCES).  Pin M3.
-SHEAVE_OD, SHEAVE_W, SHEAVE_GROOVE_R = 16.0, 4.0, 0.6
-CHEEK_T, CHEEK_GAP = 2.0, SHEAVE_W + 0.6
-
-
-def make_snatch_sheave():
-    """Grooved sheave, 16 mm OD x 4 mm, 3.4 mm bore on an M3 shoulder pin."""
-    r = SHEAVE_OD / 2
-    wheel = cyl_x(r, SHEAVE_W)
-    groove = trimesh.creation.torus(major_radius=r, minor_radius=SHEAVE_GROOVE_R * 1.5,
-                                    major_sections=64, minor_sections=16)
-    groove = moved(groove, _Ry(90))
-    return bsub(wheel, groove, cyl_x(M3_CLR / 2, SHEAVE_W * 3))
-
-
-def make_snatch_cheek():
-    """One cheek (print 2): pin hole at the sheave axis and a hook eye below.  The cheek stands
-    3 mm proud of the sheave rim so the line cannot jump off; two M3 washers set the 4.6 mm
-    gap (ASSUMED).  The cargo hook passes through both eyes."""
-    r = SHEAVE_OD / 2 + 3.0
-    disc = cyl_x(r, CHEEK_T)
-    lug = moved(box(CHEEK_T, 10.0, 14.0), _T(0, 0, -r - 3.0))
-    body = bunion(disc, lug)
-    return bsub(body, cyl_x(M3_CLR / 2, CHEEK_T * 3),
-                moved(cyl_x(2.6, CHEEK_T * 3), _T(0, 0, -r - 5.0)))
+    flange = moved(cyl(FAIRLEAD_FLANGE_R, t), _T(0, 0, t / 2))
+    hole = cyl(FAIRLEAD_THROAT_D / 2 + 1.4, t * 3)
+    bolts = [moved(cyl(M3_CLR / 2, t * 3), _T(11.0 * math.cos(a), 11.0 * math.sin(a), 0))
+             for a in (0.0, 2 * math.pi / 3, 4 * math.pi / 3)]
+    return bunion(_fairlead_boss(), bsub(flange, hole, *bolts))   # part frame; sits at LINE_X
 
 
 WINCH_REV_S_PARTS = (
@@ -493,8 +444,6 @@ WINCH_REV_S_PARTS = (
     "cargo_winch_pawl.stl",
     "cargo_winch_dog_coupler.stl",
     "cargo_winch_fairlead.stl",
-    "cargo_snatch_sheave.stl",
-    "cargo_snatch_cheek.stl",
 )
 
 
@@ -828,8 +777,6 @@ def main():
         ("cargo_winch_pawl.stl", make_winch_pawl),
         ("cargo_winch_dog_coupler.stl", make_winch_dog_coupler),
         ("cargo_winch_fairlead.stl", make_winch_fairlead),
-        ("cargo_snatch_sheave.stl", make_snatch_sheave),
-        ("cargo_snatch_cheek.stl", make_snatch_cheek),
     ]
     parts = winch + [
         ("cargo_door_servo_bracket.stl", make_servo_bracket),
