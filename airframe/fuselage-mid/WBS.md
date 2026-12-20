@@ -1331,6 +1331,12 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
 - [ ] **TEDF-05** — [ADV] Rear-cone layout: QX pusher unit, RCS scoops at Y 628 with structure at the
     shroud joint, ventral exhausts at 245° and 295° canted 25° aft, trapezoidal exhausts on the canon
     plate pattern, 3D jet check, the three RCS valve concepts for G1. Plan U5. (S44)
+    - 2026-12-19, owner decision: rotor straight on the motor face. The QF2822 drawing
+      [REF-EDF-003, 8-4.jpg] gives 10.7 mm of shaft past the mount face; the plate stack needs
+      14.7 mm and failed the 1.25 critical-speed margin at every span the drawing allows (16-55 mm:
+      0.54-0.86). On the face: margin 1.28 at the ASSUMED 20 mm span; holds 1.25 up to about 21 mm.
+      Tool PASS is PROVISIONAL until NAC-64-FIT-02 measures the bearing span. Open: move the plate
+      behind the mount face in CAD; the four nacelle units use the same plate stack (NAC-64).
     - 2026-11-17, tool rewritten: `tools/rear_cone_layout_fit.py` (QX pusher, 21 tests). It exits 1 on
       three findings for G1, not tool faults: (1) the planned ventral pair at 245/295 deg strikes
       the skid pods at every exhaust station from Y 632 to Y 641 (3D jet from the bore, 12 deg

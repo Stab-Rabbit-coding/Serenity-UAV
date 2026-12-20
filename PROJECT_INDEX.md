@@ -6,7 +6,7 @@
      look, change the generator (tools/precommit_index.py), not this
      file. Machine-readable form: tools/index_tags.json -->
 <!-- Archive contents described in ARCHIVE_INDEX.md. -->
-<!-- Last generated: 2026-12-19 -->
+<!-- Last generated: 2026-12-20 -->
 
 ## Tag Index
 
@@ -3667,7 +3667,7 @@ prep_nacelle_64_bake.py — Stage the 64 mm nacelle parts, in NACELLE-LOCAL fram
 purge_stale_fcstd_objects.py — Remove superseded geometry from the archived FreeCAD assembly (LG-10.7). [build-tooling, cad-mesh]
 rcs_jets.py — The RCS jet table, one source for tools/rear_cone_layout_fit.py (which gates it against the [build-tooling]
 README.md — Serenity UAV — Build Tools & Validation Scripts [build-tooling, documentation]
-rear_cone_layout_fit.py — rear_cone_layout_fit.py -- rear-cone layout of the tail EDF (QX-Motor 64 mm, QF2822 [build-tooling]
+rear_cone_layout_fit.py — Python script [build-tooling]
 scad_flatten.py — scad_flatten.py -- flatten an OpenSCAD file that layers parameter overrides on a base file. [build-tooling, cad-mesh]
 servo_cover_bosses.py — servo_cover_bosses.py -- find floor-anchored screw-boss sites for the F1 servo cover. [build-tooling]
 servo_thermal_standoff.py — servo_thermal_standoff.py -- ESTIMATED thermal standoff between ESC A's power bay and the CM07. [build-tooling]
