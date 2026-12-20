@@ -577,14 +577,15 @@ def lune_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict
     for name, pts in paths.items():
         lead = to_man(d.tube(pts, ll.LEAD_OD_MAX))
         leads[name] = lead
-        r: dict[str, Any] = {"lune": ll.LEADS[name][0], "min_bend_radius_mm": round(ll.min_bend_mm(pts), 2),
-             "gap_to_pod_feeds_mm": {k: round(float(lead.min_gap(w, 10.0)), 2)
-                                     for k, w in feeds.items()},
-             "gap_to_nav_lead_mm": round(float(lead.min_gap(nav, 10.0)), 2),
-             "overlap_mm3": {k: round(float((lead ^ man[k]).volume()), 1) for k in solids
-                             if (lead ^ man[k]).volume() > 0.5},
-             "pod_channel_to_cut_mm3": round(float((lead ^ man["pod"]).volume()), 1)
-             if "pod" in man else None}
+        r: dict[str, Any] = {
+            "lune": ll.LEADS[name][0], "min_bend_radius_mm": round(ll.min_bend_mm(pts), 2),
+            "gap_to_pod_feeds_mm": {k: round(float(lead.min_gap(w, 10.0)), 2)
+                                    for k, w in feeds.items()},
+            "gap_to_nav_lead_mm": round(float(lead.min_gap(nav, 10.0)), 2),
+            "overlap_mm3": {k: round(float((lead ^ man[k]).volume()), 1) for k in solids
+                            if (lead ^ man[k]).volume() > 0.5},
+            "pod_channel_to_cut_mm3": round(float((lead ^ man["pod"]).volume()), 1)
+            if "pod" in man else None}
         worst = 0.0
         for t in np.arange(TILT_MIN, TILT_MAX + 0.1, 5.0):
             lt = lead.transform(np.asarray(tilt_matrix(t)[:3, :4], dtype=float))
