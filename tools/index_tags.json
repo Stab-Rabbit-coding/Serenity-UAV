@@ -11089,6 +11089,13 @@
       ],
       "archived": false
     },
+    "docs/OBSERVER_RESIZE_DECISION_BRIEF.md": {
+      "description": "Owner Decision Brief: Cargo Observer layout for the belly panel (OBS-CARGO-RESIZE)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/OPERATORS_MANUAL.md": {
       "description": "SERENITY UAV",
       "tags": [
@@ -12091,6 +12098,13 @@
       "archived": false
     },
     "docs/figures/nozzle64_tabboss_section.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/observer_resize_options.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -17421,6 +17435,13 @@
       ],
       "archived": false
     },
+    "tools/brief_observer_fig.py": {
+      "description": "Figure for docs/OBSERVER_RESIZE_DECISION_BRIEF.md: area budget per option and zone sketch.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_od17_breach_fig.py": {
       "description": "brief_od17_breach_fig.py -- figures for the Owner Decision Brief on NAC-64-OD17-BREACH.",
       "tags": [
@@ -19359,6 +19380,7 @@
       "docs/NOZZLE_DRIVE_TRADE.md",
       "docs/OBSERVER_LASER_ANALYSIS.md",
       "docs/OBSERVER_MANUFACTURING_READINESS.md",
+      "docs/OBSERVER_RESIZE_DECISION_BRIEF.md",
       "docs/OPERATORS_MANUAL.md",
       "docs/OSHW_CERTIFICATION.md",
       "docs/PACE_REBALANCE_BRIEF.md",
@@ -19496,6 +19518,7 @@
       "docs/figures/nozzle64_flap_sizing_cfd.json",
       "docs/figures/nozzle64_linkage_ma.png",
       "docs/figures/nozzle64_tabboss_section.png",
+      "docs/figures/observer_resize_options.png",
       "docs/figures/od3_esc_current.png",
       "docs/figures/od3_esc_fit_mass.png",
       "docs/figures/od3_esc_path.png",
@@ -23592,6 +23615,7 @@
       "tools/brief_l_fig.py",
       "tools/brief_l_lug_wall.py",
       "tools/brief_l_spring_tab.py",
+      "tools/brief_observer_fig.py",
       "tools/brief_od17_breach_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",

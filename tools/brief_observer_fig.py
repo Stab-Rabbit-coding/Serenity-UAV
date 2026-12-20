@@ -7,10 +7,10 @@ Inputs are the pad-extent areas from avionics/kicad/Observer/scripts/area_budget
 import sys
 
 import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
+
+matplotlib.use("Agg")
 
 SOM_W, SOM_H = 32.0, 43.0  # mm, PHYTEC L-1038e.A5 via the PCM-071 placement footprint note
 PARTS_NON_SOM = 1670.0  # mm2, area_budget.py
