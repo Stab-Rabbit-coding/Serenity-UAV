@@ -9,6 +9,7 @@ net, then searches outward for the nearest legal spot on the anchor's board face
 the rotation that puts the part's own pad on that net closest to the anchor pad.
 Never run it on the real Observer.kicad_pcb.
 """
+import random
 import sys
 from typing import Any
 
@@ -18,8 +19,9 @@ MM = 1_000_000
 EDGE = 0.4          # mm, courtyard to board edge
 PAD_MARGIN = 0.25   # mm, used when a footprint has no courtyard
 HOLE_KEEP = 3.2     # mm square keep-out around NPTH holes
-STEP = 0.2          # mm search grid
+STEP = 0.1          # mm search grid
 MAX_R = 30.0        # mm search radius
+PASSES = 1          # re-ordering passes after the first
 
 # part -> (anchor part, anchor net, own net that touches the anchor pin)
 ANCHORS = {
@@ -97,8 +99,36 @@ def pad_on_net(fp: Any, net: str) -> list[Any]:
     return [p for p in fp.Pads() if p.GetNetname() == net]
 
 
+def excess(report: list[Any]) -> float:
+    """Sum of distance beyond 1 mm; an unplaced part counts as 30 mm."""
+    return sum(30.0 if d is None else max(0.0, d - 1.0) for _, _, d, _ in report)
+
+
 def main() -> None:
     src, dst = sys.argv[1], sys.argv[2]
+    late = ("Q1", "R1", "R2", "D5", "CMC5", "C_ISO", "J_CHASSIS_R", "R_SHIELD", "T1_", "T2_")
+    order = sorted(ANCHORS, key=lambda r: not r.startswith(late))
+    best = place(src, order)
+    # second pass: the parts that landed farthest get first pick of the free space
+    # then a few seeded shuffles; keep whichever order scores best
+    rng = random.Random(20261220)
+    for i in range(PASSES):
+        if i % 2 == 0:
+            dist = {ref: (99.0 if d is None else d) for ref, _, d, _ in best[1]}
+            trial_order = sorted(ANCHORS, key=lambda r: -dist[r])
+        else:
+            trial_order = list(ANCHORS)
+            rng.shuffle(trial_order)
+        again = place(src, trial_order)
+        if excess(again[1]) < excess(best[1]):
+            best = again
+    board, report = best
+    pcbnew.SaveBoard(dst, board)
+    for ref, a, d, note in report:
+        print(f"{ref:14s} -> {a:12s} {'' if d is None else f'{d:5.2f} mm'} {note}")
+
+
+def place(src: str, order: list[str]) -> tuple[Any, list[Any]]:
     board = pcbnew.LoadBoard(src)
     fps = {f.GetReference(): f for f in board.GetFootprints()}
     ob = board.GetBoardEdgesBoundingBox()
@@ -114,9 +144,6 @@ def main() -> None:
                 h = HOLE_KEEP / 2
                 holes.append(Rect(c.x / MM - h, c.y / MM - h, c.x / MM + h, c.y / MM + h))
 
-    # connector protection chains first (they must sit on the connector), then the rest
-    late = ("Q1", "R1", "R2", "D5", "CMC5", "C_ISO", "J_CHASSIS_R", "R_SHIELD", "T1_", "T2_")
-    order = sorted(ANCHORS, key=lambda r: not r.startswith(late))
     fixed = {r: f for r, f in fps.items() if r not in ANCHORS and not r.startswith("MH")}
     placed: dict[str, Rect] = {r: rect_of(f) for r, f in fixed.items()}
     report = []
@@ -190,9 +217,7 @@ def main() -> None:
         placed[ref] = nr
         report.append((ref, anchor_ref, d ** 0.5, "back" if want_back else "front"))
 
-    pcbnew.SaveBoard(dst, board)
-    for ref, a, d, note in report:
-        print(f"{ref:14s} -> {a:12s} {'' if d is None else f'{d:5.2f} mm'} {note}")
+    return board, report
 
 
 if __name__ == "__main__":

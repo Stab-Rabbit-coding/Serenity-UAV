@@ -151,3 +151,12 @@ Result on the 46 x 58 mm trial (pad-to-pad, center to center): median 1.6 mm, 31
 within 3 mm, 7 beyond 4 mm (Ethernet TVS on the output connector, crystal Y1, the RS-485
 jumper SJ_485, and a few more). Those need hand placement. Distances are straight line;
 nothing is routed. DRC adds no courtyard, hole or copper-edge findings over the baseline.
+
+### Optimization run, 2026-12-20 (ce-optimize, 6 experiments)
+
+Metric: sum of support-part distance beyond 1 mm from its pin (lower is better); gates: every
+part placed, no courtyard, hole or copper-edge DRC findings. Baseline 75.5 mm.
+Kept: worst-first second pass (70.2), Ethernet connector halo 3.0 mm (54.6), U2 halo 3.2 mm
+with U4 at 1.0 mm (48.8), 0.1 mm search grid (46.0). Reverted: extra re-order passes (no gain),
+5.0 mm connector halo (two courtyard overlaps). Final: median 1.55 mm, worst 5.9 mm, 5 parts
+over 4 mm, all Ethernet/CAN TVS diodes 4.0 to 5.9 mm from their connector pins.
