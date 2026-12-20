@@ -8408,6 +8408,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py": {
+      "description": "Bring an Observer TRIAL board's footprints and pad nets in line with the schematic netlist.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/step/Observer.step": {
       "description": "3D STEP model",
       "tags": [
@@ -22705,6 +22713,7 @@
       "avionics/kicad/Observer/scripts/placement_plan.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
       "avionics/kicad/Observer/scripts/step_heights.py",
+      "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py",
       "avionics/kicad/Observer/step/Observer.step",
       "avionics/kicad/PB2I_AM625_HEADER_CAPABILITIES.md",
       "avionics/kicad/PB2_HEADER_PINMAP.md",
@@ -23182,6 +23191,7 @@
       "avionics/kicad/Observer/scripts/placement_plan.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
       "avionics/kicad/Observer/scripts/step_heights.py",
+      "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py",
       "avionics/kicad/Observer/step/Observer.step",
       "avionics/kicad/PB2I_AM625_HEADER_CAPABILITIES.md",
       "avionics/kicad/PB2_HEADER_PINMAP.md",
