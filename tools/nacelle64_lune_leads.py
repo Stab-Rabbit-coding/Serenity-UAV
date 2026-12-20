@@ -104,7 +104,8 @@ GROUPS = {
 
 # ---- voxel model ---------------------------------------------------------------------------------
 def idx(p) -> tuple[int, int, int]:
-    return tuple(int(round((p[i] - ORIGIN[i]) / PITCH - 0.5)) for i in range(3))
+    i, j, k = (int(round((p[n] - ORIGIN[n]) / PITCH - 0.5)) for n in range(3))
+    return i, j, k
 
 
 def pt(ijk) -> np.ndarray:
@@ -133,7 +134,7 @@ def render_groups(tmp: Path) -> dict[str, np.ndarray]:
     for g, pr in procs.items():
         if pr.wait(timeout=1800) != 0:
             raise RuntimeError(f"openscad failed on group {g}")
-        t = trimesh.load(tmp / f"{g}.stl", force="mesh")
+        t = trimesh.load_mesh(tmp / f"{g}.stl")
         q = m.Mesh(vert_properties=np.asarray(t.vertices, np.float32),
                    tri_verts=np.asarray(t.faces, np.uint32))
         q.merge()
@@ -327,7 +328,10 @@ def load_paths(path: Path = PATH_SCAD) -> tuple[dict[str, np.ndarray], np.ndarra
         return np.array([[float(v) for v in r.split(",")]
                          for r in re.findall(r"\[([-\d., ]+)\]", txt)])
     leads = {n: arr(b) for n, b in re.findall(r'\["([A-Z-]+)", \[(.*?)\]\]', s, re.S)}
-    stub = arr(re.search(r"SERVO_STUB = \[(.*?)\];", s, re.S).group(1))
+    hit = re.search(r"SERVO_STUB = \[(.*?)\];", s, re.S)
+    if hit is None:
+        raise ValueError(f"no SERVO_STUB in {path}")
+    stub = arr(hit.group(1))
     return leads, stub
 
 
@@ -375,7 +379,8 @@ def main(argv: list[str] | None = None) -> int:
     D = {"air": edt(V["air"]), "od17": edt(V["od17"]), "rest": edt(V["rest"]),
          "goal": edt(V["gal"]), "obst": edt(obst), "obst_not_goal": edt(obst & ~V["gal"]),
          "obst_ng2": edt(obst & ~V["gal"])}
-    leads, done = {}, []
+    leads: dict[str, np.ndarray] = {}
+    done: list[np.ndarray] = []
     for name in ORDER:
         _, dy, dz = LEADS[name]
         c = plan_lead(V, D, dy, dz, done)
