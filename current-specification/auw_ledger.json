@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89889361.825218,
-   "T_W": 1.215134,
+   "I_pitch_gmm2": 89894522.623472,
+   "T_W": 1.215651,
    "cg": [
-    -0.165573,
-    356.354844,
-    158.592147
+    -0.165643,
+    356.387673,
+    158.604553
    ],
-   "k_pitch_mm": 113.146432,
-   "mass_g": 7021.446155
+   "k_pitch_mm": 113.173741,
+   "mass_g": 7018.460934
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90296313.392515,
-   "T_W": 1.19824,
+   "I_pitch_gmm2": 90301640.662479,
+   "T_W": 1.198742,
    "cg": [
-    -0.163271,
-    355.831306,
-    159.014927
+    -0.163339,
+    355.863458,
+    159.027337
    ],
-   "k_pitch_mm": 112.611153,
-   "mass_g": 7120.446155
+   "k_pitch_mm": 112.638089,
+   "mass_g": 7117.460934
   },
   "hover_4000": {
-   "I_pitch_gmm2": 90086567.192118,
-   "T_W": 1.237661,
+   "I_pitch_gmm2": 90091727.418471,
+   "T_W": 1.238198,
    "cg": [
-    -0.168643,
-    355.809306,
-    159.999124
+    -0.168716,
+    355.842507,
+    160.012369
    ],
-   "k_pitch_mm": 114.315607,
-   "mass_g": 6893.646155
+   "k_pitch_mm": 114.343641,
+   "mass_g": 6890.660934
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99760251.506807,
-   "T_W": 1.234438,
+   "I_pitch_gmm2": 99769236.039398,
+   "T_W": 1.234972,
    "cg": [
-    -0.168203,
-    346.823405,
-    160.260424
+    -0.168276,
+    346.852637,
+    160.273748
    ],
-   "k_pitch_mm": 120.140108,
-   "mass_g": 6911.646155
+   "k_pitch_mm": 120.171473,
+   "mass_g": 6908.660934
   }
  },
  "cooling_airflow": {
@@ -85,7 +85,7 @@
  "nacelle_printed_unit_g": {
   "PRINT-NAC64-CARTRIDGE": 41.83,
   "PRINT-NAC64-ESC-COVER": 7.38,
-  "PRINT-NAC64-POD": 323.67,
+  "PRINT-NAC64-POD": 320.4,
   "PRINT-NAC64-TRUN-RETAINER": 1.93,
   "PRINT-NAC64-TRUNNION": 12.79,
   "PRINT-NOZ64-BELLCRANK": 0.4,
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.31
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.09976,
-  "I_lbm_in2": 340.898206,
+  "I_kg_m2": 0.099769,
+  "I_lbm_in2": 340.928908,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.729926
+  "k_pitch_in": 4.73116
  },
  "rows_hover": [
   {
@@ -224,24 +224,24 @@
   },
   {
    "cg": [
-    129.8,
-    356.5,
+    130.1,
+    356.4,
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 57.15,
+   "mass_g": 57.53,
    "name": "wing_port_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
   },
   {
    "cg": [
-    -129.8,
-    356.5,
+    -130.1,
+    356.4,
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 57.15,
+   "mass_g": 57.53,
    "name": "wing_stbd_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
@@ -541,7 +541,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 1002.5,
+   "mass_g": 999.23,
    "name": "Nacelle port rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -553,7 +553,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 1002.5,
+   "mass_g": 999.23,
    "name": "Nacelle stbd rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -1317,6 +1317,18 @@
   {
    "cg": [
     0.0,
+    395.7,
+    160.0
+   ],
+   "kind": "BOM",
+   "mass_g": 4.6,
+   "name": "WIRE-26AWG-NSV-PWR",
+   "ref": "WIRE-26AWG-NSV-PWR",
+   "source": "BOM Unit_Mass_g; ESTIMATE: battery (Y 13) -> FE (Y 162) -> nacelles"
+  },
+  {
+   "cg": [
+    0.0,
     345.7,
     170.0
    ],
@@ -1801,10 +1813,34 @@
     149.1
    ],
    "kind": "BOM",
-   "mass_g": 6.0,
+   "mass_g": 3.0,
    "name": "BUSH-TILT-4MM",
    "ref": "BUSH-TILT-4MM",
    "source": "BOM Unit_Mass_g; cargo_layout_fit SHAFT_Y/Z"
+  },
+  {
+   "cg": [
+    255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "BUSH-TILT-4X6 (port)",
+   "ref": "BUSH-TILT-4X6",
+   "source": "BOM Unit_Mass_g; at the port nacelle pivot"
+  },
+  {
+   "cg": [
+    -255.9,
+    339.4,
+    146.9
+   ],
+   "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "BUSH-TILT-4X6 (stbd)",
+   "ref": "BUSH-TILT-4X6",
+   "source": "BOM Unit_Mass_g; at the stbd nacelle pivot"
   },
   {
    "cg": [
@@ -2696,10 +2732,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2648.738286,
+  "BOM": 2651.538286,
   "GAP": 397.8714,
-  "NACELLE": 2012.795277,
-  "PRINT": 1834.241192
+  "NACELLE": 2006.252638,
+  "PRINT": 1834.998611
  },
  "thrust_gf": 8532.0,
  "unclassified": []

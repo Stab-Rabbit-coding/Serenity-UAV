@@ -319,6 +319,7 @@
       "subsystem": "tilt",
       "bom_refs": [
         "BUSH-TILT-4MM",
+        "BUSH-TILT-4X6",
         "SHAFT-TILT-4MM"
       ],
       "joint_class": "pressed",
@@ -326,7 +327,13 @@
         {
           "type": "flanged bronze bushing",
           "size": "4x8x5",
-          "count": 4,
+          "count": 2,
+          "material": "bronze"
+        },
+        {
+          "type": "plain bronze sleeve bushing",
+          "size": "4x6x5",
+          "count": 2,
           "material": "bronze"
         }
       ],
@@ -343,7 +350,7 @@
       "unknown_fields": [
         "fit class"
       ],
-      "notes": ""
+      "notes": " Owner 2026-12-19 (NAC-64-TILT-BUSH B): outboard pair is BUSH-TILT-4X6, bonded flush in the wing-tip boss; inboard 4x8 hull seat still open."
     },
     {
       "id": "J-NOZ-FLAP-HINGE",
