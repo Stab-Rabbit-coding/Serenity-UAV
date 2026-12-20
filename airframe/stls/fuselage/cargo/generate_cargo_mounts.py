@@ -278,8 +278,10 @@ PED_T_PORT, PED_T_STBD = 6.0, 9.5                   # winch_packaging_fit stack 
 PED_Y = 24.0                                        # ASSUMED pedestal length along Y
 PED_FOOT_T, PED_FOOT_Y = 4.0, 40.0                  # ASSUMED foot on the panel, through-bolted
 M3_CLR = 3.4                                        # M3 clearance (through-bolt, FM3)
-SERVO_ENV = (31.9, 32.0, 12.0)                      # REF-SENSOR-071 STS3032 (X shaft, Y ears, Z thick); 4 x D2.5 ear holes, ears 20.5-22 mm from bottom
-SERVO_Y0 = -8.21                                    # REF-SENSOR-071: output 8.21 mm from the forward ear end, long side aft
+# REF-SENSOR-071 STS3032: X shaft, Y ears, Z thick; 4 x D2.5 ear holes, ears 20.5-22 mm up.
+# Output 8.21 mm from the forward ear end, long side aft.
+SERVO_ENV = (31.9, 32.0, 12.0)
+SERVO_Y0 = -8.21
 CRADLE_WALL = 2.0                                   # ASSUMED
 SOL_D, SOL_L = 12.0, 24.0                           # winch_packaging_fit catch solenoid
 SOL_Y0 = 12.0
