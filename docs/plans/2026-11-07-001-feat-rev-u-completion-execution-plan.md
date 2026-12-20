@@ -486,6 +486,15 @@ shell SCADs, fuselage-joints items (Book tray mount, door-servo pads, inner neck
 - Exit: `validate_stls.py` 0 failures on live STLs; every PRINT-* row maps to an STL. −18.
 - Est. 1 / 1 / 2.
 
+**Theme H addition 2026-12-20 (owner) — hull FDM skin and density, mass reduction.** Re-shell the whole
+fuselage to the FDM-U2 skin: 0.060 in PA12-CF20 with 0.50 in of 2 lbm/ft³ pour foam behind it,
+except where a written justification (load path, service path, cooling or wiring channel, clearance)
+says otherwise. Price every printed part at the PA12-CF density of `tools/fdm_materials.py`
+(REF-MAT-019, 1.08 g/cm³) instead of the retired SLS DuraForm PA CF 1.11 g/cm³ in the ledger.
+Part of the mass reduction plan (payload T/W at the 1.2 floor). WBS HULL-FDM-SKIN.
+- Exit: hull meshes re-shelled and baked; every exception listed with its reason; ledger and BOM on
+  the FDM density; AUW and T/W re-reported against the 1.2 floor.
+
 ### Theme G — Landing gear (`airframe/landing-gear/WBS.md`)
 
 **S12 — Gear design close.** Needs OD-5, OD-7.

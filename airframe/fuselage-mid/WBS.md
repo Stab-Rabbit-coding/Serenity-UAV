@@ -1463,6 +1463,11 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     J-GW-DOOR-TRAY dropped. Hover AUW 7,061 -> 6,986 g (15.57 -> 15.40 lbm). The hull mesh keeps
     the door opening until TEDF-10 fuses the skin, so the ledger understates hull mass until then.
     Still for U14: rename CAN-PERIPH-GW-DOOR to the RCS gateway; FOAM-GASKET-CARGO to the panel gasket.
+- [ ] **HULL-FDM-SKIN** — [ADV] Theme H (owner 2026-12-20), mass reduction plan: re-shell the
+    entire fuselage to 0.060 in PA12-CF20 skin + 0.50 in 2 lbm/ft3 pour foam (FDM-U2, AGENTS §7) except
+    where otherwise justified in writing; move the ledger and BOM printed-part density from DuraForm
+    PA CF 1.11 g/cc to PA12-CF 1.08 g/cc (`tools/fdm_materials.py`, REF-MAT-019). Re-report AUW and
+    T/W (payload case at the 1.2 floor). Plan Rev U Theme H addition 2026-12-20.
 - [ ] **HATCH-FAST-1** — [STD] Belly service panel fasteners (owner direction 2026-11-16): captive
     quarter-turn panel fasteners in metal receptacles retained in the printed frame (no thread in the
     printed plastic), captive in the panel, panel tethered or hinged, rated cycle life set by the
