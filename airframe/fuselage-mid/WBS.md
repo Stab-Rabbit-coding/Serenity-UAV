@@ -773,7 +773,10 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     panel station (X 0, Y 356.5, axle Z 119.0, stack mirrored, servo to starboard) and FAILS: the servo's
     outboard end cuts the starboard lower wall (X -59..-66.5, Z 108-123, Y 370-386, up to 0.05 in2 per
     slice); no Y 346-362 or Z 119-131 clears it. A 0.30 in (7.5 mm) port shift clears the hull and all
-    other cargo items but puts the drum off the fairlead plane. Owner decision pending.
+    other cargo items but puts the drum off the fairlead plane. DECIDED 2026-12-20 (owner): winch AND fairlead
+    (and hook recess, line guard) shift 0.30 in to port (WINCH_X 7.5); winch_packaging_fit PASS, duct tool fails only on
+    the Observer (Theme A resize). Ledger lateral CG -0.2 -> 0.0 mm. Snatch-block 2:1 rig (owner ask) awaits a choice on
+    the anchor release, slip setting and reach.
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
     still FAILS on pre-existing items: tilt controller board vs hull (83 mm3) and vs worm (1,003 mm3
     each side, TC-BOARD), chin nodes N1/N3 vs hull (11 mm3), gap-only on the chin shelf and N4.

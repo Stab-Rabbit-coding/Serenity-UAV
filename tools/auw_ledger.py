@@ -155,7 +155,8 @@ BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
 # Z 119.0 over belly Z 89.0 at WINCH_Y 356.5: cargo_duct_layout_fit.evaluate() on main after
 # PR 341 (not called here: it takes minutes).  Payload stowed in the hook recess under the
 # fairlead, box centre 1.5 in below the belly (ESTIMATE).
-WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
+WINCH_ST = ((X_CL + 7.5, 356.5, 119.0),  # 0.30 in port, owner 2026-12-20
+            "cargo_duct_layout_fit winch on the belly panel (H1-B)")
 PAYLOAD_ST = ((X_CL, hd.SPAR_Y, 89.0 - 38.1),
               "ESTIMATE: stowed under the fairlead at the tilt pivot (H1-B, KD7)")
 TILT_ST = {"port": ((45.85, 353.3, 181.0), "tilt bracket centroid (placed STL)"),

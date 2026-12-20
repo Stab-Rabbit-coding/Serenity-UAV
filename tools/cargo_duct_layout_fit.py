@@ -365,6 +365,13 @@ def winch_boxes(z_floor: float, hand: int = 1) -> tuple[list[Box], dict[str, flo
     return out, {"spool_z": oz, "drum_r": drum_r}
 
 
+def line_x() -> float:
+    """X of the line, fairlead and hook recess: the winch's off-centre shift for the mirrored
+    (hand -1) stack, owner 2026-12-20 (winch and fairlead 0.30 in to port)."""
+    import winch_packaging_fit as wp
+    return wp.WINCH_X
+
+
 def line_geometry(spool_z: float, drum_r: float, belly_z: float) -> dict[str, float]:
     """The line leaves the drum at the tangent point toward the fairlead mouth (Y PIVOT_Y,
     Z belly + boss height) and runs straight to it inside the guard."""
@@ -380,14 +387,15 @@ def line_geometry(spool_z: float, drum_r: float, belly_z: float) -> dict[str, fl
 
 def line_points(lg: dict[str, float], n=40):
     t = np.linspace(0.0, 1.0, n)
-    return np.column_stack([np.zeros(n), lg["tan_y"] + t * (lg["mouth_y"] - lg["tan_y"]),
+    return np.column_stack([np.full(n, line_x()), lg["tan_y"] + t * (lg["mouth_y"] - lg["tan_y"]),
                             lg["tan_z"] + t * (lg["mouth_z"] - lg["tan_z"])])
 
 
 def guard_box(lg: dict[str, float]) -> Box:
     ys = (lg["tan_y"], lg["mouth_y"])
     zs = (lg["tan_z"], lg["mouth_z"])
-    return Box("line guard (R26)", -GUARD_R, GUARD_R, min(ys) - GUARD_R, max(ys) + GUARD_R,
+    return Box("line guard (R26)", line_x() - GUARD_R, line_x() + GUARD_R,
+               min(ys) - GUARD_R, max(ys) + GUARD_R,
                min(zs) - GUARD_R, max(zs) + GUARD_R, "guard")
 
 
@@ -404,9 +412,11 @@ def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
     w["hand"] = hand
     lg = line_geometry(w["spool_z"], w["drum_r"], belly_z)
     out = wb + [
-        Box("fairlead boss (R14)", -FAIRLEAD_R, FAIRLEAD_R, PIVOT_Y - FAIRLEAD_R,
+        Box("fairlead boss (R14)", line_x() - FAIRLEAD_R, line_x() + FAIRLEAD_R,
+            PIVOT_Y - FAIRLEAD_R,
             PIVOT_Y + FAIRLEAD_R, belly_z, belly_z + FAIRLEAD_H, "fixed"),
-        Box("hook recess (R15)", -HOOK_R, HOOK_R, PIVOT_Y - HOOK_R, PIVOT_Y + HOOK_R,
+        Box("hook recess (R15)", line_x() - HOOK_R, line_x() + HOOK_R,
+            PIVOT_Y - HOOK_R, PIVOT_Y + HOOK_R,
             belly_z, belly_z + HOOK_DEPTH, "recess"),
         guard_box(lg),
         Box("nacelle cable corridor (R11)", *CORRIDOR, "corridor"),
@@ -715,7 +725,8 @@ def motor_lead(boxes: list[Box]) -> dict[str, float]:
 def evaluate() -> dict[str, Any]:
     st = stations()
     cav = {y: cavity(y) for y in st}
-    belly_z = floor_z(-FAIRLEAD_R, FAIRLEAD_R, PIVOT_Y - 2.0, PIVOT_Y + 2.0) - GAP
+    belly_z = floor_z(line_x() - FAIRLEAD_R, line_x() + FAIRLEAD_R,
+                      PIVOT_Y - 2.0, PIVOT_Y + 2.0) - GAP
     fixed, w = fixed_boxes(belly_z)
     placed = kept_boxes() + fixed
     baseline = {y: free_area(y, placed) for y in st}

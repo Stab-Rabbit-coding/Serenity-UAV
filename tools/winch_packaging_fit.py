@@ -63,8 +63,9 @@ AXLE_Z = 119.0
 #: Z 108-123, Y 370-386) cuts the starboard lower wall, up to 0.05 in2 (31 mm2) per slice; no
 #: Y 346-362 or Z 119-131 clears it.  A 7.5 mm (0.30 in) shift to port clears the hull and every
 #: other cargo-layout item, but then the line leaves the drum 7.5 mm off the fairlead plane (the
-#: dog coupler also enters the centreline line guard).  Owner decision pending; WINCH_X stays 0.
-WINCH_X = 0.0
+#: dog coupler also enters the centreline line guard).  Owner 2026-12-20: shift the winch AND
+#: the fairlead 0.30 in to port (cargo_duct_layout_fit.line_x follows WINCH_X).
+WINCH_X = 7.5
 #: The duct tool mirrors the stack (hand -1) so the servo sits to STARBOARD, clear of the port
 #: tilt drive.  The element names below keep the spec's port/stbd labels for the UNMIRRORED stack.
 HAND = -1
