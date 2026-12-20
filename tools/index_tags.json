@@ -8232,6 +8232,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/scripts/build_observer_sch.py": {
+      "description": "Build Observer.kicad_sch from scripts, every time, and gate it on ERC 0 errors.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/scripts/gen_observer.py": {
       "description": "Deterministic UUID helpers",
       "tags": [
@@ -8345,6 +8353,14 @@
     },
     "avionics/kicad/Observer/scripts/mod_observer_trapezoid.py": {
       "description": "mod_jayne_trapezoid.py -- redraw Observer.kicad_pcb Edge.Cuts as the nose-carrier",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/observer_relink_pins.json": {
+      "description": "JSON data (8 top-level keys)",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -22586,6 +22602,7 @@
       "avionics/kicad/Observer/scripts/add_testpoints.py",
       "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py",
       "avionics/kicad/Observer/scripts/area_budget.py",
+      "avionics/kicad/Observer/scripts/build_observer_sch.py",
       "avionics/kicad/Observer/scripts/gen_observer.py",
       "avionics/kicad/Observer/scripts/gen_observer_bth060_footprint.py",
       "avionics/kicad/Observer/scripts/gen_observer_carrier_pcb.py",
@@ -22600,6 +22617,7 @@
       "avionics/kicad/Observer/scripts/mod_observer_ds_pcb.py",
       "avionics/kicad/Observer/scripts/mod_observer_som_place.py",
       "avionics/kicad/Observer/scripts/mod_observer_trapezoid.py",
+      "avionics/kicad/Observer/scripts/observer_relink_pins.json",
       "avionics/kicad/Observer/scripts/placement_by_function.py",
       "avionics/kicad/Observer/scripts/placement_plan.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
@@ -23061,6 +23079,7 @@
       "avionics/kicad/Observer/scripts/add_testpoints.py",
       "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py",
       "avionics/kicad/Observer/scripts/area_budget.py",
+      "avionics/kicad/Observer/scripts/build_observer_sch.py",
       "avionics/kicad/Observer/scripts/gen_observer.py",
       "avionics/kicad/Observer/scripts/gen_observer_bth060_footprint.py",
       "avionics/kicad/Observer/scripts/gen_observer_carrier_pcb.py",
@@ -23075,6 +23094,7 @@
       "avionics/kicad/Observer/scripts/mod_observer_ds_pcb.py",
       "avionics/kicad/Observer/scripts/mod_observer_som_place.py",
       "avionics/kicad/Observer/scripts/mod_observer_trapezoid.py",
+      "avionics/kicad/Observer/scripts/observer_relink_pins.json",
       "avionics/kicad/Observer/scripts/placement_by_function.py",
       "avionics/kicad/Observer/scripts/placement_plan.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
