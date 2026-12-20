@@ -266,7 +266,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             - [ ] **NAC-64-ESC-RETAIN — how each OSESC-NAC hinged board pair is held in its bay.** Bays and
                   covers exist; board retention is not specified.  2026-12-19 finding: the boards have no fastener hole (Open-Secure-ESC #23); they are CAPTIVE, not held: free play 0.6 mm (0.024 in) per side (ESC_FIT), radial up to the 1.0 mm (0.039 in) cooling lane + 0.3 mm mount gap. Nothing clamps them against vibration. OWNER DECISION: RTV dots in the mount gap (recommended; keeps the lane open), edge pads under the cover, or board holes (Open-Secure-ESC change).
             - [ ] **NAC-64-SPAR-LEN — overall spar cut length.** Stub protrusion is set (20.5 mm,
-                  `SPAR_TIP_PROTRUSION_64N`); the overall length after the OD-17 joint shift is not stated.
+                  `SPAR_TIP_PROTRUSION_64N`); the overall length after the OD-17 joint shift is not stated.  2026-12-19 (baked parts, hull frame): spar tip X -195.05 mm, wall skin -81.33, socket 18.5 mm inboard -> 132.2 mm (5.20 in) per side. The BOM's ~173 mm run and the wing SCAD's 'bay at X -100' note disagree with this; confirm the socket datum with the fuselage owner (Theme H) before the cut.
             - [x] **NAC-64-TRUN-C0 — re-run the trunnion bearing load for the 6804ZZ stack.**
                   **CLOSED 2026-12-19 (Theme N triage):** `nacelle_tilt_dynamics.py` re-run on a fresh pod render: 2 x 6804-ZZ,
                   P0 718 N vs C0r 2,450 N [REF-BRG-002], fs 3.41 (target 2.0), PASS; rotor data ASSUMED (FIT-02). Verification doc 5b updated.
