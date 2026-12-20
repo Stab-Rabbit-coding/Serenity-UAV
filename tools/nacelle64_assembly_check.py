@@ -313,7 +313,7 @@ def hull_gap(man: dict[str, m.Manifold]) -> dict:
     hull_x = min(float(trimesh.transform_points(
         trimesh.load(STL / p, force="mesh").vertices, h2l)[:, 0].min()) for p in HULL_SHELLS)
     part_x = {k: float(np.asarray(man[k].bounding_box()[3])) for k in TILTING if k in man}
-    worst = max(part_x, key=part_x.get)
+    worst = max(part_x, key=lambda k: part_x[k])
     return {"hull_min_x_mm": round(hull_x, 2), "tilting_max_x_mm": round(part_x[worst], 2),
             "nearest_part": worst, "gap_mm": round(hull_x - part_x[worst], 2)}
 
