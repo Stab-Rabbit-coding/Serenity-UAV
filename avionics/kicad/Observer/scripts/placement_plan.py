@@ -18,6 +18,9 @@ H = float(sys.argv[2]) if len(sys.argv) > 2 else 58.0
 STEP = 0.25
 EDGE = 0.5  # keep-out from board edge (copper-to-edge floor is 0.3 mm)
 MARGIN = 0.25
+OVERRIDE: dict = {}  # ref -> (w, h) courtyard size in mm, set by placement_trial.py
+# SoM NPTH holes as (du, dv, keep-out size) from the module rect corner, v up
+SOM_HOLES: list = []
 SENSORS = ("J_CAM1", "J_CAM2", "J_TOF", "J_LASER")
 HARNESS = ("J_ETH_IN", "J_ETH_OUT", "J_PWR", "J_CANFD", "J_RS485_IN", "J_RS485_OUT")
 
@@ -39,7 +42,9 @@ def load() -> dict:
             x, y, w, h = map(float, m.groups())
             xs += [x - w / 2, x + w / 2]
             ys += [y - h / 2, y + h / 2]
-        if xs:
+        if mref.group(1) in OVERRIDE:
+            out[mref.group(1)] = OVERRIDE[mref.group(1)]
+        elif xs:
             out[mref.group(1)] = (
                 max(xs) - min(xs) + 2 * MARGIN,
                 max(ys) - min(ys) + 2 * MARGIN,
@@ -89,19 +94,38 @@ class Face:
         return self.put(ref, best[1], best[2], best[3], best[4])
 
 
-def main() -> int:
+def build():
+    """Run the plan; return (front face, back face, failed refs, original pad-extent sizes)."""
     parts = load()
+    dims = dict(parts)
     front, back = Face("F"), Face("B")
     # Board-to-panel mounting holes (ASSUMED at the four corners, 3.2 mm square keep-out each).
     for face in (front, back):
         for cu in (EDGE, W - EDGE - 3.2):
             for cv in (EDGE, H - EDGE - 3.2):
                 face.put("MOUNT", cu, cv, 3.2, 3.2)
+    # SoM geometry first: its hole keep-outs on the front face come before any fixed part.
+    som_w, som_h = OVERRIDE.get("U_SOM", (32.0, 43.0))
+    parts.pop("U_SOM")
+    som_u = W - som_w - EDGE
+    failed: list = []
+    default_holes = [(2.8, 2.8, 5.0), (32.0 - 2.8, 43.0 - 2.8, 5.0)]
+    for hu, hv, hs in SOM_HOLES or default_holes:
+        # overlapping keep-outs of the module's own holes and pegs are expected, not a failure
+        front.put("SOMHOLE", som_u + hu - hs / 2, 7.0 + hv - hs / 2, hs, hs)
+    # SoM on the back, pushed aft so the forward strip stays free.
+    if not back.put("U_SOM", som_u, 7.0, som_w, som_h):
+        failed.append("U_SOM")
+
+    def fixed(face, ref, u, v, w, h):
+        if not face.put(ref, u, v, w, h) and not face.first_fit(ref, w, h, near=(u, v)):
+            failed.append(ref)
+
     # Panel-edge row (v = EDGE): the four sensor connectors on the front face.
     u = 6.0
     for ref in SENSORS:
         w, h = parts.pop(ref)
-        front.put(ref, u, EDGE, w, h)
+        fixed(front, ref, u, EDGE, w, h)
         u += w + 1.0
     # Forward edge column (u = EDGE): the two side-entry Ethernet connectors on the front,
     # rotated so the long side lies along v, then power and CAN FD on the front.
@@ -109,19 +133,8 @@ def main() -> int:
     for ref in ("J_ETH_IN", "J_ETH_OUT", "J_PWR", "J_CANFD"):
         w, h = parts.pop(ref)
         long_side, short_side = max(w, h), min(w, h)
-        front.put(ref, EDGE, v, short_side, long_side)
+        fixed(front, ref, EDGE, v, short_side, long_side)
         v += long_side + 0.6
-    # SoM on the back, 32 along the flow and 43 tall, pushed aft so the forward strip stays free.
-    parts.pop("U_SOM")
-    som_u = W - 32.0 - EDGE
-    failed: list = []
-    if not back.put("U_SOM", som_u, 7.0, 32.0, 43.0):
-        failed.append("U_SOM")
-    # SoM M2.5 pads (4.0 mm plated, 2.8 mm from the module edges, opposite corners; PHYTEC Fig. 3):
-    # the carrier holes sit under them, so the front face keeps a 5 mm square clear at each.
-    for hu, hv in ((2.8, 2.8), (32.0 - 2.8, 43.0 - 2.8)):
-        if not front.put("SOMHOLE", som_u + hu - 2.5, 7.0 + hv - 2.5, 5.0, 5.0):
-            failed.append("SOMHOLE")
     # RS-485 pair on the back, as close to the forward edge as they fit.
     for ref in ("J_RS485_IN", "J_RS485_OUT"):
         w, h = parts.pop(ref)
@@ -138,6 +151,11 @@ def main() -> int:
                 ok = True
                 break
         (placed_ok if ok else failed).append(ref)
+    return front, back, failed, dims
+
+
+def main() -> int:
+    front, back, failed, _ = build()
     for f in (front, back):
         area = sum(w * h for _, _, _, w, h in f.items)
         print(f"face {f.name}: {len(f.items)} parts, {area:.0f} mm2 of {W * H:.0f} mm2 "

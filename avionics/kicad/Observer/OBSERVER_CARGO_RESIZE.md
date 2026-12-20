@@ -118,3 +118,22 @@ the orifice stations sit in the panel directly under the board (Theme H proposal
 3. Route with the Ethernet chain first, harness edge second, sensors third.
 4. Send the settled envelope, mass and connector positions to Theme H; re-run
    `tools/cargo_duct_layout_fit.py`.
+
+## Placement trial, 2026-12-20 (Option 1, 46 x 58 mm)
+
+Reep approved the trial ("Yes"). `scripts/placement_trial.py` writes a trial copy of the
+board (never `Observer.kicad_pcb`) with a 46 x 58 mm outline, 66 footprints placed from
+`scripts/placement_plan.py` using courtyard sizes, mounting-hole keep-outs and the SoM hole
+keep-outs. The trial file is not committed because CI runs a hard DRC on changed KiCad files.
+
+DRC of the trial against the original board baseline (`kicad-cli pcb drc`):
+
+- No courtyard overlaps, hole-clearance violations, shorting items, copper-to-edge
+  violations or invalid-outline findings.
+- Fine-pitch clearance class unchanged at 363 (accepted in the baseline).
+- Soft findings: silk_edge_clearance 11 (baseline 5), silk_over_copper 52 (46),
+  silk_overlap 115 (80).
+- 311 unconnected items: nothing is routed.
+
+Not done: routing, grouping passives by function, plug swing and bend room, finished-board
+mass, Faraday can height, ERC.
