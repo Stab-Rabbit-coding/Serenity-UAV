@@ -137,3 +137,17 @@ DRC of the trial against the original board baseline (`kicad-cli pcb drc`):
 
 Not done: routing, grouping passives by function, plug swing and bend room, finished-board
 mass, Faraday can height, ERC.
+
+### Support parts placed by function, 2026-12-20 (Reep)
+
+`scripts/placement_by_function.py` re-places 42 support parts (decoupling, regulator
+inductors and feedback dividers, crystal, reset and bias resistors, TVS, chokes, laser gate,
+RS-485 termination) beside the pad each one serves. Each part names its anchor part and net
+in a table; the script searches outward for the nearest legal spot on the anchor's face and
+picks the rotation that puts its own pad closest to the anchor pad. `placement_trial.py` now
+leaves a small halo round the large ICs and the Ethernet connectors so the parts fit.
+
+Result on the 46 x 58 mm trial (pad-to-pad, center to center): median 1.6 mm, 31 of 41
+within 3 mm, 7 beyond 4 mm (Ethernet TVS on the output connector, crystal Y1, the RS-485
+jumper SJ_485, and a few more). Those need hand placement. Distances are straight line;
+nothing is routed. DRC adds no courtyard, hole or copper-edge findings over the baseline.

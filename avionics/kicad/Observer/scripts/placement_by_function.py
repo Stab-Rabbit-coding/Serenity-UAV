@@ -1,0 +1,199 @@
+"""Re-place support parts of the Observer TRIAL board next to the pins they serve.
+
+Run inside the KiCad Python (pcbnew):
+    kicad-python3 placement_by_function.py IN.kicad_pcb OUT.kicad_pcb
+
+Each support part (decoupling, feedback, pull-up, crystal, TVS, choke, laser gate)
+names its anchor part and anchor net below. The script takes the anchor pad on that
+net, then searches outward for the nearest legal spot on the anchor's board face and
+the rotation that puts the part's own pad on that net closest to the anchor pad.
+Never run it on the real Observer.kicad_pcb.
+"""
+import sys
+from typing import Any
+
+import pcbnew  # type: ignore[import-not-found]
+
+MM = 1_000_000
+EDGE = 0.4          # mm, courtyard to board edge
+PAD_MARGIN = 0.25   # mm, used when a footprint has no courtyard
+HOLE_KEEP = 3.2     # mm square keep-out around NPTH holes
+STEP = 0.2          # mm search grid
+MAX_R = 30.0        # mm search radius
+
+# part -> (anchor part, anchor net, own net that touches the anchor pin)
+ANCHORS = {
+    "Q1": ("J_LASER", "LASER_CATHODE", "LASER_CATHODE"),
+    "R1": ("Q1", "LASER_GATE", "LASER_GATE"),
+    "R2": ("Q1", "LASER_GATE", "LASER_GATE"),
+    "D5": ("J_CANFD", "CANFD_H", "CANFD_H"),
+    "CMC5": ("D5", "CANFD_H", "CANFD_H"),
+    "C_VISO": ("U4", "CANFD_VISO", "CANFD_VISO"),
+    "C_ISO": ("D5", "PGND", "PGND"),
+    "T1_D1": ("J_ETH_IN", "ETH_IN_TXP", "ETH_IN_TXP"),
+    "T1_D2": ("J_ETH_IN", "ETH_IN_RXP", "ETH_IN_RXP"),
+    "T1_CMC1": ("T1_D1", "ETH_IN_TXP", "ETH_IN_TXP"),
+    "T1_CMC2": ("T1_D2", "ETH_IN_RXP", "ETH_IN_RXP"),
+    "T2_D1": ("J_ETH_OUT", "ETH_OUT_TXP", "ETH_OUT_TXP"),
+    "T2_D2": ("J_ETH_OUT", "ETH_OUT_RXP", "ETH_OUT_RXP"),
+    "T2_CMC1": ("T2_D1", "ETH_OUT_TXP", "ETH_OUT_TXP"),
+    "T2_CMC2": ("T2_D2", "ETH_OUT_RXP", "ETH_OUT_RXP"),
+    "R_SHIELD": ("J_ETH_IN", "PGND_SHIELD", "PGND_SHIELD"),
+    "J_CHASSIS_R": ("D5", "PGND", "PGND"),
+    "U_REG_3V3_L": ("U_REG_3V3", "U_REG_3V3_SW", "U_REG_3V3_SW"),
+    "U_REG_1V2_L": ("U_REG_1V2", "U_REG_1V2_SW", "U_REG_1V2_SW"),
+    "U_REG_3V3_CI": ("U_REG_3V3", "+5V", "+5V"),
+    "U_REG_1V2_CI": ("U_REG_1V2", "+5V", "+5V"),
+    "U_REG_3V3_CO": ("U_REG_3V3_L", "+3V3", "+3V3"),
+    "U_REG_1V2_CO": ("U_REG_1V2_L", "+1V2", "+1V2"),
+    "R_FB3T": ("U_REG_3V3", "U_REG_3V3_FB", "U_REG_3V3_FB"),
+    "R_FB3B": ("U_REG_3V3", "U_REG_3V3_FB", "U_REG_3V3_FB"),
+    "R_FB1T": ("U_REG_1V2", "U_REG_1V2_FB", "U_REG_1V2_FB"),
+    "R_FB1B": ("U_REG_1V2", "U_REG_1V2_FB", "U_REG_1V2_FB"),
+    "R_PG3": ("U_REG_3V3", "+3V3_PG", "+3V3_PG"),
+    "R_PG1": ("U_REG_1V2", "+1V2_PG", "+1V2_PG"),
+    "C_2V5I": ("U_REG_2V5", "+3V3", "+3V3"),
+    "C_2V5O": ("U_REG_2V5", "+2V5", "+2V5"),
+    "C_ADM1": ("U6", "+3V3", "+3V3"),
+    "C_ADM2": ("U6", "ISO_3V3_485", "ISO_3V3_485"),
+    "C_VCORE": ("U3", "MCU_VCORE", "MCU_VCORE"),
+    "R_NRST": ("U3", "MCU_NRST", "MCU_NRST"),
+    "R_PORZ": ("U_SOM", "SOC_PORZ", "SOC_PORZ"),
+    "R_ISET": ("U2", "KSZ_ISET", "KSZ_ISET"),
+    "R_REXT": ("U2", "KSZ_SREXT", "KSZ_SREXT"),
+    "Y1": ("U2", "KSZ_XI", "KSZ_XI"),
+    "R_485TERM": ("J_RS485_IN", "RS485_A", "RS485_A"),
+    "SJ_485": ("R_485TERM", "TERM485_MID", "TERM485_MID"),
+}
+
+
+class Rect:
+    def __init__(self, x0: float, y0: float, x1: float, y1: float) -> None:
+        self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
+
+    def hit(self, o: "Rect", pad: float = 0.0) -> bool:
+        return not (self.x1 + pad <= o.x0 or o.x1 + pad <= self.x0 or
+                    self.y1 + pad <= o.y0 or o.y1 + pad <= self.y0)
+
+
+def rect_of(fp: Any) -> Rect:
+    fp.BuildCourtyardCaches()
+    layer = fp.GetLayer()
+    cy = fp.GetCourtyard(layer)
+    if cy.OutlineCount() > 0:
+        bb = cy.BBox()
+        return Rect(bb.GetX() / MM, bb.GetY() / MM,
+                    (bb.GetX() + bb.GetWidth()) / MM, (bb.GetY() + bb.GetHeight()) / MM)
+    xs, ys = [], []
+    for p in fp.Pads():
+        b = p.GetBoundingBox()
+        xs += [b.GetX() / MM, (b.GetX() + b.GetWidth()) / MM]
+        ys += [b.GetY() / MM, (b.GetY() + b.GetHeight()) / MM]
+    return Rect(min(xs) - PAD_MARGIN, min(ys) - PAD_MARGIN,
+                max(xs) + PAD_MARGIN, max(ys) + PAD_MARGIN)
+
+
+def pad_on_net(fp: Any, net: str) -> list[Any]:
+    return [p for p in fp.Pads() if p.GetNetname() == net]
+
+
+def main() -> None:
+    src, dst = sys.argv[1], sys.argv[2]
+    board = pcbnew.LoadBoard(src)
+    fps = {f.GetReference(): f for f in board.GetFootprints()}
+    ob = board.GetBoardEdgesBoundingBox()
+    ox0, oy0 = ob.GetX() / MM + EDGE, ob.GetY() / MM + EDGE
+    ox1 = (ob.GetX() + ob.GetWidth()) / MM - EDGE
+    oy1 = (ob.GetY() + ob.GetHeight()) / MM - EDGE
+
+    holes = []
+    for f in fps.values():
+        for p in f.Pads():
+            if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+                c = p.GetPosition()
+                h = HOLE_KEEP / 2
+                holes.append(Rect(c.x / MM - h, c.y / MM - h, c.x / MM + h, c.y / MM + h))
+
+    # connector protection chains first (they must sit on the connector), then the rest
+    late = ("Q1", "R1", "R2", "D5", "CMC5", "C_ISO", "J_CHASSIS_R", "R_SHIELD", "T1_", "T2_")
+    order = sorted(ANCHORS, key=lambda r: not r.startswith(late))
+    fixed = {r: f for r, f in fps.items() if r not in ANCHORS and not r.startswith("MH")}
+    placed: dict[str, Rect] = {r: rect_of(f) for r, f in fixed.items()}
+    report = []
+    n = int(MAX_R / STEP)
+    CANDS = sorted(((dx * STEP, dy * STEP) for dx in range(-n, n + 1) for dy in range(-n, n + 1)),
+                   key=lambda t: t[0] ** 2 + t[1] ** 2)
+
+    for ref in order:
+        anchor_ref, anchor_net, own_net = ANCHORS[ref]
+        fp = fps[ref]
+        anchor = fps[anchor_ref]
+        pads = pad_on_net(anchor, anchor_net)
+        if not pads or not pad_on_net(fp, own_net):
+            report.append((ref, anchor_ref, None, "no pad on net"))
+            placed[ref] = rect_of(fp)
+            continue
+        placed.pop(ref, None)
+
+        def search(want_back: bool) -> Any:
+            res = [search_pad(want_back, ap) for ap in pads]
+            res = [r for r in res if r]
+            return min(res, key=lambda r: r[0]) if res else None
+
+        def search_pad(want_back: bool, ap: Any) -> Any:
+            ax, ay = ap.GetPosition().x / MM, ap.GetPosition().y / MM
+            if fp.IsFlipped() != want_back:
+                fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            cur = fp.GetPosition()
+            offs = {}
+            for rot in (0, 90, 180, 270):
+                fp.SetOrientationDegrees(rot)
+                fp.SetPosition(cur)
+                r = rect_of(fp)
+                own = pad_on_net(fp, own_net)[0].GetPosition()
+                offs[rot] = (r, (r.x0 + r.x1) / 2 - cur.x / MM, (r.y0 + r.y1) / 2 - cur.y / MM,
+                             own.x / MM - cur.x / MM, own.y / MM - cur.y / MM)
+            blockers = [r for k, r in placed.items() if fps[k].IsFlipped() == want_back]
+            for dx, dy in CANDS:
+                cx, cy2 = ax + dx, ay + dy
+                best = None
+                for rot, (r, ox, oy, px, py) in offs.items():
+                    w, h = r.x1 - r.x0, r.y1 - r.y0
+                    nr = Rect(cx - w / 2, cy2 - h / 2, cx + w / 2, cy2 + h / 2)
+                    if nr.x0 < ox0 or nr.y0 < oy0 or nr.x1 > ox1 or nr.y1 > oy1:
+                        continue
+                    if any(nr.hit(b, 0.05) for b in blockers) or any(nr.hit(h_) for h_ in holes):
+                        continue
+                    d = ((cx - ox + px) - ax) ** 2 + ((cy2 - oy + py) - ay) ** 2
+                    if best is None or d < best[0]:
+                        best = (d, rot, cx - ox, cy2 - oy, nr)
+                if best:
+                    return best
+            return None
+
+        want_back = anchor.IsFlipped()
+        done = search(want_back)
+        if (ref.startswith(("R", "C_", "U_REG_", "Y")) and not ref.endswith("_L")
+                and (done is None or done[0] ** 0.5 > 4.0)):
+            alt = search(not want_back)
+            if alt and (done is None or alt[0] ** 0.5 < 0.6 * done[0] ** 0.5):
+                done, want_back = alt, not want_back
+            else:
+                done = search(want_back)
+        if not done:
+            report.append((ref, anchor_ref, None, "no legal spot"))
+            placed[ref] = rect_of(fp)
+            continue
+        d, rot, px, py, nr = done
+        fp.SetOrientationDegrees(rot)
+        fp.SetPosition(pcbnew.VECTOR2I(int(px * MM), int(py * MM)))
+        placed[ref] = nr
+        report.append((ref, anchor_ref, d ** 0.5, "back" if want_back else "front"))
+
+    pcbnew.SaveBoard(dst, board)
+    for ref, a, d, note in report:
+        print(f"{ref:14s} -> {a:12s} {'' if d is None else f'{d:5.2f} mm'} {note}")
+
+
+if __name__ == "__main__":
+    main()

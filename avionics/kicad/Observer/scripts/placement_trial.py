@@ -23,6 +23,10 @@ sys.argv = [sys.argv[0]] + sys.argv[2:]
 spec.loader.exec_module(plan)
 
 MM = 1_000_000
+# extra room (mm, total across the part) left round big ICs so support parts fit beside pins
+HALO = {"U2": 2.4, "U3": 2.4, "U5": 1.6, "U4": 1.0, "U6": 1.0,
+        "U_REG_3V3": 2.0, "U_REG_1V2": 2.0, "U_REG_2V5": 2.0,
+        "J_ETH_IN": 2.0, "J_ETH_OUT": 2.0}
 
 
 class Box:
@@ -119,7 +123,7 @@ def main(out: str) -> None:
         fp.SetOrientationDegrees(0)
         w, h = courtyard_size(fp)
         if w > 0 and not ref.startswith("MH"):
-            plan.OVERRIDE[ref] = (w + 0.2, h + 0.2)
+            plan.OVERRIDE[ref] = (w + 0.2 + HALO.get(ref, 0.0), h + 0.2 + HALO.get(ref, 0.0))
     som = fps["U_SOM"]
     som_w, som_h = plan.OVERRIDE["U_SOM"]
     for pad in som.Pads():
@@ -147,7 +151,8 @@ def main(out: str) -> None:
         for rot in (0, 90, 180, 270):
             fp.SetOrientationDegrees(rot)
             bb = pad_bbox(fp)
-            err = abs(bb.GetWidth() / MM + 0.2 - w) + abs(bb.GetHeight() / MM + 0.2 - h)
+            extra = 0.2 + HALO.get(ref, 0.0)
+            err = abs(bb.GetWidth() / MM + extra - w) + abs(bb.GetHeight() / MM + extra - h)
             if ref == "U_SOM":
                 err = 0.0 if rot == 0 else 9.0
             if best is None or err < best[0] - 1e-6:
