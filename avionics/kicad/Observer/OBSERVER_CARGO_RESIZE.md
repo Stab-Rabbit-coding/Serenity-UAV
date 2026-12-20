@@ -60,10 +60,10 @@ needing an owner call:
 
 | Option | Effect | Cost |
 | --- | --- | --- |
-| A. Cut Faraday growth from 2 mm to 1 mm per side | board 36 x 60 mm, 2,160 mm², 59% density | Shield-can design must hold at 1 mm; still tight |
-| B. Drop local parts: SWD header to test pads, RS-485 pair to one connector, `DS_*` footprints if unused | saves roughly 300 to 400 mm² of connectors | Loses service access and the daisy-chain stub |
+| A. Cut Faraday growth from 2 mm to 1 mm per side | board 36 x 60 mm, 2,160 mm², 57% density | Shield-can design must hold at 1 mm; still tight |
+| B. Drop local parts: SWD header to test pads, `DS_*` footprints if unused | saves 88 mm² (computed, pad extent) | Loses the plug-in debug port; RS-485 pair stays, because dropping one breaks the trunk daisy chain |
 | C. Split into a SoM carrier and an I/O board, stacked along X inside the 20 mm across-flow dimension | each board in line with flow; carrier holds SoM + switch, I/O holds isolators, magnetics, harness | Board-to-board connector; the 20 mm stack budget needs a height check |
-| D. Combine A + B | most likely first try | Re-run ERC/DRC after each |
+| D. Combine A + B | 54% density (computed) | Re-run ERC/DRC after each |
 
 Recommendation: **D first, C as the fallback**, decided after a placement trial in KiCad. This
 is a recommendation from area arithmetic only, not a verified layout.
