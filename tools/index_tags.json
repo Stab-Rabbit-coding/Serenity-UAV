@@ -8216,7 +8216,7 @@
       "archived": false
     },
     "avionics/kicad/Observer/scripts/area_budget.py": {
-      "description": "outline area (shoelace)",
+      "description": "Part-area budget for the Observer PCB (OBS-CARGO-RESIZE).",
       "tags": [
         "avionics-hardware",
         "pcb-design"

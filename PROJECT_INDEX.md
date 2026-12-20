@@ -1956,7 +1956,7 @@ Wurth_749010012A_10-100BASE-TX.kicad_mod — KiCad footprint [avionics-hardware,
 
 ```text
 apply_nose_outline_r2.py — apply_nose_outline_r2.py -- reshape the Observer board outline and slot [avionics-hardware, pcb-design]
-area_budget.py — outline area (shoelace) [avionics-hardware, pcb-design]
+area_budget.py — Part-area budget for the Observer PCB (OBS-CARGO-RESIZE). [avionics-hardware, pcb-design]
 gen_observer.py — Deterministic UUID helpers [avionics-hardware, emi-hardening, pcb-design]
 gen_observer_bth060_footprint.py — gen_jayne_bth060_footprint.py -- clean-room carrier footprint for the PHYTEC [avionics-hardware, pcb-design]
 gen_observer_carrier_pcb.py — gen_Observer_carrier_pcb.py -- rebuild Observer.kicad_pcb in the SoM end-state. [avionics-hardware, pcb-design, security]
