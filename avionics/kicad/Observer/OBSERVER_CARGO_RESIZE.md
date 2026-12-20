@@ -10,6 +10,10 @@ Theme H cargo bay layout (`tools/cargo_duct_layout_fit.py`, PR 342).
 > **Note:** Every number marked ASSUMED or ESTIMATE below needs an owner or datasheet check
 > before layout starts. Nothing here is a fabrication release.
 
+> **Update 2026-12-20 (review round 1):** a bisect run found 20 x 50 x 62 mm passes and 56 mm
+> fails, so the 38 mm ceiling below is superseded. Envelope, options and recommendation now live in
+> `docs/OBSERVER_RESIZE_DECISION_BRIEF.md`; sections 2 and 3 here still hold as budget and zones.
+
 ## 1. Envelope the duct tool accepts
 
 The tool takes the Observer as an on-edge box, X across the flow, Y along the flow, Z tall
