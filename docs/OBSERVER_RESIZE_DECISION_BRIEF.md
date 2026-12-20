@@ -9,7 +9,7 @@
 > This brief informs engineering judgment; it does not replace it. Applying unreviewed results to
 > hardware risks equipment damage or loss.
 
-**Status: RE-ISSUED after review round 1** (round 2 pending; see the last section).
+**Status: RE-ISSUED after review round 1; SoM verified; round 2 below.**
 **Date:** 2026-12-20. **WBS item:** `avionics/WBS.md` OBS-CARGO-RESIZE. **Setup note:**
 `avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md`. **Figure tool:** `tools/brief_observer_fig.py`.
 
@@ -46,7 +46,10 @@ points; the bisect moved the limit to at least 50 mm.
 | 20 x 56 x 62 mm | FAIL: node N4 has no station and the R34 aft allowance drops to 1.87 mm against 2 mm | M |
 | 20 x 38 x 74 mm | FAIL, nodes N2 and N4 lose seats | M |
 | Faraday growth in the tool | 2 mm per side (69.85 x 58 to 74 x 62) | A (tool comment, "ASSUMED") |
-| SoM | 32 x 43 mm, 5 mm connector stack | S (PCM-071 placement footprint note citing PHYTEC L-1038e.A5; PDF not opened) |
+| SoM outline | 32.000 x 43.000 mm; mounting holes 2.800 mm from two edges, 4.0 mm plated, 2.6 mm drill | S (PHYTEC L-1038e.A5, §4.2 Fig. 3, p. 15; `avionics/datasheets/phytec/`) |
+| SoM height | 6.1 mm (6.093 in Fig. 5); 5.000 mm carrier-to-module stack; mass about 9.3 g | S (same manual, Table 3 p. 22 and Fig. 5 p. 17) |
+| SoM power and heat | 5 V, 324 mA idle, 651 mA under load (3.3 W, C); ambient -40 to +85 C; critical junction 105 C; PHYTEC saw thermal shutdowns above 75 C ambient with no heatsink and fan | S (Table 4 p. 22; §4.10 p. 35) |
+| Board | 1.6 mm thick, four copper layers (In1.Cu present) | M (`Observer.kicad_pcb`) |
 | Part area, SoM excluded | 1,670 mm² (2.59 in²), pad extent plus 0.25 mm per side | C (`scripts/area_budget.py`) |
 | Electrical load at 5 V | 1.2 A typical, 2.1 to 2.7 A peak | S (`Observer.md`); 6 W typical, 10.5 to 13.5 W peak (C) |
 
@@ -73,6 +76,53 @@ panel vibration case in `tools/belly_panel_fastener_load.py` (PR 342).
 
 ![Area budget and Option 1 zones](figures/observer_resize_options.png)
 
+## SoM verified, and what it changes
+
+The PHYTEC manual is in the repo and now read (figures viewed). The 32 x 43 mm outline is confirmed,
+so the 33 x 44 mm courtyard sensitivity in review round 1 is moot for area: the module is 1,376 mm².
+Three consequences:
+
+1. **Across-flow stack (X).** The module stands 5.000 + 6.093 = 11.093 mm (0.437 in) above the
+   carrier face (C; assumes the 6.093 mm in Fig. 5 is measured from the module underside, which
+   matches Table 3's 6.1 mm and the A2 revision note). With the 1.6 mm board that is 12.7 mm
+   (0.50 in) on the SoM face, leaving 7.3 mm (0.29 in) of the 20 mm for the other face. Parts on
+   that face, and the connectors, shall stay under 7.3 mm; their heights are not yet extracted.
+   Option 2 adds a second 1.6 mm board: 14.3 mm used before its parts, leaving 5.7 mm.
+2. **Mounting.** The SoM carries two 4.0 mm plated pads at opposite corners, 2.8 mm in. The
+   carrier needs two M2.5 holes there, and PHYTEC specifies 5 mm standoffs.
+3. **Thermal.** The SoM alone draws about 3.3 W under load and PHYTEC measured shutdowns above 75 C
+   ambient without a heatsink and fan. The tail-EDF air temperature at the Observer station is not
+   known to me; it is the open question that can flip every option.
+
+## Placement plan, front and back (pad-extent level)
+
+Script: `avionics/kicad/Observer/scripts/placement_plan.py W H`. Frame: u along the flow from
+the forward edge, v up from the panel edge. Rule: SoM on the back, aft; sensor connectors on the
+panel edge; harness on the forward edge; Ethernet magnetics on the back directly behind the
+Ethernet connectors; switch (U2) on the front opposite the SoM so RGMII crosses one via set.
+Results (every footprint rectangle is pad extent plus 0.25 mm per side, 0.5 mm board-edge keepout):
+
+| Board | Front | Back | Outcome |
+| --- | --- | --- | --- |
+| 46 x 58 mm | 51% | 64% | all 66 footprints placed |
+| 36 x 60 mm | 61% | 78% | all placed, back face crowded (untrimmed) |
+| 34 x 58 mm | 68% | 75% | **U6 (isolator) does not place** |
+
+Option 1 placement (u, v in mm): back: SoM 13.5, 7.0 (32 x 43); T1 1.0, 19.5 and T2 4.0, 29.0
+(Ethernet magnetics, forward of the SoM, behind J_ETH_IN and J_ETH_OUT); RS-485 pair 0.5, 1.5 and
+0.5, 8.0. Front: J_ETH_IN 0.5, 8.0; J_ETH_OUT 0.5, 18.8; J_PWR 0.5, 29.5; J_CANFD 0.5, 36.8
+(forward edge column); J_CAM1 6.0, J_CAM2 16.0, J_TOF 26.0, J_LASER 35.8, all at v 0.5 (panel
+edge row); U2 (KSZ9477) 23.0, 29.0; U4 11.0, 29.0; U6 23.0, 17.0; U3 23.0, 45.5; U5 23.0, 10.5.
+The packer places small parts first-fit, so passive placement by function is still to be done by
+hand. This shows a placement exists at the pad-extent level; it is not a courtyard-level layout,
+routing, or a KiCad edit (avionics `AGENTS.md`: footprint moves go to the owner).
+
+**Harness finding.** J_PWR, J_CANFD and both RS-485 connectors are vertical (top-entry) JST-GH
+types (`BM..B-GHS-TBT`), so their wires leave across the board face, into the 20 mm across-flow
+space. The Ethernet connectors are side-entry (`SM05B-GHS-TB`), so those leave along the board.
+Using side-entry housings for the others would keep the bundle in the board plane; that is a
+part change through the sourcing gate and is not made here.
+
 ## Options side by side
 
 | | Option 1 | Option 2 | Option 3 |
@@ -94,12 +144,12 @@ decision and the nose answer. Option 2 stays on the shelf.
 ## Still unverified
 
 1. The cliff between 50 and 56 mm (one more run at about 53 mm would place it).
-2. SoM size and thickness from the PHYTEC manual (PDF not opened); a 33 x 44 mm courtyard pushes
-   Option 3 to about 59%.
+2. (Closed: SoM size and height verified in the PHYTEC manual.) Whether Fig. 5's 6.093 mm is
+   measured from the module underside (assumed; Table 3 says 6.1 mm).
 3. Whether the nose accepts a 46 x 58 mm (or 36 x 60 mm) board; role of the `DS_*` footprints.
 4. Shield can growth (the tool's 2 mm is ASSUMED); mounting holes and edge keepouts are not in the
    area budget.
-5. Datasheet temperature limits; thermal runs. Connector ratings against peak current.
+5. Air temperature at the Observer station against the SoM's 75 C no-heatsink observation; thermal runs. `REFERENCES.md` has no PHYTEC entry yet (owed). Connector ratings against peak current.
 6. Mass of the finished board. Harness bend room inside the 50 mm box.
 7. Duct-tool results are PROVISIONAL (assumed gaps and envelopes in the tool).
 
@@ -128,4 +178,4 @@ redesign, the nose answer, and the trims.
 
 **Strongest case against Option 1:** it spends most of the remaining bay margin. If Theme H later
 needs that space, the Observer is the first to give it back, and Option 3 then costs a redesign.
-Round 2 (a fresh reviewer on this re-issued brief) is still to run.
+
