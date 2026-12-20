@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -3724,7 +3724,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_port_prototype.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -3742,7 +3742,7 @@
       "archived": false
     },
     "airframe/stls/nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd_prototype.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "propulsion",
@@ -9097,14 +9097,6 @@
       "archived": false
     },
     "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod": {
-      "description": "KiCad footprint",
-      "tags": [
-        "avionics-hardware",
-        "pcb-design"
-      ],
-      "archived": false
-    },
-    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.2mm_M2_SelfTap_Compact.kicad_mod": {
       "description": "KiCad footprint",
       "tags": [
         "avionics-hardware",
@@ -18073,6 +18065,13 @@
       ],
       "archived": false
     },
+    "tools/nacelle64_od17_skin_check.py": {
+      "description": "nacelle64_od17_skin_check.py -- printed skin between each OD-17 feed channel and outside air.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nacelle64_od1_figure.py": {
       "description": "nacelle64_od1_figure.py -- picture of the OD-1 decision: nozzle spigot vs stage-2 cartridge.",
       "tags": [
@@ -22569,7 +22568,6 @@
       "avionics/kicad/Serenity-Custom.pretty/M3_Chassis_Lug_PGND.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MAXI_Blade_Fuseholder_2P.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod",
-      "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.2mm_M2_SelfTap_Compact.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Murata_Type2EL_LGA107.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/PGND_ViaPad_1p2mm.kicad_mod",
@@ -23037,7 +23035,6 @@
       "avionics/kicad/Serenity-Custom.pretty/M3_Chassis_Lug_PGND.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MAXI_Blade_Fuseholder_2P.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod",
-      "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.2mm_M2_SelfTap_Compact.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Murata_Type2EL_LGA107.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/PGND_ViaPad_1p2mm.kicad_mod",
@@ -23625,6 +23622,7 @@
       "tools/nacelle64_esc_outline.py",
       "tools/nacelle64_hollow_skin_check.py",
       "tools/nacelle64_nav_route.py",
+      "tools/nacelle64_od17_skin_check.py",
       "tools/nacelle64_od1_figure.py",
       "tools/nacelle64_optD_aft_fairing.py",
       "tools/nacelle64_optD_concept.py",

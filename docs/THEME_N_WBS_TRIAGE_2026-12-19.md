@@ -110,10 +110,10 @@ FDM unit, or a repository.
 | 235 | NAC-64-ASM-POD-MANIFOLD | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Re-shelled pods are new meshes; re-test the loader on them. |
 | 240 | NAC-64-NAV-CROSS | Agent, open | Theme N S2 | Owner decided 2026-12-19: through the spar-bore centre twist. Measure the lead OD, draw the pod exit, add to `--stage wires`. |
 | 256 | NAC-64-TILT-BUSH | Agent, open | Theme N S6, after PR #338 | Bushing seats need the wing tip pad; PR #338 rebuilds the wing. |
-| 259 | NAC-64-ESC-RETAIN | Agent, open | Theme N S4 follow-on | Board retention is not specified; Open-Secure-ESC #23 states the boards sit on the ledges and the covers hold them. Write that into the spec and check it. |
+| 259 | NAC-64-ESC-RETAIN | Owner decision | Theme N S4 follow-on | Checked 2026-12-19: the boards are captive, not held, with 0.024 in of play per side. The owner chooses the retention; RTV dots in the mount gap are recommended. |
 | 261 | NAC-64-SPAR-LEN | Agent, open | Theme N S6, after PR #338 | Cut length follows the wing root and the OD-17 joint shift; compute on the re-shelled wing. |
 | 263 | NAC-64-TRUN-C0 | CLOSED | Theme N S6 (done) | Re-run: fs 3.41 on 2 x 6804-ZZ. |
-| 266 | NAC-64-SAE-PINS | Agent, open | Theme N S5 follow-on (SAE batch) | Metric pins and screws still to convert or name as exceptions; part of NAC-64-SAE. |
+| 266 | NAC-64-SAE-PINS | Closed 2026-12-19 | Theme N (S5) | Converted to ASME B18.8.2 dowels and spring pins, with #2-56 brass Hall screws. The tilt-brake pin (PIN-2X22) moves to Theme C because it sits in the cargo bay. |
 | 270 | Stale servo item (F1B lug hole) | CLOSED | Theme N S5 (done) | Brief L option 1 decided 2026-12-06; F1B closed. |
 | 272 | NAC-64-NOZ-FATIGUE | Re-scope | P1 coupons, FDM-U1-COUPON | Coupons were commissioned for SLS CF-PA12; the process is now FDM PA12-CF. |
 | 426 | NAC-64-SERVO-THERMAL | Carry | P3 (bench) | Carried as an ESTIMATE per the S5 exit; bench confirms the pad. |

@@ -13,7 +13,7 @@ Board summary (all dimensions mm; KiCad canvas coordinates, Y grows downward):
     * U1 AK7455 QFN24 at (23.5, 27.9) rot 270 — SPI pins face the pigtail.
     * C1 100 nF 0402 beside VDD pin 11 (left edge); C2 1 uF 0402 right side.
     * P1 7x direct-solder wire lands at the top edge (Serenity-Custom lib).
-    * MH1/MH2 M2 self-tap clearance holes (2.2 NPTH, compact courtyard).
+    * MH1/MH2 #2-56 close-fit clearance holes (0.089 in / 2.26 NPTH, compact courtyard; SAE 2026-12-19, was M2 2.2).
     * 2-layer, GND pour on BOTH layers; signals on F.Cu; +3V3 spine and the
       ERROR return run on B.Cu; 6 vias total (0.6/0.3).
 
@@ -75,13 +75,13 @@ PLACE = {
     ),
     "MH1": (
         str(HERE / "Serenity-Custom.pretty"),
-        "MountingHole_2.2mm_M2_SelfTap_Compact",
+        "MountingHole_2.26mm_2-56_Compact",
         (21.4, 32.2),
         0,
     ),
     "MH2": (
         str(HERE / "Serenity-Custom.pretty"),
-        "MountingHole_2.2mm_M2_SelfTap_Compact",
+        "MountingHole_2.26mm_2-56_Compact",
         (25.6, 32.2),
         0,
     ),
@@ -91,8 +91,8 @@ VALUES = {
     "C1": "100nF",
     "C2": "1uF",
     "P1": "PIGTAIL_7W",
-    "MH1": "M2_SELF_TAP",
-    "MH2": "M2_SELF_TAP",
+    "MH1": "2-56_CLEARANCE",
+    "MH2": "2-56_CLEARANCE",
 }
 
 # ---------------------------------------------------------------------------
@@ -352,8 +352,8 @@ def inject_pad_nets(padnet):
         "C1": "Capacitor_SMD:C_0402_1005Metric",
         "C2": "Capacitor_SMD:C_0402_1005Metric",
         "P1": "Serenity-Custom:Pigtail_7W_DirectSolder",
-        "MH1": "Serenity-Custom:MountingHole_2.2mm_M2_SelfTap_Compact",
-        "MH2": "Serenity-Custom:MountingHole_2.2mm_M2_SelfTap_Compact",
+        "MH1": "Serenity-Custom:MountingHole_2.26mm_2-56_Compact",
+        "MH2": "Serenity-Custom:MountingHole_2.26mm_2-56_Compact",
     }
     src = BOARD.read_text()
 

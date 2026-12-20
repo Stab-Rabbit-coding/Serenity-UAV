@@ -272,10 +272,10 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                   P0 718 N vs C0r 2,450 N [REF-BRG-002], fs 3.41 (target 2.0), PASS; rotor data ASSUMED (FIT-02). Verification doc 5b updated.
                   `docs/NACELLE_64MM_VERIFICATION.md` §5b still carries the retired 6704ZZ pair (653 N per
                   bearing, 89 % of C0).
-            - [ ] **NAC-64-SAE-PINS — SAE substitution review for the remaining metric pins and screws:**
-                  PIN-3X18, PIN-2X4, the bellcrank and brake dowels, HALL-SCR-M2-BRASS and the pinion's
-                  ISO 8752 spring pin (AGENTS.md section 5; only the QF2822 M3 and gearmotor M2.5 screws are
-                  named exceptions).
+            - [x] **NAC-64-SAE-PINS — SAE substitution review for the remaining metric pins and screws:**
+                  DONE 2026-12-19 (PR 339, BOM ids kept): hinge 1/8 in, follower 3/32 in, bellcrank 1/16 in dowels
+                  (ASME B18.8.2); pinion 1/16 in spring pin; Hall screws #2-56 brass (ENC-NACELLE-1 holes 0.089 in, DRC
+                  0 errors). Parts re-rendered/baked, clash + drive checks pass. Brake PIN-2X22 moved to Theme C (cargo bay).
             - [x] **Stale servo item:** confirm the 2026-11-29 "AFT CM07 lug hole lands in the bellcrank sweep" item (NAC-64-SERVO-F1B).
                 **CLOSED 2026-12-19 (Theme N triage):** NAC-64-SERVO-F1B is closed (2026-12-14) and the owner chose Brief L option 1, the rectangular nut (`docs/THEME_N_DECISION_BRIEFS.md` Brief L, 2026-12-06).
         - [ ] **NAC-64-NOZ-FATIGUE — CF-PA12 flexural fatigue coupons (ASTM D7774-22, flap depth, built flat)

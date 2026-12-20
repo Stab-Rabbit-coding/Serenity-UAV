@@ -50,8 +50,8 @@ TP_Z      = 14;      // teeth (no-undercut floor at 20° PA)
 TP_PA     = 20;      // [deg] pressure angle
 TP_FACE   = 10.5;    // [mm] face width (option A)
 TP_BORE   = 4.0;     // [mm] Ø4 shaft, H7 bore (ream on the machined part)
-TP_PIN_D  = 1.5;     // [mm] ISO 8752 spring pin nominal Ø
-TP_PIN_L  = 8.0;     // [mm] pin length
+TP_PIN_D  = 0.0625 * 25.4;   // [mm] 1/16 in slotted spring pin, ASME B18.8.2 (NAC-64-SAE-PINS 2026-12-19; was ISO 8752 Ø1.5)
+TP_PIN_L  = 0.3125 * 25.4;   // [mm] 5/16 in pin length (was 8.0)
 TP_FN     = 48;
 
 function tp_inv(a) = tan(a) - a * PI / 180;

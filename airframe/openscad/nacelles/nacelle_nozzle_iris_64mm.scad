@@ -207,7 +207,7 @@ assert(P64_NOZ_LAYOUT == "F0" || P64_NOZ_LAYOUT == "F1", "P64_NOZ_LAYOUT must be
 //   gear train (sector, Pinion A, bevel pair) are DELETED — see header Rev T
 //   and docs/NOZZLE_DRIVE_TRADE.md Option B.
 //   Nacelle exit face (hull): housing lip bonds to EDF exit duct face.
-//   Hinge pins: 3 mm x 18 mm stainless steel dowel pins (x8), TANGENTIAL
+//   Hinge pins: 1/8 x 5/8 in stainless steel dowel pins (x8; was 3 x 18 mm), TANGENTIAL
 //     orientation (Rev R2 change from axial).
 //   Follower pins: 2 mm x 4 mm stainless steel dowel pins (x8), riding in
 //     the ring's spiral cam slots — NEW (replaces the Rev R1 piano-wire
@@ -485,7 +485,7 @@ TAB_Z = ((PIN_R_REF_OPEN - R_HINGE) - (PIN_R_REF_CLOSED - R_HINGE) * cos(PHI_OPE
 TAB_X = ((PIN_R_REF_CLOSED - R_HINGE) + TAB_Z * sin(PHI_CLOSED)) / cos(PHI_CLOSED);
                             // [mm] =~ +8.1, radial (outward) component of the lever tab
 
-FOLLOWER_PIN_D   = 2.0;    // [mm] follower pin OD (SS dowel)
+FOLLOWER_PIN_D   = 0.09375 * 25.4;  // [mm] 3/32 in SS dowel, ASME B18.8.2 (NAC-64-SAE-PINS 2026-12-19; was 2.0 mm)
 FOLLOWER_PIN_L   = 4.0;    // [mm] follower pin length (engages the ring's slot pocket)
 TAB_TIP_LIFT     = 0.5;    // [mm] tab tip set aft of the pin root (ring-face clearance, 2026-11-21)
 
@@ -562,8 +562,8 @@ FLAP_SPAN_DEG   = 50.0;     // [deg] angular span per flap (45 deg + 5 deg overl
 FLAP_THICKNESS  =  0.115 * 25.4;  // [mm] 0.115 in (2.921 mm) flap shell, owner 2026-12-13: stiffness-sized to
                             // a 0.0067 in (0.17 mm) tip deflection under the refined-CFD load,
                             // PA CF printed FLAT (docs/NOZZLE_64MM_LOAD_STUDY.md section 8); was 2.5
-HINGE_PIN_D     =  3.0;     // [mm] stainless steel hinge pin OD (tangential)
-HINGE_BORE_D    =  3.2;     // [mm] clearance bore for 3 mm hinge pin (0.2 mm clr)
+HINGE_PIN_D     =  0.125 * 25.4;  // [mm] 1/8 in SS dowel, ASME B18.8.2 (NAC-64-SAE-PINS 2026-12-19; was 3.0 mm)
+HINGE_BORE_D    =  HINGE_PIN_D + 0.2;  // [mm] clearance bore, 0.2 mm diametral clr (3.375)
 HINGE_KNUCKLE_W =  6.0;     // [mm] width (tangential) of each hinge knuckle half
 
 // ── Shingle (master / seal flap alternation) — Rev T3 ─────────────────────────
@@ -1172,9 +1172,9 @@ module nozzle_flap(seal = false) {
 //   CAM_FLANGE_INNER_R 28.5    Throat tube OD 27.5 mm        1.0 mm radial clr
 //   Ring lever ear (RING_      Pushrod ball end (RING_BALL_   ball-in-socket,
 //     LEVER_R 32, socket)        D 3.0), Stage-3 pushrod SCAD  0.2 mm/side seat
-//   HINGE_BORE_D 3.2 mm        3 mm SS hinge pin             0.2 mm diametral clr
-//   (×8 tangential hinges)     (×8, 3 mm × 18 mm dowels)      (flaps pivot freely)
-//   Follower pin 2.0 mm        Spiral slot width 2.4 mm      0.2 mm/side clr
+//   HINGE_BORE_D 3.375 mm      1/8 in SS hinge pin           0.2 mm diametral clr
+//   (×8 tangential hinges)     (×8, 1/8 x 5/8 in dowels)      (flaps pivot freely)
+//   Follower pin 3/32 in       Spiral slot width 2.78 mm     0.2 mm/side clr
 //   (×8, on flap lever tab)    (unison_ring(), ×8 slots)      (slides along spiral)
 //   Housing bonding lip        Nacelle exit face duct         epoxy bond,
 //   OD = HOUSING_OUTER_R 35.6  (nozzle pocket, Ø≈72)          positive shoulder stop

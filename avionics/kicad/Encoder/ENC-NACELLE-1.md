@@ -37,9 +37,10 @@ the verification section.
   left→right order is **GND, CSN, SCLK, MOSI, MISO, +3V3, ERROR** (pad numbers keep
   the schematic 1–7 assignment; order chosen to avoid crossings). **Epoxy strain
   relief over the soldered wires is REQUIRED** (SMD wire pads peel).
-- **Mounting:** 2× M2 self-tap clearance holes (2.2 NPTH,
-  `Serenity-Custom:MountingHole_2.2mm_M2_SelfTap_Compact` — compact 3.2 mm courtyard;
-  the ~3.8 mm pan head intentionally overhangs the courtyard/board edge; the pocket
+- **Mounting:** 2× #2-56 close-fit clearance holes (0.089 in (2.26 mm) NPTH; SAE 2026-12-19,
+  NAC-64-SAE-PINS, was M2 2.2 mm),
+  `Serenity-Custom:MountingHole_2.26mm_2-56_Compact` — compact 3.2 mm courtyard;
+  the ~0.167 in (4.2 mm) #2 pan head intentionally overhangs the courtyard/board edge; the pocket
   re-bake shall add head relief).
 - **Height budget:** the ring/hub swept annulus passes over most of the board at
   magnet-face height ≈ 2.35 mm above the PCB face (IC 0.85 + 1.5 air gap). Screw
@@ -50,7 +51,7 @@ the verification section.
 - Reference designators are on **F.Fab** (no silk room); back silk carries
   "ENC-NAC-1 S" only.
 - Custom footprints live in `Serenity-Custom.pretty` (`Pigtail_7W_DirectSolder`,
-  `MountingHole_2.2mm_M2_SelfTap_Compact`); QFN24 + C_0402 come verbatim from the
+  `MountingHole_2.26mm_2-56_Compact`); QFN24 + C_0402 come verbatim from the
   KiCad 9.0.2 system library (CC-BY-SA 4.0 w/ exception).
 
 ---
@@ -184,7 +185,7 @@ The spar is ferromagnetic (AISI 4130 / 17-4 PH) through the ring center. Mitigat
 
 1. **Non-ferrous stand-off** — CF-PETG hub holds the ring off the steel and proud of the
    steel F688ZZ bearing.
-2. **Non-ferrous fasteners** in the keep-out — brass M2 (`HALL-SCR-M2-BRASS`), never steel.
+2. **Non-ferrous fasteners** in the keep-out — brass #2-56 (`HALL-SCR-M2-BRASS`, id kept; SAE 2026-12-19), never steel.
 3. **AK7455 anomaly-field detection + dynamic error reduction** actively flag/compensate
    stray fields (ERROR pin + register).
 4. **EEPROM INL calibration** over the −5…+90° sweep absorbs residual distortion +
@@ -195,7 +196,7 @@ The spar is ferromagnetic (AISI 4130 / 17-4 PH) through the ring center. Mitigat
 
 ## Mounting (fixed wing-tip pad)
 
-Seats in `wing_tip_hall_sensor_pocket()` on the wing-tip mount pad, 2× M2 brass self-tap
+Seats in `wing_tip_hall_sensor_pocket()` on the wing-tip mount pad, 2× #2-56 brass
 pilots. **Footprint note:** the AK7455 is a **QFN24 4 × 4 mm** — larger than the earlier
 MT6701 3 × 3 QFN. It fits the 7 × 7 mm board, but the wing SCAD `HALL_*` pocket comments
 (sized for the 3 × 3 part) and the 7-wire pigtail exit shall be re-checked — see WBS §1.1.3.6.
@@ -213,7 +214,7 @@ Wing-tip radial reaction ≈ 19 N (4.3 lbf) dynamic — geometry-limited, not lo
 | P1 | (on-board) | 7-wire direct-solder pigtail (no connector) | wire pads |
 | — | `HALL-RING-MAG` | Ring magnet (re-validate mag./flux for AK7455 off-axis) | ring magnet |
 | — | `PRINT-HALL-HUB` | `nacelle_hall_ring_hub.stl`, CF-PETG, OD 24 mm | printed |
-| — | `HALL-SCR-M2-BRASS` | M2 × 6 mm brass (×2/board) | hardware |
+| — | `HALL-SCR-M2-BRASS` | #2-56 × 1/4 in brass pan head (×2/board) | hardware |
 
 ---
 
