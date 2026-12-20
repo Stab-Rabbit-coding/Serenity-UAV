@@ -9,6 +9,7 @@ plan of placement_plan.py, redraws the outline W x H mm, drops the three copper 
 old outline. Nothing is routed. Output is for review, not for fabrication.
 """
 import importlib.util
+import os
 import sys
 from typing import Any
 from pathlib import Path
@@ -135,7 +136,8 @@ def add_outline(board: Any, x0: int, y0: int, W: float, H: float, r: float) -> N
 
 def main(out: str) -> None:
     W, H = plan.W, plan.H
-    src = (HERE.parent / "kicads" / "Observer.kicad_pcb").read_text()
+    src_path = Path(os.environ.get("OBS_SRC_PCB", HERE.parent / "kicads" / "Observer.kicad_pcb"))
+    src = src_path.read_text()
     tmp = Path(out).with_suffix(".src.kicad_pcb")
     tmp.write_text(strip_blocks(src))
     board = pcbnew.LoadBoard(str(tmp))

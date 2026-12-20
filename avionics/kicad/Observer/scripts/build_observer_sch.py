@@ -150,6 +150,8 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=pathlib.Path, default=KICADS / "Observer.kicad_sch",
                     help="schematic to write (default: the committed one)")
+    ap.add_argument("--pcb-out", type=pathlib.Path,
+                    help="write the relinked/added scratch PCB here (for trial layouts)")
     ap.add_argument("--update-pcb", action="store_true",
                     help="also write the relinked/added footprints to Observer.kicad_pcb")
     args = ap.parse_args()
@@ -166,6 +168,9 @@ def main():
         if erc(sch):
             sys.exit("build failed: ERC errors (schematic not written)")
         shutil.copy(sch, args.out)
+        if args.pcb_out:
+            shutil.copy(pcb, args.pcb_out)
+            print(f"  written {args.pcb_out}")
         if args.update_pcb:
             shutil.copy(pcb, KICADS / "Observer.kicad_pcb")
             print(f"  written {KICADS / 'Observer.kicad_pcb'}")
