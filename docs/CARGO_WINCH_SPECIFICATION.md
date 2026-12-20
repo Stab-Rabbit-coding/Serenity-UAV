@@ -1021,6 +1021,12 @@ See §3.3. All six are new STLs from
 
 ## 8. Open Items
 
+> **Note:** OD-15 decided 2026-12-20 (owner): the slip shed point stays at
+> 8.0 N (1.80 lbf). With the 8 oz (227 g) payload the line sheds at about 3.6 g,
+> so flight with a slung load is limited to 2.5 g load factor, which keeps
+> margin below the shed point. This load-factor limit belongs in the operating
+> limits of the Operator's Manual.
+
 1. **★ CONTAINMENT — implement all five FM fixes before any flight with a slung
    load (§3.10.3).** Circlip grooves + external circlips (FM1, replaces the
    friction-only pinch collar that violates root `AGENTS.md` §7), steel hub sleeve

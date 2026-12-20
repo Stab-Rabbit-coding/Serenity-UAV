@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89887087.07954,
-   "T_W": 1.21606,
+   "I_pitch_gmm2": 89844714.254597,
+   "T_W": 1.217809,
    "cg": [
-    -0.165699,
-    356.36776,
-    158.60109
+    -0.165937,
+    356.36757,
+    158.507888
    ],
-   "k_pitch_mm": 113.188079,
-   "mass_g": 7016.102491
+   "k_pitch_mm": 113.24275,
+   "mass_g": 7006.025613
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90294078.112355,
-   "T_W": 1.199139,
+   "I_pitch_gmm2": 90252253.319872,
+   "T_W": 1.20084,
    "cg": [
-    -0.163394,
-    355.843648,
-    159.024062
+    -0.163625,
+    355.842717,
+    158.932759
    ],
-   "k_pitch_mm": 112.652038,
-   "mass_g": 7115.102491
+   "k_pitch_mm": 112.705784,
+   "mass_g": 7105.025613
   },
   "hover_4000": {
-   "I_pitch_gmm2": 90084202.49654,
-   "T_W": 1.238622,
+   "I_pitch_gmm2": 90043645.830863,
+   "T_W": 1.240436,
    "cg": [
-    -0.168773,
-    355.822038,
-    160.009323
+    -0.169021,
+    355.821044,
+    159.916453
    ],
-   "k_pitch_mm": 114.358438,
-   "mass_g": 6888.302491
+   "k_pitch_mm": 114.416413,
+   "mass_g": 6878.225613
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99758995.259889,
-   "T_W": 1.235393,
+   "I_pitch_gmm2": 99717833.416566,
+   "T_W": 1.237199,
    "cg": [
-    -0.168333,
-    346.829151,
-    160.270799
+    -0.168579,
+    346.81502,
+    160.178554
    ],
-   "k_pitch_mm": 120.185821,
-   "mass_g": 6906.302491
+   "k_pitch_mm": 120.248782,
+   "mass_g": 6896.225613
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.099759,
-  "I_lbm_in2": 340.893913,
+  "I_kg_m2": 0.099718,
+  "I_lbm_in2": 340.753256,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.731725
+  "k_pitch_in": 4.734204
  },
  "rows_hover": [
   {
@@ -269,6 +269,78 @@
    "name": "wing_root_flange_stbd",
    "ref": "PRINT-WING-ROOT-FLANGE",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    223.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 20.57,
+   "name": "cargo_winch_pedestal_port",
+   "ref": "PRINT-CARGO-WINCH-PEDESTAL-PORT",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    223.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 21.66,
+   "name": "cargo_winch_pedestal_stbd",
+   "ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    223.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 8.41,
+   "name": "cargo_winch_spool_r2",
+   "ref": "PRINT-CARGO-WINCH-SPOOL-R2",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    223.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 0.29,
+   "name": "cargo_winch_pawl",
+   "ref": "PRINT-CARGO-WINCH-PAWL",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    223.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 1.59,
+   "name": "cargo_winch_dog_coupler",
+   "ref": "PRINT-CARGO-WINCH-DOG-COUPLER",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    223.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 2.95,
+   "name": "cargo_winch_fairlead",
+   "ref": "PRINT-CARGO-WINCH-FAIRLEAD",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
   },
   {
    "cg": [
@@ -1169,78 +1241,6 @@
    "name": "DYNEEMA-SK75",
    "ref": "DYNEEMA-SK75",
    "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    223.4
-   ],
-   "kind": "BOM",
-   "mass_g": 19.03,
-   "name": "PRINT-CARGO-WINCH-PEDESTAL-PORT",
-   "ref": "PRINT-CARGO-WINCH-PEDESTAL-PORT",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; cargo_layout_fit HOIST_Y / SPOOL_Z0"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    223.4
-   ],
-   "kind": "BOM",
-   "mass_g": 21.14,
-   "name": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
-   "ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; cargo_layout_fit HOIST_Y / SPOOL_Z0"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    223.4
-   ],
-   "kind": "BOM",
-   "mass_g": 16.91,
-   "name": "PRINT-CARGO-WINCH-SPOOL-R2",
-   "ref": "PRINT-CARGO-WINCH-SPOOL-R2",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; cargo_layout_fit HOIST_Y / SPOOL_Z0"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    223.4
-   ],
-   "kind": "BOM",
-   "mass_g": 2.11,
-   "name": "PRINT-CARGO-WINCH-PAWL",
-   "ref": "PRINT-CARGO-WINCH-PAWL",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; cargo_layout_fit HOIST_Y / SPOOL_Z0"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    223.4
-   ],
-   "kind": "BOM",
-   "mass_g": 3.17,
-   "name": "PRINT-CARGO-WINCH-DOG-COUPLER",
-   "ref": "PRINT-CARGO-WINCH-DOG-COUPLER",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; cargo_layout_fit HOIST_Y / SPOOL_Z0"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    223.4
-   ],
-   "kind": "BOM",
-   "mass_g": 3.17,
-   "name": "PRINT-CARGO-WINCH-FAIRLEAD",
-   "ref": "PRINT-CARGO-WINCH-FAIRLEAD",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; cargo_layout_fit HOIST_Y / SPOOL_Z0"
   },
   {
    "cg": [
@@ -2696,10 +2696,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2645.538286,
+  "BOM": 2579.995429,
   "GAP": 397.8714,
   "NACELLE": 2010.650729,
-  "PRINT": 1834.242077
+  "PRINT": 1889.708056
  },
  "thrust_gf": 8532.0,
  "unclassified": []
