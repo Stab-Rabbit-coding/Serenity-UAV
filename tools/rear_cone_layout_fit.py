@@ -462,8 +462,17 @@ def top_rpm():
     return KV * V_FULL  # unloaded speed on a full pack: the highest the rotor can turn
 
 
+# Owner decision 2026-12-19 (decision card, Theme H thread): the rotor mounts straight on the
+# motor face, as the stock QX unit.  The QF2822 drawing [REF-EDF-003, 8-4.jpg] gives 10.7 mm of
+# shaft past the mount face (68.7 - 58.0), one rotor length; the plate stack (3 mm plate + 1 mm
+# gap + 10.7 mm rotor = 14.7 mm) left the rotor 6.7 mm of shaft and failed the margin at every
+# bearing span the drawing allows (16-55 mm).  The layout geometry below still draws the plate
+# stack; moving the plate behind the mount face is a CAD follow-up (TEDF-05).
+ROTOR_ON_FACE = True
+
+
 def default_overhang():
-    return BEARING_SET_IN + ROTOR_CG_OUT
+    return stock_overhang() if ROTOR_ON_FACE else BEARING_SET_IN + ROTOR_CG_OUT
 
 
 def stock_overhang():
@@ -931,8 +940,10 @@ def report(r):
     print("  room outside the mounting ring (OD 82.6 mm): " + ", ".join(
         f"Y {y:.0f} {room:+.1f}" for y, room in r["ring_rows"]) +
         f" mm; last station with room Y {r['ring_last']}")
-    print(f"  first critical speed {r['crit_rpm']:,.0f} rpm, rotor on the 3 mm motor shaft "
-          f"through the plate, overhang {default_overhang():.2f} mm; top speed "
+    mount = ("on the motor face (owner 2026-12-19)" if ROTOR_ON_FACE
+             else "on the 3 mm motor shaft through the plate")
+    print(f"  first critical speed {r['crit_rpm']:,.0f} rpm, rotor {mount}, "
+          f"overhang {default_overhang():.2f} mm; top speed "
           f"{r['top_rpm']:,.0f} rpm (unloaded, 25.2 V; {r['nom_rpm']:,.0f} at 22.2 V); margin "
           f"{r['crit_rpm'] / r['top_rpm']:.2f}.  Stock QX (rotor on the motor face, overhang "
           f"{stock_overhang():.2f} mm): {r['crit_stock_rpm']:,.0f} rpm, margin "
@@ -979,7 +990,8 @@ def report(r):
               "solidity.")
     print(f"  longest overhang for margin {CRIT_MARGIN_MIN}: 3 mm shaft "
           f"{r['max_overhang_3']:.1f} mm; separate 4 mm shaft {r['max_overhang_4']:.1f} mm. "
-          "Default: rotor on the motor shaft (owner decides at G1).")
+          "Bearing span is ASSUMED (not on the drawing): with the rotor on the face the margin "
+          "holds 1.25 only for spans up to about 21 mm; measure it (NAC-64-FIT-02).")
     print("  plate joints (outer-radius grooves), deg: " + "; ".join(
         f"Y {y}: {', '.join(f'{a:.0f}' for a in js)}" for y, js in r["joints"].items()))
     print("  RCS jets (shared table tools/rcs_jets.py; owner option B 2026-11-18; scoops Y 628):")

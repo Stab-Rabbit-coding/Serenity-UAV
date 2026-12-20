@@ -87,6 +87,7 @@
 - [ ] Pull PA18 down on the gateway and Observer
 - [ ] Add thermal vias under the MCU exposed pad
 - [ ] Clean up FlightEngineer's dangling no-connect flags
+- [ ] OBS-CARGO-RESIZE — fit the Cargo Observer to the belly panel (Theme…
 - [ ] Close the Observer sch↔pcb parity gap
 - [ ] Place gateway lanes 3 and 4
 

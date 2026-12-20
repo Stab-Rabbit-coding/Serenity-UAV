@@ -11218,6 +11218,13 @@
       ],
       "archived": false
     },
+    "docs/THEME_H_DECISION_BRIEFS.md": {
+      "description": "Theme H Owner Decision Briefs",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/THEME_N_DECISION_BRIEFS.md": {
       "description": "Theme N Owner Decision Briefs (2026-11-21)",
       "tags": [
@@ -11627,6 +11634,13 @@
       "tags": [
         "documentation",
         "power"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h1_six_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
       ],
       "archived": false
     },
@@ -17319,6 +17333,13 @@
       ],
       "archived": false
     },
+    "tools/brief_h1_fig.py": {
+      "description": "brief_h1_fig.py -- six-check figure for Theme H Brief H1 (winch on the belly panel; fairlead",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_h_esc_skin_fig.py": {
       "description": "brief_h_esc_skin_fig.py -- six-check figure for Owner Decision Brief H (ESC bays, true skin).",
       "tags": [
@@ -18521,7 +18542,7 @@
       "archived": false
     },
     "tools/rear_cone_layout_fit.py": {
-      "description": "rear_cone_layout_fit.py -- rear-cone layout of the tail EDF (QX-Motor 64 mm, QF2822",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -19339,6 +19360,7 @@
       "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/SPRINT_GOVERNANCE.md",
       "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md",
+      "docs/THEME_H_DECISION_BRIEFS.md",
       "docs/THEME_N_DECISION_BRIEFS.md",
       "docs/THEME_N_LESSONS_LEARNED_2026-12-15.md",
       "docs/THEME_N_OPEN_ITEMS_SWEEP_2026-12-14.md",
@@ -19394,6 +19416,7 @@
       "docs/feedback-sweep/state.yml",
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/brief_g_esc_pivot.png",
+      "docs/figures/brief_h1_six_checks.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -23537,6 +23560,7 @@
       "tools/bhd10_aft_strip_options.py",
       "tools/blender_drawing_views.py",
       "tools/brief_g_esc_pivot_fig.py",
+      "tools/brief_h1_fig.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",

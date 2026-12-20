@@ -132,30 +132,45 @@ def test_the_stream_keeps_its_floor_where_it_had_it(ev):
 def test_moving_an_envelope_into_the_stream_fails_the_gate(ev):
     esc = _box(ev, "tail speed controller")
     others = [p for p in ev["placed"] if p is not esc]
-    pinch = min((y for y in ev["stations"] if ev["baseline"][y] < cd.A_STREAM_MIN),
-                key=lambda y: ev["baseline"][y])
-    moved = replace(esc, y0=pinch - 5.0, y1=pinch + 5.0)
+    # the least-area bay station (no station is pinched once N2/N4/Observer are re-laid, OQ6)
+    pinch = min((y for y in ev["stations"] if cd.BAY_Y0 <= y <= cd.BAY_Y1),
+                key=lambda y: ev["final"][y])
+    moved = replace(esc, x0=-40.0, x1=40.0, y0=pinch - 5.0, y1=pinch + 5.0, z0=120.0, z1=160.0)
     assert not cd.stream_ok(moved, others)
     wall = cd.Box("wall", -70, 70, 360, 364, 90, 200)  # a bulkhead across the bay
     assert not cd.stream_ok(wall, others)
 
 
-def test_the_flight_engineer_fit_gate_catches_the_shortfall_and_names_why(ev):
-    rows = _rows(ev, "placed clear of the hull, its neighbours and the stream: Flight Engineer")
-    fe = next(b for b in ev["moved"] if b.name == "Flight Engineer box")
-    assert (fe.kind == "unplaced") is (not cd.passed(rows[0]))
-    if fe.kind == "unplaced":
-        assert any(k.startswith("winch") or k == "hull height"
-                   for k in ev["why"]["Flight Engineer box"])
+def test_each_moved_item_has_a_fit_row_and_an_unplaced_one_names_why(ev):
+    """FE split plan R1: the two FE modules (not the one-piece box) are gated, with the re-laid
+    Observer and aft nodes (R16, OQ6)."""
+    names = [b.name for b in ev["moved"]]
+    assert "Flight Engineer box" not in names
+    for n in ("Flight Engineer power module", "Flight Engineer logic module", "observer tray",
+              "node N2 FC2 (aft port)", "node N4 FC3 (aft stbd)"):
+        assert n in names
+    for b in ev["moved"]:
+        row = _rows(ev, f"placed clear of the hull, its neighbours and the stream: {b.name}")[0]
+        assert (b.kind == "unplaced") is (not cd.passed(row))
+        if b.kind == "unplaced":
+            assert ev["why"][b.name]
 
 
-def test_every_serviceable_item_has_a_reach_row_and_the_observer_shortfall_is_caught(ev):
+def test_every_placed_serviceable_item_has_a_reach_row(ev):
     rows = _rows(ev, "reachable through the belly service panel")
     names = {x[0].split(": ", 1)[1] for x in rows}
-    assert {"tail speed controller", "RCS gateway", "winch (stack)",
-            "Cargo Observer tray"} <= names
-    obs = [x for x in rows if x[0].endswith("Cargo Observer tray")][0]
-    assert not cd.passed(obs)  # the tray sits aft of the panel field (G1 finding)
+    assert {"tail speed controller", "RCS gateway", "winch (stack)"} <= names
+    for b in ev["moved"]:
+        if b.kind != "unplaced" and not b.name.startswith("observer"):
+            assert b.name in names
+
+
+def test_the_panel_field_is_the_measured_flat_bottom():
+    """FE split plan R12: the panel spans the flat bottom edge to edge (measured X +-47.5 mm),
+    inside the frame land."""
+    x0, x1, _, _ = cd.panel_field()
+    assert cd.PANEL_X == 47.5
+    assert math.isclose(x1 - x0, 2 * (cd.PANEL_X - cd.PANEL_EDGE))
 
 
 def test_the_panel_fastener_count_follows_the_pitch(ev):
@@ -185,7 +200,7 @@ def test_every_limit_is_printed_and_a_failing_layout_exits_nonzero(ev, capsys):
     out = capsys.readouterr().out
     assert all(x[0] in out for x in ev["limits"])
     assert ok is all(cd.passed(x) for x in ev["limits"])
-    assert ok is False  # Flight Engineer fit and Observer reach: the G1 brief reports them
+    assert ok is False  # the on-edge Cargo Observer finds no floor station (owner decision)
 
 
 # --- owner rules, 2026-11-19 (AGENTS.md; airframe/AGENTS.md "Interior Air Path") ---------------
@@ -210,7 +225,7 @@ def test_every_board_in_the_duct_is_checked_and_the_air_dams_are_caught(ev):
     for b in ev["moved"]:
         if cd.is_pcb(b.name) and b.kind != "unplaced":
             assert cd.passed(rows[b.name]), b.name
-    # the kept aft nodes and the Observer tray stand across the flow today (re-lay, OQ6)
-    for name in ("node N2 FC2 (aft port)", "node N4 FC3 (aft stbd)", "observer tray"):
-        assert not cd.passed(rows[name]), name
+    # the aft nodes and the Observer are re-laid, not kept across the flow (R16, OQ6)
+    kept = {b.name for b in ev["placed"] if b.kind == "kept"}
+    assert not any(n.startswith(cd.RELAID) for n in kept)
     assert cd.passed(rows["tilt controller board"])
