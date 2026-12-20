@@ -1961,7 +1961,7 @@ area_budget.py — Part-area budget for the Observer PCB (OBS-CARGO-RESIZE). [av
 gen_observer.py — Deterministic UUID helpers [avionics-hardware, emi-hardening, pcb-design]
 gen_observer_bth060_footprint.py — gen_jayne_bth060_footprint.py -- clean-room carrier footprint for the PHYTEC [avionics-hardware, pcb-design]
 gen_observer_carrier_pcb.py — gen_Observer_carrier_pcb.py -- rebuild Observer.kicad_pcb in the SoM end-state. [avionics-hardware, pcb-design, security]
-gen_observer_carrier_sch.py — SUPERSEDED PART WARNING (2026-08-03) [avionics-hardware, emi-hardening, pcb-design, security]
+gen_observer_carrier_sch.py — gen_Observer_carrier_sch.py -- author Observer.kicad_sch in the SoM end-state. [avionics-hardware, emi-hardening, pcb-design, security]
 gen_observer_ds_footprints.py — gen_jayne_ds_footprints.py -- CLEAN-ROOM direct-solder land footprints for Observer's [avionics-hardware, pcb-design]
 gen_observer_ic_symbols.py — gen_jayne_ic_symbols.py -- CLEAN-ROOM KiCad symbols for Observer carrier ICs, authored [avionics-hardware, pcb-design, security]
 gen_observer_ksz_symbol.py — gen_jayne_ksz_symbol.py -- CLEAN-ROOM KiCad symbol for the Microchip KSZ9477S [avionics-hardware, pcb-design]

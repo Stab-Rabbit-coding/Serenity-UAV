@@ -8258,7 +8258,7 @@
       "archived": false
     },
     "avionics/kicad/Observer/scripts/gen_observer_carrier_sch.py": {
-      "description": "SUPERSEDED PART WARNING (2026-08-03)",
+      "description": "gen_Observer_carrier_sch.py -- author Observer.kicad_sch in the SoM end-state.",
       "tags": [
         "avionics-hardware",
         "emi-hardening",
