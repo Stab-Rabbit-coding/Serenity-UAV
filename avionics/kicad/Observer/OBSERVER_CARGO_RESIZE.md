@@ -210,3 +210,13 @@ connector. Weighted score 11.45 (lower is better). No courtyard, hole or edge DR
   clearance errors at the diagonal CMC pins and the polarity-swap vias, so it was backed out. The
   pairs are to be routed with the KiCad interactive diff-pair router or a reworked breakout. The
   0.15 mm rule stays scoped to the U2, U_SOM and U5 courtyards only.
+
+## Schematic build (2026-12-20)
+
+`scripts/build_observer_sch.py` rebuilds `kicads/Observer.kicad_sch` from scripts and refuses to
+write it unless ERC shows 0 errors. It runs `gen_observer_carrier_sch.py`, replays the eight
+SecureControllers relinks (`tools/kicad_relink.py --rewire`, pin maps in
+`scripts/observer_relink_pins.json`), and removes the five orphan power symbols. Output is
+byte-identical run to run. The rebuild corrects one net: the SLB9672 TPM (U5) now takes +3V3 on its
+VDD pads 1, 14 and 22 (SLB9672XU2_0_pinmap.csv; Infineon SLB 9672XU2.0 datasheet pinout). The
+hand-edited board had +3V3 on pads 7 (GPIO_02) and 8 instead, leaving VDD pads 1 and 14 open.

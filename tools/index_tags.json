@@ -7860,7 +7860,8 @@
       "tags": [
         "avionics-hardware",
         "documentation",
-        "pcb-design"
+        "pcb-design",
+        "security"
       ],
       "archived": false
     },
@@ -20261,6 +20262,7 @@
       "avionics/kicad/FlightEngineer/scripts/gen_fe_pcb.py",
       "avionics/kicad/FlightEngineer/scripts/gen_fe_sch.py",
       "avionics/kicad/FlightEngineer/scripts/inject_flight_engineer_trust_module.py",
+      "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md",
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/observer/TODO.md",
