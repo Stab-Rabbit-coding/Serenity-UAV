@@ -3,7 +3,7 @@
 	(generator "gen_enc_nacelle_pcb")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "#2-56 close-fit clearance hole, 0.089 in (2.26 mm) NPTH (SAE, NAC-64-SAE-PINS 2026-12-19; was M2 2.2 mm), COMPACT courtyard (3.2 mm, alignment-hole only, NOT full screw-head keep-out). The #2 pan head (~0.167 in, 4.2 mm) intentionally overhangs the courtyard and possibly the board edge; head-height clearance is verified at the assembly level (ENC-NACELLE-1.md, hub swept-annulus check). Derived from KiCad MountingHole_2.2mm_M2 (KiCad footprint library, CC-BY-SA 4.0 w/ exception) with the 4.9 mm courtyard reduced to 3.2 mm; modified for Serenity UAV by Claude Fable 5 (Anthropic), 2026-07-21.")
+	(descr "#2-56 close-fit clearance hole, 0.089 in (2.26 mm) NPTH (SAE, NAC-64-SAE-PINS 2026-12-19; was M2 2.2 mm), COMPACT courtyard (3.2 mm, alignment-hole only; pad clearance 0.35 mm keeps zone fill >= 0.3 mm board-edge rule from the NPTH wall, KiCad 9.0.8 DRC, NOT full screw-head keep-out). The #2 pan head (~0.167 in, 4.2 mm) intentionally overhangs the courtyard and possibly the board edge; head-height clearance is verified at the assembly level (ENC-NACELLE-1.md, hub swept-annulus check). Derived from KiCad MountingHole_2.2mm_M2 (KiCad footprint library, CC-BY-SA 4.0 w/ exception) with the 4.9 mm courtyard reduced to 3.2 mm; modified for Serenity UAV by Claude Fable 5 (Anthropic), 2026-07-21.")
 	(tags "mounting hole 2-56 sae compact")
 	(property "Reference" "REF**"
 		(at 0 -2.1 0)
@@ -34,6 +34,7 @@
 		(at 0 0)
 		(size 2.26 2.26)
 		(drill 2.26)
+		(clearance 0.35)
 		(layers "F&B.Cu" "*.Mask")
 	)
 )
