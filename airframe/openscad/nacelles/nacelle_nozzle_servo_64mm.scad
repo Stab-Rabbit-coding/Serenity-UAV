@@ -20,8 +20,8 @@
 //                     captive nozzle-screw counterbores)
 // Own parts (NSV_PART): "cover" (print), "bellcrank" (print), "asm" (preview).
 //
-// COTS: #2-56 threaded rod + 2 x #2-56 ball links (rod and link; SAE 2026-12-12, was M2), Ø2 x 12 steel
-// dowel (pivot), 3 x #2-56 captive screws + inserts (cover), 2 x M3 captive
+// COTS: #2-56 threaded rod + 2 x #2-56 ball links (rod and link; SAE 2026-12-12, was M2), 1/16 x 1/2 in
+// steel dowel (pivot; SAE 2026-12-19, was Ø2 x 12), 3 x #2-56 captive screws + inserts (cover), 2 x M3 captive
 // screws (nozzle).  FORCE MARGIN IS THIN: ear holding 2.6 N vs spring 2.0 N
 // (tool output) — if the U8 flap load exceeds ~0.6 N, fit a higher-torque
 // servo in the same pocket (WBS NAC-64-SERVO-01).
@@ -115,9 +115,13 @@ module nsv_servo_body(clr = 0, clr_z = undef) {
 }
 
 // Bellcrank boss sizes (F1-B review fix, 2026-12-06): Ø5.8 ends round the #2-56 taps (Ø1.78) (2.0 mm wall; Ø6 touched the lug pedestals)
-// and a Ø6.1 hub round the Ø2.1 pin (2.0 mm wall) -- the AGENTS.md sec. 7 2.0 mm boss wall; the
+// and a Ø6.1 hub round the pin bore (2.0 mm wall at the old Ø2.1; 2.2 mm at the 1/16 in pin) -- the AGENTS.md sec. 7 2.0 mm boss wall; the
 // printed part was Ø4.2 / Ø5.0 (1.2 / 1.45 mm).  F0 (L1) keeps the old part.
 NSV_BC_END_D = NSV_F1 ? 5.8 : 4.2;
+// NAC-64-SAE-PINS 2026-12-19: the pivot is a 1/16 in dowel (ASME B18.8.2; was Ø2 mm) in a Ø pin + 0.1
+// bore, so the Ø6.1 hub keeps a 2.2 mm wall.  (3/32 in needed a Ø6.5-6.7 hub: Ø6.5 left a float32
+// seam in the baked pod and Ø6.7 came within the 0.6 mm boss clearance, nozzle64_f1_drive.py.)
+NSV_PIVOT_PIN_D = 0.0625 * 25.4;   // [mm] 1.588
 NSV_BC_HUB_D = NSV_F1 ? 6.1 : 5.0;
 NSV_BC_ARM_D = NSV_F1 ? 5.8 : 4.0;   // swept arm envelope (was 4.0 both)
 // F1-B bellcrank as the printed part (S5 2026-12-06): a 3.0 mm plate in the U-V (arm) plane on the
@@ -390,9 +394,9 @@ module nsv_drive_cuts() {
         translate(NV_C) rotate([0, 0, NV_C_AZ]) rotate([0, 90, 0])
             // sized from the LONGER arm: L1 had out 14.0 / in 4.5, F1-B has out 9.8 / in 10.8 (2026-11-29)
             translate([0, 0, -1.5]) cylinder(r = max(NV_L_OUT, NV_L_IN) + NSV_BC_END_D / 2 + 0.4, h = 12, $fn = 48);
-        // pivot pin bore (radial), Ø2 press into the floor boss
+        // pivot pin bore (radial), 1/16 in press into the floor boss
         translate(NV_C) rotate([0, 0, NV_C_AZ]) translate([-6.0, 0, 0])
-            rotate([0, 90, 0]) cylinder(d = 2.0, h = 6.0, $fn = 16);
+            rotate([0, 90, 0]) cylinder(d = NSV_PIVOT_PIN_D, h = 6.0, $fn = 16);
         if (NSV_F1) {
             // lug envelope, opened radially out to the cover so the servo drops in from above
             hull() { nsv_lug_envelope(NSV_CLR); nsv_lug_envelope(NSV_CLR, 8); }
@@ -579,7 +583,7 @@ module nsv_bellcrank() {
                 cylinder(d = NSV_BC_END_D, h = 3.0, $fn = 24);
             translate([NV_L_OUT, 0, 0]) cylinder(d = NSV_BC_END_D, h = 3.0, $fn = 24);
         }
-        translate([0, 0, -1]) cylinder(d = 2.1, h = 5, $fn = 16);                       // pin
+        translate([0, 0, -1]) cylinder(d = NSV_PIVOT_PIN_D + 0.1, h = 5, $fn = 16);     // pin
         rotate([0, 0, NV_ARM_OFFSET]) translate([NV_L_IN, 0, -1]) cylinder(d = fs_tap(FS_2_56), h = 5, $fn = 12); // #2-56 tap, 0.070 in (ASSUMED)
         translate([NV_L_OUT, 0, -1]) cylinder(d = fs_tap(FS_2_56), h = 5, $fn = 12);  // #2-56 tap (ASSUMED)
     }

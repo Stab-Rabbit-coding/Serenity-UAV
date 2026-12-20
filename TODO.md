@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP  
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-20
 
 > **This file lists only currently-open (unchecked) tasks — one line each,
 > <=70 chars, no prose — for a fast "what's actually left" view.** Every
@@ -40,6 +40,7 @@
 - [ ] ★ BRK-4 — brake solenoid part selection (Ø12×24 pull, 3 N, 6 V)
 - [ ] BRK-4a — record the solenoid hold-in / dropout voltage (controller…
 - [ ] BRK-5 — bench: pin-engaged hold, release under load, drift ≤ 0.63°…
+- [ ] BRK-7 — SAE pin: convert PIN-2X22 (Ø2 x 22 mm brake pin
 - [ ] BRK-6 — bench: engage into motion at max slew (MCU-reset case)
 - [ ] TILT-CTL-07 — owner to confirm the adopted rate ≥ 120 °/s, ≥ 4 Hz at…
 - [ ] TILT-CTL-09 — brake-release authorization + asymmetric MAC fail…

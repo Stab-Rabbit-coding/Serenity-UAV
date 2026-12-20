@@ -1014,13 +1014,16 @@ analysis by Claude (Claude Opus 5, Anthropic) under the author's direction, per
     power that needs it (2781 Pa / 28.0 m/s at full throttle, 1390 Pa / 19.8 m/s
     at half).
 
-- [ ] **[OPEN — NEW, and it is a safety item] The bay is now an unfiltered path
+- [x] **[OPEN — NEW, and it is a safety item] The bay is now an unfiltered path
     from outside air INTO the EDF2 rotor.** That is the price of aspirating
     rather than bleeding, and it did not exist in the discard circuit. The cover
     louvres are the only screen: `ESC_LOUVRE_W` = 1.2 mm is now a **FOD
     criterion**, not merely a printability one, and anything passing a 1.2 mm
     slot reaches the fan. Needs a decision on whether 1.2 mm is acceptable
     unscreened, plus a drain provision — the same path admits water.
+    **CLOSED 2026-12-19 (owner decision):** keep the 1.2 mm louvre slots and add a fine mesh screen behind them
+    for debris; no drain, because the nacelle rotates through -5 to 140 deg and has no fixed low point. Mesh part,
+    thickness and its flow penalty are to be set when the ESC covers are next regenerated (NAC-64-ESC-BAYS).
 
 - [x] **Material substitution evaluated and REJECTED for the stator sleeve.**
     6061 in place of CF-PETG takes it 31.0 g → 79.6 g, **+97.3 g the pair**, and

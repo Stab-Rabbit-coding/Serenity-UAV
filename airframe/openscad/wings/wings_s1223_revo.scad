@@ -845,7 +845,7 @@ HALL_PCB_W      =   9.0;  // [mm] sensor PCB seat width (chordwise, X) — AK745
                           //      The whole aft-of-spar window is 10.2 mm wide.
 HALL_PCB_H      =   8.0;  // [mm] sensor PCB seat height (thickness, Y)
 HALL_PCB_SEAT_T =   2.0;  // [mm] PCB + solder recess depth into the pad face
-HALL_PCB_SCR_D  =   1.7;  // [mm] M2 self-tap pilot (2×, chordwise ±HALL_PCB_SCR_S)
+HALL_PCB_SCR_D  =   0.070 * 25.4;  // [mm] #2-56 brass screw pilot, 0.070 in (fasteners_sae FS_2_56 tap; NAC-64-SAE-PINS 2026-12-19, was M2 1.7)
 HALL_PCB_SCR_S  =   3.0;  // [mm] screw pilot half-spacing (chordwise) — within W/2 span
 HALL_KEEPOUT_R  =  10.0;  // [mm] NON-FERROUS keep-out radius around the IC
 HALL_CABLE_D    =   6.5;  // [mm] AK7455 conduit: shielded 28 AWG SPI quad +
