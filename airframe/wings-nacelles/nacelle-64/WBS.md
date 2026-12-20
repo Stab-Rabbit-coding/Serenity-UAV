@@ -178,9 +178,9 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
                 hinge boss intersect by ~1,600-1,800 mm3 (0.10-0.11 in3) at every angle; predates
                 the exit change.  Resolve the modelling interference (relieve the boss or route the
                 tab) before print; check with a flap x housing boolean at open, mid and closed.
-                **2026-12-14 sweep, re-measured on F1** (`nozzle64_iris_clash.py`, fresh renders): flap x
-                throat 1,650-1,780 mm3 at every pose, still open; flap x flap 52 mm3 at closed falling to 0 by
-                mid-stroke (confirm it is the intended shingle lap). Handed to the session holding the iris SCAD.
+                **2026-12-19 diagnosis (PR 339):** above the ring cavity (Z > 0.35 in) the housing is a SOLID deck, and each flap's lever tab
+                runs through it AND through the central hinge boss (both at the flap centre plane). A swept-flap relief pocket cut in a trial
+                removed ~200 of the ~215 mm3 per flap; the tab-in-boss rest is a hinge-layout choice. OWNER DECISION: (A) swap to a flap centre knuckle between two housing lugs, or (B) move the tab beside the boss and re-derive the cam. Then cut the relief. Figure: `docs/figures/nozzle64_tabboss_section.png`.
         - [x] **NAC-64-NOZ-FLAP-T — flaps 0.115 in (2.921 mm), DuraForm PA CF, printed FLAT (owner 2026-12-13).**
             Stiffness-sized to a 0.0067 in (0.17 mm) tip deflection under the refined-CFD load
             (`docs/NOZZLE_64MM_LOAD_STUDY.md` section 8). Flaps and previews re-published; pivot
@@ -914,7 +914,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             Re-measure: no opening; ESC B + skin was 0.040 in (1.01 mm) at Z 3.11 in, so the X3 pad
             now covers all four feeds to Z 92 (0.014 in proud max).  Min skin now 0.063 in (1.60 mm)
             ESC B +, 0.064-0.068 in the others, all >= the 0.060 in floor; port = exact mirror.
-            CAUTION withdrawn: the published pods' inboard skin is closed over the 10 AWG feeds.
+            CAUTION withdrawn: skin closed over the 10 AWG feeds. Owner 2026-12-20: keep non-load-bearing, 0.060 in floor.
             (Issued as a WARNING 2026-11-22; re-graded the same day; withdrawn 2026-12-19.)
             - [x] FRAME fix 2026-11-22: the check read the STBD cavity grid against the SCAD's
                   default render, which imports the LEFT shell and cuts HOLLOW_*_PORT (the two

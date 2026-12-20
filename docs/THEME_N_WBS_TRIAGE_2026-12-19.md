@@ -102,7 +102,7 @@ FDM unit, or a repository.
 | 101 | NAC-64-PETAL-FUSE | Move | Theme G, S12 (OD-7) | Frangible flap link is gated like the gear hierarchy (`tools/lg_thigh_variants.py`) and OD-7, the nozzle strike case. |
 | 114 | NAC-64-SERVO-01 (nozzle servo drive) | Umbrella | Theme N, closes with its children | 36 open sub-items below it; S5 exit already met 2026-12-12. |
 | 119 | NAC-64-SERVO-HOLD | Carry | P3 (bench), with SERVO-01.c | Passes by 4 % on CFD (load study section 10); friction and spring rate need the bench. |
-| 169 | NAC-64-NOZ-TABBOSS | Agent, open | Theme N S5 follow-on | Run the flap x housing boolean at open, mid and closed on the F1 nozzle; the finding predates F1. |
+| 169 | NAC-64-NOZ-TABBOSS | Owner decision | Theme N S5 follow-on | Diagnosed 2026-12-19: the lever tab passes through the solid housing deck and the central hinge boss. The owner picks the hinge layout, then the relief is cut. |
 | 181 | NAC-64-NOZ-LIFE | Carry | P3 (bench) | Owner specification, 100,000 strokes; verified by NAC-64-NOZ-WEARTEST. |
 | 191 | NAC-64-NOZ-WEARTEST | Carry | P3 (bench), owner | Plan drafted; who runs it is open (plan section 8); ASTM G133/G99 need verification. |
 | 200 | Theme N build-guide review (umbrella) | Umbrella | Theme B, S29; kids below | Nine open sub-items; each is an open step in the build guide. |
