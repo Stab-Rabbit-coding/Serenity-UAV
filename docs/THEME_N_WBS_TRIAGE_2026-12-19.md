@@ -135,7 +135,7 @@ FDM unit, or a repository.
 | 861 | Thin walls made by other cuts (44 cells) | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Voxel screen found real clusters; re-run on the re-shelled pod. |
 | 876 | NAC-64-OD17-BREACH | Closed 2026-12-19 | Theme N (S4) | Re-measured on the re-baked pods (`tools/nacelle64_od17_skin_check.py`). One 0.040 in spot was fixed by extending the X3 pad to all four feeds. Every skin is now at least 0.063 in, and the CAUTION is withdrawn. |
 | 906 | NAC-64-SERVO-RAIL | Move | Theme D S27 (fuse BOM row); P3 (stall timeout) | Fuse part is a BOM row; the stall timeout under 100 ms is a bench setting. |
-| 914 | NAC-64-SERVO-PAIR | Agent, open | Theme N S2, after FDM-U2 | Choose the wire, draw the pod exit, add it to `--stage wires`. |
+| 914 | NAC-64-SERVO-PAIR | Closed 2026-12-20 | Theme N S2 | Owner option A: servo data, servo power and DSHOT leads one per free spar lune, pod channels cut (`tools/nacelle64_lune_leads.py`), `--stage wires` LUNE OK; BOM WIRE-26AWG-NSV-PWR. |
 | 956 | SERVO-01.c (U8 bench) | Carry | P3 (bench) | Flap load, fail-open, refit. |
 | 970 | NAC-64-GW-V2 | Move | Theme A, S18 (gateway) | Gateway spec and board; command path per KTD4 of the nozzle-servo plan. |
 | 974 | CENSUS-01 | Move | Theme H, S11 (FreeCAD catalog run) | Needs FreeCAD on the owner workstation; the cloud container has none. |

@@ -305,6 +305,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "WIRE-6AWG": (1, WIRE_ST),
     "WIRE-10AWG": (1, WIRE_ST),
     "WIRE-28AWG-STP": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-length signal run")),
+    "WIRE-26AWG-NSV-PWR": (2, WIRE_ST),                # nozzle-servo power pair, per nacelle
     "CONDUIT-PTFE": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-hull-length conduit")),
     "LED-WS2812C-NAC": (4, "pivot"),
     "INSERT-M3-WING": (8, SPAR_ST),

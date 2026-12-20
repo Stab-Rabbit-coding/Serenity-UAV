@@ -903,6 +903,7 @@ NAV_CHAN_Z_LO   = NAV_LIGHT_Z;                    // [mm] channel start (at emit
 NAV_CHAN_Z_HI   = PIVOT_Z - PIVOT_BOSS_DEPTH - 1.0;  // [mm] end below pivot boss root
 NAV_CHAN_INSET  =  3.0;    // [mm] channel wall sits this far inboard of the outer face
 include <nav_wire_route_64mm_path.scad>   // NAV_POD_PTS, the nav lead route (generated)
+include <lune_leads_64mm_path.scad>       // LUNE_LEADS, SERVO_STUB (generated, NAC-64-SERVO-PAIR)
 
 // ── SUPERSEDED Rev T4 (2026-08-31) — the separate harness exit port ──────────
 // Rev S1c sized and sited this slot (14 x 18 mm at Z 93.85) to line up with the
@@ -2156,6 +2157,31 @@ module nav_lead_channel() {
             translate([PYLON_SIDE * q[0], q[1], q[2]]) sphere(d = NAV_WIRE_BORE, $fn = 16);
 }
 
+// =============================================================================
+// ── Module: lune_lead_channels (NAC-64-SERVO-PAIR option A, owner 2026-12-20) ─
+// =============================================================================
+// SUBTRACTIVE service path (nac_service_paths, so the foam core dams it like the
+// nav lead).  One LUNE_LEAD_BORE tunnel per signal-class lead, each out of its
+// own free spar-bore wall lune: servo data (ventral), servo power (fore) and the
+// ESC DSHOT pair (aft).  Each runs from the spar mouth through the bend chamber
+// and the foam to an open feed gallery, where the lead is laid loose (ASSUMED,
+// owner review) to the disconnect bay or the ESC A logic bay.  The two servo
+// leads leave the A logic bay through the SERVO_STUB_BORE stub into the nozzle
+// servo pocket.  Paths are generated and checked by tools/nacelle64_lune_leads.py
+// (lune_leads_64mm_path.scad).  Starboard-local points, mirrored by PYLON_SIDE.
+// Lead OD <= LUNE_LEAD_OD_MAX (BOM WIRE-28AWG-STP, servo leads UNVERIFIED).
+module lune_lead_channels() {
+    for (lead = LUNE_LEADS) {
+        pts = [for (q = lead[1]) if (q[0] <= TRUNNION_X0) q];
+        for (i = [0 : len(pts) - 2])
+            hull() for (q = [pts[i], pts[i + 1]])
+                translate([PYLON_SIDE * q[0], q[1], q[2]])
+                    sphere(d = LUNE_LEAD_BORE, $fn = 16);
+    }
+    hull() for (q = SERVO_STUB)
+        translate([PYLON_SIDE * q[0], q[1], q[2]]) sphere(d = SERVO_STUB_BORE, $fn = 20);
+}
+
 
 // =============================================================================
 // ── Module: cavity_duct_wall ─────────────────────────────────────────────────
@@ -2322,6 +2348,7 @@ module nac_service_paths() {
     nav_light_pocket(pylon_side = PYLON_SIDE);
     hull() nav_wire_channel(pylon_side = PYLON_SIDE);   // the U-channel and its wire
     nav_lead_channel();      // nav lead, spar mouth to the groove (NAC-64-NAV-CROSS)
+    lune_lead_channels();    // servo + DSHOT leads, free spar lunes (NAC-64-SERVO-PAIR)
     trunnion_collar_cut();
     bore_key_slots();        // the sleeve key slots run through the duct wall
     translate([0, 0, STATOR_SLV_Z_START])   // the sleeve bore: its forward step face
@@ -3283,6 +3310,7 @@ module od17_wire_channels() {
 module extra_zone_b_cuts() {
     od17_wire_channels();
     nav_lead_channel();     // NAC-64-NAV-CROSS option A (owner 2026-12-19)
+    lune_lead_channels();   // NAC-64-SERVO-PAIR option A (owner 2026-12-20)
     // lip_ring_cavity() is no longer cut raw here: it is poured with the annulus, so the pod
     // takes it from pod_cavity_cut() (nacelle_foam_core), which holds the 0.060 in skin.
     tilt_drive_relief(); motor_lead_routes();

@@ -742,7 +742,20 @@
       "Supplier_PN_or_Search": "28AWG shielded twisted pair signal cable 5m",
       "Est_Unit_Price_USD": "15.00",
       "Est_Total_Price_USD": "15.00",
-      "Notes": "Minimise EMI near avionics bays; use shielded for DSHOT and servo signal runs"
+      "Notes": "Minimise EMI near avionics bays; use shielded for DSHOT and servo signal runs; NAC-64-SERVO-PAIR option A (owner 2026-12-20): each nacelle run must be MAX OD 0.087 in (2.2 mm) to fit its spar-bore wall lune and the 0.094 in (2.4 mm) pod lune channel - servo RS-485 data pair in the ventral lune; DSHOT as one 2-pair cable (one pair per ESC) in the aft lune; split in the disconnect bay (ASSUMED); OD UNVERIFIED: measure before purchase (tools/nacelle64_lune_leads.py)"
+    },
+    {
+      "Ref": "WIRE-26AWG-NSV-PWR",
+      "Description": "26 AWG 2-core twisted power pair — nacelle nozzle-servo F_NOZ feed (one per nacelle; spar-bore fore lune)",
+      "Category": "Wiring",
+      "Qty": "2",
+      "Unit_Mass_g": "2.3",
+      "Total_Mass_g": "4.6",
+      "Supplier": "DigiKey / Mouser",
+      "Supplier_PN_or_Search": "26 AWG 2-conductor silicone or PTFE pair OD 0.087 in (2.2 mm) max",
+      "Est_Unit_Price_USD": "",
+      "Est_Total_Price_USD": "",
+      "Notes": "NAC-64-SERVO-PAIR option A (owner 2026-12-20): Flight Engineer 6 V servo BEC -> spar-bore fore wall lune -> pod lune channel -> feed gallery -> ESC A logic bay -> servo stub -> KST CM07. MAX OD 0.087 in (2.2 mm) to fit the lune and the 0.094 in (2.4 mm) channel. Gauge 26 AWG ASSUMED (no part chosen; OD UNVERIFIED): 0.134 ohm/m computed from the ASTM B258 diameter (0.0159 in / 0.405 mm) and 100 % IACS copper; a 3.3 ft (1.0 m) run ASSUMED (fuselage leg set in Theme H) gives 0.18 V loop drop at the 0.67 A CM07 stall. Mass = copper-only lower bound 2 x 0.1288 mm2 x 1.0 m x 8.89 g/cm3 = 2.3 g per pair (ESTIMATE). Paths: lune_leads_64mm_path.scad."
     },
     {
       "Ref": "CONDUIT-PTFE",
@@ -2634,13 +2647,13 @@
       "Description": "nacelle_{port,stbd}_64mm.stl — 64 mm tandem-EDF pod, stage 1 integral (hull-frame bake)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "323.7",
-      "Total_Mass_g": "647.4",
+      "Unit_Mass_g": "323.9",
+      "Total_Mass_g": "647.8",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 322.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U NEW (2026-11-07). Mass is the mean of the two published STLs at the SLS density. 2026-12-19 (owner skin rule, option A): re-baked with the 0.060 in skin and the foam annulus (NAC-64-FDM-SKIN): was 332.6 g; shell 322.7 g at the SLS basis (1.11 g/cm3) until FDM-U5 re-bases it. The ~4 g of poured foam is a separate row in the nacelle roll-up. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 323.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-NAC64-CARTRIDGE",

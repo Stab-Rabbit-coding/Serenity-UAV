@@ -930,16 +930,16 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             figure missed the third cargo SG90); F_NOZ sized at 1 A slow-blow
             (ESTIMATE). Still open: pick the fuse part (BOM row) and set the servo stall timeout under
             100 ms on the bench.
-        - [ ] **NAC-64-SERVO-PAIR — the nozzle-servo power pair is not in the spar-bore census.**
+        - [x] **NAC-64-SERVO-PAIR — the nozzle-servo power pair is not in the spar-bore census.**
             The F_NOZ pair (0.67 A stall) must cross the tilt joint with the 4 x 10 AWG, signal and
             nav conductors; add it to the census and the OD-17 wire checks.
-            **2026-12-14 sweep, bore census (computed):** in the 0.642 in (16.3 mm) spar ID the four
-            Daburn 2617/10 (0.209 in / 5.30 mm, REF-PWR-016) lie against the wall at 90 deg and leave a
-            centre void 0.224 in (5.7 mm) across and four wall lunes 0.150 in (3.8 mm) across. A 24-26 AWG
-            F_NOZ pair (each about 0.05 in (1.3 mm) OD, ASSUMED: no wire chosen) fits in the centre void,
-            on the torsion axis, so it takes the 140 deg tilt as twist with the least strain. Still open:
-            choose the wire, and draw its pod-side exit (the OD-17 channels are sized for one 10 AWG each;
-            candidates are the WA-R11 nav port or a separate port), then add it to `--stage wires`.
+            **2026-12-20, owner option A: one lead per free spar lune (CLOSED).** The centre void traps a
+            lead (nav lead hit ESC A- by 2.17 mm), so servo data (ventral), servo power (fore) and the ESC
+            DSHOT 2-pair (aft) each take a wall lune, MAX OD 0.087 in (2.2 mm), with their own 0.094 in
+            pod channel to the feed galleries (leads laid loose there and in the A logic bay: ASSUMED) and
+            a 0.197 in stub to the servo pocket. `tools/nacelle64_lune_leads.py` PASS (bends >= 0.339 in);
+            `--stage wires` LUNE OK (bore gap 0.041 in over the sweep). BOM WIRE-26AWG-NSV-PWR (26 AWG
+            ASSUMED, OD UNVERIFIED); pods re-baked. Fuselage legs: Theme H with FEED-10AWG-FUSE.
         *Original entry:* DESIGNED + FIT-CLOSED 2026-10-04
         (Claude Opus 5.5; owner decisions: servo in the canonical dorsal spine,
         bellcrank, fixed shroud on the pod, slide-off nozzle module, KST X06,
