@@ -1218,9 +1218,10 @@ CAVITY_DUCT_WALL  =  0.100 * 25.4;  // inch value, owner 2026-12-12 (was 2.5 mm)
 // them.  The 138 web costs almost nothing: the wall is already at 8 mm there so
 // the cavity, and therefore the web, is nearly closed.
 // [flattened] CAVITY_BULKHEAD_Z: value from its last assignment (override), kept at the first position
-// G1 (2026-11-22): the bay group now runs Z 67.4-157.4.  The forward bay-tied web sits 4 mm
-// ahead of the forward doubler band (ESC_BAY_Z0 - ESC_LEDGE_W - ESC_DOUBLER_LAP - 4 = 54.4; literal
-// because ESC_BAYS is declared later -- asserted in nacelle_pod()).  The aft web keeps its Rev-T
+// G1 (2026-11-22): the bay group then ran Z 67.4-157.4.  The forward bay-tied web sat 4 mm
+// ahead of the forward doubler band (67.4 - ESC_LEDGE_W - ESC_DOUBLER_LAP - 4 = 54.4; literal
+// because ESC_BAYS is declared later).  Since Q4e (2026-12-20) ESC A power reaches Z 59.1 and
+// the web crosses its landing band; nacelle_pod() asserts it stays off every doubler edge.  The aft web keeps its Rev-T
 // station (139.85): it now crosses the aft bays, which cut through it.
 CAVITY_BULKHEAD_Z = [40.0 * P64_A, 62.0 * P64_A,
                      54.4,                                // forward bay-tied web
@@ -1359,8 +1360,13 @@ CAVITY_TRUNNION_X1 = 40.0 + P64_AXIS_SHIFT + P64_STUB_EXTRA + P64_JOINT_SHIFT; /
 // 2.65 max; was power 2.64 / logic 2.65) + inner parts 1.1 + mount 0.3
 // + lane 1.0 (esc70_design_f1.json).
 ESC_BAYS = [
-    [210.0, 111.1, 157.4, 6.67, 0, 0, 1],   // ESC A power (6.00 -> 6.64 -> 6.67: parts 0.105 in, owner 2026-12-07)
-    [268.0,  67.4, 105.4, 6.67, 0, 1, 1],   // ESC A logic (H1 housing since 2026-12-06, owner)
+    // Brief Q option Q4e (owner 2026-12-20): ESC A's boards swapped so the 10 AWG jumpers reach
+    // the power board from the disconnect bay.  A power takes the dorsal slot, grown forward by
+    // its longer board (46.3 vs 38.0 mm; the servo drive closes the slot aft of Z 117); A logic
+    // takes the old power bay's station at az 210, forward-justified.  Was [210, 111.1, 157.4]
+    // power and [268, 67.4, 105.4] logic.
+    [268.0,  59.1, 105.4, 6.67, 0, 0, 1],   // ESC A power (6.00 -> 6.64 -> 6.67: parts 0.105 in, owner 2026-12-07)
+    [210.0, 111.1, 149.1, 6.67, 0, 1, 1],   // ESC A logic (H1 housing since 2026-12-06, owner)
     [ 78.0,  73.4, 133.7, 6.67, 1, 0, 1],   // ESC B power (H1 housing; 6.00 -> 6.64 -> 6.67, parts 0.105 in)
     [136.0, 135.4, 157.4, 6.67, 1, 1, 1],   // ESC B logic (H1 housing)
 ];
@@ -1381,7 +1387,7 @@ ESC_PCB_T       =   1.6;  // [mm] PCB thickness
 // [flattened] ESC_MOUNT_R: value from its last assignment (override), kept at the first position
 ESC_MOUNT_R     = P64_BORE_R + P64_WALL + 0.2 + P64_WALL;  // [mm] board inner face — equals the pod's
                           //   SLEEVE_BORE_R + CAVITY_DUCT_WALL, asserted there
-ESC_BAY_Z0      = min([for (b = ESC_BAYS) bay_z0(b)]);   // [mm] forward end of the bay group (67.4)
+ESC_BAY_Z0      = min([for (b = ESC_BAYS) bay_z0(b)]);   // [mm] forward end of the bay group (59.1, Q4e)
 ESC_BAY_Z1      = max([for (b = ESC_BAYS) bay_z1(b)]);   // [mm] aft end of the bay group (157.4)
 ESC_FIT         =   0.6;  // [mm] clearance per side around the board
 
@@ -2328,13 +2334,19 @@ module nac_arc_band(a0, a1, z0, z1) {
         rotate_extrude(angle = max(abs(d), 1), $fn = 96)
             translate([EDF_BORE_R, 0]) square([60 - EDF_BORE_R, z1 - z0]);
 }
+// The disconnect bay feeds each ESC's POWER bay (Brief Q4e, 2026-12-20: ESC A's power board now
+// takes the forward dorsal slot, so both feeds enter a power bay; before the swap ESC A's feed
+// entered its logic bay).  Each ESC's two bays are joined across the axial gap between them.
+function nac_power_bays() = [for (b = ESC_BAYS) if (bay_is_power(b)) b];
+function nac_esc_pair(e) = let(p = [for (b = ESC_BAYS) if (b[4] == e) b])
+    bay_z0(p[0]) <= bay_z0(p[1]) ? p : [p[1], p[0]];          // [forward bay, aft bay]
 module nac_feed_galleries() {
     zd = ESC_DISC_Z - ESC_DISC_H / 2;
-    // disconnect bay -> ESC B power, and -> ESC A logic (the A-side entry)
-    for (b = [ESC_BAYS[2], ESC_BAYS[1]])
+    // disconnect bay -> ESC A power and ESC B power
+    for (b = nac_power_bays())
         nac_arc_band(nac_disc_az(), bay_az(b), zd, bay_z0(b) + NAC_GALLERY_LAP);
-    // ESC A logic -> A power; ESC B power -> B logic
-    for (pr = [[ESC_BAYS[1], ESC_BAYS[0]], [ESC_BAYS[2], ESC_BAYS[3]]])
+    // forward bay -> aft bay of each ESC (A power -> A logic; B power -> B logic)
+    for (e = [0, 1]) let(pr = nac_esc_pair(e))
         nac_arc_band(bay_az(pr[0]), bay_az(pr[1]),
                      bay_z1(pr[0]) - NAC_GALLERY_LAP, bay_z0(pr[1]) + NAC_GALLERY_LAP);
 }
@@ -2350,7 +2362,7 @@ module nac_feed_galleries() {
 module nac_feed_passages() {
     zd = ESC_DISC_Z - ESC_DISC_H / 2;
     difference() {
-        for (b = [ESC_BAYS[2], ESC_BAYS[1]])
+        for (b = nac_power_bays())
             nac_arc_band(nac_disc_az(), bay_az(b), zd, bay_z0(b) + NAC_GALLERY_LAP);
         translate([0, 0, zd - 1])
             cylinder(r = EDF_BORE_R + CAVITY_DUCT_WALL, h = 40, $fn = 96);
@@ -2694,8 +2706,15 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
     // it did before, and that assertion then fired on a correct change: the
     // board went 62 -> 44 mm when the cover's own thickness and the cooling lane
     // were finally charged to the same budget.
-    assert(abs(CAVITY_BULKHEAD_Z[2] - (ESC_BAY_Z0 - ESC_LEDGE_W - ESC_DOUBLER_LAP - 4.0)) < 0.05,
-           "forward bay-tied cavity web has drifted from the bay group");
+    // Q4e (2026-12-20): ESC A power now reaches Z 59.1, so the web is no longer forward of every
+    // bay; it stays at 54.4 (4 mm ahead of the doubler band of the bays that were there, B power
+    // and the forward ring passages) and crosses ESC A power's landing band, as the aft web
+    // crosses the aft bays.  What the 2026-10 rule guarded against was a web face landing on a
+    // doubler edge (open slivers, Z 78.35): every bay's doubler edge keeps >= 1 mm from the web.
+    for (b = ESC_BAYS)
+        assert(abs(CAVITY_BULKHEAD_Z[2] - (bay_z0(b) - ESC_LEDGE_W - ESC_DOUBLER_LAP))
+                   >= CAVITY_BULKHEAD_T / 2 + 1.0,
+               "forward bay-tied cavity web lands on a bay doubler edge (slivers)");
     // G1: each bay's radial budget (envelope + 0.4 clearance + cover) and length are outputs of
     // tools/esc80_cooptimize.py against the measured skin; this guards the table against typos.
     for (b = ESC_BAYS) {
@@ -3347,7 +3366,8 @@ module extra_zone_b_cuts() {
 }
 
 // Motor phase-lead routes (WBS NAC-64-SVC-01), PYLON_SIDE-mirrored with the
-// lead vanes (edf_motor_mount_64mm.scad lead_az: 78 / 210 = the G1 power bays):
+// lead vanes (edf_motor_mount_64mm.scad lead_az: 78 = ESC B power bay; 210 = the stage-2 vane,
+// under ESC A logic since Q4e, see MOTOR2_LEAD_AZ):
 //  * stage 1: the integrated lead vane's channel, out through the duct wall,
 //    then a Ø5 conduit at r 37.5 through the cavity bulkheads aft to the
 //    ESC-1 bay (ESC_BAY_Z0 86.35).  Motor 1 comes out aft, so its leads are
@@ -3358,13 +3378,18 @@ module extra_zone_b_cuts() {
 //    opens into the ESC-2 bay over the bay's Z range.
 LEAD_CONDUIT_R = 37.5;  LEAD_CONDUIT_D = 5.0;
 LEAD_SLOT_W2   = 5.0;   LEAD_SLOT_D2   = 4.8;
-assert(bay_z0(ESC_BAYS[0]) < 119.0 && bay_z1(ESC_BAYS[0]) > 125.0,
-       "stage-2 lead slot (from Z 119) must open into ESC A's power bay");
+// Q4e (2026-12-20): ESC A power moved to the dorsal slot (az 268, Z 59.1-105.4), but the stage-2
+// vane cannot follow it: its aft escape slot (r 34.7-39.5, Z 119 aft) would run through the
+// nozzle servo pocket (az 252-298, r >= 36 over Z 122-160).  The vane stays at az 210, now
+// under ESC A's logic bay; the leads' run forward to the power board's phase pads (J4, forward
+// end) is open (WBS NAC-64-ESC-A-FEED, owner card 2026-12-20).
+MOTOR2_LEAD_AZ = 210.0;   // +1 frame; must equal edf_motor_mount_64mm lead_az(2)
+function motor2_lead_az() = esc_side() > 0 ? MOTOR2_LEAD_AZ : 180 - MOTOR2_LEAD_AZ;
 module motor_lead_routes() {
     $mm_side = PYLON_SIDE;  $mm_swirl = SWIRL_DIR;
     // G1 (2026-11-22): motor 1 -> ESC B power (ESC_BAYS[2], az 78, from Z 73.4); motor 2 ->
-    // ESC A power (ESC_BAYS[0], az 210, Z 111.1-157.4).  Must equal edf_motor_mount_64mm lead_az.
-    az1 = bay_az(ESC_BAYS[2]);  az2 = bay_az(ESC_BAYS[0]);   // B1: bay_az() mirrors
+    // the az 210 vane (above).  Must equal edf_motor_mount_64mm lead_az.
+    az1 = bay_az(ESC_BAYS[2]);  az2 = motor2_lead_az();   // B1: bay_az() mirrors
     lead_channel_stage(1, LEAD_CONDUIT_R + 1.0);
     rotate([0, 0, az1]) translate([LEAD_CONDUIT_R, 0, 46.0])
         cylinder(d = LEAD_CONDUIT_D, h = bay_z0(ESC_BAYS[2]) + 4.0 - 46.0, $fn = 24);

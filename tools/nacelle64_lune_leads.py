@@ -73,7 +73,9 @@ LEADS = {                         # name: (lune, dy, dz) in the pod frame at til
     "SERVO-DATA": ("ventral", LUNE, 0.0),
     "ESC-CMD": ("aft", 0.0, LUNE),
 }
-ORDER = ("SERVO-DATA", "SERVO-PWR", "ESC-CMD")   # planning order (each avoids the earlier)
+ORDER = ("SERVO-DATA", "ESC-CMD", "SERVO-PWR")   # planning order (each avoids the earlier);
+#   SERVO-PWR last since Q4e (2026-12-20): its old gallery end (A logic, Z 71) is now ESC A
+#   power and the A gallery stops at Z 63; planned second it finds no smooth path.
 LEAD_OD_MAX = 2.2
 BORE = 2.4                        # channel bore = NAV_WIRE_BORE
 R_MIN = 7.2                       # 3 x bore
@@ -255,7 +257,9 @@ def plan_servo_stub(V, D):
     w = np.argwhere(V["bays"])
     q = np.array([pt(x) for x in w])
     az = np.degrees(np.arctan2(q[:, 1], q[:, 0])) % 360
-    src = w[(az > 250) & (az < 290) & (q[:, 2] < 106)]      # ESC A logic bay (az 268)
+    # ESC A logic bay: az 210, Z 111.1-149.1 since Brief Q4e (owner 2026-12-20; was az 268,
+    # Z 67.4-105.4, now ESC A power).  Its window spans az 189-240 (signal / power panels).
+    src = w[(az > 185) & (az < 245) & (q[:, 2] > 108) & (q[:, 2] < 152)]
     srcm = np.zeros(V["bays"].shape, bool)
     srcm[tuple(src.T)] = True
     clear = SERVO_STUB_BORE / 2 + DAM

@@ -224,14 +224,14 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
          "ASSUMED 20 g +/-10 g — QX publishes no rotor mass; WEIGH (FIT-02)"),
         ("Rotor 2 (12-blade + spinner)", 20.0, mid(ROTOR2),
          "ASSUMED 20 g +/-10 g — QX publishes no rotor mass; WEIGH (FIT-02)"),
-        ("ESC A (70 A, fwd motor, G1 bays az 210/268)", 47.6, 110.3,
-         ("ESTIMATE: G1 layout (S4.1, ESC_BAYS; tools/esc_f1_pivot_iter.py G1_ESC_G/G1_ESC_Z); "
-          "was 52.7 g at Z 125.4 before G1 (corrected S4.5 2026-11-28)")),
-        ("ESC B (70 A, aft motor, G1 bays az 78/136)", 47.6, 125.0,
+        ("ESC A (70 A, aft motor, Q4e bays az 268 power / 210 logic)", 47.6, 106.2,
+         ("ESTIMATE: G1 layout, Q4e board swap 2026-12-20 (ESC_BAYS; tools/esc_f1_pivot_iter.py "
+          "G1_ESC_G/G1_ESC_Z); was Z 110.3 before Q4e, 52.7 g at Z 125.4 before G1")),
+        ("ESC B (70 A, fwd motor, G1 bays az 78/136)", 47.6, 125.0,
          ("ESTIMATE: G1 layout (S4.1, ESC_BAYS; tools/esc_f1_pivot_iter.py G1_ESC_G/G1_ESC_Z); "
           "was 52.7 g at Z 136.4 before G1")),
         ("4 x ESC access cover", 4 * printed_by_ref()["PRINT-NAC64-ESC-COVER"],
-         0.5 * (110.3 + 125.0),
+         0.5 * (106.2 + 125.0),
          ("MEASURED per cover (mean of the eight published G1 covers); x 4 per nacelle for "
           "the 70 A two-bays-per-ESC layout (esc70_design.json)")),
         ("Nozzle throat + housing", noz["throat"], NOZ_Z + 8.55,
@@ -309,9 +309,9 @@ def lateral(pod_stl: Path, total_g: float) -> dict:
     cart = base.trimesh.load_mesh(base.REPO / str(CART_STL), force="mesh")
     pod_m = float(mesh.volume * base.RHO_PRINT)
     cart_m = float(cart.volume * base.RHO_PRINT)
-    esc_a = _az_xy([(210.0, 157.4 - 111.1), (268.0, 105.4 - 67.4)], 33.5)
+    esc_a = _az_xy([(268.0, 105.4 - 59.1), (210.0, 149.1 - 111.1)], 33.5)  # Q4e swap
     esc_b = _az_xy([(78.0, 133.7 - 73.4), (136.0, 157.4 - 135.4)], 33.5)
-    cov_a = _az_xy([(210.0, 157.4 - 111.1), (268.0, 105.4 - 67.4)], 43.0)
+    cov_a = _az_xy([(268.0, 105.4 - 59.1), (210.0, 149.1 - 111.1)], 43.0)  # Q4e swap
     cov_b = _az_xy([(78.0, 133.7 - 73.4), (136.0, 157.4 - 135.4)], 43.0)
     drv = _az_xy([(281.8, 1.0), (270.1, 1.0)], 39.75)
     cov_g = 2 * printed_by_ref()["PRINT-NAC64-ESC-COVER"]
