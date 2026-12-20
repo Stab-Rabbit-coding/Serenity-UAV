@@ -2339,6 +2339,31 @@ module nac_feed_galleries() {
                      bay_z1(pr[0]) - NAC_GALLERY_LAP, bay_z0(pr[1]) + NAC_GALLERY_LAP);
 }
 
+// Feed passages (owner 2026-12-20, option A "cut a passage through the forward ring"): the two
+// galleries out of the disconnect bay run through the solid forward ring, where the foam cavity
+// (hollow_cavity) is only a sliver, so the gallery cut (cavity AND gallery) left a throat of
+// 0.08 in (A logic) and 0.11 in (B power): too small for the 2 x 10 AWG feeds (0.209 in) and
+// the signal leads (ESC A logic bay fit check, 2026-12-20).  The passage cuts the same arc band
+// through the ring itself, keeping CAVITY_DUCT_WALL to the flow bore, the 0.060 in skin (the air
+// dam in pod_cavity_cut), the disconnect-bay floor slab that seats the stud inserts, and the ESC
+// cover doubler / seat keep-outs.
+module nac_feed_passages() {
+    zd = ESC_DISC_Z - ESC_DISC_H / 2;
+    difference() {
+        for (b = [ESC_BAYS[2], ESC_BAYS[1]])
+            nac_arc_band(nac_disc_az(), bay_az(b), zd, bay_z0(b) + NAC_GALLERY_LAP);
+        translate([0, 0, zd - 1])
+            cylinder(r = EDF_BORE_R + CAVITY_DUCT_WALL, h = 40, $fn = 96);
+        // the floor slab under the pocket footprint (no ESC_DISC_FLOOR_M margin here: the
+        // passage leaves the pocket past its sides), bore to pocket floor
+        translate([PYLON_SIDE > 0 ? EDF_BORE_R - 1 : -(NACELLE_FACE_X_PYLON - ESC_DISC_D),
+                   -ESC_DISC_W / 2, ESC_DISC_Z - ESC_DISC_H / 2])
+            cube([NACELLE_FACE_X_PYLON - ESC_DISC_D - EDF_BORE_R + 1, ESC_DISC_W, ESC_DISC_H]);
+        esc_cover_doubler();
+        esc_bay_seat_keepout();
+    }
+}
+
 // Every open space that meets the annulus.  The same modules cut them from the pod.
 module nac_service_paths() {
     esc_bay_cut();
@@ -2442,7 +2467,10 @@ module pod_cavity_cut() {
         union() {
             nacelle_foam_core();
             difference() {   // the air galleries keep the same 0.060 in skin to the outside
-                intersection() { hollow_cavity(); nac_feed_galleries(); }
+                union() {
+                    intersection() { hollow_cavity(); nac_feed_galleries(); }
+                    nac_feed_passages();   // through the forward ring (owner 2026-12-20)
+                }
                 for (d = NAC_DAM_DIRS) translate(d * NAC_DAM_R) nac_air_side();
             }
         }
