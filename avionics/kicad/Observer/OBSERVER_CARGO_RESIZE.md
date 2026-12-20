@@ -220,3 +220,17 @@ SecureControllers relinks (`tools/kicad_relink.py --rewire`, pin maps in
 byte-identical run to run. The rebuild corrects one net: the SLB9672 TPM (U5) now takes +3V3 on its
 VDD pads 1, 14 and 22 (SLB9672XU2_0_pinmap.csv; Infineon SLB 9672XU2.0 datasheet pinout). The
 hand-edited board had +3V3 on pads 7 (GPIO_02) and 8 instead, leaving VDD pads 1 and 14 open.
+
+## TVS replacement (owner decision 2026-12-20)
+
+Both Observer builds (nose and cargo bay) take their netlist from the one `Observer.kicad_sch`, so
+the change applies to both and they cannot drift.
+- D5 (CAN): PRTR5V0U2X -> TI ESD2CANFD24-Q1 (SOT-23 DBZ, 24 V working, 2.5 pF typical; TI
+  SLVSFW5D Fig. 4-1, Table 4-1). Pins 1/2 = CANFD_H/CANFD_L, pin 3 = PGND (unchanged ground).
+- Ethernet line side: each PRTR5V0U2X (T1_D1, T1_D2, T2_D1, T2_D2) -> one Infineon
+  ESD101-B1-02ELS per line (adds T*_D*N for the N line), line to GND, no supply rail.
+- `Observer.kicad_dru` gains a scoped 0.12 mm rule for the 0201 ESD101 pad gap (0.14 mm by land
+  pattern).
+- The committed nose PCB is not yet re-synced: syncing it brings in the new footprints and today's
+  schematic fixes (TPM VDD, R_FLT485) and also exposes 9 pre-existing connector-tab edge-clearance
+  errors. That sync is the next layout task, with the cargo placement run.

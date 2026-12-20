@@ -8369,7 +8369,7 @@
       "archived": false
     },
     "avionics/kicad/Observer/scripts/observer_relink_pins.json": {
-      "description": "JSON data (8 top-level keys)",
+      "description": "JSON data (2 top-level keys)",
       "tags": [
         "avionics-hardware",
         "pcb-design"

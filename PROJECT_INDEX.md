@@ -1974,7 +1974,7 @@ mod_observer_corners.py — mod_jayne_corners.py -- Observer nose PCB: fillet th
 mod_observer_ds_pcb.py — mod_jayne_ds_pcb.py -- add the direct-solder sensor lands (camera/ToF/laser) to the [avionics-hardware, pcb-design]
 mod_observer_som_place.py — mod_jayne_som_place.py -- place the phyCORE-AM62x PCM-071 SoM (placement footprint) [avionics-hardware, pcb-design]
 mod_observer_trapezoid.py — mod_jayne_trapezoid.py -- redraw Observer.kicad_pcb Edge.Cuts as the nose-carrier [avionics-hardware, pcb-design]
-observer_relink_pins.json — JSON data (8 top-level keys) [avionics-hardware, pcb-design]
+observer_relink_pins.json — JSON data (2 top-level keys) [avionics-hardware, pcb-design]
 placement_by_function.py — Re-place support parts of the Observer TRIAL board next to the pins they serve. [avionics-hardware, pcb-design]
 placement_plan.py — Zone-level placement plan for the resized Cargo Observer (OBS-CARGO-RESIZE). [avionics-hardware, pcb-design]
 placement_trial.py — Write a TRIAL copy of the Observer PCB with the Option 1 outline and placement. [avionics-hardware, pcb-design]
