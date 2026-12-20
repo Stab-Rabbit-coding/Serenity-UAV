@@ -33,6 +33,7 @@ import collections
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import manifold3d as m
 import numpy as np
@@ -576,7 +577,7 @@ def lune_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict
     for name, pts in paths.items():
         lead = to_man(d.tube(pts, ll.LEAD_OD_MAX))
         leads[name] = lead
-        r = {"lune": ll.LEADS[name][0], "min_bend_radius_mm": round(ll.min_bend_mm(pts), 2),
+        r: dict[str, Any] = {"lune": ll.LEADS[name][0], "min_bend_radius_mm": round(ll.min_bend_mm(pts), 2),
              "gap_to_pod_feeds_mm": {k: round(float(lead.min_gap(w, 10.0)), 2)
                                      for k, w in feeds.items()},
              "gap_to_nav_lead_mm": round(float(lead.min_gap(nav, 10.0)), 2),
