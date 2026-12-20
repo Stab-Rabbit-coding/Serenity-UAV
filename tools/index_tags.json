@@ -11863,6 +11863,30 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_q_esc_feed_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation",
+        "power"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_q_esc_feed_exact.json": {
+      "description": "JSON data (37 top-level keys)",
+      "tags": [
+        "documentation",
+        "power"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_q_esc_feed_options.json": {
+      "description": "JSON data (6 top-level keys)",
+      "tags": [
+        "documentation",
+        "power"
+      ],
+      "archived": false
+    },
     "docs/figures/h1_esc_housing_canonical.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -17420,6 +17444,14 @@
       ],
       "archived": false
     },
+    "tools/brief_q_esc_feed_fig.py": {
+      "description": "brief_q_esc_feed_fig.py -- the check sheet for Brief Q (how ESC power reaches the ESC bays).",
+      "tags": [
+        "build-tooling",
+        "power"
+      ],
+      "archived": false
+    },
     "tools/build_head_shell.py": {
       "description": "build_head_shell.py \u2014 apply head-shell features (bosses + aperture cuts) to",
       "tags": [
@@ -18074,6 +18106,22 @@
     },
     "tools/nacelle64_esc_bay_check.py": {
       "description": "nacelle64_esc_bay_check.py -- the 64 mm ESC bay covers fit their pods, and what the windows cost.",
+      "tags": [
+        "build-tooling",
+        "power"
+      ],
+      "archived": false
+    },
+    "tools/nacelle64_esc_feed_exact.py": {
+      "description": "nacelle64_esc_feed_exact.py -- exact-mesh cross-check of the Brief Q jumper routes.",
+      "tags": [
+        "build-tooling",
+        "power"
+      ],
+      "archived": false
+    },
+    "tools/nacelle64_esc_feed_options.py": {
+      "description": "nacelle64_esc_feed_options.py -- Brief Q: how the 10 AWG ESC power reaches the ESC bays.",
       "tags": [
         "build-tooling",
         "power"
@@ -19469,6 +19517,9 @@
       "docs/figures/brief_od17_breach_six_checks.png",
       "docs/figures/brief_od17_breach_skin.png",
       "docs/figures/brief_od17_breach_xray.png",
+      "docs/figures/brief_q_esc_feed_checks.png",
+      "docs/figures/brief_q_esc_feed_exact.json",
+      "docs/figures/brief_q_esc_feed_options.json",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
       "docs/figures/nacelle64_bay_stud_interaction.png",
@@ -21848,6 +21899,9 @@
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/brief_g_esc_pivot.png",
       "docs/figures/brief_h_esc_skin.png",
+      "docs/figures/brief_q_esc_feed_checks.png",
+      "docs/figures/brief_q_esc_feed_exact.json",
+      "docs/figures/brief_q_esc_feed_options.json",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_esc_outline.png",
       "docs/figures/od3_esc_current.png",
@@ -21871,8 +21925,11 @@
       "graphical-build-guide/build_guide_14_power_routing.svg",
       "tools/brief_g_esc_pivot_fig.py",
       "tools/brief_h_esc_skin_fig.py",
+      "tools/brief_q_esc_feed_fig.py",
       "tools/esc_f1_pivot_iter.py",
       "tools/nacelle64_esc_bay_check.py",
+      "tools/nacelle64_esc_feed_exact.py",
+      "tools/nacelle64_esc_feed_options.py",
       "tools/nacelle64_esc_housing.py",
       "tools/nacelle64_esc_outline.py",
       "tools/nacelle_esc_bay_fit.py",
@@ -23597,6 +23654,7 @@
       "tools/brief_l_lug_wall.py",
       "tools/brief_l_spring_tab.py",
       "tools/brief_od17_breach_fig.py",
+      "tools/brief_q_esc_feed_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
       "tools/cargo_bay_envelope.py",
@@ -23686,6 +23744,8 @@
       "tools/mirror_claude_memory.py",
       "tools/nacelle64_assembly_check.py",
       "tools/nacelle64_esc_bay_check.py",
+      "tools/nacelle64_esc_feed_exact.py",
+      "tools/nacelle64_esc_feed_options.py",
       "tools/nacelle64_esc_housing.py",
       "tools/nacelle64_esc_outline.py",
       "tools/nacelle64_hollow_skin_check.py",
