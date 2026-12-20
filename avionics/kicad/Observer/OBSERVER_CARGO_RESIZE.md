@@ -89,6 +89,12 @@ is a recommendation from area arithmetic only, not a verified layout.
 6. **Power:** 1.2 A typical, 2.1 to 2.7 A peak at 5 V (`Observer.md`), so 6 W typical and
    10.5 to 13.5 W peak. Keep the buck inductors and the 5 V entry near J_PWR.
 
+Owner decision relayed by Theme H, 2026-12-20: the sensor view axes converge on the line 3 ft
+(914.4 mm) below the fairlead (X 0, Y 339.4 mm, belly Z 89.0 mm). Forward tilt from vertical is
+atan((Y_orifice - 339.4) / 914.4): 2.0 deg at Y 372, 3.2 deg at the board center Y 391, 4.4 deg at
+Y 410. Each sensor mount takes the tilt of its own Y. This closes open item 1 for the view axes;
+the orifice stations sit in the panel directly under the board (Theme H proposal, pending Reep).
+
 ## 4. Open items before layout
 
 | # | Item | Owner of answer |
