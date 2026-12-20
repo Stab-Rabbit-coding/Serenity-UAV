@@ -108,7 +108,7 @@ FDM unit, or a repository.
 | 200 | Theme N build-guide review (umbrella) | Umbrella | Theme B, S29; kids below | Nine open sub-items; each is an open step in the build guide. |
 | 232 | NAC-64-FAIR-CFD | Re-scope | Theme N S2, after FDM-U2 | Re-run the OD-17 junction CFD once the tip fairing is re-skinned. |
 | 235 | NAC-64-ASM-POD-MANIFOLD | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Re-shelled pods are new meshes; re-test the loader on them. |
-| 240 | NAC-64-NAV-CROSS | Agent, open | Theme N S2 | Owner decided 2026-12-19: through the spar-bore centre twist. Measure the lead OD, draw the pod exit, add to `--stage wires`. |
+| 240 | NAC-64-NAV-CROSS | Closed 2026-12-19 | Theme N S2 | Routed through the spar-bore centre twist, channel cut, pods re-baked (PR 339). Owner: the BOM max OD 0.087 in (2.2 mm) is the purchase spec; no measurement owed. |
 | 256 | NAC-64-TILT-BUSH | Agent, open | Theme N S6, after PR #338 | Bushing seats need the wing tip pad; PR #338 rebuilds the wing. |
 | 259 | NAC-64-ESC-RETAIN | Owner decision | Theme N S4 follow-on | Checked 2026-12-19: the boards are captive, not held, with 0.024 in of play per side. The owner chooses the retention; RTV dots in the mount gap are recommended. |
 | 261 | NAC-64-SPAR-LEN | Agent, open | Theme N S6, after PR #338 | Cut length follows the wing root and the OD-17 joint shift; compute on the re-shelled wing. |
