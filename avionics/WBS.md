@@ -921,6 +921,9 @@ Applied 2026-08-03 by `avionics/kicad/retarget_mspm0g351x_slb9672.py` (schematic
       (`tools/cargo_duct_layout_fit.py`, TEDF-06); a 1.50 in (38 mm) envelope fits. Re-lay the
       board for component layout and routing, not total area alone (owner), then re-run the
       duct tool.
+      *Setup 2026-12-20:* `kicad/Observer/OBSERVER_CARGO_RESIZE.md`. Duct tool passes at 1.50 x 2.44 in
+      (38 x 62 mm) along x tall, fails at 2.91 in tall; a 34 x 58 mm board reaches 65% part density, so
+      owner picks an option (A to D) before any footprint move.
 - [ ] **Close the Observer sch↔pcb parity gap.** `RS485_DE`, `RS485_TX` and `RS485_RX` exist on
       U3 in the schematic but not in the PCB net table; those pads were left unconnected
       rather than inventing net entries.
