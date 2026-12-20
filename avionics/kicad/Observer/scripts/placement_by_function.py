@@ -9,7 +9,6 @@ net, then searches outward for the nearest legal spot on the anchor's board face
 the rotation that puts the part's own pad on that net closest to the anchor pad.
 Never run it on the real Observer.kicad_pcb.
 """
-import random
 import sys
 from typing import Any
 
@@ -110,16 +109,10 @@ def main() -> None:
     order = sorted(ANCHORS, key=lambda r: not r.startswith(late))
     best = place(src, order)
     # second pass: the parts that landed farthest get first pick of the free space
-    # then a few seeded shuffles; keep whichever order scores best
-    rng = random.Random(20261220)
-    for i in range(PASSES):
-        if i % 2 == 0:
-            dist = {ref: (99.0 if d is None else d) for ref, _, d, _ in best[1]}
-            trial_order = sorted(ANCHORS, key=lambda r: -dist[r])
-        else:
-            trial_order = list(ANCHORS)
-            rng.shuffle(trial_order)
-        again = place(src, trial_order)
+    # then worst-first passes: the parts that landed farthest get first pick of the space
+    for _ in range(PASSES):
+        dist = {ref: (99.0 if d is None else d) for ref, _, d, _ in best[1]}
+        again = place(src, sorted(ANCHORS, key=lambda r: -dist[r]))
         if excess(again[1]) < excess(best[1]):
             best = again
     board, report = best
