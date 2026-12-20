@@ -63,9 +63,10 @@ AXLE_Z = 119.0
 #: Z 108-123, Y 370-386) cuts the starboard lower wall, up to 0.05 in2 (31 mm2) per slice; no
 #: Y 346-362 or Z 119-131 clears it.  A 7.5 mm (0.30 in) shift to port clears the hull and every
 #: other cargo-layout item, but then the line leaves the drum 7.5 mm off the fairlead plane (the
-#: dog coupler also enters the centreline line guard).  Owner 2026-12-20: shift the winch AND
-#: the fairlead 0.30 in to port (cargo_duct_layout_fit.line_x follows WINCH_X).
-WINCH_X = 7.5
+#: dog coupler also enters the centreline line guard).  Owner 2026-12-20, final: replace the servo
+#: with the slimmer STS3032-C036 (REF-SENSOR-070, 37.2 mm flange to flange, 23 x 19 mm section);
+#: the stack then clears on the centreline, so the spool and the fairlead stay at X 0.
+WINCH_X = 0.0
 #: The duct tool mirrors the stack (hand -1) so the servo sits to STARBOARD, clear of the port
 #: tilt drive.  The element names below keep the spec's port/stbd labels for the UNMIRRORED stack.
 HAND = -1
@@ -82,7 +83,7 @@ ELEMENTS_SPEC = [
     ("port flange", "cyl", 9.0, 11.0, 13.0, 0, 0, 0),
     ("dog coupler", "cyl", 11.0, 19.0, 8.0, 0, 0, 0),
     ("port pedestal", "box", 19.0, 25.0, -12.0, 28.5, -10.0, 15.0),
-    ("servo", "box", 25.0, 65.5, -12.0, 28.5, -10.0, 10.0),
+    ("servo", "box", 25.0, 62.2, -11.5, 11.5, -9.5, 9.5),   # STS3032-C036, REF-SENSOR-070
     ("catch solenoid", "box", -24.0, -12.0, 12.0, 36.0, -6.0, 6.0),
 ]
 ELEMENTS = ([(n, k, -x1, -x0, a, b, c, d) for n, k, x0, x1, a, b, c, d in ELEMENTS_SPEC]

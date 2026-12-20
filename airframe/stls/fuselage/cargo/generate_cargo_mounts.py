@@ -278,15 +278,15 @@ PED_T_PORT, PED_T_STBD = 6.0, 9.5                   # winch_packaging_fit stack 
 PED_Y = 24.0                                        # ASSUMED pedestal length along Y
 PED_FOOT_T, PED_FOOT_Y = 4.0, 40.0                  # ASSUMED foot on the panel, through-bolted
 M3_CLR = 3.4                                        # M3 clearance (through-bolt, FM3)
-SERVO_ENV = (40.5, 20.0, 40.5)                      # REF-SENSOR-013 (X along spline, Y, Z)
-SERVO_Y0 = -12.0                                    # winch_packaging_fit (shaft offset ASSUMED)
+SERVO_ENV = (37.2, 23.0, 19.0)                      # REF-SENSOR-070 STS3032-C036 (X shaft, Y, Z)
+SERVO_Y0 = -11.5                                    # REF-SENSOR-070: output on the body axis
 CRADLE_WALL = 2.0                                   # ASSUMED
 SOL_D, SOL_L = 12.0, 24.0                           # winch_packaging_fit catch solenoid
 SOL_Y0 = 12.0
 PAWL_L, PAWL_SPRING_AT, PAWL_T, PAWL_H = 18.0, 15.0, 3.0, 4.0   # spec 3.4
 PAWL_PIVOT_D = 2.1                                  # M2 dowel, slip fit (ASSUMED)
 COUPLER_R, COUPLER_L = 8.0, 8.0                     # winch_packaging_fit
-SPLINE_BORE_D = 5.9                                 # ASSUMED 25T servo spline OD (verify)
+SPLINE_BORE_D = 4.95                                # REF-SENSOR-070 6-9: 25T, OD 4.95 mm
 DOG_PIN_D, DOG_SLOT_W, DOG_R = 2.5, 4.0, 6.0        # ASSUMED lost-motion dogs (3.3)
 FAIRLEAD_THROAT_D, FAIRLEAD_LIP_R = 3.0, 10.0       # spec 3.3 "10 mm throat radius"
 FAIRLEAD_BOSS_R, FAIRLEAD_H = 8.0, 10.0             # cargo_duct_layout_fit FAIRLEAD_R/H
@@ -352,7 +352,8 @@ def _pedestal_block(t, x_c):
 
 
 def make_winch_pedestal_port():
-    """Port pedestal (X 19..25) + SPT5425LV case cradle (X 25..65.5, REF-SENSOR-013)."""
+    """Port pedestal (X 19..25) + STS3032-C036 cradle (X 25..62.2, REF-SENSOR-070).  The servo
+    is coaxial with the spool; its second output shaft (dual-shaft C036) points outboard, unused."""
     ped = _pedestal_block(PED_T_PORT, 22.0)
     sx, sy, sz = SERVO_ENV
     cx = 25.0 + sx / 2
@@ -406,10 +407,11 @@ def make_winch_dog_coupler():
     return bsub(bunion(hub, *pins), bore, screw, axle)
 
 
-#: Single line (owner 2026-12-20, after the 2:1 snatch-block rig was withdrawn): the fairlead
-#: sits at X +7.5 over the drum, which moved 0.30 in to port to clear the servo.  Part frame = hull
+#: Single line, fairlead on the centreline (owner 2026-12-20): the STS3032-C036 servo
+#: (REF-SENSOR-070) is slim enough that the spool stays centred over the fairlead.
+#: Part frame = hull
 #: X about the centreline, Y about the tilt pivot.
-LINE_X = 7.5                                         # winch_packaging_fit.WINCH_X
+LINE_X = 0.0                                         # winch_packaging_fit.WINCH_X
 
 
 def _fairlead_boss():
@@ -427,8 +429,8 @@ def _fairlead_boss():
 
 
 def make_winch_fairlead():
-    """Fairlead boss through the belly panel under the tilt pivot at X +7.5: throat 3 mm with a
-    10 mm lip radius flaring to both faces (spec 3.3), bolt flange on the panel (FM3)."""
+    """Fairlead boss through the belly panel under the tilt pivot on the centreline: throat 3 mm
+    with a 10 mm lip radius flaring to both faces (spec 3.3), bolt flange on the panel (FM3)."""
     t = FAIRLEAD_FLANGE_T
     flange = moved(cyl(FAIRLEAD_FLANGE_R, t), _T(0, 0, t / 2))
     hole = cyl(FAIRLEAD_THROAT_D / 2 + 1.4, t * 3)

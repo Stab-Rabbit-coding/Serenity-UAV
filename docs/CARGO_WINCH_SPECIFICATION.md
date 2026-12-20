@@ -98,6 +98,19 @@ payload hanging under the aircraft. This is the concrete reason R3 exists.
 
 ### 3.1 Motor — SPT5425LV + LibreServo v2 (Rev C; supersedes the Rev B STS3215 selection)
 
+> **SUPERSEDED 2026-12-20 (owner): Feetech STS3032-C036 (REF-SENSOR-070).** On the
+> belly panel the SPT5425LV's 40.5 mm body cut the starboard lower hull wall with the
+> spool on the centreline (`tools/winch_packaging_fit.py`). The STS3032-C036 is
+> 37.2 mm flange to flange in a 23 x 19 mm section and clears the hull and every other
+> cargo item with the spool and the fairlead on the centreline. Stall 4.5 kgf·cm at
+> 6 V and 3.5 at 4.8 V, so about 4.0 kgf·cm at RAIL-2 5.4 V (linear interpolation,
+> ESTIMATE) against the 3.2 kgf·cm requirement (§4.2); rated 1.5 kgf·cm at 6 V against
+> 1.06 kgf·cm at the flange radius. 20.6 g (was 60 g). Native half-duplex TTL serial bus,
+> which is what `J_FLEX` was built for, so the RS-485 transceiver item (§5.1.1) falls away
+> (to confirm in §5). It has a 12-bit magnetic encoder, but its multi-turn count is lost
+> at power-off, so the AK7455 spool encoder (§3.7) stays. Stall current 1.2 A at 6 V
+> (published, replaces the 1.2 A placeholder). The text below is the SPT5425LV record.
+
 **Rev C change.** The winch servo is now an **SPT5425LV** standard hobby servo body
 with its factory control PCB replaced by **LibreServo v2** (the
 `stab-rabbit-coding` fork), converting it into a serial-bus servo with a 360°
@@ -1049,9 +1062,8 @@ See §3.3. All six are new STLs from
 > the hull (entanglement). Owner rule: the line shall fail safe with a controlled,
 > not catastrophic, shed that avoids entanglement; the single line does this with
 > no power (slip pays out tooth by tooth, then the line leaves the drum, §3.6).
-> The winch and the fairlead stay 0.30 in (7.5 mm) to port of the centerline
-> (servo clearance), so the slung load hangs 0.30 in to port: about 2.4 oz-in of
-> roll trim with the 8 oz payload (ESTIMATE). Slip stays 8.0 N; pawl spring 1.0 N.
+> With the STS3032-C036 servo (§3.1 note) the winch and the fairlead are on the
+> centerline, so the slung load adds no roll trim. Slip stays 8.0 N; pawl spring 1.0 N.
 > The withdrawn 2:1 text follows for the record.
 >
 > ~~2:1 snatch-block rig (owner 2026-12-20):~~ the winch and fairlead sit 0.30 in (7.5 mm) to port of the
