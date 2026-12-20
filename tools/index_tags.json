@@ -8207,6 +8207,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/scripts/add_testpoints.py": {
+      "description": "Add bring-up test points to an Observer TRIAL board (never Observer.kicad_pcb).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py": {
       "description": "apply_nose_outline_r2.py -- reshape the Observer board outline and slot",
       "tags": [
@@ -22573,6 +22581,7 @@
       "avionics/kicad/Observer/observer/TODO.md",
       "avionics/kicad/Observer/observer/WBS.md",
       "avionics/kicad/Observer/observer_nose_envelope.json",
+      "avionics/kicad/Observer/scripts/add_testpoints.py",
       "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py",
       "avionics/kicad/Observer/scripts/area_budget.py",
       "avionics/kicad/Observer/scripts/gen_observer.py",
@@ -23047,6 +23056,7 @@
       "avionics/kicad/Observer/observer/TODO.md",
       "avionics/kicad/Observer/observer/WBS.md",
       "avionics/kicad/Observer/observer_nose_envelope.json",
+      "avionics/kicad/Observer/scripts/add_testpoints.py",
       "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py",
       "avionics/kicad/Observer/scripts/area_budget.py",
       "avionics/kicad/Observer/scripts/gen_observer.py",
