@@ -31,7 +31,8 @@ points; the bisect moved the limit to at least 50 mm.
 
 - Brief H1 choice H1-B: panel-mounted winch, fairlead under the pivot; Cargo Observer on the panel.
 - Owner 2026-12-20: view axes converge 3 ft (914.4 mm) below the fairlead, tilt 2.0 to 4.4 deg
-  forward by orifice station (computed: atan((Y - 339.4) / 914.4) for Y 372 to 410 mm).
+  forward by orifice station (computed: atan((Y - 339.4) / 914.4); 2.0 deg at Y 372 to 5.2 deg at
+  Y 422, the far end of the 50 mm envelope).
 - Owner: resize accounts for layout and routing, not area alone; stays in step with Theme H.
 - Avionics `AGENTS.md`: boards in line with the flow, stream floor 12.4 in² (8,000 mm²), every
   footprint move referred to the owner, clearance floor 0.012 in (0.3 mm).
@@ -62,7 +63,7 @@ the 20 mm across-flow space, each 46 x 58 mm (SoM carrier plus I/O board). **3**
 | Check | Option 1 (46 x 58, unchanged) | Option 2 (split) | Option 3 (36 x 60, trimmed) |
 | --- | --- | --- | --- |
 | **Electrical** | Same circuits and loads. 42% part density (C) leaves fan-out room for the 128-pin KSZ9477; the Ethernet chain stays contiguous. | Adds a board-to-board connector for power, RGMII and SPI. Cut at the logic side of the Ethernet magnetics, never across the analog pairs. Connector ratings REQUIRES VERIFICATION. | 54% density (C); 59% with the 33 x 44 mm SoM courtyard (reviewer sensitivity). Tight for the fan-out. |
-| **Function** | Panel-edge sensor connectors, forward-edge harness, tilt 2.0 to 4.4 deg per Y. Zones assigned; fit not yet shown (four sensor connectors take about 30 mm of the edge). | Same zones; sensors on the panel-side board. | Same zones on a 36 mm edge: the four sensor connectors alone take about 30 mm. |
+| **Function** | Panel-edge sensor connectors, forward-edge harness, tilt 2.0 to 5.2 deg per Y. Zones assigned; fit not yet shown (four sensor connectors take about 30 mm of the edge). | Same zones; sensors on the panel-side board. | Same zones on a 36 mm edge: the four sensor connectors alone take about 30 mm. |
 | **Structural** | One board, four mounting holes; panel vibration load not computed (OPEN). | Standoff stack of two boards plus SoM; height against 20 mm unverified, plausible (1.6 mm board, 5 mm SoM stack, second board) but not computed. | As Option 1. |
 | **Mechanism and interactions** | Clear of the winch line guard and the corridor X -55..55, Y 327..352 mm. Margin to the duct-tool cliff: 56 mm fails, 50 mm passes, so at most 6 mm (0.24 in). | Same bays. | 12 mm more margin than Option 1 to the cliff. |
 | **Weight and balance** | Mass not measured (60 g ESTIMATE in Theme H); fasteners, connectors and harness carried as separate ledger lines. | More mass: second board, connector, standoffs; not computed. | Least mass of the single boards. |
@@ -82,10 +83,14 @@ The PHYTEC manual is in the repo and now read (figures viewed). The 32 x 43 mm o
 so the 33 x 44 mm courtyard sensitivity in review round 1 is moot for area: the module is 1,376 mm².
 Three consequences:
 
-1. **Across-flow stack (X).** The module stands 5.000 + 6.093 = 11.093 mm (0.437 in) above the
-   carrier face (C; assumes the 6.093 mm in Fig. 5 is measured from the module underside, which
-   matches Table 3's 6.1 mm and the A2 revision note). With the 1.6 mm board that is 12.7 mm
-   (0.50 in) on the SoM face, leaving 7.3 mm (0.29 in) of the 20 mm for the other face. Parts on
+1. **Across-flow stack (X).** Fig. 5 (p. 17, viewed at 220 dpi) gives 5.000 mm from the carrier
+   surface to the module (NOTE 1), a 1.632 mm module board, 1.283 mm for the tallest bottom part,
+   3.284 mm and 6.093 mm overall. The labels do not close exactly, so I read the height above
+   the carrier three ways: 7.9 mm (5.000 + 1.632 + 1.283, round 2 reviewer), 9.9 mm (5.000 + 1.632
+   + 3.284, most consistent) or 11.1 mm (5.000 + 6.093). The budget below takes the worst case, 11.1 mm
+   (0.437 in), until Samtec or PHYTEC STEP data settles it. With the 1.6 mm board that is
+   12.7 mm (0.50 in) on the SoM face, leaving 7.3 mm (0.29 in) of the 20 mm for the other face
+   (10.5 mm if the 7.9 mm reading holds). Parts on
    that face, and the connectors, shall stay under 7.3 mm; their heights are not yet extracted.
    Option 2 adds a second 1.6 mm board: 14.3 mm used before its parts, leaving 5.7 mm.
 2. **Mounting.** The SoM carries two 4.0 mm plated pads at opposite corners, 2.8 mm in. The
@@ -100,13 +105,14 @@ Script: `avionics/kicad/Observer/scripts/placement_plan.py W H`. Frame: u along 
 the forward edge, v up from the panel edge. Rule: SoM on the back, aft; sensor connectors on the
 panel edge; harness on the forward edge; Ethernet magnetics on the back directly behind the
 Ethernet connectors; switch (U2) on the front opposite the SoM so RGMII crosses one via set.
-Results (every footprint rectangle is pad extent plus 0.25 mm per side, 0.5 mm board-edge keepout):
+Results (every footprint rectangle is pad extent plus 0.25 mm per side, 0.5 mm board-edge keepout;
+four 3.2 mm board mounting keep-outs ASSUMED at the corners; two 5 mm SoM hole keep-outs on the front):
 
 | Board | Front | Back | Outcome |
 | --- | --- | --- | --- |
-| 46 x 58 mm | 51% | 64% | all 66 footprints placed |
-| 36 x 60 mm | 61% | 78% | all placed, back face crowded (untrimmed) |
-| 34 x 58 mm | 68% | 75% | **U6 (isolator) does not place** |
+| 46 x 58 mm | 54% | 65% | all footprints, the four board mounting keep-outs and both SoM hole keep-outs placed |
+| 36 x 60 mm | 62% | 80% | **SoM hole keep-out does not place** (untrimmed) |
+| 34 x 58 mm | 79% | 77% | **SoM hole keep-out does not place** |
 
 Option 1 placement (u, v in mm): back: SoM 13.5, 7.0 (32 x 43); T1 1.0, 19.5 and T2 4.0, 29.0
 (Ethernet magnetics, forward of the SoM, behind J_ETH_IN and J_ETH_OUT); RS-485 pair 0.5, 1.5 and
@@ -117,7 +123,8 @@ The packer places small parts first-fit, so passive placement by function is sti
 hand. This shows a placement exists at the pad-extent level; it is not a courtyard-level layout,
 routing, or a KiCad edit (avionics `AGENTS.md`: footprint moves go to the owner).
 
-**Harness finding.** J_PWR, J_CANFD and both RS-485 connectors are vertical (top-entry) JST-GH
+**Harness finding.** J_PWR, J_CANFD, both RS-485 connectors and the four sensor connectors
+(J_CAM1, J_CAM2, J_TOF, J_LASER) are vertical (top-entry) JST-GH
 types (`BM..B-GHS-TBT`), so their wires leave across the board face, into the 20 mm across-flow
 space. The Ethernet connectors are side-entry (`SM05B-GHS-TB`), so those leave along the board.
 Using side-entry housings for the others would keep the bundle in the board plane; that is a
@@ -176,6 +183,20 @@ redesign, the nose answer, and the trims.
 | 10 to 12 | Function and electrical pass by construction; duct tool provisional | **Open**, restated honestly in the table. |
 | 13, 15 | Document drift; 1 mm shield growth unbacked | **Open**: item 4. |
 
-**Strongest case against Option 1:** it spends most of the remaining bay margin. If Theme H later
-needs that space, the Observer is the first to give it back, and Option 3 then costs a redesign.
+**Round 2 (fresh reviewer, SoM verified, 2026-12-20).** Verdict: stands with changes; nothing in the
+repo flips Option 1 over 2 or 3.
 
+| # | Finding | Answer |
+| --- | --- | --- |
+| 1 | The 11.093 mm stack was not a demonstrated reading of Fig. 5 | **Fixed**: three readings stated (7.9, 9.9, 11.1 mm), worst case budgeted. |
+| 2 | Placement script ignored mounting holes, SoM hole pads, heights, mating clearance | **Partly fixed**: board and SoM hole keep-outs added (Option 1 still places, 36 x 60 and 34 x 58 now fail). Heights and plug swing **open** (no 3D data). |
+| 3 | Vertical sensor connectors send wires across the face too | **Fixed** in the harness finding. |
+| 4 | Tilt range quoted for the 38 mm case | **Fixed**: 2.0 to 5.2 deg for Y 372..422. |
+| 5 | No air temperature at the Observer station in the repo | **Open** (item 5); `docs/POWER_DISTRIBUTION.md` has only a nacelle bay figure of 45 to 55 C in hover. It cannot separate the options. |
+| 6 | Duct-tool "in line with flow" row passes by construction; 50 mm pass is provisional | **Open**, restated. |
+| 7 | Pad extent is not courtyard; shield can height undefined | **Open**; Option 1's 65% back density is the number to watch. |
+| 8 | PDF page cites unchecked for Fig. 3 and Tables 3 and 4 | **Fixed**: Fig. 3 viewed (32.000 x 43.000, 2.800 hole offsets, Ø4.000 / Ø2.600); Tables 3 and 4 read in the extracted text. |
+
+**Strongest case against Option 1:** it spends most of the remaining bay margin, and the back face
+is already 65% before courtyards, so a late courtyard-level failure sends the project to Option 2
+after layout work is sunk. If Theme H later needs that space, the Observer gives it back first.

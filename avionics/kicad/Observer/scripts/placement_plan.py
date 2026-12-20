@@ -92,6 +92,11 @@ class Face:
 def main() -> int:
     parts = load()
     front, back = Face("F"), Face("B")
+    # Board-to-panel mounting holes (ASSUMED at the four corners, 3.2 mm square keep-out each).
+    for face in (front, back):
+        for cu in (EDGE, W - EDGE - 3.2):
+            for cv in (EDGE, H - EDGE - 3.2):
+                face.put("MOUNT", cu, cv, 3.2, 3.2)
     # Panel-edge row (v = EDGE): the four sensor connectors on the front face.
     u = 6.0
     for ref in SENSORS:
@@ -112,6 +117,11 @@ def main() -> int:
     failed: list = []
     if not back.put("U_SOM", som_u, 7.0, 32.0, 43.0):
         failed.append("U_SOM")
+    # SoM M2.5 pads (4.0 mm plated, 2.8 mm from the module edges, opposite corners; PHYTEC Fig. 3):
+    # the carrier holes sit under them, so the front face keeps a 5 mm square clear at each.
+    for hu, hv in ((2.8, 2.8), (32.0 - 2.8, 43.0 - 2.8)):
+        if not front.put("SOMHOLE", som_u + hu - 2.5, 7.0 + hv - 2.5, 5.0, 5.0):
+            failed.append("SOMHOLE")
     # RS-485 pair on the back, as close to the forward edge as they fit.
     for ref in ("J_RS485_IN", "J_RS485_OUT"):
         w, h = parts.pop(ref)
@@ -134,7 +144,7 @@ def main() -> int:
               f"({100 * area / (W * H):.0f}%)")
     print("unplaced:", failed or "none")
     for f in (front, back):
-        for ref, u0, v0, w, h in sorted(f.items, key=lambda t: -t[3] * t[4])[:16]:
+        for ref, u0, v0, w, h in sorted(f.items, key=lambda t: -t[3] * t[4])[:18]:
             print(f"  {f.name} {ref:12s} u {u0:5.1f} v {v0:5.1f} size {w:4.1f} x {h:4.1f}")
     return 0 if not failed else 1
 
