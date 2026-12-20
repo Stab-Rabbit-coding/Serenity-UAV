@@ -935,7 +935,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
             nav conductors; add it to the census and the OD-17 wire checks.
             **2026-12-20, owner option A: one lead per free spar lune (CLOSED).** The centre void traps a
             lead (nav lead hit ESC A- by 2.17 mm), so servo data (ventral), servo power (fore) and the ESC
-            DSHOT 2-pair (aft) each take a wall lune, MAX OD 0.087 in (2.2 mm), with their own 0.094 in
+            command 2-pair, CAN-FD + RS-485 (aft) each take a wall lune, MAX OD 0.087 in (2.2 mm), with their own 0.094 in
             pod channel to the feed galleries (leads laid loose there and in the A logic bay: ASSUMED) and
             a 0.197 in stub to the servo pocket. `tools/nacelle64_lune_leads.py` PASS (bends >= 0.339 in);
             `--stage wires` LUNE OK (bore gap 0.041 in over the sweep). BOM WIRE-26AWG-NSV-PWR (26 AWG

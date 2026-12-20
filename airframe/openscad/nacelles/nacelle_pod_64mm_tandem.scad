@@ -2163,7 +2163,7 @@ module nav_lead_channel() {
 // SUBTRACTIVE service path (nac_service_paths, so the foam core dams it like the
 // nav lead).  One LUNE_LEAD_BORE tunnel per signal-class lead, each out of its
 // own free spar-bore wall lune: servo data (ventral), servo power (fore) and the
-// ESC DSHOT pair (aft).  Each runs from the spar mouth through the bend chamber
+// ESC command pair (aft, CAN-FD + RS-485).  Each runs from the spar mouth through the bend chamber
 // and the foam to an open feed gallery, where the lead is laid loose (ASSUMED,
 // owner review) to the disconnect bay or the ESC A logic bay.  The two servo
 // leads leave the A logic bay through the SERVO_STUB_BORE stub into the nozzle
@@ -2373,7 +2373,7 @@ module nac_service_paths() {
     nav_light_pocket(pylon_side = PYLON_SIDE);
     hull() nav_wire_channel(pylon_side = PYLON_SIDE);   // the U-channel and its wire
     nav_lead_channel();      // nav lead, spar mouth to the groove (NAC-64-NAV-CROSS)
-    lune_lead_channels();    // servo + DSHOT leads, free spar lunes (NAC-64-SERVO-PAIR)
+    lune_lead_channels();    // servo + ESC command leads, free spar lunes (NAC-64-SERVO-PAIR)
     trunnion_collar_cut();
     bore_key_slots();        // the sleeve key slots run through the duct wall
     translate([0, 0, STATOR_SLV_Z_START])   // the sleeve bore: its forward step face

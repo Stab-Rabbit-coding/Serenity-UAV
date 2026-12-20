@@ -733,7 +733,7 @@
     },
     {
       "Ref": "WIRE-28AWG-STP",
-      "Description": "28AWG shielded twisted pair — servo signal + DSHOT leads",
+      "Description": "28AWG shielded twisted pair — servo signal + ESC command leads",
       "Category": "Wiring",
       "Qty": "1",
       "Unit_Mass_g": "20",
@@ -742,7 +742,7 @@
       "Supplier_PN_or_Search": "28AWG shielded twisted pair signal cable 5m",
       "Est_Unit_Price_USD": "15.00",
       "Est_Total_Price_USD": "15.00",
-      "Notes": "Minimise EMI near avionics bays; use shielded for DSHOT and servo signal runs; NAC-64-SERVO-PAIR option A (owner 2026-12-20): each nacelle run must be MAX OD 0.087 in (2.2 mm) to fit its spar-bore wall lune and the 0.094 in (2.4 mm) pod lune channel - servo RS-485 data pair in the ventral lune; DSHOT as one 2-pair cable (one pair per ESC) in the aft lune; split in the disconnect bay (ASSUMED); OD UNVERIFIED: measure before purchase (tools/nacelle64_lune_leads.py)"
+      "Notes": "Minimise EMI near avionics bays; use shielded for ESC command (CAN-FD + RS-485; Open-Secure-ESC J2/J3) and servo signal runs; NAC-64-SERVO-PAIR option A (owner 2026-12-20): each nacelle run must be MAX OD 0.087 in (2.2 mm) to fit its spar-bore wall lune and the 0.094 in (2.4 mm) pod lune channel - servo RS-485 data pair in the ventral lune; ESC command as one 2-pair cable (CAN-FD pair + RS-485 pair, both ESCs on each bus: ASSUMED) in the aft lune; split in the disconnect bay (ASSUMED); OD UNVERIFIED: measure before purchase (tools/nacelle64_lune_leads.py)"
     },
     {
       "Ref": "WIRE-26AWG-NSV-PWR",

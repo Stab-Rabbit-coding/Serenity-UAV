@@ -552,7 +552,7 @@ def nav_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
 
 
 def lune_check(man: dict[str, m.Manifold], feeds: dict[str, m.Manifold]) -> dict:
-    """NAC-64-SERVO-PAIR option A (owner 2026-12-20): servo data, servo power and ESC DSHOT
+    """NAC-64-SERVO-PAIR option A (owner 2026-12-20): servo data, servo power and ESC command
     leads, one per free wall lune of the spar-bore cable twist (ventral, fore, aft).  Pod-side
     paths from nacelle64_lune_leads.py (generated lune_leads_64mm_path.scad, single source).
     Checks, per lead, as nav_check: bend >= 3 x bore; gap to each pod-side feed and to the nav
@@ -842,7 +842,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  pod-side lead vs wing-fixed parts over the sweep, worst: "
               f"{cu_in(n['sweep_vs_fixed_worst_mm3'])}   {'NAV OK' if n['ok'] else 'NAV FAIL'}")
         lu = w["lune"]
-        print(f"\nservo + DSHOT leads, free spar lunes (NAC-64-SERVO-PAIR option A; lead OD "
+        print(f"\nservo + ESC command leads, free spar lunes (NAC-64-SERVO-PAIR option A; lead OD "
               f"{inch(lu['lead_od_max_mm'])} max, UNVERIFIED; bend >= "
               f"{inch(lu['min_bend_required_mm'])}):")
         for nm, r in lu["leads"].items():

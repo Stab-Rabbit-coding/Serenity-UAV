@@ -11,7 +11,7 @@ of the 2 x 2 OD-17 feed group in the spar bore, each with its own pod channel:
     fore lune     SERVO-PWR   nozzle servo 6 V pair (F_NOZ branch, POWER_DISTRIBUTION sec. 3.3)
     ventral lune  SERVO-DATA  nozzle servo data pair (plan 2026-11-16-001 KTD4: the fuselage
                               nacelle gateway sends authenticated goal positions; no PWM)
-    aft lune      ESC-DSHOT   ESC A + ESC B command lead (BOM WIRE-28AWG-STP)
+    aft lune      ESC-CMD   ESC A + ESC B command lead (BOM WIRE-28AWG-STP)
 Each lead is <= LEAD_OD_MAX (0.087 in, 2.2 mm), the same limit as the nav lead: that is what a
 wall lune holds (0.008 in to the spar wall).
 
@@ -24,7 +24,7 @@ ROUTE (nacelle-local frame, starboard, tilt 0; nacelle64_assembly_check.py heade
               and >= 3.9 mm from another lead's channel (a 1.5 mm web), bend radius >= 7.2 mm;
   feed gallery the channel ends inside nac_feed_galleries(): the lead is LAID through the open
               galleries and the disconnect bay beside the 10 AWG feeds (ASSUMED lay, owner
-              review), the servo leads into the ESC A logic bay, the DSHOT lead (a 2-pair
+              review), the servo leads into the ESC A logic bay, the ESC command lead (a 2-pair
               cable split in the disconnect bay) into both logic bays;
   servo stub  a SERVO_STUB_BORE channel from the ESC A logic bay into the nozzle servo pocket
               carrying both servo leads, centre >= 4.3 mm from air and other paths.
@@ -71,9 +71,9 @@ LUNE = 6.85                       # lune offset from the axis (nav tool LUNE_Y)
 LEADS = {                         # name: (lune, dy, dz) in the pod frame at tilt 0
     "SERVO-PWR": ("fore", 0.0, -LUNE),
     "SERVO-DATA": ("ventral", LUNE, 0.0),
-    "ESC-DSHOT": ("aft", 0.0, LUNE),
+    "ESC-CMD": ("aft", 0.0, LUNE),
 }
-ORDER = ("SERVO-DATA", "SERVO-PWR", "ESC-DSHOT")   # planning order (each avoids the earlier)
+ORDER = ("SERVO-DATA", "SERVO-PWR", "ESC-CMD")   # planning order (each avoids the earlier)
 LEAD_OD_MAX = 2.2
 BORE = 2.4                        # channel bore = NAV_WIRE_BORE
 R_MIN = 7.2                       # 3 x bore
