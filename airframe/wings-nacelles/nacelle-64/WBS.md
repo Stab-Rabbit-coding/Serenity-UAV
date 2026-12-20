@@ -1202,8 +1202,8 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
         - Rotors, motors and ESC boards have placed reference envelopes
           (`nacelle_internals_ref_64mm.scad`): 0 mm3 against both pods and all covers.
         - Hover ground clearance on the 3.0 in gear is +1.26 in (`nacelle_mass_cg_64.py`).
-        - Still open: 6804 bearings, phase and nav leads, hull clearance at tilt (needs the hull
-          in the tool's frame).
+        - 2026-12-19: 6804 pair (brg6804, tilting) seats with 0 mm3 on trunnion and spar, 0.177 in to the wing, 0.130 in to the pinion; `--stage hull`: 3.137 in (79.7 mm) trunnion-to-hull at EVERY tilt (tilt keeps local X); nav lead in `--stage wires` (PR 339).
+          Still open: phase leads (motor to ESC bay) are only the pod's service-path voids; no explicit lead check yet.
         Original: Not yet in
         `tools/nacelle64_assembly_check.py`: nozzle flaps and servo linkage
         (published placement needed), rotors, ESC boards and covers (unpublished,

@@ -142,7 +142,7 @@ FDM unit, or a repository.
 | 1012 | NAC-64-ESC-COVER-RENDER | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Covers regenerate on the new skin; fix the offset-grid self-touch there. |
 | 1022 | NAC-64-BAYB-SHROUD | Carry | Theme N S4 gates: FDM-U3, then P2 | Decision A1 is built through NAC-64-ESC-BAYS; doublers, discharge slots and webs close with its gates. |
 | 1069 | NAC-64-SPECK | Re-scope | FDM-U2 nacelle re-shell (PR #338) | A zero-volume sliver in the old pod. |
-| 1177 | NAC-64-ASM-04 | Agent, open | Theme N S5 follow-on, after FDM-U2 | Add 6804 bearings, phase and nav leads, and hull clearance at tilt to the check. |
+| 1177 | NAC-64-ASM-04 | Agent, open (narrowed 2026-12-19) | Theme N S5 follow-on | 6804 pair, hull clearance at tilt (3.137 in) and the nav lead are in the check; phase leads remain. |
 | 1194 | NAC-64-SAE (nacelle batch) | Umbrella | Theme N S5 follow-on | One owner decision held (below). |
 | 1210 | NAC-64-SAE owner decision (held at M3) | CLOSED | Theme N S5 (done) | Already decided 2026-12-12 by the fit choices under it (#2-56 covers, #6-32 studs); the box was never checked. |
 | 1248 | NAC-64-SVC-01 | Carry | Theme B, S29 and P2 | Install and remove path is adopted; the build guide must carry it and a fit trial proves it. |

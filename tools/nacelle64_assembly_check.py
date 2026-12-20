@@ -59,6 +59,11 @@ TILT_MIN, TILT_MAX = -5.0, 135.0                 # deg, 0 = duct axis horizontal
 BUNDLE_D = 13.28
 CLEARANCE = 1.5                                  # radial, so the bundle can twist
 SPAR_OD, SPAR_ID = 20.0, 16.3
+BRG_OD, BRG_ID, BRG_W = 32.0, 20.0, 14.0         # 2 x 6804-ZZ [REF-BRG-002], one envelope
+HULL_SHELLS = ("fuselage/head_shell24_2mm_repaired.stl",   # published in the hull frame
+               "fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
+               "fuselage/middle_shell24_2mm_repaired.stl",
+               "fuselage/rear_shell24_2mm_repaired.stl")
 DISC_Z = 51.0 * ns.get("P64_A")                  # ESC disconnect bay centre Z
 DISC_W, DISC_H, DISC_D = 30.0, 14.0, 6.0
 FACE_X = 34.0 * ns.get("P64_K")                  # pylon face |X| (43.6)
@@ -251,6 +256,9 @@ def load_parts(pod_path: Path, trunnion_path: Path,
         parts[nm] = xform(can, mat4([[1, 0, 0, 0], [0, 1, 0, 0], [
                           0, 0, 1, zf + 3.0 + 29.0], [0, 0, 0, 1]]))
     parts["spar"] = tube(TRUNNION_X0, 130.0, SPAR_OD, SPAR_ID)
+    # NAC-64-ASM-04 (2026-12-19): the 2 x 6804-ZZ pair (20 x 32 x 7, REF-BRG-002) as one envelope
+    # on the spar stub, trunnion 0..14 mm (nacelle_trunnion_64mm.scad header: the O32 H7 seat).
+    parts["brg6804"] = tube(TRUNNION_X0, BRG_W, BRG_OD, BRG_ID)
     wing = trimesh.load(STL / "wings/wing_stbd_s1223_revo.stl", force="mesh")
     parts["wing"] = xform(wing, h2l)
     pin = trimesh.load(STL / "wings/wing_tilt_pinion_stbd.stl", force="mesh")
@@ -263,7 +271,8 @@ def load_parts(pod_path: Path, trunnion_path: Path,
     return parts
 
 
-TILTING = ["pod", "cartridge", "motor1", "motor2", "nozzle_throat", "nozzle_ring", "trunnion"]
+TILTING = ["pod", "cartridge", "motor1", "motor2", "nozzle_throat", "nozzle_ring", "trunnion",
+           "brg6804"]
 # NAC-64-ASM-04 (S5 2026-12-06): optional moving-mechanism parts (--extra NAME=STL, nacelle-local),
 # e.g. the iris with the flaps closed and open and the servo drive preview; they tilt with the pod
 # and join the sweep against the wing-fixed parts, but not the static matrix (they mesh by design).
@@ -294,6 +303,19 @@ def sweep(man: dict[str, m.Manifold], angles) -> list[dict]:
                     row[f"{a}|{b}"] = round(v, 1)
         rows.append(row)
     return rows
+
+
+def hull_gap(man: dict[str, m.Manifold]) -> dict:
+    """NAC-64-ASM-04: lateral gap from the tilting group to the hull shells (stbd).  Tilt is a
+    rotation about the local X axis (rot_x), so no tilt changes a part's local X: the smallest
+    hull X minus the largest tilting-group X bounds the clearance at EVERY tilt angle."""
+    h2l = hull_to_local("stbd")
+    hull_x = min(float(trimesh.transform_points(
+        trimesh.load(STL / p, force="mesh").vertices, h2l)[:, 0].min()) for p in HULL_SHELLS)
+    part_x = {k: float(np.asarray(man[k].bounding_box()[3])) for k in TILTING if k in man}
+    worst = max(part_x, key=part_x.get)
+    return {"hull_min_x_mm": round(hull_x, 2), "tilting_max_x_mm": round(part_x[worst], 2),
+            "nearest_part": worst, "gap_mm": round(hull_x - part_x[worst], 2)}
 
 
 def raster(man: m.Manifold, grid: dict, fill_holes: bool = False) -> np.ndarray:
@@ -618,7 +640,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--figs", type=Path, help="write section figures to this directory")
     ap.add_argument("--extra", action="append",
                     help="NAME=STL: a nacelle-local moving part swept with the pod (ASM-04)")
-    ap.add_argument("--stage", choices=("static", "sweep", "cable", "bay", "wires", "all"),
+    ap.add_argument("--stage", choices=("static", "sweep", "cable", "bay", "wires", "hull", "all"),
                     default="all")
     args = ap.parse_args(argv)
 
@@ -671,6 +693,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.figs:
             for f in figures(man, swept, args.figs):
                 print("figure:", f)
+    if args.stage in ("hull", "all"):
+        res["hull"] = hull_gap(man)
+        h = res["hull"]
+        print(f"\nhull clearance at any tilt (tilt keeps local X): {inch(h['gap_mm'])} "
+              f"({h['nearest_part']} to the hull shells)")
     if args.stage in ("bay", "all"):
         bay = bay_check(man["pod"])
         res["bay"] = bay
