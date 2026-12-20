@@ -1331,6 +1331,12 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
 - [ ] **TEDF-05** — [ADV] Rear-cone layout: QX pusher unit, RCS scoops at Y 628 with structure at the
     shroud joint, ventral exhausts at 245° and 295° canted 25° aft, trapezoidal exhausts on the canon
     plate pattern, 3D jet check, the three RCS valve concepts for G1. Plan U5. (S44)
+    - 2026-12-19, owner decision: rotor straight on the motor face. The QF2822 drawing
+      [REF-EDF-003, 8-4.jpg] gives 10.7 mm of shaft past the mount face; the plate stack needs
+      14.7 mm and failed the 1.25 critical-speed margin at every span the drawing allows (16-55 mm:
+      0.54-0.86). On the face: margin 1.28 at the ASSUMED 20 mm span; holds 1.25 up to about 21 mm.
+      Tool PASS is PROVISIONAL until NAC-64-FIT-02 measures the bearing span. Open: move the plate
+      behind the mount face in CAD; the four nacelle units use the same plate stack (NAC-64).
     - 2026-11-17, tool rewritten: `tools/rear_cone_layout_fit.py` (QX pusher, 21 tests). It exits 1 on
       three findings for G1, not tool faults: (1) the planned ventral pair at 245/295 deg strikes
       the skid pods at every exhaust station from Y 632 to Y 641 (3D jet from the bore, 12 deg
@@ -1407,6 +1413,17 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     Plan U6. (S44)
     - 2026-12-19, Brief H1 (`docs/THEME_H_DECISION_BRIEFS.md`): winch on the belly panel and the
       fairlead station; recommends H1-B (panel winch, fairlead under the pivot). Owner chose H1-B 2026-12-19; S7 builds it.
+    - 2026-12-19, duct tool brought to the FE split plan (R1, R2, R10-R12, R16; OQ6): two FE
+      modules, panel opening X +-39.5 mm on the measured flat bottom, wall pockets, R11 corridor,
+      N2/N4/Observer re-laid, winch on the panel. Both FE modules, N2, N4, speed controller,
+      gateway and three RCS servos place in line with the stream at or above 12.4 in2 at every
+      station (no station is pinched now). One FAIL: the Cargo Observer (20 x 74 x 62 mm on edge,
+      ASSUMED from OQ6) finds no floor station; the OQ6 station Y 368-430 overlaps the winch
+      (Y 342-392). A 1.50 in (38 mm) long Observer places at X -15..5, Y 372-410 and the tool
+      then passes every row. Owner 2026-12-19: the Observer mounts on the belly panel, sensor
+      views aligned with the fairlead; the board re-size is Theme A (avionics WBS OBS-CARGO-RESIZE).
+      R11 corridor crosses the port worm wheel
+      (960 mm3): cables route round it (CAD).
     - 2026-11-19, owner rules (standing, `airframe/AGENTS.md` "Interior Air Path"): the stream keeps
       12.4 in2 (8,000 mm2) at every bay station and no PCB stands across it as an air dam; the
       tool gates both (`A_STREAM_MIN`, the in-line rows; 22 tests). Under them the kept N2/N4

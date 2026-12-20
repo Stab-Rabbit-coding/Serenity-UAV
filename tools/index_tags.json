@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -18493,7 +18493,7 @@
       "archived": false
     },
     "tools/rear_cone_layout_fit.py": {
-      "description": "rear_cone_layout_fit.py -- rear-cone layout of the tail EDF (QX-Motor 64 mm, QF2822",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],

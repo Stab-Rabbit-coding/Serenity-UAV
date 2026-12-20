@@ -914,6 +914,13 @@ Applied 2026-08-03 by `avionics/kicad/retarget_mspm0g351x_slb9672.py` (schematic
       rather than re-doing a fix that's already reflected on disk.
 - [ ] **Clean up FlightEngineer's dangling no-connect flags.** The retarget left ~30 `no_connect`
       markers that no longer sit on a pin (ERC warnings only; error count is unchanged at 0).
+- [ ] **OBS-CARGO-RESIZE — fit the Cargo Observer to the belly panel (Theme A).** Owner
+      2026-12-19: the Cargo Observer mounts on the belly service panel with its sensor views
+      aligned with the winch fairlead (Brief H1, H1-B). On edge at the nose trapezoid's
+      2.91 in (74 mm) along the flow it finds no station beside the winch
+      (`tools/cargo_duct_layout_fit.py`, TEDF-06); a 1.50 in (38 mm) envelope fits. Re-lay the
+      board for component layout and routing, not total area alone (owner), then re-run the
+      duct tool.
 - [ ] **Close the Observer sch↔pcb parity gap.** `RS485_DE`, `RS485_TX` and `RS485_RX` exist on
       U3 in the schematic but not in the PCB net table; those pads were left unconnected
       rather than inventing net entries.
