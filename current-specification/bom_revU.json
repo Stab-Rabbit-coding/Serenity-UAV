@@ -486,7 +486,7 @@
     },
     {
       "Ref": "SPRING-PAWL",
-      "Description": "Compression spring, 1.0N +/-0.2N installed — winch ratchet pawl",
+      "Description": "Compression spring, 0.5N +/-0.1N installed (2:1 rig; was 1.0N) — winch ratchet pawl",
       "Category": "Hardware",
       "Qty": "1",
       "Unit_Mass_g": "1",
@@ -495,7 +495,7 @@
       "Supplier_PN_or_Search": "small stainless compression spring 1N",
       "Est_Unit_Price_USD": "1.00",
       "Est_Total_Price_USD": "1.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.4; seated in a set-screw-adjustable seat in the starboard pedestal for bench trim of the slip threshold"
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.4; seated in a set-screw-adjustable seat in the starboard pedestal for bench trim of the slip threshold; 2:1 rig (owner 2026-12-20) halves the slip to 4.0 N line tension, spec 3.4 reset note"
     },
     {
       "Ref": "DOWEL-M2-10",

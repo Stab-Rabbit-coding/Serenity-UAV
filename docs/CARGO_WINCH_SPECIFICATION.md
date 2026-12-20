@@ -287,6 +287,16 @@ a **set-screw-adjustable** seat in the starboard pedestal so the slip threshold
 can be trimmed on the bench, because printed-part friction cannot be predicted
 closer than about ±30 %.
 
+> **2:1 rig reset (owner 2026-12-20, §8 note):** the slip shall shed at 4.0 N
+> (0.90 lbf) of line tension, half the single-line 8.0 N, so the load still sheds
+> at 8.0 N (1.80 lbf). The cam-out tooth force scales with the pawl spring force
+> for a fixed undercut and lever ratio (friction held constant), so the planning
+> spring is **0.5 N ± 0.1 N** installed (ESTIMATE, linear scaling); the bench
+> trim with the set screw against a hanging test load sets the final value. The
+> solenoid pull requirement (2.5 × spring) stays met. With the 8 oz payload the
+> line carries 1.11 N, 3.6 × below the shed point, as before. Check on the bench
+> that 0.5 N still re-seats the pawl under the vibration environment (open).
+
 ### 3.5 Catch actuator — fail-safe by construction
 
 | Parameter | Value |
@@ -1057,6 +1067,13 @@ See §3.3. All six are new STLs from
 > 5. **Belly panel:** the anchor is a second load point beside the fairlead;
 >    the fastener minimum spec is unchanged (total load the same).
 > Parts to design (S7): snatch block on the hook, anchor boss with release.
+>
+> **Open (2026-12-20): anchor release drive.** Every `J_FLEX` net on the winch
+> gateway is in use (§5.1), so the second solenoid has no output. It cannot share
+> the catch FET: the catch retracts on every pay-out, and the anchor must open
+> only on a shed. It needs one more switched output (a second AO3400 + SS34 and
+> a gateway GPIO, or a channel on another cargo-bay gateway). That is a board or
+> harness decision for Theme A; until it is made, the 2:1 rig has no snag shed.
 
 1. **★ CONTAINMENT — implement all five FM fixes before any flight with a slung
    load (§3.10.3).** Circlip grooves + external circlips (FM1, replaces the

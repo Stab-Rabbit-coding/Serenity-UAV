@@ -2581,6 +2581,22 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_snatch_cheek.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_snatch_sheave.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -20830,6 +20846,8 @@
       "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
+      "airframe/stls/fuselage/cargo/cargo_snatch_cheek.stl",
+      "airframe/stls/fuselage/cargo/cargo_snatch_sheave.stl",
       "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
@@ -21224,6 +21242,8 @@
       "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
+      "airframe/stls/fuselage/cargo/cargo_snatch_cheek.stl",
+      "airframe/stls/fuselage/cargo/cargo_snatch_sheave.stl",
       "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
