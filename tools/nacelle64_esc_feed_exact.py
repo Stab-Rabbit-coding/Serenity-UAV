@@ -13,7 +13,8 @@ corridor tool's path is taut, so it hugs its limiting corners).
 
 Exemptions (same as the corridor tool): points inside the disconnect pocket (the jumper starts
 there); the ESC bays within 8.05 mm (CH + DAM + 3.0) of the path's end (the wire enters its
-bay); the trunnion dam where the route leaves the bend chamber (Q5).
+bay); points inside the pocket are not checked (lugs on their studs);
+the trunnion dam where the route leaves the bend chamber (Q5).
 
 Usage:   /usr/bin/python3 tools/nacelle64_esc_feed_exact.py --paths NPZ --cache VOX_NPZ
              [--meshes DIR] [--od MM] [--json OUT]
@@ -36,19 +37,26 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nacelle64_esc_feed_options as fo  # noqa: E402
 
-GROUPS = ("air", "bays", "servo", "rest", "cover", "escenv", "od17", "trun", "disc")
-SVC = ("bays", "servo", "rest", "cover", "escenv")
+GROUPS = ("air", "bays", "servo", "rest", "cover", "escenv", "od17", "trun", "disc", "lune", "gal")
+SVC = ("bays", "servo", "rest", "cover", "escenv", "lune")   # galleries: power may use them
 
 
 def meshes(out: Path) -> dict:
     import trimesh  # noqa: PLC0415
     out.mkdir(parents=True, exist_ok=True)
+    if not (out / "lune.stl").exists():
+        (out / "lune.scad").write_text(f"P64_NO_RENDER = 1;\ninclude <{fo.ll.POD_SCAD}>\n"
+                                       "lune_lead_channels();\n")
+        subprocess.run(["openscad", "--backend=manifold", "-o", str(out / "lune.stl"),
+                        str(out / "lune.scad")], check=True, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
     if not (out / "air.stl").exists():
         import nacelle64_esc_housing as hg  # noqa: PLC0415
         ll = fo.ll
@@ -98,7 +106,8 @@ def main(argv: list[str] | None = None) -> int:
         i = np.clip(np.floor((q - fo.ORIGIN) / fo.PITCH).astype(int), 0, np.array(disc.shape) - 1)
         return disc[tuple(i.T)]
     P = dict(np.load(a.paths))
-    res, Q = {}, {}
+    res: dict[str, Any] = {}
+    Q: dict[str, np.ndarray] = {}
     for k in sorted(P):
         q, to_end = resample(P[k])
         q = q[~in_disc(q)]

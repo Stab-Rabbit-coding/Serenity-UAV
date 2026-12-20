@@ -2536,7 +2536,7 @@ brief_od17_breach_six_checks.png — Rendered image / reference photo [documenta
 brief_od17_breach_skin.png — Rendered image / reference photo [documentation]
 brief_od17_breach_xray.png — Rendered image / reference photo [documentation]
 brief_q_esc_feed_checks.png — Rendered image / reference photo [documentation, power]
-brief_q_esc_feed_exact.json — JSON data (37 top-level keys) [documentation, power]
+brief_q_esc_feed_exact.json — JSON data (31 top-level keys) [documentation, power]
 brief_q_esc_feed_options.json — JSON data (6 top-level keys) [documentation, power]
 h1_esc_housing_canonical.png — Rendered image / reference photo [documentation, power]
 nacelle64_bay_stud_after.png — Rendered image / reference photo [documentation]

@@ -77,8 +77,8 @@ def main(argv: list[str] | None = None) -> int:
               "4  Mechanism and component interactions", "5  Weight and balance: pod copper",
               "6  Harness, fastener and mounting fit", "7  Thermal load",
               "8  Canonical shape: outward departure"]
-    for x, t in zip(ax.flat, titles):
-        x.set_title(t, loc="left", fontsize=10, fontweight="bold")
+    for x, ttl in zip(ax.flat, titles):
+        x.set_title(ttl, loc="left", fontsize=10, fontweight="bold")
     fig.suptitle("Brief Q - how the 10 AWG ESC power reaches the ESC power bays (64 mm nacelle).  "
                  + STAMP, fontsize=12)
 
@@ -86,14 +86,14 @@ def main(argv: list[str] | None = None) -> int:
     feeds = sum(R["Q2"][k]["old_length_mm"] for k in R["Q2"] if k != "depth")
 
     def ln(opt, names, order="B first"):
-        return sum(R[opt][order][n]["length_lb_mm"] for n in names)
+        return sum(R[opt][order][n].get("length_lb_mm", float("nan")) for n in names)
     sil = {"Q1": feeds + ln("Q1", W4), "Q2": sum(R["Q2"][k]["length_mm"] for k in W4),
            "Q4": feeds + ln("Q4", W4), "Q5": ln("Q5", W4), "Q6": feeds}
     etfe = {"Q6": ln("Q6", W4)}
     ks = list(sil)
     lab = {"Q1": "Q1 keep bay,\nsilicone jumpers", "Q2": "Q2 C1 flank\n(jumpers not routed)",
            "Q4": "Q4 swap A boards\n(motor-2 leads not drawn)",
-           "Q5": "Q5 direct from chamber\n(4 disconnects not sited)",
+           "Q5": "Q5 direct from chamber\n(3 of 4 wires: no route)",
            "Q6": "Q6 keep bay,\nthin-wall ETFE jumpers"}
     loss = {k: sil[k] / 1000 * opm * amp ** 2 + etfe.get(k, 0) / 1000 * jo * amp ** 2 for k in ks}
     mass = {k: sil[k] / 1000 * gpm + etfe.get(k, 0) / 1000 * jg for k in ks}
@@ -143,18 +143,22 @@ def main(argv: list[str] | None = None) -> int:
     for j, (rule, col) in enumerate((("skin", "#555"), ("dam", "#bbb"))):
         v = []
         for o in opts:
-            ms = [E[f"{o}_B_first_{n.replace(' ', '_')}"][rule]["min_mm"] for n in W4]
+            ks_ = [f"{o}_B_first_{n.replace(' ', '_')}" for n in W4]
             if o == "Q4" and rule == "dam":    # A pair enters the housing on purpose (slot)
-                ms = [E[f"Q4_B_first_{n.replace(' ', '_')}"][rule]["min_mm"] for n in W4[2:]]
-            v.append(min(ms) / MM)
+                ks_ = ks_[2:]
+            v.append(min(E[k][rule]["min_mm"] for k in ks_) / MM
+                     if all(k in E for k in ks_) else float("nan"))
         st.bar(xs + (j - 0.5) * 0.38, v, 0.36, color=col, label=f"{rule} margin")
         for x_, y_ in zip(xs + (j - 0.5) * 0.38, v):
+            if np.isnan(y_):
+                st.text(x_, 0, "no route", ha="center", va="top", fontsize=7, rotation=90)
+                continue
             st.text(x_, y_, f"{y_:+.3f}", ha="center", va="bottom" if y_ >= 0 else "top",
                     fontsize=7)
     st.axhline(0, color="k", lw=0.8)
     st.set_xticks(xs, opts)
     st.set_ylabel("worst margin over the 4 wires (in); < 0 = short of the rule")
-    st.legend(fontsize=7, loc="lower left")
+    st.legend(fontsize=7, loc="upper right")
     st.set_xlabel("rules: skin 0.060 in, dam 0.071 in to other service paths\n"
                   "Q4 dam: B pair only (the A pair is meant to cut into the housing)")
 
@@ -162,17 +166,17 @@ def main(argv: list[str] | None = None) -> int:
     m = ax[0, 3]
     m.axis("off")
     m.text(0, 1, "\n".join([
-        "Q1  one A wire fits the dorsal pinch under the H1 housing's aft edge;",
-        "    the other wraps the forward ring (7.4 in). B+ short; B- wraps (6.7 in).",
+        "The dorsal gap behind the H1 housing holds the servo stub and lune leads:",
+        "no A wire may use it. Every A pair wraps the forward ring.",
+        "Q1  A- has no legal route (best 0.070 in channel r vs 0.128 in rule)",
         "Q2  four feeds round the forward ring; new outboard pocket and cover;",
         "    reopens the decided OD-17 feed path in the ring",
         "Q3  H1 housing raised 0.10 in; power over the A logic board (not re-measured)",
         "Q4  A power board to the az 268 slot (+0.31 in), stator vane 210 -> 268",
-        "    (NAC-64-LEAD-AZ), motor-2 slot, housing reshaped; 2nd A wire wraps",
-        "Q5  feeds leave the bend chamber; disconnect bay retired (NAC-64-ASM-03);",
-        "    wing-fixed parts over the tilt sweep NOT CHECKED; 4 disconnects unsited",
-        "Q6  as Q1 hardware; jumpers 0.134 in ETFE: both A wires through the dorsal",
-        "    pinch (4.1, 4.6 in), B pair ventral (1.4, 1.6 in). Static wire: no twist.",
+        "    (NAC-64-LEAD-AZ), motor-2 slot, housing reshaped; A pair wraps",
+        "Q5  only B+ routes; disconnect bay retired (NAC-64-ASM-03)",
+        "Q6  as Q1 hardware; jumpers 0.134 in ETFE: B pair ventral (1.1, 1.2 in),",
+        "    A pair round the forward ring (6.1, 6.5 in). Static wire: no twist.",
         "    Second wire type in the pod (BOM row, crimp/solder tooling)"]),
         va="top", fontsize=7, family="monospace")
 
@@ -192,8 +196,8 @@ def main(argv: list[str] | None = None) -> int:
     h.set_yticks([0, 1, 2], ["Q2 C1 stack: bore wall + insert +\nlug + wire + cover",
                              "skin radius (max over pocket)", "skin radius (min over pocket)"],
                  fontsize=8)
-    for i, v in enumerate([need, smax, smin]):
-        h.text(v / MM, i, f" {v / MM:.3f} in", va="center", fontsize=8)
+    for i, val in enumerate([need, smax, smin]):
+        h.text(val / MM, i, f" {val / MM:.3f} in", va="center", fontsize=8)
     h.set_xlim(1.5, 2.0)
     h.invert_yaxis()
     h.set_xlabel(f"radius from duct axis (in): C1 cover stands {dep['cover_proud_in'][0]:.3f}-"
@@ -215,11 +219,12 @@ def main(argv: list[str] | None = None) -> int:
            "(NAC-64-FEED-THERM tests the spar run only)", fontsize=7)
 
     # 8 canonical shape: outward departure = a pad that restores the 0.060 in skin, or the part
-    pad = {o: max(0.0, -min(E[f"{o}_B_first_{n.replace(' ', '_')}"]["skin"]["min_mm"]
-                            for n in W4)) / MM for o in ("Q1", "Q4", "Q5", "Q6")}
+    pad = {}
+    for o in ("Q1", "Q4", "Q6"):
+        pad[o] = max(0.0, -min(E[f"{o}_B_first_{n.replace(' ', '_')}"]["skin"]["min_mm"]
+                               for n in W4)) / MM
     oml = [("Q1 skin pad", pad["Q1"]), ("Q2 cover, max", dep["cover_proud_in"][1]),
-           ("Q3 housing top", 0.100), ("Q4 skin pad", pad["Q4"]), ("Q5 skin pad", pad["Q5"]),
-           ("Q6 skin pad", pad["Q6"])]
+           ("Q3 housing top", 0.100), ("Q4 skin pad", pad["Q4"]), ("Q6 skin pad", pad["Q6"])]
     bars(ax[1, 3], [o[0] for o in oml], [o[1] for o in oml], limit=0.038, unit="in",
          higher_ok=False)
     ax[1, 3].set_xlabel("outward departure from today's mould line (in); a pad restores the\n"

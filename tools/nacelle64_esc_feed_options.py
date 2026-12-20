@@ -35,11 +35,12 @@ RULES (each from its source; nothing typed from memory)
   wire to wire centre spacing >= 5.5 mm (channels may merge, as the OD-17 2 x 2 does).
 
 METHOD: the pod service paths are rendered from the live pod SCAD (nacelle64_lune_leads groups,
-plus the ESC A housing and the ESC A logic board envelope) and voxelised at 0.5 mm.  Q1 jumpers:
-minimum-cost path (scikit-image MCP) from the end of the ring-terminal barrel to the target bay,
-string-pulled, then a smoothing spline accepted only if every point keeps the rules above and the
-bend holds.  Q2 feeds: the parametric ribbon of Brief Q (fillet polylines in the unrolled
-cylinder, radius ramps), checked against the same distance fields.
+plus the ESC A housing, the ESC A logic board envelope and the lune-lead channels with the servo
+stub) and voxelised at 0.5 mm.  Jumpers: minimum-cost path (scikit-image MCP) from the open
+pocket within 5 mm of the wire's own stud to the forward 12 mm of its power bay, string-pulled.
+The paths are taut polylines: NOT bend-smoothed, so the bend rule is not checked here.
+Q2 feeds: the parametric ribbon of Brief Q (fillet polylines in the unrolled cylinder, radius
+ramps), checked against the same distance fields.
 
 Usage:   /usr/bin/python3 tools/nacelle64_esc_feed_options.py [--cache NPZ] [--json OUT]
 Example: /usr/bin/python3 tools/nacelle64_esc_feed_options.py --json /tmp/briefq.json
@@ -60,6 +61,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -98,7 +100,11 @@ def az_of(x, y):
 
 def load_groups(cache: Path | None) -> dict[str, np.ndarray]:
     if cache and cache.exists():
-        return dict(np.load(cache))
+        vox = dict(np.load(cache))
+        if "lune" not in vox:
+            vox["lune"] = _lune_group()
+            np.savez_compressed(cache, **vox)  # type: ignore[arg-type]
+        return vox
     import manifold3d as m  # noqa: PLC0415
     import nacelle64_esc_housing as hg  # noqa: PLC0415
     import trimesh  # noqa: PLC0415
@@ -117,9 +123,29 @@ def load_groups(cache: Path | None) -> dict[str, np.ndarray]:
         q.merge()
         vox["cover"] = ll.a.raster(m.Manifold(q), grid)
         vox["escenv"] = ll.a.raster(hg.board(hg.G1_BAYS["A"][1], hg.ENV["logic"]), grid)
+    vox["lune"] = _lune_group()
     if cache:
-        np.savez_compressed(cache, **vox)
+        np.savez_compressed(cache, **vox)  # type: ignore[arg-type]
     return vox
+
+
+def _lune_group() -> np.ndarray:
+    """The lune-lead channels and the servo stub (lune_lead_channels(), NAC-64-SERVO-PAIR)."""
+    import manifold3d as m  # noqa: PLC0415
+    import trimesh  # noqa: PLC0415
+    grid = {"pitch": PITCH, "x0": ORIGIN[0], "y0": ORIGIN[1], "z0": ORIGIN[2], "shape": ll.SHAPE}
+    with tempfile.TemporaryDirectory() as t:
+        src = Path(t) / "lune.scad"
+        src.write_text(f"P64_NO_RENDER = 1;\ninclude <{ll.POD_SCAD}>\n"
+                       "lune_lead_channels();\n")
+        subprocess.run(["openscad", "--backend=manifold", "-o", str(Path(t) / "lune.stl"),
+                        str(src)], check=True, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
+        tm = trimesh.load_mesh(Path(t) / "lune.stl")
+    q = m.Mesh(vert_properties=np.asarray(tm.vertices, np.float32),
+               tri_verts=np.asarray(tm.faces, np.uint32))
+    q.merge()
+    return ll.a.raster(m.Manifold(q), grid)
 
 
 def fields(V: dict) -> dict[str, np.ndarray]:
@@ -127,12 +153,15 @@ def fields(V: dict) -> dict[str, np.ndarray]:
 
     def dist(b):
         return (ndimage.distance_transform_edt(~b) * PITCH).astype(np.float32)
-    svc = V["bays"] | V["servo"] | V["rest"] | V["cover"] | V["escenv"]
+    # every other service path keeps its dam: ESC bays, servo cuts, nav/rest, ESC A housing and
+    # logic board, the lune leads + servo stub.  The feed galleries are NOT obstacles: power may
+    # use them; the loose signal leads laid in them are not modelled (ASSUMED to share)
+    other = V["servo"] | V["rest"] | V["cover"] | V["escenv"] | V["lune"]
+    svc = V["bays"] | other
     i, j, k = np.indices(V["air"].shape, sparse=True)
     x = ORIGIN[0] + (i + 0.5) * PITCH
     y = ORIGIN[1] + (j + 0.5) * PITCH
-    return {"air": dist(V["air"]), "svc": dist(svc), "svc_nb": dist(V["servo"] | V["rest"]
-                                                                    | V["cover"] | V["escenv"]),
+    return {"air": dist(V["air"]), "svc": dist(svc), "svc_nb": dist(other),
             "trun": dist(V["trun"]), "od17": dist(V["od17"]),
             "r": np.sqrt(x ** 2 + y ** 2).astype(np.float32)}
 
@@ -174,8 +203,11 @@ def corridor(V, D, goal, starts, block=None, near_ok=None, exit_trun=False, from
     dg = ndimage.distance_transform_edt(~goal) * PITCH
     near = D["svc_nb"] if near_ok is None else near_ok
     st = [ll.idx(p) for p in starts]
-    if from_bay:
-        st += [tuple(q) for q in np.argwhere(V["disc"])[::50]]
+    if from_bay:      # the open pocket voxels within 0.20 in (5 mm) of the stud: the lug's reach
+        dv = np.argwhere(V["disc"])
+        pv = ORIGIN + (dv + 0.5) * PITCH
+        near_stud = np.min([np.linalg.norm(pv - np.asarray(p), axis=1) for p in starts], axis=0)
+        st = [tuple(q) for q in dv[near_stud <= 5.0]] or st
 
     def ok_at(ch):
         clear = ch + DAM
@@ -222,11 +254,13 @@ def tube_block(p, r):
 
 # ---- Q2 (C1) parametric ribbon --------------------------------------------------------------
 RREF = 39.0
-Q2 = dict(BAY_AZ=160.0, BAY_Z=71.0, FLOOR=37.5, LUG_UP=X_LUG - (41.14 - 6.0), R=20.0,
-          RIB={"ESC B -": (40.6, 39.0), "ESC B +": (35.1, 39.0), "ESC A +": (29.6, 39.0),
-               "ESC A -": (15.8, 38.0)},
-          STUD={"ESC B -": -11.25, "ESC B +": -3.75, "ESC A +": 3.75, "ESC A -": 11.25},
-          RAMP=40.0)
+Q2: dict[str, Any] = dict(BAY_AZ=160.0, BAY_Z=71.0, FLOOR=37.5, LUG_UP=X_LUG - (41.14 - 6.0),
+                          R=20.0,
+                          RIB={"ESC B -": (40.6, 39.0), "ESC B +": (35.1, 39.0),
+                               "ESC A +": (29.6, 39.0), "ESC A -": (15.8, 38.0)},
+                          STUD={"ESC B -": -11.25, "ESC B +": -3.75, "ESC A +": 3.75,
+                                "ESC A -": 11.25},
+                          RAMP=40.0)
 
 
 def _fillet(P, R, step=0.2):
@@ -353,9 +387,13 @@ def main(argv: list[str] | None = None) -> int:
                            "q6_ohm_per_m": J_OHM_PER_M,
                            "i_sustained_a": I_SUST}}
     paths = {}
-    gA = window(V, 210.0, 111.1)                       # A power, forward-end entry window
-    gB = window(V, 78.0, 73.4)                         # B power, forward-end entry window
-    barrel = {nm: (X_LUG, ys, DISC_Z - BARREL) for nm, (ys, _, _) in JUMPERS.items()}
+    # entry windows: the forward 0.47 in (12 mm) of each power bay, end or side (the battery pads
+    # J5A/J5B sit 0.18 in (4.6 mm) behind the forward board edge, esc70_a_power)
+    gA = window(V, 210.0, 111.1, dz=12.0)
+    gB = window(V, 78.0, 73.4, dz=12.0)
+    # each jumper starts AT its own stud (the ring lug turns freely about the stud) and may run
+    # inside the open pocket before it leaves through the pocket wall
+    barrel = {nm: (X_LUG, ys, DISC_Z) for nm, (ys, _, _) in JUMPERS.items()}
     only = set(args.only.split(",")) if args.only else {"Q1", "Q2", "Q4", "Q5", "Q6"}
 
     def bay(nm, goal):
@@ -367,7 +405,7 @@ def main(argv: list[str] | None = None) -> int:
         res["Q1"] = {}
         for tag, seq in (("A first", A_ + B_), ("B first", B_ + A_)):
             specs = [bay(n, gA if n in A_ else gB) for n in seq]
-            r_, p_, _ = in_turn(V, D, specs, BARREL, from_bay=True)
+            r_, p_, _ = in_turn(V, D, specs, 0.0, from_bay=True)
             res["Q1"][tag] = r_
             paths.update({f"Q1 {tag} {n}": p for n, p in p_.items()})
         print("Q1 done", flush=True)
@@ -390,8 +428,8 @@ def main(argv: list[str] | None = None) -> int:
     # Q4: ESC A power board in the az 268 slot (entry under the housing allowed: only servo/nav
     # paths keep their dam near the slot); then the B pair as in Q1, after the A pair.
     if "Q4" in only:
-        near4 = (ndimage.distance_transform_edt(~(V["servo"] | V["rest"])) * PITCH).astype(
-            np.float32)
+        sig = V["servo"] | V["rest"] | V["lune"]
+        near4 = (ndimage.distance_transform_edt(~sig) * PITCH).astype(np.float32)
         g4 = window(V, 268.0, 67.4, half=40.0, dz=38.0)
         res["Q4"] = {}
         for tag, seq in (("A first", ("ESC A -", "ESC A +") + B_),
@@ -400,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
             for grp in (seq[:2], seq[2:]):
                 kw = dict(near_ok=near4) if grp[0] in A_ else {}
                 r_, p_, blk = in_turn(V, D, [bay(n, g4 if n in A_ else gB) for n in grp],
-                                      BARREL, blk=blk, from_bay=True, **kw)
+                                      0.0, blk=blk, from_bay=True, **kw)
                 res["Q4"].setdefault(tag, {}).update(r_)
                 paths.update({f"Q4 {tag} {n}": p for n, p in p_.items()})
         print("Q4 done", flush=True)
@@ -422,7 +460,7 @@ def main(argv: list[str] | None = None) -> int:
         for tag, seq in (("A first", A_ + B_), ("B first", B_ + A_)):
             specs = [bay(n, gA if n in A_ else gB) for n in seq]
             # routed AT the rule radius (shortest legal path), not at the largest radius
-            r_, p_, _ = in_turn(V, D, specs, BARREL, wire=J_OD, at_rule=True, from_bay=True)
+            r_, p_, _ = in_turn(V, D, specs, 0.0, wire=J_OD, at_rule=True, from_bay=True)
             res["Q6"][tag] = r_
             paths.update({f"Q6 {tag} {n}": p for n, p in p_.items()})
         print("Q6 done", flush=True)
