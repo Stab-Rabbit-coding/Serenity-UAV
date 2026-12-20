@@ -1,47 +1,47 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89844714.254597,
+   "I_pitch_gmm2": 91683663.657643,
    "T_W": 1.217809,
    "cg": [
     -0.165937,
-    356.36757,
-    158.507888
+    355.814006,
+    153.346787
    ],
-   "k_pitch_mm": 113.24275,
+   "k_pitch_mm": 114.39581,
    "mass_g": 7006.025613
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90252253.319872,
+   "I_pitch_gmm2": 92120487.558817,
    "T_W": 1.20084,
    "cg": [
     -0.163625,
-    355.842717,
-    158.932759
+    355.296867,
+    153.843572
    ],
-   "k_pitch_mm": 112.705784,
+   "k_pitch_mm": 113.866321,
    "mass_g": 7105.025613
   },
   "hover_4000": {
-   "I_pitch_gmm2": 90043645.830863,
+   "I_pitch_gmm2": 89578545.799686,
    "T_W": 1.240436,
    "cg": [
     -0.169021,
     355.821044,
-    159.916453
+    157.237994
    ],
-   "k_pitch_mm": 114.416413,
+   "k_pitch_mm": 114.120534,
    "mass_g": 6878.225613
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99717833.416566,
+   "I_pitch_gmm2": 99262519.561405,
    "T_W": 1.237199,
    "cg": [
     -0.168579,
     346.81502,
-    160.178554
+    157.507086
    ],
-   "k_pitch_mm": 120.248782,
+   "k_pitch_mm": 119.973939,
    "mass_g": 6896.225613
   }
  },
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.3
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.099718,
-  "I_lbm_in2": 340.753256,
+  "I_kg_m2": 0.099263,
+  "I_lbm_in2": 339.197369,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.734204
+  "k_pitch_in": 4.723383
  },
  "rows_hover": [
   {
@@ -274,7 +274,7 @@
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "PRINT",
    "mass_g": 20.57,
@@ -286,7 +286,7 @@
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "PRINT",
    "mass_g": 21.66,
@@ -298,7 +298,7 @@
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "PRINT",
    "mass_g": 8.41,
@@ -310,7 +310,7 @@
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "PRINT",
    "mass_g": 0.29,
@@ -322,7 +322,7 @@
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "PRINT",
    "mass_g": 1.59,
@@ -334,7 +334,7 @@
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "PRINT",
    "mass_g": 2.95,
@@ -1066,181 +1066,181 @@
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 60.0,
    "name": "SPT5425LV-WINCH-LS2",
    "ref": "SPT5425LV-WINCH-LS2",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 15.0,
    "name": "SOL-CATCH-5V",
    "ref": "SOL-CATCH-5V",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 3.0,
    "name": "BRG-MR84ZZ",
    "ref": "BRG-MR84ZZ",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 4.6,
    "name": "SHAFT-SS-4MM",
    "ref": "SHAFT-SS-4MM",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 1.0,
    "name": "SPRING-PAWL",
    "ref": "SPRING-PAWL",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 0.3,
    "name": "DOWEL-M2-10",
    "ref": "DOWEL-M2-10",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 5.6,
    "name": "SLEEVE-HUB-STEEL",
    "ref": "SLEEVE-HUB-STEEL",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 0.2,
    "name": "CLIP-EXT-4MM",
    "ref": "CLIP-EXT-4MM",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 5.0,
    "name": "KEEPER-WINCH",
    "ref": "KEEPER-WINCH",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 4.0,
    "name": "PLATE-PEDESTAL",
    "ref": "PLATE-PEDESTAL",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 4.0,
    "name": "ENC-AK7455-SPOOL",
    "ref": "ENC-AK7455-SPOOL",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 0.1,
    "name": "FET-AO3400",
    "ref": "FET-AO3400",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 0.2,
    "name": "DIODE-SS34",
    "ref": "DIODE-SS34",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 3.0,
    "name": "LC-ADC",
    "ref": "LC-ADC",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "BOM",
    "mass_g": 3.0,
    "name": "DYNEEMA-SK75",
    "ref": "DYNEEMA-SK75",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
@@ -2566,13 +2566,13 @@
    "cg": [
     0.0,
     356.5,
-    223.4
+    119.0
    ],
    "kind": "GAP",
    "mass_g": 12.0,
    "name": "CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)",
    "ref": "GAP",
-   "source": "ESTIMATE 6 g each, as CAN-PERIPH-GW-DOOR -- no BOM rows; cargo_layout_fit HOIST_Y / SPOOL_Z0"
+   "source": "ESTIMATE 6 g each, as CAN-PERIPH-GW-DOOR -- no BOM rows; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
    "cg": [
