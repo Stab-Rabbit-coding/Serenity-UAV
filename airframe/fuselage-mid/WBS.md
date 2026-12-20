@@ -782,6 +782,8 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     FINAL 2026-12-20 (owner): servo -> Feetech STS3032-C036 (REF-SENSOR-070, owner-supplied spec); it clears the hull
     centred, so winch, fairlead and payload are back on the centreline (WINCH_X 0). Saves 39 g. Open: price, cradle
     retention strap, confirm the TTL bus on J_FLEX (spec 5.1.1), torque at 5.4 V is an interpolation.
+    FINDING: with 39 g less aft of the pivot, hover_trim_rcs projected CG is 1.263 mm aft of the pivot against the
+    R23 window 1.265-2.701 mm: 0.002 mm forward of it (test_hover_trim_rcs fe_move fails; G2/OD-23 watch item).
     Containment check vs the generated parts (2026-12-20): FM1 axle was 46 mm against 49 mm across the pedestal
     outer faces, so no circlip room -> BOM SHAFT-SS-4MM now 55 mm (FIXED). FM2 steel sleeve bore in the spool (OK).
     FM3 pedestal feet and the fairlead/anchor block through-bolt the panel with backing plates (OK). FM4 keeper bar

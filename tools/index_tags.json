@@ -4638,6 +4638,13 @@
       ],
       "archived": false
     },
+    "avionics/datasheets/feetech/Feetech_STS3032-C036_spec_A0_2024-01-12.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
     "avionics/datasheets/feetech/feetech-sts3215-c018.pdf": {
       "description": "PDF document",
       "tags": [
@@ -22120,6 +22127,7 @@
       "avionics/datasheets/ezurio/ezurio-datasheet-sterling-lwb5plus-v5.2.pdf",
       "avionics/datasheets/ezurio/ezurio-guide-dvk-lwb5plus-v2.1.pdf",
       "avionics/datasheets/feetech/6391731564544371956530548.pdf",
+      "avionics/datasheets/feetech/Feetech_STS3032-C036_spec_A0_2024-01-12.pdf",
       "avionics/datasheets/feetech/feetech-sts3215-c018.pdf",
       "avionics/datasheets/hirose/hiro-s-a0003496442-1.pdf",
       "avionics/datasheets/holt/hi-1573.pdf",
