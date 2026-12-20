@@ -312,6 +312,12 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     80 g). Also: the BOM previously named XT30 connectors on this wire; XT30 class is about 30 A,
     below the 44 A design current, and the drawn route ends at M3 stud ring terminals in the bay.
     Settle the Flight Engineer-end termination with the fuse study (NAC-64-FUSE-COORD).
+    2026-12-19 (Theme N part, baked parts): the nacelle + spar share is now set. Per nacelle,
+    pod runs 2 x 61.7 + 2 x 70.7 mm plus 4 x 126.2 mm in the spar (pod anchor to the spar
+    inboard mouth, NAC-64-WIRE-TWIST) = 769.6 mm; both nacelles 1.54 m (5.05 ft) = **107 g
+    LOWER BOUND** at 69.5 g/m, already above the 80 g row, before the fuselage run. The run from the
+    spar mouths to the Flight Engineer is fuselage work: filed as fuselage-mid FEED-10AWG-FUSE
+    (Theme H, S9). Update the BOM/ledger row once that run is drawn (one change, not two).
 - [ ] **NAC-64-WIRE-QUAL** — Owner OD-24 item 3 (2026-11-11): the four feed wires run **unbound**.
     Qualify the chosen 10 AWG wire by a cycle test on the real spar length: 140 deg twist per tilt
     cycle **plus the installed 0.65 in (16.5 mm) centreline channel bend**, to the service life. Ask

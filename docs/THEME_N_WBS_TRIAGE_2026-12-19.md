@@ -109,7 +109,7 @@ FDM unit, or a repository.
 | 232 | NAC-64-FAIR-CFD | Re-scope | Theme N S2, after FDM-U2 | Re-run the OD-17 junction CFD once the tip fairing is re-skinned. |
 | 235 | NAC-64-ASM-POD-MANIFOLD | Re-scope | FDM-U2 nacelle re-shell (PR #338) | Re-shelled pods are new meshes; re-test the loader on them. |
 | 240 | NAC-64-NAV-CROSS | Closed 2026-12-19 | Theme N S2 | Routed through the spar-bore centre twist, channel cut, pods re-baked (PR 339). Owner: the BOM max OD 0.087 in (2.2 mm) is the purchase spec; no measurement owed. |
-| 256 | NAC-64-TILT-BUSH | Agent, open | Theme N S6, after PR #338 | Bushing seats need the wing tip pad; PR #338 rebuilds the wing. |
+| 256 | NAC-64-TILT-BUSH | Owner decision | Theme N S6 | Tip section 0.317 in deep = bushing OD; options A/B/C put to the owner 2026-12-19. |
 | 259 | NAC-64-ESC-RETAIN | Owner decision | Theme N S4 follow-on | Checked 2026-12-19: the boards are captive, not held, with 0.024 in of play per side. The owner chooses the retention; RTV dots in the mount gap are recommended. |
 | 261 | NAC-64-SPAR-LEN | Agent, open | Theme N S6, after PR #338 | Cut length follows the wing root and the OD-17 joint shift; compute on the re-shelled wing. |
 | 263 | NAC-64-TRUN-C0 | CLOSED | Theme N S6 (done) | Re-run: fs 3.41 on 2 x 6804-ZZ. |
@@ -163,7 +163,7 @@ FDM unit, or a repository.
 | 232 | NAC-64-TANDEM-FACTOR | Carry | P3 (thrust stand) | Ledger uses the owner 0.9 until a stand test. |
 | 256 | SPAR-20-AERO | Owner closed | PR #338 | Owner sign-off 2026-12-19; PR #338 closes the box. |
 | 280 | SPAR-20-ALLOW | Blocker | Theme N S6 exit; P1 | Buy a tube whose maker publishes flexural data; ASTM D7264 coupon before flight. |
-| 297 | WIRE-10AWG-MASS | Agent, open | Theme N S6, then Theme D S27 | The wing-side run is not drawn; re-derive length and mass, then the BOM row. |
+| 297 | WIRE-10AWG-MASS | Re-scoped 2026-12-19 | Theme H S9 | Nacelle + spar share set (1.54 m, 107 g lower bound); fuselage run filed as fuselage-mid FEED-10AWG-FUSE; BOM row updates once. |
 | 305 | NAC-64-WIRE-QUAL | Carry | P3 (bench), owner | Twist cycle test on the real spar length. |
 | 313 | NAC-64-FEED-THERM | Carry | P3 (bench); P1 (spar resin Tg) | Load-bank the four feed conductors in the spar. |
 | 320 | NAC-64-DESIGN-AMPS | Move | Theme F, S22; Theme C, S53 | Needs the flight-control allocation and the hover CG offset. |
@@ -172,7 +172,7 @@ FDM unit, or a repository.
 | 475 | OD17-FALLBACK-CLR | Dormant | Waits on NAC-64-WIRE-QUAL (P3) | Applies only if the wire qualification fails. |
 | 486 | NAC-64-WIRE-TWIST | Umbrella | Theme N S6; P3 | Two open sub-items below. |
 | 503 | Wire fatigue life (strain-life curve) | Carry | P3 (bench) | No strain-life curve for the strand temper was found. |
-| 506 | Real twist length and wing-side exit | Agent, open | Theme N S6, after PR #338 | Wing-side exit is not drawn. |
+| 506 | Real twist length and wing-side exit | Closed 2026-12-19 | Theme N S6 | Exit at the spar inboard mouth; 4.97 in (126 mm) free twist, 0.25 % strand shear; provisional on the SPAR-LEN datum. |
 
 ### `airframe/wings-nacelles/nacelles/WBS.md` (6)
 
