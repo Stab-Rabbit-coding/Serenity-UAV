@@ -9,7 +9,7 @@
 > This brief informs engineering judgment; it does not replace it. Applying unreviewed results to
 > hardware risks equipment damage or loss.
 
-**Status: RE-ISSUED after review round 1; SoM verified; round 2 below.**
+**Status: DECIDED 2026-12-20: Reep chose Option 1.** Reviews: round 1 and round 2 below.
 **Date:** 2026-12-20. **WBS item:** `avionics/WBS.md` OBS-CARGO-RESIZE. **Setup note:**
 `avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md`. **Figure tool:** `tools/brief_observer_fig.py`.
 
@@ -130,6 +130,46 @@ space. The Ethernet connectors are side-entry (`SM05B-GHS-TB`), so those leave a
 Using side-entry housings for the others would keep the bundle in the board plane; that is a
 part change through the sourcing gate and is not made here.
 
+## Owner decision and part heights (2026-12-20)
+
+**Decision (Reep, 2026-12-20):** Option 1. The Observer sits in the intake duct of the aft EDF
+and outside air is forced around it, which keeps it cool (owner statement; no airspeed or
+temperature number yet). Reep directed that the remaining answers come from the existing board's
+specifications and STEP files.
+
+Heights measured from `avionics/kicad/Observer/step/Observer.step` (OpenCascade bounding boxes,
+board top at Z 1.59 mm), and from the datasheets in `avionics/datasheets/`:
+
+| Part | Height above its board face | Source |
+| --- | --- | --- |
+| JST-GH vertical BM02B/BM03B/BM04B | 4.21 mm (0.166 in) | STEP (M) |
+| JST-GH side-entry SM05B (Ethernet) | 4.25 mm (0.167 in) | STEP (M) |
+| SOIC-20W isolators U4, U6 | 2.76 mm | STEP (M) |
+| TQFP-128 KSZ9477 | 1.11 mm | STEP (M) |
+| SOT-143, SOT-23, QFN, 0402 parts | 1.2 mm or less | STEP (M) |
+| Wurth 749010012A magnetics, T1 and T2 | 5.4 +/- 0.25 mm, body 12.2 x 7.0 mm | datasheet p. 1 (S) |
+| Bourns SRF2012A common-mode choke | 1.2 +/- 0.2 mm | datasheet p. 1 (S) |
+| PHYTEC SoM, above the carrier | 7.9 to 11.1 mm (three readings, Fig. 5) | S |
+
+The STEP file has no SoM, magnetics, choke, crystal or NR inductor models; those come from the
+datasheets above (the crystal and NR inductor are small SMD parts, height not extracted).
+
+**Across-flow stack (X), Option 1, worst case:** SoM face 11.1 mm + board 1.6 mm + front-face
+tallest part 4.25 mm = **16.95 mm (0.667 in) against 20 mm, margin 3.05 mm (0.12 in)**. With the
+7.9 mm SoM reading it is 13.75 mm, margin 6.25 mm. The back-face magnetics (5.4 mm) and RS-485
+connectors (4.2 mm) sit under the SoM's height and add nothing. A mated JST-GH plug and its
+wire bend are **not** in these numbers (plug height is not in the repo); vertical plugs would
+spend most of the 3.05 mm margin, so the front-face harness shall use the side-entry housings
+(the Ethernet connectors already do), through the sourcing gate. That closes review round 2's
+finding 3 for the 20 mm limit, with that condition.
+
+**Thermal, Option 1:** design ambient 104 F (40 C) is ASSUMED in `docs/BAY_A_FWD_THERMAL.md`.
+The SoM draws 1.62 W idle and about 3.3 W under load (PHYTEC Table 4) and is rated to 85 C ambient
+with a 105 C critical junction; PHYTEC saw shutdowns above 75 C ambient with no heatsink and fan.
+At 40 C ambient that leaves 35 C of room even in still air. Forced intake air only improves it.
+Duct airspeed at the Observer station is not computed here; `tools/tail_edf_flow.py` is where it
+would come from (open).
+
 ## Options side by side
 
 | | Option 1 | Option 2 | Option 3 |
@@ -156,7 +196,7 @@ decision and the nose answer. Option 2 stays on the shelf.
 3. Whether the nose accepts a 46 x 58 mm (or 36 x 60 mm) board; role of the `DS_*` footprints.
 4. Shield can growth (the tool's 2 mm is ASSUMED); mounting holes and edge keepouts are not in the
    area budget.
-5. Air temperature at the Observer station against the SoM's 75 C no-heatsink observation; thermal runs. `REFERENCES.md` has no PHYTEC entry yet (owed). Connector ratings against peak current.
+5. Intake-duct airspeed at the Observer station (owner says outside air is forced around it); no thermal run yet. `REFERENCES.md` has no PHYTEC entry yet (owed). Connector ratings against peak current.
 6. Mass of the finished board. Harness bend room inside the 50 mm box.
 7. Duct-tool results are PROVISIONAL (assumed gaps and envelopes in the tool).
 
