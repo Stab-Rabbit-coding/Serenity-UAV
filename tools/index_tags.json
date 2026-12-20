@@ -2725,7 +2725,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/generate_cargo_mounts.py": {
-      "description": "generate_cargo_mounts.py",
+      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See CLAUDE.md.",
       "tags": [
         "structural"
       ],
@@ -10521,7 +10521,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (253 items)",
+      "description": "Bill of materials, CSV (259 items)",
       "tags": [
         "bom",
         "specification"
@@ -10529,7 +10529,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (253 items)",
+      "description": "Bill of materials, JSON (259 items)",
       "tags": [
         "bom",
         "specification"

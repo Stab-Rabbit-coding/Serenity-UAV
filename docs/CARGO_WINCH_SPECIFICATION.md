@@ -1041,7 +1041,12 @@ See §3.3. All six are new STLs from
 > the centerline. Consequences, each a requirement until the hardware is built:
 > 1. **Anchor release (R5).** A fixed anchor would hold a snagged load after the
 >    line pays off the spool. The anchor shall carry its own fail-safe solenoid
->    release, fired by the same shed command and by loss of power, as §3.5.
+>    release, fired by the same shed command. As in §3.5 the de-energised state
+>    is the safe state: a spring holds the pin IN (load held) and the pull
+>    solenoid withdraws it only while commanded. Releasing on loss of power would
+>    drop the load (WARNING, §3.10). Note this makes the anchor half of the shed
+>    commanded, not passive like the slip: a snag shed now needs power and the
+>    shed command (firmware item, avionics WBS).
 > 2. **Slip setting.** Each line carries half the load, so the slip shall be
 >    reset to 4.0 N (0.90 lbf) of line tension to keep shedding the load at
 >    8.0 N (1.80 lbf), the OD-15 point; the 2.5 g slung-flight limit stands.

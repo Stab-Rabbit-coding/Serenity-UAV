@@ -778,7 +778,10 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     the Observer (Theme A resize). Ledger lateral CG -0.2 -> 0.0 mm. Snatch-block 2:1 rig (owner ask) awaits a choice on
     the anchor release, slip setting and reach. DECIDED 2026-12-20 (owner): 2:1 with a solenoid
     release at the anchor (X -7.5, 0.30 in stbd), slip reset to 4.0 N line tension (load sheds at 8.0 N), reach about
-    2.4 ft; spec section 8 note. Open: snatch block + anchor release parts, slip collar reset, release wiring.
+    2.4 ft; spec section 8 note. Parts generated 2026-12-20: fairlead+anchor block (44 x 48 mm flange, solenoid saddle forward),
+    snatch sheave and cheeks; BOM SOL-ANCHOR-5V, PIN-ANCHOR-2MM, SPRING-ANCHOR-PIN, SCREW-M3-SHEAVE. Rig adds 26 g: heaviest
+    payload case T/W 1.196 < 1.2 floor (max AUW 7,110 g vs 7,131 g); HULL-FDM-SKIN density fix alone recovers about 51 g.
+    Open: slip collar reset to 4.0 N, release wiring/firmware, solenoid pull vs pin friction bench test.
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
     still FAILS on pre-existing items: tilt controller board vs hull (83 mm3) and vs worm (1,003 mm3
     each side, TC-BOARD), chin nodes N1/N3 vs hull (11 mm3), gap-only on the chin shelf and N4.
