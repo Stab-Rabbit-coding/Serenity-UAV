@@ -504,6 +504,9 @@ def build_msp_netmap(pins):
         "PB15": "RS485_TX",
         "PB16": "RS485_RX",
         "PB2": "RS485_DE",
+        # ISOW1412 EN/FLT used as fault output (active low, needs >=5 kOhm pull-up
+        # to VIO, TI ISOW1412 datasheet pin table). Owner 2026-12-20: read faults.
+        "PB3": "RS485_FLT_N",
     }
     nm = {}
     for pnum, pname, *_ in pins:
@@ -880,6 +883,7 @@ def gen_sch():
     parts.extend(two_pin("C_Generic", "C_VCORE", "1uF", 20, 200, "MCU_VCORE", "GND"))
     # NRST pull-up + SoM PORz pull-up
     parts.extend(two_pin("R_Generic", "R_NRST", "10k", 20, 150, "+3V3", "MCU_NRST"))
+    parts.extend(two_pin("R_Generic", "R_FLT485", "10k", 20, 155, "+3V3", "RS485_FLT_N"))
     parts.extend(two_pin("R_Generic", "R_PORZ", "10k", 20, 145, "+3V3", "SOC_PORZ"))
     # SWD debug header (SWDIO/SWCLK/NRST/GND) — resolves debug-pin dangling and
     # provides real programming access to U3.

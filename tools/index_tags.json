@@ -7864,6 +7864,16 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md": {
+      "description": "Cargo Observer resize for the belly panel (OBS-CARGO-RESIZE, Theme A)",
+      "tags": [
+        "avionics-hardware",
+        "documentation",
+        "pcb-design",
+        "security"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md": {
       "description": "Observer \u2194 phyCORE-AM62A SoM \u2014 Pad-Level Net Map",
       "tags": [
@@ -8207,8 +8217,32 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/scripts/add_testpoints.py": {
+      "description": "Add bring-up test points to an Observer TRIAL board (never Observer.kicad_pcb).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py": {
       "description": "apply_nose_outline_r2.py -- reshape the Observer board outline and slot",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/area_budget.py": {
+      "description": "Part-area budget for the Observer PCB (OBS-CARGO-RESIZE).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/build_observer_sch.py": {
+      "description": "Build Observer.kicad_sch from scripts, every time, and gate it on ERC 0 errors.",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8242,7 +8276,7 @@
       "archived": false
     },
     "avionics/kicad/Observer/scripts/gen_observer_carrier_sch.py": {
-      "description": "SUPERSEDED PART WARNING (2026-08-03)",
+      "description": "gen_Observer_carrier_sch.py -- author Observer.kicad_sch in the SoM end-state.",
       "tags": [
         "avionics-hardware",
         "emi-hardening",
@@ -8328,6 +8362,54 @@
     },
     "avionics/kicad/Observer/scripts/mod_observer_trapezoid.py": {
       "description": "mod_jayne_trapezoid.py -- redraw Observer.kicad_pcb Edge.Cuts as the nose-carrier",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/observer_relink_pins.json": {
+      "description": "JSON data (2 top-level keys)",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/placement_by_function.py": {
+      "description": "Re-place support parts of the Observer TRIAL board next to the pins they serve.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/placement_plan.py": {
+      "description": "Zone-level placement plan for the resized Cargo Observer (OBS-CARGO-RESIZE).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/placement_trial.py": {
+      "description": "Write a TRIAL copy of the Observer PCB with the Option 1 outline and placement.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/step_heights.py": {
+      "description": "Per-part Z extents of a KiCad STEP assembly (needs cadquery-ocp).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py": {
+      "description": "Bring an Observer TRIAL board's footprints and pad nets in line with the schematic netlist.",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -11081,6 +11163,13 @@
       ],
       "archived": false
     },
+    "docs/OBSERVER_RESIZE_DECISION_BRIEF.md": {
+      "description": "Owner Decision Brief: Cargo Observer layout for the belly panel (OBS-CARGO-RESIZE)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/OPERATORS_MANUAL.md": {
       "description": "SERENITY UAV",
       "tags": [
@@ -12107,6 +12196,13 @@
       "archived": false
     },
     "docs/figures/nozzle64_tabboss_section.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/observer_resize_options.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -17437,6 +17533,13 @@
       ],
       "archived": false
     },
+    "tools/brief_observer_fig.py": {
+      "description": "Figure for docs/OBSERVER_RESIZE_DECISION_BRIEF.md: area budget per option and zone sketch.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_od17_breach_fig.py": {
       "description": "brief_od17_breach_fig.py -- figures for the Owner Decision Brief on NAC-64-OD17-BREACH.",
       "tags": [
@@ -19338,6 +19441,7 @@
       "avionics/kicad/FlightEngineer/GENERATOR_DRIFT_ANALYSIS.md",
       "avionics/kicad/HI6138_FOOTPRINT_VERIFICATION.md",
       "avionics/kicad/NoNFO-Pilot-PB2/README.md",
+      "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md",
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/PCBNEW_SWIG_BUG.md",
@@ -19412,6 +19516,7 @@
       "docs/NOZZLE_DRIVE_TRADE.md",
       "docs/OBSERVER_LASER_ANALYSIS.md",
       "docs/OBSERVER_MANUFACTURING_READINESS.md",
+      "docs/OBSERVER_RESIZE_DECISION_BRIEF.md",
       "docs/OPERATORS_MANUAL.md",
       "docs/OSHW_CERTIFICATION.md",
       "docs/PACE_REBALANCE_BRIEF.md",
@@ -19552,6 +19657,7 @@
       "docs/figures/nozzle64_flap_sizing_cfd.json",
       "docs/figures/nozzle64_linkage_ma.png",
       "docs/figures/nozzle64_tabboss_section.png",
+      "docs/figures/observer_resize_options.png",
       "docs/figures/od3_esc_current.png",
       "docs/figures/od3_esc_fit_mass.png",
       "docs/figures/od3_esc_path.png",
@@ -20254,6 +20360,7 @@
       "avionics/kicad/FlightEngineer/scripts/gen_fe_pcb.py",
       "avionics/kicad/FlightEngineer/scripts/gen_fe_sch.py",
       "avionics/kicad/FlightEngineer/scripts/inject_flight_engineer_trust_module.py",
+      "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md",
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/observer/TODO.md",
@@ -22542,6 +22649,7 @@
       "avionics/kicad/HI6138_FOOTPRINT_VERIFICATION.md",
       "avionics/kicad/NoNFO-Pilot-PB2/README.md",
       "avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json",
+      "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md",
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/Observer.pretty/DS_Camera_9P.kicad_mod",
@@ -22582,7 +22690,10 @@
       "avionics/kicad/Observer/observer/TODO.md",
       "avionics/kicad/Observer/observer/WBS.md",
       "avionics/kicad/Observer/observer_nose_envelope.json",
+      "avionics/kicad/Observer/scripts/add_testpoints.py",
       "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py",
+      "avionics/kicad/Observer/scripts/area_budget.py",
+      "avionics/kicad/Observer/scripts/build_observer_sch.py",
       "avionics/kicad/Observer/scripts/gen_observer.py",
       "avionics/kicad/Observer/scripts/gen_observer_bth060_footprint.py",
       "avionics/kicad/Observer/scripts/gen_observer_carrier_pcb.py",
@@ -22597,6 +22708,12 @@
       "avionics/kicad/Observer/scripts/mod_observer_ds_pcb.py",
       "avionics/kicad/Observer/scripts/mod_observer_som_place.py",
       "avionics/kicad/Observer/scripts/mod_observer_trapezoid.py",
+      "avionics/kicad/Observer/scripts/observer_relink_pins.json",
+      "avionics/kicad/Observer/scripts/placement_by_function.py",
+      "avionics/kicad/Observer/scripts/placement_plan.py",
+      "avionics/kicad/Observer/scripts/placement_trial.py",
+      "avionics/kicad/Observer/scripts/step_heights.py",
+      "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py",
       "avionics/kicad/Observer/step/Observer.step",
       "avionics/kicad/PB2I_AM625_HEADER_CAPABILITIES.md",
       "avionics/kicad/PB2_HEADER_PINMAP.md",
@@ -23010,6 +23127,7 @@
       "avionics/kicad/HI6138_FOOTPRINT_VERIFICATION.md",
       "avionics/kicad/NoNFO-Pilot-PB2/README.md",
       "avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json",
+      "avionics/kicad/Observer/OBSERVER_CARGO_RESIZE.md",
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/Observer.pretty/DS_Camera_9P.kicad_mod",
@@ -23050,7 +23168,10 @@
       "avionics/kicad/Observer/observer/TODO.md",
       "avionics/kicad/Observer/observer/WBS.md",
       "avionics/kicad/Observer/observer_nose_envelope.json",
+      "avionics/kicad/Observer/scripts/add_testpoints.py",
       "avionics/kicad/Observer/scripts/apply_nose_outline_r2.py",
+      "avionics/kicad/Observer/scripts/area_budget.py",
+      "avionics/kicad/Observer/scripts/build_observer_sch.py",
       "avionics/kicad/Observer/scripts/gen_observer.py",
       "avionics/kicad/Observer/scripts/gen_observer_bth060_footprint.py",
       "avionics/kicad/Observer/scripts/gen_observer_carrier_pcb.py",
@@ -23065,6 +23186,12 @@
       "avionics/kicad/Observer/scripts/mod_observer_ds_pcb.py",
       "avionics/kicad/Observer/scripts/mod_observer_som_place.py",
       "avionics/kicad/Observer/scripts/mod_observer_trapezoid.py",
+      "avionics/kicad/Observer/scripts/observer_relink_pins.json",
+      "avionics/kicad/Observer/scripts/placement_by_function.py",
+      "avionics/kicad/Observer/scripts/placement_plan.py",
+      "avionics/kicad/Observer/scripts/placement_trial.py",
+      "avionics/kicad/Observer/scripts/step_heights.py",
+      "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py",
       "avionics/kicad/Observer/step/Observer.step",
       "avionics/kicad/PB2I_AM625_HEADER_CAPABILITIES.md",
       "avionics/kicad/PB2_HEADER_PINMAP.md",
@@ -23653,6 +23780,7 @@
       "tools/brief_l_fig.py",
       "tools/brief_l_lug_wall.py",
       "tools/brief_l_spring_tab.py",
+      "tools/brief_observer_fig.py",
       "tools/brief_od17_breach_fig.py",
       "tools/brief_q_esc_feed_fig.py",
       "tools/build_head_shell.py",
