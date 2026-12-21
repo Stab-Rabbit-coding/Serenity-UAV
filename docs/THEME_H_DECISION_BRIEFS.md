@@ -277,26 +277,26 @@ For either hazard, check the shed point with a hanging test load after every tri
 
 **Facts.**
 
-- **Servo bus** [REF-SENSOR-071 §7]: half-duplex asynchronous serial, no parity, 38,400 bps to 1 Mbps. Input high 2–5 V, low 0–0.45 V.
+- **Servo bus** [REF-SENSOR-071 §7]: half-duplex asynchronous serial, no parity, 38,400 bps to 1 Mbps. Input high 2–5 V, low 0–0.45 V; default rate 1 Mbps.
 - **Free pins:** On the winch gateway `J_FLEX` (spec §5.1), `FLEX_UART_TX/RX` (PA0/PA1, UART0) are free now that the load-cell ADC uses `FLEX_TTL_GPIO`. `FLEX_PWM_IO` drives the catch solenoid. No spare pin is confirmed for a direction line; spec open item 20 already asks for the ADC's second pin.
 - **Pin type:** The MSPM0G3507 datasheet (TI SLASEX6C, Table 6-2) lists PA0 (UART0_TX) and PA1 (UART0_RX) as 5 V-tolerant open-drain (ODIO, 1.62–5.5 V). For UART these pins need an external pullup to output high (datasheet §"ODIO" design note). UART0 also supports ISO 7816 smart-card mode (feature table). *(SLASEX6C is held at SecureControllers/datasheets/mspm0g3507.pdf; no REF-ID has been filed yet.)*
 
 | Check | **A: wired-AND bus, one pullup** | B: buffer pigtail with direction pin | C: reopen servo choice (RS-485 servo) |
 |---|---|---|---|
-| Electrical | PA0 and PA1 tied to the servo line with one pullup to +3V3 (or 5 V, which the ODIO pins tolerate). Open-drain TX cannot fight the servo, and firmware discards its own echo | 74LVC1G125-class tri-state, direction from a GPIO | Native differential bus, needs a transceiver |
-| Function | Rise time set by the pullup and line capacitance. Bench-test the baud rate; 1 Mbps may need a lower rate | Clean edges at 1 Mbps | Works, but no such fit exists today |
+| Electrical | PA0 and PA1 tied to the servo line with one pullup to +3V3 only (≥ 1 kΩ, ≤ 3 mA) and a 100–220 Ω series resistor in case the servo's (likely push-pull) driver collides with the MCU low; firmware discards its own echo. No 5 V pullup: nothing shows the servo line tolerates 5 V unpowered | 74LVC1G125-class tri-state, direction from a GPIO | Native differential bus, needs a transceiver |
+| Function | Servo default is 1 Mbps [REF-SENSOR-071 §7-4], at the ODIO pins' 1 MHz limit: first set the servo to a lower stored rate (115.2k–500k) on a bench rig, then run there | Clean edges at 1 Mbps | Works, but no such fit exists today |
 | Harness / mounting | No gateway board change; one resistor in the pigtail | Small pigtail board; needs a pin `J_FLEX` may not have | New servo envelope, new fit run |
 | Thermal | Negligible | Negligible | — |
 | Weight | < 0.04 oz (1 g) | ~0.07 oz (2 g) ESTIMATE | unknown |
 | Statics / canonical shape | Do not apply: signal wiring only | same | reopens packaging |
 
 **Recommend A.** It uses free pins and changes no board. The open-drain pins make a single-wire bus
-without a direction line, and both pins tolerate a 5 V line. Bench-test the baud rate and the
-pullup value before the harness is built.
+without a direction line. Re-rate the servo below 1 Mbps on the bench and confirm the pullup value
+before the harness is built.
 
 **Still unverified.**
 
-- The servo's own line pullup and its default baud rate.
+- The servo's line output stage and pullup (not in its spec).
 - The edge quality on the harness length.
 - Whether ISO 7816 mode or plain echo-discard is used in firmware.
 - File SLASEX6C as a REF entry.
@@ -319,3 +319,10 @@ the flanges (R 13), the servo and the solenoid (Z ±6 mm). It clears the R11 cab
 The pedestal tops are at axle +15 mm, so the bar floats 0.04 in (1 mm) above them. Raise both
 pedestal tops to +16 mm, or add 1 mm standoffs, so the bar bolts down at both ends (FMEA FM4). This
 is design work, not an owner decision.
+
+**Adversarial review (S7 briefs, two fresh-context rounds, 2026-12-20).** Round 1 flipped the bus
+brief (PA0/PA1 are 5 V-tolerant open-drain, so series-resistor half-duplex could not drive high),
+doubled the FM5 drift numbers, regraded aircraft loss to WARNING, moved FM5 from C to D (C's tab was
+undrawn), and found the keeper bar floating above the pedestals. Round 2 found no flip; it fixed the
+1 Mbps default, removed the 5 V pullup option, and added the series resistor. Strongest case against
+D: each trim step needs the seat removed, and seat access is not yet designed.
