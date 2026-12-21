@@ -24,6 +24,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 PLAN = "docs/plans/2026-11-07-001-feat-rev-u-completion-execution-plan.md"
 STERN = "docs/plans/2026-11-14-001-feat-nonfo-pilot-pb2-stern-stack-plan.md"
@@ -127,8 +128,9 @@ def wbs_index(repo: Path) -> dict[str, str]:
     return {k: v[0] for k, v in state.items()}
 
 
-def parse_decisions(plan: str) -> list[dict]:
-    rows, seen = [], {}
+def parse_decisions(plan: str) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    seen: dict[str, int] = {}
     sec = plan.split("## 5.", 1)[1].split("## 6.", 1)[0]
     for line in sec.splitlines():
         if not line.startswith("| OD-"):
@@ -170,13 +172,14 @@ def sprint_sections(plan: str) -> list[tuple[int, str, str]]:
     """(number, title, body) for S0-S54 except the S34-S41 range line."""
     sec = plan.split("## 6.", 1)[1].split("## 7.", 1)[0]
     hdr = re.compile(
-        r"^(?:### |- \*\*|\*\*)S(\d+)(–S\d+)? — ([^*\n]+?)(?:\*\*|$| — DONE)", re.MULTILINE
+        r"^(?:### |- \*\*|\*\*)S(\d+)(–S\d+)? — ([^*\n]+?)(?:\*\*|$| — DONE)",
+        re.MULTILINE,
     )
     hits = list(hdr.finditer(sec))
     out = []
     for i, m in enumerate(hits):
         end = hits[i + 1].start() if i + 1 < len(hits) else len(sec)
-        body = sec[m.start():end]
+        body = sec[m.start() : end]
         # stop at a theme heading so a sprint body does not swallow the next theme's intro
         body = re.split(r"\n### Theme ", body)[0]
         if m.group(
@@ -193,7 +196,7 @@ def stern_sections(text: str) -> list[tuple[int, str, str]]:
     out = []
     for i, m in enumerate(hits):
         end = hits[i + 1].start() if i + 1 < len(hits) else len(text)
-        body = re.split(r"\n## ", text[m.start():end])[0]
+        body = re.split(r"\n## ", text[m.start() : end])[0]
         out.append((int(m.group(1)), m.group(2).strip(), body))
     return out
 
@@ -231,7 +234,7 @@ def build_sprints(
     gitlog = run(["git", "log", "--format=%s", "--since=2026-11-07"], repo)
     secs = sprint_sections(plan)
     stern = stern_sections((repo / STERN).read_text())
-    rows = []
+    rows: list[dict[str, Any]] = []
     for n, title, body in secs + stern:
         is_stern = 34 <= n <= 41
         flat = " ".join(body.split())
