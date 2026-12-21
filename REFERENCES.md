@@ -3411,7 +3411,7 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 | **Date** | 2020-06-08 |
 | **Local copy** | `avionics/datasheets/feetech/Feetech_STS3032_spec_A0_2020-06-08.pdf` (MD5 b9875437ded809fc391373d8c93e3b2e), supplied by the owner 2026-12-20 |
 | **Values used** | Stall 3.5 / 4.5 kgf·cm at 4.8 / 6 V; rated 1.15 / 1.5 kgf·cm; stall 1.0 / 1.2 A; 20.6 g; 25T output OD 4.95 mm; gear 1/205; outline 31.9 mm along the shaft (body 27.5 + spline 3.4), ears 32 mm with output 8.21 mm from one end, body 23 x 12 mm, 4 x Ø2.5 ear holes |
-| **Cited in** | `current-specification/bom_revU.csv` STS3032-WINCH, `tools/winch_packaging_fit.py`, `airframe/stls/fuselage/cargo/generate_cargo_mounts.py`, `docs/CARGO_WINCH_SPECIFICATION.md` §3.1 note |
+| **Cited in** | `current-specification/bom_revU.csv` STS3032-WINCH, `tools/winch_packaging_fit.py`, `airframe/stls/fuselage/cargo/generate_cargo_mounts.py`, `docs/CARGO_WINCH_SPECIFICATION.md` §3.1 note, `docs/THEME_H_DECISION_BRIEFS.md` Brief S7-BUS |
 
 ### REF-SENSOR-070: Feetech STS3032-C036 product specification, edition A/0
 
