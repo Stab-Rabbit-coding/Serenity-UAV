@@ -24,3 +24,12 @@
     (condition "A.insideCourtyard('U5') && B.insideCourtyard('U5')")
     (constraint clearance (min 0.15mm))
 )
+
+# Ethernet line-side TVS (Infineon ESD101-B1-02ELS, 0201 TSSLP-2-4). The two
+# pads of one part are 0.14 mm apart by the datasheet land pattern (Fig. 11;
+# SecureControllers parts/ESD101-B1-02ELS.toml), under the 0.2 mm board default.
+# Scoped to the T*_D* line-side TVS footprints only.
+(rule "ESD101 0201 own-pad gap"
+    (condition "A.memberOfFootprint('T?_D?*') && B.memberOfFootprint('T?_D?*')")
+    (constraint clearance (min 0.12mm))
+)
