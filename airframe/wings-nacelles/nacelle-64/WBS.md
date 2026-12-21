@@ -20,7 +20,7 @@ The section preamble (owning plan, frozen values) stays in [`../tilt-spar/WBS.md
     3.95 g per pod, service paths foam-free behind 0.071 in dams. **ASSUMED: the four feed galleries** (no
     drawing fixes them). Skin 99.4 % at or above 0.057 in, thinnest 0.034 in; BOM `PRINT-NAC64-POD` 332.6 → 322.7 g. Open: NAC-64-ASM-POD-MANIFOLD. Record: plan 2026-12-19-001 FDM-U2.
     - [ ] **NAC-64-FDM-SKIN-THIN** — measure true normal skin at the 473 samples under 0.057 in and thicken any real shortfall; then draw the four feed galleries (per NAC-64-ESC-A-FEED).
-    - [ ] **NAC-64-ESC-A-FEED** — ESC A's 10 AWG jumpers have no legal path (logic-bay fit, 2026-12-20); C1 does not fit. **Owner chose Q6 2026-12-21** ([Brief Q](../../../docs/THEME_N_DECISION_BRIEFS.md); Q4e chosen 2026-12-20 and dropped: vane at az 268 hits the servo pocket, motor-2 phase leads fail bend/dam): thin-wall ETFE GS22759-34-10 jumpers from the built disconnect bay; A pair round the forward ring and up the outboard flank. Build open (channels, BOM row, ESC A housing wall 0.061 in < 0.076 in on main).
+    - [ ] **NAC-64-ESC-A-FEED** — ESC A's 10 AWG jumpers have no legal path (logic-bay fit, 2026-12-20); C1 does not fit. **Owner chose Q6 2026-12-21** ([Brief Q](../../../docs/THEME_N_DECISION_BRIEFS.md); Q4e chosen 2026-12-20 and dropped: vane at az 268 hits the servo pocket, motor-2 phase leads fail bend/dam): thin-wall ETFE GS22759-34-10 jumpers from the built disconnect bay; A pair round the forward ring and up the outboard flank. Build open (channels, BOM row).
 
 - [ ] **NAC-64-SERVO-01 — radial nacelle scale-up for QX-Motor 64 mm tandem EDFs.**
     Owner decision, 2026-10-01: scale the nacelle cross-section radially relative
