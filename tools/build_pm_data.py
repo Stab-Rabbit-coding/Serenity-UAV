@@ -179,7 +179,8 @@ def sprint_sections(plan: str) -> list[tuple[int, str, str]]:
     out = []
     for i, m in enumerate(hits):
         end = hits[i + 1].start() if i + 1 < len(hits) else len(sec)
-        body = sec[m.start() : end]
+        start = m.start()
+        body = sec[start:end]
         # stop at a theme heading so a sprint body does not swallow the next theme's intro
         body = re.split(r"\n### Theme ", body)[0]
         if m.group(
@@ -196,7 +197,8 @@ def stern_sections(text: str) -> list[tuple[int, str, str]]:
     out = []
     for i, m in enumerate(hits):
         end = hits[i + 1].start() if i + 1 < len(hits) else len(text)
-        body = re.split(r"\n## ", text[m.start() : end])[0]
+        start = m.start()
+        body = re.split(r"\n## ", text[start:end])[0]
         out.append((int(m.group(1)), m.group(2).strip(), body))
     return out
 
