@@ -17654,6 +17654,14 @@
       ],
       "archived": false
     },
+    "tools/build_pm_data.py": {
+      "description": "build_pm_data.py -- derive the Rev U command-center data from a Serenity-UAV checkout.",
+      "tags": [
+        "build-tooling",
+        "emi-hardening"
+      ],
+      "archived": false
+    },
     "tools/cargo_bay_envelope.py": {
       "description": "Measure the cargo bay's usable interior envelope, and gate the mission payload.",
       "tags": [
@@ -20307,6 +20315,7 @@
       "graphical-build-guide/REVN_BUILD_GUIDE_24IN.md",
       "graphical-build-guide/flight-phases/WBS.md",
       "tools/TOOL_REFERENCE.md",
+      "tools/build_pm_data.py",
       "tools/gen_todo_from_wbs.py",
       "tools/nacelle_mass_cg.py",
       "tools/precommit_index.py",
@@ -23892,6 +23901,7 @@
       "tools/brief_s7_fm5_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
+      "tools/build_pm_data.py",
       "tools/cargo_bay_envelope.py",
       "tools/cargo_bulkhead_context.py",
       "tools/cargo_duct_layout_fit.py",
