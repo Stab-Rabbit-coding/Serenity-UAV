@@ -788,7 +788,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     outer faces, so no circlip room -> BOM SHAFT-SS-4MM now 55 mm (FIXED). FM2 steel sleeve bore in the spool (OK).
     FM3 pedestal feet and the fairlead/anchor block through-bolt the panel with backing plates (OK). FM4 keeper bar
     over the spool needs Z >= ring top (axle +15 = Z 134) and would enter the R11 cable corridor (Z 135-159, Y 327-352);
-    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats OPEN (raise pedestal tops +1 mm). FM5:
+    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats OPEN (raise pedestal tops +1 mm). FM5: owner chose D 2026-12-21 (shim-stack seat, no set screw; geometry OPEN),
     Brief S7-FM5 (docs/THEME_H_DECISION_BRIEFS.md), owner decision pending; bus: Brief S7-BUS.
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
     still FAILS on pre-existing items: tilt controller board vs hull (83 mm3) and vs worm (1,003 mm3

@@ -221,6 +221,8 @@ now sits on an M3 set screw in a tapped hole in printed PA12-CF (`generate_cargo
 the catch-solenoid saddle band). **If nothing is decided:** vibration can turn the screw and the shed
 point drifts (figure); a screw that backs fully out is loose debris beside the spool and ratchet ring.
 
+**OWNER DECISION 2026-12-21 (Reep): D, fixed seat with shim stack.**
+
 **Bottom line.** Recommend **D: delete the set screw and set the preload with a shim stack under a
 fixed seat.** No part can turn or leave. 0.004 in (0.1 mm) shims trim in steps that are finer than
 one quarter turn of the screw. Second choice: **B**.
