@@ -111,18 +111,14 @@ X_BURY = 36.0  # housing base buried inside the skin (r), so the union is clean
 G1_BAYS: dict[str, list[dict[str, Any]]] = {
     # ESC A re-sited 2026-11-22 (keep-out frame fix): was 336 / 262, which put its power board
     # 2,229 mm3 into the trunnion gear cavity (inboard keep-out had been mirrored to az 180).
-    # Brief Q option Q4e (owner 2026-12-20): ESC A's boards swapped -- power to the dorsal slot
-    # (grown forward to Z 59.1), logic to az 210.  Was power 210 / 111.1-157.4, logic 268 /
-    # 67.4-105.4.  Order stays [power, logic].
-    "A": [{"az": 268.0, "z": [59.1, 105.4]}, {"az": 210.0, "z": [111.1, 149.1]}],
+    "A": [{"az": 210.0, "z": [111.1, 157.4]}, {"az": 268.0, "z": [67.4, 105.4]}],
     "B": [{"az": 78.0, "z": [73.4, 133.7]}, {"az": 136.0, "z": [135.4, 157.4]}],
 }
 Z_LOGIC_AFT = G1_BAYS["B"][1]["z"][1] + SKIN_WALL  # 159.3: one full wall aft of the logic board
 assert Z_LOGIC_AFT <= Z_F1_HOUSING - 0.4, "logic housing would reach the F1 nozzle housing"
 # ESC A takes the H1 housing too (owner 2026-12-06: its flat covers cut into the 2.64 mm (now
 # 2.67) power board envelope).  --esc selects the pair; the aft-most board's housing is squared
-# off one wall aft of it (ESC B: the logic board, Z 157.4 -> 159.3; ESC A: since Q4e its logic
-# board, Z 149.1 -> 151.0).
+# off one wall aft of it (ESC B: the logic board; ESC A: the power board, Z 157.4 -> 159.3).
 ESC = "B"
 
 

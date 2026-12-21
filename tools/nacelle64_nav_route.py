@@ -15,12 +15,10 @@ Owner decision 2026-12-19 (NAC-64-NAV-CROSS option A): the WS2812C nav-light 3-c
                   drawn in the repo either, WIRE-10AWG-MASS);
        pod side   fixed to the pod: out of the lune dorsally through the open bend chamber
                   (trunnion collar cut), clear of the feeds as they drop forward, up through the
-                  bore wall into the dorsal foam bay (az ~315), aft of ESC A's power bay and
-                  through the ESC A inter-board gallery (az 268 -> 234, laid; Brief Q4e,
-                  2026-12-20 -- it crossed the A logic bay before the board swap), forward
-                  through the outboard foam (az 234 -> 190), and on a 7.4 mm arc into the
-                  existing nav groove (az 180), which it follows down to the emitter pocket at
-                  NAV_LIGHT_Z;
+                  bore wall into the dorsal foam bay (az ~315), across the ESC A logic bay under
+                  its cover (az 300 -> 247), through the outboard foam (az 247 -> 190), and on a
+                  7.4 mm arc into the existing nav groove (az 180), which it follows down to the
+                  emitter pocket at NAV_LIGHT_Z;
   2. writes the pod-side polyline as an OpenSCAD include
      (airframe/openscad/nacelles/nav_wire_route_64mm_path.scad); the pod SCAD includes it and cuts
      nav_lead_channel() along it (owner 2026-12-19), and nav_wire_route_64mm.scad draws it;
@@ -34,13 +32,11 @@ from the spar mouth through the bend (offsets +/-2.75 mm, 5.5 mm wires), so a le
 ESC A - by 0.085 in (2.17 mm) (assembly check, 2026-12-19).  The dorsal lune lead exits without
 crossing a feed.  Cost: off the torsion axis it needs helix slack (reported).
 
-Why a laid stretch: around the duct at r 1.4-1.8 in (36-46 mm), between the spar mouth (az 0)
+Why the ESC A logic bay: around the duct at r 1.4-1.8 in (36-46 mm), between the spar mouth (az 0)
 and the light (az 180), the ESC bays, their discharge channel and the feed galleries close every
-foam path in both directions (slices mapped 2026-12-19).  Until Brief Q4e (owner 2026-12-20) the
-lead was laid across the ESC A logic bay; the swap put ESC A's power board in that bay, so the
-lead now crosses in the inter-board gallery between ESC A's two boards (open, under no board),
-and no longer lies in any ESC bay.  The lay inside the gallery is ASSUMED and needs owner
-review; it shares the gallery with ESC A's inter-board harness.
+foam path in both directions (slices mapped 2026-12-19).  The logic bay carries signal, not
+phase current, and opens radially under a removable cover, so the lead can be laid and clipped
+there.  The lay inside the bay is ASSUMED and needs owner review.
 
 Numbers (mm in the code; inches first in the report):
   NAV_WIRE_BORE 2.4: the pod's nav bore (nacelle_pod_64mm_tandem.scad).  The channel uses it.
@@ -106,20 +102,13 @@ CTRL = [
     ("c", [47.0, -10.0, 106.0]),
     ("c", [42.0, -14.0, 103.5]),
     ("c", [38.0, -20.0, 99.5]),              # through the collar-cut wall
-    ("c", [33.5, -27.0, 99.5]),              # dorsal foam bay, az ~321
-    # Brief Q4e (owner 2026-12-20): the dorsal slot is now ESC A's POWER bay (Z 59.1-105.4), so
-    # the lead no longer crosses it; it climbs aft of that bay into the ESC A inter-board gallery
-    # (az 210-268, Z 101.4-115.1; laid there: ASSUMED, owner review), leaves it through its
-    # forward face between the two A bays and runs forward of the A logic bay to the groove.
-    ("p", [44.0, 312.0, 103.5]),             # dorsal foam, climbing aft of the power bay
-    ("p", [43.0, 304.0, 107.5]),
-    ("p", [42.0, 292.0, 110.5]),
-    ("p", [41.0, 278.0, 110.5]),
-    ("p", [40.0, 264.0, 110.5]),             # into the gallery's az-268 end
-    ("p", [40.0, 250.0, 107.0]),             # laid through the gallery (ASSUMED)
-    ("p", [40.0, 237.0, 101.0]),             # out through its forward face
-    ("p", [40.0, 227.0, 94.0]),              # outboard foam, forward of the A logic bay
-    ("p", [40.2, 216.0, 90.5]),
+    ("c", [32.0, -31.0, 96.0]),              # dorsal foam bay, az ~316
+    ("c", [22.0, -41.0, 94.0]),              # ESC A logic bay, starboard-dorsal wall
+    ("p", [44.0, 282.0, 92.0]),              # in the bay (ASSUMED lay, under the cover)
+    ("p", [43.0, 262.0, 90.0]),
+    ("p", [40.0, 246.0, 89.0]),              # out through the bay's az-247 wall
+    ("p", [40.0, 232.0, 89.0]),              # outboard foam, under the A-power discharge channel
+    ("p", [40.2, 221.0, 89.3]),
     ("p", [40.6, 211.0, 90.4]),
     ("p", [41.0, 203.0, 92.0]),
 ]
@@ -277,10 +266,8 @@ def pod_check(pts: np.ndarray) -> dict:
         _render(g, tmp / f"{g}.stl")
         tm[g] = trimesh.load(tmp / f"{g}.stl", force="mesh")
     pod = pts[pts[:, 0] < X0 - 0.5]
-    sd = {g: trimesh.proximity.signed_distance(tm[g], pod) for g in ("esc", "trun", "nav", "gal")}
-    # B: laid in an ESC bay; G: laid in a feed gallery (Q4e, 2026-12-20); o: open chamber / groove
-    lab = np.where(sd["esc"] > 0, "B", np.where(sd["gal"] > 0, "G", np.where(
-        (sd["trun"] > 0) | (sd["nav"] > 0), "o", "c")))
+    sd = {g: trimesh.proximity.signed_distance(tm[g], pod) for g in ("esc", "trun", "nav")}
+    lab = np.where(sd["esc"] > 0, "B", np.where((sd["trun"] > 0) | (sd["nav"] > 0), "o", "c"))
     runs, i = [], 0
     while i < len(lab):
         if lab[i] == "c":
@@ -303,28 +290,21 @@ def pod_check(pts: np.ndarray) -> dict:
         "channel_length_mm": round(float(sum(np.linalg.norm(np.diff(r, axis=0), axis=1).sum()
                                              for r in runs)), 1),
         "in_esc_bay_length_mm": round(float(seg[(lab[:-1] == "B") & (lab[1:] == "B")].sum()), 1),
-        "in_gallery_length_mm": round(float(seg[(lab[:-1] == "G") & (lab[1:] == "G")].sum()), 1),
         "dam_vs_air_mm3": round(float((dam ^ L["air"]).volume()), 2),
         "channel_vs_air_mm3": round(float((ch ^ L["air"]).volume()), 2),
     }
-    for g in ("od17", "servo", "misc"):
+    for g in ("od17", "servo", "misc", "gal"):
         out[f"dam_vs_{g}_mm3"] = round(float((dam ^ L[g]).volume()), 2)
         out[f"channel_gap_to_{g}_mm"] = round(float(ch.min_gap(L[g], 10.0)), 2)
-
-    def pieces(cut):
-        out_p = []
-        for c in (dam ^ cut).decompose():
-            if c.volume() < 0.05:
-                continue
-            v = np.asarray(c.to_mesh().vert_properties)[:, :3].mean(0)
-            out_p.append({"mm3": round(float(c.volume()), 1),
-                          "az_deg": round(float(np.degrees(np.arctan2(v[1], v[0])) % 360), 0),
-                          "z_mm": round(float(v[2]), 1)})
-        return out_p
-    # Where the dam meets a cut the lead is laid through, only its entry and exit are expected:
-    # since Q4e (2026-12-20) the ESC A inter-board gallery (az ~268 and ~210), and no ESC bay.
-    out["dam_meets_esc_cuts"] = pieces(L["esc"])
-    out["dam_meets_gal_cuts"] = pieces(L["gal"])
+    pieces = []
+    for c in (dam ^ L["esc"]).decompose():
+        if c.volume() < 0.05:
+            continue
+        v = np.asarray(c.to_mesh().vert_properties)[:, :3].mean(0)
+        pieces.append({"mm3": round(float(c.volume()), 1),
+                       "az_deg": round(float(np.degrees(np.arctan2(v[1], v[0])) % 360), 0),
+                       "z_mm": round(float(v[2]), 1)})
+    out["dam_meets_esc_cuts"] = pieces   # expected: the bay entry (az ~300) and exit (az ~247) only
     return out
 
 
@@ -383,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
     ok = res["bend_ok"] and res["lune_fits"]
     if pc:
         ok = ok and pc["dam_vs_air_mm3"] < 0.5 and all(
-            pc[f"dam_vs_{g}_mm3"] < 0.5 for g in ("od17", "servo", "misc"))
+            pc[f"dam_vs_{g}_mm3"] < 0.5 for g in ("od17", "servo", "misc", "gal"))
     return 0 if ok else 1
 
 

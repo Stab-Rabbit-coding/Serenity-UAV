@@ -133,9 +133,7 @@ def iterate(z_min, tag):
 # optimiser's ESC mass estimate, from esc80_cooptimize at pivot 109.73 / z_min 49.41.
 # ESC A re-sited 2026-11-22 with the keep-outs in the optimiser's own frame (bays 210 / 268,
 # centroid 110.3; was 336 / 262, 109.9, inside the trunnion gear cavity).  ESC B is H1-housed.
-# Brief Q option Q4e (owner 2026-12-20): ESC A's boards swapped (power 268 / Z 59.1-105.4, logic
-# 210 / Z 111.1-149.1); mean of the two bay centres (as esc80_cooptimize z_centre_mm) 106.2.
-G1_ESC_Z = {"A": 106.2, "B": 125.0}
+G1_ESC_Z = {"A": 110.3, "B": 125.0}
 G1_ESC_G = 47.6
 
 
