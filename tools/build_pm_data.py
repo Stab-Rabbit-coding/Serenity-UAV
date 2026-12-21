@@ -221,8 +221,15 @@ def build_sprints(repo: Path, plan: str, decisions: list[dict], idx: dict[str, s
         if n == 8 and status == "Not started":
             status = "Retired in part"
         evidence = f"plan {ps[1]}: {ps[2]}" if ps else f"WBS {closed}/{len(ids)} named items closed (heuristic)"
-        if ps and not (n == 2 and False):
+        if ps:
             status = ps[0]
+        else:
+            # a commit subject that names this sprint means work landed, even where an owner gate is open
+            subj = [l for l in gitlog.splitlines() if re.search(rf"\bS{n}\b", l)]
+            if subj and status in ("Blocked (owner decision)", "No work recorded"):
+                status = "In progress"
+                named = [l for l in subj if re.search(rf"\bS{n}:", l)] or subj
+                evidence = f"commit: {named[0][:140]}"
         last = re.findall(r"Status (20\d\d-\d\d-\d\d)", flat) + re.findall(r"Open, (20\d\d-\d\d-\d\d)", flat)
         rows.append({
             "sprint": f"S{n}", "n": n, "theme": THEME_NAMES[theme_of(n)], "title": re.sub(r"\s*\[(?:STD|ADV)[^\]]*\]", "", re.sub(r"[`*]", "", title)).rstrip("."),
