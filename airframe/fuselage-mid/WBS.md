@@ -769,6 +769,30 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
 - [x] **Void formers for the optional chin pour** — `tools/gen_cargo_void_formers.py`, 4 STLs. *(done 2026-09-15; 5 STLs from 2026-09-16 — `node_bay` added)*
 - [x] **D-T5-3 — avionics nodes in the cargo section** — CLOSED 2026-09-16 (Rev T5e): all four nodes placed and proven — FC2/FC3 aft strip Y 99.5..121.5 / Z 87..124; CN2/CN3 flat on the chin floor Y −58..0 / Z 66..88 on `chin_node_shelf.stl` (4 floor bosses merged). The chin FLANKS were measured short three times (2026-09-15 ×2, 2026-09-16); the shoulder pockets were rejected (55 × 31 window). `docs/CARGO_SECTION_LAYOUT.md` §0/§3a.
 - [ ] **WINCH-D — `CARGO_WINCH_SPECIFICATION.md` Rev D**: twin-drum bridle at Y 55.5, lines at X −200.75/−138.95, drums Z 133.4..149.4, pedestal bosses at X −211.75/−127.95.
+- [ ] **WINCH-PANEL-FIT** — [STD] S7 2026-12-20: `tools/winch_packaging_fit.py` now tests the H1-B
+    panel station (X 0, Y 356.5, axle Z 119.0, stack mirrored, servo to starboard) and FAILS: the servo's
+    outboard end cuts the starboard lower wall (X -59..-66.5, Z 108-123, Y 370-386, up to 0.05 in2 per
+    slice); no Y 346-362 or Z 119-131 clears it. A 0.30 in (7.5 mm) port shift clears the hull and all
+    other cargo items but puts the drum off the fairlead plane. DECIDED 2026-12-20 (owner): winch AND fairlead
+    (and hook recess, line guard) shift 0.30 in to port (WINCH_X 7.5); winch_packaging_fit PASS, duct tool fails only on
+    the Observer (Theme A resize). Ledger lateral CG -0.2 -> 0.0 mm. Snatch-block 2:1 rig was chosen, then WITHDRAWN 2026-12-20 (owner rule: the line
+    shall fail safe with a controlled shed that avoids entanglement; an anchored end cannot shed a snag without
+    power). Single line, winch and fairlead 0.30 in port, slip 8.0 N; payload CG 0.30 in port (about 2.4 oz-in roll
+    trim, ESTIMATE). Snatch parts and anchor hardware removed; heaviest payload T/W back to 1.20.
+    FINAL 2026-12-20 (owner): servo -> Feetech STS3032 standard (REF-SENSOR-071; owner chose over C036); clears hull
+    centred, so winch, fairlead and payload are back on the centreline (WINCH_X 0). Saves 39 g. Open: price, cradle
+    retention strap, confirm the TTL bus on J_FLEX (spec 5.1.1), torque at 5.4 V is an interpolation.
+    FINDING: with 39 g less aft of the pivot, hover_trim_rcs projected CG is 1.263 mm aft of the pivot against the
+    R23 window 1.265-2.701 mm: 0.002 mm forward of it (test_hover_trim_rcs fe_move fails; G2/OD-23 watch item).
+    Containment check vs the generated parts (2026-12-20): FM1 axle was 46 mm against 49 mm across the pedestal
+    outer faces, so no circlip room -> BOM SHAFT-SS-4MM now 55 mm (FIXED). FM2 steel sleeve bore in the spool (OK).
+    FM3 pedestal feet and the fairlead/anchor block through-bolt the panel with backing plates (OK). FM4 keeper bar
+    over the spool needs Z >= ring top (axle +15 = Z 134) and would enter the R11 cable corridor (Z 135-159, Y 327-352);
+    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats OPEN (raise pedestal tops +1 mm). FM5: owner chose D 2026-12-21 (shim-stack seat, no set screw; geometry OPEN),
+    bus: owner chose S7-BUS B 2026-12-21 (buffer pigtail + direction pin; pin OPEN). Brief S7-FM5 (docs/THEME_H_DECISION_BRIEFS.md), owner decision pending; bus: Brief S7-BUS.
+    `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
+    still FAILS on pre-existing items: tilt controller board vs hull (83 mm3) and vs worm (1,003 mm3
+    each side, TC-BOARD), chin nodes N1/N3 vs hull (11 mm3), gap-only on the chin shelf and N4.
 - [ ] **WINCH-PKG-01 — ★ owner decision: the Rev C1 winch stack does not fit the one-piece forward hull as specified (2026-11-07, `tools/winch_packaging_fit.py`, Claude Opus 5.5).** At the layout reservation (X 0, Y 14.04 in (356.5 mm), axle Z 8.72 in (221.4 mm)) the SPT5425LV clashes with the hull wall by 0.37 in² (241 mm²) of section and both pedestals and the solenoid also clash; 523 hull-clear placements exist (X −2.36…1.57 in (−60…40 mm)) but none of the 30 nearest the payload centre is clear of the tilt-actuator worm/motor/brake (up to 0.354 in³ (5,800 mm³)). Options (a) aft/low spool + bridle/fairlead, (b) right-angle or belt servo, (c) move the tilt hardware, (d) two spools. Detail: `docs/CARGO_WINCH_SPECIFICATION.md` §3.11. Blocks the six Rev C winch STLs and their BOM mesh sync. Exit: one option chosen, stack clear of hull + layout solids in the tool (exit 0).
 - [ ] **OBS-CARGO — cargo Observer tray SCAD in hull frame** (envelope PLACED 2026-09-16, Rev T5e: standing behind the payload box at Y 108.5..128.5, Z 14.2..85, X_CL ± 38.4; 4 belly bosses merged at (X_CL ± 30, Y 112.5 / 117), M2.5). Re-author `cargo_vera_faraday.scad` (legacy Y-as-dorsal frame) to these bosses, with the 28 mm nadir camera on the tray's top edge looking forward-down through the clamshell aperture (hoist monitor; no belly window).
 - [x] **T5e — tilt bracket re-cut** — DONE 2026-09-16. The tilted-motor idea was tried in `cargo_layout_fit.py` and REJECTED (a coaxial motor's gap to the wheel tip is `WORM_PD/2 − MOTOR_D/2 − m` at any worm angle, and a worm swung ≥ 5° aft lands on the port hoist line at Y 55.5). Built instead: Pololu 20D 25:1 CB (#3712) + six-start m1 Ø26 worm (C 33, 144 °/s no-load), motor 2.0 mm above the wheel tip. Closes **T5d-1**; also found and closed **T5d-2** (T5b board rails ran through the worm — board now on the web's OUTBOARD face, Y 55..97.9 / Z 83..119.5) and **T5d-3** (web not cut for the worm; brake guide straddled the web). Shell re-merged (287.2 cm³ / 301.6 g), all gates PASS, STLs exported (bracket 16.3 g, worm 6.0, wheel 6.9, guide 2.1, chin shelf 9.4).
@@ -1465,11 +1489,16 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     J-GW-DOOR-TRAY dropped. Hover AUW 7,061 -> 6,986 g (15.57 -> 15.40 lbm). The hull mesh keeps
     the door opening until TEDF-10 fuses the skin, so the ledger understates hull mass until then.
     Still for U14: rename CAN-PERIPH-GW-DOOR to the RCS gateway; FOAM-GASKET-CARGO to the panel gasket.
+- [ ] **HULL-FDM-SKIN** — [ADV] Theme H (owner 2026-12-20), mass reduction plan: re-shell the
+    entire fuselage to 0.060 in PA12-CF20 skin + 0.50 in 2 lbm/ft3 pour foam (FDM-U2, AGENTS §7) except
+    where otherwise justified in writing; move the ledger and BOM printed-part density from DuraForm
+    PA CF 1.11 g/cc to PA12-CF 1.08 g/cc (`tools/fdm_materials.py`, REF-MAT-019). Re-report AUW and
+    T/W (payload case at the 1.2 floor). Plan Rev U Theme H addition 2026-12-20.
 - [ ] **HATCH-FAST-1** — [STD] Belly service panel fasteners (owner direction 2026-11-16): captive
     quarter-turn panel fasteners in metal receptacles retained in the printed frame (no thread in the
     printed plastic), captive in the panel, panel tethered or hinged, rated cycle life set by the
     owner at G1 (planning figure 1,000 cycles, ASSUMED). Source and verify the exact part against
-    its datasheet before naming it (requires verification). Part of TEDF-10/TEDF-11; bench test AE9
+    its datasheet before naming it (requires verification). 2026-12-20 (owner: the fasteners shall carry the winch and cargo): `tools/belly_panel_fastener_load.py` sets the demand, panel 79 x 126 mm, 10 fasteners, winch 164 g + Observer + payload on it. Governing case slung at the slip shed x snatch 2.0: 1.33 lbf limit, 5.32 lbf (23.7 N) ultimate per fastener (joint FOS 4.0); line-break containment 21.9 lbf (97.5 N) per fastener. MINIMUM SPEC (owner 2026-12-20): each fastener and its receptacle in the printed frame shall carry >= 5.32 lbf (23.7 N) ultimate tension in flight and shall hold >= 21.9 lbf (97.5 N) line-break containment without the panel releasing (ASSUMED n 3.0, snatch 2.0, 4-fastener share, prying 1.3). Fastener selection is a Theme H deliverable. Part of TEDF-10/TEDF-11; bench test AE9
     in the P3 bench phase.
     - 2026-12-19, owner (issue #335 thread): some cargo-bay requirements need parts attached to
       the panel itself. The winch stays on the cargo-bay floor (KD7); the fairlead sits where the

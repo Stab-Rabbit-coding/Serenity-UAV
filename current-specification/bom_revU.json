@@ -436,14 +436,27 @@
       "Ref": "SPT5425LV-WINCH-LS2",
       "Description": "Cargo winch servo — SPT5425LV converted with LibreServo v2, rotation-limit pin removed, RS-485 bus, encoded continuous rotation",
       "Category": "Cargo",
-      "Qty": "1",
+      "Qty": "0",
       "Unit_Mass_g": "60",
-      "Total_Mass_g": "60",
+      "Total_Mass_g": "0",
       "Supplier": "Amazon / AliExpress (servo) + github.com/Stab-Rabbit-coding/LibreServo_v2 (board, self-build)",
       "Supplier_PN_or_Search": "SPT5425LV 25kg digital servo metal gear",
       "Est_Unit_Price_USD": "13.00",
-      "Est_Total_Price_USD": "13.00",
-      "Notes": "2026-08-02 (docs/CARGO_WINCH_SPECIFICATION.md Rev C): supersedes both the retired N20-WINCH gearmotor (Rev P/Q/R) and the never-procured STS3215 (Rev B) in this reconciled BOM — see REFERENCES.md REF-SENSOR-012 (superseded) and REF-SENSOR-013/014. Drives the both-ends-supported spool through a lost-motion dog coupler (torque only, no radial load); paired with the LC-ADC (ADS1231) load cell for line tension and AK7455 for true spool position. ⚠ Stall current not yet published — see REFERENCES.md Open Standards Verification Items."
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "REPLACED 2026-12-20 by STS3032-WINCH (owner): its 40.5 mm body cut the starboard lower hull wall with the spool on the centreline. 2026-08-02 (docs/CARGO_WINCH_SPECIFICATION.md Rev C): supersedes both the retired N20-WINCH gearmotor (Rev P/Q/R) and the never-procured STS3215 (Rev B) in this reconciled BOM — see REFERENCES.md REF-SENSOR-012 (superseded) and REF-SENSOR-013/014. Drives the both-ends-supported spool through a lost-motion dog coupler (torque only, no radial load); paired with the LC-ADC (ADS1231) load cell for line tension and AK7455 for true spool position. ⚠ Stall current not yet published — see REFERENCES.md Open Standards Verification Items."
+    },
+    {
+      "Ref": "STS3032-WINCH",
+      "Description": "Cargo winch servo — Feetech STS3032 standard single-shaft, 12-bit magnetic encoder 360 deg, TTL half-duplex serial bus, 4.5 kgf·cm stall @ 6 V",
+      "Category": "Cargo",
+      "Qty": "1",
+      "Unit_Mass_g": "20.6",
+      "Total_Mass_g": "20.6",
+      "Supplier": "Feetech (feetech.cn) / distributors",
+      "Supplier_PN_or_Search": "STS3032",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "REF-SENSOR-071 (Feetech spec A/0, dated 2020-06-08): 31.9 mm along shaft, ears 32 mm, 23 x 12 mm body, 25T OD 4.95 output, 1.2 A stall @ 6 V, 3.5 kgf·cm @ 4.8 V; about 4.0 kgf·cm at RAIL-2 5.4 V by linear interpolation (ESTIMATE) vs 3.2 required. Price not sourced. Owner 2026-12-20 chose standard STS3032 over C036; spool and fairlead on the centreline."
     },
     {
       "Ref": "SOL-CATCH-5V",
@@ -473,16 +486,16 @@
     },
     {
       "Ref": "SHAFT-SS-4MM",
-      "Description": "4mm OD A2 stainless rod, 46mm — winch fixed spool axle",
+      "Description": "4mm OD A2 stainless rod, 55mm — winch fixed spool axle",
       "Category": "Structural Hardware",
       "Qty": "1",
-      "Unit_Mass_g": "4.6",
-      "Total_Mass_g": "4.6",
+      "Unit_Mass_g": "5.5",
+      "Total_Mass_g": "5.5",
       "Supplier": "Amazon / AliExpress / McMaster-Carr",
-      "Supplier_PN_or_Search": "4mm A2 stainless steel rod 46mm",
+      "Supplier_PN_or_Search": "4mm A2 stainless steel rod 55mm (circlip grooves 0.5 mm deep, 1.5 mm outboard of each pedestal)",
       "Est_Unit_Price_USD": "2.00",
       "Est_Total_Price_USD": "2.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.2; stationary, clamped at both pedestals; new stock item (project's stocked 3mm CF rod is unsuitable in a press-fit bearing race)"
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.2; stationary, clamped at both pedestals; new stock item (project's stocked 3mm CF rod is unsuitable in a press-fit bearing race); S7 2026-12-20: lengthened from 46 mm -- pedestal outer faces span 49 mm (X -24..25), so a 46 mm axle left no room for the FM1 circlips"
     },
     {
       "Ref": "SPRING-PAWL",
@@ -1542,69 +1555,69 @@
       "Description": "cargo_winch_pedestal_port.stl — Port axle clamp + bearing seat + SPT5425LV case cradle, CF-PETG",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "18",
-      "Total_Mass_g": "18",
+      "Unit_Mass_g": "38.1",
+      "Total_Mass_g": "38.1",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_motor_mount.stl (N20 cantilever mount, violated both-ends spool support). Servo case cradle parameterised on the SPT5425LV 40.5x20x40.5mm envelope (REF-SENSOR-013). NOT YET GENERATED — generator implementation open (airframe/fuselage-mid/WBS.md §1.1.1.2.1a item 11); mesh-validate per root AGENTS.md §7 before committing an STL. 0.15mm / 40% gyroid / 4 walls."
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_motor_mount.stl (N20 cantilever mount, violated both-ends spool support). Servo case cradle parameterised on the SPT5425LV 40.5x20x40.5mm envelope (REF-SENSOR-013). NOT YET GENERATED — generator implementation open (airframe/fuselage-mid/WBS.md §1.1.1.2.1a item 11); mesh-validate per root AGENTS.md §7 before committing an STL. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 31.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
       "Description": "cargo_winch_pedestal_stbd.stl — Stbd axle clamp + bearing seat + pawl pivot boss + solenoid mount, CF-PETG",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "20",
-      "Total_Mass_g": "20",
+      "Unit_Mass_g": "21.7",
+      "Total_Mass_g": "21.7",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls."
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 20 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-SPOOL-R2",
       "Description": "cargo_winch_spool_r2.stl — Dyneema winch spool, CF-PETG, twin MR84ZZ bearing counterbores + integral 24-tooth ratchet ring, no anchor slot",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "16",
-      "Total_Mass_g": "16",
+      "Unit_Mass_g": "8.4",
+      "Total_Mass_g": "8.4",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_spool.stl (PETG, N20 D-bore + Dyneema anchor slot — both belonged to the retired design and the anchor slot defeated the overload line-shed requirement R5). Deliberate wear/sacrificial part (§3.8) — mark as a consumable with a spare in the field kit. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid."
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_spool.stl (PETG, N20 D-bore + Dyneema anchor slot — both belonged to the retired design and the anchor slot defeated the overload line-shed requirement R5). Deliberate wear/sacrificial part (§3.8) — mark as a consumable with a spare in the field kit. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 16 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-PAWL",
       "Description": "cargo_winch_pawl.stl — sawtooth ratchet pawl lever, CF-PETG",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "2",
-      "Total_Mass_g": "2",
+      "Unit_Mass_g": "0.3",
+      "Total_Mass_g": "0.3",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.4. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls."
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.4. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-DOG-COUPLER",
       "Description": "cargo_winch_dog_coupler.stl — lost-motion servo-to-spool dog coupler, CF-PETG",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "3",
-      "Total_Mass_g": "3",
+      "Unit_Mass_g": "1.6",
+      "Total_Mass_g": "1.6",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.2/§3.3; isolates the servo from radial load — no radial or moment load reaches the servo output spline. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls."
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.2/§3.3; isolates the servo from radial load — no radial or moment load reaches the servo output spline. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-FAIRLEAD",
-      "Description": "cargo_winch_fairlead.stl — line exit guide, 10mm throat radius, PETG",
+      "Description": "cargo_winch_fairlead.stl — line exit fairlead, 10 mm lip radius, at X +7.5 (0.30 in port) under the tilt pivot",
       "Category": "Printed Part",
       "Qty": "1",
       "Unit_Mass_g": "3",
@@ -1613,7 +1626,7 @@
       "Supplier_PN_or_Search": "PETG — see FIL-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.6; keeps a shed line clear of the flange. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 25% gyroid."
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.3 and §8 note (single line, owner 2026-12-20) Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 8.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-GPS-RETENTION",

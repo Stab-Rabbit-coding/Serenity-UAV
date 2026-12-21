@@ -181,7 +181,7 @@ shape, each with a picture and vectors where loads or motion are involved (owner
 | OD-12 | 2026-10-18 branch reconciliation | avionics "Reconcile 2026-10-18" | S21 |
 | OD-13 | SLS vendor + quotes; source for part prices — **SUPERSEDED 2026-12-19 by OD-26 (FDM)** | BOM, §6.5 | S27 |
 | OD-14 | PE review of the Operator's Manual v0.1 | docs §0.10.3 | S28 |
-| OD-15 | Winch shed threshold vs maneuver envelope | fuselage-mid ★ | S7 |
+| OD-15 | Winch shed threshold vs maneuver envelope — **DECIDED 2026-12-20 (owner): keep the 8.0 N (1.80 lbf) shed point; slung-load flight limited to 2.5 g** (8 oz payload sheds at 3.6 g) | fuselage-mid ★ | S7 |
 | OD-18 | NoNFO-Pilot-PB2 bus architecture — **DECIDED 2026-11-14: B+** | avionics §1.11 NFP-OD18 | S34 |
 | OD-19 | PACE re-balance from node capability and loading (owner direction 2026-11-14) — **DECIDED 2026-11-14: option B** (`docs/PACE_REBALANCE_BRIEF.md`) | avionics §1.11 NFP-OD19 | S34 |
 | OD-20 | USB Wi-Fi module part (TACCO and NoNFO-Pilot-PB2) — **DECIDED 2026-11-14: Ezurio Sterling-LWB5+ solder-down, USB mode** | avionics §1.11 NFP-OD20 | S35 |
@@ -485,6 +485,15 @@ VERIFY parts, `validate_stls.py` audit, placeholders ↔ BOM, rear skid SCAD, MA
 shell SCADs, fuselage-joints items (Book tray mount, door-servo pads, inner neck guidance).
 - Exit: `validate_stls.py` 0 failures on live STLs; every PRINT-* row maps to an STL. −18.
 - Est. 1 / 1 / 2.
+
+**Theme H addition 2026-12-20 (owner) — hull FDM skin and density, mass reduction.** Re-shell the whole
+fuselage to the FDM-U2 skin: 0.060 in PA12-CF20 with 0.50 in of 2 lbm/ft³ pour foam behind it,
+except where a written justification (load path, service path, cooling or wiring channel, clearance)
+says otherwise. Price every printed part at the PA12-CF density of `tools/fdm_materials.py`
+(REF-MAT-019, 1.08 g/cm³) instead of the retired SLS DuraForm PA CF 1.11 g/cm³ in the ledger.
+Part of the mass reduction plan (payload T/W at the 1.2 floor). WBS HULL-FDM-SKIN.
+- Exit: hull meshes re-shelled and baked; every exception listed with its reason; ledger and BOM on
+  the FDM density; AUW and T/W re-reported against the 1.2 floor.
 
 ### Theme G — Landing gear (`airframe/landing-gear/WBS.md`)
 

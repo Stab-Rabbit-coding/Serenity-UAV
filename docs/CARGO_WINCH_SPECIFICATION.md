@@ -98,6 +98,20 @@ payload hanging under the aircraft. This is the concrete reason R3 exists.
 
 ### 3.1 Motor — SPT5425LV + LibreServo v2 (Rev C; supersedes the Rev B STS3215 selection)
 
+> **SUPERSEDED 2026-12-20 (owner): Feetech STS3032, standard single-shaft (REF-SENSOR-071;
+> the dual-shaft C036, REF-SENSOR-070, was also offered and also fits).** On the
+> belly panel the SPT5425LV's 40.5 mm body cut the starboard lower hull wall with the
+> spool on the centreline (`tools/winch_packaging_fit.py`). The STS3032 is
+> 31.9 mm along the shaft, 32 x 12 mm across the ears, mounted long side aft, and clears the hull and every other
+> cargo item with the spool and the fairlead on the centreline. Stall 4.5 kgf·cm at
+> 6 V and 3.5 at 4.8 V, so about 4.0 kgf·cm at RAIL-2 5.4 V (linear interpolation,
+> ESTIMATE) against the 3.2 kgf·cm requirement (§4.2); rated 1.5 kgf·cm at 6 V against
+> 1.06 kgf·cm at the flange radius. 20.6 g (was 60 g). Native half-duplex TTL serial bus,
+> which is what `J_FLEX` was built for, so the RS-485 transceiver item (§5.1.1) falls away
+> (to confirm in §5). It has a 12-bit magnetic encoder, but its multi-turn count is lost
+> at power-off, so the AK7455 spool encoder (§3.7) stays. Stall current 1.2 A at 6 V
+> (published, replaces the 1.2 A placeholder). The text below is the SPT5425LV record.
+
 **Rev C change.** The winch servo is now an **SPT5425LV** standard hobby servo body
 with its factory control PCB replaced by **LibreServo v2** (the
 `stab-rabbit-coding` fork), converting it into a serial-bus servo with a 360°
@@ -286,6 +300,17 @@ pedestal; 18 mm from pivot to tooth contact; spring seat at 15 mm from pivot.
 a **set-screw-adjustable** seat in the starboard pedestal so the slip threshold
 can be trimmed on the bench, because printed-part friction cannot be predicted
 closer than about ±30 %.
+
+> **WITHDRAWN 2026-12-20 with the 2:1 rig (single line restored; slip stays
+> 8.0 N, spring 1.0 N).** Former note: the slip shall shed at 4.0 N
+> (0.90 lbf) of line tension, half the single-line 8.0 N, so the load still sheds
+> at 8.0 N (1.80 lbf). The cam-out tooth force scales with the pawl spring force
+> for a fixed undercut and lever ratio (friction held constant), so the planning
+> spring is **0.5 N ± 0.1 N** installed (ESTIMATE, linear scaling); the bench
+> trim with the set screw against a hanging test load sets the final value. The
+> solenoid pull requirement (2.5 × spring) stays met. With the 8 oz payload the
+> line carries 1.11 N, 3.6 × below the shed point, as before. Check on the bench
+> that 0.5 N still re-seats the pawl under the vibration environment (open).
 
 ### 3.5 Catch actuator — fail-safe by construction
 
@@ -1020,6 +1045,58 @@ See §3.3. All six are new STLs from
 ---
 
 ## 8. Open Items
+
+> **Note:** OD-15 decided 2026-12-20 (owner): the slip shed point stays at
+> 8.0 N (1.80 lbf). With the 8 oz (227 g) payload the line sheds at about 3.6 g,
+> so flight with a slung load is limited to 2.5 g load factor, which keeps
+> margin below the shed point. This load-factor limit belongs in the operating
+> limits of the Operator's Manual.
+>
+> **Belly panel fastener minimum spec (owner 2026-12-20):** with the winch on the
+> panel (H1-B), each captive quarter-turn fastener and its receptacle shall carry
+> at least 5.32 lbf (23.7 N) ultimate tension, and shall hold 21.9 lbf (97.5 N)
+> at line break without the panel releasing. Source: `tools/belly_panel_fastener_load.py`
+> (WBS HATCH-FAST-1). Fastener selection is a Theme H deliverable.
+>
+> **SUPERSEDED 2026-12-20 (owner): single line restored.** A fixed or commanded
+> anchor cannot shed a snag without power, so the paid-out line would stay tied to
+> the hull (entanglement). Owner rule: the line shall fail safe with a controlled,
+> not catastrophic, shed that avoids entanglement; the single line does this with
+> no power (slip pays out tooth by tooth, then the line leaves the drum, §3.6).
+> With the STS3032 servo (§3.1 note) the winch and the fairlead are on the
+> centerline, so the slung load adds no roll trim. Slip stays 8.0 N; pawl spring 1.0 N.
+> The withdrawn 2:1 text follows for the record.
+>
+> ~~2:1 snatch-block rig (owner 2026-12-20):~~ the winch and fairlead sit 0.30 in (7.5 mm) to port of the
+> centerline (servo clearance to the starboard wall). The line runs from the
+> drum through the fairlead, down round a snatch block on the cargo hook, and
+> back up to an anchor on the hull 0.30 in to starboard, so the load hangs on
+> the centerline. Consequences, each a requirement until the hardware is built:
+> 1. **Anchor release (R5).** A fixed anchor would hold a snagged load after the
+>    line pays off the spool. The anchor shall carry its own fail-safe solenoid
+>    release, fired by the same shed command. As in §3.5 the de-energised state
+>    is the safe state: a spring holds the pin IN (load held) and the pull
+>    solenoid withdraws it only while commanded. Releasing on loss of power would
+>    drop the load (WARNING, §3.10). Note this makes the anchor half of the shed
+>    commanded, not passive like the slip: a snag shed now needs power and the
+>    shed command (firmware item, avionics WBS).
+> 2. **Slip setting.** Each line carries half the load, so the slip shall be
+>    reset to 4.0 N (0.90 lbf) of line tension to keep shedding the load at
+>    8.0 N (1.80 lbf), the OD-15 point; the 2.5 g slung-flight limit stands.
+> 3. **Reach.** The 1,500 mm of line gives about 2.4 ft of hook travel (half
+>    the line less the fairlead-to-anchor run). More line, if needed, fits the
+>    4.8 mm of unused drum width (to be checked).
+> 4. **Hoist speed** halves at the hook for the same spool speed.
+> 5. **Belly panel:** the anchor is a second load point beside the fairlead;
+>    the fastener minimum spec is unchanged (total load the same).
+> Parts to design (S7): snatch block on the hook, anchor boss with release.
+>
+> **CLOSED 2026-12-20 (2:1 rig withdrawn, no anchor):** ~~Open: anchor release drive.~~ Every `J_FLEX` net on the winch
+> gateway is in use (§5.1), so the second solenoid has no output. It cannot share
+> the catch FET: the catch retracts on every pay-out, and the anchor must open
+> only on a shed. It needs one more switched output (a second AO3400 + SS34 and
+> a gateway GPIO, or a channel on another cargo-bay gateway). That is a board or
+> harness decision for Theme A; until it is made, the 2:1 rig has no snag shed.
 
 1. **★ CONTAINMENT — implement all five FM fixes before any flight with a slung
    load (§3.10.3).** Circlip grooves + external circlips (FM1, replaces the

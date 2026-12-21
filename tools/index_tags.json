@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -2616,6 +2616,22 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_winch_motor_mount.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -2624,7 +2640,39 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_winch_pawl.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_pedestal_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_winch_spool.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -2704,7 +2752,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/generate_cargo_mounts.py": {
-      "description": "generate_cargo_mounts.py",
+      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See CLAUDE.md.",
       "tags": [
         "structural"
       ],
@@ -4593,6 +4641,20 @@
       "archived": false
     },
     "avionics/datasheets/feetech/6391731564544371956530548.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/feetech/Feetech_STS3032-C036_spec_A0_2024-01-12.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "avionics-hardware"
+      ],
+      "archived": false
+    },
+    "avionics/datasheets/feetech/Feetech_STS3032_spec_A0_2020-06-08.pdf": {
       "description": "PDF document",
       "tags": [
         "avionics-hardware"
@@ -10582,7 +10644,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (255 items)",
+      "description": "Bill of materials, CSV (256 items)",
       "tags": [
         "bom",
         "specification"
@@ -10590,7 +10652,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (255 items)",
+      "description": "Bill of materials, JSON (256 items)",
       "tags": [
         "bom",
         "specification"
@@ -11973,6 +12035,13 @@
       "tags": [
         "documentation",
         "power"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_s7_fm5_shed_drift.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
       ],
       "archived": false
     },
@@ -17432,6 +17501,13 @@
       ],
       "archived": false
     },
+    "tools/belly_panel_fastener_load.py": {
+      "description": "Belly service panel fastener loads with the winch and Cargo Observer on the panel (H1-B).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/bhd02_option_study.py": {
       "description": "BHD-02 option study: geometry and loads for the three owner decisions.",
       "tags": [
@@ -17555,6 +17631,13 @@
       ],
       "archived": false
     },
+    "tools/brief_s7_fm5_fig.py": {
+      "description": "Brief S7-FM5 figure: winch slip shed point vs pawl-spring set-screw drift.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/build_head_shell.py": {
       "description": "build_head_shell.py \u2014 apply head-shell features (bosses + aperture cuts) to",
       "tags": [
@@ -17594,7 +17677,7 @@
       "archived": false
     },
     "tools/cargo_layout_fit.py": {
-      "description": "cargo_layout_fit.py -- measure a proposed cargo-section equipment layout",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -18925,6 +19008,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_belly_panel_fastener_load.py": {
+      "description": "Tests for tools/belly_panel_fastener_load.py.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py": {
       "description": "Tests for tools/brief_l_spring_tab.py, and a pin that the ESC bay envelope agrees.",
       "tags": [
@@ -19625,6 +19715,7 @@
       "docs/figures/brief_q_esc_feed_checks.png",
       "docs/figures/brief_q_esc_feed_exact.json",
       "docs/figures/brief_q_esc_feed_options.json",
+      "docs/figures/brief_s7_fm5_shed_drift.png",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
       "docs/figures/nacelle64_bay_stud_interaction.png",
@@ -21014,8 +21105,14 @@
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_motor_mount.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pawl.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pedestal_port.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
@@ -21405,8 +21502,14 @@
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_motor_mount.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pawl.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pedestal_port.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
@@ -22236,6 +22339,8 @@
       "avionics/datasheets/ezurio/ezurio-datasheet-sterling-lwb5plus-v5.2.pdf",
       "avionics/datasheets/ezurio/ezurio-guide-dvk-lwb5plus-v2.1.pdf",
       "avionics/datasheets/feetech/6391731564544371956530548.pdf",
+      "avionics/datasheets/feetech/Feetech_STS3032-C036_spec_A0_2024-01-12.pdf",
+      "avionics/datasheets/feetech/Feetech_STS3032_spec_A0_2020-06-08.pdf",
       "avionics/datasheets/feetech/feetech-sts3215-c018.pdf",
       "avionics/datasheets/hirose/hiro-s-a0003496442-1.pdf",
       "avionics/datasheets/holt/hi-1573.pdf",
@@ -23766,6 +23871,7 @@
       "tools/auw_ledger.py",
       "tools/bake_hull_frame.py",
       "tools/bay_a_thermal_budget.py",
+      "tools/belly_panel_fastener_load.py",
       "tools/bhd02_option_study.py",
       "tools/bhd10_aft_strip_options.py",
       "tools/blender_drawing_views.py",
@@ -23783,6 +23889,7 @@
       "tools/brief_observer_fig.py",
       "tools/brief_od17_breach_fig.py",
       "tools/brief_q_esc_feed_fig.py",
+      "tools/brief_s7_fm5_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
       "tools/cargo_bay_envelope.py",
@@ -23967,6 +24074,7 @@
       "tools/tests/test_bay_a_fwd_mounts.py",
       "tools/tests/test_bay_a_fwd_routes.py",
       "tools/tests/test_bay_a_thermal_budget.py",
+      "tools/tests/test_belly_panel_fastener_load.py",
       "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_cargo_duct_layout_fit.py",
       "tools/tests/test_check_agents_size.py",

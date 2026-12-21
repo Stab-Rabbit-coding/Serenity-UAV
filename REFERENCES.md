@@ -3402,6 +3402,28 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 | **Cited in** | `docs/WIFI_MODULE_OD20_BRIEF.md` |
 | **Openness / sourcing** | Login-gated, not under NDA; supplied by the owner 2026-11-14. |
 
+### REF-SENSOR-071: Feetech STS3032 product specification, edition A/0
+
+| Field | Value |
+|---|---|
+| **Title** | STS3032 servo product specification (standard single-shaft), edition A/0 |
+| **Publisher** | Feetech (Shenzhen Feite Model Co.) |
+| **Date** | 2020-06-08 |
+| **Local copy** | `avionics/datasheets/feetech/Feetech_STS3032_spec_A0_2020-06-08.pdf` (MD5 b9875437ded809fc391373d8c93e3b2e), supplied by the owner 2026-12-20 |
+| **Values used** | Stall 3.5 / 4.5 kgf·cm at 4.8 / 6 V; rated 1.15 / 1.5 kgf·cm; stall 1.0 / 1.2 A; 20.6 g; 25T output OD 4.95 mm; gear 1/205; outline 31.9 mm along the shaft (body 27.5 + spline 3.4), ears 32 mm with output 8.21 mm from one end, body 23 x 12 mm, 4 x Ø2.5 ear holes |
+| **Cited in** | `current-specification/bom_revU.csv` STS3032-WINCH, `tools/winch_packaging_fit.py`, `airframe/stls/fuselage/cargo/generate_cargo_mounts.py`, `docs/CARGO_WINCH_SPECIFICATION.md` §3.1 note, `docs/THEME_H_DECISION_BRIEFS.md` Brief S7-BUS |
+
+### REF-SENSOR-070: Feetech STS3032-C036 product specification, edition A/0
+
+| Field | Value |
+|---|---|
+| **Publisher** | Shenzhen Feetech RC Model Co., Ltd., *Product Specification STS3032-C036*, edition A/0, dated 2024-01-12, 8 pages |
+| **Official access** | Feetech (www.feetech.cn); no public URL validated (owner-supplied copy) |
+| **Local copy** | `avionics/datasheets/feetech/Feetech_STS3032-C036_spec_A0_2024-01-12.pdf` (owner-supplied 2026-12-20, MD5 726863be4f9f185c13f6855de8cab320) |
+| **Section applied** | 5 Electrical (stall 3.5 / 4.5 kgf·cm at 4.8 / 6 V, stall current 1.0 / 1.2 A, rated 1.15 / 1.5 kgf·cm, 4-7.4 V); 6 Mechanical (32 x 12 x 27.5 mm, 20.6 g, 25T OD 4.95 mm output, 12-bit magnetic encoder, 1/205); 7 Control (half-duplex asynchronous serial, 38.4 kbps-1 Mbps, position/load/speed/voltage/temperature feedback, multi-turn mode not retained at power-off); 9 Outline drawing (37.2 mm flange to flange, 33.15 mm, 23 x 19 mm section, 6-M2 and 8-M2 face holes) |
+| **Cited in** | `docs/CARGO_WINCH_SPECIFICATION.md` section 8 note, `current-specification/bom_revU.csv` STS3032-C036-WINCH, `tools/winch_packaging_fit.py`, `airframe/stls/fuselage/cargo/generate_cargo_mounts.py` |
+| **Openness / sourcing** | Manufacturer spec sheet, supplied by the owner; Chinese manufacturer (US-standards precedence not applicable to a COTS servo spec). |
+
 ### REF-SENSOR-069: Ezurio DVK-LWB5+ development kit user guide, v2.1
 
 | Field | Value |
