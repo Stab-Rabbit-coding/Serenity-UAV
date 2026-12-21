@@ -292,8 +292,9 @@ For either hazard, check the shed point with a hanging test load after every tri
 | Weight | < 0.04 oz (1 g) | ~0.07 oz (2 g) ESTIMATE | unknown |
 | Statics / canonical shape | Do not apply: signal wiring only | same | reopens packaging |
 
-**OWNER DECISION 2026-12-21 (Reep): B, buffer pigtail with a direction pin.** Needs a free `J_FLEX`
-pin for direction (open, with spec open item 20).
+**OWNER DECISION 2026-12-21 (Reep): A, wired-AND with one 3.3 V pullup.** Reep first chose B, then
+re-chose A after `J_FLEX` was found to have no free pin for a direction line (5 signal pins, winch needs 6
+with B).
 
 **Recommend A.** It uses free pins and changes no board. The open-drain pins make a single-wire bus
 without a direction line. Re-rate the servo below 1 Mbps on the bench and confirm the pullup value
