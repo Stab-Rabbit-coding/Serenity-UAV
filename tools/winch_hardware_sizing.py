@@ -45,7 +45,8 @@ MU = (0.15, 0.25, 0.35)                 # printed on printed, ASSUMED band
 LOCK_FACE_DEG = 8.0
 
 # Spring: Lee Spring CI 012E 05 S; catalog values from a search excerpt, UNVERIFIED
-SPRING = {"pn": "Lee Spring CI 012E 05 S", "od": 0.180, "wire": 0.012, "free": 0.500,
+SPRING_PN = "Lee Spring CI 012E 05 S"
+SPRING = {"od": 0.180, "wire": 0.012, "free": 0.500,
           "solid": 0.086, "rate": 1.42, "max_load": 0.57}
 SPRING_N, SPRING_TOL_N = 1.0, 0.2
 SHIM_IN = 0.004                         # McMaster 98126A017: 0.125 ID x 0.1875 OD x 0.004 in
@@ -152,7 +153,7 @@ def spring() -> bool:
     tau = wahl * 8 * f1 / LBF * dm / (math.pi * s["wire"] ** 3) / 1000
     step = s["rate"] * SHIM_IN * LBF
     ok = length[1] > s["solid"] and f1 / LBF < s["max_load"]
-    print(f"3) {s['pn']}: engaged {f0 / LBF:.3f} lbf ({f0:.2f} N) at {length[0]:.3f} in "
+    print(f"3) {SPRING_PN}: engaged {f0 / LBF:.3f} lbf ({f0:.2f} N) at {length[0]:.3f} in "
           f"({length[0] * IN:.2f} mm); released {f1 / LBF:.3f} lbf ({f1:.2f} N) at "
           f"{length[1]:.3f} in ({length[1] * IN:.2f} mm); solid {s['solid']:.3f} in; "
           f"max {s['max_load']:.2f} lbf\n"
