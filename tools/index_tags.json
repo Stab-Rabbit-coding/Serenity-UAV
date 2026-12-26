@@ -2625,6 +2625,14 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_winch_clutch_collar.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -2666,6 +2674,22 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_pressure_plate.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_winch_ratchet_ring.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -2761,7 +2785,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/generate_cargo_mounts.py": {
-      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See CLAUDE.md.",
+      "description": "generate_cargo_mounts.py",
       "tags": [
         "structural"
       ],
@@ -10653,7 +10677,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (260 items)",
+      "description": "Bill of materials, CSV (266 items)",
       "tags": [
         "bom",
         "specification"
@@ -10661,7 +10685,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (258 items)",
+      "description": "Bill of materials, JSON (264 items)",
       "tags": [
         "bom",
         "specification"
@@ -12068,6 +12092,27 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_s7_pawl_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_s7_pawl_layout.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_s7_pawl_options.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/h1_esc_housing_canonical.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -12418,6 +12463,13 @@
       "archived": false
     },
     "docs/figures/trunnion_interface_part2.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/winch_pawl_engagement.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -19407,6 +19459,13 @@
       ],
       "archived": false
     },
+    "tools/winch_hardware_sizing.py": {
+      "description": "winch_hardware_sizing.py -- cargo winch checks on the committed parts (Theme H S7).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/winch_packaging_fit.py": {
       "description": "winch_packaging_fit.py -- does the Rev C1 cargo winch fit the one-piece forward hull?",
       "tags": [
@@ -19770,6 +19829,9 @@
       "docs/figures/brief_q_esc_feed_exact.json",
       "docs/figures/brief_q_esc_feed_options.json",
       "docs/figures/brief_s7_fm5_shed_drift.png",
+      "docs/figures/brief_s7_pawl_checks.png",
+      "docs/figures/brief_s7_pawl_layout.png",
+      "docs/figures/brief_s7_pawl_options.png",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
       "docs/figures/nacelle64_bay_stud_interaction.png",
@@ -19820,6 +19882,7 @@
       "docs/figures/trunnion_interface_mass.png",
       "docs/figures/trunnion_interface_part1.png",
       "docs/figures/trunnion_interface_part2.png",
+      "docs/figures/winch_pawl_engagement.png",
       "docs/figures/wing_xfoil/root146_182000.txt",
       "docs/figures/wing_xfoil/s1223_182000.txt",
       "docs/figures/wing_xfoil/tip220_131000.txt",
@@ -21161,12 +21224,15 @@
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_clutch_collar.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_motor_mount.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_pawl.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_pedestal_port.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pressure_plate.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_ratchet_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
@@ -21559,12 +21625,15 @@
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_clutch_collar.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_motor_mount.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_pawl.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_pedestal_port.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_pedestal_stbd.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_pressure_plate.stl",
+      "airframe/stls/fuselage/cargo/cargo_winch_ratchet_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
@@ -24183,6 +24252,7 @@
       "tools/via-stitcher.py",
       "tools/via-stitcher2.py",
       "tools/wbs_burndown.py",
+      "tools/winch_hardware_sizing.py",
       "tools/winch_packaging_fit.py",
       "tools/wing_airfoil_integrity.py",
       "tools/wing_airfoil_variants.py",

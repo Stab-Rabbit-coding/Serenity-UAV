@@ -314,6 +314,167 @@ before the harness is built.
 - A harness drawing row.
 - A bench test item.
 
+## Brief S7-PAWL — How the winch holds, sheds and releases (2026-12-26)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation here **must be independently reviewed and accepted by a
+> properly qualified individual** before it is applied to any system carrying risk to life or safety.
+
+<!-- -->
+
+> [!CAUTION]
+> **This brief informs engineering judgment; it does not replace it.** Applying unreviewed results to
+> real hardware carries a risk of equipment damage or property loss.
+
+**OWNER DECISION 2026-12-26: C, one clutch, two springs.** Built the same day: see `docs/CARGO_WINCH_SPECIFICATION.md` §3.2 to §3.8. Three
+things changed while drawing it. A turning steel tube replaces the fixed axle, because the servo bore had cut away the axle's port
+clamp. Trapped cross pins replace the clips. Two nested pairs of springs replace the two springs, so one broken washer
+leaves 67 % of the force, not 50 %. The figures and numbers below are the brief as decided.
+
+**Question.** How shall the cargo winch hold its load with no power, shed a snagged line at 1.80 lbf
+(8.0 N, OD-15), and let the line out on command?
+
+**Trigger.** WBS WINCH-PAWL-REDESIGN: as drawn, the pawl never engages the ratchet
+(`tools/winch_hardware_sizing.py`). **If nothing is decided,** the winch cannot be printed.
+
+**Bottom line.** Recommend **C: one greased clutch, pressed by two springs, sets the shed load, and the
+pawl only locks.** A stuck servo command cannot drive the line out past the pawl, and one broken spring does not drop
+the 8 oz load in steady flight unless friction has also fallen by more than 43 %.
+
+**Bound by.** OD-15 (1.80 lbf shed, slung flight to 2.5 g); normally engaged catch that needs power to
+pay out (spec R2, R4); shed with no power and no entanglement (R5, owner 2026-12-20); a printed part,
+not the servo, takes the overload (R8); containment (R10); root `AGENTS.md`: redundancy where feasible, shims, no adjusting screw (Brief S7-FM5 D).
+
+### What we found
+
+1. **The specified pawl and clutch add up.** Spec §3.8 puts a 0.53 lbf-in (0.060 N·m) clutch between
+   the servo and the drum, and says the servo's drag then drops out of the shed load. The clutch's own
+   drag does not. A shedding drum must push the pawl out **and** slip the clutch, so the line sheds
+   at 3.11 lbf (13.8 N), not 1.80 lbf (8.0 N). Computed: (0.0824 + 0.060) N·m / 10.3 mm.
+2. **That is nearly all the spare lift.** The heaviest payload case has 3.24 lbf (14.4 N) of thrust
+   above its weight (computed from `auw_ledger.json`).
+3. **No solenoid was found that meets the specification** (0.56 lbf (2.5 N) at 0.12 in (3 mm), 0.2 A).
+   The nearest small 5 V part found pulls about 0.18 lbf (0.8 N; 80 gf) at 3 mm and draws 1.1 A
+   (Adafruit 2776, search excerpt, UNVERIFIED).
+4. **Two more overlaps in the committed parts** (measured, mesh boolean): the solenoid saddle cuts the
+   ratchet ring by 7.3 mm³, and the coupler pins run 0.04 in (1 mm) past the drum slots.
+
+### Options
+
+![Torque path of each option](figures/brief_s7_pawl_options.png)
+
+- **A — As specified.** Redraw the pawl so it engages, with a 25° face so it can cam out; add the §3.8 clutch.
+- **B — Shared.** Same parts as A, with the clutch at 0.44 lbf-in (0.050 N·m) and the pawl at 0.29 lbf-in
+  (0.032 N·m). The two add to 1.80 lbf (8.0 N) at the line.
+- **C — One flat clutch, two springs.** The servo coupler and the ratchet ring are both keyed to the steel hub sleeve. The
+  drum turns on that sleeve and is held by two greased friction faces, pressed by two nested springs that each carry about half the force.
+  The pawl locks the ring and never slips.
+- **D — No pawl, no solenoid (reopens R2 and R4).** C's clutch alone; the unpowered servo gears must hold the load.
+- **E — One toothed clutch.** C's layout, with 24 face teeth (30° ramps) in place of the lining. The drum clicks round at the shed load.
+
+![Option C layout](figures/brief_s7_pawl_layout.png)
+
+### Hazards
+
+> **WARNING:** Keep people clear of a slung load. A shed drops it by design, and a clutch or pawl that slips
+> early lets it run down. A clutch that sticks, or line caught in it, lets a snag hold the aircraft and can
+> destroy it. Check the shed load with a hanging weight after assembly, after any trim, and before each slung flight.
+
+### Six checks
+
+![Six checks](figures/brief_s7_pawl_checks.png)
+
+Each option is trimmed with a hanging weight, then friction drifts by ±30 % (ASSUMED, the spec §3.4 figure).
+Trim friction is 0.25 for printed faces and 0.10 for C and D's greased lining (both ASSUMED). The g values use the 8 oz (227 g) payload.
+
+| Check | A: as specified | B: shared | **C: one clutch, two springs** | D: no pawl | E: toothed clutch |
+|---|---|---|---|---|---|
+| **Statics:** shed load and band | 3.11 lbf (13.8 N); 2.21–4.54 lbf (9.8–20.2 N). **Fails OD-15** | 1.80 lbf (8.0 N); 1.27–2.54 lbf (5.7–11.3 N) | 1.80 lbf (8.0 N); 1.24–2.38 lbf (5.5–10.6 N) | As C | 1.80 lbf (8.0 N); 1.33–2.52 lbf (5.9–11.2 N) |
+| **Statics:** friction change it can take before it slips at 2.5 g / exceeds the spare lift | −73 % / +3 % | −31 % / +47 % | −29 % / +73 % | As C | −36 % / +50 % |
+| **Statics:** one part lost, friction 30 % down (a steady load needs 1 g) | Holds 2.6 g on the pawl, 1.8 g on the clutch† | Holds 1.0 g on the pawl, 1.5 g on the clutch†. **A lone pawl that skips once averages 0.3 g, so the load runs out** | **Whole clutch lost: drops the load.** One spring broken: holds 1.2 g (1.8 g at trim friction) | As C | Clutch lost: drops the load |
+| **Function:** servo commanded out by mistake, pawl still engaged (R4) | Pawl holds an empty line; an 8 oz load is at its limit | **The clutch overpowers the pawl: the load goes down** | **Locked** | No lock | Locked |
+| **Function:** servo gears free-wheel with power off | Holds 2.6 g low on the pawl | Holds only 1.0 g low | **No effect; the pawl holds the ring** | Drops the load | No effect |
+| **Function:** drag once slipping, nominal / low (the load weighs 0.50 lbf (2.2 N)) | 1.31 / 0.92 lbf (5.8 / 4.1 N) | 1.09 / 0.76 lbf (4.9 / 3.4 N) | 1.80 / 1.24 lbf (8.0 / 5.5 N) | As C | 0.70 / 0.47 lbf (3.1 / 2.1 N): **can run away** |
+| **Function:** low end, held / paying out | 4.4 g / 1.8 g | 2.55 g† / 1.53 g | 2.48 g / 2.48 g | 2.48 g, servo powered | 2.7 g / 2.7 g |
+| **Structural integrity** (required 4) | Not drawn | Not computed for its own tooth; the clutch keeps servo stall off it | Servo stalled on a seated pawl: ring tooth FS 7.1, pawl arm FS 6.8 | Load path ends in the servo gears | As C; face teeth wear at each click |
+| **Mechanism interactions** | Not drawn; clutch has no space allotted | Drawn, no overlaps, but its pawl spring seat must move 0.07 in (1.8 mm) to reach its setting | Drawn: no overlaps with the pawl seated, half or fully lifted. Hull and cargo items clear by 0.04 in (1 mm) or more | Fewest parts | Drawn; needs spring travel in a 0.08 in (2 mm) space |
+| **Weight and balance** (affected parts, ESTIMATE) | 1.66 oz (47 g) | 1.66 oz (47 g) | 1.59 oz (45 g) | 0.77 oz (22 g) | 1.59 oz (45 g) |
+| **Canonical shape** | Does not apply: inside the hull | same | same | same | same |
+
+† Only if the unpowered servo resists the clutch torque: UNVERIFIED.
+
+The overlap check leaves out the bearings, keys, wound line, C's retaining clips at both sleeve ends, magnet and sensor, and the link from pawl to
+solenoid. **C has only 0.004 in (0.1 mm) for a clip at the coupler end and 0.02 in (0.5 mm) at the ring end, so the parts must be re-spaced along the axle.**
+
+CG: the parts sit within 1.6 in (40 mm) of the aircraft CG, so even D's saving of 0.9 oz (25 g) moves it by less than 0.006 in (0.15 mm).
+
+**How C works.** A snag pulls the drum round against the linings, so the line runs out under a steady drag and then
+leaves the drum. If the snag lets go first, the clutch stops the load. To pay out, the servo winds in about 1.5° to
+unload the pawl, the solenoid lifts it, and the servo lowers the load. The servo is stronger than the clutch, so at its rated torque it can unload the pawl.
+
+### Recommendation
+
+**C.** You asked for a controlled shed, not a catastrophic one. C's computed drag stays at the shed load while the line runs out. Its pawl is a
+true lock, so neither a stuck command nor a free-wheeling servo lets the load down while the pawl is seated.
+It holds the same paying out as held (2.48 g at the low end, just under the 2.5 g limit), and it has one setting to trim.
+Your shims move to the clutch springs, and the solenoid needs only 0.09 lbf (0.4 N).
+
+**The strongest case against C.** Everything hangs on one clutch. Two springs cover a broken spring, but not a lost retaining clip, a sheared key or a
+missing lining: any of those drops the load, and the pawl cannot stop it. The clips therefore need a positive backstop, which is not yet drawn.
+A broken spring is silent: the shed load halves to 0.90 lbf (4.0 N), a maneuver above 1.2 to 1.8 g drops the load, and only the weight check before flight reveals it.
+With both springs sound and friction down 60 %, C still holds 1.4 g; with one broken it does not hold (0.7 g).
+
+**B is the closest rival.** It keeps some hold if the whole clutch fails, but only in perfectly steady flight. It needs you to relax R4, because the servo can drive
+the line out past its pawl. It also depends on the unpowered servo's drag, needs two trims, and its pawl locks solid if its friction rises about 87 %.
+
+### Adversarial review
+
+Fresh-context reviews tried to break each recommendation. Every one returned "stands with changes".
+
+| Finding | Answer |
+|---|---|
+| 1 (on C, dry): friction alone drops the load if oiled | **Fixed:** lining greased from the start; one-part-lost row and second spring added |
+| 1: stalled servo loads the ratchet tooth; sleeve friction left out; roller and toothed clutches missing | **Fixed:** both computed; E added. Roller pawl **open** |
+| 1: fit check covered part of the assembly | **Open:** see "Not yet drawn or sized" |
+| 1: no hazard callout; CG shift missing | **Fixed** |
+| 2 (on E): drag after a click is too low, so the load runs away; spring space and small printed teeth doubtful | **Fixed:** E no longer recommended |
+| 2: line can enter the clutch gap | **Open:** shroud not drawn |
+| 3 (on C, greased): a lost spring drops the load; a rebalanced B not considered | **Fixed:** B rebalanced, drawn and recommended for review 4; C given a second spring |
+| 3: steady drag assumes sliding friction equals static friction; stopping distance and heat not computed | **Open:** listed below |
+| 4 (on B): the servo can drive the line out past the engaged pawl, against R4; a lone pawl runs away after one skip; B leans on unmeasured servo drag | **Fixed:** three rows added; recommendation returned to C |
+| 4: B's spring seat is drawn for the wrong force; overlap check leaves parts out | **Fixed** in the table; B's seat not redrawn |
+| 4: the "friction fit alone" rule in `AGENTS.md` covers printed joints, not clutches | **Fixed:** no longer held against C |
+| 5 (on C, two springs): the one-spring hold is conditional; no room drawn for the clips; 2.5 g while paying out overclaimed; a broken spring is silent | **Fixed** in the text and table; clip space, spring split and trim step **open** below |
+
+### Still unverified
+
+- **Clutch parts:** no lining, grease or spring is selected. The two springs together must press with about 10 lbf (45 N) in a 0.08 in (2 mm) space; if no pair fits, the drum gets narrower or the winch wider. Each spring must carry 40 to 60 % of the force, or losing the stronger one drops the load. Only one spring envelope is modeled, and a broken piece jamming the gap is not assessed. US 5,964,334 (search excerpt) gives 0.05–0.14 for wet friction materials; C uses 0.10.
+- **Sliding friction** is taken equal to static friction. With one spring broken and friction 30 % down, the load runs away if sliding friction is below about 81 % of static. Stopping distance after a slip, and clutch heat, are not computed.
+- **Sticking after months at rest.** If friction doubles, B's pawl locks; C sheds at 3.79 lbf (16.9 N), above the 3.24 lbf (14.4 N) of spare lift.
+- **Low end:** B holds 2.55 g and C 2.48 g at −30 % friction, against the 2.5 g limit. Neither has real margin.
+- **Trim step and wear:** one 0.004 in (0.1 mm) shim, or that much lining wear, could shift the shed load by about 10 % (ESTIMATE). Creep of a greased clutch under vibration is not tested.
+- **Line in the clutch:** the 0.02 in (0.5 mm) line must not reach the lining. A shroud is not yet drawn.
+- **Impact:** the pawl dropping onto a turning ring.
+- **Solenoid:** pull, current, size and duty cycle. It would draw 1.1 A against 0.2 A in the power budget.
+- **Servo drag when unpowered:** not published. A, B and D depend on it; C does not while the pawl is seated.
+- **Not yet drawn or sized:** sleeve and washer keys, clips, bearings, a positive stop for the pawl pin, the spool-angle magnet and sensor, and the assembly order. The dog plate and coupler are not sized for servo stall.
+- **Print orientation:** the strength values need the ring and pawl printed flat; this must go on the drawings.
+- **2.5 g while paying out:** OD-15 does not say whether it applies then. It matters most for A and B.
+- **Payload:** OD-15 uses 8 oz (227 g); spec §4.1 still says 14 oz (400 g). At 14 oz, C's low end is 1.4 g.
+
+### What each option commits us to
+
+- **A:** a reversal of OD-15, plus the pawl redraw and a clutch design.
+- **B:** a similar rebuild, two bench trims, a servo-drag test, R4 relaxed, and a lower g limit while paying out.
+- **C:** new drum, ring, coupler, pawl and starboard pedestal; spec §3.3–§3.8 rewritten; lining, grease and two springs sourced; a longer keyed sleeve (1.08 in (27.5 mm) drawn, 0.98 in (25 mm) specified) with a backstopped clip at each end;
+  a bench test of the shed load new, worn, oily, after a rest and with one spring removed; a hanging-weight check before each slung flight.
+- **D:** a bench test of the unpowered servo first; R2 and R4 withdrawn; servo powered the whole time a load is slung.
+- **E:** as C, plus a spring with travel, a wear test, and a drop test to show the load stops after a click.
+
+Regenerate: `python3 tools/brief_winch_pawl.py --hull --fig` at commit 8a29f9b (PR 352). The tool was removed when the parts it
+compared were replaced; `tools/winch_hardware_sizing.py` checks the built design.
+
 ## FM4 keeper bar — clearance measured; seats still to add (2026-12-20)
 
 A 1 mm aluminum keeper strap over the spool (Y 353.5–359.5 mm, Z 135–136 mm, about 0.04 in (1 mm)
