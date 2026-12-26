@@ -214,8 +214,8 @@ def checks() -> None:
     s = b.solids(kind="C")
     for n, col in (("pedestal", GRAY), ("drum", GRAY), ("ring", BLUE), ("solenoid", GOLD),
                    ("pawl", RED), ("coupler", GOLD), ("keeper bar", "k")):
-        lo, hi = s[n].bounds
-        rect(a, -hi[0], -lo[0], lo[1], hi[1], col, n, 0.18)
+        near, far = s[n].bounds
+        rect(a, -far[0], -near[0], near[1], far[1], col, n, 0.18)
     rect(a, -15, 5, 15.5, 48.5, GREEN, "Cargo Observer envelope (Y to 65.5)", 0.25)
     rect(a, -56.9, -25, -8.2, 23.8, GOLD, None, 0.18)
     a.text(-41 / IN, 8 / IN, "servo", ha="center", fontsize=8)
