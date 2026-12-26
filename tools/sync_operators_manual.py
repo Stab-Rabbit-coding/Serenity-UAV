@@ -302,7 +302,7 @@ def blocks(v: dict[str, str]) -> dict[str, str]:
             "| --- | --- | --- |",
             f"| AUW, two cells + payload | {v['auw_pl_lbm']} lbm ({v['auw_pl_g']} g) | Provisional |",
             f"| AUW, two cells, no payload | {v['auw_np_lbm']} lbm ({v['auw_np_g']} g) | Provisional |",
-            f"| T/W (payload / no payload) | {v['tw_pl']} / {v['tw_np']} | Computed; no tandem loss |",
+            f"| T/W (payload / no payload) | {v['tw_pl']} / {v['tw_np']} | Computed; includes the 0.9 tandem factor |",
             f"| Hover current, two cells + payload | {v['i_PLANNING_pl']} A planning ({v['i_NOMINAL_pl']} A nominal) | Computed |",
             f"| Hover endurance to RTH trigger | {v['t_PLANNING_pl']} s planning ({v['t_NOMINAL_pl']} s nominal) with payload; {v['t_PLANNING_np']} s / {v['t_NOMINAL_np']} s without | Computed |",
             f"| Hover endurance, three cells, no payload | {v['t_PLANNING_3c']} s planning ({v['t_NOMINAL_3c']} s nominal) | Computed |",

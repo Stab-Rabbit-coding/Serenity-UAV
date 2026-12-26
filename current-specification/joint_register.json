@@ -42,7 +42,10 @@
     "HW-NOZ64-LINKAGE": "nozzle servo linkage lump (link, spring, bellcrank, pins; 3.5 g ASSUMED): its joint is analysed in tools/nozzle_servo_linkage.py and is not yet a register entry (open)",
     "BRG-6704ZZ": "retired at Rev U (Qty 0): the 64 mm trunnion uses BRG-6804ZZ, registered in J-NAC-TRUNNION-BRG",
     "CORD-NOZ64-SPRING": "spring cord, tied (ring groove knot to the housing anchor rib); not a torqued joint",
-    "SHIM-PAWL": "Preload shims inside the spring pocket; not a joint (same as SPRING-PAWL)."
+    "SHIM-PAWL": "Preload shims inside the spring pocket; not a joint (same as SPRING-PAWL).",
+    "SPRING-WINCH-WAVE": "spring, captured by J-WINCH-AXLE (not a fastener)",
+    "SHIM-WINCH-CLUTCH": "shim, captured by J-WINCH-AXLE (not a fastener)",
+    "LINING-WINCH": "friction lining bonded to the drum (not a fastener)"
   },
   "joints": [
     {
@@ -627,16 +630,16 @@
     },
     {
       "id": "J-WINCH-PAWL-PIVOT",
-      "name": "Winch pawl pivot dowel",
+      "name": "Winch pawl pivot screw, in double shear",
       "subsystem": "cargo",
       "bom_refs": [
-        "DOWEL-M2-10"
+        "SCREW-256-PAWL"
       ],
-      "joint_class": "pinned",
+      "joint_class": "threaded",
       "fasteners": [
         {
-          "type": "A2 dowel",
-          "size": "M2x10",
+          "type": "button-head socket cap screw + nylon-insert locknut",
+          "size": "#2-56 x 5/8 in",
           "count": 1,
           "material": "stainless"
         }
@@ -644,52 +647,63 @@
       "members": [
         {
           "part": "pawl",
-          "material": "unknown",
-          "process": "unknown",
+          "material": "PA12-CF",
+          "process": "FDM",
+          "orientation": "flat (X-Y loaded)"
+        },
+        {
+          "part": "stbd pedestal boss and cheek",
+          "material": "PA12-CF",
+          "process": "FDM",
           "orientation": "unknown"
         }
       ],
-      "retention": "pin",
-      "load_case": null,
+      "retention": "head and locknut",
+      "load_case": "6.30 lbf (28 N) tooth load, servo stalled on a seated pawl (tools/winch_hardware_sizing.py)",
       "unknown_fields": [
-        "retention"
+        "pedestal print orientation"
       ],
-      "notes": ""
+      "notes": "2026-12-26, Brief S7-PAWL C. Snug only: the pawl shall swing freely."
     },
     {
       "id": "J-WINCH-AXLE",
-      "name": "Winch axle circlips and spool axle",
+      "name": "Winch tube, bearings and trapped cross pins",
       "subsystem": "cargo",
       "bom_refs": [
-        "CLIP-EXT-4MM",
-        "SHAFT-SS-4MM",
-        "BRG-MR84ZZ",
-        "SLEEVE-HUB-STEEL",
+        "TUBE-WINCH-375",
+        "PIN-WINCH-0625",
+        "BRG-R1038ZZ",
         "KEEPER-WINCH"
       ],
       "joint_class": "pinned",
       "fasteners": [
         {
-          "type": "external circlip",
-          "size": "4mm",
+          "type": "cross pin",
+          "size": "1/16 x 3/4 in",
           "count": 2,
-          "material": "steel"
+          "material": "stainless"
         }
       ],
       "members": [
         {
-          "part": "winch spool",
-          "material": "unknown",
-          "process": "unknown",
-          "orientation": "unknown"
+          "part": "ratchet ring",
+          "material": "PA12-CF",
+          "process": "FDM",
+          "orientation": "flat (X-Y loaded)"
+        },
+        {
+          "part": "clutch collar",
+          "material": "PA12-CF",
+          "process": "FDM",
+          "orientation": "flat (X-Y loaded)"
         }
       ],
-      "retention": "circlip (no torque)",
-      "load_case": null,
+      "retention": "pins trapped in closed slots by the clutch springs; bearings stop on pedestal shoulders",
+      "load_case": "0.39 N-m servo stall on a seated pawl; 4.5 lbf (20 N) side load (tools/winch_hardware_sizing.py)",
       "unknown_fields": [
-        "fit"
+        "bearing fit"
       ],
-      "notes": ""
+      "notes": "2026-12-26, Brief S7-PAWL C. Replaces the fixed axle, sleeve and circlips."
     },
     {
       "id": "J-LG-A1B-PINS",
@@ -1451,19 +1465,20 @@
       "name": "Winch keeper bar bolted to pedestal posts (FM4)",
       "subsystem": "fuselage-mid",
       "bom_refs": [
-        "INSERT-M3-KEEPER"
+        "INSERT-256-KEEPER",
+        "SCREW-256-KEEPER"
       ],
       "joint_class": "threaded",
       "fasteners": [
         {
-          "type": "M3 bolt",
-          "size": "M3",
+          "type": "button-head socket cap screw",
+          "size": "#2-56 x 3/16 in",
           "count": 2,
-          "material": "unknown"
+          "material": "stainless"
         },
         {
           "type": "brass heat-set insert",
-          "size": "M3xL5, 4.0 mm hole (ASSUMED)",
+          "size": "#2-56 x 0.157 in, 0.128 in hole",
           "count": 2,
           "material": "brass"
         }
@@ -1483,12 +1498,10 @@
         }
       ],
       "retention": "torque + locker",
-      "load_case": null,
+      "load_case": "1.80 lbf (8.0 N) shed load on one post (tools/winch_hardware_sizing.py)",
       "unknown_fields": [
-        "bolt type/grade",
         "print orientation",
-        "load case",
-        "port post wall ~1 mm around insert"
+        "torque value"
       ],
       "notes": "Added 2026-12-26 (PR 349). Secondary capture only; carries load only if a primary retention fails (CARGO_WINCH_SPECIFICATION FMEA FM4)."
     }

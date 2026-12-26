@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 91708059.533038,
-   "T_W": 1.203069,
+   "I_pitch_gmm2": 91746036.657078,
+   "T_W": 1.207391,
    "cg": [
-    -0.163929,
-    355.586737,
-    153.341376
+    -0.280071,
+    355.725409,
+    153.391084
    ],
-   "k_pitch_mm": 113.716516,
-   "mass_g": 7091.864295
+   "k_pitch_mm": 113.944178,
+   "mass_g": 7066.478361
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 92143322.655135,
-   "T_W": 1.186505,
+   "I_pitch_gmm2": 92181941.883184,
+   "T_W": 1.190709,
    "cg": [
-    -0.161672,
-    355.0789,
-    153.832305
+    -0.276201,
+    355.213857,
+    153.883066
    ],
-   "k_pitch_mm": 113.198687,
-   "mass_g": 7190.864295
+   "k_pitch_mm": 113.422792,
+   "mass_g": 7165.478361
   },
   "hover_4000": {
-   "I_pitch_gmm2": 89604536.056304,
-   "T_W": 1.225147,
+   "I_pitch_gmm2": 89639418.766343,
+   "T_W": 1.229629,
    "cg": [
-    -0.166937,
-    355.589517,
-    157.18452
+    -0.285229,
+    355.730754,
+    157.249205
    ],
-   "k_pitch_mm": 113.431483,
-   "mass_g": 6964.064295
+   "k_pitch_mm": 113.660912,
+   "mass_g": 6938.678361
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99266906.539664,
-   "T_W": 1.221988,
+   "I_pitch_gmm2": 99317029.700422,
+   "T_W": 1.226447,
    "cg": [
-    -0.166507,
-    346.694811,
-    157.450442
+    -0.284491,
+    346.803224,
+    157.515929
    ],
-   "k_pitch_mm": 119.236803,
-   "mass_g": 6982.064295
+   "k_pitch_mm": 119.484315,
+   "mass_g": 6956.678361
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.31
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.099267,
-  "I_lbm_in2": 339.21236,
+  "I_kg_m2": 0.099317,
+  "I_lbm_in2": 339.38364,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.694362
+  "k_pitch_in": 4.704107
  },
  "rows_hover": [
   {
@@ -272,27 +272,27 @@
   },
   {
    "cg": [
-    0.0,
-    356.5,
-    119.0
+    -33.4,
+    361.2,
+    105.0
    ],
    "kind": "PRINT",
-   "mass_g": 38.43,
+   "mass_g": 17.28,
    "name": "cargo_winch_pedestal_port",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-PORT",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
   },
   {
    "cg": [
-    0.0,
-    356.5,
-    119.0
+    18.4,
+    368.3,
+    106.6
    ],
    "kind": "PRINT",
-   "mass_g": 22.16,
+   "mass_g": 18.11,
    "name": "cargo_winch_pedestal_stbd",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
   },
   {
    "cg": [
@@ -301,7 +301,7 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 8.41,
+   "mass_g": 6.15,
    "name": "cargo_winch_spool_r2",
    "ref": "PRINT-CARGO-WINCH-SPOOL-R2",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
@@ -313,7 +313,43 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 0.29,
+   "mass_g": 2.08,
+   "name": "cargo_winch_ratchet_ring",
+   "ref": "PRINT-CARGO-WINCH-RATCHET-RING",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "PRINT",
+   "mass_g": 0.96,
+   "name": "cargo_winch_pressure_plate",
+   "ref": "PRINT-CARGO-WINCH-PRESSURE-PLATE",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "PRINT",
+   "mass_g": 1.9,
+   "name": "cargo_winch_clutch_collar",
+   "ref": "PRINT-CARGO-WINCH-CLUTCH-COLLAR",
+   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "PRINT",
+   "mass_g": 0.41,
    "name": "cargo_winch_pawl",
    "ref": "PRINT-CARGO-WINCH-PAWL",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
@@ -325,7 +361,7 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 1.65,
+   "mass_g": 0.34,
    "name": "cargo_winch_dog_coupler",
    "ref": "PRINT-CARGO-WINCH-DOG-COUPLER",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
@@ -1064,26 +1100,38 @@
   },
   {
    "cg": [
-    0.0,
-    356.5,
+    -40.9,
+    364.3,
     119.0
    ],
    "kind": "BOM",
    "mass_g": 20.6,
    "name": "STS3032-WINCH",
    "ref": "STS3032-WINCH",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+   "source": "BOM Unit_Mass_g; winch_packaging_fit STS3032 box center"
   },
   {
    "cg": [
-    0.0,
-    356.5,
-    119.0
+    18.0,
+    393.0,
+    115.4
    ],
    "kind": "BOM",
    "mass_g": 15.0,
    "name": "SOL-CATCH-5V",
    "ref": "SOL-CATCH-5V",
+   "source": "BOM Unit_Mass_g; winch_packaging_fit catch solenoid box center"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "BOM",
+   "mass_g": 5.2,
+   "name": "BRG-R1038ZZ",
+   "ref": "BRG-R1038ZZ",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
@@ -1093,9 +1141,9 @@
     119.0
    ],
    "kind": "BOM",
-   "mass_g": 3.0,
-   "name": "BRG-MR84ZZ",
-   "ref": "BRG-MR84ZZ",
+   "mass_g": 8.6,
+   "name": "TUBE-WINCH-375",
+   "ref": "TUBE-WINCH-375",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
@@ -1105,9 +1153,9 @@
     119.0
    ],
    "kind": "BOM",
-   "mass_g": 5.5,
-   "name": "SHAFT-SS-4MM",
-   "ref": "SHAFT-SS-4MM",
+   "mass_g": 0.6,
+   "name": "PIN-WINCH-0625",
+   "ref": "PIN-WINCH-0625",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
@@ -1117,7 +1165,7 @@
     119.0
    ],
    "kind": "BOM",
-   "mass_g": 1.0,
+   "mass_g": 0.1,
    "name": "SPRING-PAWL",
    "ref": "SPRING-PAWL",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
@@ -1129,9 +1177,45 @@
     119.0
    ],
    "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "SCREW-256-PAWL",
+   "ref": "SCREW-256-PAWL",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "SPRING-WINCH-WAVE",
+   "ref": "SPRING-WINCH-WAVE",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.4,
+   "name": "LINING-WINCH",
+   "ref": "LINING-WINCH",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "BOM",
    "mass_g": 0.3,
-   "name": "DOWEL-M2-10",
-   "ref": "DOWEL-M2-10",
+   "name": "SHIM-WINCH-CLUTCH",
+   "ref": "SHIM-WINCH-CLUTCH",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
@@ -1141,31 +1225,7 @@
     119.0
    ],
    "kind": "BOM",
-   "mass_g": 5.6,
-   "name": "SLEEVE-HUB-STEEL",
-   "ref": "SLEEVE-HUB-STEEL",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    119.0
-   ],
-   "kind": "BOM",
-   "mass_g": 0.2,
-   "name": "CLIP-EXT-4MM",
-   "ref": "CLIP-EXT-4MM",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
-  },
-  {
-   "cg": [
-    0.0,
-    356.5,
-    119.0
-   ],
-   "kind": "BOM",
-   "mass_g": 5.0,
+   "mass_g": 2.1,
    "name": "KEEPER-WINCH",
    "ref": "KEEPER-WINCH",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
@@ -1177,9 +1237,9 @@
     119.0
    ],
    "kind": "BOM",
-   "mass_g": 0.6,
-   "name": "INSERT-M3-KEEPER",
-   "ref": "INSERT-M3-KEEPER",
+   "mass_g": 0.4,
+   "name": "INSERT-256-KEEPER",
+   "ref": "INSERT-256-KEEPER",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
@@ -1189,7 +1249,19 @@
     119.0
    ],
    "kind": "BOM",
-   "mass_g": 0.06,
+   "mass_g": 0.6,
+   "name": "SCREW-256-KEEPER",
+   "ref": "SCREW-256-KEEPER",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.08,
    "name": "SHIM-PAWL",
    "ref": "SHIM-PAWL",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
@@ -2756,10 +2828,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2548.155429,
+  "BOM": 2546.475429,
   "GAP": 397.8714,
   "NACELLE": 2109.156004,
-  "PRINT": 1908.881462
+  "PRINT": 1885.175528
  },
  "thrust_gf": 8532.0,
  "unclassified": []

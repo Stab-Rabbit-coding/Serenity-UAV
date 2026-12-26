@@ -85,12 +85,12 @@ Throughout the mission, the aircraft shall also:
 | Wing span | 19.1 in (486 mm) (`airframe/README.md`) |
 | Width over the nacelles | 23.9 in (608 mm), measured from the exported assembly 2026-12-15 |
 | Height on the 3.0 in gear | 10.6 in (268 mm), ground plane to head crown, measured from the exported assembly 2026-12-15 |
-| AUW, two cells + 8 oz payload (governing) | 16.11 lbm (7,306 g) = ledger `hover_twin_2200` + 226.8 g payload |
-| AUW, two cells, no payload | 15.61 lbm (7,079 g); CG 0.30 in (7.5 mm) aft of the tilt pivot (ledger `hover_twin_2200`), aft of the trim window until the planned Flight Engineer box move (`tools/hover_trim_rcs.py`) |
-| AUW, heaviest ledger case | 16.07 lbm (7,288 g) (ledger `heaviest_4000_payload`) |
+| AUW, two cells + 8 oz payload (governing) | 15.84 lbm (7,183 g) = ledger `hover_twin_2200` + 226.8 g payload |
+| AUW, two cells, no payload | 15.34 lbm (6,957 g); CG 0.29 in (7.4 mm) aft of the tilt pivot (ledger `hover_twin_2200`), aft of the trim window until the planned Flight Engineer box move (`tools/hover_trim_rcs.py`) |
+| AUW, heaviest ledger case | 15.80 lbm (7,165 g) (ledger `heaviest_4000_payload`) |
 | Payload (minimum) | 8.0 oz (226.8 g), 4 in × 3 in × 3 in, on the external sling |
 | Thrust, nacelles | 18.81 lbf (8,532 gf) = 4 × 83.60 ozf (2,370 gf) × 0.9 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The tandem factor is ASSUMED until a thrust-stand test (WBS NAC-64-TANDEM-FACTOR) |
-| T/W, nacelles only (hover) | 1.17 with payload (**below the 1.2 design floor**), 1.21 without (`docs/flight_envelope.md`) |
+| T/W, nacelles only (hover) | 1.19 with payload (**below the 1.2 design floor**), 1.23 without (`docs/flight_envelope.md`) |
 | Tail EDF in hover | QX 64 mm unit; pitch trim and RCS bleed-air supply only; never counted toward hover lift or T/W |
 | Nacelle tilt | −5° to +135°, 0° = horizontal (`current-specification/flight_limits.json`) |
 | Battery | Two Tattu R-Line 6S 2,200 mAh cells in the twin head tray (`bom_revU` CELL-6S-2200) |
@@ -99,8 +99,8 @@ Throughout the mission, the aircraft shall also:
 | External C2 | Five links: Wi-Fi 5 GHz, ZigBee 2.4 GHz, mLRS, SiK 915 MHz, AX.25 49 MHz (47 CFR §15.235) |
 | EMI design objective | Correct operation in a 500 W/m² RF field |
 
-*Masses, CG, and T/W come from `tools/auw_ledger.py` (run 2026-12-15, `--check`
-PASS) and `docs/flight_envelope.md`. They remain provisional: about 0.87 lbm (395 g) of the
+*Masses, CG, and T/W come from `tools/auw_ledger.py` (run 2026-12-26, `--check`
+PASS) and `docs/flight_envelope.md`. They remain provisional: about 0.88 lbm (398 g) of the
 ledger is gap allowance and several rows are ESTIMATE. The tail EDF, its speed controller and
 the RCS hardware entered the BOM and the ledger on 2026-12-15 (+11.75 oz (333 g)), mostly as
 envelope estimates until TEDF-14 prices them from meshes (plan 2026-11-15-002, Theme C). The 0.9 tandem factor is an
@@ -190,7 +190,7 @@ its own Open-Secure-ESC (70 A, OD-3) in covered power and logic bays in the pod.
 **Powerplant and Tail EDF**
 
 Four nacelle EDFs give 18.81 lbf (8,532 gf) at the assumed 0.9 tandem factor, a hover T/W of
-1.17 with payload (below the 1.2 floor), fed from two 6S cells through the EMI-hardened Flight Engineer power
+1.19 with payload (below the 1.2 floor), fed from two 6S cells through the EMI-hardened Flight Engineer power
 distribution box. The QX 64 mm tail EDF draws its air through the fuselage, exhausts through the
 fixed elliptical tail nozzle, and feeds three RCS bleed-air jets; it is the only hover pitch trim.
 
