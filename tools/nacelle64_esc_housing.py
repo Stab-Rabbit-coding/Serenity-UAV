@@ -104,6 +104,7 @@ LOUVRE_W, LOUVRE_L, LOUVRE_P = 1.2, 18.0, 3.0  # Z width, circumferential length
 LOUVRE_FWD_N, LOUVRE_AFT_N = 4, 7  # slots per field (power face)
 LOUVRE_END = 4.0  # field inset from the bay end (= ESC_LEDGE_W / 2, as the flat cover)
 FOD_SCREEN_GROSS_MIN = 230.4  # mm2: nacelle_pod_64mm_tandem.scad FOD screen sizing
+CRACK_MM = 0.02  # coincident-face crack in the union mesh (measure())
 SPECK_MM3 = 20.0  # proud pieces smaller than this are dropped (loose after the cover cut)
 X_BURY = 36.0  # housing base buried inside the skin (r), so the union is clean
 
@@ -320,9 +321,25 @@ def measure(housed: trimesh.Trimesh) -> tuple:
                     d.append(n)
                     tag.append(i)
     loc, idx, _ = housed.ray.intersects_location(np.array(o), np.array(d), multiple_hits=True)
-    first = np.full(len(o), np.inf)
     dist = ((loc - np.array(o)[idx]) * np.array(d)[idx]).sum(1)
-    np.fmin.at(first, idx, dist)
+    # A housing face that coincides with the canonical OML leaves a zero-width crack in the
+    # union mesh: two hits at the same distance (in and out again).  It is not a wall surface
+    # (found 2026-12-21: ESC A power signal panel, Z 150-151, read 1.23 mm where the outer
+    # surface is 2.6 mm out), so hit pairs closer than CRACK_MM are dropped before the first
+    # hit is taken.
+    first = np.full(len(o), np.inf)
+    for i in np.unique(idx):
+        h = np.sort(dist[idx == i])
+        keep = []
+        j = 0
+        while j < len(h):
+            if j + 1 < len(h) and h[j + 1] - h[j] < CRACK_MM:
+                j += 2
+                continue
+            keep.append(h[j])
+            j += 1
+        if keep:
+            first[i] = keep[0]
     walls = [first[i] - 0.05 for i, t in enumerate(tag) if t is None]
     blocked = [t for i, t in enumerate(tag) if t is not None and np.isfinite(first[i])]
     return float(min(walls)), blocked

@@ -813,6 +813,17 @@ ESC_DISC_Z      = 51.0 * P64_A;  // [mm] bay centre, in the measured 7.10 mm win
 ESC_DISC_Z_LO   = 40.0 * P64_A + 1.5;  // [mm] measured-depth window the bay must stay in —
 // [flattened] ESC_DISC_Z_HI: value from its last assignment (override), kept at the first position
 ESC_DISC_Z_HI   = 62.0 * P64_A - 1.5;  //      asserted below; the 64 mm wrapper re-sites it
+// Brief Q option Q6 (owner 2026-12-26, "lengthen the pocket forward"): the pocket runs forward
+// to ESC_DISC_FWD_Z, studs unchanged, so each 10 AWG ETFE jumper's #6 ring lug (Molex
+// 19069-0023, 0.741 x 0.282 in, DigiKey listing) lies straight forward inside the open pocket
+// and the jumper leaves through the pocket's front wall (tools/nacelle64_jumper_takeoff.py
+// --build).  The built 14 mm pocket left every lug barrel 0.62 in out of it, in a skin too
+// thin for it.  Measured 2026-12-26 (ray cast on the stbd render): pocket floor |X| 37.6 over
+// Z 28-68 against the 34.54 mm duct outer wall, 3.06 mm (0.120 in) >= CAVITY_DUCT_WALL; no
+// other service path inside the extension (voxel groups).  It cuts the Z 47.9 cavity web
+// across the pocket width (the floor slab keep-out below stays solid).
+ESC_DISC_FWD_Z   = 28.0;   // [mm] pocket forward face (was ESC_DISC_Z - ESC_DISC_H / 2 = 54.09)
+ESC_DISC_FWD_Z_MIN = 28.0; // [mm] forward limit the 2026-12-26 checks cover
 ESC_DISC_FILLET  =   3.0;  // [mm] corner radius — a square internal corner in a
                            //      printed part is where the crack starts
 ESC_STUD_N       =   4;    // [count] #6-32 brass studs (one per 10 AWG feed; #6 ring terminals; SAE fit 2026-12-12)
@@ -904,6 +915,7 @@ NAV_CHAN_Z_HI   = PIVOT_Z - PIVOT_BOSS_DEPTH - 1.0;  // [mm] end below pivot bos
 NAV_CHAN_INSET  =  3.0;    // [mm] channel wall sits this far inboard of the outer face
 include <nav_wire_route_64mm_path.scad>   // NAV_POD_PTS, the nav lead route (generated)
 include <lune_leads_64mm_path.scad>       // LUNE_LEADS, SERVO_STUB (generated, NAC-64-SERVO-PAIR)
+include <etfe_jumpers_64mm_path.scad>     // ETFE_JUMPERS (generated, Brief Q option Q6)
 
 // ── SUPERSEDED Rev T4 (2026-08-31) — the separate harness exit port ──────────
 // Rev S1c sized and sited this slot (14 x 18 mm at Z 93.85) to line up with the
@@ -1921,13 +1933,11 @@ module esc_disconnect_bay(pylon_side = PYLON_SIDE) {
     r      = ESC_DISC_FILLET;
 
     // ── Filleted pocket ────────────────────────────────────────────────────
-    translate([(pylon_side > 0) ? (face_x - ESC_DISC_D) : (face_x - ESC_DISC_SKIN_CUT),
-               0, ESC_DISC_Z])
+    // corners: aft at ESC_DISC_Z + ESC_DISC_H / 2 (as built), forward at ESC_DISC_FWD_Z (Q6)
+    translate([(pylon_side > 0) ? (face_x - ESC_DISC_D) : (face_x - ESC_DISC_SKIN_CUT), 0, 0])
         hull()
-            for (dy = [-1, 1], dz = [-1, 1])
-                translate([0,
-                           dy * (ESC_DISC_W / 2 - r),
-                           dz * (ESC_DISC_H / 2 - r)])
+            for (dy = [-1, 1], zc = [ESC_DISC_FWD_Z + r, ESC_DISC_Z + ESC_DISC_H / 2 - r])
+                translate([0, dy * (ESC_DISC_W / 2 - r), zc])
                     rotate([0, 90, 0])
                         cylinder(r = r, h = ESC_DISC_D + ESC_DISC_SKIN_CUT);
 
@@ -1953,9 +1963,12 @@ module esc_disc_floor_keepout(pylon_side = PYLON_SIDE) {
     x0 = EDF_BORE_R - 1;
     x1 = NACELLE_FACE_X_PYLON - ESC_DISC_D;
     w  = ESC_DISC_W + 2 * ESC_DISC_FLOOR_M;
-    h  = ESC_DISC_H + 2 * ESC_DISC_FLOOR_M;
-    translate([(pylon_side > 0) ? x0 : -x1, -w / 2, ESC_DISC_Z - h / 2])
-        cube([x1 - x0, w, h]);
+    // stud footprint only: the Q6 forward extension (ESC_DISC_FWD_Z) carries no insert, so its
+    // floor is plain skin + dam like any other service path (13.4 cm3 lighter, 2026-12-26)
+    z0 = ESC_DISC_Z - ESC_DISC_H / 2 - ESC_DISC_FLOOR_M;
+    z1 = ESC_DISC_Z + ESC_DISC_H / 2 + ESC_DISC_FLOOR_M;
+    translate([(pylon_side > 0) ? x0 : -x1, -w / 2, z0])
+        cube([x1 - x0, w, z1 - z0]);
 }
 
 
@@ -2182,6 +2195,25 @@ module lune_lead_channels() {
         translate([PYLON_SIDE * q[0], q[1], q[2]]) sphere(d = SERVO_STUB_BORE, $fn = 20);
 }
 
+// =============================================================================
+// ── Module: etfe_jumper_channels (Brief Q option Q6, owner 2026-12-21/26) ──────
+// =============================================================================
+// SUBTRACTIVE service path: one ETFE_JUMPER_BORE tunnel per 10 AWG ETFE jumper
+// (GS22759-34-10), from 2 mm inside its ring-lug barrel in the disconnect pocket
+// out through the pocket's front wall and round the forward ring to its ESC power
+// bay.  Paths are generated and checked by tools/nacelle64_jumper_takeoff.py
+// --build (etfe_jumpers_64mm_path.scad; exact-mesh margins by
+// tools/nacelle64_esc_feed_exact.py).  Starboard-local points, mirrored by PYLON_SIDE.
+module etfe_jumper_channels() {
+    for (j = ETFE_JUMPERS) {
+        pts = j[1];
+        for (i = [0 : len(pts) - 2])
+            hull() for (q = [pts[i], pts[i + 1]])
+                translate([PYLON_SIDE * q[0], q[1], q[2]])
+                    sphere(d = ETFE_JUMPER_BORE, $fn = 16);
+    }
+}
+
 
 // =============================================================================
 // ── Module: cavity_duct_wall ─────────────────────────────────────────────────
@@ -2374,6 +2406,7 @@ module nac_service_paths() {
     hull() nav_wire_channel(pylon_side = PYLON_SIDE);   // the U-channel and its wire
     nav_lead_channel();      // nav lead, spar mouth to the groove (NAC-64-NAV-CROSS)
     lune_lead_channels();    // servo + ESC command leads, free spar lunes (NAC-64-SERVO-PAIR)
+    etfe_jumper_channels();  // 10 AWG ETFE jumpers, disconnect pocket -> ESC power (Q6)
     trunnion_collar_cut();
     bore_key_slots();        // the sleeve key slots run through the duct wall
     translate([0, 0, STATOR_SLV_Z_START])   // the sleeve bore: its forward step face
@@ -2714,7 +2747,12 @@ module nacelle_pod(swirl_dir = SWIRL_DIR) {
            "disconnect bay is deeper than the MEASURED inboard-face envelope");
     assert(ESC_DISC_Z - ESC_DISC_H / 2 >= ESC_DISC_Z_LO
            && ESC_DISC_Z + ESC_DISC_H / 2 <= ESC_DISC_Z_HI,
-           "disconnect bay has left the measured-depth Z window");
+           "disconnect bay studs have left the measured-depth Z window");
+    assert(ESC_DISC_FWD_Z >= ESC_DISC_FWD_Z_MIN && ESC_DISC_FWD_Z <= ESC_DISC_Z - ESC_DISC_H / 2,
+           "disconnect pocket front is outside the range checked 2026-12-26");
+    assert(ETFE_JUMPER_POCKET_FRONT_Z == ESC_DISC_FWD_Z,
+           str("etfe_jumpers_64mm_path.scad was built for another pocket front: re-run ",
+               "tools/nacelle64_jumper_takeoff.py --build"));
 
     difference() {
     union() {
@@ -3339,6 +3377,7 @@ module extra_zone_b_cuts() {
     od17_wire_channels();
     nav_lead_channel();     // NAC-64-NAV-CROSS option A (owner 2026-12-19)
     lune_lead_channels();   // NAC-64-SERVO-PAIR option A (owner 2026-12-20)
+    etfe_jumper_channels(); // Brief Q option Q6 (owner 2026-12-21, pocket 2026-12-26)
     // lip_ring_cavity() is no longer cut raw here: it is poured with the annulus, so the pod
     // takes it from pod_cavity_cut() (nacelle_foam_core), which holds the 0.060 in skin.
     tilt_drive_relief(); motor_lead_routes();
