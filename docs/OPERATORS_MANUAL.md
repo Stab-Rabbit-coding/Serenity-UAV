@@ -1,13 +1,13 @@
 <!-- SYNC-STAMP
-parent commit: 5b87691
-source digest: 042416946a23
+parent commit: 66f597d
+source digest: fe8a409e2bc1
 current-specification/auw_ledger.json: 5338740ab1
 current-specification/flight_limits.json: 1c66f71728
 docs/CARGO_WINCH_SPECIFICATION.md: 69699ee338
 docs/FIRST_FLIGHT_READINESS.md: b24b714027
 docs/POWER_DISTRIBUTION.md: 1f7533e9d9
 docs/failsafe_thresholds.md: 6af0586b02
-docs/flight_envelope.md: a9b79bfed0
+docs/flight_envelope.md: f9ef3ad08a
 graphical-build-guide/flight-phases/WBS.md: 9038ee40ce
 tools/auw_ledger.py: fdc8b3b521
 tools/flight_envelope_endurance.py: ca7e5b160e
@@ -893,7 +893,7 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 | --- | --- | --- |
 | AUW, two cells + payload | 15.84 lbm (7,183 g) | Provisional |
 | AUW, two cells, no payload | 15.34 lbm (6,957 g) | Provisional |
-| T/W (payload / no payload) | 1.19 / 1.23 | Computed; no tandem loss |
+| T/W (payload / no payload) | 1.19 / 1.23 | Computed; includes the 0.9 tandem factor |
 | Hover current, two cells + payload | 202 A planning (194 A nominal) | Computed |
 | Hover endurance to RTH trigger | 55 s planning (65 s nominal) with payload; 57 s / 68 s without | Computed |
 | Hover endurance, three cells, no payload | 75 s planning (89 s nominal) | Computed |
