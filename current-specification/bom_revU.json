@@ -460,16 +460,16 @@
     },
     {
       "Ref": "SOL-CATCH-5V",
-      "Description": "Pull solenoid, >=0.11 lbf (0.5 N) @ 0.07 in (1.7 mm) stroke, 5 V — winch pawl release",
+      "Description": "Pull solenoid, >=0.11 lbf (0.5 N) @ 0.07 in (1.7 mm) stroke, 5 V — winch pawl release, 0.032 in lockwire link",
       "Category": "Cargo",
       "Qty": "1",
       "Unit_Mass_g": "15",
       "Total_Mass_g": "15",
       "Supplier": "Amazon / AliExpress",
-      "Supplier_PN_or_Search": "small 5 V pull solenoid (candidate Adafruit 2776, UNVERIFIED)",
+      "Supplier_PN_or_Search": "PROVISIONAL Adafruit 2776 (UNVERIFIED)",
       "Est_Unit_Price_USD": "4.00",
       "Est_Total_Price_USD": "4.00",
-      "Notes": "2026-12-26, Brief S7-PAWL C. The pawl only locks now, so it needs 0.09 lbf (0.4 N), not 2.5 N. Candidate gives 80 gf at 3 mm and draws 1.1 A (search excerpt, UNVERIFIED), against 0.2 A in the power budget: OPEN. docs/CARGO_WINCH_SPECIFICATION.md §3.5; de-energised = catch engaged (fail-safe); driven by AO3400 N-FET + SS34 flyback"
+      "Notes": "2026-12-26, Brief S7-PAWL C, PROVISIONAL (owner to accept). The pawl only locks, so it needs 0.09 lbf (0.4 N), not 2.5 N. Adafruit 2776: 4.5 ohm, 1.1 A at 5 V, 80 gf at 3 mm, 12.6 g; DigiKey lists it as intermittent duty (search excerpts, UNVERIFIED), so FLEX_PWM_IO shall drop to a hold current after pull-in. Alternate Delta DSTL-0216-05 is continuous duty at 0.2 A, but DigiKey no longer carries it and its force was not found. Mass 15 g is an allowance. docs/CARGO_WINCH_SPECIFICATION.md §3.5; de-energised = catch engaged (fail-safe); AO3400 N-FET + SS34 flyback"
     },
     {
       "Ref": "BRG-R1038ZZ",
@@ -551,16 +551,16 @@
     },
     {
       "Ref": "LINING-WINCH",
-      "Description": "Clutch lining ring, 0.020 in sheet, 1.008 in OD x 0.764 in ID — greased, bonded to the drum flanges",
+      "Description": "Clutch lining ring, 0.020 in sheet, 1.008 in OD x 0.764 in ID — bonded to the drum flanges",
       "Category": "Hardware",
       "Qty": "2",
       "Unit_Mass_g": "0.2",
       "Total_Mass_g": "0.4",
       "Supplier": "To be selected",
-      "Supplier_PN_or_Search": "greased reel-drag type lining, friction about 0.10",
+      "Supplier_PN_or_Search": "PROVISIONAL Rulon J sheet, dry (filled PTFE)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "2026-12-26, Brief S7-PAWL C. Material not selected. Friction 0.10 ASSUMED; the bench test sets the shims. Mass ESTIMATE."
+      "Notes": "2026-12-26, Brief S7-PAWL C, PROVISIONAL (owner to accept). Rulon J dry, listed friction 0.12 to 0.20 (search excerpt, UNVERIFIED; no data against PA12-CF). Alternate: PTFE with Super Lube 21030 grease. The bench test sets the shims. Mass ESTIMATE."
     },
     {
       "Ref": "SHIM-WINCH-CLUTCH",
@@ -642,16 +642,42 @@
     },
     {
       "Ref": "ENC-AK7455-SPOOL",
-      "Description": "AKM AK7455 off-axis angle sensor + diametric magnet — winch spool position",
+      "Description": "AKM AK7455 off-axis angle sensor board ENC-NACELLE-1 — winch spool position",
       "Category": "Cargo",
       "Qty": "1",
-      "Unit_Mass_g": "4",
-      "Total_Mass_g": "4",
+      "Unit_Mass_g": "2",
+      "Total_Mass_g": "2",
       "Supplier": "Mouser / Digi-Key",
       "Supplier_PN_or_Search": "AKM AK7455 14-bit off-axis angle sensor QFN24",
       "Est_Unit_Price_USD": "5.00",
       "Est_Total_Price_USD": "5.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.7.3; REF-SENSOR-008, fleet-standard part already used for nacelle tilt (SKIPPER-TILT-ENC-PCB below) — no new part number; mates the CAN-PERIPH-GW's existing J_ENC pigtail on a dedicated SPI bus, no board change; reads true spool angle through any hub slip"
+      "Notes": "2026-12-26: ENC-NACELLE-1 board (same as SKIPPER-TILT-ENC-PCB, 2 g) on a printed post under the drum, 0.65 in (16.5 mm) from the axle; magnet is now MAG-RING-WINCH. docs/CARGO_WINCH_SPECIFICATION.md §3.7.3; REF-SENSOR-008, fleet-standard part already used for nacelle tilt (SKIPPER-TILT-ENC-PCB below) — no new part number; mates the CAN-PERIPH-GW's existing J_ENC pigtail on a dedicated SPI bus, no board change; reads true spool angle through any hub slip"
+    },
+    {
+      "Ref": "MAG-RING-WINCH",
+      "Description": "NdFeB ring magnet 16 mm OD x 10 mm ID x 5 mm, magnetised across the diameter — winch spool angle target",
+      "Category": "Magnet",
+      "Qty": "1",
+      "Unit_Mass_g": "4.6",
+      "Total_Mass_g": "4.6",
+      "Supplier": "To be selected",
+      "Supplier_PN_or_Search": "diametric ring magnet 16 x 10 x 5 mm N42 (special order; no stock part found)",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "2026-12-26: replaces the 4 mm off-axis magnet, which cannot give the AK7455 a turning field. Bonded in the port face of the spool. 16 to 35 mT at the chip, needs 10 to 70 (tools/winch_hardware_sizing.py check 8, N42 ASSUMED). Mass = 613 mm3 x 7.5e-3 g/mm3. docs/CARGO_WINCH_SPECIFICATION.md §3.7.3"
+    },
+    {
+      "Ref": "SCREW-256-ENC",
+      "Description": "#2-56 x 3/16 in brass button-head screw — winch encoder board to its post",
+      "Category": "Hardware",
+      "Qty": "2",
+      "Unit_Mass_g": "0.2",
+      "Total_Mass_g": "0.4",
+      "Supplier": "To be selected",
+      "Supplier_PN_or_Search": "#2-56 x 3/16 in brass button head screw",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "2026-12-26: brass, beside the angle sensor. Cuts its thread in a 0.071 in (1.8 mm) pilot hole. Mass ESTIMATE. docs/CARGO_WINCH_SPECIFICATION.md §3.7.3"
     },
     {
       "Ref": "FET-AO3400",
@@ -1620,39 +1646,39 @@
       "Description": "cargo_winch_pedestal_port.stl — Port bearing pocket + STS3032 cradle, PA12-CF",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "17.3",
-      "Total_Mass_g": "17.3",
+      "Unit_Mass_g": "18.9",
+      "Total_Mass_g": "18.9",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_motor_mount.stl (N20 cantilever mount, violated both-ends spool support). Servo case cradle parameterised on the SPT5425LV 40.5x20x40.5mm envelope (REF-SENSOR-013). NOT YET GENERATED — generator implementation open (airframe/fuselage-mid/WBS.md §1.1.1.2.1a item 11); mesh-validate per root AGENTS.md §7 before committing an STL. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 17.6 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_motor_mount.stl (N20 cantilever mount, violated both-ends spool support). Servo case cradle parameterised on the SPT5425LV 40.5x20x40.5mm envelope (REF-SENSOR-013). NOT YET GENERATED — generator implementation open (airframe/fuselage-mid/WBS.md §1.1.1.2.1a item 11); mesh-validate per root AGENTS.md §7 before committing an STL. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 17.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
       "Description": "cargo_winch_pedestal_stbd.stl — Stbd bearing pocket, pawl pivot held on both sides, spring pocket, solenoid saddle, PA12-CF",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "18.1",
-      "Total_Mass_g": "18.1",
+      "Unit_Mass_g": "17.8",
+      "Total_Mass_g": "17.8",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 22 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 18.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-SPOOL-R2",
       "Description": "cargo_winch_spool_r2.stl — Dyneema winch drum, free on the steel tube, held by the clutch, no anchor slot, PA12-CF",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "6.2",
-      "Total_Mass_g": "6.2",
+      "Unit_Mass_g": "5.4",
+      "Total_Mass_g": "5.4",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_spool.stl (PETG, N20 D-bore + Dyneema anchor slot — both belonged to the retired design and the anchor slot defeated the overload line-shed requirement R5). Deliberate wear/sacrificial part (§3.8) — mark as a consumable with a spare in the field kit. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 8.4 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_spool.stl (PETG, N20 D-bore + Dyneema anchor slot — both belonged to the retired design and the anchor slot defeated the overload line-shed requirement R5). Deliberate wear/sacrificial part (§3.8) — mark as a consumable with a spare in the field kit. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 6.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-RATCHET-RING",

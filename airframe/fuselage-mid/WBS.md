@@ -792,10 +792,10 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     bus: owner chose S7-BUS A 2026-12-21 (wired-AND, 3V3 pullup; B dropped, no free pin).
     **WINCH-PAWL-REDESIGN (geometry DONE 2026-12-26, owner chose Brief S7-PAWL C):** one clutch, sprung by two nested
     pairs, sets the shed load; the pawl only locks; a tube in two bearings replaces the fixed axle, whose port clamp the
-    servo bore had cut away. `tools/winch_hardware_sizing.py` PASS (21 parts, no clash, lowest FS 4.3).
-    **WINCH-CLUTCH-TEST (OPEN, blocks slung flight):** select lining, grease and solenoid (1.1 A candidate vs 0.2 A
-    budget); confirm the spring washers on the catalog page; bench-test the shed load (spec §8 item 5); draw the link
-    from plunger to pawl and the AK7455 position; firmware wind-in before pay-out.
+    servo bore had cut away. `tools/winch_hardware_sizing.py` PASS (25 parts, no clash, lowest FS 4.3).
+    **WINCH-CLUTCH-TEST (OPEN, blocks slung flight):** owner to accept the provisional solenoid and lining (spec §3.5,
+    §3.8.2); confirm spring washers; source ring magnet MAG-RING-WINCH (the old 4 mm magnet could not work); bench-test shed
+    load, solenoid hold current, angle calibration (spec §8 item 5); firmware wind-in. Link + AK7455 post DRAWN 2026-12-26.
     Ledger 2026-12-26: servo, solenoid and pedestals now at their drawn centers, not the axle; CG moves 0.006 in (0.14 mm) aft.
     Cargo Observer (20 x 50 x 62 mm) keeps its place, Y 372-422, only with the button-head pivot screw: 0.08 in (2 mm) gap.
     Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED.
