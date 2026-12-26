@@ -279,14 +279,18 @@ PED_Y = 24.0                                        # ASSUMED pedestal length al
 PED_FOOT_T, PED_FOOT_Y = 4.0, 40.0                  # ASSUMED foot on the panel, through-bolted
 M3_CLR = 3.4                                        # M3 clearance (through-bolt, FM3)
 KEEPER_TOP_Z = 16.0                                 # FM4 bar seat, axle frame (ring tip R 15)
-KEEPER_POST_Y0, KEEPER_POST_Y1 = 5.0, 12.0          # post aft of the clamp split (Y +-0.5)
-KEEPER_INSERT_D, KEEPER_INSERT_L = 4.0, 5.0         # M3 heat-set insert pocket (ASSUMED)
-SPRING_POCKET_D, SPRING_POCKET_L = 3.4, 5.0         # FM5 pocket, 1 mm roof; spring OD <= 3 ASSUMED
+KEEPER_POST_Y0, KEEPER_POST_Y1 = 5.0, 11.5          # post aft of the clamp split (Y +-0.5)
+KEEPER_POST_X = 6.5                                 # 1.6 mm wall (winch_hardware_sizing.py)
+KEEPER_INSERT_D, KEEPER_INSERT_L = 3.25, 4.75       # #2-56 x 0.157 in, McMaster 94459A240
+# FM5 pocket.  NOT VALID: it lies outside the pawl's X plane and 2 mm from the pivot, not 15 mm
+# (winch_hardware_sizing.py, 2026-12-26).  The redesigned seat needs a 5.1 mm (0.200 in) bore for
+# the 0.180 in spring and 0.1875 in shims.
+SPRING_POCKET_D, SPRING_POCKET_L = 3.4, 5.0
 # REF-SENSOR-071 STS3032: X shaft, Y ears, Z thick; 4 x D2.5 ear holes, ears 20.5-22 mm up.
 # Output 8.21 mm from the forward ear end, long side aft.
 SERVO_ENV = (31.9, 32.0, 12.0)
 SERVO_Y0 = -8.21
-CRADLE_WALL = 2.0                                   # ASSUMED
+CRADLE_WALL = 2.0                                   # structural FDM wall, 0.079 in
 SOL_D, SOL_L = 12.0, 24.0                           # winch_packaging_fit catch solenoid
 SOL_Y0 = 12.0
 PAWL_L, PAWL_SPRING_AT, PAWL_T, PAWL_H = 18.0, 15.0, 3.0, 4.0   # spec 3.4
@@ -348,13 +352,16 @@ def _pedestal_block(t, x_c):
     foot = moved(box(t + 8.0, PED_FOOT_Y, PED_FOOT_T),
                  _T(x_c, 0, -WINCH_AXLE_H + PED_FOOT_T / 2))
     # FM4 keeper-bar post (2026-12-26): top at axle +16 (1 mm over the ratchet ring tip), aft of the
-    # clamp split; M3 heat-set insert pocket from the top (insert size ASSUMED, KEEPER_INSERT_*)
-    post = moved(box(t, KEEPER_POST_Y1 - KEEPER_POST_Y0, KEEPER_TOP_Z - up_h + WINCH_AXLE_H),
-                 _T(x_c, (KEEPER_POST_Y0 + KEEPER_POST_Y1) / 2,
+    # clamp split; #2-56 heat-set insert pocket from the top (KEEPER_INSERT_*)
+    # inboard faces stay flush; the difference in width is taken outboard
+    post_x = x_c + (KEEPER_POST_X - t) / 2 * (1 if x_c > 0 else -1)
+    post = moved(box(KEEPER_POST_X, KEEPER_POST_Y1 - KEEPER_POST_Y0,
+                     KEEPER_TOP_Z - up_h + WINCH_AXLE_H),
+                 _T(post_x, (KEEPER_POST_Y0 + KEEPER_POST_Y1) / 2,
                     (KEEPER_TOP_Z + up_h - WINCH_AXLE_H) / 2))
     body = bunion(up, foot, post)
     insert = moved(cyl(KEEPER_INSERT_D / 2, KEEPER_INSERT_L * 2),
-                   _T(x_c, (KEEPER_POST_Y0 + KEEPER_POST_Y1) / 2, KEEPER_TOP_Z))
+                   _T(post_x, (KEEPER_POST_Y0 + KEEPER_POST_Y1) / 2, KEEPER_TOP_Z))
     axle = moved(cyl_x(WINCH_AXLE_CLR / 2, t + 2.0), _T(x_c))
     split = moved(box(t + 2.0, 1.0, 8.0), _T(x_c, 0, 4.0))          # clamp split above the bore
     pinch = moved(cyl_y(M3_CLR / 2, PED_Y + 2.0), _T(x_c, 0, 6.0))
@@ -377,7 +384,11 @@ def make_winch_pedestal_port():
     column = moved(box(sx, sy + 2 * CRADLE_WALL, WINCH_AXLE_H - sz / 2),
                    _T(cx, cy, -WINCH_AXLE_H + (WINCH_AXLE_H - sz / 2) / 2))
     spline = moved(cyl_x(SPLINE_BORE_D / 2 + 1.0, PED_T_PORT + 2.0), _T(22.0))
-    return bsub(bunion(ped, shell, column), pocket, spline)
+    # hollow column, open at the panel face; the cradle floor is its roof (mass, 2026-12-26)
+    roof_z = -sz / 2 - 3.0
+    hollow = moved(box(sx - 2 * CRADLE_WALL, sy, WINCH_AXLE_H + roof_z + 1.0),
+                   _T(cx, cy, (roof_z - WINCH_AXLE_H - 1.0) / 2))
+    return bsub(bunion(ped, shell, column), pocket, spline, hollow)
 
 
 def make_winch_pedestal_stbd():

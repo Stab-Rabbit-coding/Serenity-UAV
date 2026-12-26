@@ -16,7 +16,8 @@ def test_cases_positive_and_line_case_governs():
 
 def test_winch_mass_counts_printed_and_bought_parts():
     led = json.loads(b.LEDGER.read_text())
-    assert 120 < b.winch_mass_g(led) < 250
+    # lower bound 120 -> 95 on 2026-12-26: the port pedestal column was hollowed (-22 g)
+    assert 95 < b.winch_mass_g(led) < 250
 
 
 def test_per_fastener_scales_with_line_load():

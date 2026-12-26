@@ -788,8 +788,14 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     outer faces, so no circlip room -> BOM SHAFT-SS-4MM now 55 mm (FIXED). FM2 steel sleeve bore in the spool (OK).
     FM3 pedestal feet and the fairlead/anchor block through-bolt the panel with backing plates (OK). FM4 keeper bar
     over the spool needs Z >= ring top (axle +15 = Z 134) and would enter the R11 cable corridor (Z 135-159, Y 327-352);
-    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats DONE 2026-12-26 (posts to axle +16, M3 inserts; port post wall ~1 mm FDM check OPEN). FM5: owner chose D 2026-12-21; shim-stack pocket DONE 2026-12-26 (spring OD ASSUMED),
+    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats DONE 2026-12-26 (posts to axle +16, #2-56 inserts, 1.6 mm wall CLOSED 2026-12-26). FM5: owner chose D 2026-12-21; shim-stack pocket misplaced, REOPENED under WINCH-PAWL-REDESIGN,
     bus: owner chose S7-BUS A 2026-12-21 (wired-AND, 3V3 pullup; B dropped, no free pin).
+    **WINCH-PAWL-REDESIGN (OPEN, 2026-12-26, blocks printing the winch):** (1) as drawn the pawl never engages the
+    ratchet and strikes the keeper bar; (2) the 8 deg face is below the friction angle and cannot shed; (3) the FM5
+    spring pocket is outside the pawl's plane; (4) no solenoid-to-pawl link is drawn; (5) spec 3.8's hub slip clutch is
+    not in cargo_winch_spool_r2, so the servo gear train adds to the shed load; (6) the starboard pedestal's spring
+    seat and pawl pivot boss are loose pieces, joined to nothing. Exit: `tools/winch_hardware_sizing.py`
+    PASS. Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED.
     DEFERRED (owner 2026-12-21, after first flight): consider LibreServo-v4 board swap into the STS3032 body
     (revision details UNVERIFIED; not in Rev U scope). Brief S7-FM5 (docs/THEME_H_DECISION_BRIEFS.md), owner decision pending; bus: Brief S7-BUS.
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it

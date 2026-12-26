@@ -82,9 +82,9 @@ ELEMENTS_SPEC = [
     ("drum", "cyl", -9.0, 9.0, 10.0, 0, 0, 0),
     ("port flange", "cyl", 9.0, 11.0, 13.0, 0, 0, 0),
     ("dog coupler", "cyl", 11.0, 19.0, 8.0, 0, 0, 0),
-    ("port pedestal", "box", 19.0, 25.0, -12.0, 28.5, -10.0, 16.0),
+    ("port pedestal", "box", 19.0, 25.5, -12.0, 28.5, -10.0, 16.0),
     ("servo", "box", 25.0, 56.9, -8.21, 23.79, -6.0, 6.0),   # STS3032, REF-SENSOR-071
-    ("keeper bar", "box", -24.0, 25.0, -3.5, 12.0, 16.0, 17.0),  # FM4 1 mm Al strap
+    ("keeper bar", "box", -24.0, 25.5, -3.5, 12.0, 16.0, 17.0),  # FM4 1 mm Al strap
     ("catch solenoid", "box", -24.0, -12.0, 12.0, 36.0, -6.0, 6.0),
 ]
 ELEMENTS = ([(n, k, -x1, -x0, a, b, c, d) for n, k, x0, x1, a, b, c, d in ELEMENTS_SPEC]

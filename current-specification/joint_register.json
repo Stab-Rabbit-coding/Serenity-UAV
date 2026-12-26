@@ -1451,19 +1451,20 @@
       "name": "Winch keeper bar bolted to pedestal posts (FM4)",
       "subsystem": "fuselage-mid",
       "bom_refs": [
-        "INSERT-M3-KEEPER"
+        "INSERT-256-KEEPER",
+        "SCREW-256-KEEPER"
       ],
       "joint_class": "threaded",
       "fasteners": [
         {
-          "type": "M3 bolt",
-          "size": "M3",
+          "type": "button-head socket cap screw",
+          "size": "#2-56 x 3/16 in",
           "count": 2,
-          "material": "unknown"
+          "material": "stainless"
         },
         {
           "type": "brass heat-set insert",
-          "size": "M3xL5, 4.0 mm hole (ASSUMED)",
+          "size": "#2-56 x 0.157 in, 0.128 in hole",
           "count": 2,
           "material": "brass"
         }
@@ -1483,12 +1484,10 @@
         }
       ],
       "retention": "torque + locker",
-      "load_case": null,
+      "load_case": "1.80 lbf (8.0 N) shed load on one post (tools/winch_hardware_sizing.py)",
       "unknown_fields": [
-        "bolt type/grade",
         "print orientation",
-        "load case",
-        "port post wall ~1 mm around insert"
+        "torque value"
       ],
       "notes": "Added 2026-12-26 (PR 349). Secondary capture only; carries load only if a primary retention fails (CARGO_WINCH_SPECIFICATION FMEA FM4)."
     }

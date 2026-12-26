@@ -301,6 +301,29 @@ a **fixed shim-stack seat** (owner 2026-12-21, Brief S7-FM5 D; was set-screw-adj
 can be trimmed on the bench, because printed-part friction cannot be predicted
 closer than about ±30 %.
 
+> **WARNING — 2026-12-26: THE PAWL AS DRAWN DOES NOT CATCH THE RATCHET.** The parts generated
+> 2026-12-19 let the pawl arm ride on the tooth tips; the nose never drops between teeth, so an
+> unpowered winch drops its load on anyone below. The nose also strikes the keeper bar, and the
+> spring seat is outside the pawl's plane and, like the pivot boss, joined to nothing. Do not print or fly these parts. Figure:
+> `docs/figures/winch_pawl_engagement.png`; check: `tools/winch_hardware_sizing.py`.
+>
+> **The 8° face in the table above also cannot shed.** Release needs a face angle greater than the
+> friction angle (µ 0.25 ASSUMED is 14°), so an 8° face locks solid and a snagged line would hold
+> the aircraft. With the pivot on the tooth's tangent line and the spring below, a 25° face sheds at
+> 1.86 lbf (8.3 N) at µ 0.25, but 1.22 to 3.60 lbf (5.4 to 16.0 N) over µ 0.15 to 0.35.
+> Redesign: WBS WINCH-PAWL-REDESIGN.
+
+**Hardware selected 2026-12-26** (`tools/winch_hardware_sizing.py`; McMaster sizes read on the product
+page, Lee Spring values from a search excerpt and UNVERIFIED):
+
+| Item | Selection | Result |
+|---|---|---|
+| Spring | Lee Spring CI 012E 05 S, 0.180 in OD × 0.012 in wire × 0.500 in free, 1.42 lbf/in | 0.225 lbf (1.0 N) at 0.342 in (8.7 mm) |
+| Shims | McMaster 98126A017, 0.004 in × 0.1875 in OD | 0.025 N each; needs a 0.200 in (5.1 mm) bore |
+| Keeper insert | McMaster 94459A240, #2-56 × 0.157 in, 0.128 in (3.25 mm) hole | 0.063 in (1.6 mm) boss wall |
+| Port pedestal servo column | Hollow, 0.079 in (2.0 mm) walls, open at the panel | 0.57 oz (16.1 g), was 1.35 oz (38.4 g) |
+| Keeper post | 0.256 × 0.256 in (6.5 × 6.5 mm) PA12-CF, both pedestals | Bending FS 30 at the 1.80 lbf (8.0 N) shed load; the wall rule governs, not strength |
+
 > **WITHDRAWN 2026-12-20 with the 2:1 rig (single line restored; slip stays
 > 8.0 N, spring 1.0 N).** Former note: the slip shall shed at 4.0 N
 > (0.90 lbf) of line tension, half the single-line 8.0 N, so the load still sheds
@@ -1025,13 +1048,13 @@ See §3.3. All six are new STLs from
 | `SOL-CATCH-5V` | Pull solenoid, ≥ 2.5 N @ 3 mm, 5 V | 1 | De-energised = engaged |
 | `BRG-MR84ZZ` | MR84ZZ bearing, 4 × 8 × 3 mm | 2 | Pressed into spool hubs |
 | `SHAFT-SS-4MM` | Ø4 mm A2 stainless rod, 46 mm | 1 | **New stock item** (project stocks 3 mm CF; CF is unsuitable in a press-fit race) |
-| `SPRING-PAWL` | Compression spring, 1.0 N ± 0.2 N installed, stainless | 1 | Set-screw adjustable seat |
+| `SPRING-PAWL` | Lee Spring CI 012E 05 S, 1.0 N ± 0.2 N installed, stainless | 1 | Shim-stack seat (§3.4) |
 | `DOWEL-M2-10` | M2 × 10 mm A2 dowel | 1 | Pawl pivot |
 | `LC-ADC` | Load-cell ADC sense board: TI `ADS1231IDR` (SOIC-16) + passives + 4-pin JST-GH, custom PCB | 1 | [REF-SENSOR-063]; replaces `HX711-LC` (§5.5). Mass 3 g is an allowance — WBS CARGO-LC-01 |
 | `ENC-AK7455-SPOOL` | AKM AK7455 off-axis angle sensor + diametric magnet | 1 | [REF-SENSOR-008], fleet-standard; mates the gateway's existing `J_ENC` pigtail — **no new part number, no board change** (§3.7.3) |
 | `SLEEVE-HUB-STEEL` | Steel sleeve, Ø10 OD × Ø8 ID × 25 mm | 1 | FM2 — bearings press into steel, not printed plastic; keeps fragments captive |
 | `CLIP-EXT-4MM` | External circlip, 4 mm shaft | 2 | FM1 — **positive** axle retention outboard of each pedestal |
-| `KEEPER-WINCH` | Keeper bar, 1 mm Al, pedestal-to-pedestal | 1 | FM4 — independent secondary capture |
+| `KEEPER-WINCH` | Keeper bar, 1 mm Al, pedestal-to-pedestal | 1 | FM4 — independent secondary capture; #2-56 screws and inserts (§3.4) |
 | `PLATE-PEDESTAL` | Aluminium backing plate, pedestal through-bolt | 2 | FM3 — replaces heat-set-insert-only mounting |
 | `FET-AO3400` | AO3400 N-FET, SOT-23 | 1 | Existing project part |
 | `DIODE-SS34` | SS34 flyback diode | 1 | Across solenoid coil |
