@@ -928,9 +928,13 @@ Applied 2026-08-03 by `avionics/kicad/retarget_mspm0g351x_slb9672.py` (schematic
       parts unchanged; brief `docs/OBSERVER_RESIZE_DECISION_BRIEF.md`. Next: placement trial (owner
       approves each footprint move), side-entry housings for front-face connectors, ERC/DRC, rerun
       duct tool.
-- [ ] **Close the Observer sch↔pcb parity gap.** `RS485_DE`, `RS485_TX` and `RS485_RX` exist on
+- [ ] **Close the Observer sch↔pcb parity gap.** (GH #273) `RS485_DE`, `RS485_TX` and `RS485_RX` exist on
       U3 in the schematic but not in the PCB net table; those pads were left unconnected
       rather than inventing net entries.
+    - Scope (issue #273, CI KiCad 9.0.8 DRC on `Observer.kicad_pcb` 2026-12-26): beyond the RS485 pads this item also covers the
+      25 `net_conflict` parity findings (pads missing a net, or on the wrong net: T2_D2 pads on GND vs ETH_* nets, PGND vs
+      CANFD_H, 2 pads missing +3V3, 11 pads with no matching schematic pin); the 9 `copper_edge_clearance` hits are `OBSERVER-EDGE-DRC`.
+      Both clear before `KiCad Validation` can pass on this board.
 - [ ] **Place gateway lanes 3 and 4.** `U1_3`/`U1_4` and `U2_3`/`U2_4` exist in the
       schematic but are not on the PCB, so only two of the four tiled lanes were retargeted
       on the board.

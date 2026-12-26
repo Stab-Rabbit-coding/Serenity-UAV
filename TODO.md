@@ -394,7 +394,7 @@
 - [ ] Add thermal vias under the MCU exposed pad (U1_2, Observer U3)
 - [ ] Resolve FlightEngineer ground-net naming (CM2_OUT_N on 108 nodes)
 - [ ] Clean up FlightEngineer's ~30 dangling no-connect flags
-- [ ] Close the Observer sch↔pcb parity gap (RS485_DE/TX/RX on U3)
+- [ ] Close the Observer sch↔pcb parity gap (RS485_DE/TX/RX on U3) (GH…
 - [ ] Place gateway lanes 3 and 4 (U1_3/U1_4, U2_3/U2_4 not on the PCB)
 - [ ] Decide whether Commo, Pilot, XO follow to the SLB 9672
 
