@@ -638,7 +638,7 @@
       "joint_class": "threaded",
       "fasteners": [
         {
-          "type": "socket head cap screw + nylon-insert locknut",
+          "type": "button-head socket cap screw + nylon-insert locknut",
           "size": "#2-56 x 5/8 in",
           "count": 1,
           "material": "stainless"

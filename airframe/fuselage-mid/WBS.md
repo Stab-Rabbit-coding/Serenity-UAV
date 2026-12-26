@@ -797,6 +797,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     budget); confirm the spring washers on the catalog page; bench-test the shed load (spec §8 item 5); draw the link
     from plunger to pawl and the AK7455 position; firmware wind-in before pay-out.
     Ledger 2026-12-26: servo, solenoid and pedestals now at their drawn centers, not the axle; CG moves 0.006 in (0.14 mm) aft.
+    Cargo Observer (20 x 50 x 62 mm) keeps its place, Y 372-422, only with the button-head pivot screw: 0.08 in (2 mm) gap.
     Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED.
     DEFERRED (owner 2026-12-21, after first flight): consider LibreServo-v4 board swap into the STS3032 body
     (revision details UNVERIFIED; not in Rev U scope). Briefs S7-FM5 and S7-BUS are decided (docs/THEME_H_DECISION_BRIEFS.md).

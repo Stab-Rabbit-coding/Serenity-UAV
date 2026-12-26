@@ -76,7 +76,7 @@ ELEMENTS_SPEC = [
     ("port pedestal", "box", 19.0, 25.5, -12.0, 28.5, -10.0, 16.0),
     ("servo", "box", 25.0, 56.9, -8.21, 23.79, -6.0, 6.0),   # STS3032, REF-SENSOR-071
     ("keeper bar", "box", -24.0, 25.5, -3.5, 12.0, 16.0, 17.0),  # FM4 1 mm Al strap
-    ("pawl and pivot", "box", -24.1, -6.0, 12.0, 34.5, -6.7, 15.6),
+    ("pawl and pivot", "box", -24.1, -7.0, 12.0, 34.5, -6.7, 15.6),
     ("catch solenoid", "box", -26.0, -10.0, 24.5, 48.5, -9.9, 2.6),
 ]
 #: Between the solenoid and the panel.  Only this tool tests it: the duct tool sets the axle height

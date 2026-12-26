@@ -525,16 +525,16 @@
     },
     {
       "Ref": "SCREW-256-PAWL",
-      "Description": "#2-56 x 5/8 in socket head cap screw and nylon-insert locknut, 18-8 stainless — winch pawl pivot",
+      "Description": "#2-56 x 5/8 in button-head socket cap screw and nylon-insert locknut, 18-8 stainless — winch pawl pivot",
       "Category": "Fastener",
       "Qty": "1",
       "Unit_Mass_g": "0.6",
       "Total_Mass_g": "0.6",
       "Supplier": "McMaster-Carr",
-      "Supplier_PN_or_Search": "#2-56 x 5/8 in SHCS + #2-56 nylon-insert locknut",
+      "Supplier_PN_or_Search": "#2-56 x 5/8 in button head socket cap screw + #2-56 nylon-insert locknut",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "2026-12-26, Brief S7-PAWL C. Replaces DOWEL-M2-10: held on both sides of the pawl, and the head and locknut stop it both ways. Mass ESTIMATE. Price not yet sourced."
+      "Notes": "2026-12-26, Brief S7-PAWL C. Replaces DOWEL-M2-10: held on both sides of the pawl, and the head and locknut stop it both ways. Button head on the inboard side: a taller head takes the Cargo Observer clearance. Mass ESTIMATE. Price not yet sourced."
     },
     {
       "Ref": "SPRING-WINCH-WAVE",

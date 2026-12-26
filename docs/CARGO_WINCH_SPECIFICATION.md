@@ -271,7 +271,8 @@ to retract the catch to allow the spool to unwind.*
 | **Pay-out (locking) face** | **10° undercut** — pulls the pawl in under load, so it never cams out |
 
 **Pawl** — a strut 0.71 in (18 mm) from pivot to tooth, with its pivot on the tooth's tangent line. The pivot is a
-#2-56 × 5/8 in screw and locknut, held on both sides of the pawl. The nose drops 0.067 in (1.7 mm) into a
+#2-56 × 5/8 in button-head screw and locknut, held on both sides of the pawl, head inboard (a taller head takes the
+Cargo Observer clearance). The nose drops 0.067 in (1.7 mm) into a
 0.079 in (2 mm) tooth at every ring position.
 
 **Pawl spring** — 0.225 lbf (1.0 N) at 0.342 in (8.7 mm) installed, in a blind pocket with shims at its closed end
@@ -978,7 +979,7 @@ See §3.3. All are STLs from
 | `LINING-WINCH` | Clutch lining ring | 2 | Material not selected (§3.8.2) |
 | `SHIM-WINCH-CLUTCH` | Clutch shims, 0.002 in | set | Shed load trim |
 | `SPRING-PAWL` | Lee Spring CI 012E 05 S, 1.0 N ± 0.2 N installed, stainless | 1 | Shim-stack seat (§3.4) |
-| `SCREW-256-PAWL` | #2-56 × 5/8 in screw and locknut | 1 | Pawl pivot |
+| `SCREW-256-PAWL` | #2-56 × 5/8 in button-head screw and locknut | 1 | Pawl pivot |
 | `LC-ADC` | Load-cell ADC sense board: TI `ADS1231IDR` (SOIC-16) + passives + 4-pin JST-GH, custom PCB | 1 | [REF-SENSOR-063]; replaces `HX711-LC` (§5.5). Mass 3 g is an allowance — WBS CARGO-LC-01 |
 | `ENC-AK7455-SPOOL` | AKM AK7455 off-axis angle sensor + diametric magnet | 1 | [REF-SENSOR-008], fleet-standard; mates the gateway's existing `J_ENC` pigtail — **no new part number, no board change** (§3.7.3) |
 | `KEEPER-WINCH` | Keeper bar, 1 mm Al, pedestal-to-pedestal | 1 | FM4 — independent secondary capture; #2-56 screws and inserts (§3.4) |

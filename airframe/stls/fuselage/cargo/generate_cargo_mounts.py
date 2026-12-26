@@ -540,7 +540,7 @@ def winch_hardware():
         "port lining": disc_x(LINING_R1, h, h + LINING_T, LINING_R0),
         "clutch springs": disc_x(7.85, PLATE_X[1], COLLAR_X[0], 5.59),
         "pivot screw": bunion(moved(cyl_x(1.09, 15.9), _T(-16.15, *PAWL_PIVOT)),
-                              moved(cyl_x(1.78, 2.2), _T(-7.1, *PAWL_PIVOT)),
+                              moved(cyl_x(2.08, 1.17), _T(-7.615, *PAWL_PIVOT)),
                               moved(cyl_x(3.67, 3.6), _T(-22.3, *PAWL_PIVOT))),
         "pawl spring": moved(cyl_y(2.29, SPRING_LEN), _T(-12.5, seat0 - SPRING_LEN / 2, SPRING_Z)),
         "solenoid": moved(cyl_y(SOL_D / 2, SOL_L), _T(SOL_X, SOL_FACE_Y + SOL_L / 2, SOL_Z)),
