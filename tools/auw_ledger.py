@@ -420,6 +420,8 @@ NACELLE = {
     "WIRE-28AWG-NAC": "nav 3-core in the nacelle roll-up",
     "HALL-RING-MAG": "ring magnet on the tilt axis in the nacelle roll-up",
     "STUD-M3-BRASS": "4 disconnect-bay studs per nacelle, at the bay, in the nacelle roll-up",
+    "WIRE-10AWG-ETFE-JMP": "4 ETFE jumpers per nacelle (Brief Q6) in the nacelle roll-up",
+    "TERM-RING-6-10AWG-JMP": "4 jumper ring lugs per nacelle in the nacelle roll-up",
     "SCREW-440-BRASS-TRUN": "3 x #2-56 brass trunnion screws per nacelle in the nacelle roll-up",
     "INSERT-440-BRASS-TRUN": "3 x #2-56 collar inserts per nacelle in the nacelle roll-up",
     "PRINT-NAC64-TRUN-RETAINER": "trunnion retaining ring on the tilt axis in the nacelle roll-up",

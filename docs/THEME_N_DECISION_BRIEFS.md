@@ -2129,8 +2129,16 @@ analytical, the ambient is ASSUMED, and k is not published.
 > an insulation fire in the nacelle (aircraft loss; a WARNING only if people are under the hover
 > or near the aircraft). A wrong choice here also costs a re-print of both pods.
 
-**Status: owner decision pending.** Adversarial review: cycle 1 "does not stand", cycle 2 "stands
-with changes"; both reconciled below.
+**Status: DECIDED — Q6** (owner, 2026-12-21, decision card: "Go back to Q6"). The owner first chose
+Q4e (2026-12-20). Building it found two faults the brief had missed: the motor-2 lead vane cannot
+move to az 268, because its aft escape slot (r 1.37–1.56 in) would run through the nozzle servo
+pocket (az 252–298, r ≥ 1.42 in, Z 4.80–6.30 in); and the power board's phase pads (J4) sit at its
+forward end. With the vane kept at az 210 (owner card, 2026-12-20), the motor-2 leads need a
+2.5 in run to the pads. The best smooth route found had 0.19 in bends against the 0.34 in (3 × OD)
+rule, and it ran 0.035 in into the nav lead's dam
+(`tools/nacelle64_motor2_phase_route.py`, reverted with the swap). The owner then returned to the
+recommended Q6. The analysis below is kept as issued. Adversarial review: cycle 1
+"does not stand", cycle 2 "stands with changes"; both reconciled below.
 
 **Question.** How should each nacelle's four 10 AWG power conductors get from the tilt joint to the
 two ESC power boards (A power at az 210, Z 4.37–6.20 in (111.1–157.4 mm); B power at az 78,
@@ -2419,3 +2427,5 @@ Merge A/B and EA/EB into the two committed JSON files, then run `tools/brief_q_e
 - 2026-12-20 — Brief Q drafted (how the 10 AWG power reaches ESC A's power bay; Q1–Q6, every wire routed in turn and checked on the exact mesh). Recommends Q6, thin-wall ETFE jumpers from the built disconnect bay. DRAFT; adversarial review pending.
 - 2026-12-20 — Brief Q review cycle 1 ("does not stand": the servo stub and lune leads fill the gap the A pair used) reconciled: lune leads added as obstacles, every option re-run. Q1 and Q5 no longer route ESC A; Q6 still recommended, now with the A pair round the forward ring and a 0.020 in skin pad. Cycle 2 pending.
 - 2026-12-20 — Brief Q review cycle 2 ("stands with changes") reconciled: Q6 routed at the widest clearance passes every rule with no pad; Q4e (swap with ETFE jumpers) added. Q6 recommended; owner decision pending.
+- 2026-12-20 — Owner chose Brief Q **Q4e** (swap ESC A's boards, ETFE jumpers). Build tracked in NAC-64-ESC-A-FEED.
+- 2026-12-21 — Q4e build stopped (vane at az 268 blocked by the servo pocket; motor-2 phase leads fail bend and dam with the vane at az 210); owner returned to **Q6**. Swap reverted.
