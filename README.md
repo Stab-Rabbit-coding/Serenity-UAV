@@ -85,9 +85,9 @@ Throughout the mission, the aircraft shall also:
 | Wing span | 19.1 in (486 mm) (`airframe/README.md`) |
 | Width over the nacelles | 23.9 in (608 mm), measured from the exported assembly 2026-12-15 |
 | Height on the 3.0 in gear | 10.6 in (268 mm), ground plane to head crown, measured from the exported assembly 2026-12-15 |
-| AUW, two cells + 8 oz payload (governing) | 15.84 lbm (7,183 g) = ledger `hover_twin_2200` + 226.8 g payload |
-| AUW, two cells, no payload | 15.34 lbm (6,957 g); CG 0.29 in (7.4 mm) aft of the tilt pivot (ledger `hover_twin_2200`), aft of the trim window until the planned Flight Engineer box move (`tools/hover_trim_rcs.py`) |
-| AUW, heaviest ledger case | 15.80 lbm (7,165 g) (ledger `heaviest_4000_payload`) |
+| AUW, two cells + 8 oz payload (governing) | 15.84 lbm (7,187 g) = ledger `hover_twin_2200` + 226.8 g payload |
+| AUW, two cells, no payload | 15.34 lbm (6,960 g); CG 0.29 in (7.4 mm) aft of the tilt pivot (ledger `hover_twin_2200`), aft of the trim window until the planned Flight Engineer box move (`tools/hover_trim_rcs.py`) |
+| AUW, heaviest ledger case | 15.81 lbm (7,169 g) (ledger `heaviest_4000_payload`) |
 | Payload (minimum) | 8.0 oz (226.8 g), 4 in × 3 in × 3 in, on the external sling |
 | Thrust, nacelles | 18.81 lbf (8,532 gf) = 4 × 83.60 ozf (2,370 gf) × 0.9 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The tandem factor is ASSUMED until a thrust-stand test (WBS NAC-64-TANDEM-FACTOR) |
 | T/W, nacelles only (hover) | 1.19 with payload (**below the 1.2 design floor**), 1.23 without (`docs/flight_envelope.md`) |

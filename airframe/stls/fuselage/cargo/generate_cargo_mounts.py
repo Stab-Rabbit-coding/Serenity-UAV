@@ -289,7 +289,13 @@ RING_X = (-14.0, -11.0)
 RAMP_DEG, LOCK_FACE_DEG = 30.0, -10.0               # - pulls the pawl in: it locks, never cams
 PAWL_AZ_DEG, R_CONTACT, PAWL_STRUT = -20.0, 14.0, 18.0   # tooth contact azimuth, radius, strut
 PIVOT_CLR_R = 1.15                                  # #2-56 screw (0.086 in)
-MAGNET_D, MAGNET_T, MAGNET_R = 4.0, 1.5, 7.4        # ASSUMED diametric magnet pocket (3.7.3)
+# Spool angle (3.7.3): ring magnet, magnetised across its diameter, in the drum's port face; the
+# fleet encoder board ENC-NACELLE-1 (7 x 14 mm, chip 6.1 mm from the hole end) stands below the drum
+MAG_OD, MAG_ID, MAG_L = 16.0, 10.0, 5.0             # to be sourced (special order)
+ENC_BOARD = (5.3, 6.1)                              # X faces, chip side to port
+ENC_Y, ENC_Z = 4.0, -16.0                           # chip center
+ENC_POST_T, ENC_HOLE_DY, ENC_HOLE_DZ = 4.3, -4.3, 2.1   # holes from the chip center
+PILOT_R = 0.9                                       # #2-56 brass screw into the print
 PED_T_PORT, PED_T_STBD = 6.0, 9.5                   # winch_packaging_fit stack widths
 PED_Y = 24.0                                        # ASSUMED pedestal length along Y
 PED_FOOT_T, PED_FOOT_Y = 4.0, 40.0                  # ASSUMED foot on the panel, through-bolted
@@ -306,7 +312,9 @@ SPRING_POCKET_D, SPRING_POCKET_L, SPRING_LEN, SPRING_Z = 5.1, 2.0, 8.7, 6.5
 SERVO_ENV = (31.9, 32.0, 12.0)
 SERVO_Y0 = -8.21
 CRADLE_WALL = 2.0                                   # structural FDM wall, 0.079 in
-SOL_D, SOL_L = 12.0, 24.0                           # winch_packaging_fit catch solenoid
+SOL_W, SOL_L = 12.0, 20.5                           # Adafruit 2776 body, UNVERIFIED drawing
+SOL_SHAFT_R, SOL_SHAFT = 1.5, 4.3                   # ASSUMED: 29.1 mm overall, both ends alike
+LINK_D = 1.2                                        # 0.032 in lockwire loop, 0.047 in hole
 SOL_FACE_Y, SOL_Z, SOL_X = 24.5, -3.9, -18.0        # plunger pulls the pawl's lug aft
 SPLINE_BORE_D = 4.95                                # REF-SENSOR-071 6-9: 25T, OD 4.95 mm
 SPLINE_X = (25.0, 28.4)                             # REF-SENSOR-071 9: 3.4 mm spline
@@ -379,12 +387,12 @@ def _arm_back():
 
 
 def make_winch_spool_r2():
-    """Drum and two flanges, free to turn on the steel tube and held only by the clutch; magnet
-    pocket in the port flange face inside the lining (3.7.3); no anchor slot (3.6)."""
+    """Drum and two flanges, free to turn on the steel tube and held only by the clutch; ring magnet
+    pocket in the port face, closed by the pressure plate (3.7.3); no anchor slot (3.6)."""
     h = DRUM_W / 2
     body = bunion(disc_x(DRUM_R, -h - 0.1, h + 0.1), disc_x(FLANGE_R, -h - FLANGE_T, -h),
                   disc_x(FLANGE_R, h, h + FLANGE_T))
-    mag = moved(cyl_x(MAGNET_D / 2, MAGNET_T * 2), _T(h + FLANGE_T, MAGNET_R, 0))
+    mag = disc_x(MAG_OD / 2 + 0.05, h + FLANGE_T - MAG_L - 0.1, h + FLANGE_T + 1.0)
     return bsub(body, cyl_x(BORE_R, 60.0), mag)
 
 
@@ -473,7 +481,13 @@ def make_winch_pedestal_port():
     roof_z = -sz / 2 - 3.0
     hollow = moved(box(sx - 2 * CRADLE_WALL, sy, WINCH_AXLE_H + roof_z + 1.0),
                    _T(cx, cy, (roof_z - WINCH_AXLE_H - 1.0) / 2))
-    return bsub(bunion(ped, shell, column), pocket, hollow)
+    # encoder post under the drum, tied to the pedestal foot; the board screws to its port face
+    xb, zb = ENC_BOARD[0], -WINCH_AXLE_H
+    post = bunion(block(xb - ENC_POST_T, xb, ENC_Y - 6.3, ENC_Y + 7.9, zb, ENC_Z + 4.2),
+                  block(xb - ENC_POST_T, 16.0, ENC_Y - 6.3, ENC_Y + 7.9, zb, zb + 2.5))
+    holes = [moved(cyl_x(PILOT_R, 12.0), _T(xb, ENC_Y + ENC_HOLE_DY, ENC_Z + s * ENC_HOLE_DZ))
+             for s in (-1, 1)]
+    return bsub(bunion(ped, shell, column, bsub(post, *holes)), pocket, hollow)
 
 
 def make_winch_pedestal_stbd():
@@ -495,20 +509,20 @@ def make_winch_pedestal_stbd():
         body,
         moved(cyl_y(SPRING_POCKET_D / 2, 10.0), _T(-12.5, seat0 - 5.0, SPRING_Z)),
         moved(cyl_x(PIVOT_CLR_R, 20.0), _T(-14.35, py, pz)),
-        moved(cyl_y(SOL_D / 2 + 0.2, SOL_L + 2.0), _T(SOL_X, SOL_FACE_Y + SOL_L / 2, SOL_Z)),
-        block(SOL_X - 6.2, SOL_X + 6.2, SOL_FACE_Y - 1, SOL_FACE_Y + SOL_L + 1, SOL_Z,
-              SPRING_Z - 3.9),
+        block(SOL_X - SOL_W / 2 - 0.15, SOL_X + SOL_W / 2 + 0.15, SOL_FACE_Y - 0.1, SOL_FACE_Y + 26,
+              SOL_Z - SOL_W / 2 - 0.15, SPRING_Z - 3.9),
         block(SOL_X - 6, SOL_X + 6, SOL_FACE_Y + 2, SOL_FACE_Y + 18, -WINCH_AXLE_H - 1,
               SOL_Z - 8.0),
         block(-21, -14, 13.0, SOL_FACE_Y + 1, SOL_Z - 3.2, SOL_Z + 3.4))         # plunger path
 
 
 def make_winch_pawl():
-    """Strut pawl, in the winch frame, seated; a side lug takes the solenoid plunger."""
+    """Strut pawl, in the winch frame, seated; a side lug takes the lockwire link to the plunger."""
     from shapely.geometry import Polygon
     z = SOL_Z
-    lug = Polygon([(17.0, z - 2), (19.5, z - 2), (19.5, z + 2), (17.0, z + 2)])
-    return bunion(prism_x(pawl_profile(), *RING_X), prism_x(lug, -19.8, RING_X[1] + 0.1))
+    lug = Polygon([(17.0, z - 2), (19.8, z - 2), (19.8, z + 2), (17.0, z + 2)])
+    return bsub(bunion(prism_x(pawl_profile(), *RING_X), prism_x(lug, -19.8, RING_X[1] + 0.1)),
+                moved(cyl(LINK_D / 2, 10.0), _T(SOL_X, 18.3, z)))
 
 
 def make_winch_dog_coupler():
@@ -530,6 +544,7 @@ def winch_hardware():
     h = DRUM_W / 2 + FLANGE_T
     seat0 = _arm_back() + SPRING_LEN
     race = TUBE_OD / 2 + 0.02                          # keeps turned facets apart
+    enc_holes = [(ENC_Y + ENC_HOLE_DY, ENC_Z + s * ENC_HOLE_DZ) for s in (-1, 1)]
     return {
         "tube": tube,
         "ring pin": moved(cyl(PIN_D / 2, PIN_L), _T(PIN_X[0])),
@@ -543,7 +558,22 @@ def winch_hardware():
                               moved(cyl_x(2.08, 1.17), _T(-7.615, *PAWL_PIVOT)),
                               moved(cyl_x(3.67, 3.6), _T(-22.3, *PAWL_PIVOT))),
         "pawl spring": moved(cyl_y(2.29, SPRING_LEN), _T(-12.5, seat0 - SPRING_LEN / 2, SPRING_Z)),
-        "solenoid": moved(cyl_y(SOL_D / 2, SOL_L), _T(SOL_X, SOL_FACE_Y + SOL_L / 2, SOL_Z)),
+        "solenoid": bsub(
+            block(SOL_X - SOL_W / 2, SOL_X + SOL_W / 2, SOL_FACE_Y, SOL_FACE_Y + SOL_L,
+                  SOL_Z - SOL_W / 2, SOL_Z + SOL_W / 2),
+            moved(cyl_y(SOL_SHAFT_R + 0.1, SOL_L + 2), _T(SOL_X, SOL_FACE_Y + SOL_L / 2, SOL_Z))),
+        "plunger": moved(cyl_y(SOL_SHAFT_R, SOL_L + 2 * SOL_SHAFT),
+                         _T(SOL_X, SOL_FACE_Y + SOL_L / 2, SOL_Z)),
+        "ring magnet": disc_x(MAG_OD / 2, h - MAG_L, h, MAG_ID / 2),
+        "encoder board": bunion(
+            bsub(block(*ENC_BOARD, ENC_Y - 6.1, ENC_Y + 7.9, ENC_Z - 3.5, ENC_Z + 3.5),
+                 *[moved(cyl_x(1.13, 3.0), _T(ENC_BOARD[0], y, z)) for y, z in enc_holes]),
+            block(ENC_BOARD[1] - 0.05, ENC_BOARD[1] + 0.85, ENC_Y - 2, ENC_Y + 2, ENC_Z - 2,
+                  ENC_Z + 2)),
+        "encoder screws": bunion(*[
+            m for y, z in enc_holes for m in (
+                moved(cyl_x(PILOT_R - 0.02, 4.8), _T(3.75, y, z)),
+                moved(cyl_x(2.08, 1.17), _T(ENC_BOARD[1] + 0.585, y, z)))]),
         "keeper bar": block(-24.0, 25.5, -3.5, 12.0, KEEPER_TOP_Z, KEEPER_TOP_Z + 1.0),
         "servo": bunion(block(29.4, 56.9, -5.71, 17.29, -6.0, 6.0),
                         block(34.9, 36.4, SERVO_Y0, SERVO_Y0 + 32.0, -6.0, 6.0),

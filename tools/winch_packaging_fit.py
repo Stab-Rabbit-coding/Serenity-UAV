@@ -14,7 +14,7 @@ Elements are inflated by CLEARANCE_MM.  Hull frame: X +port (starboard = -X), Y 
 
 The stack, relative to the spool centre (starboard = -X), is ELEMENTS_SPEC: since 2026-12-26 the
 one-clutch winch of generate_cargo_mounts.py (Brief S7-PAWL C) with the STS3032 servo.
-The solenoid envelope is ASSUMED: no part is selected.
+The solenoid envelope is the provisional Adafruit 2776 (drawing UNVERIFIED).
 
 Usage:
     python3 tools/winch_packaging_fit.py            # report at the H1-B panel station
@@ -77,13 +77,15 @@ ELEMENTS_SPEC = [
     ("servo", "box", 25.0, 56.9, -8.21, 23.79, -6.0, 6.0),   # STS3032, REF-SENSOR-071
     ("keeper bar", "box", -24.0, 25.5, -3.5, 12.0, 16.0, 17.0),  # FM4 1 mm Al strap
     ("pawl and pivot", "box", -24.1, -7.0, 12.0, 34.5, -6.7, 15.6),
-    ("catch solenoid", "box", -26.0, -10.0, 24.5, 48.5, -9.9, 2.6),
+    ("catch solenoid", "box", -26.0, -10.0, 20.2, 51.0, -10.1, 2.6),  # plunger ends, both states
 ]
-#: Between the solenoid and the panel.  Only this tool tests it: the duct tool sets the axle height
+#: Between the winch and the panel.  Only this tool tests them: the duct tool sets the axle height
 #: from the lowest box above.
-SADDLE = ("solenoid saddle", "box", -26.0, -10.0, 8.0, 44.5, -26.0, -9.9)
-ELEMENTS = ([(n, k, -x1, -x0, a, b, c, d) for n, k, x0, x1, a, b, c, d in [*ELEMENTS_SPEC, SADDLE]]
-            if HAND < 0 else [*ELEMENTS_SPEC, SADDLE])
+SADDLE = ("solenoid saddle", "box", -26.0, -10.0, 8.0, 44.5, -26.0, -10.1)
+ENCODER = ("encoder post and board", "box", 1.0, 16.0, -2.3, 11.9, -30.0, -11.8)
+LOW = (SADDLE, ENCODER)
+ELEMENTS = ([(n, k, -x1, -x0, a, b, c, d) for n, k, x0, x1, a, b, c, d in [*ELEMENTS_SPEC, *LOW]]
+            if HAND < 0 else [*ELEMENTS_SPEC, *LOW])
 
 
 def inch(mm: float) -> str:

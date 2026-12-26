@@ -158,9 +158,10 @@ BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
 # The servo, the solenoid and the two pedestals sit off the axle: centers from
 # winch_packaging_fit.ELEMENTS_SPEC and the pedestal mesh centroids (2026-12-26).
 WINCH_SERVO_ST = ((X_CL - 40.9, 364.3, 119.0), "winch_packaging_fit STS3032 box center")
-WINCH_SOL_ST = ((X_CL + 18.0, 393.0, 115.4), "winch_packaging_fit catch solenoid box center")
-WINCH_PED_PORT = (X_CL - 33.4, 361.2, 105.0)
-WINCH_PED_STBD = (X_CL + 18.4, 368.3, 106.6)
+WINCH_SOL_ST = ((X_CL + 18.0, 391.2, 115.1), "generate_cargo_mounts solenoid body center")
+WINCH_ENC_ST = ((X_CL - 5.9, 360.5, 103.0), "generate_cargo_mounts encoder board center")
+WINCH_PED_PORT = (X_CL - 31.1, 361.2, 104.3)
+WINCH_PED_STBD = (X_CL + 18.4, 367.9, 106.6)
 WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
 FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 94.0),
                "fairlead on the belly panel under the tilt pivot, centreline (owner 2026-12-20)")
@@ -323,7 +324,9 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SCREW-256-KEEPER": (2, WINCH_ST),
     "SHIM-PAWL": (8, WINCH_ST),
     "PLATE-PEDESTAL": (2, WINCH_ST),
-    "ENC-AK7455-SPOOL": (1, WINCH_ST),
+    "ENC-AK7455-SPOOL": (1, WINCH_ENC_ST),
+    "SCREW-256-ENC": (2, WINCH_ENC_ST),
+    "MAG-RING-WINCH": (1, WINCH_ST),
     "FET-AO3400": (1, WINCH_ST),
     "DIODE-SS34": (1, WINCH_ST),
     "HX711-LC": (1, WINCH_ST),

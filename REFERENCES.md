@@ -3402,6 +3402,15 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 | **Cited in** | `docs/WIFI_MODULE_OD20_BRIEF.md` |
 | **Openness / sourcing** | Login-gated, not under NDA; supplied by the owner 2026-11-14. |
 
+### REF-SENSOR-072: Delta Electronics DSTL-0216-05 tubular pull solenoid (distributor page)
+
+| Field | Value |
+|---|---|
+| **Publisher** | DigiKey product page for Delta Electronics DSTL-0216-05 |
+| **URL** | <https://www.digikey.com/en/products/detail/delta-electronics/DSTL-0216-05/5213970> (opened 2026-12-26; the maker's data sheet was not reachable) |
+| **Values used** | Continuous duty, 5.4 VDC, 27 Ω, 1.1 W, stroke 0.106 in (2.70 mm), body 0.378 in dia × 0.520 in (9.60 × 13.20 mm); "no longer carried by DigiKey". Pull force **requires verification** (WBS fuselage-mid WINCH-CLUTCH-TEST) |
+| **Cited in** | `docs/CARGO_WINCH_SPECIFICATION.md` §3.5 |
+
 ### REF-SENSOR-071: Feetech STS3032 product specification, edition A/0
 
 | Field | Value |

@@ -10677,7 +10677,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (266 items)",
+      "description": "Bill of materials, CSV (268 items)",
       "tags": [
         "bom",
         "specification"
@@ -10685,7 +10685,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (264 items)",
+      "description": "Bill of materials, JSON (266 items)",
       "tags": [
         "bom",
         "specification"
@@ -19462,7 +19462,8 @@
     "tools/winch_hardware_sizing.py": {
       "description": "winch_hardware_sizing.py -- cargo winch checks on the committed parts (Theme H S7).",
       "tags": [
-        "build-tooling"
+        "build-tooling",
+        "security"
       ],
       "archived": false
     },
@@ -20680,6 +20681,7 @@
       "tools/precommit_index.py",
       "tools/tests/test_mesh_field.py",
       "tools/tests/test_tail_strike_requirement.py",
+      "tools/winch_hardware_sizing.py",
       "tools/wing_internal_clearance.py"
     ],
     "licensing": [

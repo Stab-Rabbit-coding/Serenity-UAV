@@ -308,10 +308,17 @@ page, Lee Spring values from a search excerpt and UNVERIFIED):
 | Parameter | Value |
 |---|---|
 | Type | Pull-type linear solenoid |
-| Supply | 5.4 V (RAIL-2), ~200 mA budgeted, **only while paying out**. OPEN: the small part found draws 1.1 A (UNVERIFIED) |
+| Supply | 5.4 V (RAIL-2), **only while paying out**: full voltage to pull in, then a reduced hold current by PWM on `FLEX_PWM_IO` |
+| Part, PROVISIONAL (owner to accept) | Adafruit 2776: 4.5 Ω, 1.1 A at 5 V, 0.18 lbf (80 gf, 0.8 N) at 0.12 in (3 mm), 12.6 g; DigiKey lists it as intermittent duty (search excerpts, UNVERIFIED) |
+| Alternate | Delta DSTL-0216-05: continuous duty, 27 Ω, 0.2 A, 0.106 in (2.7 mm) stroke, 0.378 × 0.520 in body [REF-SENSOR-072]. DigiKey no longer carries it, and its pull force was not found |
+| Link to the pawl | Loop of 0.032 in lockwire through a 0.047 in hole in the pawl's side lug and the plunger |
 | Stroke | ≥ 0.07 in (1.7 mm) |
 | **Required** pull | **≥ 0.11 lbf (0.5 N) over 0.07 in (1.7 mm)**; computed need 0.09 lbf (0.4 N) with the pawl unloaded |
 | De-energised | Spring drives the pawl **into** engagement |
+
+> **CAUTION:** The provisional solenoid is not rated for continuous duty. Holding it at full voltage dissipates about
+> 6.5 W and can burn the coil or soften the printed saddle. Firmware shall drop to the hold current after pull-in and
+> shall limit the on-time. Set both on the bench.
 
 A solenoid is chosen over a second servo because de-energised means *engaged*
 with no firmware involvement — the failure state is the safe state. (A limp
@@ -430,9 +437,17 @@ and of whichever coupling §3.7.1 resolves to:
 | Sensor | **AKM AK7455** off-axis magnetic angle sensor [REF-SENSOR-008] |
 | Why this part | Already fleet-standard for nacelle tilt; clean-room symbol and footprint exist; **no new part number** |
 | Interface | SPI → the gateway's **existing `J_ENC`** 7-pad header, on a dedicated SPI bus separate from the TPM's — **no board change** |
-| Target | Diametric magnet in a pocket in the port spool flange hub, off-axis (the tube occupies the centerline) |
+| Target | **Ring magnet around the tube**, 16 mm OD × 10 mm ID × 5 mm, magnetised across its diameter, bonded in the port face of the spool and closed in by the pressure plate. Turns with the drum |
+| Sensor position | `ENC-NACELLE-1` board on a printed post under the drum, chip 0.65 in (16.5 mm) from the axle, board square to the axle; two brass #2-56 screws |
+| Flux at the chip | 16 to 35 mT computed; the part needs 10 to 70 mT off-axis [REF-SENSOR-008]. Turn the low-flux alarm (about 15 mT) off |
+| Error before calibration | About ±22°, always turning the same way, so the sensor's own linearity table can correct it. AKM's off-axis calibration steps are still needed |
 | Sample rate | **≥ 1 kHz** (covers the 840 Hz wrap-tracking floor with margin) |
 | Multi-turn | Accumulated in gateway firmware; `turns` invalidated, not guessed, if `|Δθ|` between samples exceeds half a revolution |
+
+**Changed 2026-12-26.** The former 4 mm magnet off to one side of the drum cannot work: the field at the chip swings back
+and forth instead of turning, so the angle is ambiguous. Two to six small magnets fail the same way. The numbers above are
+from `tools/winch_hardware_sizing.py` check 8, which assumes N42 and no steel nearby; the wave washers may shift them.
+No stock magnet of this size was found, so it is a special order.
 
 This satisfies R7 in every branch of the §3.7.2 trade: whether the coupler ends
 up rigid (A) or slipping (B), the aircraft is told the true spool angle for as
@@ -466,7 +481,7 @@ All values from `tools/winch_hardware_sizing.py`.
 | Parameter | Value |
 |---|---|
 | Shed load | 1.80 lbf (8.0 N); 1.24 to 2.37 lbf (5.5 to 10.6 N) over friction ±30 % |
-| Lining | Two rings, 1.008 in OD × 0.764 in ID × 0.020 in (25.6 × 19.4 × 0.5 mm), greased, friction 0.10 ASSUMED. **Material not selected** |
+| Lining | Two rings, 1.008 in OD × 0.764 in ID × 0.020 in (25.6 × 19.4 × 0.5 mm), friction 0.10 ASSUMED. Material PROVISIONAL, below |
 | Spring force | 7.84 lbf (34.9 N) |
 | Springs | Two nested pairs of wave washers, 0.440 in ID × 0.618 in OD, 3 to 5 lbf each at 0.025 in (PIC Design D6-5 or SDP/SI A7X9-3W06108; search excerpts, UNVERIFIED), with a 0.010 in flat washer between the pairs |
 | One washer broken | 67 % of the force: holds 8 oz (227 g) at 2.4 g, or 1.65 g with friction 30 % down |
@@ -476,6 +491,17 @@ All values from `tools/winch_hardware_sizing.py`.
 
 The brief asked for two springs so that one break does not drop the load. Two nested *pairs* do the same and also halve the
 stack's stiffness, so shims and wear change the shed load half as much.
+
+**Lining shortlist, PROVISIONAL (owner to accept).** No maker publishes friction against printed PA12-CF, so the bench
+test decides. All values are from search excerpts, UNVERIFIED.
+
+| Choice | Listed friction | For | Against |
+|---|---|---|---|
+| **1. Rulon J filled PTFE, dry** | 0.12 to 0.20 | Made for start and stop without stick-slip, and for soft mating faces including plastics; no grease to dry out or migrate | Needs an etched face to bond; oil still lowers the friction |
+| 2. PTFE with Super Lube 21030 grease | not published | Closest to the 0.10 design value; grease rated about −45 to 450 °F (−43 to 232 °C) | Grease must be renewed; PTFE creeps |
+
+At friction 0.16 the springs must press about 4.9 lbf (21.8 N) instead of 7.84 lbf. The same four washers give that with
+less squeeze; the shims are set on the bench.
 
 #### 3.8.3 Four-layer protection hierarchy
 
@@ -790,9 +816,9 @@ short-lived once the fork's direct-bus-attach capability ships.
 | Normal, stowed | off | engaged | retract-only | Payload held |
 | Commanded pay-out | **on** | retracted | free both ways | Controlled descent |
 | Overload, powered | on | retracted | slow pay-out (servo de-rated) | Sensed shed (§3.6b) |
-| **Overload, unpowered** | off | **cams out at 8.0 N** | slow pay-out | **Mechanical shed (§3.6a)** |
+| **Overload, unpowered** | off | engaged | **clutch slips at 8.0 N** | **Mechanical shed (§3.6a)** |
 | Comms loss / watchdog | off | engaged | retract-only | Payload held, cannot pay out |
-| Total power loss | off | engaged | retract-only | Payload held; ratchet still sheds above 8.0 N |
+| Total power loss | off | engaged | retract-only | Payload held; the clutch still sheds above 8.0 N |
 
 Watchdog ownership follows the PACE table in root `AGENTS.md` §9 — **Simon** is
 payload-primary, **Shepherd** is the watchdog that cuts RAIL-2 on heartbeat
@@ -834,7 +860,7 @@ does not invent bus IDs.
 | Load | Current @ 5.4 V | Power |
 |---|---|---|
 | SPT5425LV/LS2, moving | **⚠ stall current not yet published — §3.1** — 1.2 A carried forward from the STS3215-era budget as a placeholder | 6.5 W |
-| Solenoid, hold (pay-out only) | 0.20 A | 1.1 W |
+| Solenoid, hold (pay-out only); pull-in 1.2 A for a moment, §3.5 | 0.20 A (target, set on the bench) | 1.1 W |
 | Gateway (MSPM0 + TPM + 2 isolators) | 0.10 A | 0.5 W |
 | `LC-ADC` (ADS1231 + bridge), fed from the gateway 3V3 buck — §5.5; η = 0.9 assumed | 0.007 A | 0.04 W |
 | AK7455 spool encoder | 0.02 A | 0.1 W |
@@ -971,17 +997,19 @@ See §3.3. All are STLs from
 | Ref | Description | Qty | Notes |
 |---|---|---|---|
 | `SPT5425LV-WINCH-LS2` | SPT5425LV servo, converted with LibreServo v2 (rotation-limiting pin removed) | 1 | REF-SENSOR-013/014; ⚠ stall current not yet published — §3.1 |
-| `SOL-CATCH-5V` | Pull solenoid, ≥ 0.11 lbf (0.5 N) over 0.07 in (1.7 mm), 5 V, not selected | 1 | De-energised = engaged |
+| `SOL-CATCH-5V` | Pull solenoid, ≥ 0.11 lbf (0.5 N) over 0.07 in (1.7 mm), 5 V, provisional part §3.5 | 1 | De-energised = engaged |
 | `BRG-R1038ZZ` | R1038ZZ bearing, 3/8 × 5/8 × 5/32 in | 2 | One in each pedestal |
 | `TUBE-WINCH-375` | 304 tube, 0.375 in OD × 0.035 in wall × 1.77 in | 1 | FM2: one steel part through the whole stack (§3.2) |
 | `PIN-WINCH-0625` | Cross pin, 1/16 × 3/4 in | 2 | FM1: ring and collar |
 | `SPRING-WINCH-WAVE` | Wave washers for the clutch | 4 | §3.8.2, UNVERIFIED source |
-| `LINING-WINCH` | Clutch lining ring | 2 | Material not selected (§3.8.2) |
+| `LINING-WINCH` | Clutch lining ring | 2 | Provisional material §3.8.2 |
 | `SHIM-WINCH-CLUTCH` | Clutch shims, 0.002 in | set | Shed load trim |
 | `SPRING-PAWL` | Lee Spring CI 012E 05 S, 1.0 N ± 0.2 N installed, stainless | 1 | Shim-stack seat (§3.4) |
 | `SCREW-256-PAWL` | #2-56 × 5/8 in button-head screw and locknut | 1 | Pawl pivot |
 | `LC-ADC` | Load-cell ADC sense board: TI `ADS1231IDR` (SOIC-16) + passives + 4-pin JST-GH, custom PCB | 1 | [REF-SENSOR-063]; replaces `HX711-LC` (§5.5). Mass 3 g is an allowance — WBS CARGO-LC-01 |
-| `ENC-AK7455-SPOOL` | AKM AK7455 off-axis angle sensor + diametric magnet | 1 | [REF-SENSOR-008], fleet-standard; mates the gateway's existing `J_ENC` pigtail — **no new part number, no board change** (§3.7.3) |
+| `MAG-RING-WINCH` | Ring magnet 16 × 10 × 5 mm, magnetised across the diameter | 1 | Special order (§3.7.3) |
+| `SCREW-256-ENC` | #2-56 × 3/16 in brass button-head screw | 2 | Encoder board to its post |
+| `ENC-AK7455-SPOOL` | AKM AK7455 off-axis angle sensor board, `ENC-NACELLE-1` | 1 | [REF-SENSOR-008], fleet-standard; mates the gateway's existing `J_ENC` pigtail — **no new part number, no board change** (§3.7.3) |
 | `KEEPER-WINCH` | Keeper bar, 1 mm Al, pedestal-to-pedestal | 1 | FM4 — independent secondary capture; #2-56 screws and inserts (§3.4) |
 | `PLATE-PEDESTAL` | Aluminium backing plate, pedestal through-bolt | 2 | FM3 — replaces heat-set-insert-only mounting |
 | `FET-AO3400` | AO3400 N-FET, SOT-23 | 1 | Existing project part |
@@ -1072,7 +1100,8 @@ See §3.3. All are STLs from
    (spends lift margin), or reduce payload. **Referred to the flight envelope,
    not decided here.** Blocks the pawl-spring calibration target.
 5. **Clutch bench test** (§3.8.2): shed load new, worn, oily, after a rest, under vibration, and with one spring washer
-   removed; sliding against static friction. Select the lining and grease first.
+   removed; sliding against static friction. Test Rulon J dry first (§3.8.2). Also set the solenoid hold current and
+   on-time, and calibrate the spool angle with the ring magnet fitted.
 6. **Set the servo torque ceiling below the clutch** (protection layer 1, §3.8.3),
    and add the wind-in step before every pay-out (§3.4).
 7. **⚠ SPT5425LV/LibreServo v2 stall-current + pin-removal verification (§3.1/§3.1.2).**

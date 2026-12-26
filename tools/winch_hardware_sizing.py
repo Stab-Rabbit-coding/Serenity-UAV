@@ -12,6 +12,7 @@ a spring collar are pinned to the tube; the drum turns on it, clamped between tw
   5. Strength: tooth, pawl arm, pivot, cross pins and their slots, dogs, coupler, tube, bearings.
   6. Keeper-bar post: insert, boss wall, post and bar stress.
   7. Servo column wall; each printed part is one watertight body.
+  8. Spool angle: flux of the ring magnet at the AK7455, and whether the field turns one way.
 
 ASSUMED: lining friction 0.10 +/-30 % (greased; US 5,964,334 gives 0.05 to 0.14 for wet friction
 materials), sliding friction equal to static.  Values marked UNVERIFIED are not from an opened
@@ -72,6 +73,8 @@ BRG_C0_N = 50 * LBF                     # lowest listing for this size, UNVERIFI
 YIELD_304 = 205.0                       # MPa, ASTM A276 304 annealed minimum, REQUIRES VERIFICATION
 FOS = 4.0                               # joint factor of safety used for the belly panel fasteners
 WIND_IN = 1.5                           # deg the servo turns the ring before the nose can lift
+MAG_BR = 1.28                           # T, ASSUMED N42 remanence; the magnet is not sourced
+FLUX_MT = (10.0, 70.0)                  # AK7455 operating flux density, REF-SENSOR-008
 PARTS = [n for n in g.WINCH_REV_S_PARTS if "fairlead" not in n]
 
 
@@ -93,6 +96,8 @@ def clashes(printed: dict[str, trimesh.Trimesh], lift: float) -> bool:
         s = {**printed, **g.winch_hardware()}
         if a:                            # the ring is wound in first, then the solenoid lifts
             s["pawl"] = g.moved(s["pawl"], turn(a, g.PAWL_PIVOT))
+            pull = math.radians(a) * (g.PAWL_PIVOT[1] - g.SOL_Z)
+            s["plunger"] = g.moved(s["plunger"], g._T(0, pull, 0))
             for n in ("ratchet_ring", "tube", "ring pin", "collar pin", "clutch_collar",
                       "pressure_plate"):
                 s[n] = g.moved(s[n], turn(-WIND_IN))
@@ -264,6 +269,46 @@ def bodies(printed: dict[str, trimesh.Trimesh]) -> bool:
     return ok
 
 
+def ring_field(p: np.ndarray, ri: float, ro: float, length: float) -> np.ndarray:
+    """Flux density, mT, at p (mm, ring axis along X) of a ring magnetised along +Y: sheets of
+    magnetic charge M.n on the outer and inner faces.  Air only, no steel nearby."""
+    na, nl, out = 72, 12, np.zeros(3)
+    x, a = np.meshgrid(((np.arange(nl) + 0.5) / nl - 0.5) * length,
+                       (np.arange(na) + 0.5) * 2 * np.pi / na)
+    for r, sign in ((ro, 1), (ri, -1)):
+        d = p - np.stack([x, r * np.cos(a), r * np.sin(a)], -1)
+        q = sign * np.cos(a) * r * (2 * np.pi / na) * (length / nl) * MAG_BR / (4 * np.pi)
+        out += (q[..., None] * d / np.linalg.norm(d, axis=-1)[..., None] ** 3).sum((0, 1))
+    return out * 1e3
+
+
+def encoder() -> bool:
+    r = math.hypot(g.ENC_Y, g.ENC_Z)
+    x = g.ENC_BOARD[1] + 0.4 - (g.DRUM_W / 2 + g.FLANGE_T - g.MAG_L / 2)   # die height ASSUMED
+    size = (g.MAG_ID / 2, g.MAG_OD / 2, g.MAG_L)
+    # control: far away the ring is a point dipole, B = 2 (mu0/4pi) m / d^3 on its axis
+    far = ring_field(np.array([0.0, 200.0, 0.0]), *size)[1]
+    moment = MAG_BR / 2 * (size[1] ** 2 - size[0] ** 2) * size[2] / 200.0 ** 3 * 1e3
+    b, step = [], 3
+    for t in np.radians(np.arange(0, 361, step)):
+        c, s = math.cos(t), math.sin(t)
+        f = ring_field(np.array([x, r * c, r * s]), *size)
+        b.append((f[1] * c + f[2] * s, f[2] * c - f[1] * s))
+    v = np.array(b)
+    mag = np.hypot(*v.T)
+    ph = np.degrees(np.unwrap(np.arctan2(v[:, 1], v[:, 0])))
+    slope = np.diff(ph) / step * np.sign(ph[-1] - ph[0])
+    err = np.ptp(np.abs(ph - ph[0]) - np.arange(0, 361, step)) / 2
+    ok = (FLUX_MT[0] < mag.min() and mag.max() < FLUX_MT[1] and slope.min() > 0
+          and abs(far / moment - 1) < 0.02)
+    print(f"8) AK7455 {r / IN:.2f} in ({r:.1f} mm) from the axle, ring magnet {2 * size[1]:.0f} x "
+          f"{2 * size[0]:.0f} x {size[2]:.0f} mm: {mag.min():.0f} to {mag.max():.0f} mT (needs "
+          f"{FLUX_MT[0]:.0f} to {FLUX_MT[1]:.0f}); field turns {slope.min():.2f} to "
+          f"{slope.max():.2f} deg per deg, +/-{err:.0f} deg error before calibration; control "
+          f"{far / moment:.3f} of a point dipole: {verdict(ok)}")
+    return ok
+
+
 def draw(ring: Polygon, pawl: Polygon, lift: float, printed: dict[str, trimesh.Trimesh]) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -275,7 +320,8 @@ def draw(ring: Polygon, pawl: Polygon, lift: float, printed: dict[str, trimesh.T
             (affinity.rotate(pawl, lift, origin=g.PAWL_PIVOT), "tab:red", "pawl, lifted", "--"),
             (section(printed["pedestal_stbd"], -17.0), "gray", "stbd pedestal, behind", "-"),
             (section(hwd["pawl spring"], -12.5), "tab:green", "pawl spring", "-"),
-            (section(hwd["solenoid"], -18.0), "tab:olive", "solenoid envelope", "-"),
+            (section(hwd["solenoid"], -21.0), "tab:olive", "solenoid body", "-"),
+            (section(hwd["plunger"], -18.0), "tab:brown", "plunger", "-"),
             (section(hwd["keeper bar"], -12.0), "k", "keeper bar", "-")):
         xs, ys = np.array(p.exterior.xy) / IN
         ax.plot(xs, ys, color=c, ls=ls, label=lab)
@@ -286,9 +332,11 @@ def draw(ring: Polygon, pawl: Polygon, lift: float, printed: dict[str, trimesh.T
              "clutch_collar": "tab:orange", "pressure_plate": "tab:orange",
              "stbd lining": "tab:red", "port lining": "tab:red",
              "clutch springs": "tab:green", "dog_coupler": "tab:purple",
+             "ring magnet": "tab:pink", "encoder board": "tab:cyan",
              "ring pin": "tab:brown", "collar pin": "tab:brown", "servo": "tab:olive"}
     for n, m in {**printed, **hwd}.items():
-        if n in ("pawl", "pivot screw", "pawl spring", "solenoid", "keeper bar"):
+        if n in ("pawl", "pivot screw", "pawl spring", "solenoid", "plunger",
+                 "keeper bar"):
             continue
         # cut on the plane of the cross pins (Y = 0.3 mm keeps clear of coincident faces)
         cut = m.section(plane_origin=[0, 0.3, 0], plane_normal=[0, 1, 0])
@@ -297,7 +345,7 @@ def draw(ring: Polygon, pawl: Polygon, lift: float, printed: dict[str, trimesh.T
             a2.fill(q[:, 0], q[:, 1], fc=color.get(n, "0.6"), alpha=0.35 if n in color else 0.15,
                     ec=color.get(n, "0.5"), lw=1, label=n.replace("_", " ") if i == 0 else None)
     a2.set(aspect="equal", xlabel="along the axle, in (port +)", xlim=(-1.2, 1.5),
-           ylim=(-0.8, 0.8), title="Section through the axle and both cross pins")
+           ylim=(-1.2, 0.8), title="Section through the axle and both cross pins")
     a2.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=5)
     fg.suptitle("Cargo winch, option C, committed parts.  ENGINEERING REVIEW REQUIRED")
     fg.tight_layout()
@@ -310,7 +358,7 @@ def main() -> int:
     printed = parts()
     ok, lift = pawl_check(printed, ap.parse_args().fig)
     checks = [ok, clashes(printed, lift), clutch(), pawl_spring(lift), strength(), keeper(),
-              bodies(printed)]
+              bodies(printed), encoder()]
     print(f"RESULT: {verdict(all(checks))}")
     return 0 if all(checks) else 1
 
