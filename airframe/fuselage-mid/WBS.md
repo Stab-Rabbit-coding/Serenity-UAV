@@ -788,7 +788,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     outer faces, so no circlip room -> BOM SHAFT-SS-4MM now 55 mm (FIXED). FM2 steel sleeve bore in the spool (OK).
     FM3 pedestal feet and the fairlead/anchor block through-bolt the panel with backing plates (OK). FM4 keeper bar
     over the spool needs Z >= ring top (axle +15 = Z 134) and would enter the R11 cable corridor (Z 135-159, Y 327-352);
-    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats OPEN (raise pedestal tops +1 mm). FM5: owner chose D 2026-12-21 (shim-stack seat, no set screw; geometry OPEN),
+    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats DONE 2026-12-26 (posts to axle +16, M3 inserts; port post wall ~1 mm FDM check OPEN). FM5: owner chose D 2026-12-21; shim-stack pocket DONE 2026-12-26 (spring OD ASSUMED),
     bus: owner chose S7-BUS A 2026-12-21 (wired-AND, 3V3 pullup; B dropped, no free pin).
     DEFERRED (owner 2026-12-21, after first flight): consider LibreServo-v4 board swap into the STS3032 body
     (revision details UNVERIFIED; not in Rev U scope). Brief S7-FM5 (docs/THEME_H_DECISION_BRIEFS.md), owner decision pending; bus: Brief S7-BUS.

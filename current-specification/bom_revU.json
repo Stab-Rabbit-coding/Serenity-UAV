@@ -508,7 +508,7 @@
       "Supplier_PN_or_Search": "small stainless compression spring 1N",
       "Est_Unit_Price_USD": "1.00",
       "Est_Total_Price_USD": "1.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.4; seated in a set-screw-adjustable seat in the starboard pedestal for bench trim of the slip threshold"
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.4; seated in a fixed shim-stack pocket in the starboard pedestal (FM5; trim with SHIM-PAWL)"
     },
     {
       "Ref": "DOWEL-M2-10",
@@ -561,6 +561,32 @@
       "Est_Unit_Price_USD": "2.00",
       "Est_Total_Price_USD": "2.00",
       "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.10.3 FM4 — holds the spool assembly captive even if FM1-FM3 all fail or a retainer is omitted at assembly"
+    },
+    {
+      "Ref": "SHIM-PAWL",
+      "Description": "Shim washers 0.1 mm (0.004 in) stainless, OD <= 3.3 mm — winch pawl-spring preload trim stack (FM5)",
+      "Category": "Hardware",
+      "Qty": "6",
+      "Unit_Mass_g": "0.01",
+      "Total_Mass_g": "0.06",
+      "Supplier": "McMaster-Carr / Amazon",
+      "Supplier_PN_or_Search": "stainless shim washer 0.1 mm, size UNVERIFIED",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Brief S7-FM5 D (owner 2026-12-21); count and OD ASSUMED until spring sourced"
+    },
+    {
+      "Ref": "INSERT-M3-KEEPER",
+      "Description": "M3 brass heat-set insert — keeper bar posts on both winch pedestals (FM4)",
+      "Category": "Fastener",
+      "Qty": "2",
+      "Unit_Mass_g": "0.3",
+      "Total_Mass_g": "0.6",
+      "Supplier": "McMaster-Carr / Amazon",
+      "Supplier_PN_or_Search": "M3 heat-set insert, 4.0 mm hole, 5 mm long (ASSUMED)",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "2026-12-26: posts at axle +16 mm; port post wall about 1 mm (FDM check OPEN); mass ESTIMATE"
     },
     {
       "Ref": "PLATE-PEDESTAL",
@@ -1555,26 +1581,26 @@
       "Description": "cargo_winch_pedestal_port.stl — Port axle clamp + bearing seat + SPT5425LV case cradle, CF-PETG",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "38.1",
-      "Total_Mass_g": "38.1",
+      "Unit_Mass_g": "38.4",
+      "Total_Mass_g": "38.4",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_motor_mount.stl (N20 cantilever mount, violated both-ends spool support). Servo case cradle parameterised on the SPT5425LV 40.5x20x40.5mm envelope (REF-SENSOR-013). NOT YET GENERATED — generator implementation open (airframe/fuselage-mid/WBS.md §1.1.1.2.1a item 11); mesh-validate per root AGENTS.md §7 before committing an STL. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 31.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3; supersedes cargo_winch_motor_mount.stl (N20 cantilever mount, violated both-ends spool support). Servo case cradle parameterised on the SPT5425LV 40.5x20x40.5mm envelope (REF-SENSOR-013). NOT YET GENERATED — generator implementation open (airframe/fuselage-mid/WBS.md §1.1.1.2.1a item 11); mesh-validate per root AGENTS.md §7 before committing an STL. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 38.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
       "Description": "cargo_winch_pedestal_stbd.stl — Stbd axle clamp + bearing seat + pawl pivot boss + solenoid mount, CF-PETG",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "21.7",
-      "Total_Mass_g": "21.7",
+      "Unit_Mass_g": "22.2",
+      "Total_Mass_g": "22.2",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 20 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07): was 21.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-SPOOL-R2",

@@ -41,7 +41,8 @@
     "HALL-RING-MAG": "magnet bonded to hub (adhesive joint, separate method)",
     "HW-NOZ64-LINKAGE": "nozzle servo linkage lump (link, spring, bellcrank, pins; 3.5 g ASSUMED): its joint is analysed in tools/nozzle_servo_linkage.py and is not yet a register entry (open)",
     "BRG-6704ZZ": "retired at Rev U (Qty 0): the 64 mm trunnion uses BRG-6804ZZ, registered in J-NAC-TRUNNION-BRG",
-    "CORD-NOZ64-SPRING": "spring cord, tied (ring groove knot to the housing anchor rib); not a torqued joint"
+    "CORD-NOZ64-SPRING": "spring cord, tied (ring groove knot to the housing anchor rib); not a torqued joint",
+    "SHIM-PAWL": "Preload shims inside the spring pocket; not a joint (same as SPRING-PAWL)."
   },
   "joints": [
     {
@@ -1444,6 +1445,52 @@
         "sleeve ID fit on the 4 mm shaft"
       ],
       "notes": "2026-12-14 NAC-64-TILT-STOPS (owner: shaft-slot ends). Contact at -6.0 / +141.0 deg (STOP_MARGIN 1 deg beyond the soft limits, ASSUMED), checked on flange sections of the render. Guide Phase 3 steps 4 and 10."
+    },
+    {
+      "id": "J-WINCH-KEEPER",
+      "name": "Winch keeper bar bolted to pedestal posts (FM4)",
+      "subsystem": "fuselage-mid",
+      "bom_refs": [
+        "INSERT-M3-KEEPER"
+      ],
+      "joint_class": "threaded",
+      "fasteners": [
+        {
+          "type": "M3 bolt",
+          "size": "M3",
+          "count": 2,
+          "material": "unknown"
+        },
+        {
+          "type": "brass heat-set insert",
+          "size": "M3xL5, 4.0 mm hole (ASSUMED)",
+          "count": 2,
+          "material": "brass"
+        }
+      ],
+      "members": [
+        {
+          "part": "keeper bar (KEEPER-WINCH)",
+          "material": "aluminum",
+          "process": "sheet",
+          "orientation": "n/a"
+        },
+        {
+          "part": "winch pedestal posts",
+          "material": "PA12-CF",
+          "process": "FDM",
+          "orientation": "unknown"
+        }
+      ],
+      "retention": "torque + locker",
+      "load_case": null,
+      "unknown_fields": [
+        "bolt type/grade",
+        "print orientation",
+        "load case",
+        "port post wall ~1 mm around insert"
+      ],
+      "notes": "Added 2026-12-26 (PR 349). Secondary capture only; carries load only if a primary retention fails (CARGO_WINCH_SPECIFICATION FMEA FM4)."
     }
   ]
 }
