@@ -12415,6 +12415,13 @@
       ],
       "archived": false
     },
+    "docs/figures/winch_pawl_engagement.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/wing_xfoil/root146_182000.txt": {
       "description": "Text file",
       "tags": [
@@ -19384,6 +19391,13 @@
       ],
       "archived": false
     },
+    "tools/winch_hardware_sizing.py": {
+      "description": "winch_hardware_sizing.py -- winch pawl spring, insert and FDM wall sizing (Theme H S7).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/winch_packaging_fit.py": {
       "description": "winch_packaging_fit.py -- does the Rev C1 cargo winch fit the one-piece forward hull?",
       "tags": [
@@ -19797,6 +19811,7 @@
       "docs/figures/trunnion_interface_mass.png",
       "docs/figures/trunnion_interface_part1.png",
       "docs/figures/trunnion_interface_part2.png",
+      "docs/figures/winch_pawl_engagement.png",
       "docs/figures/wing_xfoil/root146_182000.txt",
       "docs/figures/wing_xfoil/s1223_182000.txt",
       "docs/figures/wing_xfoil/tip220_131000.txt",
@@ -24155,6 +24170,7 @@
       "tools/via-stitcher.py",
       "tools/via-stitcher2.py",
       "tools/wbs_burndown.py",
+      "tools/winch_hardware_sizing.py",
       "tools/winch_packaging_fit.py",
       "tools/wing_airfoil_integrity.py",
       "tools/wing_airfoil_variants.py",

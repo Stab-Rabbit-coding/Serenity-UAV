@@ -321,7 +321,7 @@ page, Lee Spring values from a search excerpt and UNVERIFIED):
 | Spring | Lee Spring CI 012E 05 S, 0.180 in OD × 0.012 in wire × 0.500 in free, 1.42 lbf/in | 0.225 lbf (1.0 N) at 0.342 in (8.7 mm) |
 | Shims | McMaster 98126A017, 0.004 in × 0.1875 in OD | 0.025 N each; needs a 0.200 in (5.1 mm) bore |
 | Keeper insert | McMaster 94459A240, #2-56 × 0.157 in, 0.128 in (3.25 mm) hole | 0.063 in (1.6 mm) boss wall |
-| Port pedestal servo column | Hollow, 0.079 in (2.0 mm) walls, open at the panel | 0.57 oz (16.1 g), was 1.35 oz (38.4 g) |
+| Port pedestal servo column | Hollow, 0.079 in (2.0 mm) walls, open at the panel | 0.62 oz (17.6 g), was 1.35 oz (38.4 g) |
 | Keeper post | 0.256 × 0.256 in (6.5 × 6.5 mm) PA12-CF, both pedestals | Bending FS 30 at the 1.80 lbf (8.0 N) shed load; the wall rule governs, not strength |
 
 > **WITHDRAWN 2026-12-20 with the 2:1 rig (single line restored; slip stays
