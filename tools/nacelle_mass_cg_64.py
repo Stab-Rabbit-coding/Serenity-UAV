@@ -69,6 +69,28 @@ AFT_SLV = (ROTOR_Z + STAGE + 0.5, NOZ_Z)
 ESC_BAY_CG = 95.0 * A    # bays centred with the stretched shell
 DISC_BAY_Z = 51.0 * A    # 10 AWG disconnect bay (wrapper ESC_DISC_Z)
 PIVOT_Z_SET = nacelle_64_scale.pivot_z()   # PIVOT_Z currently set in the 64 mm wrapper
+# Brief Q option Q6: GS22759-34-10 ETFE, 32.4 lb/1000 ft (48.2 g/m), Glenair GS22759-34 sheet
+# (research_notes/UAV ESC wire market survey/verified_feed_wire.md, table row /34).
+ETFE_10AWG_G_PER_M = 48.2
+JUMPER_SCAD = (Path(__file__).resolve().parent.parent / "airframe" / "openscad" / "nacelles"
+               / "etfe_jumpers_64mm_path.scad")
+
+
+def jumpers() -> tuple[float, float]:
+    """Total centreline length [m] and length-weighted Z [mm] of the four ETFE jumpers, read
+    from the generated path file (tools/nacelle64_jumper_takeoff.py --build)."""
+    import re
+    import numpy as np
+    total = mom = 0.0
+    for blk in JUMPER_SCAD.read_text().split('    ["')[1:]:
+        p = np.array([[float(v) for v in m.groups()] for m in
+                      re.finditer(r"\[(-?[\d.]+), (-?[\d.]+), (-?[\d.]+)\]", blk)])
+        seg = np.linalg.norm(np.diff(p, axis=0), axis=1)
+        total += seg.sum()
+        mom += (seg * 0.5 * (p[1:, 2] + p[:-1, 2])).sum()
+    return total / 1000.0, mom / total
+
+
 # Iris reach aft of its pocket.  F0: 40 mm flaps (as published).  F1 (S5): hinge 15 + 46.6 mm
 # flaps x cos(9.93 deg closed) = 60.9 mm.
 NOZ_REACH = 15.0 + 46.6 * 0.98502 if F1 else 221.3 - 166.25
@@ -259,6 +281,14 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
          0.5 * (PIVOT_Z_SET + DISC_BAY_Z),
          ("SCALED est.: 50 mm row (4 x 0.060 m x 40 g/m, 29.5 mm route) "
           "lengthened by the trunnion-to-bay run; CG midway")),
+        ("4 x 10 AWG ETFE jumper, GS22759-34-10 (Brief Q6)",
+         jumpers()[0] * ETFE_10AWG_G_PER_M, jumpers()[1],
+         ("MEASURED centreline length etfe_jumpers_64mm_path.scad x 48.2 g/m (Glenair "
+          "GS22759-34); no service slack; CG length-weighted")),
+        ("4 x #6 ring lug, Molex 19069-0023 (jumpers)", 4 * 2.1, DISC_BAY_Z - 9.4,
+         ("ESTIMATE: copper tongue 0.741 x 0.282 x 0.039 in + barrel 0.22 OD x 0.13 ID x "
+          "0.28 in (ASSUMED) at 8.9 g/cm3, 2.1 g each; lug straight forward of the stud; "
+          "weigh the purchased parts")),
         ("4 x #6-32 brass stud + nut + insert (disconnect bay)", 4 * 1.2 * (3.505 / 3.0) ** 2,
          DISC_BAY_Z,
          ("ESTIMATE: BOM STUD-M3-BRASS 1.2 g x (3.505/3.0)^2 for the #6-32 SAE fit "

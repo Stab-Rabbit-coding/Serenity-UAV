@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 91676302.173976,
-   "T_W": 1.220782,
+   "I_pitch_gmm2": 91708059.533038,
+   "T_W": 1.203069,
    "cg": [
-    -0.166343,
-    355.825065,
-    153.436938
+    -0.163929,
+    355.586737,
+    153.341376
    ],
-   "k_pitch_mm": 114.530785,
-   "mass_g": 6988.960929
+   "k_pitch_mm": 113.716516,
+   "mass_g": 7091.864295
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 92112570.700866,
-   "T_W": 1.203731,
+   "I_pitch_gmm2": 92143322.655135,
+   "T_W": 1.186505,
    "cg": [
-    -0.164019,
-    355.306527,
-    153.933659
+    -0.161672,
+    355.0789,
+    153.832305
    ],
-   "k_pitch_mm": 113.99841,
-   "mass_g": 7087.960929
+   "k_pitch_mm": 113.198687,
+   "mass_g": 7190.864295
   },
   "hover_4000": {
-   "I_pitch_gmm2": 89566007.534811,
-   "T_W": 1.243521,
+   "I_pitch_gmm2": 89604536.056304,
+   "T_W": 1.225147,
    "cg": [
-    -0.169441,
-    355.832327,
-    157.339502
+    -0.166937,
+    355.589517,
+    157.18452
    ],
-   "k_pitch_mm": 114.254366,
-   "mass_g": 6861.160929
+   "k_pitch_mm": 113.431483,
+   "mass_g": 6964.064295
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99249614.758025,
-   "T_W": 1.240268,
+   "I_pitch_gmm2": 99266906.539664,
+   "T_W": 1.221988,
    "cg": [
-    -0.168998,
-    346.803932,
-    157.608996
+    -0.166507,
+    346.694811,
+    157.450442
    ],
-   "k_pitch_mm": 120.114844,
-   "mass_g": 6879.160929
+   "k_pitch_mm": 119.236803,
+   "mass_g": 6982.064295
   }
  },
  "cooling_airflow": {
@@ -85,7 +85,7 @@
  "nacelle_printed_unit_g": {
   "PRINT-NAC64-CARTRIDGE": 41.83,
   "PRINT-NAC64-ESC-COVER": 7.38,
-  "PRINT-NAC64-POD": 320.4,
+  "PRINT-NAC64-POD": 332.42,
   "PRINT-NAC64-TRUN-RETAINER": 1.93,
   "PRINT-NAC64-TRUNNION": 12.79,
   "PRINT-NOZ64-BELLCRANK": 0.4,
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.31
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.09925,
-  "I_lbm_in2": 339.153271,
+  "I_kg_m2": 0.099267,
+  "I_lbm_in2": 339.21236,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.728931
+  "k_pitch_in": 4.694362
  },
  "rows_hover": [
   {
@@ -613,7 +613,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 999.23,
+   "mass_g": 1050.68,
    "name": "Nacelle port rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -625,7 +625,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 999.23,
+   "mass_g": 1050.68,
    "name": "Nacelle stbd rotating assembly (64 mm)",
    "ref": "NACELLE",
    "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
@@ -2758,7 +2758,7 @@
  "subtotals_hover_g": {
   "BOM": 2548.155429,
   "GAP": 397.8714,
-  "NACELLE": 2006.252638,
+  "NACELLE": 2109.156004,
   "PRINT": 1908.881462
  },
  "thrust_gf": 8532.0,
