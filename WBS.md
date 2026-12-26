@@ -275,7 +275,10 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 - [ ] Brass thermal conductivity — the 70 Btu/(hr ft F) (121.2 W/m-K) figure in `tools/node_thermal_forced_air.py` is not in [REF-MAT-009] (density only); cite a verified C26000 source (CDA or ASTM B19/B36 data) or flag it ASSUMED
 - [ ] RCS jets (TEDF-05, owner/G1): ventral azimuth DECIDED 2026-11-18 (owner, option B): one ventral jet at 270 deg, canted 25 deg aft, exhaust sides on the centre belly panel joints (245.5/294.5 deg), Y 635-649, 0.66 in2 (428 mm2), shared table `tools/rcs_jets.py`; its passage carries 563/486 mm2 and its 3D path is clear. Upper passages DECIDED 2026-11-18 (owner, brief 4): 56 deg sectors (17-73 and 107-163 deg), 266 / 259 mm2 at the exhaust forward edge against 255, webs 19.9 mm or more. Still open: confirm the 12 deg jet half-angle and the passage loss (CFD U12 or the jet coupon); a stuck-closed ventral valve leaves the tilt-vectoring degraded mode as the only nose-down backup
 - [x] RCS valve count (found 2026-12-05, issue #318; closed 2026-12-05): the BOM note `SERVO-RCS-VALVE` and plan 002 body now state three jets, valves and servos per the owner's 2026-11-18 decision (option B, `tools/rcs_jets.py`); the BOM follows the design. Qty stays 0 until TEDF-14 enters the ledger at 3
-- [ ] GW-RCS servo path (issue #318 review; owner decision 2026-12-05): actuator = KST CM07; control board = OpenServoCoreSecure (owner's fork, `open-servo-core-secure`) if it can be made to work, else the edge gateway (configuration (b) of `docs/CARGO_DOOR_GATEWAY_SPEC.md` §9; mapping confirmed by the owner 2026-12-05). Open: prove the OpenServoCoreSecure board on the CM07 (bench), then recheck the gateway channel and ID counts for three valves; the spec's REF-SENSOR-015 citation is for upstream OpenServoCore and shall be updated if the fork is adopted
+- [ ] GW-RCS servo path (issue #318 review; owner decision 2026-12-05): actuator = KST CM07; control board = OpenServoCoreSecure (owner's fork, `open-servo-core-secure`) if it can be made to work, else the edge gateway (configuration (b) of `docs/CARGO_DOOR_GATEWAY_SPEC.md` §9; mapping confirmed by the owner 2026-12-05). Open: prove the OpenServoCoreSecure board on the CM07 (bench), then recheck the gateway channel and ID counts for three valves; the spec's REF-SENSOR-015 citation is for upstream OpenServoCore and shall be updated if the fork is adopted (GH #298)
+    - Scope (issue #298, X06H): the nozzle actuator is the KST CM07, which replaced the KST X06 on 2026-11-19 (owner D-SV-1,
+      `airframe/wings-nacelles/nacelle-64/WBS.md`), so OpenServoCoreSecure for that servo is this item; the SG90 is `U4`.
+      Owner confirmed 2026-12-26: the CM07 is selected over the X06, so the X06H is dropped; issue #298 closes with these items.
 - [x] AUW ledger gate (found 2026-12-05, issue #318; CLOSED 2026-12-06: PRINT-SPAR-COLLAR classified at the spar station, `auw_ledger.py --check` PASS): `python3 tools/auw_ledger.py --check` fails on one unclassified airborne BOM row, `PRINT-SPAR-COLLAR` (qty 2, WA-R17 split-collar pinch clamp, `airframe/fuselage-mid/WBS.md`); classify it, then re-run the check. Not caused by the documentation reconciliation
 - [ ] [CAUTION] RCS valves are not specified (found 2026-11-19, owner flag; aircraft loss: the jets are the hover pitch/yaw authority, R16). Plan 002 names three concepts for G1 (A thin sliding shutter in the 0.28-0.37 in tube-to-skin annulus, cable-driven; B hinged skin-plate flap; C servos aft at Y 590-600) but no valve has a drawing, seat, leakage limit, actuation force or stroke, response time against the U4 lag budget, fail position (the GW-RCS lost-heartbeat close rule is under KTD14 review), or bench test. Specify the chosen concept before U11 and the TEDF-11 parts; the servo station (KD11 forward vs concept C aft) is decided with it. Duct loads for sizing: 0.25 psi (1,721 Pa) at hover throttle, 0.39 psi (2,689 Pa) at full; about 0.15 lbf on an upper exhaust area and 0.26 lbf on the ventral at full throttle (`tools/tail_edf_flow.py`, ESTIMATE)
     - Fit check 2026-11-19 (session script on `tools/rear_cone_layout_fit.py`'s aft hull and pusher stack): concept C's three servos (SG90 envelope 32 x 16.2 x 35 mm, thin side radial) fit in the dead-air annulus between the pusher shroud (OD 69 mm) and the skin, one at each jet's azimuth (45, 135, 270 deg), between the inlet lip (ends Y 556.3) and the fan mounting ring (Y 601.3): servo Y about 560-599, only 4-6 mm of axial freedom. Clearance to the skin is 4.0-4.9 mm on the arc, but a flat servo body's outer corners stand 2.4-2.8 mm proud of that, leaving about 1.6-2.5 mm against the 2 mm static gap: marginal, so confirm in CAD. Links pass outside the ring (9-13 mm between ring and skin at Y 601-611), about 40-50 mm long, against about 12 in (310 mm) of cable from the forward station; then into the 7-9.4 mm tube-to-skin annulus shared with the RCS passages. CG: about +1.0 mm aft (27 g from Y about 320 to 580, on 6,840 g), which on today's ledger moves the projected hover CG toward the R23 window (1.0-3.9 mm aft), not out of it. Open: SG90 temperature rating beside the motor shroud (requires verification), vibration (mount to the hull, not the shroud), and the lip's outer flow. Service access (owner, 2026-11-19): the servos and valves are reached through the belly panel once the aft EDF is removed, so the servo mounts and links must be serviceable from that opening with the EDF out. KD11 (servos forward) is the owner's plan 002 decision; this feeds the G1 valve-concept choice.
@@ -286,7 +289,7 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 - [ ] CG shortfall: with the ledger gaps closed, the plan's own forward and aft moves project a final hover CG near the tilt pivot (about 0.0 mm), at least 1.0 mm short of the 1.0 to 3.9 mm aft window (R23). Owner/G1 decision: scale back the Flight Engineer box move (about 75 to 80 % of it, ESTIMATE, linear), add aft mass, or widen the window; weigh the nose ESTIMATE rows (camera, ToF, laser, pitot; 0.05 mm per gram) when built. TEDF-05 (pusher layout) puts the aft hardware at about 253 g, CG shift +9.4 mm (envelope ESTIMATE) against the plan's +7.6 mm; if that holds once weighed, the projected CG moves about 1.8 mm aft, into the window, so weigh the tail unit before resizing the Flight Engineer box move
 - [ ] Hull mass basis: `head_cargo_shell24_2mm_merged_hatch.stl` (named in BAYA-FWD-09 for the assembly; its STL header carries no frame marker, unlike the published merged hull in `head_cargo_shell24_2mm_merged.stl.tar.gz`, which carries `SerenityUAV AIRCRAFT-FRAME R2`; re-bake it when rebuilt) is not a drop-in for the published merged hull (bounds X +-97.2 vs +-99.0, Z 268.0 vs 281.5, 132 g lighter by volume); rebuild it from source and re-price the hull row from the mesh that is actually printed, then the hatch cover can be a counted part
 - [ ] Three tests fail on main before and after TEDF-01 and are NOT skipped or edited (reported 2026-11-17, `tools/tests`, full dev requirements installed): `test_nacelle_esc_service.py::NacelleEscServiceTest::test_committed_board_envelope_is_measured` and `::test_unknown_height_data_is_not_silently_resolved` (both read the owner's local Open-Secure-ESC checkout at an absolute path into the owner's home directory that does not exist in CI or the cloud build); `test_tail_strike_requirement.py::test_gear_tool_regression_at_13_lbm` (the gear tool's spring wire diameter is 4.23 mm where the test expects 4.00 mm within 0.5 %) **2026-11-21 (S4): the two `test_nacelle_esc_service` failures are fixed** — the board is vendored unmodified from the public Open-Secure-ESC repository (commit 1af3ea4) as `tools/tests/fixtures/open_secure_esc/`, provenance in its README; both pass, assertions unchanged. `test_gear_tool_regression_at_13_lbm` stays open (one failure, the S4 exit).
-- [ ] TEDF-03 step 8 — recalibrate `tools/tail_edf_flow.py` to the owner's pre-G1 bench run (`docs/bench/tail_edf_coupon_<date>.json`); required before U8
+- [ ] TEDF-03 step 8 — recalibrate `tools/tail_edf_flow.py` to the owner's pre-G1 bench run (`docs/bench/tail_edf_coupon_<date>.json`); required before U8 (GH #292)
 - [ ] [CAUTION] Flight Engineer Rev R power path is below today's loads (found 2026-11-19, aircraft loss): the single DSG FET, the 150 A main fuse, the XT30 outputs, the 10 A common-mode chokes and the 1 mOhm main shunt are all below the 190-214 A sustained bus and the 44 A per-fan branches; fix with the split (`docs/plans/2026-11-19-001-feat-flight-engineer-split-relayout-plan.md` R3-R9) before the FE fabrication order
 - [ ] Flight Engineer box does not fit the cargo duct (TEDF-06, 2026-11-19, owner/G1): `tools/cargo_duct_layout_fit.py` finds no station for the 75 x 94 x 36 mm unit in any orientation -- the hull height and the floor winch stack (Y 342-392) reject it. Plan 002 risk table fallback: the winch and Cargo Observer moves of KD7 instead; or a slimmer FE can; or leave it in the middle neck and take the CG from the aft hardware (TEDF-05 projects +9.4 mm against the plan's +7.6) -- decide before U9. Owner 2026-11-19: split the FE into a bus-bar power module and a logic module that fit the duct, and rebuild the power path for the 190-214 A bus; the inner duct walls only may change (requirements in `docs/plans/2026-11-19-001-feat-flight-engineer-split-relayout-plan.md`)
 - [ ] Cargo duct free area (TEDF-06 finding for TEDF-03): before U6 the kept equipment pinches the stream to about 6,000-6,900 mm2 at Y 412-428 (aft avionics nodes N2/N4 and the Observer tray) and about 9,200-9,500 mm2 at Y 288-296, below the 11,800-13,700 mm2 `tools/tail_edf_flow.py` assumes for a_cargo; re-run U3 with the least figure (and the k_cargo it implies) before G1
@@ -294,7 +297,7 @@ as-drafted record are in docs/WBS.md §0.10.3; the manual is
 - [ ] Wing-spar bore at the pivot (TEDF-06, R25): the duct opens to the wing roots through the spar bore unless the spar's ends are capped or sealed; specify the seal in U13. Owner 2026-11-19 (PR #309 review): the bore carries the four nacelle EDF cables, so the seal is a pass-through around them and the bay keeps a cable corridor from the bore to the FE (`docs/plans/2026-11-19-001-feat-flight-engineer-split-relayout-plan.md` R11, R13)
 - [ ] Critical-speed method source (TEDF-05 code review #6, 2026-11-18): `tools/rear_cone_layout_fit.py` derives the overhung-rotor stiffness k = 3 E I / (a^2 (L + a)) and the Dunkerley combination in its docstring with no catalogued reference; cite a verified machine-design or rotordynamics text with section numbers in REFERENCES.md, or keep it flagged as derived
 - [ ] Momentum-theory / actuator-disc source for `tools/tail_edf_flow.py` and `tools/hover_trim_rcs.py` — cite a verified textbook or NASA page (the NASA Glenn host was not reachable from the 2026-11-17 session, so no reference was added); also the ISA sea-level air properties
-- [ ] TEDF-04 — price the plan's forward and aft moves (Flight Engineer box, speed controller, RCS servos, QX unit) into the ledger so the `hover_twin_2200` CG is computed, not taken from the plan's table (`hover_trim_rcs.py --case projected` uses table deltas)
+- [ ] TEDF-04 — price the plan's forward and aft moves (Flight Engineer box, speed controller, RCS servos, QX unit) into the ledger so the `hover_twin_2200` CG is computed, not taken from the plan's table (`hover_trim_rcs.py --case projected` uses table deltas) (GH #292)
 - [ ] Delta ASB02505SHA-AY6B datasheet [REF-FAN-001, never catalogued] — the fan leaves the thermal tool in TEDF-02; confirm no figure from it survives
 
 ---
@@ -612,25 +615,25 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [ ] LG-AFT-BOLT-01 Aft-port gear bolt driver access vs wing
 - [ ] HULL-FUSE-02 Fuse other bonded mounts into one-piece print
 - [x] COOL-01 Rear-fan cooling: superseded by TEDF-01..17
-- [x] TEDF-01 Tail EDF: record, references, ledger gaps (S42, closed 2026-11-17)
-- [ ] TEDF-02 Tail EDF: thermal model refresh (S45)
-- [x] TEDF-03 Tail EDF flow tool: thrust, stall margin (S43, closed 2026-11-17)
-- [x] TEDF-04 Hover trim and RCS tool, CG window (S43, closed 2026-11-17)
-- [ ] TEDF-05 Rear-cone layout: QX pusher, RCS exhausts (S44)
-- [ ] TEDF-06 Cargo duct layout: FE box forward, hatch (S44)
-- [ ] TEDF-07 Head layout: GNSS trade, ballast, inlets (S45)
-- [ ] ★ TEDF-08 Gate G1 Owner Decision Brief (OD-22) (S46)
-- [ ] TEDF-09 Aft hull provisions: ring, tube, RCS (S47)
-- [ ] TEDF-10 Forward hull: ramp, fused doors, belly panel (S48)
-- [ ] TEDF-11 Separate parts: shroud, valves, covers (S49)
-- [ ] TEDF-12 CFD case, still air and cruise (S50)
-- [ ] TEDF-13 Coupled cooling, thrust and trim analysis (S51)
-- [ ] TEDF-14 Mass, CG, bench balance, gate G2 (OD-23) (S52)
-- [ ] TEDF-15 Seal and aperture gate (S52)
-- [ ] TEDF-16 Specifications, build guide, closeout (S54)
-- [ ] TEDF-17 Control figures: mixer and tilt PID gains (S53)
-- [ ] OSESC-TAIL-1 Fifth OSESC controller for the tail EDF (S49)
-- [ ] OSESC-TAIL-2 Tail EDF controller fault behaviour spec (S54)
+- [x] TEDF-01 Tail EDF: record, references, ledger gaps (S42, closed 2026-11-17) (GH #292)
+- [ ] TEDF-02 Tail EDF: thermal model refresh (S45) (GH #292)
+- [x] TEDF-03 Tail EDF flow tool: thrust, stall margin (S43, closed 2026-11-17) (GH #292)
+- [x] TEDF-04 Hover trim and RCS tool, CG window (S43, closed 2026-11-17) (GH #292)
+- [ ] TEDF-05 Rear-cone layout: QX pusher, RCS exhausts (S44) (GH #292)
+- [ ] TEDF-06 Cargo duct layout: FE box forward, hatch (S44) (GH #292)
+- [ ] TEDF-07 Head layout: GNSS trade, ballast, inlets (S45) (GH #292)
+- [ ] ★ TEDF-08 Gate G1 Owner Decision Brief (OD-22) (S46) (GH #292)
+- [ ] TEDF-09 Aft hull provisions: ring, tube, RCS (S47) (GH #292)
+- [ ] TEDF-10 Forward hull: ramp, fused doors, belly panel (S48) (GH #292)
+- [ ] TEDF-11 Separate parts: shroud, valves, covers (S49) (GH #292)
+- [ ] TEDF-12 CFD case, still air and cruise (S50) (GH #292)
+- [ ] TEDF-13 Coupled cooling, thrust and trim analysis (S51) (GH #292)
+- [ ] TEDF-14 Mass, CG, bench balance, gate G2 (OD-23) (S52) (GH #292)
+- [ ] TEDF-15 Seal and aperture gate (S52) (GH #292)
+- [ ] TEDF-16 Specifications, build guide, closeout (S54) (GH #292)
+- [ ] TEDF-17 Control figures: mixer and tilt PID gains (S53) (GH #292)
+- [ ] OSESC-TAIL-1 Fifth OSESC controller for the tail EDF (S49) (GH #292)
+- [ ] OSESC-TAIL-2 Tail EDF controller fault behaviour spec (S54) (GH #292)
 #### 1.1.2 — Wings
 → detail: `airframe/wings-nacelles/WBS.md` §1.1.2
 
@@ -851,7 +854,11 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [ ] Add thermal vias under the MCU exposed pad (U1_2, Observer U3)
 - [ ] Resolve FlightEngineer ground-net naming (CM2_OUT_N on 108 nodes)
 - [ ] Clean up FlightEngineer's ~30 dangling no-connect flags
-- [ ] Close the Observer sch↔pcb parity gap (RS485_DE/TX/RX on U3)
+- [ ] Close the Observer sch↔pcb parity gap (RS485_DE/TX/RX on U3) (GH #273)
+    - Scope (issue #273, CI KiCad 9.0.8 DRC on `Observer.kicad_pcb` 2026-12-26): beyond the RS485 pads this item also covers the
+      25 `net_conflict` parity findings (pads missing a net, or on the wrong net: T2_D2 pads on GND vs ETH_* nets, PGND vs
+      CANFD_H, 2 pads missing +3V3, 11 pads with no matching schematic pin); the 9 `copper_edge_clearance` hits are `OBSERVER-EDGE-DRC`.
+      Both clear before `KiCad Validation` can pass on this board.
 - [ ] Place gateway lanes 3 and 4 (U1_3/U1_4, U2_3/U2_4 not on the PCB)
 - [ ] Decide whether Commo, Pilot, XO follow to the SLB 9672
 
@@ -888,7 +895,7 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [ ] Pilot routing + Gerbers (120/120 placed, DRC 0)
 - [ ] Flight Engineer PCB: last DRC items, route, Gerbers
 - [ ] Observer PCB resync to the ISOW1412/Section H schematic
-- [ ] ★ OBSERVER-EDGE-DRC — 9 hard copper-to-edge clearance violations (0.5 mm req.) in Observer.kicad_pcb after the 1a6fb8d5 outline reshape; move copper or change outline; KiCad Validation CI fails until fixed
+- [ ] ★ OBSERVER-EDGE-DRC — 9 hard copper-to-edge clearance violations (0.5 mm req.) in Observer.kicad_pcb after the 1a6fb8d5 outline reshape; move copper or change outline; KiCad Validation CI fails until fixed (GH #273)
 - [x] remove Wi-Fi, sik, and loRa antennas from XO. Use filtered cho…
 - [x] Re-evaluate space / restore Ethernet to XO
 - [ ] Zigbee RF chain was never actually added to XO — PCB scope g…
@@ -985,7 +992,7 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [ ] ★ U1 — Retire Pilot J_ESC/J_SERVO PWM headers → CAN-FD/RS-485 trunk
 - [ ] U2 — Open-Secure-ESC tilt controller on the trunk (REF-ESC-001); J_FLEX gap is winch-only
 - [ ] U3 — Open-Secure-ESC 50A/6S CAN-FD integration + governor rewrite
-- [ ] U4 — OpenServoCore SG90 TTL+CMAC bus finalize (re-check maturity)
+- [ ] U4 — OpenServoCore SG90 TTL+CMAC bus finalize (re-check maturity) (GH #298)
 - [ ] U5 — Observer pitot-tube airspeed sensor; fix Pilot's stale claim
 - [ ] U6 — Fleet host+message auth wiring for ESC/servo/SG90 endpoints
 - [ ] ★ U7 — Per-board ERC/DRC/gerber closeout (6 boards)
