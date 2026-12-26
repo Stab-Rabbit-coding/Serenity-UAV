@@ -768,7 +768,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
 - [x] **GPS ×2 dorsal cups, winch pedestal reservation** — merged in hull frame. *(done 2026-09-15)*
 - [x] **Void formers for the optional chin pour** — `tools/gen_cargo_void_formers.py`, 4 STLs. *(done 2026-09-15; 5 STLs from 2026-09-16 — `node_bay` added)*
 - [x] **D-T5-3 — avionics nodes in the cargo section** — CLOSED 2026-09-16 (Rev T5e): all four nodes placed and proven — FC2/FC3 aft strip Y 99.5..121.5 / Z 87..124; CN2/CN3 flat on the chin floor Y −58..0 / Z 66..88 on `chin_node_shelf.stl` (4 floor bosses merged). The chin FLANKS were measured short three times (2026-09-15 ×2, 2026-09-16); the shoulder pockets were rejected (55 × 31 window). `docs/CARGO_SECTION_LAYOUT.md` §0/§3a.
-- [ ] **WINCH-D — `CARGO_WINCH_SPECIFICATION.md` Rev D**: twin-drum bridle at Y 55.5, lines at X −200.75/−138.95, drums Z 133.4..149.4, pedestal bosses at X −211.75/−127.95.
+- [ ] **WINCH-D — `CARGO_WINCH_SPECIFICATION.md` Rev D**: twin-drum bridle at Y 55.5, lines at X −200.75/−138.95, drums Z 133.4..149.4, pedestal bosses at X −211.75/−127.95. (GH #296)
 - [ ] **WINCH-PANEL-FIT** — [STD] S7 2026-12-20: `tools/winch_packaging_fit.py` now tests the H1-B
     panel station (X 0, Y 356.5, axle Z 119.0, stack mirrored, servo to starboard) and FAILS: the servo's
     outboard end cuts the starboard lower wall (X -59..-66.5, Z 108-123, Y 370-386, up to 0.05 in2 per

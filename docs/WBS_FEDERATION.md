@@ -37,3 +37,13 @@ procedure is in `docs/SPRINT_GOVERNANCE.md` §5:
 - **Finished work:** check the item off in the owning `WBS.md` first, then regenerate every
   `TODO.md` (`--check` reports drift and exits non-zero; it runs in the hook and CI). A
   `TODO.md` line with no `WBS.md` home is a defect: move it into `WBS.md`, then regenerate.
+
+## Tying GitHub issues to WBS items
+
+Every open GitHub issue shall name the WBS items that carry its work, and each of those items
+shall carry the issue's tag, a trailing `(GH #N)` on its checkbox line (issue #292 style:
+several items may share one tag). The WBS is the source of truth: an issue closes when every
+item tagged with its number is `[x]`. `tools/wbs_issue_sync.py` lists the ties; the
+`WBS issue sync` workflow runs it with `--close` on each push to `main` that touches a `WBS.md`
+and closes finished issues with a comment citing the commit and the items. Add the tag in the
+same edit that adds the item; do not close a tied issue by hand before its items are `[x]`.

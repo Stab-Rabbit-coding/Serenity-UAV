@@ -960,7 +960,7 @@ first-flight critical path** (`docs/FIRST_FLIGHT_READINESS.md` §3).
     now winch-only (REF-SENSOR-014).
 - [ ] **U3** — Open-Secure-ESC 50A/6S `CAN_485_faraday` integration + PID governor
     rewrite off PRU/BDSHOT onto CAN-FD frames.
-- [ ] **U4** — OpenServoCore SG90 TTL+CMAC bus finalize; re-check the REF-SENSOR-015
+- [ ] **U4** — OpenServoCore SG90 TTL+CMAC bus finalize; re-check the REF-SENSOR-015 (GH #298)
     upstream-maturity gate literally, not from memory.
 - [ ] **U5** — Observer pitot-tube airspeed sensor (`J_PITOT`); remove Pilot's
     unbacked "airspeed sensor" claim. Datasheet pull precedes any REFERENCES.md edit.
@@ -1175,7 +1175,7 @@ customer. Plan and sprints S34–S41:
     Result is appended to the architecture brief.
     **DONE 2026-11-14 (S34):** 31 lines fit with 12 ports spare; SWD and BSL kept free.
     SecureControllers `kicad/NoNFO-Pilot/PB2/pin_ledger/mcu_ledger.py`.
-- [ ] **NFP-PB1** — Bench: PB2-I to MSPM0 host link at bus rate (gates the fab order).
+- [ ] **NFP-PB1** — Bench: PB2-I to MSPM0 host link at bus rate (gates the fab order). (GH #293)
     Owner, physical. CAN-FD frames at bus rate beside IMU traffic on SPI0, on Observer
     hardware; record worst-case latency.
 - [x] **NFP-WIFI-DS** — Obtain the Sterling-LWB5+ module data sheet (Ezurio login).
@@ -1194,7 +1194,7 @@ customer. Plan and sprints S34–S41:
     The PB2-I header carries no SD bus, so a cape microSD slot has no host (TACCO's is unhosted
     too). NoNFO-Pilot-PB2 logs to NOR flash behind the write-block PLD and the PB2-I eMMC.
     Found in S35 (finding F5).
-- [ ] **NFP-TACCO-FP** — TACCO footprint defects found in S35 (fix on TACCO's next pass).
+- [ ] **NFP-TACCO-FP** — TACCO footprint defects found in S35 (fix on TACCO's next pass). (GH #293)
     F1: `TPS6303x_VSON-10_2p5` is a guessed 3-2-3-2 pattern; TI DSK0010A is 5 + 5 pads
     (SecureControllers `kicad/NoNFO-Pilot/PB2/kicads/NoNFO-PB2.pretty` has the corrected one).
     F2: W25Q128JVSIQ is package code S, SOIC 208-mil; TACCO uses the 150-mil footprint.

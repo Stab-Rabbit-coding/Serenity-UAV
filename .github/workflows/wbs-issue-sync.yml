@@ -1,0 +1,29 @@
+name: WBS issue sync
+
+# Close a GitHub issue when every WBS item tagged "(GH #N)" for it is [x].
+# See docs/WBS_FEDERATION.md "Tying GitHub issues to WBS items".
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**/WBS.md'
+      - 'tools/wbs_issue_sync.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    name: Close issues whose WBS items are done
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Close finished issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: python3 tools/wbs_issue_sync.py --close
