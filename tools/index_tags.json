@@ -19305,7 +19305,7 @@
       "archived": false
     },
     "tools/tile_drawings_letter.py": {
-      "description": "tile_drawings_letter.py -- cut the ANSI D (34 x 22 in) drawing sheets into 8.5 x 11 in Letter tiles at 1:1 sc\u2026",
+      "description": "tile_drawings_letter.py -- cut the ANSI D (34 x 22 in) drawing sheets into",
       "tags": [
         "build-tooling"
       ],

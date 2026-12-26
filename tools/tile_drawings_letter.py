@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""tile_drawings_letter.py -- cut the ANSI D (34 x 22 in) drawing sheets into 8.5 x 11 in Letter tiles at 1:1 scale (issue #347).
+"""tile_drawings_letter.py -- cut the ANSI D (34 x 22 in) drawing sheets into
+8.5 x 11 in Letter tiles at 1:1 scale (issue #347).
 
 Each source sheet is trimmed to its drawn content, then cut on a grid of 10.5 x 8.0 in strides.
 Every output page is exactly Letter landscape (11 x 8.5 in) and shows its stride plus 0.25 in of the
@@ -71,10 +72,13 @@ def add_label(wr, t, text, x, y):
     esc = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
     w = len(text) * 3.2 + 4
     st = DecodedStreamObject()
-    st.set_data((f"q 1 1 1 rg {x:.2f} {y - 2:.2f} {w:.2f} 9 re f 0 g BT /FHelv 6 Tf {x + 2:.2f} {y:.2f} Td ({esc}) Tj ET Q\n").encode())
+    ops = (f"q 1 1 1 rg {x:.2f} {y - 2:.2f} {w:.2f} 9 re f 0 g BT /FHelv 6 Tf "
+           f"{x + 2:.2f} {y:.2f} Td ({esc}) Tj ET Q\n")
+    st.set_data(ops.encode())
     ref = wr._add_object(st)
     old = t.raw_get("/Contents")
-    arr = ArrayObject(list(old.get_object())) if isinstance(old.get_object(), ArrayObject) else ArrayObject([old])
+    body = old.get_object()
+    arr = ArrayObject(list(body)) if isinstance(body, ArrayObject) else ArrayObject([old])
     arr.append(ref)
     t[NameObject("/Contents")] = arr
 
@@ -120,10 +124,13 @@ def main():
                     box = RectangleObject([x0 * PT, y0 * PT, (x0 + LW) * PT, (y0 + LH) * PT])
                     t.mediabox = box
                     t.cropbox = box
-                    add_label(wr, t, f"{name}  sheet {pn}  col {c + 1}/{cols}  row {r + 1}/{rows}  sheet scale 1:1, print at 100%",
+                    tag = (f"{name}  sheet {pn}  col {c + 1}/{cols}  row {r + 1}/{rows}  "
+                           "sheet scale 1:1, print at 100%")
+                    add_label(wr, t, tag,
                               (x0 + EDGE) * PT + 2, (y0 + LH - EDGE) * PT - 9)
                     kept += 1
-    wr.add_metadata({"/Title": f"{name} -- Letter tiles, 1:1", "/Keywords": "issue 347; Letter; tiled"})
+    wr.add_metadata({"/Title": f"{name} -- Letter tiles, 1:1",
+                     "/Keywords": "issue 347; Letter; tiled"})
     with open(a.out, "wb") as f:
         wr.write(f)
     print(f"{a.out}: {kept} tiles kept, {dropped} blank dropped")

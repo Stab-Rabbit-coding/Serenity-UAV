@@ -3735,7 +3735,7 @@ sync_operators_manual.py — Keep docs/OPERATORS_MANUAL.md in step with the flig
 tail_edf_flow.py — tail_edf_flow.py -- installed thrust, flow, flow split and pressure margin of the [build-tooling, propulsion]
 tail_strike_requirement.py — tail_strike_requirement.py -- 4 ft drop tail strike on the aft skids, and the [build-tooling]
 theme_n_od_briefs.py — theme_n_od_briefs.py -- numbers and figures for the Theme N Owner Decision Briefs (2026-11-21). [build-tooling]
-tile_drawings_letter.py — tile_drawings_letter.py -- cut the ANSI D (34 x 22 in) drawing sheets into 8.5 x 11 in Letter tiles at 1:1 sc… [build-tooling]
+tile_drawings_letter.py — tile_drawings_letter.py -- cut the ANSI D (34 x 22 in) drawing sheets into [build-tooling]
 tilt_actuator_options.py — tilt_actuator_options.py -- the three nacelle-tilt actuator options, side by [build-tooling]
 TODO.md — Serenity UAV — Build Tools & Automation Work Breakdown Structure [build-tooling, documentation, project-tracking]
 TOOL_REFERENCE.md — Build Tool Reference — Usage, Output Locations, and Pre-Commit Checklists [build-tooling, documentation, emi-hardening, redundancy-failover, security, specification]
