@@ -309,7 +309,7 @@ page, Lee Spring values from a search excerpt and UNVERIFIED):
 |---|---|
 | Type | Pull-type linear solenoid |
 | Supply | 5.4 V (RAIL-2), **only while paying out**: full voltage to pull in, then a reduced hold current by PWM on `FLEX_PWM_IO` |
-| Part, PROVISIONAL (owner to accept) | Adafruit 2776: 4.5 Ω, 1.1 A at 5 V, 0.18 lbf (80 gf, 0.8 N) at 0.12 in (3 mm), 12.6 g; DigiKey lists it as intermittent duty (search excerpts, UNVERIFIED) |
+| Part, PROVISIONAL (owner to accept) | Adafruit 2776: 4.5 Ω, 1.1 A at 5 V, 0.18 lbf (80 gf, 0.8 N) at 0.12 in (3 mm), 0.44 oz (12.6 g) with its own return spring [REF-SENSOR-073]. DigiKey lists it as intermittent duty (search excerpt); body size is UNVERIFIED |
 | Alternate | Delta DSTL-0216-05: continuous duty, 27 Ω, 0.2 A, 0.106 in (2.7 mm) stroke, 0.378 × 0.520 in body [REF-SENSOR-072]. DigiKey no longer carries it, and its pull force was not found |
 | Link to the pawl | Loop of 0.032 in lockwire through a 0.047 in hole in the pawl's side lug and the plunger |
 | Stroke | ≥ 0.07 in (1.7 mm) |

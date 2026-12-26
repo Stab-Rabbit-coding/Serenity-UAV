@@ -51,7 +51,7 @@ ONE_G_N, SLUNG_G = 0.2268 * G0, 2.5     # 8 oz payload; OD-15 limit
 MU, DRIFT = 0.10, 0.30
 STALL_NMM = 4.0 * 98.0665               # REF-SENSOR-071 at RAIL-2 5.4 V (interpolated, ESTIMATE)
 STALL_6V_NMM = 4.5 * 98.0665
-SOL_PULL_N = 0.080 * G0                 # Adafruit 2776 search excerpt, UNVERIFIED
+SOL_PULL_N = 0.080 * G0                 # Adafruit 2776 at 3 mm, REF-SENSOR-073
 
 # Clutch spring: wave washer 0.440 ID x 0.618 OD, 0.040 in free, 3 to 5 lbf at 0.025 in.
 # PIC Design D6-5 / SDP/SI A7X9-3W06108, search excerpts, UNVERIFIED.  Thickness ASSUMED.
@@ -193,7 +193,7 @@ def pawl_spring(lift: float) -> bool:
     ok = f1 / LBF < SPRING["max_load"] and SOL_PULL_N > pull
     print(f"4) {SPRING_PN}: {lbf(f0)} at {g.SPRING_LEN / IN:.3f} in, {lbf(f1)} lifted; the "
           f"solenoid must pull {lbf(pull)} over {math.radians(lift) * arm_p / IN:.3f} in; the part "
-          f"found gives {lbf(SOL_PULL_N)}, UNVERIFIED: {SOL_PULL_N / pull:.1f} x: {verdict(ok)}")
+          f"found gives {lbf(SOL_PULL_N)}: {SOL_PULL_N / pull:.1f} x: {verdict(ok)}")
     return ok
 
 
