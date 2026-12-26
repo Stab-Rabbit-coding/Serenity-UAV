@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-26",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -18144,6 +18144,13 @@
       ],
       "archived": false
     },
+    "tools/nacelle64_etfe_jumpers.py": {
+      "description": "nacelle64_etfe_jumpers.py -- Brief Q option Q6: smooth and publish the four ETFE jumper routes.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nacelle64_hollow_skin_check.py": {
       "description": "nacelle64_hollow_skin_check.py -- does the 64 mm pod's hollow cavity leave a real outer skin?",
       "tags": [
@@ -23748,6 +23755,7 @@
       "tools/nacelle64_esc_feed_options.py",
       "tools/nacelle64_esc_housing.py",
       "tools/nacelle64_esc_outline.py",
+      "tools/nacelle64_etfe_jumpers.py",
       "tools/nacelle64_hollow_skin_check.py",
       "tools/nacelle64_lune_leads.py",
       "tools/nacelle64_nav_route.py",
