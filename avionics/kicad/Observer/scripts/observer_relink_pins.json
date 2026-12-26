@@ -1,0 +1,110 @@
+{
+ "relink": {
+  "U_REG_3V3": {
+   "symbol": "TLV62569PDRL",
+   "pins": {
+    "6": "+3V3_PG",
+    "3": "+5V",
+    "5": "+5V",
+    "2": "GND",
+    "1": "U_REG_3V3_FB",
+    "4": "U_REG_3V3_SW"
+   }
+  },
+  "U_REG_1V2": {
+   "symbol": "TLV62569PDRL",
+   "pins": {
+    "6": "+1V2_PG",
+    "3": "+5V",
+    "5": "+5V",
+    "2": "GND",
+    "1": "U_REG_1V2_FB",
+    "4": "U_REG_1V2_SW"
+   }
+  },
+  "U_REG_2V5": {
+   "symbol": "TLV75725PDRV",
+   "pins": {
+    "1": "+2V5",
+    "4": "+3V3",
+    "6": "+3V3",
+    "3": "GND",
+    "7": "GND"
+   }
+  },
+  "D5": {
+   "symbol": "ESD2CANFD24-Q1",
+   "pins": {
+    "1": "CANFD_H",
+    "2": "CANFD_L",
+    "3": "CANFD_ISOGND"
+   }
+  },
+  "T1_D1": {
+   "symbol": "ESD101-B1-02ELS",
+   "pins": {
+    "1": "ETH_IN_TXP",
+    "2": "GND"
+   }
+  },
+  "T1_D2": {
+   "symbol": "ESD101-B1-02ELS",
+   "pins": {
+    "1": "ETH_IN_RXP",
+    "2": "GND"
+   }
+  },
+  "T2_D1": {
+   "symbol": "ESD101-B1-02ELS",
+   "pins": {
+    "1": "ETH_OUT_TXP",
+    "2": "GND"
+   }
+  },
+  "T2_D2": {
+   "symbol": "ESD101-B1-02ELS",
+   "pins": {
+    "1": "ETH_OUT_RXP",
+    "2": "GND"
+   }
+  }
+ },
+ "add": {
+  "T1_D1N": {
+   "symbol": "ESD101-B1-02ELS",
+   "value": "ESD101-B1-02ELS",
+   "pins": {
+    "1": "ETH_IN_TXN",
+    "2": "GND"
+   },
+   "near": "T1_D1"
+  },
+  "T1_D2N": {
+   "symbol": "ESD101-B1-02ELS",
+   "value": "ESD101-B1-02ELS",
+   "pins": {
+    "1": "ETH_IN_RXN",
+    "2": "GND"
+   },
+   "near": "T1_D2"
+  },
+  "T2_D1N": {
+   "symbol": "ESD101-B1-02ELS",
+   "value": "ESD101-B1-02ELS",
+   "pins": {
+    "1": "ETH_OUT_TXN",
+    "2": "GND"
+   },
+   "near": "T2_D1"
+  },
+  "T2_D2N": {
+   "symbol": "ESD101-B1-02ELS",
+   "value": "ESD101-B1-02ELS",
+   "pins": {
+    "1": "ETH_OUT_RXN",
+    "2": "GND"
+   },
+   "near": "T2_D2"
+  }
+ }
+}

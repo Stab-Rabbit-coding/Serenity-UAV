@@ -207,3 +207,128 @@ benefit with a guard pass that could not fail.
 - 2026-12-19 — Brief H1 drafted (owner request); re-issued after the adversarial review:
   recommendation H1-C to H1-B.
 - 2026-12-19 — Owner chose H1-B (decision card in the project thread).
+
+## Brief S7-FM5 — Capture the pawl-spring preload adjuster (2026-12-20)
+
+> **WARNING — ENGINEERING REVIEW REQUIRED.** This brief recommends; it does not decide. Every
+> result here shall be reviewed by a qualified engineer before it is applied.
+
+**Question.** How shall the pawl-spring preload, which sets the 1.80 lbf (8.0 N) slip shed point
+(OD-15), be held so that it cannot drift and its adjuster cannot come loose? **Trigger.** WBS
+fuselage-mid WINCH-PANEL-FIT containment check: FM5's old slip collar no longer exists; the preload
+now sits on an M3 set screw in a tapped hole in printed PA12-CF (`generate_cargo_mounts.py`
+`make_winch_pedestal_stbd`, tap drill Ø2.5 mm, vertical, about 0.79 in (20 mm) aft of the axle, above
+the catch-solenoid saddle band). **If nothing is decided:** vibration can turn the screw and the shed
+point drifts (figure); a screw that backs fully out is loose debris beside the spool and ratchet ring.
+
+**OWNER DECISION 2026-12-21 (Reep): D, fixed seat with shim stack.**
+
+**Bottom line.** Recommend **D: delete the set screw and set the preload with a shim stack under a
+fixed seat.** No part can turn or leave. 0.004 in (0.1 mm) shims trim in steps that are finer than
+one quarter turn of the screw. Second choice: **B**.
+
+![FM5 shed drift](figures/brief_s7_fm5_shed_drift.png)
+
+*Figure: shed tension against set-screw drift. M3 coarse pitch is 0.5 mm per turn. Shed force scales
+with spring force (spec §3.4). The spring rate k is ASSUMED to be 0.10–0.40 N/mm because no spring is
+sourced. Regenerate with `python3 tools/brief_s7_fm5_fig.py`.*
+
+| Check | A: insert + nylon-patch screw | B: insert + screw + M3 jam nut | C: A + keeper-bar tab over head | **D: fixed seat, shim stack** |
+|---|---|---|---|---|
+| Statics and dynamics | One turn moves the shed point 0.09–0.36 lbf (0.4–1.6 N); one retention | Same, two retentions | Same, two retentions | No drift path. One 0.1 mm shim = 0.02–0.07 lbf |
+| Function (bench trim) | Hex key in place | Loosen nut, trim, retighten | Lift bar, trim, refit | Remove seat, change shims, refit (access UNVERIFIED) |
+| Structural integrity | Insert carries the thread | Nut preload on the insert face | As A | No threaded adjuster |
+| Mechanism interactions | Screw can back fully out: debris | A loose nut is debris too | Needs a ~0.67 in (17 mm) cantilever tab from the bar (Y ±3 mm) out to the screw over the saddle: geometry not drawn | None |
+| Weight and balance | < 0.04 oz (1 g) | +0.02 oz (0.5 g) | Not estimated (tab undrawn) | ≈ 0 |
+| Canonical shape | Inside the hull, no effect | same | same | same |
+
+**Why D.** A fails FM5's own rule: with its first retention gone, the part must stay captive. C
+needs a long cantilever tab that has not been drawn. B works, but a nut that loosens is itself
+debris. Bench trim is kept because printed-part friction is known only to about ±30 % (spec §3.4).
+D keeps the trim at shim resolution and makes drift impossible. It costs a seat removal for each
+trim step.
+
+**Hazard grading.**
+
+- **WARNING:** a shed point that falls lets the payload drop early, which can injure people under the load.
+- **WARNING:** a shed point that rises means a snagged line may not shed, which can destroy the aircraft (loss of hardware, CNAF M-3710.7 grading).
+
+For either hazard, check the shed point with a hanging test load after every trim.
+
+**Still unverified.**
+
+- The spring rate (no spring is sourced).
+- How the seat is reached for re-shimming (D), and the seat-retention design.
+- The heat-set insert size for M3 in PA12-CF (A–C).
+
+**Commits us to.**
+
+- Seat and shim pocket geometry in the generator.
+- A shim kit BOM row.
+- The FMEA FM5 row rewritten (it still names the retired slip collar).
+- A preflight inspection item for the hanging-load shed check.
+
+## Brief S7-BUS — Wire the STS3032 to the winch gateway `J_FLEX` (2026-12-20)
+
+> **WARNING — ENGINEERING REVIEW REQUIRED.** This brief recommends; it does not decide.
+
+**Question.** How shall the STS3032's single-wire half-duplex TTL bus connect to the winch gateway
+(CAN-PERIPH-GW-1, MCU TI MSPM0G3507)? **Trigger.** Owner choice of the standard STS3032
+(2026-12-20) retires the LibreServo RS-485 path; spec §5.1.1 was left "to confirm".
+**If nothing is decided:** the winch has no command path.
+
+**Facts.**
+
+- **Servo bus** [REF-SENSOR-071 §7]: half-duplex asynchronous serial, no parity, 38,400 bps to 1 Mbps. Input high 2–5 V, low 0–0.45 V; default rate 1 Mbps.
+- **Free pins:** On the winch gateway `J_FLEX` (spec §5.1), `FLEX_UART_TX/RX` (PA0/PA1, UART0) are free now that the load-cell ADC uses `FLEX_TTL_GPIO`. `FLEX_PWM_IO` drives the catch solenoid. No spare pin is confirmed for a direction line; spec open item 20 already asks for the ADC's second pin.
+- **Pin type:** The MSPM0G3507 datasheet (TI SLASEX6C, Table 6-2) lists PA0 (UART0_TX) and PA1 (UART0_RX) as 5 V-tolerant open-drain (ODIO, 1.62–5.5 V). For UART these pins need an external pullup to output high (datasheet §"ODIO" design note). UART0 also supports ISO 7816 smart-card mode (feature table). *(SLASEX6C is held at SecureControllers/datasheets/mspm0g3507.pdf; no REF-ID has been filed yet.)*
+
+| Check | **A: wired-AND bus, one pullup** | B: buffer pigtail with direction pin | C: reopen servo choice (RS-485 servo) |
+|---|---|---|---|
+| Electrical | PA0 and PA1 tied to the servo line with one pullup to +3V3 only (≥ 1 kΩ, ≤ 3 mA) and a 100–220 Ω series resistor in case the servo's (likely push-pull) driver collides with the MCU low; firmware discards its own echo. No 5 V pullup: nothing shows the servo line tolerates 5 V unpowered | 74LVC1G125-class tri-state, direction from a GPIO | Native differential bus, needs a transceiver |
+| Function | Servo default is 1 Mbps [REF-SENSOR-071 §7-4], at the ODIO pins' 1 MHz limit: first set the servo to a lower stored rate (115.2k–500k) on a bench rig, then run there | Clean edges at 1 Mbps | Works, but no such fit exists today |
+| Harness / mounting | No gateway board change; one resistor in the pigtail | Small pigtail board; needs a pin `J_FLEX` may not have | New servo envelope, new fit run |
+| Thermal | Negligible | Negligible | — |
+| Weight | < 0.04 oz (1 g) | ~0.07 oz (2 g) ESTIMATE | unknown |
+| Statics / canonical shape | Do not apply: signal wiring only | same | reopens packaging |
+
+**OWNER DECISION 2026-12-21 (Reep): A, wired-AND with one 3.3 V pullup.** Reep first chose B, then
+re-chose A after `J_FLEX` was found to have no free pin for a direction line (5 signal pins, winch needs 6
+with B).
+
+**Recommend A.** It uses free pins and changes no board. The open-drain pins make a single-wire bus
+without a direction line. Re-rate the servo below 1 Mbps on the bench and confirm the pullup value
+before the harness is built.
+
+**Still unverified.**
+
+- The servo's line output stage and pullup (not in its spec).
+- The edge quality on the harness length.
+- Whether ISO 7816 mode or plain echo-discard is used in firmware.
+- File SLASEX6C as a REF entry.
+
+**Commits us to.**
+
+- An update to the spec §5.1 table and §5.1.1 (UART0 drives the STS3032, single-wire).
+- A gateway doc `J_FLEX` note.
+- A harness drawing row.
+- A bench test item.
+
+## FM4 keeper bar — clearance measured; seats still to add (2026-12-20)
+
+A 1 mm aluminum keeper strap over the spool (Y 353.5–359.5 mm, Z 135–136 mm, about 0.04 in (1 mm)
+above the ratchet ring tip at R 15) clears the hull (`tools/winch_packaging_fit.py`, element "keeper
+bar", PASS; that tool checks hull clearance only). By geometry it also clears the dog coupler (R 8),
+the flanges (R 13), the servo and the solenoid (Z ±6 mm). It clears the R11 cable corridor
+(Y 327–352) by 0.06 in (1.5 mm) in Y only, a thin margin for a hand-bent strap.
+
+The pedestal tops are at axle +15 mm, so the bar floats 0.04 in (1 mm) above them. Raise both
+pedestal tops to +16 mm, or add 1 mm standoffs, so the bar bolts down at both ends (FMEA FM4). This
+is design work, not an owner decision.
+
+**Adversarial review (S7 briefs, two fresh-context rounds, 2026-12-20).** Round 1 flipped the bus
+brief (PA0/PA1 are 5 V-tolerant open-drain, so series-resistor half-duplex could not drive high),
+doubled the FM5 drift numbers, regraded aircraft loss to WARNING, moved FM5 from C to D (C's tab was
+undrawn), and found the keeper bar floating above the pedestals. Round 2 found no flip; it fixed the
+1 Mbps default, removed the 5 V pullup option, and added the series resistor. Strongest case against
+D: each trim step needs the seat removed, and seat access is not yet designed.

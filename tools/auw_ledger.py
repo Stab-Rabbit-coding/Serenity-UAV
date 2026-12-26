@@ -151,9 +151,15 @@ NODE_ST = {
 FE_ST = ((mlf.FE_XC, mlf.FE_FOOT_YC, mlf.FE_ZC), "middle_layout_fit FE_CAN_*")
 BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
             0.5 * (clf.BATT_Z0 + clf.BATT_Z1)), "cargo_layout_fit BATT_*")
-WINCH_ST = ((X_CL, clf.HOIST_Y, SPOOL_Z), "cargo_layout_fit HOIST_Y / SPOOL_Z0")
-PAYLOAD_ST = ((X_CL, clf.HOIST_Y, clf.DOOR_CROWN_Z + 38.1),
-              "cargo_layout_fit HOIST_Y, payload box on the closed-door crown")
+# H1-B (owner 2026-12-19): winch on the belly panel, fairlead under the tilt pivot.  Drum axis
+# Z 119.0 over belly Z 89.0 at WINCH_Y 356.5: cargo_duct_layout_fit.evaluate() on main after
+# PR 341 (not called here: it takes minutes).  Payload stowed in the hook recess under the
+# fairlead, box centre 1.5 in below the belly (ESTIMATE).
+WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
+FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 94.0),
+               "fairlead on the belly panel under the tilt pivot, centreline (owner 2026-12-20)")
+PAYLOAD_ST = ((X_CL, hd.SPAR_Y, 89.0 - 38.1),
+              "ESTIMATE: stowed under the fairlead at the tilt pivot (H1-B, KD7)")
 TILT_ST = {"port": ((45.85, 353.3, 181.0), "tilt bracket centroid (placed STL)"),
            "stbd": ((-45.15, 353.3, 181.0), "tilt bracket centroid (placed STL)")}  # R2
 SHAFT_ST = ((X_CL, clf.SHAFT_Y, clf.SHAFT_Z), "cargo_layout_fit SHAFT_Y/Z")
@@ -219,6 +225,18 @@ PRINTED = [
     # Cargo doors, hinge retention, door and release servo brackets, door gateway tray, latch
     # brackets, cranks, horns and PIN-3X10 removed 2026-12-19 (owner, plan 2026-11-15-002 KD5,
     # R12, U14): the doors are fused into the skin; one belly service panel replaces them.
+    ("PRINT-CARGO-WINCH-PEDESTAL-PORT", "fuselage/cargo/cargo_winch_pedestal_port.stl", 1,
+     ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+    ("PRINT-CARGO-WINCH-PEDESTAL-STBD", "fuselage/cargo/cargo_winch_pedestal_stbd.stl", 1,
+     ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+    ("PRINT-CARGO-WINCH-SPOOL-R2", "fuselage/cargo/cargo_winch_spool_r2.stl", 1,
+     ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+    ("PRINT-CARGO-WINCH-PAWL", "fuselage/cargo/cargo_winch_pawl.stl", 1,
+     ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+    ("PRINT-CARGO-WINCH-DOG-COUPLER", "fuselage/cargo/cargo_winch_dog_coupler.stl", 1,
+     ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+    ("PRINT-CARGO-WINCH-FAIRLEAD", "fuselage/cargo/cargo_winch_fairlead.stl", 1,
+     ("st", FAIRLEAD_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_port.stl", 1, "hull"),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_stbd.stl", 1, "hull"),
     ("PRINT-TILT-WORM", "fuselage/cargo/tilt_actuator_worm.stl", 1, "hull"),
@@ -277,7 +295,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "FUSE-MAIN-150A": (1, FE_ST),
     "FUSE-ESC-40A": (4, FE_ST),
     "SHUNT-1MOHM": (5, FE_ST),
-    "SPT5425LV-WINCH-LS2": (1, WINCH_ST),
+    "SPT5425LV-WINCH-LS2": (0, WINCH_ST),   # replaced 2026-12-20 by STS3032-WINCH
+    "STS3032-WINCH": (1, WINCH_ST),
     "SOL-CATCH-5V": (1, WINCH_ST),
     "BRG-MR84ZZ": (2, WINCH_ST),
     "SHAFT-SS-4MM": (1, WINCH_ST),
@@ -293,12 +312,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "HX711-LC": (1, WINCH_ST),
     "LC-ADC": (1, WINCH_ST),   # ADS1231 load-cell ADC board, replaces HX711-LC (main, 2026-10-20)
     "DYNEEMA-SK75": (1, WINCH_ST),
-    "PRINT-CARGO-WINCH-PEDESTAL-PORT": (1, WINCH_ST),   # no STL in tree: BOM mass
-    "PRINT-CARGO-WINCH-PEDESTAL-STBD": (1, WINCH_ST),
-    "PRINT-CARGO-WINCH-SPOOL-R2": (1, WINCH_ST),
-    "PRINT-CARGO-WINCH-PAWL": (1, WINCH_ST),
-    "PRINT-CARGO-WINCH-DOG-COUPLER": (1, WINCH_ST),
-    "PRINT-CARGO-WINCH-FAIRLEAD": (1, WINCH_ST),
+    # PRINT-CARGO-WINCH-* (six Rev C1 parts) are mesh rows in PRINTED since S7 (2026-12-20)
     "PRINT-NODE-SADDLE": (2, NODE_ST["aft"]),           # SCAD only, no STL yet
     "FOAM-GASKET-CARGO": (1, DOOR_ST),
     "CF-BAR-6X3": (1, KEEL_ST),

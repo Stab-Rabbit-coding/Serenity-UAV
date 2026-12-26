@@ -144,12 +144,6 @@ RETIRED: tuple[tuple[str, str], ...] = tuple(
 
 #: Active BOM printed rows with no published STL, so no drawing yet.
 NOT_DRAWN: tuple[tuple[str, str], ...] = (
-    ("PRINT-CARGO-WINCH-PEDESTAL-PORT", "cargo_winch_pedestal_port.stl not generated"),
-    ("PRINT-CARGO-WINCH-PEDESTAL-STBD", "cargo_winch_pedestal_stbd.stl not generated"),
-    ("PRINT-CARGO-WINCH-SPOOL-R2", "cargo_winch_spool_r2.stl not generated"),
-    ("PRINT-CARGO-WINCH-PAWL", "cargo_winch_pawl.stl not generated"),
-    ("PRINT-CARGO-WINCH-DOG-COUPLER", "cargo_winch_dog_coupler.stl not generated"),
-    ("PRINT-CARGO-WINCH-FAIRLEAD", "cargo_winch_fairlead.stl not generated"),
     ("PRINT-NODE-SADDLE", "simon_node_saddle.stl not exported yet"),
     ("PRINT-NECK-INTAKE-FRAME", "only a deferred aft-EDF STL exists (deferred/aft-edf); "
                                 "BOM Qty 1 to be reviewed"),
