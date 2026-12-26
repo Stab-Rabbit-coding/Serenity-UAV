@@ -12059,6 +12059,27 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_s7_pawl_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_s7_pawl_layout.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_s7_pawl_options.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/h1_esc_housing_canonical.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -17659,6 +17680,20 @@
       ],
       "archived": false
     },
+    "tools/brief_winch_pawl.py": {
+      "description": "brief_winch_pawl.py -- numbers, solids and figures for Brief S7-PAWL (Theme H S7).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_winch_pawl_fig.py": {
+      "description": "brief_winch_pawl_fig.py -- figures for Brief S7-PAWL, from brief_winch_pawl.py.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/build_head_shell.py": {
       "description": "build_head_shell.py \u2014 apply head-shell features (bosses + aperture cuts) to",
       "tags": [
@@ -19761,6 +19796,9 @@
       "docs/figures/brief_q_esc_feed_exact.json",
       "docs/figures/brief_q_esc_feed_options.json",
       "docs/figures/brief_s7_fm5_shed_drift.png",
+      "docs/figures/brief_s7_pawl_checks.png",
+      "docs/figures/brief_s7_pawl_layout.png",
+      "docs/figures/brief_s7_pawl_options.png",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
       "docs/figures/nacelle64_bay_stud_interaction.png",
@@ -23937,6 +23975,8 @@
       "tools/brief_od17_breach_fig.py",
       "tools/brief_q_esc_feed_fig.py",
       "tools/brief_s7_fm5_fig.py",
+      "tools/brief_winch_pawl.py",
+      "tools/brief_winch_pawl_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
       "tools/build_pm_data.py",

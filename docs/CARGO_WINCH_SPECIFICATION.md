@@ -496,6 +496,11 @@ the printed spool as the deliberate sacrificial element.
 
 #### 3.8.1 What this fixes
 
+> **WARNING — 2026-12-26: THE CLUTCH TORQUE IS MISSING FROM THIS SHED LOAD.** The clutch and the pawl
+> both hold the drum, so their torques add. As specified, the line sheds at 3.11 lbf (13.8 N), not
+> 1.80 lbf (8.0 N); a snag could hold the aircraft. Do not build §3.8 as written. See Brief S7-PAWL in
+> `docs/THEME_H_DECISION_BRIEFS.md` (owner decision pending).
+
 **It removes `T_backdrive` from the shed equation entirely.** §3.7.1 made
 back-drive a go/no-go on R5 because the spool had to turn the servo gearbox to
 pay out. With a slip interface in the hub, once the pawl cams out the spool

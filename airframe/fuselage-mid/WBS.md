@@ -795,7 +795,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     spring pocket is outside the pawl's plane; (4) no solenoid-to-pawl link is drawn; (5) spec 3.8's hub slip clutch is
     not in cargo_winch_spool_r2, so the servo gear train adds to the shed load; (6) the starboard pedestal's spring
     seat and pawl pivot boss are loose pieces, joined to nothing. Exit: `tools/winch_hardware_sizing.py`
-    PASS. Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED.
+    PASS. Brief S7-PAWL (docs/THEME_H_DECISION_BRIEFS.md, 2026-12-26) recommends C, owner decision pending. Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED.
     DEFERRED (owner 2026-12-21, after first flight): consider LibreServo-v4 board swap into the STS3032 body
     (revision details UNVERIFIED; not in Rev U scope). Brief S7-FM5 (docs/THEME_H_DECISION_BRIEFS.md), owner decision pending; bus: Brief S7-BUS.
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
