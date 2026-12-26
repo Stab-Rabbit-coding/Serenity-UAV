@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 91706328.40739,
-   "T_W": 1.203318,
+   "I_pitch_gmm2": 91708059.533038,
+   "T_W": 1.203069,
    "cg": [
-    -0.163963,
-    355.586548,
-    153.348479
+    -0.163929,
+    355.586737,
+    153.341376
    ],
-   "k_pitch_mm": 113.727202,
-   "mass_g": 7090.397747
+   "k_pitch_mm": 113.716516,
+   "mass_g": 7091.864295
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 92141539.982295,
-   "T_W": 1.186748,
+   "I_pitch_gmm2": 92143322.655135,
+   "T_W": 1.186505,
    "cg": [
-    -0.161705,
-    355.07861,
-    153.83941
+    -0.161672,
+    355.0789,
+    153.832305
    ],
-   "k_pitch_mm": 113.209136,
-   "mass_g": 7189.397747
+   "k_pitch_mm": 113.198687,
+   "mass_g": 7190.864295
   },
   "hover_4000": {
-   "I_pitch_gmm2": 89602396.078056,
-   "T_W": 1.225405,
+   "I_pitch_gmm2": 89604536.056304,
+   "T_W": 1.225147,
    "cg": [
-    -0.166972,
-    355.589325,
-    157.192563
+    -0.166937,
+    355.589517,
+    157.18452
    ],
-   "k_pitch_mm": 113.442074,
-   "mass_g": 6962.597747
+   "k_pitch_mm": 113.431483,
+   "mass_g": 6964.064295
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99264596.859599,
-   "T_W": 1.222245,
+   "I_pitch_gmm2": 99266906.539664,
+   "T_W": 1.221988,
    "cg": [
-    -0.166542,
-    346.692751,
-    157.45852
+    -0.166507,
+    346.694811,
+    157.450442
    ],
-   "k_pitch_mm": 119.24794,
-   "mass_g": 6980.597747
+   "k_pitch_mm": 119.236803,
+   "mass_g": 6982.064295
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 26.31
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.099265,
-  "I_lbm_in2": 339.204468,
+  "I_kg_m2": 0.099267,
+  "I_lbm_in2": 339.21236,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.694801
+  "k_pitch_in": 4.694362
  },
  "rows_hover": [
   {
@@ -277,7 +277,7 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 38.13,
+   "mass_g": 38.43,
    "name": "cargo_winch_pedestal_port",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-PORT",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
@@ -289,7 +289,7 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 21.66,
+   "mass_g": 22.16,
    "name": "cargo_winch_pedestal_stbd",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
    "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
@@ -1168,6 +1168,30 @@
    "mass_g": 5.0,
    "name": "KEEPER-WINCH",
    "ref": "KEEPER-WINCH",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.6,
+   "name": "INSERT-M3-KEEPER",
+   "ref": "INSERT-M3-KEEPER",
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    356.5,
+    119.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.06,
+   "name": "SHIM-PAWL",
+   "ref": "SHIM-PAWL",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
@@ -2732,10 +2756,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2547.495429,
+  "BOM": 2548.155429,
   "GAP": 397.8714,
   "NACELLE": 2109.156004,
-  "PRINT": 1908.074914
+  "PRINT": 1908.881462
  },
  "thrust_gf": 8532.0,
  "unclassified": []

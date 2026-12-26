@@ -95,6 +95,21 @@ Needs Blender 4.0 or later on PATH; about 12 minutes on CPU at 300 dpi. Hull mes
 to 30,000 faces for the render only (`--decimate`); Freestyle exhausts a 16 GB container above
 that. Dimensions are always measured on the full meshes.
 
+## Letter-Size Drawing Tiles
+
+**File:** `tools/tile_drawings_letter.py` (issue #347)
+**Purpose:** cut the ANSI D (34 x 22 in) sheets SUAV-GA-001 and SUAV-PRT-001 into 8.5 x 11 in
+Letter-landscape tiles at 1:1 sheet scale for shop printing. Each tile shows a 10.5 x 8.0 in stride plus
+0.25 in of its neighbors on every side (the overlap falls under the printer's unprintable margin). Tiles
+with no linework are dropped; frame rules do not count as linework. Print at 100 % ("Actual size").
+
+```sh
+/usr/bin/python3 -I tools/tile_drawings_letter.py docs/drawings/general-arrangement/SUAV-GA-001.pdf docs/drawings/letter/SUAV-GA-001_letter.pdf
+/usr/bin/python3 -I tools/tile_drawings_letter.py docs/drawings/parts/SUAV-PRT-001.pdf docs/drawings/letter/SUAV-PRT-001_letter.pdf
+```
+
+Needs `pypdf`, `numpy`, `Pillow` and `pdftoppm`. Rerun after every regeneration of the source sheets.
+
 ## Printed-Part Drawings
 
 **File:** `tools/gen_part_drawings.py` (uses `tools/blender_drawing_views.py` and the sheet frame

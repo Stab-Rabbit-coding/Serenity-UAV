@@ -10653,7 +10653,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (258 items)",
+      "description": "Bill of materials, CSV (260 items)",
       "tags": [
         "bom",
         "specification"
@@ -10661,7 +10661,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (256 items)",
+      "description": "Bill of materials, JSON (258 items)",
       "tags": [
         "bom",
         "specification"
@@ -11740,6 +11740,20 @@
     },
     "docs/drawings/general-arrangement/SUAV-GA-001_sheet2.png": {
       "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/letter/SUAV-GA-001_letter.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/drawings/letter/SUAV-PRT-001_letter.pdf": {
+      "description": "PDF document",
       "tags": [
         "documentation"
       ],
@@ -19313,6 +19327,13 @@
       ],
       "archived": false
     },
+    "tools/tile_drawings_letter.py": {
+      "description": "tile_drawings_letter.py -- cut the ANSI D (34 x 22 in) drawing sheets into",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tilt_actuator_options.py": {
       "description": "tilt_actuator_options.py -- the three nacelle-tilt actuator options, side by",
       "tags": [
@@ -19705,6 +19726,8 @@
       "docs/drawings/general-arrangement/SUAV-GA-001_dimensions.json",
       "docs/drawings/general-arrangement/SUAV-GA-001_sheet1.png",
       "docs/drawings/general-arrangement/SUAV-GA-001_sheet2.png",
+      "docs/drawings/letter/SUAV-GA-001_letter.pdf",
+      "docs/drawings/letter/SUAV-PRT-001_letter.pdf",
       "docs/drawings/parts/SUAV-PRT-001.pdf",
       "docs/drawings/parts/SUAV-PRT-001_index.json",
       "docs/drawings/parts/SUAV-PRT-001_index.md",
@@ -24149,6 +24172,7 @@
       "tools/tests/test_tail_strike_requirement.py",
       "tools/tests/test_wbs_burndown.py",
       "tools/theme_n_od_briefs.py",
+      "tools/tile_drawings_letter.py",
       "tools/tilt_actuator_options.py",
       "tools/trunnion_interface_brief.py",
       "tools/try-via-again.py",
