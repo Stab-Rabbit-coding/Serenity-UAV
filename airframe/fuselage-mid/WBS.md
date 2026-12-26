@@ -788,16 +788,18 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     outer faces, so no circlip room -> BOM SHAFT-SS-4MM now 55 mm (FIXED). FM2 steel sleeve bore in the spool (OK).
     FM3 pedestal feet and the fairlead/anchor block through-bolt the panel with backing plates (OK). FM4 keeper bar
     over the spool needs Z >= ring top (axle +15 = Z 134) and would enter the R11 cable corridor (Z 135-159, Y 327-352);
-    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats DONE 2026-12-26 (posts to axle +16, #2-56 inserts, 1.6 mm wall CLOSED 2026-12-26). FM5: owner chose D 2026-12-21; shim-stack pocket misplaced, REOPENED under WINCH-PAWL-REDESIGN,
+    FM4 2026-12-20: bar Y 353.5-359.5, Z 135-136 clears hull+corridor (1.5 mm); seats DONE 2026-12-26 (posts to axle +16, #2-56 inserts, 1.6 mm wall CLOSED 2026-12-26). FM5: owner chose D 2026-12-21; shim pocket redrawn 2026-12-26 (pawl spring),
     bus: owner chose S7-BUS A 2026-12-21 (wired-AND, 3V3 pullup; B dropped, no free pin).
-    **WINCH-PAWL-REDESIGN (OPEN, 2026-12-26, blocks printing the winch):** (1) as drawn the pawl never engages the
-    ratchet and strikes the keeper bar; (2) the 8 deg face is below the friction angle and cannot shed; (3) the FM5
-    spring pocket is outside the pawl's plane; (4) no solenoid-to-pawl link is drawn; (5) spec 3.8's hub slip clutch is
-    not in cargo_winch_spool_r2, so the servo gear train adds to the shed load; (6) the starboard pedestal's spring
-    seat and pawl pivot boss are loose pieces, joined to nothing. Exit: `tools/winch_hardware_sizing.py`
-    PASS. Brief S7-PAWL (docs/THEME_H_DECISION_BRIEFS.md, 2026-12-26) recommends C, owner decision pending. Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED.
+    **WINCH-PAWL-REDESIGN (geometry DONE 2026-12-26, owner chose Brief S7-PAWL C):** one clutch, sprung by two nested
+    pairs, sets the shed load; the pawl only locks; a tube in two bearings replaces the fixed axle, whose port clamp the
+    servo bore had cut away. `tools/winch_hardware_sizing.py` PASS (21 parts, no clash, lowest FS 4.3).
+    **WINCH-CLUTCH-TEST (OPEN, blocks slung flight):** select lining, grease and solenoid (1.1 A candidate vs 0.2 A
+    budget); confirm the spring washers on the catalog page; bench-test the shed load (spec §8 item 5); draw the link
+    from plunger to pawl and the AK7455 position; firmware wind-in before pay-out.
+    Ledger 2026-12-26: servo, solenoid and pedestals now at their drawn centers, not the axle; CG moves 0.006 in (0.14 mm) aft.
+    Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED.
     DEFERRED (owner 2026-12-21, after first flight): consider LibreServo-v4 board swap into the STS3032 body
-    (revision details UNVERIFIED; not in Rev U scope). Brief S7-FM5 (docs/THEME_H_DECISION_BRIEFS.md), owner decision pending; bus: Brief S7-BUS.
+    (revision details UNVERIFIED; not in Rev U scope). Briefs S7-FM5 and S7-BUS are decided (docs/THEME_H_DECISION_BRIEFS.md).
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
     still FAILS on pre-existing items: tilt controller board vs hull (83 mm3) and vs worm (1,003 mm3
     each side, TC-BOARD), chin nodes N1/N3 vs hull (11 mm3), gap-only on the chin shelf and N4.

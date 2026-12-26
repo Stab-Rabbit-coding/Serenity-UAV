@@ -203,47 +203,25 @@ procedure (with photos) in `graphical-build-guide/` before it is added to the
 build guide as a build step — do not assume it matches a different
 manufacturer's servo internals.
 
-### 3.2 Spool support architecture — supported at both ends (R3)
+### 3.2 Shaft and spool support — supported at both ends (R3)
 
-The load path no longer passes through the motor at all. The spool rotates on
-**two bearings carried inside its own hub**, riding on a **fixed** axle that is
-clamped at **both** pedestals:
+**Changed 2026-12-26 (Brief S7-PAWL, option C).** The former design clamped a fixed 0.16 in (4 mm) axle in both
+pedestals. The servo sits on the same axis, so its bore through the port pedestal cut the port clamp away and left
+the axle held at one end only. A steel tube that turns now replaces the axle, sleeve and circlips.
 
-```text
-        PORT pedestal                                  STBD pedestal
-   (bearing seat + SPT5425LV/LS2)                (bearing seat + pawl + solenoid)
-              │                                            │
-      ┌───────┴────────┐                          ┌────────┴────────┐
-      │  axle clamp    │                          │   axle clamp    │
-      │   ┌────────────┼──── Ø4 mm FIXED AXLE ────┼────────────┐    │
-      │   │            │                          │            │    │
-      │   │      ╔═════╧═══════════════════════════╧═════╗     │    │
-      │   │      ║  MR84ZZ │      SPOOL      │  MR84ZZ  ║     │    │
-      │   │      ╚═════╤═══════════════════════════╤═════╝     │    │
-      │   │            │        ▲                  │  ▲        │    │
-      └───┼────────────┘        │                  │  │        │    │
-          │                  Dyneema            ratchet ring   │    │
- SPT5425LV/LS2 ─dog coupler──►  line             (24 sawtooth)  │    │
-     (torque only,            pays out              ▲         pawl  │
-      no radial load)                               └──────────┘    │
-```
+![Winch section and side view](figures/winch_pawl_engagement.png)
 
-- **Axle:** Ø4 mm × 46 mm, A2/304 stainless, **stationary** (does not rotate).
-  Clamped in a split-collar seat in each pedestal with one M3 pinch screw.
-- **Bearings:** 2× MR84ZZ (4 × 8 × 3 mm), pressed into counterbores in the
-  spool's two flange hubs — one at each end of the drum, so the line load is
-  reacted symmetrically.
-- **Drive:** the SPT5425LV (LibreServo v2-converted) transmits **torque only**
-  through a lost-motion dog coupler (§3.3). No radial or moment load reaches
-  the servo output spline.
-  The coupler isolates the servo from *radial* load but **not** from spool
-  *rotation* — see §3.7, which is the governing constraint on whether the
-  powerless shed works at all.
+- **Tube:** 304 stainless, 0.375 in OD × 0.035 in wall × 1.77 in (9.53 × 0.89 × 45 mm). It runs through every
+  printed part, so a cracked part stays captive (R10).
+- **Bearings:** one R1038ZZ (3/8 × 5/8 × 5/32 in) in each pedestal, in a blind pocket with a positive-stop shoulder.
+- **Ratchet ring and clutch collar:** each keyed to the tube by a 1/16 × 3/4 in cross pin. The pin sits in a slot
+  closed at both ends, and the clutch springs hold the slot on the pin, so the pin cannot work out.
+- **Drum:** free to turn on the tube. Only the clutch (§3.8) holds it.
+- **Drive:** the servo coupler carries two ears in slots in the tube's port end. It transmits torque only. The horn
+  screw (M2.3 × 5, REF-SENSOR-071 6-13) goes in through the tube bore.
 
-Choosing a *fixed* axle with bearings inside the spool (rather than a rotating
-axle in pedestal bearings) removes the rotating-shaft-to-pedestal interface
-entirely, halves the bearing count, and lets the pedestals be simple clamped
-seats.
+**Assembly order:** ring pin into the tube; ring; drum with its two linings; pressure plate; springs and shims; collar.
+Press the collar against the springs, insert the collar pin, and release. Fit the bearings and pedestals last.
 
 ### 3.3 New printed parts
 
@@ -251,27 +229,27 @@ All CF-PETG unless noted; 0.15 mm layers, 4 perimeters, 40 % gyroid infill
 (root `AGENTS.md` §7). Load-bearing joints carry a 2-wall contact annulus and a
 positive-stop shoulder — no friction-only fits.
 
-| Part (new STL) | Material | Mass | Function |
-|---|---|---|---|
-| `cargo_winch_pedestal_port.stl` | CF-PETG | 18 g | Port axle clamp + bearing seat + **SPT5425LV case cradle**, 40.5×20×40.5 mm envelope (REF-SENSOR-013 — resolves the §3.1 case-envelope gate) |
-| `cargo_winch_pedestal_stbd.stl` | CF-PETG | 20 g | Stbd axle clamp + bearing seat + pawl pivot boss + solenoid mount + spring seat |
-| `cargo_winch_spool_r2.stl` | **CF-PETG** (was PETG) | 16 g | Drum + twin bearing counterbores + **integral ratchet ring**; **no anchor slot** |
-| `cargo_winch_pawl.stl` | CF-PETG | 2 g | Sawtooth pawl lever |
-| `cargo_winch_dog_coupler.stl` | CF-PETG | 3 g | Lost-motion servo→spool dog; isolates servo from radial load |
-| `cargo_winch_fairlead.stl` | PETG | 3 g | Line exit guide, 10 mm throat radius; keeps a shed line clear of the flange |
+| Part (STL) | Mass | Function |
+|---|---|---|
+| `cargo_winch_pedestal_port.stl` | 0.59 oz (16.8 g) | Port bearing pocket and STS3032 cradle |
+| `cargo_winch_pedestal_stbd.stl` | 0.62 oz (17.6 g) | Starboard bearing pocket; pawl pivot held on both sides; pawl spring pocket; solenoid saddle |
+| `cargo_winch_spool_r2.stl` | 0.21 oz (6.0 g) | Drum; **no anchor slot** |
+| `cargo_winch_ratchet_ring.stl` | 0.07 oz (2.0 g) | 24 teeth and the starboard clutch face; print flat |
+| `cargo_winch_pressure_plate.stl` | 0.03 oz (0.9 g) | Port clutch face; print flat |
+| `cargo_winch_clutch_collar.stl` | 0.06 oz (1.8 g) | Clutch spring seat; print flat |
+| `cargo_winch_pawl.stl` | 0.01 oz (0.4 g) | Locking pawl; print flat |
+| `cargo_winch_dog_coupler.stl` | 0.01 oz (0.3 g) | Lost-motion servo coupler; print on end |
+| `cargo_winch_fairlead.stl` | 0.11 oz (3 g) | Line exit guide, 0.39 in (10 mm) throat radius |
 
-**Spool geometry** (carried forward from the retired spool where still valid):
-core OD 20 mm, usable drum width 18 mm, flanges OD 26 mm × 2 mm. Line capacity
-is unchanged — 1500 mm at 0.55 mm pitch ≈ 24 turns ≈ 13.2 mm of the 18 mm
-usable width. Changes: material PETG → **CF-PETG** (the hub now carries pressed
-bearing races); D-bore + M2 set-screw **deleted**; twin Ø8 mm × 3 mm bearing
-counterbores **added**; Ø30 mm × 3 mm ratchet ring **added** to the outboard
-starboard flange face; tangential anchor slot **deleted** (R5, §3.6).
+Material: FDM PA12-CF (OD-26, OD-27).
+
+**Spool geometry:** core OD 0.787 in (20 mm), usable width 0.614 in (15.6 mm), flanges 1.024 × 0.079 in (26 × 2 mm).
+The 59 in (1,500 mm) of line needs 0.52 in (13.2 mm). The tangential anchor slot stays deleted (R5, §3.6).
 
 ### 3.4 Safety ratchet — normally engaged, one-way (R2, R4)
 
 The ratchet is a **one-way** device, not a lock. Its default state permits
-retraction and blocks pay-out:
+retraction and blocks pay-out. Since 2026-12-26 it only locks; the clutch (§3.8) sets the shed load:
 
 | State | Power | Retract (wind in) | Pay out (unwind) |
 |---|---|---|---|
@@ -281,7 +259,7 @@ retraction and blocks pay-out:
 This is exactly R4: *without power the spool can retract, but power is required
 to retract the catch to allow the spool to unwind.*
 
-**Ratchet ring** — integral with the starboard spool flange:
+**Ratchet ring** — a separate part, pinned to the tube:
 
 | Parameter | Value |
 |---|---|
@@ -290,28 +268,17 @@ to retract the catch to allow the spool to unwind.*
 | Face width | 3.0 mm |
 | Tooth height | 2.0 mm |
 | **Wind-in (ramp) face** | 30° from tangent — pawl rides over and clicks |
-| **Pay-out (locking) face** | **8° undercut from radial** — locks below the slip threshold, cams the pawl out above it (§3.6) |
+| **Pay-out (locking) face** | **10° undercut** — pulls the pawl in under load, so it never cams out |
 
-**Pawl** — CF-PETG lever on an M2 × 10 mm A2 stainless dowel in the starboard
-pedestal; 18 mm from pivot to tooth contact; spring seat at 15 mm from pivot.
+**Pawl** — a strut 0.71 in (18 mm) from pivot to tooth, with its pivot on the tooth's tangent line. The pivot is a
+#2-56 × 5/8 in screw and locknut, held on both sides of the pawl. The nose drops 0.067 in (1.7 mm) into a
+0.079 in (2 mm) tooth at every ring position.
 
-**Spring** — compression, **1.0 N ± 0.2 N at installed length**, stainless
-(corrosion + the 500 W/m² RF environment of root `AGENTS.md` §1). Seated against
-a **fixed shim-stack seat** (owner 2026-12-21, Brief S7-FM5 D; was set-screw-adjustable) in the starboard pedestal so the slip threshold
-can be trimmed on the bench, because printed-part friction cannot be predicted
-closer than about ±30 %.
+**Pawl spring** — 0.225 lbf (1.0 N) at 0.342 in (8.7 mm) installed, in a blind pocket with shims at its closed end
+(Brief S7-FM5 D). It only seats the pawl; it no longer sets a safety value.
 
-> **WARNING — 2026-12-26: THE PAWL AS DRAWN DOES NOT CATCH THE RATCHET.** The parts generated
-> 2026-12-19 let the pawl arm ride on the tooth tips; the nose never drops between teeth, so an
-> unpowered winch drops its load on anyone below. The nose also strikes the keeper bar, and the
-> spring seat is outside the pawl's plane and, like the pivot boss, joined to nothing. Do not print or fly these parts. Figure:
-> `docs/figures/winch_pawl_engagement.png`; check: `tools/winch_hardware_sizing.py`.
->
-> **The 8° face in the table above also cannot shed.** Release needs a face angle greater than the
-> friction angle (µ 0.25 ASSUMED is 14°), so an 8° face locks solid and a snagged line would hold
-> the aircraft. With the pivot on the tooth's tangent line and the spring below, a 25° face sheds at
-> 1.86 lbf (8.3 N) at µ 0.25, but 1.22 to 3.60 lbf (5.4 to 16.0 N) over µ 0.15 to 0.35.
-> Redesign: WBS WINCH-PAWL-REDESIGN.
+**To pay out,** the servo first winds in about 1.5° to unload the pawl, the solenoid lifts the nose, and the servo then
+lowers the load. Without the wind-in the undercut holds the pawl and the solenoid cannot lift it (firmware item).
 
 **Hardware selected 2026-12-26** (`tools/winch_hardware_sizing.py`; McMaster sizes read on the product
 page, Lee Spring values from a search excerpt and UNVERIFIED):
@@ -319,10 +286,10 @@ page, Lee Spring values from a search excerpt and UNVERIFIED):
 | Item | Selection | Result |
 |---|---|---|
 | Spring | Lee Spring CI 012E 05 S, 0.180 in OD × 0.012 in wire × 0.500 in free, 1.42 lbf/in | 0.225 lbf (1.0 N) at 0.342 in (8.7 mm) |
-| Shims | McMaster 98126A017, 0.004 in × 0.1875 in OD | 0.025 N each; needs a 0.200 in (5.1 mm) bore |
+| Shims | McMaster 98126A017, 0.004 in × 0.1875 in OD | 0.025 N each; 0.200 in (5.1 mm) bore |
 | Keeper insert | McMaster 94459A240, #2-56 × 0.157 in, 0.128 in (3.25 mm) hole | 0.063 in (1.6 mm) boss wall |
-| Port pedestal servo column | Hollow, 0.079 in (2.0 mm) walls, open at the panel | 0.62 oz (17.6 g), was 1.35 oz (38.4 g) |
-| Keeper post | 0.256 × 0.256 in (6.5 × 6.5 mm) PA12-CF, both pedestals | Bending FS 30 at the 1.80 lbf (8.0 N) shed load; the wall rule governs, not strength |
+| Port pedestal servo column | Hollow, 0.079 in (2.0 mm) walls, open at the panel | 0.59 oz (16.8 g), was 1.35 oz (38.4 g) |
+| Keeper post | 0.256 × 0.256 in (6.5 × 6.5 mm) PA12-CF, both pedestals | Bending FS 43 at the 1.80 lbf (8.0 N) shed load; the wall rule governs, not strength |
 
 > **WITHDRAWN 2026-12-20 with the 2:1 rig (single line restored; slip stays
 > 8.0 N, spring 1.0 N).** Former note: the slip shall shed at 4.0 N
@@ -340,9 +307,9 @@ page, Lee Spring values from a search excerpt and UNVERIFIED):
 | Parameter | Value |
 |---|---|
 | Type | Pull-type linear solenoid |
-| Supply | 5.4 V (RAIL-2), ~200 mA hold ⇒ ~1.1 W **only while paying out** |
-| Stroke | ≥ 3.0 mm |
-| **Required** pull | **≥ 2.5 N at 3 mm** (2.5× the 1.0 N spring) |
+| Supply | 5.4 V (RAIL-2), ~200 mA budgeted, **only while paying out**. OPEN: the small part found draws 1.1 A (UNVERIFIED) |
+| Stroke | ≥ 0.07 in (1.7 mm) |
+| **Required** pull | **≥ 0.11 lbf (0.5 N) over 0.07 in (1.7 mm)**; computed need 0.09 lbf (0.4 N) with the pawl unloaded |
 | De-energised | Spring drives the pawl **into** engagement |
 
 A solenoid is chosen over a second servo because de-energised means *engaged*
@@ -355,11 +322,9 @@ being genuinely free when unpowered, which is a weaker guarantee.)
 Two independent mechanisms, per the redundancy requirement of root `AGENTS.md`
 §1 — one mechanical and powerless, one sensed:
 
-**(a) Mechanical slip — primary, works with no power.** The 8° undercut on the
-locking face converts excess tangential tooth force into a radial component that
-cams the pawl out against its spring. The spool then ratchets backwards under
-load: it **pays out slowly**, one tooth click at a time, rather than releasing
-in free-fall.
+**(a) Mechanical slip — primary, works with no power.** Above the shed load the drum slips between its two
+clutch linings (§3.8). The pawl and ring stay locked. The line **pays out under a steady drag** instead of
+releasing in free fall.
 
 **(b) Sensed shed — secondary.** The load cell, read by the `LC-ADC` board (ADS1231, §5.5), reports line
 tension to the gateway; above threshold the gateway energises the solenoid and
@@ -421,14 +386,8 @@ kgf·cm — one to two orders of magnitude more. If that holds here, then:
   shed does occur the threshold is not repeatable, which is unacceptable for a
   safety function whose whole purpose is a predictable release point.
 
-This was the top open item as written. **§3.8 supersedes it:** moving the torque
-limiter into the printed spool hub lets the spool break free of the servo
-entirely at overload, so `T_backdrive` drops out of `F_shed`. What remains is
-the far weaker requirement `T_slip < T_backdrive` — and a *stiffer* servo makes
-that easier to satisfy, not harder. `T_backdrive` should still be measured
-(pawl held clear, tangential load at the spool, record the torque that turns the
-unpowered servo), but to **confirm an inequality**, not to decide whether R5 can
-be met at all.
+This was the top open item as written. **§3.8 supersedes it** (2026-12-26): the clutch sits between the drum and
+the tube, so the drum slips whether or not the servo can be back-driven. No `T_backdrive` measurement is needed.
 
 #### 3.7.2 Three couplings, and why the servo encoder cannot be the answer
 
@@ -439,7 +398,7 @@ be met at all.
 | **(C) Overrunning one-way clutch** | **Broken** ✗ — servo could never pay out under control | Clean ✓ | Does not track ✗ |
 
 (C) is rejected outright: it would make controlled lowering impossible.
-**§3.8 selects (B)** and locates the clutch in the printed spool hub, which is
+**§3.8 selects (B)** and locates the clutch on the drum flanges, which is
 why the "does not track" column costs nothing — the AK7455 is on the spool
 (§3.7.3) and reads true angle through any slip. The trade is closed; no
 `T_backdrive` measurement is needed to decide it.
@@ -470,7 +429,7 @@ and of whichever coupling §3.7.1 resolves to:
 | Sensor | **AKM AK7455** off-axis magnetic angle sensor [REF-SENSOR-008] |
 | Why this part | Already fleet-standard for nacelle tilt; clean-room symbol and footprint exist; **no new part number** |
 | Interface | SPI → the gateway's **existing `J_ENC`** 7-pad header, on a dedicated SPI bus separate from the TPM's — **no board change** |
-| Target | Diametric magnet in a pocket in the port spool flange hub, off-axis (the axle is fixed and occupies the centerline) |
+| Target | Diametric magnet in a pocket in the port spool flange hub, off-axis (the tube occupies the centerline) |
 | Sample rate | **≥ 1 kHz** (covers the 840 Hz wrap-tracking floor with margin) |
 | Multi-turn | Accumulated in gateway firmware; `turns` invalidated, not guessed, if `|Δθ|` between samples exceeds half a revolution |
 
@@ -483,67 +442,39 @@ indication that a slip clutch has slipped or a dog has stripped.
 *"Takes a mechanic to tell you the wheel's turning. Takes a good one to tell you
 it isn't."*
 
-### 3.8 The slip interface belongs in the printed spool (R8)
+### 3.8 The clutch sets the shed load (R5, R8)
 
-Two observations reshape §3.7's trade, and they compound:
+**Owner decision 2026-12-26: Brief S7-PAWL, option C.** The former §3.8 put a 0.53 lbf-in (0.060 N·m) hub clutch in
+parallel with a cam-out pawl. Their torques add, so the line would have shed at 3.11 lbf (13.8 N), not
+1.80 lbf (8.0 N). One clutch now sets the shed load, and the pawl only locks.
 
-> *"If the spool is slipping on the shaft, it's moot."*
-> *"In a failure mode, it's easier to replace a printed spool than a digital servo."*
+#### 3.8.1 How it works
 
-Both are correct, and together they say the torque limiter should not be a
-separate component at all — **it should be the spool's own hub interface**, with
-the printed spool as the deliberate sacrificial element.
+The ring, pressure plate and collar turn with the tube. The drum sits between the ring and the plate with a greased lining
+on each flange. Springs behind the plate press the stack together. The pawl locks the ring, so the servo's own drag does
+not matter while the pawl is seated. A stalled servo loads the pawl, not the drum.
 
-#### 3.8.1 What this fixes
-
-> **WARNING — 2026-12-26: THE CLUTCH TORQUE IS MISSING FROM THIS SHED LOAD.** The clutch and the pawl
-> both hold the drum, so their torques add. As specified, the line sheds at 3.11 lbf (13.8 N), not
-> 1.80 lbf (8.0 N); a snag could hold the aircraft. Do not build §3.8 as written. See Brief S7-PAWL in
-> `docs/THEME_H_DECISION_BRIEFS.md` (owner decision pending).
-
-**It removes `T_backdrive` from the shed equation entirely.** §3.7.1 made
-back-drive a go/no-go on R5 because the spool had to turn the servo gearbox to
-pay out. With a slip interface in the hub, once the pawl cams out the spool
-breaks its drive coupling and **spins free of the servo**, whatever the gearbox
-does. The shed threshold becomes:
-
-```
-F_shed = T_pawl / r_line          (T_backdrive no longer appears)
-```
-
-provided only that `T_slip < T_backdrive`. **A stiff, non-back-drivable servo
-stops being a hazard and becomes irrelevant** — arguably a benefit, since it
-holds position without drawing current. This inverts §3.7.1 from a go/no-go into
-a one-line inequality to confirm.
-
-**It puts the wear where it is cheap.** The sacrificial element is a ~16 g
-printed CF-PETG part on a shelf, not a bus servo with a gearbox and electronics.
-A shed event, or a jam that would otherwise strip gear teeth or stall the motor,
-consumes spool life instead. Replacement is a hand-tool operation per root
-`AGENTS.md` §7.
-
-**And it keeps position telemetry honest.** The AK7455 magnet is in the spool
-flange (§3.7.3), so it reads **true spool angle through any amount of slip**.
-Had the magnet been on the drive side, slip would have silently corrupted it.
+> **WARNING:** The load hangs on this clutch alone. Oil on a lining, a missing lining or missing springs lets the load
+> fall on anyone below; a clutch that sticks lets a snag hold the aircraft. Check the shed load with a hanging weight
+> after assembly, after any trim, and before each slung flight. A broken spring gives no other sign.
 
 #### 3.8.2 Design
 
+All values from `tools/winch_hardware_sizing.py`.
+
 | Parameter | Value |
 |---|---|
-| Type | Friction slipper — spool hub clamped to the drive plate by a Belleville washer on a threaded collar |
-| Why friction, not shear-pin or detent | **Self-resetting** (a shed event must not ground the aircraft), continuously adjustable, and quiet — a ball-detent would ratchet audibly and pit the printed hub |
-| **`T_slip`** | **0.060 N·m (0.61 kgf·cm)** — 1.49× static payload torque, 73 % of the shed torque |
-| Adjustment | Threaded collar, torque-wrench set, then thread-locked and witness-marked |
-| Required | **`T_slip` < `T_backdrive`** — the one inequality left from §3.7.1 |
-| Wear surface | Printed CF-PETG hub against a steel drive plate; hub is the consumable |
+| Shed load | 1.80 lbf (8.0 N); 1.24 to 2.37 lbf (5.5 to 10.6 N) over friction ±30 % |
+| Lining | Two rings, 1.008 in OD × 0.764 in ID × 0.020 in (25.6 × 19.4 × 0.5 mm), greased, friction 0.10 ASSUMED. **Material not selected** |
+| Spring force | 7.84 lbf (34.9 N) |
+| Springs | Two nested pairs of wave washers, 0.440 in ID × 0.618 in OD, 3 to 5 lbf each at 0.025 in (PIC Design D6-5 or SDP/SI A7X9-3W06108; search excerpts, UNVERIFIED), with a 0.010 in flat washer between the pairs |
+| One washer broken | 67 % of the force: holds 8 oz (227 g) at 2.4 g, or 1.65 g with friction 30 % down |
+| Trim | 0.002 in shims under the collar. One shim, or that much lining wear, moves the shed load about 7 % |
+| Low end | 2.48 g, just under the 2.5 g slung limit |
+| Strength, servo stalled on a seated pawl | Lowest FS 4.3 (coupler stub) against 4 required; ring tooth 7.1; pawl arm 6.8; cross pins 5.7 |
 
-The window is bounded on both sides and is not wide:
-
-```
-must NOT slip in normal lifting : T > 0.0404 N·m (0.41 kgf·cm) at 3.92 N payload
-must     slip at the shed point : T < 0.0824 N·m (0.84 kgf·cm) at 8.0 N
-chosen                          : T_slip = 0.060 N·m, mid-window
-```
+The brief asked for two springs so that one break does not drop the load. Two nested *pairs* do the same and also halve the
+stack's stiffness, so shims and wear change the shed load half as much.
 
 #### 3.8.3 Four-layer protection hierarchy
 
@@ -551,14 +482,11 @@ Each layer is cheaper to consume than the one below it:
 
 | # | Layer | Set at | Protects |
 |---|---|---|---|
-| 1 | Servo torque limit (firmware) | below `T_slip` | the printed hub, from routine wear |
-| 2 | **Slip interface (printed spool hub)** | **0.060 N·m** | the servo gearbox |
-| 3 | Pawl cam-out (ratchet) | 0.0824 N·m ⇒ 8.0 N line | the aircraft — this is the shed |
-| 4 | Line break (Dyneema SK75) | ~300 N | nothing; it is the last resort |
+| 1 | Servo torque limit (firmware) | below 0.73 lbf-in (0.082 N·m) | the linings, from routine wear |
+| 2 | **Clutch** | **1.80 lbf (8.0 N) at the line** | the aircraft: this is the shed |
+| 3 | Line break (Dyneema SK75) | ~67 lbf (~300 N) | nothing; it is the last resort |
 
-Layer 1 matters: with the servo's own torque ceiling set below `T_slip`, ordinary
-operation never reaches the friction interface, so the sacrificial part is
-consumed only by genuine overload events rather than by every lift.
+Layer 1 shall allow the short wind-in that unloads the pawl.
 
 ### 3.9 Servo operating mode (R9) — Rev C: continuous rotation by construction, not by register
 
@@ -641,21 +569,19 @@ asserted here because it is not yet verified in `REFERENCES.md`.
 
 | # | Release path | Rev B state | Fix |
 |---|---|---|---|
-| **FM1** | Axle slides out of a pedestal | **Friction only** (M3 pinch screw) | **Circlip groove + external circlip immediately outboard of each pedestal.** The axle cannot translate more than groove clearance even at zero clamp force. The pinch screw is demoted to locating/anti-rotation — it is no longer the retention. |
-| **FM2** | Printed hub cracks; spool leaves the axle in pieces | Bearings pressed **into printed plastic** | **Continuous steel sleeve through the full hub bore**, bearings pressed into the *sleeve*. Total loss of the printed material still leaves sleeve + bearings captive on the axle. Also better practice regardless: printed press-fits creep. |
+| **FM1** | Shaft slides out of a pedestal | **Friction only** (M3 pinch screw) | *(2026-12-26)* **Cross pins trapped in closed slots** in the ring and collar; both bosses sit between the two bearings, which stop on shoulders in the pedestals. No circlips, no clamp. |
+| **FM2** | Printed drum cracks; spool leaves the axle in pieces | Bearings pressed **into printed plastic** | **Continuous steel tube** through the drum, ring, plate, collar and both bearings. |
 | **FM3** | Pedestal tears out of the hull | M3 heat-set inserts in printed shell | **Through-bolts with an aluminum backing plate** on the far side of the bay floor. Positive, and inspectable without disassembly. |
 | **FM4** | Any single retention omitted at assembly, or a pedestal cracks | *(nothing)* | **Keeper bar** spanning both pedestals over the spool, bolted at both ends. Independent secondary capture — the assembly cannot fall clear even if FM1–FM3 all fail. |
-| **FM5** | Pawl-spring preload adjuster turns or departs | *(2026-12-26, owner Brief S7-FM5 D)* | **No adjuster:** spring in a blind fixed-seat pocket with 0.004 in (0.1 mm) shims at its closed end; nothing threaded can turn. Trim by pulling the pawl dowel. |
+| **FM5** | Pawl-spring preload adjuster turns or departs | *(2026-12-26, owner Brief S7-FM5 D)* | **No adjuster:** spring in a blind fixed-seat pocket with 0.004 in (0.1 mm) shims at its closed end; nothing threaded can turn. Trim by removing the pawl pivot screw. The clutch springs trim with shims under the collar (§3.8.2). |
 
 #### 3.10.4 The governing principle
 
 **The sacrificial element must fail by *slipping*, never by *releasing*.**
 
-Wear at the friction interface degrades torque transmission — the spool free-spins,
-which is the safe direction and is exactly what §3.8 wants. Wear must never
-degrade *retention*. Concretely: the hub's friction face and its bearing bores are
-separate features on opposite sides of the steel sleeve, so consuming the former
-cannot compromise the latter.
+Wear of the clutch linings lowers the shed load, which is the safe direction for the aircraft but drops the load
+sooner (§3.8.1 WARNING). Wear shall never degrade *retention*: the linings and the cross pins are separate features,
+and the steel tube stays whole when the linings are used up.
 
 **Containment must hold with the cargo doors open**, since that is both the normal
 operating state during a cargo evolution and the only geometry in which a released
@@ -741,19 +667,9 @@ F_tooth  = T_spool / 0.015 m = 5.5 N tangential at the ratchet ring
 
 ### 4.3 Structural margins
 
-**Axle** — Ø4 mm A2 stainless, 40 mm clear span, simply supported, worst-case
-central load 2.5 × 8.0 N = 20 N:
-
-```
-M = FL/4 = 20 × 40 / 4 = 200 N·mm
-I = πd⁴/64 = 12.57 mm⁴ ;  c = 2.0 mm
-σ = Mc/I = 200 × 2.0 / 12.57 = 31.8 MPa
-FOS = 215 MPa (304 yield) / 31.8 = 6.8          ✓
-δ = FL³/48EI = 20 × 40³ / (48 × 193 000 × 12.57) = 0.011 mm   ✓ negligible
-```
-
-**Bearings** — MR84ZZ, 10 N per bearing (symmetric): static C₀ ≈ 130 N →
-**FOS ≈ 13** ✓
+**Tube, bearings, pins, pawl and coupler** (2026-12-26): `tools/winch_hardware_sizing.py` holds the computation. Tube bending
+FS 51 and bearing static FS 22 at 4.5 lbf (20 N), 2.5 × the shed load. The bearing rating is the lowest listing found for
+the size, 50 lbf, UNVERIFIED. The tooth estimate below predates that tool.
 
 **Ratchet tooth** — cantilever, 3.0 mm face × 2.0 mm root, F_t = 5.5 N:
 
@@ -1006,17 +922,21 @@ Per root `AGENTS.md` §5, real masses — no TBD.
 | **−** | `cargo_winch_spool.stl` | −15 g |
 | **−** | N20 gearmotor *(≈10 g, typical N20 — confirm at teardown)* | −10 g |
 | | **Removed** | **−50 g** |
-| **+** | 6 new printed parts (§3.3) | +62 g |
-| **+** | Ø4 × 46 mm stainless axle | +4.6 g |
-| **+** | 2× MR84ZZ bearings | +3 g |
-| **+** | Spring, M2 dowel, M3 screws/inserts | +4 g |
+| **+** | 8 winch printed parts (§3.3) and the fairlead | +49 g |
+| **+** | Steel tube, two cross pins, springs, shims and linings (2026-12-26; replaces axle, sleeve and circlips) | see `bom_revU.csv` |
+| **+** | 2× R1038ZZ bearings | see `bom_revU.csv` |
+| **+** | Pawl spring and pivot screw, M3 screws/inserts | +4 g |
 | **+** | AK7455 spool encoder + diametric magnet + pigtail | +4 g |
-| **+** | Steel hub sleeve (Ø10 × Ø8 × 25 mm) — FM2 | +5.6 g |
-| **+** | 2× external circlips — FM1 | +0.2 g |
 | **+** | Keeper bar, 1 mm Al — FM4 | +5 g |
 | **+** | 2× pedestal backing plates — FM3 | +4 g |
 | **+** | Pull solenoid | +15 g |
 | **+** | SPT5425LV + LibreServo v2 board *(~57 g servo body, REF-SENSOR-013; LibreServo v2 PCB mass not separately published — carried at the same ~60 g class total pending a bench weigh-in of the converted unit)* | +60 g |
+
+> **Note:** The totals and the T/W figures below predate 2026-12-26 and are history. The current masses are in
+> `current-specification/auw_ledger.json`.
+
+| | Former total | Mass |
+|---|---|---|
 | | **Added** | **+167.4 g** |
 | | **NET** | **+117.4 g (+0.26 lbm)** |
 
@@ -1041,7 +961,7 @@ section once a converted unit has been bench-weighed.
 
 ### 7.1 Printed
 
-See §3.3. All six are new STLs from
+See §3.3. All are STLs from
 `airframe/stls/fuselage/cargo/generate_cargo_mounts.py`, which must be extended
 (`make_motor_mount()` and `make_winch_spool()` are **deleted** and replaced).
 
@@ -1050,21 +970,22 @@ See §3.3. All six are new STLs from
 | Ref | Description | Qty | Notes |
 |---|---|---|---|
 | `SPT5425LV-WINCH-LS2` | SPT5425LV servo, converted with LibreServo v2 (rotation-limiting pin removed) | 1 | REF-SENSOR-013/014; ⚠ stall current not yet published — §3.1 |
-| `SOL-CATCH-5V` | Pull solenoid, ≥ 2.5 N @ 3 mm, 5 V | 1 | De-energised = engaged |
-| `BRG-MR84ZZ` | MR84ZZ bearing, 4 × 8 × 3 mm | 2 | Pressed into spool hubs |
-| `SHAFT-SS-4MM` | Ø4 mm A2 stainless rod, 46 mm | 1 | **New stock item** (project stocks 3 mm CF; CF is unsuitable in a press-fit race) |
+| `SOL-CATCH-5V` | Pull solenoid, ≥ 0.11 lbf (0.5 N) over 0.07 in (1.7 mm), 5 V, not selected | 1 | De-energised = engaged |
+| `BRG-R1038ZZ` | R1038ZZ bearing, 3/8 × 5/8 × 5/32 in | 2 | One in each pedestal |
+| `TUBE-WINCH-375` | 304 tube, 0.375 in OD × 0.035 in wall × 1.77 in | 1 | FM2: one steel part through the whole stack (§3.2) |
+| `PIN-WINCH-0625` | Cross pin, 1/16 × 3/4 in | 2 | FM1: ring and collar |
+| `SPRING-WINCH-WAVE` | Wave washers for the clutch | 4 | §3.8.2, UNVERIFIED source |
+| `LINING-WINCH` | Clutch lining ring | 2 | Material not selected (§3.8.2) |
+| `SHIM-WINCH-CLUTCH` | Clutch shims, 0.002 in | set | Shed load trim |
 | `SPRING-PAWL` | Lee Spring CI 012E 05 S, 1.0 N ± 0.2 N installed, stainless | 1 | Shim-stack seat (§3.4) |
-| `DOWEL-M2-10` | M2 × 10 mm A2 dowel | 1 | Pawl pivot |
+| `SCREW-256-PAWL` | #2-56 × 5/8 in screw and locknut | 1 | Pawl pivot |
 | `LC-ADC` | Load-cell ADC sense board: TI `ADS1231IDR` (SOIC-16) + passives + 4-pin JST-GH, custom PCB | 1 | [REF-SENSOR-063]; replaces `HX711-LC` (§5.5). Mass 3 g is an allowance — WBS CARGO-LC-01 |
 | `ENC-AK7455-SPOOL` | AKM AK7455 off-axis angle sensor + diametric magnet | 1 | [REF-SENSOR-008], fleet-standard; mates the gateway's existing `J_ENC` pigtail — **no new part number, no board change** (§3.7.3) |
-| `SLEEVE-HUB-STEEL` | Steel sleeve, Ø10 OD × Ø8 ID × 25 mm | 1 | FM2 — bearings press into steel, not printed plastic; keeps fragments captive |
-| `CLIP-EXT-4MM` | External circlip, 4 mm shaft | 2 | FM1 — **positive** axle retention outboard of each pedestal |
 | `KEEPER-WINCH` | Keeper bar, 1 mm Al, pedestal-to-pedestal | 1 | FM4 — independent secondary capture; #2-56 screws and inserts (§3.4) |
 | `PLATE-PEDESTAL` | Aluminium backing plate, pedestal through-bolt | 2 | FM3 — replaces heat-set-insert-only mounting |
 | `FET-AO3400` | AO3400 N-FET, SOT-23 | 1 | Existing project part |
 | `DIODE-SS34` | SS34 flyback diode | 1 | Across solenoid coil |
 | — | M3 heat-set inserts + M3 × 8 SHCS | 8 + 8 | Pedestals → cargo frame |
-| — | M3 × 10 SHCS | 2 | Axle split-collar pinch screws |
 
 **Retained:** `DYNEEMA-SK75`.
 **Replaced:** `HX711-LC` → `LC-ADC` (§5.5).
@@ -1127,10 +1048,9 @@ See §3.3. All six are new STLs from
 > harness decision for Theme A; until it is made, the 2:1 rig has no snag shed.
 
 1. **★ CONTAINMENT — implement all five FM fixes before any flight with a slung
-   load (§3.10.3).** Circlip grooves + external circlips (FM1, replaces the
-   friction-only pinch collar that violates root `AGENTS.md` §7), steel hub sleeve
+   load (§3.10.3).** Trapped cross pins and bearing shoulders (FM1), steel tube
    (FM2), pedestal through-bolts + backing plates (FM3), keeper bar (FM4), captive
-   slip collar (FM5). A released spool carries **19.1 J** and the full assembly
+   spring shims (FM5). A released spool carries **19.1 J** and the full assembly
    **31.8 J** from 400 ft. **This gates flight, not just fabrication.**
 2. **Verify the dropped-object regulation.** 14 CFR Part 107 contains a provision
    on dropping objects from a small UA in a manner creating an undue hazard; the
@@ -1140,8 +1060,8 @@ See §3.3. All six are new STLs from
    a section number. Note the winch *intentionally* releases a payload (R5), so the
    distinction between a commanded release and an uncommanded structural release
    needs to be stated explicitly against the real regulatory text.
-3. **Add a containment check to the assembly and pre-flight cards** — circlips
-   seated (visual), keeper bar fitted and torqued, backing plates present, slip
+3. **Add a containment check to the assembly and pre-flight cards** — both cross pins
+   seated in their slots (visual), keeper bar fitted and torqued, backing plates present, slip
    collar witness-mark intact. Doors-open inspection, since that is the geometry
    in which a release escapes.
 4. **★ FLIGHT-ENVELOPE DECISION — the shed threshold sits inside the maneuver
@@ -1150,14 +1070,10 @@ See §3.3. All six are new STLs from
    slung-load maneuver limit (recommended, free), raise the threshold to ~12 N
    (spends lift margin), or reduce payload. **Referred to the flight envelope,
    not decided here.** Blocks the pawl-spring calibration target.
-5. **Calibrate `T_slip` to 0.060 N·m (0.61 kgf·cm)** at the spool hub collar, and
-   confirm the one remaining back-drive requirement **`T_slip < T_backdrive`**
-   (§3.8.2). Measure `T_backdrive` with the pawl held clear — but note this now
-   confirms an inequality rather than gating R5, since §3.8 removed
-   `T_backdrive` from `F_shed` entirely.
-6. **Set the servo torque ceiling below `T_slip`** (protection layer 1, §3.8.3)
-   so routine lifting never reaches the friction interface and the sacrificial
-   hub is consumed only by genuine overloads.
+5. **Clutch bench test** (§3.8.2): shed load new, worn, oily, after a rest, under vibration, and with one spring washer
+   removed; sliding against static friction. Select the lining and grease first.
+6. **Set the servo torque ceiling below the clutch** (protection layer 1, §3.8.3),
+   and add the wind-in step before every pay-out (§3.4).
 7. **⚠ SPT5425LV/LibreServo v2 stall-current + pin-removal verification (§3.1/§3.1.2).**
    Envelope, torque and mass are now published/sourced (REF-SENSOR-013) and no longer
    block STL generation or the §6 mass figures; stall current and the exact
@@ -1167,10 +1083,7 @@ See §3.3. All six are new STLs from
    transceiver for LibreServo v2's differential bus (`J_FLEX.FLEX_UART_TX/RX` has
    no transceiver of its own for this drop). Historical: this item was "half-duplex
    TTL bus wiring on `FLEX_TTL_GPIO`" under the Rev B STS3215 selection.
-9. **Pawl-spring calibration — distinct from item 5.** This sets `F_shed` (the
-   ratchet cam-out, 8.0 N ± 1.0 N at the line); item 5 sets `T_slip` (the hub
-   friction interface). Two independent thresholds, two separate adjustments.
-   Verify over ≥ 100 lock/release cycles. Target pending item 4.
+9. **Pawl cycle test** — at least 100 lock and release cycles, with vibration. The pawl spring sets no safety value since 2026-12-26.
 10. **Line-shed test** — confirm the line actually runs clear of the drum and
     fairlead under load; capstan estimate (§3.6) is analytic, not measured.
 11. **Generator rewrite** — delete `make_motor_mount()` / `make_winch_spool()`,
@@ -1185,11 +1098,11 @@ See §3.3. All six are new STLs from
     `N_STACKS=1` gateway (`CAN-PERIPH-GW-DOOR`, `docs/CARGO_DOOR_GATEWAY_SPEC.md`
     D-GW-1); `DRV8833-CARGO` and its tray are retired by that document.
 14. **AK7455 spool-encoder integration (§3.7.3)** — magnet pocket in the port
-    flange hub, off-axis (the fixed axle occupies the centerline); confirm flux
+    flange, off-axis (the tube occupies the centerline). The pressure plate and springs now cover that face; the sensor position is not drawn; confirm flux
     at the IC for the chosen magnet and gap, the same bench item already open for
     the nacelle encoders; ≥ 1 kHz sampling; firmware turn-accumulation with the
     `turns_invalid` guard rather than a guessed count.
-15. **Spool is a consumable** (§3.8) — mark `cargo_winch_spool_r2.stl` as a wear
+15. **The linings are consumables** (§3.8) — mark them as a wear
     item in the build guide, define an inspection interval and a slip-witness
     mark, and keep a spare in the field kit. Hand-tool replacement per
     `AGENTS.md` §7.

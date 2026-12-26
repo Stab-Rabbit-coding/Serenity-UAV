@@ -12,18 +12,9 @@ wall cross-section as a polygon in the (X, Z) plane, and test each winch element
 that Y against it.  An element is a prism along X (spool, flanges, ratchet ring, coupler) or a box.
 Elements are inflated by CLEARANCE_MM.  Hull frame: X +port (starboard = -X), Y +aft, Z up.
 
-Stack along X, relative to the spool centre (starboard = -X; all from the spec):
-  stbd pedestal   X -24.0 .. -14.5   (axle clamp, pawl pivot boss, spring seat)
-  ratchet ring    X -14.0 .. -11.0   R 15.0 (24 teeth x 2 mm, face 3 mm)
-  flange          X -11.0 ..  -9.0   R 13.0
-  drum            X  -9.0 ..   9.0   R 10.0 (usable width 18 mm)
-  flange          X   9.0 ..  11.0   R 13.0
-  dog coupler     X  11.0 ..  19.0   R  8.0
-  port pedestal   X  19.0 ..  25.0
-  servo           X  25.0 ..  65.5   Y -12.0 .. 28.5   Z +/-10   (40.5 x 20 x 40.5 envelope,
-                                       output spline along X, REF-SENSOR-013)
-  catch solenoid  X -24.0 .. -12.0   Y  12.0 .. 36.0   Z +/-6    (O12 x 24, pull type)
-The servo shaft offset along its length and the solenoid placement are ASSUMED (flagged below).
+The stack, relative to the spool centre (starboard = -X), is ELEMENTS_SPEC: since 2026-12-26 the
+one-clutch winch of generate_cargo_mounts.py (Brief S7-PAWL C) with the STS3032 servo.
+The solenoid envelope is ASSUMED: no part is selected.
 
 Usage:
     python3 tools/winch_packaging_fit.py            # report at the H1-B panel station
@@ -77,18 +68,22 @@ ROOF_AXLE_Z = 221.4
 # Boxes use y/z extents relative to the axle; cylinders use R in the y1 slot.
 ELEMENTS_SPEC = [
     ("stbd pedestal", "box", -24.0, -14.5, -14.0, 14.0, -10.0, 16.0),
-    ("ratchet ring", "cyl", -14.0, -11.0, 15.0, 0, 0, 0),
-    ("stbd flange", "cyl", -11.0, -9.0, 13.0, 0, 0, 0),
-    ("drum", "cyl", -9.0, 9.0, 10.0, 0, 0, 0),
-    ("port flange", "cyl", 9.0, 11.0, 13.0, 0, 0, 0),
-    ("dog coupler", "cyl", 11.0, 19.0, 8.0, 0, 0, 0),
+    ("ratchet ring", "cyl", -14.7, -11.0, 15.0, 0, 0, 0),
+    ("stbd flange", "cyl", -11.0, -7.8, 13.0, 0, 0, 0),
+    ("drum", "cyl", -7.8, 7.8, 10.0, 0, 0, 0),
+    ("port flange", "cyl", 7.8, 9.8, 13.0, 0, 0, 0),
+    ("clutch pack", "cyl", 9.8, 19.0, 13.0, 0, 0, 0),
     ("port pedestal", "box", 19.0, 25.5, -12.0, 28.5, -10.0, 16.0),
     ("servo", "box", 25.0, 56.9, -8.21, 23.79, -6.0, 6.0),   # STS3032, REF-SENSOR-071
     ("keeper bar", "box", -24.0, 25.5, -3.5, 12.0, 16.0, 17.0),  # FM4 1 mm Al strap
-    ("catch solenoid", "box", -24.0, -12.0, 12.0, 36.0, -6.0, 6.0),
+    ("pawl and pivot", "box", -24.1, -6.0, 12.0, 34.5, -6.7, 15.6),
+    ("catch solenoid", "box", -26.0, -10.0, 24.5, 48.5, -9.9, 2.6),
 ]
-ELEMENTS = ([(n, k, -x1, -x0, a, b, c, d) for n, k, x0, x1, a, b, c, d in ELEMENTS_SPEC]
-            if HAND < 0 else list(ELEMENTS_SPEC))
+#: Between the solenoid and the panel.  Only this tool tests it: the duct tool sets the axle height
+#: from the lowest box above.
+SADDLE = ("solenoid saddle", "box", -26.0, -10.0, 8.0, 44.5, -26.0, -9.9)
+ELEMENTS = ([(n, k, -x1, -x0, a, b, c, d) for n, k, x0, x1, a, b, c, d in [*ELEMENTS_SPEC, SADDLE]]
+            if HAND < 0 else [*ELEMENTS_SPEC, SADDLE])
 
 
 def inch(mm: float) -> str:

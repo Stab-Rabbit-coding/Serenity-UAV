@@ -327,6 +327,11 @@ before the harness is built.
 > **This brief informs engineering judgment; it does not replace it.** Applying unreviewed results to
 > real hardware carries a risk of equipment damage or property loss.
 
+**OWNER DECISION 2026-12-26: C, one clutch, two springs.** Built the same day: see `docs/CARGO_WINCH_SPECIFICATION.md` §3.2 to §3.8. Three
+things changed while drawing it. A turning steel tube replaces the fixed axle, because the servo bore had cut away the axle's port
+clamp. Trapped cross pins replace the clips. Two nested pairs of springs replace the two springs, so one broken washer
+leaves 67 % of the force, not 50 %. The figures and numbers below are the brief as decided.
+
 **Question.** How shall the cargo winch hold its load with no power, shed a snagged line at 1.80 lbf
 (8.0 N, OD-15), and let the line out on command?
 
@@ -467,7 +472,8 @@ Fresh-context reviews tried to break each recommendation. Every one returned "st
 - **D:** a bench test of the unpowered servo first; R2 and R4 withdrawn; servo powered the whole time a load is slung.
 - **E:** as C, plus a spring with travel, a wear test, and a drop test to show the load stops after a click.
 
-Regenerate: `python3 tools/brief_winch_pawl.py --hull --fig`.
+Regenerate: `python3 tools/brief_winch_pawl.py --hull --fig` at commit 8a29f9b (PR 352). The tool was removed when the parts it
+compared were replaced; `tools/winch_hardware_sizing.py` checks the built design.
 
 ## FM4 keeper bar — clearance measured; seats still to add (2026-12-20)
 

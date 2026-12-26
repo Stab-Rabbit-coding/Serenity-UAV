@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""winch_hardware_sizing.py -- winch pawl spring, insert and FDM wall sizing (Theme H S7).
+"""winch_hardware_sizing.py -- cargo winch checks on the committed parts (Theme H S7).
 
-  1. Pawl engagement, on the committed STLs: does the pawl nose reach a ratchet tooth?
-  2. Pawl release statics: line tension at cam-out against locking-face angle and friction.
-  3. Pawl spring: installed length, force at release, shear stress, shim step.
-  4. Keeper-bar post: heat-set insert, boss wall, post and bar stress, mass.
-  5. Servo column wall in torsion at servo stall, and each pedestal is one connected body.
+The winch is option C of Brief S7-PAWL (owner 2026-12-26): one greased flat clutch sets the shed
+load, the pawl only locks.  A steel tube turns in a bearing in each pedestal.  The ratchet ring and
+a spring collar are pinned to the tube; the drum turns on it, clamped between two linings.
 
-Inputs marked ASSUMED or UNVERIFIED are not from an opened manufacturer document.
-Usage: python3 tools/winch_hardware_sizing.py [--fig]
-Exit 1 while any check fails (the pawl engagement check fails on the 2026-12-26 parts).
+  1. Clashes between every printed and bought part, pawl seated, half and fully lifted.
+  2. Pawl: does the nose reach a tooth at every ring phase, and which lift clears them all?
+  3. Clutch: spring force for the shed load, friction band, one spring broken, shim step.
+  4. Pawl spring and the solenoid pull it needs.
+  5. Strength: tooth, pawl arm, pivot, cross pins and their slots, dogs, coupler, tube, bearings.
+  6. Keeper-bar post: insert, boss wall, post and bar stress.
+  7. Servo column wall; each printed part is one watertight body.
+
+ASSUMED: lining friction 0.10 +/-30 % (greased; US 5,964,334 gives 0.05 to 0.14 for wet friction
+materials), sliding friction equal to static.  Values marked UNVERIFIED are not from an opened
+manufacturer document.
+Usage: python3 tools/winch_hardware_sizing.py [--fig]     exit 1 while any check fails
 
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 AI note: Written by Claude (Anthropic) under the author's direction, 2026-12-26.
@@ -19,6 +26,7 @@ License: MIT -- see LICENSES/MIT (SPDX-License-Identifier: MIT)
 from __future__ import annotations
 
 import argparse
+import itertools
 import math
 import sys
 from pathlib import Path
@@ -27,140 +35,202 @@ import numpy as np
 import trimesh
 from shapely import affinity
 from shapely.geometry import Polygon
+from shapely.geometry.base import BaseGeometry
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-from fdm_materials import PA12_CF, design  # noqa: E402
-
 STL = ROOT / "airframe/stls/fuselage/cargo"
 FIG = ROOT / "docs/figures/winch_pawl_engagement.png"
-LBF, IN = 4.4482, 25.4
+sys.path[:0] = [str(ROOT / "tools"), str(STL)]
+import generate_cargo_mounts as g  # noqa: E402
+from fdm_materials import PA12_CF, design  # noqa: E402
 
-# Winch (docs/CARGO_WINCH_SPECIFICATION.md 3.3, 3.4, 3.6)
-SHED_N, R_LINE = 8.0, 10.3
-R_CONTACT, TOOTH_H = 14.0, 2.0          # mid-tooth radius, tooth height
-PAWL_L, PAWL_SPRING_AT = 18.0, 15.0
-PIVOT = (18.0, 4.0)                     # (Y, Z) in generate_cargo_mounts.make_winch_pedestal_stbd
-MU = (0.15, 0.25, 0.35)                 # printed on printed, ASSUMED band
-LOCK_FACE_DEG = 8.0
+LBF, IN, G0 = 4.4482, 25.4, 9.80665
+SHED_N, R_LINE = 8.0, 10.3              # OD-15; first line layer
+ONE_G_N, SLUNG_G = 0.2268 * G0, 2.5     # 8 oz payload; OD-15 limit
+MU, DRIFT = 0.10, 0.30
+STALL_NMM = 4.0 * 98.0665               # REF-SENSOR-071 at RAIL-2 5.4 V (interpolated, ESTIMATE)
+STALL_6V_NMM = 4.5 * 98.0665
+SOL_PULL_N = 0.080 * G0                 # Adafruit 2776 search excerpt, UNVERIFIED
 
-# Spring: Lee Spring CI 012E 05 S; catalog values from a search excerpt, UNVERIFIED
+# Clutch spring: wave washer 0.440 ID x 0.618 OD, 0.040 in free, 3 to 5 lbf at 0.025 in.
+# PIC Design D6-5 / SDP/SI A7X9-3W06108, search excerpts, UNVERIFIED.  Thickness ASSUMED.
+WAVE = {"free": 0.040, "work": 0.025, "load": 4.0, "tol": 1.0, "t": 0.008}
+FLAT_IN, CLUTCH_SHIM_IN = 0.010, 0.002
+
+# Pawl spring: Lee Spring CI 012E 05 S; catalog values from a search excerpt, UNVERIFIED
 SPRING_PN = "Lee Spring CI 012E 05 S"
 SPRING = {"od": 0.180, "wire": 0.012, "free": 0.500,
           "solid": 0.086, "rate": 1.42, "max_load": 0.57}
-SPRING_N, SPRING_TOL_N = 1.0, 0.2
-SHIM_IN = 0.004                         # McMaster 98126A017: 0.125 ID x 0.1875 OD x 0.004 in
 
 # Insert: McMaster 94459A240, #2-56 x 0.157 in, max hole 0.129 in, min material 0.187 in
 INS_HOLE, INS_L = 0.128 * IN, 0.157 * IN
 BOSS_WALL = 1.6                         # skill 3d-print-design, screw boss wall minimum, mm
-POST_X, POST_Y, POST_H = 6.5, 6.5, 8.0  # KEEPER_POST_* in generate_cargo_mounts.py
+POST_X, POST_Y, POST_H = 6.5, 6.5, 5.5  # KEEPER_POST_*, KEEPER_TOP_Z - PED_TOP
 BAR_W, BAR_T, BAR_SPAN = 15.5, 1.0, 43.0
 SERVO_X, SERVO_Y, COL_WALL = 31.9, 32.0, 2.0   # SERVO_ENV, CRADLE_WALL in the generator
-STALL_NMM = 4.5 * 98.07                 # REF-SENSOR-071, 6 V stall
+BRG_C0_N = 50 * LBF                     # lowest listing for this size, UNVERIFIED
+YIELD_304 = 205.0                       # MPa, ASTM A276 304 annealed minimum, REQUIRES VERIFICATION
 FOS = 4.0                               # joint factor of safety used for the belly panel fasteners
+WIND_IN = 1.5                           # deg the servo turns the ring before the nose can lift
+PARTS = [n for n in g.WINCH_REV_S_PARTS if "fairlead" not in n]
 
 
-def section(name: str, x: float) -> Polygon:
-    mesh = trimesh.load(STL / name)
-    cut = mesh.section(plane_origin=[x, 0, 0], plane_normal=[1, 0, 0])
-    polys = [Polygon(np.asarray(d)[:, 1:]).buffer(0) for d in cut.discrete if len(d) > 3]
-    polys.sort(key=lambda p: -p.area)
-    out = polys[0]
-    for p in polys[1:]:
-        inside = out.contains(p.representative_point())
-        out = out.difference(p) if inside else out.union(p)
-    return out
+def lbf(n: float) -> str:
+    return f"{n / LBF:.2f} lbf ({n:.1f} N)"
 
 
-def engagement(fig: bool) -> bool:
-    """Lower the pawl on the ring at every ring phase; the catch works only if some phase lets
-    the nose drop between teeth by at least half the tooth height."""
-    ring = section("cargo_winch_spool_r2.stl", -12.5)
-    pawl = affinity.scale(section("cargo_winch_pawl.stl", 0.01), -1, 1, origin=(0, 0))
+def verdict(ok: bool) -> str:
+    return "PASS" if ok else "FAIL"
 
-    def pose(a: float) -> Polygon:
-        return affinity.translate(affinity.rotate(pawl, a, origin=(0, 0)), *PIVOT)
 
+def parts() -> dict[str, trimesh.Trimesh]:
+    return {n[12:-4]: trimesh.load_mesh(STL / n) for n in PARTS}
+
+
+def clashes(printed: dict[str, trimesh.Trimesh], lift: float) -> bool:
+    bad = []
+    for a in (0.0, lift / 2, lift):
+        s = {**printed, **g.winch_hardware()}
+        if a:                            # the ring is wound in first, then the solenoid lifts
+            s["pawl"] = g.moved(s["pawl"], turn(a, g.PAWL_PIVOT))
+            for n in ("ratchet_ring", "tube", "ring pin", "collar pin", "clutch_collar",
+                      "pressure_plate"):
+                s[n] = g.moved(s[n], turn(-WIND_IN))
+        for x, y in itertools.combinations(s, 2):
+            if {x, y} == {"pawl", "pawl spring"} or (a and "dog_coupler" in (x, y)):
+                continue                 # spring rests on the arm; the coupler turns with the tube
+            v = trimesh.boolean.intersection([s[x], s[y]], engine="manifold").volume
+            if v > 0.02:
+                bad.append(f"{x} x {y} {v:.2f} mm3 (pawl at {a:.1f} deg)")
+    print(f"1) clashes, {len(s)} parts, pawl seated, half and fully lifted: {bad or 'none'}")
+    return not bad
+
+
+def turn(deg: float, about: tuple[float, float] = (0.0, 0.0)) -> np.ndarray:
+    return trimesh.transformations.rotation_matrix(math.radians(deg), [1, 0, 0], [0, *about])
+
+
+def engagement(ring: BaseGeometry, pawl: BaseGeometry) -> tuple[float, float]:
+    """Nose rise and fall over one tooth, mm, and the lift that clears every phase, deg."""
     rest = []
-    for phase in np.arange(0.0, 15.0, 0.5):
-        r = affinity.rotate(ring, phase, origin=(0, 0))
-        a = -70.0
-        while a < 60.0 and pose(a).intersection(r).area < 1e-3:
-            a += 0.25
-        rest.append((a - 0.25, phase))
-    drop = math.radians(max(rest)[0] - min(rest)[0]) * PAWL_L
-    ok = drop >= TOOTH_H / 2
-    verdict = "PASS" if ok else "FAIL -- the arm rides the tooth tips, the nose never engages"
-    print(f"1) pawl nose rises and falls {drop / IN:.3f} in ({drop:.2f} mm) as the ring turns one "
-          f"tooth; tooth height {TOOTH_H / IN:.3f} in ({TOOTH_H:.1f} mm): "
-          f"{verdict}")
+    for phase in np.arange(0.0, 15.0, 0.25):
+        r = affinity.rotate(ring, -phase, origin=(0, 0))
+        a = 20.0
+        while a > -20 and affinity.rotate(pawl, a, origin=g.PAWL_PIVOT).intersection(r).area < .02:
+            a -= 0.1
+        rest.append(a + 0.1)
+    return math.radians(max(rest) - min(rest)) * g.PAWL_STRUT, max(rest)
+
+
+def section(mesh: trimesh.Trimesh, x: float) -> Polygon:
+    cut = mesh.section(plane_origin=[x, 0, 0], plane_normal=[1, 0, 0])
+    if cut is None:
+        raise ValueError(f"no section at x {x}")
+    return max((Polygon(np.asarray(d)[:, 1:]).buffer(0) for d in cut.discrete),
+               key=lambda p: p.area)
+
+
+def pawl_check(printed: dict[str, trimesh.Trimesh], fig: bool) -> tuple[bool, float]:
+    ring, pawl = section(printed["ratchet_ring"], -11.5), section(printed["pawl"], -11.5)
+    drop, lift = engagement(ring, pawl)
+    # negative control: an arm on the tangent line rides the tooth tips
+    ctl = engagement(ring, pawl.union(Polygon([g._uv(12, 2), g._uv(16, 2), g._uv(16, 18),
+                                               g._uv(12, 18)])))[0]
+    ok = drop >= g.RING_TOOTH_H / 2 > ctl
+    print(f"2) pawl nose rises and falls {drop / IN:.3f} in ({drop:.2f} mm) over one tooth of "
+          f"{g.RING_TOOTH_H / IN:.3f} in; {lift:.1f} deg clears them all; control, arm on the "
+          f"tangent: {ctl / IN:.3f} in: {verdict(ok)}")
     if fig:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        a, phase = max(rest)
-        fg, ax = plt.subplots(figsize=(6, 5.4))
-        for g, c, lab in ((affinity.rotate(ring, phase, origin=(0, 0)), "tab:blue", "ratchet ring"),
-                          (pose(a), "tab:red", "pawl, as low as it goes"),
-                          (section("cargo_winch_pedestal_stbd.stl", -19.0), "gray",
-                           "pedestal (other X plane)")):
-            for i, h in enumerate(getattr(g, "geoms", [g])):
-                xs, ys = np.array(h.exterior.xy) / IN
-                ax.plot(xs, ys, color=c, label=lab if i == 0 else None)
-        ax.add_patch(plt.Rectangle((-3.5 / IN, 16 / IN), BAR_W / IN, BAR_T / IN, color="tab:orange",
-                                   label="keeper bar"))
-        ax.set(aspect="equal", xlabel="aft of axle, in", ylabel="above axle, in",
-               title="Pawl arm rides the tooth tips; nose never engages")
-        ax.legend(fontsize=7, loc="lower left")
-        fg.tight_layout()
-        fg.savefig(FIG, dpi=150)
+        draw(ring, pawl, lift + 1.5, printed)
+    return ok, lift + 1.5
+
+
+def hold(clamp: float, f: float = 1.0) -> float:
+    """Line tension, N, that slips the drum: two lining faces plus rubbing on the tube."""
+    r = (g.LINING_R0 + g.LINING_R1) / 2                 # uniform wear
+    return 2 * MU * f * clamp * r / (R_LINE - MU * f * g.BORE_R)
+
+
+def clutch() -> bool:
+    need = SHED_N / hold(1.0)
+    k = 2 * WAVE["load"] / (WAVE["free"] - WAVE["work"])     # one nested pair, lbf/in
+    stack_k = k / 2                                          # two pairs in series
+    height = 2 * (WAVE["work"] + WAVE["t"]) + FLAT_IN
+    shims = g.SPRING_GAP / IN - height
+    have = 2 * WAVE["load"] * LBF
+    trim = (need - have) / LBF / stack_k
+    step = stack_k * CLUTCH_SHIM_IN * LBF / need
+    broken = (k * k / 2) / (k + k / 2) / stack_k              # one of the four gives no force
+    lo, hi = hold(need, 1 - DRIFT), hold(need, 1 + DRIFT)
+    b, blo = hold(need * broken), hold(need * broken, 1 - DRIFT)
+    ok = 0 <= shims - trim and trim > -0.5 * (WAVE["free"] - WAVE["work"]) * 2 and blo > ONE_G_N
+    print(f"3) clutch springs must press {lbf(need)}; two nested pairs give "
+          f"{2 * (WAVE['load'] - WAVE['tol']):.0f} to {2 * (WAVE['load'] + WAVE['tol']):.0f} lbf "
+          f"at {height:.3f} in (UNVERIFIED), room {g.SPRING_GAP / IN:.3f} in: shims "
+          f"{shims + trim:.3f} in\n"
+          f"   sheds at {lbf(hold(need))}, {lbf(lo)} to {lbf(hi)} over friction +/-30 %; low end "
+          f"{lo / ONE_G_N:.2f} g\n"
+          f"   one of four washers broken: {broken * 100:.0f} % of the force, holds "
+          f"{b / ONE_G_N:.2f} g, {blo / ONE_G_N:.2f} g with friction 30 % down\n"
+          f"   one {CLUTCH_SHIM_IN:.3f} in shim, or that much lining wear, moves it "
+          f"{step * 100:.0f} %; lining pressure "
+          f"{need / (math.pi * (g.LINING_R1 ** 2 - g.LINING_R0 ** 2)):.2f} MPa: {verdict(ok)}")
+    if lo / ONE_G_N < SLUNG_G:
+        print(f"   NOTE: the low end is under the {SLUNG_G} g slung limit (accepted in the brief)")
     return ok
 
 
-def spring_forces() -> tuple[float, float]:
-    """Spring force engaged and with the pawl lifted one tooth height, N."""
-    lift = TOOTH_H * PAWL_SPRING_AT / PAWL_L
-    return SPRING_N, SPRING_N + SPRING["rate"] * LBF / IN * lift
+def pawl_spring(lift: float) -> bool:
+    arm_s, arm_p = g.PAWL_PIVOT[1] - g.SPRING_Z, g.PAWL_PIVOT[1] - g.SOL_Z
+    f0 = (SPRING["free"] - g.SPRING_LEN / IN) * SPRING["rate"] * LBF
+    f1 = f0 + SPRING["rate"] * LBF / IN * math.radians(lift) * arm_s
+    pull = f1 * arm_s / arm_p
+    ok = f1 / LBF < SPRING["max_load"] and SOL_PULL_N > pull
+    print(f"4) {SPRING_PN}: {lbf(f0)} at {g.SPRING_LEN / IN:.3f} in, {lbf(f1)} lifted; the "
+          f"solenoid must pull {lbf(pull)} over {math.radians(lift) * arm_p / IN:.3f} in; the part "
+          f"found gives {lbf(SOL_PULL_N)}, UNVERIFIED: {SOL_PULL_N / pull:.1f} x: {verdict(ok)}")
+    return ok
 
 
-def release() -> None:
-    """Moment balance about the pivot, pivot on the tooth's tangent line:
-    T L tan(face - phi) = Fs a, T r_contact = F_line r_line."""
-    f1 = spring_forces()[1]
-    need = SHED_N * R_LINE / R_CONTACT
-    print(f"2) tooth force at {SHED_N / LBF:.2f} lbf ({SHED_N:.1f} N) line tension: "
-          f"{need / LBF:.2f} lbf ({need:.2f} N).  Pivot on the tooth tangent, spring at release")
-    for face in (LOCK_FACE_DEG, 20.0, 25.0, 30.0):
-        row = []
-        for mu in MU:
-            d = math.radians(face) - math.atan(mu)
-            if d <= 0:
-                row.append("locks solid")
-            else:
-                f = f1 * PAWL_SPRING_AT / (PAWL_L * math.tan(d)) * R_CONTACT / R_LINE
-                row.append(f"{f / LBF:.2f} lbf ({f:.1f} N)")
-        print(f"   face {face:4.1f} deg: " + ", ".join(f"mu {m}: {r}" for m, r in zip(MU, row)))
-
-
-def spring() -> bool:
-    s = SPRING
-    f0, f1 = spring_forces()
-    length = [s["free"] - f / LBF / s["rate"] for f in (f0, f1)]
-    dm = s["od"] - s["wire"]
-    c = dm / s["wire"]
-    wahl = (4 * c - 1) / (4 * c - 4) + 0.615 / c
-    tau = wahl * 8 * f1 / LBF * dm / (math.pi * s["wire"] ** 3) / 1000
-    step = s["rate"] * SHIM_IN * LBF
-    ok = length[1] > s["solid"] and f1 / LBF < s["max_load"]
-    print(f"3) {SPRING_PN}: engaged {f0 / LBF:.3f} lbf ({f0:.2f} N) at {length[0]:.3f} in "
-          f"({length[0] * IN:.2f} mm); released {f1 / LBF:.3f} lbf ({f1:.2f} N) at "
-          f"{length[1]:.3f} in ({length[1] * IN:.2f} mm); solid {s['solid']:.3f} in; "
-          f"max {s['max_load']:.2f} lbf\n"
-          f"   shear {tau:.0f} ksi ({tau * 6.895:.0f} MPa) at release (Wahl); "
-          f"one shim {step:.3f} N, "
-          f"so +/-{SPRING_TOL_N} N is {SPRING_TOL_N / step:.0f} shims: "
-          f"{'PASS' if ok else 'FAIL'}")
+def strength() -> bool:
+    """Governing case: servo stalled against a seated pawl.  Ring, pawl, collar and plate print flat
+    (loaded in X-Y).  The coupler prints on end: its ears load in X-Y, its stub in torsion across
+    the layers.  The spline bore itself is not computed."""
+    sig, sig_z = design("tensile_ult_mpa", z_loaded=False), design("tensile_ult_mpa")
+    f = STALL_NMM / g.R_CONTACT
+    base = 2 * math.pi * 13.0 / g.RING_N - g.RING_TOOTH_H * math.tan(math.radians(10))
+    r_t, wall = g.TUBE_OD / 2, (g.TUBE_OD - g.TUBE_ID) / 2
+    arm = (r_t + g.PIN_L / 2) / 2
+    slot = STALL_NMM / (2 * arm) / ((g.PIN_L / 2 - r_t) * g.PIN_D)
+    ear_r = (g.TUBE_ID / 2 + r_t) / 2
+    ear = STALL_NMM / (2 * ear_r)
+    pull = 2 * LBF * (WAVE["load"] + WAVE["tol"]) / 2
+    web = 2.1                                            # collar and ring behind the pin slot
+    i_tube = math.pi * (g.TUBE_OD ** 4 - g.TUBE_ID ** 4) / 64
+    r_s = g.TUBE_ID / 2 - 0.12
+    side = SLUNG_G * SHED_N
+    bend = side * 38.0 / 4 * r_t / i_tube
+    fs = {
+        "ring tooth": sig / (f * g.RING_TOOTH_H / (3.0 * base ** 2 / 6)),
+        "pawl arm": sig / (f * 3.6 / (3.0 * 4.0 ** 2 / 6)),
+        "pivot screw": 0.577 * YIELD_304 / (f / 2 / (math.pi * 1.6 ** 2 / 4)),
+        "pin slot bearing": sig / slot,
+        "cross pin shear": 0.577 * YIELD_304 / (
+            STALL_NMM / g.TUBE_OD / (math.pi * g.PIN_D ** 2 / 4)),
+        "tube at the pin": YIELD_304 / (STALL_NMM / g.TUBE_OD / (g.PIN_D * wall)),
+        "collar web": 0.577 * sig / (pull / (2 * (g.PIN_SLOT_R - r_t) * web)),
+        "coupler ears": 0.577 * sig / (ear / (g.DOG_EAR_W * 3.3)),
+        "ear bearing": sig / (ear / (wall * 3.3)),
+        "coupler stub torsion": 0.577 * sig_z / (STALL_NMM * r_s / (math.pi / 2 * (
+            r_s ** 4 - (g.SPLINE_BORE_D / 2) ** 4))),
+        "tube bending, 2.5 x shed": YIELD_304 / bend,
+        "bearing static": BRG_C0_N / (side / 2 * 1.0),
+    }
+    low = min(fs, key=lambda k: fs[k])
+    ok = fs[low] >= FOS
+    print(f"5) servo stall {STALL_NMM / 1000:.2f} N-m on a seated pawl: tooth load {lbf(f)}\n   FS "
+          + ", ".join(f"{k} {v:.1f}" for k, v in fs.items())
+          + f"\n   lowest {low} {fs[low]:.1f}, required {FOS:.0f}: {verdict(ok)}")
     return ok
 
 
@@ -172,45 +242,77 @@ def keeper() -> bool:
     inertia = POST_Y * POST_X ** 3 / 12 - math.pi * INS_HOLE ** 4 / 64
     bend = SHED_N * POST_H * POST_X / 2 / inertia
     bar = SHED_N * BAR_SPAN / 4 / (BAR_W * BAR_T ** 2 / 6)
-    mass = POST_X * POST_Y * POST_H * PA12_CF["rho_g_cc"] / 1000
-    print(f"4) boss wall {wall / IN:.3f} in ({wall:.2f} mm) vs {BOSS_WALL / IN:.3f} in "
-          f"({BOSS_WALL:.1f} mm) minimum; post about {mass:.2f} g\n"
-          f"   insert pull-out {pull / LBF:.0f} lbf ({pull:.0f} N) by hole-wall shear, FS "
-          f"{pull / SHED_N:.0f}; post bending {bend:.1f} MPa, FS {sig / bend:.0f}; "
-          f"bar bending {bar:.0f} MPa ({bar / 6.895:.1f} ksi)")
     ok = wall >= BOSS_WALL - 0.01 and min(pull / SHED_N, sig / bend) >= FOS
-    print(f"   {'PASS' if ok else 'FAIL'} (needs FS >= {FOS:.0f})")
+    print(f"6) keeper boss wall {wall / IN:.3f} in ({wall:.2f} mm) vs {BOSS_WALL:.1f} mm; insert "
+          f"pull-out FS {pull / SHED_N:.0f}; post bending FS {sig / bend:.0f}; bar {bar:.0f} MPa: "
+          f"{verdict(ok)}")
     return ok
 
 
-def pedestals() -> bool:
-    """Thin-walled closed tube (Bredt): shear = T / (2 A t).  The servo stall
-    torque is the largest torque the cradle can see."""
+def bodies(printed: dict[str, trimesh.Trimesh]) -> bool:
+    """Servo column as a thin-walled closed tube (Bredt): shear = T / (2 A t)."""
     area = (SERVO_X - COL_WALL) * (SERVO_Y + COL_WALL)
-    tau = STALL_NMM / (2 * area * COL_WALL)
-    allow = 0.577 * design("tensile_ult_mpa")
-    print(f"5) servo column wall {COL_WALL / IN:.3f} in ({COL_WALL:.1f} mm): shear {tau:.2f} MPa "
-          f"at servo stall, FS {allow / tau:.0f}")
-    ok = allow / tau >= FOS
-    for side in ("port", "stbd"):
-        mesh = trimesh.load(STL / f"cargo_winch_pedestal_{side}.stl")
-        n = len(mesh.split(only_watertight=False))
-        print(f"   {side} pedestal: {n} connected bod{'y' if n == 1 else 'ies'}: "
-              f"{'PASS' if n == 1 else 'FAIL -- loose pieces'}")
-        ok = ok and n == 1
+    fs = 0.577 * design("tensile_ult_mpa") / (STALL_6V_NMM / (2 * area * COL_WALL))
+    loose = [n for n, m in printed.items()
+             if len(m.split(only_watertight=False)) != 1 or not m.is_watertight]
+    grams = {n: m.volume * PA12_CF["rho_g_cc"] / 1000 for n, m in printed.items()}
+    ok = fs >= FOS and not loose
+    print(f"7) servo column wall {COL_WALL / IN:.3f} in: FS {fs:.0f}; loose or open parts: "
+          f"{loose or 'none'}: {verdict(ok)}\n   printed, g: "
+          + ", ".join(f"{n} {v:.1f}" for n, v in grams.items())
+          + f"; total {sum(grams.values()):.1f}")
     return ok
+
+
+def draw(ring: Polygon, pawl: Polygon, lift: float, printed: dict[str, trimesh.Trimesh]) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fg, (ax, a2) = plt.subplots(1, 2, figsize=(14, 6))
+    hwd = g.winch_hardware()
+    for p, c, lab, ls in (
+            (ring, "tab:blue", "ratchet ring", "-"), (pawl, "tab:red", "pawl, seated", "-"),
+            (affinity.rotate(pawl, lift, origin=g.PAWL_PIVOT), "tab:red", "pawl, lifted", "--"),
+            (section(printed["pedestal_stbd"], -17.0), "gray", "stbd pedestal, behind", "-"),
+            (section(hwd["pawl spring"], -12.5), "tab:green", "pawl spring", "-"),
+            (section(hwd["solenoid"], -18.0), "tab:olive", "solenoid envelope", "-"),
+            (section(hwd["keeper bar"], -12.0), "k", "keeper bar", "-")):
+        xs, ys = np.array(p.exterior.xy) / IN
+        ax.plot(xs, ys, color=c, ls=ls, label=lab)
+    ax.set(aspect="equal", xlabel="aft of axle, in", ylabel="above axle, in",
+           title="Side view: the nose drops between the teeth")
+    ax.legend(fontsize=7, loc="lower left")
+    color = {"tube": "k", "spool_r2": "tab:blue", "ratchet_ring": "tab:orange",
+             "clutch_collar": "tab:orange", "pressure_plate": "tab:orange",
+             "stbd lining": "tab:red", "port lining": "tab:red",
+             "clutch springs": "tab:green", "dog_coupler": "tab:purple",
+             "ring pin": "tab:brown", "collar pin": "tab:brown", "servo": "tab:olive"}
+    for n, m in {**printed, **hwd}.items():
+        if n in ("pawl", "pivot screw", "pawl spring", "solenoid", "keeper bar"):
+            continue
+        # cut on the plane of the cross pins (Y = 0.3 mm keeps clear of coincident faces)
+        cut = m.section(plane_origin=[0, 0.3, 0], plane_normal=[0, 1, 0])
+        for i, d in enumerate(cut.discrete if cut else []):
+            q = np.asarray(d)[:, [0, 2]] / IN
+            a2.fill(q[:, 0], q[:, 1], fc=color.get(n, "0.6"), alpha=0.35 if n in color else 0.15,
+                    ec=color.get(n, "0.5"), lw=1, label=n.replace("_", " ") if i == 0 else None)
+    a2.set(aspect="equal", xlabel="along the axle, in (port +)", xlim=(-1.2, 1.5),
+           ylim=(-0.8, 0.8), title="Section through the axle and both cross pins")
+    a2.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=5)
+    fg.suptitle("Cargo winch, option C, committed parts.  ENGINEERING REVIEW REQUIRED")
+    fg.tight_layout()
+    fg.savefig(FIG, dpi=130)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fig", action="store_true", help=f"write {FIG.relative_to(ROOT)}")
-    ok = engagement(ap.parse_args().fig)
-    release()
-    ok = spring() and ok
-    ok = keeper() and ok
-    ok = pedestals() and ok
-    print(f"RESULT: {'PASS' if ok else 'FAIL'}")
-    return 0 if ok else 1
+    printed = parts()
+    ok, lift = pawl_check(printed, ap.parse_args().fig)
+    checks = [ok, clashes(printed, lift), clutch(), pawl_spring(lift), strength(), keeper(),
+              bodies(printed)]
+    print(f"RESULT: {verdict(all(checks))}")
+    return 0 if all(checks) else 1
 
 
 if __name__ == "__main__":

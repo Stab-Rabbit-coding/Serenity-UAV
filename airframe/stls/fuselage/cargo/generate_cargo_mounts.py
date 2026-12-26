@@ -16,12 +16,15 @@ generate_cargo_mounts.py
 Generate STL files for all Serenity UAV cargo handling equipment mounts.
 
 Components generated (all to thingverse-serenity/files-hollowed-18in/):
-    cargo_winch_pedestal_port.stl   -- Port axle clamp + bearing seat + SPT5425LV
-                                        cradle (CF-PETG, 1)
-    cargo_winch_pedestal_stbd.stl   -- Stbd axle clamp + bearing seat + pawl/solenoid (CF-PETG, 1)
-    cargo_winch_spool_r2.stl        -- Dyneema drum, twin bearings + ratchet ring (CF-PETG, 1)
-    cargo_winch_pawl.stl            -- Ratchet pawl lever (CF-PETG, print 1)
-    cargo_winch_dog_coupler.stl     -- Lost-motion servo-to-spool dog (CF-PETG, print 1)
+    cargo_winch_pedestal_port.stl   -- Port bearing pocket + STS3032 cradle (PA12-CF, 1)
+    cargo_winch_pedestal_stbd.stl   -- Stbd bearing pocket + pawl pivot, spring seat, solenoid
+                                        saddle (PA12-CF, 1)
+    cargo_winch_spool_r2.stl        -- Drum, free on the steel tube, held by the clutch (PA12-CF, 1)
+    cargo_winch_ratchet_ring.stl    -- 24-tooth ring, pinned to the tube (PA12-CF, 1)
+    cargo_winch_pressure_plate.stl  -- Clutch plate, dogged to the collar (PA12-CF, 1)
+    cargo_winch_clutch_collar.stl   -- Spring collar, pinned to the tube (PA12-CF, 1)
+    cargo_winch_pawl.stl            -- Ratchet pawl, locks only (PA12-CF, print 1)
+    cargo_winch_dog_coupler.stl     -- Lost-motion servo-to-tube dog (PA12-CF, print 1)
     cargo_winch_fairlead.stl        -- Line exit fairlead (PETG, print 1)
     cargo_door_servo_bracket.stl    -- SG90 bracket, clamshell door actuator (CF-PETG, print 1)
     cargo_release_servo_bracket.stl -- SG90 bracket, payload release (CF-PETG, print 1)
@@ -45,10 +48,9 @@ Design references:
         a published COTS figure.  Stall current is still NOT published by
         either source above; do not assume a value for RAIL-2 sizing.
         See docs/CARGO_WINCH_SPECIFICATION.md section 3.1 (Rev C).
-    MR84ZZ bearing: 4 mm bore x 8 mm OD x 3 mm width, static rating ~130 N
-    Winch axle: 4 mm A2 stainless x 46 mm, FIXED (does not rotate); the spool
-        rides on two MR84ZZ pressed into its own hub, so it is supported at BOTH
-        ends rather than cantilevered off the motor shaft.
+    Winch shaft (2026-12-26): 3/8 in x 0.035 in wall 304 tube, turning in one R1038ZZ
+        (3/8 x 5/8 x 5/32 in) in each pedestal.  It replaces the fixed 4 mm axle, whose port
+        clamp was cut away by the bore that lets the coaxial servo through.
     SG90 servo: 22.8 x 12.2 x 23.0 mm body, 27.9 mm mount hole c/c, M2 mount holes.
         Control board: OpenServoCore "OSC SG90 M007" swap board (10 x 12.5 mm,
         replaces the SG90 factory PCB in place) -- REFERENCES.md REF-SENSOR-015.
@@ -265,15 +267,29 @@ def make_winch_spool():
 # Every value not in the spec is marked ASSUMED below.
 # ---------------------------------------------------------------------------
 
-WINCH_AXLE_D = 4.0          # spec 3.2, A2 stainless, fixed
-WINCH_AXLE_CLR = 4.2        # ASSUMED clamp bore (slip fit before pinch)
 WINCH_AXLE_H = 30.0         # axle above the panel face (duct tool: spool Z 119, belly 89)
-SLEEVE_OD, SLEEVE_ID, SLEEVE_L = 10.0, 8.0, 25.0   # spec 3.10.3 FM2, BOM SLEEVE-HUB-STEEL
-DRUM_R, DRUM_W = 10.0, 18.0                         # spec 3.3
+# --- one-clutch winch (owner 2026-12-26, Brief S7-PAWL C).  All X stations: part frame, mm ---
+TUBE_OD, TUBE_ID = 9.525, 7.747                     # 3/8 in x 0.035 in wall 304 tube
+TUBE_X = (-19.0, 26.0)
+BORE_R = TUBE_OD / 2 + 0.1                          # printed bores that slide on the tube
+BRG_OD, BRG_W = 15.875, 3.967                       # R1038ZZ, 5/8 x 5/32 in
+BRG_POCKET_R, BRG_SHOULDER_R = 8.0, 6.0             # pocket slip fit; positive-stop shoulder
+BRG_POCKET = 4.3                                    # pocket depth from the inboard face
+RACE_R = 5.5                                        # boss that touches the inner race only
+PIN_D, PIN_L = 1.588, 19.05                         # 1/16 x 3/4 in cross pins
+PIN_X = (-13.2, 17.4)                               # ring pin, collar pin
+PIN_SLOT_R = 9.7                                    # closed slot: the pin cannot work out
+DRUM_R, DRUM_W = 10.0, 15.6                         # 13.2 mm needed for 59 in of line
+LINING_T, LINING_R0, LINING_R1 = 0.5, 9.7, 12.8     # 0.020 in sheet, bonded to the drum
+PLATE_T, SPRING_GAP, COLLAR_T = 2.0, 2.2, 3.6
+DOG_W, DOG_R0, DOG_R1 = 4.0, 9.6, 12.6              # collar dogs in the plate's notches
 FLANGE_R, FLANGE_T = 13.0, 2.0                      # spec 3.3
 RING_R_TIP, RING_TOOTH_H, RING_W, RING_N = 15.0, 2.0, 3.0, 24   # spec 3.4
-RAMP_DEG, LOCK_UNDERCUT_DEG = 30.0, 8.0             # spec 3.4
-MAGNET_D, MAGNET_T, MAGNET_R = 4.0, 2.0, 7.5        # ASSUMED diametric magnet pocket (3.7.3)
+RING_X = (-14.0, -11.0)
+RAMP_DEG, LOCK_FACE_DEG = 30.0, -10.0               # - pulls the pawl in: it locks, never cams
+PAWL_AZ_DEG, R_CONTACT, PAWL_STRUT = -20.0, 14.0, 18.0   # tooth contact azimuth, radius, strut
+PIVOT_CLR_R = 1.15                                  # #2-56 screw (0.086 in)
+MAGNET_D, MAGNET_T, MAGNET_R = 4.0, 1.5, 7.4        # ASSUMED diametric magnet pocket (3.7.3)
 PED_T_PORT, PED_T_STBD = 6.0, 9.5                   # winch_packaging_fit stack widths
 PED_Y = 24.0                                        # ASSUMED pedestal length along Y
 PED_FOOT_T, PED_FOOT_Y = 4.0, 40.0                  # ASSUMED foot on the panel, through-bolted
@@ -282,98 +298,168 @@ KEEPER_TOP_Z = 16.0                                 # FM4 bar seat, axle frame (
 KEEPER_POST_Y0, KEEPER_POST_Y1 = 5.0, 11.5          # post aft of the clamp split (Y +-0.5)
 KEEPER_POST_X = 6.5                                 # 1.6 mm wall (winch_hardware_sizing.py)
 KEEPER_INSERT_D, KEEPER_INSERT_L = 3.25, 4.75       # #2-56 x 0.157 in, McMaster 94459A240
-# FM5 pocket.  NOT VALID: it lies outside the pawl's X plane and 2 mm from the pivot, not 15 mm
-# (winch_hardware_sizing.py, 2026-12-26).  The redesigned seat needs a 5.1 mm (0.200 in) bore for
-# the 0.180 in spring and 0.1875 in shims.
-SPRING_POCKET_D, SPRING_POCKET_L = 3.4, 5.0
+PED_TOP = 10.5                                      # above the axle; 2.5 mm over the pocket
+# Pawl spring (0.180 in OD, 0.342 in installed) in a blind pocket; shims at its closed end (FM5)
+SPRING_POCKET_D, SPRING_POCKET_L, SPRING_LEN, SPRING_Z = 5.1, 2.0, 8.7, 6.5
 # REF-SENSOR-071 STS3032: X shaft, Y ears, Z thick; 4 x D2.5 ear holes, ears 20.5-22 mm up.
 # Output 8.21 mm from the forward ear end, long side aft.
 SERVO_ENV = (31.9, 32.0, 12.0)
 SERVO_Y0 = -8.21
 CRADLE_WALL = 2.0                                   # structural FDM wall, 0.079 in
 SOL_D, SOL_L = 12.0, 24.0                           # winch_packaging_fit catch solenoid
-SOL_Y0 = 12.0
-PAWL_L, PAWL_SPRING_AT, PAWL_T, PAWL_H = 18.0, 15.0, 3.0, 4.0   # spec 3.4
-PAWL_PIVOT_D = 2.1                                  # M2 dowel, slip fit (ASSUMED)
-COUPLER_R, COUPLER_L = 8.0, 8.0                     # winch_packaging_fit
-SPLINE_BORE_D = 4.95                                # REF-SENSOR-070 6-9: 25T, OD 4.95 mm
-DOG_PIN_D, DOG_SLOT_W, DOG_R = 2.5, 4.0, 6.0        # ASSUMED lost-motion dogs (3.3)
+SOL_FACE_Y, SOL_Z, SOL_X = 24.5, -3.9, -18.0        # plunger pulls the pawl's lug aft
+SPLINE_BORE_D = 4.95                                # REF-SENSOR-071 6-9: 25T, OD 4.95 mm
+SPLINE_X = (25.0, 28.4)                             # REF-SENSOR-071 9: 3.4 mm spline
+DOG_EAR_W, DOG_SLOT_W = 2.4, 2.9                    # coupler ears in the tube's end slots
+HORN_SCREW_R = 1.25                                 # M2.3 x 5 horn screw, 6-13
 FAIRLEAD_THROAT_D, FAIRLEAD_LIP_R = 3.0, 10.0       # spec 3.3 "10 mm throat radius"
 FAIRLEAD_BOSS_R, FAIRLEAD_H = 8.0, 10.0             # cargo_duct_layout_fit FAIRLEAD_R/H
 FAIRLEAD_FLANGE_R, FAIRLEAD_FLANGE_T = 14.0, 2.0    # ASSUMED bolt flange on the panel
 
 
-def _ring_profile():
-    """2-D sawtooth outline of the ratchet ring (Y, Z plane), 24 teeth: ramp face 30 deg from
-    the tangent, locking face undercut 8 deg from radial (spec 3.4)."""
+def disc_x(r, x0, x1, bore=0.0):
+    """Disc or ring along X between two stations."""
+    d = moved(cyl_x(r, x1 - x0), _T((x0 + x1) / 2))
+    return bsub(d, moved(cyl_x(bore, x1 - x0 + 2.0), _T((x0 + x1) / 2))) if bore else d
+
+
+def block(x0, x1, y0, y1, z0, z1):
+    """Box between stations."""
+    return moved(box(x1 - x0, y1 - y0, z1 - z0),
+                 _T((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+
+
+def prism_x(poly, x0, x1):
+    """Extrude a (Y, Z) outline along X."""
+    m = trimesh.creation.extrude_polygon(poly, x1 - x0)
+    m.apply_transform(np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]]))
+    return m
+
+
+def _uv(u, v):
+    """(Y, Z) of a point u out along the tooth-contact radius and v along its tangent."""
+    a = math.radians(PAWL_AZ_DEG)
+    return (u * math.cos(a) - v * math.sin(a), u * math.sin(a) + v * math.cos(a))
+
+
+PAWL_PIVOT = _uv(R_CONTACT, PAWL_STRUT)      # on the tangent: the strut takes the load end-on
+
+
+def ring_profile():
+    """(Y, Z) outline of the ratchet ring: 24 teeth, 30 deg ramp, locking face undercut."""
     from shapely.geometry import Polygon
-    r_tip, r_root = RING_R_TIP, RING_R_TIP - RING_TOOTH_H
-    pitch = 2.0 * math.pi / RING_N
+    rt, rr = RING_R_TIP, RING_R_TIP - RING_TOOTH_H
     pts = []
     for k in range(RING_N):
-        a_tip = k * pitch
-        # locking face: from the tip down to the root, leaning back 8 deg (undercut)
-        a_lock_root = a_tip + math.radians(LOCK_UNDERCUT_DEG) * RING_TOOTH_H / r_root
-        pts.append((r_tip * math.cos(a_tip), r_tip * math.sin(a_tip)))
-        pts.append((r_root * math.cos(a_lock_root), r_root * math.sin(a_lock_root)))
-        # ramp: from the root rising to the next tip; its tangent angle sets the span
-        span = RING_TOOTH_H / math.tan(math.radians(RAMP_DEG)) / r_root
-        a_ramp0 = a_tip + pitch - span
-        pts.append((r_root * math.cos(a_ramp0), r_root * math.sin(a_ramp0)))
+        a = math.radians(PAWL_AZ_DEG) + 2 * math.pi * k / RING_N
+        b = a + math.tan(math.radians(LOCK_FACE_DEG)) * RING_TOOTH_H / rr
+        c = a + 2 * math.pi / RING_N - RING_TOOTH_H / math.tan(math.radians(RAMP_DEG)) / rr
+        pts += [(rt * math.cos(a), rt * math.sin(a)), (rr * math.cos(b), rr * math.sin(b)),
+                (rr * math.cos(c), rr * math.sin(c))]
     return Polygon(pts).buffer(0)
 
 
+def pawl_profile():
+    """(Y, Z) outline of the pawl, seated: nose, arm outside the tooth tips, pivot eye."""
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    t = math.tan(math.radians(LOCK_FACE_DEG))
+    nose = Polygon([_uv(13.4, 0.05 + 1.6 * t), _uv(16.0, 0.05 - 1.0 * t), _uv(16.0, 3.2),
+                    _uv(15.0, 2.7), _uv(13.4, 0.7 + 1.6 * t)])
+    arm = Polygon([_uv(15.6, 0.05), _uv(19.6, 0.05), _uv(19.6, 13.0), _uv(16.0, 20.0),
+                   _uv(12.0, 17.0), _uv(15.6, 8.0)])
+    eye = Point(PAWL_PIVOT).buffer(3.0)
+    return unary_union([nose, arm, eye]).difference(Point(PAWL_PIVOT).buffer(PIVOT_CLR_R))
+
+
+def _arm_back():
+    """Y of the arm's aft face at the spring height."""
+    from shapely.geometry import LineString
+    return LineString([(0, SPRING_Z), (60, SPRING_Z)]).intersection(pawl_profile()).bounds[2]
+
+
 def make_winch_spool_r2():
-    """Drum + flanges + integral ratchet ring on the starboard flange; Ø10 bore for the full-
-    length steel sleeve (FM2, bearings press into the sleeve); magnet pocket in the port hub
-    (3.7.3); two dog slots in the port flange face (3.3); no anchor slot (3.6)."""
-    drum = cyl_x(DRUM_R, DRUM_W)
-    fl_p = moved(cyl_x(FLANGE_R, FLANGE_T), _T(DRUM_W / 2 + FLANGE_T / 2))
-    fl_s = moved(cyl_x(FLANGE_R, FLANGE_T), _T(-DRUM_W / 2 - FLANGE_T / 2))
-    poly = _ring_profile()
-    ring = trimesh.creation.extrude_polygon(poly, RING_W)      # along local Z
-    ring = moved(ring, _Ry(-90), _T(-DRUM_W / 2 - FLANGE_T))   # now X -14..-11
-    body = bunion(drum, fl_p, fl_s, ring)
-    x0 = -DRUM_W / 2 - FLANGE_T - RING_W
-    bore = moved(cyl_x(SLEEVE_OD / 2, SLEEVE_L + 2.0), _T(x0 + SLEEVE_L / 2))
-    mag = moved(cyl_x(MAGNET_D / 2, MAGNET_T * 2), _T(DRUM_W / 2 + FLANGE_T, MAGNET_R, 0))
-    slots = [moved(box(4.0, DOG_SLOT_W, 3.0), _Rx(a), _T(DRUM_W / 2 + FLANGE_T, 0, 0),
-                   _T(0, DOG_R * math.cos(math.radians(a + 90)),
-                      DOG_R * math.sin(math.radians(a + 90))))
-             for a in (0.0, 180.0)]
-    return bsub(body, bore, mag, *slots)
+    """Drum and two flanges, free to turn on the steel tube and held only by the clutch; magnet
+    pocket in the port flange face inside the lining (3.7.3); no anchor slot (3.6)."""
+    h = DRUM_W / 2
+    body = bunion(disc_x(DRUM_R, -h - 0.1, h + 0.1), disc_x(FLANGE_R, -h - FLANGE_T, -h),
+                  disc_x(FLANGE_R, h, h + FLANGE_T))
+    mag = moved(cyl_x(MAGNET_D / 2, MAGNET_T * 2), _T(h + FLANGE_T, MAGNET_R, 0))
+    return bsub(body, cyl_x(BORE_R, 60.0), mag)
+
+
+def _pin_slot(x_pin, sense):
+    """Blind slot for a cross pin, open toward sense * X, its floor against the pin."""
+    x0, x1 = x_pin - sense * PIN_D / 2, x_pin + sense * 6.0
+    return block(min(x0, x1), max(x0, x1), -PIN_D / 2 - 0.1, PIN_D / 2 + 0.1,
+                 -PIN_SLOT_R, PIN_SLOT_R)
+
+
+STACK_HALF = DRUM_W / 2 + FLANGE_T + LINING_T        # outer faces of the linings
+
+
+def make_winch_ratchet_ring():
+    """Ratchet ring and stbd clutch face.  The clutch springs push it onto a cross pin that sits in
+    a closed slot: torque key, axial stop and pin retention in one."""
+    ring = prism_x(ring_profile(), *RING_X)
+    body = bunion(ring, disc_x(FLANGE_R, RING_X[1] - 0.1, -STACK_HALF),
+                  disc_x(RACE_R, RING_X[0] - 0.7, RING_X[0] + 0.1))
+    return bsub(body, cyl_x(BORE_R, 60.0), _pin_slot(PIN_X[0], -1))
+
+
+def _dogs(x0, x1, r0, r1, w):
+    return [block(x0, x1, min(s * r0, s * r1), max(s * r0, s * r1), -w / 2, w / 2)
+            for s in (-1, 1)]
+
+
+PLATE_X = (STACK_HALF, STACK_HALF + PLATE_T)
+COLLAR_X = (PLATE_X[1] + SPRING_GAP, PLATE_X[1] + SPRING_GAP + COLLAR_T)
+
+
+def make_winch_pressure_plate():
+    """Port clutch face: slides on the tube, turned by the collar's two dogs."""
+    return bsub(disc_x(FLANGE_R, *PLATE_X, BORE_R),
+                *_dogs(PLATE_X[0] + 0.5, PLATE_X[1] + 1.0, DOG_R0 - 0.3, FLANGE_R + 1.0,
+                       DOG_W + 0.6))
+
+
+def make_winch_clutch_collar():
+    """Spring seat, held on the tube by the second trapped cross pin."""
+    body = bunion(disc_x(FLANGE_R, *COLLAR_X), disc_x(RACE_R, COLLAR_X[1] - 0.1, COLLAR_X[1] + 0.8),
+                  *_dogs(PLATE_X[0] + 0.8, COLLAR_X[0] + 0.1, DOG_R0, DOG_R1, DOG_W))
+    return bsub(body, cyl_x(BORE_R, 60.0), _pin_slot(PIN_X[1], 1))
 
 
 def _pedestal_block(t, x_c):
-    """Upright from the panel foot to above the axle, with the split axle clamp and M3 pinch,
-    and a foot with two M3 through-bolt holes (FM3 backing plate on the panel's outer face)."""
-    up_h = WINCH_AXLE_H + 8.0
+    """Upright with a bearing pocket open inboard and a positive-stop shoulder outboard of it, the
+    keeper-bar post, and a foot with two M3 through-bolt holes (FM3 backing plate outside)."""
+    up_h = WINCH_AXLE_H + PED_TOP
     up = moved(box(t, PED_Y, up_h), _T(x_c, 0, -WINCH_AXLE_H + up_h / 2))
     foot = moved(box(t + 8.0, PED_FOOT_Y, PED_FOOT_T),
                  _T(x_c, 0, -WINCH_AXLE_H + PED_FOOT_T / 2))
-    # FM4 keeper-bar post (2026-12-26): top at axle +16 (1 mm over the ratchet ring tip), aft of the
-    # clamp split; #2-56 heat-set insert pocket from the top (KEEPER_INSERT_*)
+    # FM4 keeper-bar post (2026-12-26): top at axle +16 (1 mm over the ratchet ring tip); #2-56
+    # heat-set insert pocket from the top (KEEPER_INSERT_*)
     # inboard faces stay flush; the difference in width is taken outboard
-    post_x = x_c + (KEEPER_POST_X - t) / 2 * (1 if x_c > 0 else -1)
-    post = moved(box(KEEPER_POST_X, KEEPER_POST_Y1 - KEEPER_POST_Y0,
-                     KEEPER_TOP_Z - up_h + WINCH_AXLE_H),
+    side = 1 if x_c > 0 else -1
+    post_x = x_c + (KEEPER_POST_X - t) / 2 * side
+    post = moved(box(KEEPER_POST_X, KEEPER_POST_Y1 - KEEPER_POST_Y0, KEEPER_TOP_Z - PED_TOP + 1.0),
                  _T(post_x, (KEEPER_POST_Y0 + KEEPER_POST_Y1) / 2,
-                    (KEEPER_TOP_Z + up_h - WINCH_AXLE_H) / 2))
+                    (KEEPER_TOP_Z + PED_TOP - 1.0) / 2))
     body = bunion(up, foot, post)
     insert = moved(cyl(KEEPER_INSERT_D / 2, KEEPER_INSERT_L * 2),
                    _T(post_x, (KEEPER_POST_Y0 + KEEPER_POST_Y1) / 2, KEEPER_TOP_Z))
-    axle = moved(cyl_x(WINCH_AXLE_CLR / 2, t + 2.0), _T(x_c))
-    split = moved(box(t + 2.0, 1.0, 8.0), _T(x_c, 0, 4.0))          # clamp split above the bore
-    pinch = moved(cyl_y(M3_CLR / 2, PED_Y + 2.0), _T(x_c, 0, 6.0))
+    inboard = x_c - side * t / 2
+    pocket = moved(cyl_x(BRG_POCKET_R, BRG_POCKET * 2), _T(inboard))
+    through = moved(cyl_x(BRG_SHOULDER_R, t + 2.0), _T(x_c))
     bolts = [moved(cyl(M3_CLR / 2, PED_FOOT_T + 2.0),
                    _T(x_c, sy * (PED_FOOT_Y / 2 - 5.0), -WINCH_AXLE_H + PED_FOOT_T / 2))
              for sy in (-1, 1)]
-    return bsub(body, axle, split, pinch, insert, *bolts)
+    return bsub(body, pocket, through, insert, *bolts)
 
 
 def make_winch_pedestal_port():
-    """Port pedestal (X 19..25) + STS3032 cradle (X 25..62.2, REF-SENSOR-070).  The servo
-    is coaxial with the spool; its second output shaft (dual-shaft C036) points outboard, unused."""
+    """Port pedestal (X 19..25) + STS3032 cradle (X 25..56.9, REF-SENSOR-071), servo coaxial with
+    the tube.  The coupler passes through the shoulder bore."""
     ped = _pedestal_block(PED_T_PORT, 22.0)
     sx, sy, sz = SERVO_ENV
     cx = 25.0 + sx / 2
@@ -383,55 +469,86 @@ def make_winch_pedestal_port():
     pocket = moved(box(sx + 0.2, sy + 0.4, sz), _T(cx, cy, 0.0))
     column = moved(box(sx, sy + 2 * CRADLE_WALL, WINCH_AXLE_H - sz / 2),
                    _T(cx, cy, -WINCH_AXLE_H + (WINCH_AXLE_H - sz / 2) / 2))
-    spline = moved(cyl_x(SPLINE_BORE_D / 2 + 1.0, PED_T_PORT + 2.0), _T(22.0))
     # hollow column, open at the panel face; the cradle floor is its roof (mass, 2026-12-26)
     roof_z = -sz / 2 - 3.0
     hollow = moved(box(sx - 2 * CRADLE_WALL, sy, WINCH_AXLE_H + roof_z + 1.0),
                    _T(cx, cy, (roof_z - WINCH_AXLE_H - 1.0) / 2))
-    return bsub(bunion(ped, shell, column), pocket, spline, hollow)
+    return bsub(bunion(ped, shell, column), pocket, hollow)
 
 
 def make_winch_pedestal_stbd():
-    """Starboard pedestal (X -24..-14.5): axle clamp, pawl pivot boss (M2 dowel), fixed
-    shim-stack spring seat (FM5), and the catch-solenoid saddle (X -24..-12, Y 12..36)."""
-    xc = -24.0 + PED_T_STBD / 2
-    ped = _pedestal_block(PED_T_STBD, xc)
-    # pawl pivot boss: aft of the ring, at the ring's radius, outboard face
-    piv_y, piv_z = RING_R_TIP + 3.0, 4.0
-    boss = moved(cyl_x(3.0, PED_T_STBD), _T(xc, piv_y, piv_z))
-    dowel = moved(cyl_x(PAWL_PIVOT_D / 2 - 0.1, PED_T_STBD + 2.0), _T(xc, piv_y, piv_z))
-    seat = moved(box(PED_T_STBD, 6.0, 6.0), _T(xc, piv_y + 2.0, piv_z + 8.0))
-    # FM5 (owner 2026-12-21, Brief S7-FM5 D): no set screw. Blind pocket open downward toward the
-    # pawl; shims (0.1 mm) stack at its closed top behind the spring. Trim: pull the pawl dowel.
-    setscrew = moved(cyl(SPRING_POCKET_D / 2, SPRING_POCKET_L + 2.0),
-                     _T(xc, piv_y + 2.0, piv_z + 8.0 + 2.0 - SPRING_POCKET_L / 2 - 1.0))
-    sol_c = (-24.0 + SOL_L / 2, SOL_Y0 + SOL_L / 2)
-    saddle = moved(box(SOL_D + 2 * CRADLE_WALL, SOL_L, WINCH_AXLE_H - SOL_D / 2 + 2.0),
-                   _T(xc, sol_c[1], -WINCH_AXLE_H + (WINCH_AXLE_H - SOL_D / 2 + 2.0) / 2))
-    sol = moved(cyl_y(SOL_D / 2 + 0.2, SOL_L + 2.0), _T(xc, sol_c[1], 0.0))
-    return bsub(bunion(ped, boss, seat, saddle), dowel, setscrew, sol)
+    """Starboard pedestal: bearing pocket; a web aft to the pawl pivot, held on both sides (boss and
+    cheek); the blind spring pocket with shims at its closed end (FM5); the solenoid saddle."""
+    py, pz = PAWL_PIVOT
+    seat0 = _arm_back() + SPRING_LEN                   # closed end of the spring pocket
+    front = seat0 - SPRING_POCKET_L
+    body = bunion(
+        _pedestal_block(PED_T_STBD, -24.0 + PED_T_STBD / 2),
+        block(-19.0, -15.0, 8.0, seat0 + 3.0, -29.0, 11.0),                      # web
+        moved(cyl_x(3.4, 6.0), _T(-17.5, py, pz)),                               # pivot boss
+        block(-19.0, -15.0, 10.0, py + 2.0, 6.0, pz),
+        block(-19.0, -8.2, front, seat0 + 3.0, SPRING_Z - 3.9, pz + 3.4),        # spring seat
+        block(-10.7, -8.2, py, seat0 + 1.0, pz - 3.0, pz + 3.4),                 # cheek
+        moved(cyl_x(3.4, 2.5), _T(-9.45, py, pz)),
+        block(SOL_X - 8, SOL_X + 8, SOL_FACE_Y, SOL_FACE_Y + 20, -WINCH_AXLE_H, SOL_Z + 1.0))
+    return bsub(
+        body,
+        moved(cyl_y(SPRING_POCKET_D / 2, 10.0), _T(-12.5, seat0 - 5.0, SPRING_Z)),
+        moved(cyl_x(PIVOT_CLR_R, 20.0), _T(-14.35, py, pz)),
+        moved(cyl_y(SOL_D / 2 + 0.2, SOL_L + 2.0), _T(SOL_X, SOL_FACE_Y + SOL_L / 2, SOL_Z)),
+        block(SOL_X - 6.2, SOL_X + 6.2, SOL_FACE_Y - 1, SOL_FACE_Y + SOL_L + 1, SOL_Z,
+              SPRING_Z - 3.9),
+        block(SOL_X - 6, SOL_X + 6, SOL_FACE_Y + 2, SOL_FACE_Y + 18, -WINCH_AXLE_H - 1,
+              SOL_Z - 8.0),
+        block(-21, -14, 13.0, SOL_FACE_Y + 1, SOL_Z - 3.2, SOL_Z + 3.4))         # plunger path
 
 
 def make_winch_pawl():
-    """Pawl lever: pivot eye, 18 mm to the tooth tip, spring seat at 15 mm (spec 3.4)."""
-    arm = moved(box(PAWL_T, PAWL_L, PAWL_H), _T(0, PAWL_L / 2, 0))
-    eye = cyl_x(2.5, PAWL_T)
-    tip = moved(box(PAWL_T, 2.0, 2.0), _Rx(45), _T(0, PAWL_L, -PAWL_H / 2))
-    spring = moved(cyl(1.5, 2.0), _T(0, PAWL_SPRING_AT, PAWL_H / 2 + 0.5))
-    hole = cyl_x(PAWL_PIVOT_D / 2, PAWL_T + 2.0)
-    return bsub(bunion(arm, eye, tip, spring), hole)
+    """Strut pawl, in the winch frame, seated; a side lug takes the solenoid plunger."""
+    from shapely.geometry import Polygon
+    z = SOL_Z
+    lug = Polygon([(17.0, z - 2), (19.5, z - 2), (19.5, z + 2), (17.0, z + 2)])
+    return bunion(prism_x(pawl_profile(), *RING_X), prism_x(lug, -19.8, RING_X[1] + 0.1))
 
 
 def make_winch_dog_coupler():
-    """Lost-motion dog: spline bore + M3 horn screw on the servo side, two dog pins into the
-    spool's port flange slots (pin 2.5 in a 4.0 mm slot; torque only, no radial load)."""
-    hub = cyl_x(COUPLER_R, COUPLER_L)
-    pins = [moved(cyl_x(DOG_PIN_D / 2, 3.0), _T(-COUPLER_L / 2 - 1.5, 0, sz * DOG_R))
-            for sz in (-1, 1)]
-    bore = moved(cyl_x(SPLINE_BORE_D / 2, COUPLER_L), _T(COUPLER_L / 4))
-    screw = cyl_x(M3_CLR / 2, COUPLER_L + 2.0)
-    axle = moved(cyl_x(WINCH_AXLE_CLR / 2 + 0.3, COUPLER_L / 2), _T(-COUPLER_L / 4))
-    return bsub(bunion(hub, *pins), bore, screw, axle)
+    """Lost-motion dog: a stub over the servo spline, inside the tube, with two ears in the tube's
+    end slots (torque only).  The horn screw goes in through the tube bore."""
+    ear_r = TUBE_OD / 2 - 0.06
+    ears = intersect(disc_x(ear_r, 22.7, 26.4), block(22.7, 26.4, -6, 6, -DOG_EAR_W / 2,
+                                                      DOG_EAR_W / 2))
+    body = bunion(disc_x(TUBE_ID / 2 - 0.12, 22.5, 26.4), ears, disc_x(5.75, 26.3, 28.3))
+    return bsub(body, disc_x(SPLINE_BORE_D / 2, SPLINE_X[0], SPLINE_X[1]),
+                disc_x(HORN_SCREW_R, 22.0, 26.0), disc_x(2.25, 22.0, 23.6))
+
+
+def winch_hardware():
+    """Bought parts of the winch, in the winch frame, for the clash check (not printed)."""
+    tube = bsub(disc_x(TUBE_OD / 2, *TUBE_X, TUBE_ID / 2),
+                block(22.5, 27.0, -6, 6, -DOG_SLOT_W / 2, DOG_SLOT_W / 2),
+                *[moved(cyl(PIN_D / 2, 30.0), _T(x)) for x in PIN_X])
+    h = DRUM_W / 2 + FLANGE_T
+    seat0 = _arm_back() + SPRING_LEN
+    race = TUBE_OD / 2 + 0.02                          # keeps turned facets apart
+    return {
+        "tube": tube,
+        "ring pin": moved(cyl(PIN_D / 2, PIN_L), _T(PIN_X[0])),
+        "collar pin": moved(cyl(PIN_D / 2, PIN_L), _T(PIN_X[1])),
+        "stbd bearing": disc_x(BRG_OD / 2, -18.78, -18.78 + BRG_W, race),
+        "port bearing": disc_x(BRG_OD / 2, 23.28 - BRG_W, 23.28, race),
+        "stbd lining": disc_x(LINING_R1, -h - LINING_T, -h, LINING_R0),
+        "port lining": disc_x(LINING_R1, h, h + LINING_T, LINING_R0),
+        "clutch springs": disc_x(7.85, PLATE_X[1], COLLAR_X[0], 5.59),
+        "pivot screw": bunion(moved(cyl_x(1.09, 15.9), _T(-16.15, *PAWL_PIVOT)),
+                              moved(cyl_x(1.78, 2.2), _T(-7.1, *PAWL_PIVOT)),
+                              moved(cyl_x(3.67, 3.6), _T(-22.3, *PAWL_PIVOT))),
+        "pawl spring": moved(cyl_y(2.29, SPRING_LEN), _T(-12.5, seat0 - SPRING_LEN / 2, SPRING_Z)),
+        "solenoid": moved(cyl_y(SOL_D / 2, SOL_L), _T(SOL_X, SOL_FACE_Y + SOL_L / 2, SOL_Z)),
+        "keeper bar": block(-24.0, 25.5, -3.5, 12.0, KEEPER_TOP_Z, KEEPER_TOP_Z + 1.0),
+        "servo": bunion(block(29.4, 56.9, -5.71, 17.29, -6.0, 6.0),
+                        block(34.9, 36.4, SERVO_Y0, SERVO_Y0 + 32.0, -6.0, 6.0),
+                        disc_x(4.5, 28.4, 29.5), disc_x(SPLINE_BORE_D / 2, *SPLINE_X)),
+    }
 
 
 #: Single line, fairlead on the centreline (owner 2026-12-20): the STS3032 servo
@@ -470,6 +587,9 @@ WINCH_REV_S_PARTS = (
     "cargo_winch_pedestal_port.stl",
     "cargo_winch_pedestal_stbd.stl",
     "cargo_winch_spool_r2.stl",
+    "cargo_winch_ratchet_ring.stl",
+    "cargo_winch_pressure_plate.stl",
+    "cargo_winch_clutch_collar.stl",
     "cargo_winch_pawl.stl",
     "cargo_winch_dog_coupler.stl",
     "cargo_winch_fairlead.stl",
@@ -796,13 +916,15 @@ def main():
     # Rev S (2026-07-27): the N20 winch train is retired.  make_motor_mount()
     # and make_winch_spool() are kept only as documented NotImplementedError
     # stubs so a stale caller fails loudly instead of silently re-emitting
-    # obsolete geometry; they are deliberately NOT in this list.  Their six
-    # replacements (WINCH_REV_S_PARTS) are blocked on the STS3215 envelope --
-    # see docs/CARGO_WINCH_SPECIFICATION.md Rev B section 3.1.
+    # obsolete geometry; they are deliberately NOT in this list.  Their
+    # replacements are WINCH_REV_S_PARTS.
     winch = [
         ("cargo_winch_pedestal_port.stl", make_winch_pedestal_port),
         ("cargo_winch_pedestal_stbd.stl", make_winch_pedestal_stbd),
         ("cargo_winch_spool_r2.stl", make_winch_spool_r2),
+        ("cargo_winch_ratchet_ring.stl", make_winch_ratchet_ring),
+        ("cargo_winch_pressure_plate.stl", make_winch_pressure_plate),
+        ("cargo_winch_clutch_collar.stl", make_winch_clutch_collar),
         ("cargo_winch_pawl.stl", make_winch_pawl),
         ("cargo_winch_dog_coupler.stl", make_winch_dog_coupler),
         ("cargo_winch_fairlead.stl", make_winch_fairlead),

@@ -155,6 +155,12 @@ BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
 # Z 119.0 over belly Z 89.0 at WINCH_Y 356.5: cargo_duct_layout_fit.evaluate() on main after
 # PR 341 (not called here: it takes minutes).  Payload stowed in the hook recess under the
 # fairlead, box centre 1.5 in below the belly (ESTIMATE).
+# The servo, the solenoid and the two pedestals sit off the axle: centers from
+# winch_packaging_fit.ELEMENTS_SPEC and the pedestal mesh centroids (2026-12-26).
+WINCH_SERVO_ST = ((X_CL - 40.9, 364.3, 119.0), "winch_packaging_fit STS3032 box center")
+WINCH_SOL_ST = ((X_CL + 18.0, 393.0, 115.4), "winch_packaging_fit catch solenoid box center")
+WINCH_PED_PORT = (X_CL - 33.4, 361.2, 105.0)
+WINCH_PED_STBD = (X_CL + 18.4, 368.3, 106.6)
 WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
 FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 94.0),
                "fairlead on the belly panel under the tilt pivot, centreline (owner 2026-12-20)")
@@ -226,11 +232,17 @@ PRINTED = [
     # brackets, cranks, horns and PIN-3X10 removed 2026-12-19 (owner, plan 2026-11-15-002 KD5,
     # R12, U14): the doors are fused into the skin; one belly service panel replaces them.
     ("PRINT-CARGO-WINCH-PEDESTAL-PORT", "fuselage/cargo/cargo_winch_pedestal_port.stl", 1,
-     ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+     ("st", WINCH_PED_PORT, "S7 2026-12-26: mesh centroid at the winch station")),
     ("PRINT-CARGO-WINCH-PEDESTAL-STBD", "fuselage/cargo/cargo_winch_pedestal_stbd.stl", 1,
-     ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+     ("st", WINCH_PED_STBD, "S7 2026-12-26: mesh centroid at the winch station")),
     ("PRINT-CARGO-WINCH-SPOOL-R2", "fuselage/cargo/cargo_winch_spool_r2.stl", 1,
      ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+    ("PRINT-CARGO-WINCH-RATCHET-RING", "fuselage/cargo/cargo_winch_ratchet_ring.stl", 1,
+     ("st", WINCH_ST[0], "S7 2026-12-26: one-clutch winch part, at the winch station")),
+    ("PRINT-CARGO-WINCH-PRESSURE-PLATE", "fuselage/cargo/cargo_winch_pressure_plate.stl", 1,
+     ("st", WINCH_ST[0], "S7 2026-12-26: one-clutch winch part, at the winch station")),
+    ("PRINT-CARGO-WINCH-CLUTCH-COLLAR", "fuselage/cargo/cargo_winch_clutch_collar.stl", 1,
+     ("st", WINCH_ST[0], "S7 2026-12-26: one-clutch winch part, at the winch station")),
     ("PRINT-CARGO-WINCH-PAWL", "fuselage/cargo/cargo_winch_pawl.stl", 1,
      ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
     ("PRINT-CARGO-WINCH-DOG-COUPLER", "fuselage/cargo/cargo_winch_dog_coupler.stl", 1,
@@ -296,14 +308,16 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "FUSE-ESC-40A": (4, FE_ST),
     "SHUNT-1MOHM": (5, FE_ST),
     "SPT5425LV-WINCH-LS2": (0, WINCH_ST),   # replaced 2026-12-20 by STS3032-WINCH
-    "STS3032-WINCH": (1, WINCH_ST),
-    "SOL-CATCH-5V": (1, WINCH_ST),
-    "BRG-MR84ZZ": (2, WINCH_ST),
-    "SHAFT-SS-4MM": (1, WINCH_ST),
+    "STS3032-WINCH": (1, WINCH_SERVO_ST),
+    "SOL-CATCH-5V": (1, WINCH_SOL_ST),
+    "BRG-R1038ZZ": (2, WINCH_ST),
+    "TUBE-WINCH-375": (1, WINCH_ST),
+    "PIN-WINCH-0625": (2, WINCH_ST),
     "SPRING-PAWL": (1, WINCH_ST),
-    "DOWEL-M2-10": (1, WINCH_ST),
-    "SLEEVE-HUB-STEEL": (1, WINCH_ST),
-    "CLIP-EXT-4MM": (2, WINCH_ST),
+    "SCREW-256-PAWL": (1, WINCH_ST),
+    "SPRING-WINCH-WAVE": (4, WINCH_ST),
+    "LINING-WINCH": (2, WINCH_ST),
+    "SHIM-WINCH-CLUTCH": (6, WINCH_ST),
     "KEEPER-WINCH": (1, WINCH_ST),
     "INSERT-256-KEEPER": (2, WINCH_ST),
     "SCREW-256-KEEPER": (2, WINCH_ST),
