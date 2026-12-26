@@ -278,6 +278,10 @@ PED_T_PORT, PED_T_STBD = 6.0, 9.5                   # winch_packaging_fit stack 
 PED_Y = 24.0                                        # ASSUMED pedestal length along Y
 PED_FOOT_T, PED_FOOT_Y = 4.0, 40.0                  # ASSUMED foot on the panel, through-bolted
 M3_CLR = 3.4                                        # M3 clearance (through-bolt, FM3)
+KEEPER_TOP_Z = 16.0                                 # FM4 bar seat, axle frame (ring tip R 15)
+KEEPER_POST_Y0, KEEPER_POST_Y1 = 5.0, 12.0          # post aft of the clamp split (Y +-0.5)
+KEEPER_INSERT_D, KEEPER_INSERT_L = 4.0, 5.0         # M3 heat-set insert pocket (ASSUMED)
+SPRING_POCKET_D, SPRING_POCKET_L = 3.4, 5.0         # FM5 pocket, 1 mm roof; spring OD <= 3 ASSUMED
 # REF-SENSOR-071 STS3032: X shaft, Y ears, Z thick; 4 x D2.5 ear holes, ears 20.5-22 mm up.
 # Output 8.21 mm from the forward ear end, long side aft.
 SERVO_ENV = (31.9, 32.0, 12.0)
@@ -343,14 +347,21 @@ def _pedestal_block(t, x_c):
     up = moved(box(t, PED_Y, up_h), _T(x_c, 0, -WINCH_AXLE_H + up_h / 2))
     foot = moved(box(t + 8.0, PED_FOOT_Y, PED_FOOT_T),
                  _T(x_c, 0, -WINCH_AXLE_H + PED_FOOT_T / 2))
-    body = bunion(up, foot)
+    # FM4 keeper-bar post (2026-12-26): top at axle +16 (1 mm over the ratchet ring tip), aft of the
+    # clamp split; M3 heat-set insert pocket from the top (insert size ASSUMED, KEEPER_INSERT_*)
+    post = moved(box(t, KEEPER_POST_Y1 - KEEPER_POST_Y0, KEEPER_TOP_Z - up_h + WINCH_AXLE_H),
+                 _T(x_c, (KEEPER_POST_Y0 + KEEPER_POST_Y1) / 2,
+                    (KEEPER_TOP_Z + up_h - WINCH_AXLE_H) / 2))
+    body = bunion(up, foot, post)
+    insert = moved(cyl(KEEPER_INSERT_D / 2, KEEPER_INSERT_L * 2),
+                   _T(x_c, (KEEPER_POST_Y0 + KEEPER_POST_Y1) / 2, KEEPER_TOP_Z))
     axle = moved(cyl_x(WINCH_AXLE_CLR / 2, t + 2.0), _T(x_c))
     split = moved(box(t + 2.0, 1.0, 8.0), _T(x_c, 0, 4.0))          # clamp split above the bore
     pinch = moved(cyl_y(M3_CLR / 2, PED_Y + 2.0), _T(x_c, 0, 6.0))
     bolts = [moved(cyl(M3_CLR / 2, PED_FOOT_T + 2.0),
                    _T(x_c, sy * (PED_FOOT_Y / 2 - 5.0), -WINCH_AXLE_H + PED_FOOT_T / 2))
              for sy in (-1, 1)]
-    return bsub(body, axle, split, pinch, *bolts)
+    return bsub(body, axle, split, pinch, insert, *bolts)
 
 
 def make_winch_pedestal_port():
@@ -370,8 +381,8 @@ def make_winch_pedestal_port():
 
 
 def make_winch_pedestal_stbd():
-    """Starboard pedestal (X -24..-14.5): axle clamp, pawl pivot boss (M2 dowel), set-screw
-    spring seat, and the catch-solenoid saddle (X -24..-12, Y 12..36)."""
+    """Starboard pedestal (X -24..-14.5): axle clamp, pawl pivot boss (M2 dowel), fixed
+    shim-stack spring seat (FM5), and the catch-solenoid saddle (X -24..-12, Y 12..36)."""
     xc = -24.0 + PED_T_STBD / 2
     ped = _pedestal_block(PED_T_STBD, xc)
     # pawl pivot boss: aft of the ring, at the ring's radius, outboard face
@@ -379,7 +390,10 @@ def make_winch_pedestal_stbd():
     boss = moved(cyl_x(3.0, PED_T_STBD), _T(xc, piv_y, piv_z))
     dowel = moved(cyl_x(PAWL_PIVOT_D / 2 - 0.1, PED_T_STBD + 2.0), _T(xc, piv_y, piv_z))
     seat = moved(box(PED_T_STBD, 6.0, 6.0), _T(xc, piv_y + 2.0, piv_z + 8.0))
-    setscrew = moved(cyl(1.25, 8.0), _T(xc, piv_y + 2.0, piv_z + 8.0))   # M3 tap drill 2.5
+    # FM5 (owner 2026-12-21, Brief S7-FM5 D): no set screw. Blind pocket open downward toward the
+    # pawl; shims (0.1 mm) stack at its closed top behind the spring. Trim: pull the pawl dowel.
+    setscrew = moved(cyl(SPRING_POCKET_D / 2, SPRING_POCKET_L + 2.0),
+                     _T(xc, piv_y + 2.0, piv_z + 8.0 + 2.0 - SPRING_POCKET_L / 2 - 1.0))
     sol_c = (-24.0 + SOL_L / 2, SOL_Y0 + SOL_L / 2)
     saddle = moved(box(SOL_D + 2 * CRADLE_WALL, SOL_L, WINCH_AXLE_H - SOL_D / 2 + 2.0),
                    _T(xc, sol_c[1], -WINCH_AXLE_H + (WINCH_AXLE_H - SOL_D / 2 + 2.0) / 2))

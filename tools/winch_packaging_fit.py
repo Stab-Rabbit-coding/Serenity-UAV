@@ -76,15 +76,15 @@ ROOF_AXLE_Z = 221.4
 # (name, kind, x0, x1, y0, y1, z0, z1)  kind "cyl" = prism along X of radius R about (y,z)=(0,0)
 # Boxes use y/z extents relative to the axle; cylinders use R in the y1 slot.
 ELEMENTS_SPEC = [
-    ("stbd pedestal", "box", -24.0, -14.5, -14.0, 14.0, -10.0, 15.0),
+    ("stbd pedestal", "box", -24.0, -14.5, -14.0, 14.0, -10.0, 16.0),
     ("ratchet ring", "cyl", -14.0, -11.0, 15.0, 0, 0, 0),
     ("stbd flange", "cyl", -11.0, -9.0, 13.0, 0, 0, 0),
     ("drum", "cyl", -9.0, 9.0, 10.0, 0, 0, 0),
     ("port flange", "cyl", 9.0, 11.0, 13.0, 0, 0, 0),
     ("dog coupler", "cyl", 11.0, 19.0, 8.0, 0, 0, 0),
-    ("port pedestal", "box", 19.0, 25.0, -12.0, 28.5, -10.0, 15.0),
+    ("port pedestal", "box", 19.0, 25.0, -12.0, 28.5, -10.0, 16.0),
     ("servo", "box", 25.0, 56.9, -8.21, 23.79, -6.0, 6.0),   # STS3032, REF-SENSOR-071
-    ("keeper bar", "box", -24.0, 25.0, -3.0, 3.0, 16.0, 17.0),  # FM4 1 mm Al strap
+    ("keeper bar", "box", -24.0, 25.0, -3.5, 12.0, 16.0, 17.0),  # FM4 1 mm Al strap
     ("catch solenoid", "box", -24.0, -12.0, 12.0, 36.0, -6.0, 6.0),
 ]
 ELEMENTS = ([(n, k, -x1, -x0, a, b, c, d) for n, k, x0, x1, a, b, c, d in ELEMENTS_SPEC]

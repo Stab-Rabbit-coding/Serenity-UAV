@@ -6,7 +6,7 @@
      look, change the generator (tools/precommit_index.py), not this
      file. Machine-readable form: tools/index_tags.json -->
 <!-- Archive contents described in ARCHIVE_INDEX.md. -->
-<!-- Last generated: 2026-12-21 -->
+<!-- Last generated: 2026-12-26 -->
 
 ## Tag Index
 
@@ -2318,8 +2318,8 @@ WBS.md — Serenity UAV — Avionics Rev S1 Redesign (Commo / XO / Flight Engine
 AGENTS.md — Current Specification — Agent Instructions [documentation, specification]
 allowables.json — JSON data (4 top-level keys) [specification]
 auw_ledger.json — JSON data (8 top-level keys) [specification]
-bom_revU.csv — Bill of materials, CSV (256 items) [bom, specification]
-bom_revU.json — Bill of materials, JSON (256 items) [bom, specification]
+bom_revU.csv — Bill of materials, CSV (258 items) [bom, specification]
+bom_revU.json — Bill of materials, JSON (258 items) [bom, specification]
 flight_limits.json — JSON data (6 top-level keys) [specification]
 joint_register.json — JSON data (4 top-level keys) [specification]
 LICENSE — SERENITY UAV — SPECIFICATION & BOM LICENSING [licensing, specification]

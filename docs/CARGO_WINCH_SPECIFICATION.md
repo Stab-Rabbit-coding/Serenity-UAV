@@ -297,7 +297,7 @@ pedestal; 18 mm from pivot to tooth contact; spring seat at 15 mm from pivot.
 
 **Spring** — compression, **1.0 N ± 0.2 N at installed length**, stainless
 (corrosion + the 500 W/m² RF environment of root `AGENTS.md` §1). Seated against
-a **set-screw-adjustable** seat in the starboard pedestal so the slip threshold
+a **fixed shim-stack seat** (owner 2026-12-21, Brief S7-FM5 D; was set-screw-adjustable) in the starboard pedestal so the slip threshold
 can be trimmed on the bench, because printed-part friction cannot be predicted
 closer than about ±30 %.
 
@@ -617,7 +617,7 @@ asserted here because it is not yet verified in `REFERENCES.md`.
 | **FM2** | Printed hub cracks; spool leaves the axle in pieces | Bearings pressed **into printed plastic** | **Continuous steel sleeve through the full hub bore**, bearings pressed into the *sleeve*. Total loss of the printed material still leaves sleeve + bearings captive on the axle. Also better practice regardless: printed press-fits creep. |
 | **FM3** | Pedestal tears out of the hull | M3 heat-set inserts in printed shell | **Through-bolts with an aluminum backing plate** on the far side of the bay floor. Positive, and inspectable without disassembly. |
 | **FM4** | Any single retention omitted at assembly, or a pedestal cracks | *(nothing)* | **Keeper bar** spanning both pedestals over the spool, bolted at both ends. Independent secondary capture — the assembly cannot fall clear even if FM1–FM3 all fail. |
-| **FM5** | Slip-adjust collar backs off and departs | Thread-lock only | Collar **captive on the axle** — retained by the FM1 circlip, so a fully-backed-off collar still cannot leave. |
+| **FM5** | Pawl-spring preload adjuster turns or departs | *(2026-12-26, owner Brief S7-FM5 D)* | **No adjuster:** spring in a blind fixed-seat pocket with 0.004 in (0.1 mm) shims at its closed end; nothing threaded can turn. Trim by pulling the pawl dowel. |
 
 #### 3.10.4 The governing principle
 
