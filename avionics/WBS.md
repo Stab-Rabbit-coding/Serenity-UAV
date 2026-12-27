@@ -779,6 +779,10 @@ reopen §1.2a.4.
 - [x] **Design Faraday cages / boxes to protect all PCBs** — RETIRED 2026-12-27 (owner: "give up
     the emi hardening that is off the pcbs. keep the isolation and other hardening that's on the
     boards"). No node cage, foil pouch, ferrite, bond strap or aluminum Flight Engineer can.
+- [ ] **FE-BEC-VIN** — [STD] The Flight Engineer feeds TPS54620 regulators (two, plus the third planned) from the
+    6S bus, 25.2 V full. TI rates them 4.5 to 17 V operating, 20 V absolute maximum [REF-PWR-006];
+    `FlightEngineer.md` lists them as "28 V". Confirm against the data sheet and pick a part rated for the
+    bus **before any board is powered** (found 2026-12-27, Brief H3 review of 8S).
 - [ ] **FE-COVER** — [STD] Design an insulating cover for the Flight Engineer's bus bars and fuses,
     which carry the full battery current; the aluminum can used to guard them. The ledger holds a
     24 g ESTIMATE for the cover and mounting hardware.

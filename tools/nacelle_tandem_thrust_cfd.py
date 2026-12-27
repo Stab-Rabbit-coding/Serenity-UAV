@@ -458,7 +458,7 @@ def match(sys_c: dict[str, float], fan: dict[str, float], volts: float, n_fans: 
         need = (RHO * A_DISC * vx / sys_c["km"]) ** 2
         a, b = (vx, b) if dp > need else (a, vx)
     return {"thrust_N": sys_c["kT"] * dp, "dp": dp, "vx": vx, "phi": vx / us[0],
-            "amps": sum(amps) / n_fans, "rpm": us[0] / R_RMS * 30 / math.pi,
+            "amps": sum(amps) / n_fans, "amps_max": max(amps), "rpm": us[0] / R_RMS * 30 / math.pi,
             "tip_mach_rel": math.hypot(vx, us[0] * R_BORE / 1000 / R_RMS) / 340.3}
 
 

@@ -1933,7 +1933,18 @@ tail EDF (plan 002): `tools/tail_edf_flow.py`, `tools/hover_trim_rcs.py`,
 | **Retrieved** | 2026-10-05 (Claude Opus 5.5, curl over HTTP) |
 | **Values read** | 2W-25: Ø28 x 48 mm, Ø4 shaft, 110 g, 2720 KV, Io 2.2 A, Rm 0.016 ohm, 70 A max, 87 % max eff., 1100 W on 6S. 2W-30: Ø28 x 52 mm, Ø4 shaft, 130 g, 2200 KV, 80 A max, 1600 W on 8S (Rm/Io not published). 1W-35: Ø28 x 57 mm, Ø4 shaft, 155 g, 4000 KV, 130 A (5S). No mounting-hole pattern published on any page (also absent from turbines-rc.com listings). |
 | **Decision** | **REJECTED 2026-10-05 (owner, Stab-Rabbit-coding)** for the 64 mm nacelle on 6S: with the fixed QX 12-blade rotor, thrust is rpm/power-limited — 2W-25 reaches the QX design point only at 95 % of its 70 A rating (0.94x design thrust at a 10 % current margin); 2W-30 is voltage-limited on 6S (~0.86x); a mixed 2W-25 fwd / 2W-30 aft set gains ~+7 % only by exceeding the 2W-25 rating and loses the in-nacelle torque/gyro cancellation; a HET-matched rotor is power-limited to <= +7 % on 6S (HET motors are designed for 69 mm fans). Plus Ø4 shafts vs the QX 3 mm hub and no published bolt pattern. Analysis: session 2026-10-05, aeronautical-engineering skill (Euler stage model + actuator-disc T ~ P^(2/3)). Revisit only with an 8S power system (2W-30 rated 1600 W on 8S, ~1.3x thrust per stage, needs an 8S-matched rotor). |
-| **Applied to** | Recorded decision only — `airframe/wings-nacelles/WBS.md` NAC-64-MOTOR-HET (rejected); plan 2026-09-28-001 KTD9 note |
+| **Applied to** | `docs/THEME_H_DECISION_BRIEFS.md` Brief H3 (options X4, X5; owner decision pending). Recorded decision — `airframe/wings-nacelles/WBS.md` NAC-64-MOTOR-HET (rejected); plan 2026-09-28-001 KTD9 note |
+### REF-EDF-005: Urban et al. — Effect of Electric Ducted Fans Structural Arrangement on Their Performance Characteristics
+
+| Field | Value |
+|---|---|
+| **Type** | Peer-reviewed journal article, *Applied Sciences* 2023, 13(5), 2787; D. Urban, S. Kusmirek, V. Socha, L. Hanakova, K. Hylmar, J. Kraus (Czech Technical University in Prague) |
+| **URL** | <https://www.mdpi.com/2076-3417/13/5/2787>, DOI 10.3390/app13052787 |
+| **Retrieved** | 2026-12-27 (Claude Opus 5.6, WebFetch summary of the article page; the tables were not read directly — requires verification) |
+| **Values read** | Printed 12-blade fans at 0.2 kgf static thrust: one 50 mm rotor 135 W; two same-hand 50 mm rotors in series 204 W; 64 mm constant-area outlet about 148 W, outlet area ratio 1.7 116 W |
+| **Limits** | Small thrust, printed fans, vibration-limited; both rotors turned the same way for parts availability |
+| **Cited in** | `docs/THEME_H_DECISION_BRIEFS.md` Brief H3 |
+
 ### REF-STD-GEAR-001: ISO 53:1998 — Cylindrical gears for general and heavy engineering — Standard basic rack tooth profile
 
 | Field | Value |
@@ -3665,7 +3676,7 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 |---|---|
 | **Official access** | <https://www.ti.com/lit/ds/symlink/tps54620.pdf> |
 | **URL status** | validated 2026-09-27 |
-| **Section applied** | Pin Functions (VQFN-14 RGY) |
+| **Section applied** | Pin Functions (VQFN-14 RGY); title and Absolute Maximum Ratings: VIN and PVIN 4.5 V (1.6 V PVIN) to 17 V operating, 20 V absolute maximum (read 2026-12-27) |
 | **Cited in** | Flight Engineer 5.3 V BEC rails (U_BEC_5V_1/2), Schottky-OR drop budget |
 
 ### REF-PWR-007: Texas Instruments TPS54540 — 4.5 A synchronous buck converter data sheet

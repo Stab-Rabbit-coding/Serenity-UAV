@@ -72,7 +72,7 @@ gives 1.14. A better aft fan alone therefore cannot reach the floor at today's m
 | --- | --- |
 | Single-fan model against the maker's six voltage rows | thrust within 1.5 %, current within 1.7 A |
 | Far-field momentum against disc plus wall pressure thrust | 0.4 % (maker's shroud), 1.6 to 2.6 % (pod) |
-| Mesh: wall cell 0.8, 0.566 and 0.4 mm | open @OPEN@; best @BEST@ |
+| Mesh: wall cell 0.8, 0.566 and 0.4 mm | open 0.661, 0.657, 0.658; best 0.727, 0.729, 0.727 |
 | Pressure jump at 0.6 × (Reynolds number effect) | thrust per unit jump moves 0.6 % |
 | Last-iteration drift | 0.2 % or less |
 
@@ -92,13 +92,14 @@ Same model at mesh 0.566 mm (wide nozzles at 0.8 mm). Screening values, not desi
 | Change | Nozzle exit radius | Factor | Current per fan |
 | --- | --- | --- | --- |
 | Stock fans | 1.063 in (27 mm) | 0.73 | 52 A |
-| First stator over-turned: counter-swirl at 50 % of the first rotor's swirl | 1.063 in (27 mm) | 0.77 | 57 A |
-| Counter-rotating second rotor, no stator between, no swirl lost | 1.181 in (30 mm) | 0.77 | 52 A |
+| First stator over-turned: counter-swirl at 50 % of the first rotor's swirl | 1.181 in (30 mm) | 0.74 | 49 A mean, 54 A on motor 2 |
+| Counter-rotating second rotor, no stator between, throttled to motor 2's 60 A limit | 1.181 in (30 mm) | 0.72 | 49 A mean, 60 A on motor 2 |
 | Custom rotors, relative exit angle about 39° (stock model 46°), 57 A | 1.316 in (33.4 mm) | 0.83 | 57 A |
 | Custom rotors at the motor's 60 A, 10 s limit [REF-EDF-003] | 1.316 in (33.4 mm) | 0.85 | 60 A |
 | Nozzle opened past the present stop, stock fans | 1.417 to 1.496 in (36 to 38 mm) | 0.64 to 0.65 | 37 to 39 A |
 
-Thrust goes as power to the 2/3, so a factor of 0.90 needs about 65 A per motor in this duct.
+Thrust goes as power to the 2/3, so a factor of 0.90 needs about 14 % more shaft power than the QX motor's
+57 A row. Options and choice: `docs/THEME_H_DECISION_BRIEFS.md` Brief H3.
 
 ## Limits
 
