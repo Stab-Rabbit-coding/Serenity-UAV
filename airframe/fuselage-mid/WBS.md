@@ -1509,7 +1509,7 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
       joints, mounts and the landing path keep full wall. The hull interior is the tail EDF air duct, so foam has
       nothing rigid behind it: `tools/hull_skin_options.py` (ESTIMATE) gives 0.50 in foam -0.5 oz at 0.86 x stiffness.
     - 2026-12-27: owner chose ribs; trial meshes showed the panel relief splits the thinned area into 140 patches, so
-      ribs broke into 422 short pieces. Unbroken 0.16 in ribs must cross skin that keeps full wall: net -4.9 g forward,
+      ribs broke into 420 short pieces. Unbroken 0.16 in ribs must cross skin that keeps full wall: net -4.9 g forward,
       +2.1 to +3.6 g aft, about zero. OPEN, owner: keep the 0.079 in wall (recommended), foam, or ribs. No mesh published.
 - [ ] **HATCH-FAST-1** — [STD] Belly service panel fasteners (owner direction 2026-11-16): captive
     quarter-turn panel fasteners in metal receptacles retained in the printed frame (no thread in the
