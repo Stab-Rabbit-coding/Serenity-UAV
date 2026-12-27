@@ -11939,6 +11939,13 @@
       ],
       "archived": false
     },
+    "docs/figures/belly_panel_fastener_fit.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_g_esc_pivot.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -17723,6 +17730,13 @@
       ],
       "archived": false
     },
+    "tools/belly_panel_fastener_fit.py": {
+      "description": "Belly service panel: does the quarter-turn receptacle fit the frame, does the frame hold it,",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/belly_panel_fastener_load.py": {
       "description": "Belly service panel fastener loads with the winch and Cargo Observer on the panel (H1-B).",
       "tags": [
@@ -20078,6 +20092,7 @@
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
       "docs/figures/battery_bay_twin_tray.png",
+      "docs/figures/belly_panel_fastener_fit.png",
       "docs/figures/brief_g_esc_pivot.png",
       "docs/figures/brief_h1_six_checks.png",
       "docs/figures/brief_h2_fit.json",
@@ -24266,6 +24281,7 @@
       "tools/auw_ledger.py",
       "tools/bake_hull_frame.py",
       "tools/bay_a_thermal_budget.py",
+      "tools/belly_panel_fastener_fit.py",
       "tools/belly_panel_fastener_load.py",
       "tools/bhd02_option_study.py",
       "tools/bhd10_aft_strip_options.py",

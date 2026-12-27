@@ -1519,20 +1519,12 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     owner at G1 (planning figure 1,000 cycles, ASSUMED). Source and verify the exact part against
     its datasheet before naming it (requires verification). 2026-12-20 (owner: the fasteners shall carry the winch and cargo): `tools/belly_panel_fastener_load.py` sets the demand, panel 79 x 126 mm, 10 fasteners, winch 164 g + Observer + payload on it. Governing case slung at the slip shed x snatch 2.0: 1.33 lbf limit, 5.32 lbf (23.7 N) ultimate per fastener (joint FOS 4.0); line-break containment 21.9 lbf (97.5 N) per fastener. MINIMUM SPEC (owner 2026-12-20): each fastener and its receptacle in the printed frame shall carry >= 5.32 lbf (23.7 N) ultimate tension in flight and shall hold >= 21.9 lbf (97.5 N) line-break containment without the panel releasing (ASSUMED n 3.0, snatch 2.0, 4-fastener share, prying 1.3). Fastener selection is a Theme H deliverable. Part of TEDF-10/TEDF-11; bench test AE9
     in the P3 bench phase.
-    - 2026-12-27 candidates, none selected and nothing to order: (a) Camloc (Howmet) 5F miniature stud and receptacle, search
-      summary only: 150 lbf (670 N) ultimate, 100 lbf (450 N) working; datasheet not opened, REQUIRES VERIFICATION. (b) Southco DZUS
-      Panex 4 mm, clip-on, bracket or rivet-plate receptacle: 30 lbf (133 N) maximum load without distortion, read from the maker's D3
-      sheet (docs.rs-online.com/1be3/0900766b8139ac89.pdf); D3 is replaced by D8, so the D8 figure is needed. Its 12 lbf (53 N)
-      front-load clip fails the 21.9 lbf (97.5 N) line-break case. On these figures the metal parts pass and the receptacle's hold in the
-      printed frame is what AE9 must prove. Mouser keyword search found neither; DigiKey returned nothing. Open: mass of 10, envelope, price.
-    - 2026-12-19, owner (issue #335 thread): some cargo-bay requirements need parts attached to
-      the panel itself. The winch stays on the cargo-bay floor (KD7); the fairlead sits where the
-      load line leaves the belly (KD7: under the tilt pivot, Y 339.4 mm, inside the panel field
-      Y 298-424), so it may mount on the panel; boards such as the Cargo Observer are oriented
-      for airflow (`airframe/AGENTS.md` "No PCB is an air dam"). The owner states the fairlead
-      goes at the CG; KD7 records the pivot, chosen over the hover CG. Owner 2026-12-19: the
-      fairlead station and the panel attachments are Theme H work (S7 winch, S8 cargo), settled
-      there, not in the BOM cleanup.
+    - 2026-12-27 `tools/belly_panel_fastener_fit.py`: leading candidate Camloc 5F stud with 5R2 receptacle [REF-STD-BOLT-003], 150 lbf
+      (667 N) ultimate, 100 lbf (445 N) working; the metal passes line break 4.6 x. Ten receptacles 0.34 oz (9.5 g). Not at Mouser.
+      Frame FAILS on width: 0.31 in (8 mm) land laid out, 0.62 in (15.7 mm) needed at each receptacle, 0.16 in (4 mm) thick there.
+      Widen locally (14 mm all round cuts reach to avionics nodes N2 and N4 to 28 %). The winch comes out only by tilting, about 30 deg.
+    - Fallback: Southco Panex 4 mm, 30 lbf (133 N) without distortion on the D3 sheet, replaced by D8 (requires verification).
+    - Open: owner accepts the part; price and source; stud mass; hull model; AE9. Winch and fairlead are on the panel (Brief H1-B).
 - [ ] **TEDF-11** — [STD] Separate parts: pusher shroud, valves, screen frame, flow
     guides, belly panel and its captive fasteners, window cover. Needs OD-22. Plan U11. (S49)
 - [ ] **TEDF-12** — [ADV] CFD case, still air and cruise. Plan U12. (S50)
