@@ -972,6 +972,12 @@ Open items (mirrored to root `TODO.md` §0.10.3 by `tools/gen_todo_from_wbs.py`)
       `TODO.md`/`WBS.md` files were left as-is (work log, not live links).
 
 
+- [ ] **CARGO-HOOK** — Gravity scissor hook (owner 2026-12-27; `docs/CARGO_WINCH_SPECIFICATION.md` §3.6.2,
+    `tools/cargo_hook_fit.py` PASS). Open: draw the locking socket in the fairlead after the duct check
+    (Theme H); owner choice on letting go of a delivered load; pin fits, supplier and prices; bench test
+    pickup, transit lock, line pull-out under the 0.58 oz (16.4 g) hook, and an unpowered drop. Blocks
+    slung flight.
+
 ## §1.6 — Rev Q: Repo-Wide Architecture Propagation
 
 *(root `WBS.md` §1.6)*

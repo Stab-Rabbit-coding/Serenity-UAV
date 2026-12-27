@@ -2721,6 +2721,30 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_hook_arm.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_hook_link.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_node_carrier.stl": {
       "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
@@ -10873,7 +10897,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (278 items)",
+      "description": "Bill of materials, CSV (282 items)",
       "tags": [
         "bom",
         "specification"
@@ -10881,7 +10905,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (272 items)",
+      "description": "Bill of materials, JSON (276 items)",
       "tags": [
         "bom",
         "specification"
@@ -12388,6 +12412,13 @@
       "archived": false
     },
     "docs/figures/brief_s7_pawl_options.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/cargo_hook.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18093,6 +18124,20 @@
       ],
       "archived": false
     },
+    "tools/cargo_hook_fig.py": {
+      "description": "Draw the gravity cargo hook from tools/cargo_hook_fit.py: docs/figures/cargo_hook.png.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/cargo_hook_fit.py": {
+      "description": "Gravity cargo hook: geometry source, STL generator and gate (owner request, 2026-12-27).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/cargo_layout_fit.py": {
       "description": "Python script",
       "tags": [
@@ -19530,6 +19575,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_cargo_hook_fit.py": {
+      "description": "Tests for tools/cargo_hook_fit.py (gravity cargo hook).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_check_agents_size.py": {
       "description": "Tests for tools/check_agents_size.py.",
       "tags": [
@@ -20334,6 +20386,7 @@
       "docs/figures/brief_s7_pawl_checks.png",
       "docs/figures/brief_s7_pawl_layout.png",
       "docs/figures/brief_s7_pawl_options.png",
+      "docs/figures/cargo_hook.png",
       "docs/figures/fuselage_feed_route.png",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
@@ -21696,6 +21749,9 @@
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_arm.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_link.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl",
       "airframe/stls/fuselage/cargo/cargo_node_carrier.stl",
       "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl",
       "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl",
@@ -22119,6 +22175,9 @@
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_arm.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_link.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl",
       "airframe/stls/fuselage/cargo/cargo_node_carrier.stl",
       "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl",
       "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl",
@@ -24542,6 +24601,8 @@
       "tools/cargo_bay_mounts_check.py",
       "tools/cargo_bulkhead_context.py",
       "tools/cargo_duct_layout_fit.py",
+      "tools/cargo_hook_fig.py",
+      "tools/cargo_hook_fit.py",
       "tools/cargo_layout_fit.py",
       "tools/cargo_observer_sensor_fit.py",
       "tools/cfd_internal_air_domain.py",
@@ -24735,6 +24796,7 @@
       "tools/tests/test_belly_panel_fastener_load.py",
       "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_cargo_duct_layout_fit.py",
+      "tools/tests/test_cargo_hook_fit.py",
       "tools/tests/test_check_agents_size.py",
       "tools/tests/test_check_hull_tarballs.py",
       "tools/tests/test_check_plan_status.py",

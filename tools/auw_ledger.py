@@ -173,6 +173,8 @@ WINCH_PED_STBD = (X_CL + 18.4, 367.9, 106.6)
 WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
 FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 94.0),
                "fairlead on the belly panel under the tilt pivot, centreline (owner 2026-12-20)")
+HOOK_ST = ((X_CL, hd.SPAR_Y, 87.0 - 17.0),
+           "ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)")
 PAYLOAD_ST = ((X_CL, hd.SPAR_Y, 89.0 - 38.1),
               "ESTIMATE: stowed under the fairlead at the tilt pivot (H1-B, KD7)")
 TILT_ST = {"port": ((45.85, 353.3, 181.0), "tilt bracket centroid (placed STL)"),
@@ -337,6 +339,10 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SPRING-WINCH-WAVE": (4, WINCH_ST),
     "LINING-WINCH": (2, WINCH_ST),
     "SHIM-WINCH-CLUTCH": (6, WINCH_ST),
+    "HOOK-ARM-304": (4, HOOK_ST),
+    "HOOK-LINK-304": (3, HOOK_ST),
+    "HOOK-SPACER-304": (1, HOOK_ST),
+    "PIN-HOOK-0625": (4, HOOK_ST),
     "KEEPER-WINCH": (1, WINCH_ST),
     "INSERT-256-KEEPER": (2, WINCH_ST),
     "SCREW-256-KEEPER": (2, WINCH_ST),

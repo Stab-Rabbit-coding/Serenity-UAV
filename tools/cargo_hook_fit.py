@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+# License: MIT — see LICENSES/MIT (SPDX-License-Identifier: MIT)
+"""Gravity cargo hook: geometry source, STL generator and gate (owner request, 2026-12-27).
+
+A scissor claw on the winch line.  The payload's grab knob pushes the claws open as the hook is
+lowered over it.  Line tension pulls them shut.  Pulled home, the elbows seat in a tapered socket in
+the fairlead, so the claws cannot open.  No servo.
+
+Every plate is 0.060 in 304 stainless, cut from two outlines (arm x4, link x3) plus one spacer:
+layers, port to starboard: side | center | center | side.  Arm A is the two center plates, arm B
+the two side plates, so every pin is in double shear.  The steel is also the weight that works the
+claws and pulls the empty line off the drum.
+
+Frame: millimeters, the claws open along X, Z up, pivot at the origin (part) or belly at 0 (stowed).
+Checks: motion, opening on the knob under the hook's own weight, grip, lock, clean unpowered
+drop from the socket, strength, stowed envelope.
+
+    python3 tools/cargo_hook_fit.py            # gate, exit 1 on FAIL
+    python3 tools/cargo_hook_fit.py --write    # also write the STLs
+"""
+from __future__ import annotations
+
+import argparse
+import math
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+from shapely.affinity import rotate, scale, translate
+from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry.base import BaseGeometry
+from shapely.geometry.polygon import orient
+from shapely.ops import unary_union
+
+ROOT = Path(__file__).resolve().parents[1]
+STL_DIR = ROOT / "airframe/stls/fuselage/cargo"
+
+IN = 25.4
+G = 9.80665
+T = 0.060 * IN              # one plate, 304 sheet
+STACK = 4 * T
+PIN_D = IN / 16             # 1/16 in 18-8 dowel pin
+HOLE_D = PIN_D + 0.10       # running fit, ASSUMED cutter tolerance to confirm
+RHO = 7.90e-3               # g/mm3, 304 (REF-MAT-006)
+SY = 205.0                  # MPa, 304 minimum yield (REF-MAT-006)
+
+A = 10.0                    # pivot to elbow, and elbow to apex
+SHANK_BOW = 3.0             # shank set outward below the pivot, room for the knob
+RING = 2.6                  # end-ring radius around each pin
+W_ARM = 5.2                 # arm width
+TH_CLOSED = 20.0            # deg from vertical, claw tips touching
+L_TIP = 21.0                # claw tip below the pivot along the arm
+LEAD_DX, LEAD_DZ = 9.0, 10.0  # lead-in face: out and down from the tip, claws shut
+
+KNOB_R = 0.25 * IN          # grab knob, 1/2 in ball
+NECK_R = 0.125 * IN         # 1/4 in neck
+GRIP_MAX_R = 8.0            # widest neck the socket locks (half width)
+
+SHED_HI = 10.55             # N, 2.37 lbf: top of the clutch shed range (winch spec 3.8)
+PAYLOAD_N = 0.2268 * G
+N_SLUNG = 2.5               # slung-load limit, g
+MU = 0.30                   # ASSUMED dry steel on steel or plastic
+MU_PIN = 0.30               # ASSUMED
+
+# locking socket asked of the fairlead (belly outside face = 0, up is positive)
+SOCK_HALF = 40.0            # deg, cone half angle
+SOCK_CLR = 0.3              # radial clearance in the straight bore over the apex
+SEAT_Z = 1.0                # lowest elbow contact above the mouth
+EYELET = 3.0                # eyelet thickness over the bore
+SOCKET_WALL = 1.6
+KEEPOUT_R = 14.0            # reserved recess radius (cargo_duct_layout_fit HOOK_R)
+
+
+def rot(p: tuple[float, float], th: float) -> np.ndarray:
+    """Local arm point to the pivot frame: elbow swings to +X as the claws open."""
+    c, s = math.cos(math.radians(th)), math.sin(math.radians(th))
+    return np.array([p[0] * c + p[1] * s, -p[0] * s + p[1] * c])
+
+
+def unrot(p: tuple[float, float], th: float) -> tuple[float, float]:
+    x, z = rot(p, -th)
+    return float(x), float(z)
+
+
+TIP = (L_TIP * math.tan(math.radians(TH_CLOSED)), -L_TIP)
+_t = rot(TIP, TH_CLOSED)
+LEAD = unrot((_t[0] - LEAD_DX, _t[1] - LEAD_DZ), TH_CLOSED)
+
+
+def knob_z(th: float) -> float:
+    """Ball center below the pivot when its underside rests on both tips."""
+    return float(rot(TIP, th)[1]) + math.sqrt(KNOB_R ** 2 - min(tip_x(th), KNOB_R) ** 2)
+
+
+@lru_cache(maxsize=1)
+def arm_outline() -> BaseGeometry:
+    """One arm: elbow ring, pivot ring, bowed shank that clears the knob, and the inward claw."""
+    x = -SHANK_BOW
+    shank = unary_union([LineString([(0, A), (0, 0), (0, -2.0)]).buffer(W_ARM / 2),
+                         LineString([(0, -1.0), (x, -9.0), (x, -L_TIP + 3.0)]).buffer(W_ARM / 2)])
+    claw = Polygon([(x - W_ARM / 2, -L_TIP + 5.5), (x + W_ARM / 2, -L_TIP + 5.5), TIP, LEAD,
+                    (x - W_ARM / 2, -L_TIP - 1.0)])
+    body = unary_union([shank, claw, Point(0, A).buffer(RING), Point(0, 0).buffer(3.2)])
+    body = body.buffer(2.0).buffer(-2.0)        # fillet the inside corners
+    th = theta_for(NECK_R)
+    body = body.difference(Point(unrot((0.0, knob_z(th)), th)).buffer(KNOB_R + 0.25))
+    body = body.buffer(-0.4).buffer(0.4)        # no sharp tips
+    for z in (A, 0.0):
+        body = body.difference(Point(0, z).buffer(HOLE_D / 2))
+    return body
+
+
+def link_outline() -> BaseGeometry:
+    body: BaseGeometry = LineString([(0, 0), (0, A)]).buffer(RING)
+    for z in (0.0, A):
+        body = body.difference(Point(0, z).buffer(HOLE_D / 2))
+    return body
+
+
+def spacer_outline() -> BaseGeometry:
+    return Point(0, 0).buffer(RING).difference(Point(0, 0).buffer(HOLE_D / 2))
+
+
+def place(poly, th: float, mirror=False):
+    """Arm outline at opening angle th (shapely turns counter-clockwise)."""
+    p = rotate(poly, -th, origin=(0, 0))
+    return scale(p, -1, 1, origin=(0, 0)) if mirror else p
+
+
+def apex_z(th: float) -> float:
+    return 2 * A * math.cos(math.radians(th))
+
+
+def link_at(th: float, mirror=False):
+    e = rot((0, A), th)
+    p = translate(rotate(link_outline(), th, origin=(0, 0)), e[0], e[1])
+    return scale(p, -1, 1, origin=(0, 0)) if mirror else p
+
+
+def masses() -> dict[str, float]:
+    arm, link, sp = (f().area * T * RHO for f in (arm_outline, link_outline, spacer_outline))
+    pin = math.pi / 4 * PIN_D ** 2 * STACK * RHO
+    return {"arm": arm, "link": link, "spacer": sp, "pin": pin,
+            "total": 4 * arm + 3 * link + sp + 4 * pin}
+
+
+def potential(th: float) -> float:
+    """Weight moment sum m*z about the pivot, g*mm (all parts)."""
+    m, c = masses(), arm_outline().centroid
+    ez = rot((0, A), th)[1]
+    arms = 4 * m["arm"] * rot((c.x, c.y), th)[1]
+    links = 3 * m["link"] * (ez + apex_z(th)) / 2
+    return arms + links + m["spacer"] * ez + m["pin"] * (2 * ez + apex_z(th))
+
+
+def d(f, th: float, h=0.01) -> float:
+    """Derivative per radian."""
+    return (f(th + h) - f(th - h)) / math.radians(2 * h)
+
+
+def tip_x(th: float) -> float:
+    return -float(rot(TIP, th)[0])
+
+
+def theta_for(half: float) -> float:
+    lo, hi = TH_CLOSED, 85.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if tip_x(mid) < half else (lo, mid)
+    return (lo + hi) / 2
+
+
+def opening_margin(th: float) -> float:
+    """Knob under the claws, line slack: opening moment over resisting moment."""
+    p, q = rot(TIP, th), rot(LEAD, th)          # port claw, x < 0
+    u = (q - p) / np.linalg.norm(q - p)         # down and out along the face
+    n = np.array([-u[1], u[0]])
+    n = n if n[0] < 0 else -n                   # force on the claw is outward
+    # ball center at x = 0 touching the face line, or the tip once the face is passed
+    zc = p[1] + (-KNOB_R + p[0] * n[0]) / n[1]
+    contact = np.array([0.0, zc]) + KNOB_R * n
+    s = float((contact - p) @ u)
+    if s < 0:
+        contact = p
+        n = np.array([p[0], math.sqrt(max(KNOB_R ** 2 - p[0] ** 2, 1e-9))]) / KNOB_R
+        u = np.array([n[1], -n[0]]) if n[1] > 0 else -np.array([n[1], -n[0]])
+        u = u if u[1] < 0 else -u
+    f = n - MU * u                              # friction resists the claw moving down the ball
+    if f[1] <= 0:
+        return 0.0
+    w = masses()["total"] * 1e-3 * G
+    f = f * (w / 2) / f[1]
+    dr = np.array([contact[1], -contact[0]])    # rotation opens the claw: d(rot)/dth
+    drive = 2 * float(f @ dr)
+    grav = -d(potential, th) * 1e-3 * G
+    pins = MU_PIN * PIN_D / 2 * (4 * w + 4 * abs(f[0]))
+    resist = pins + max(-grav, 0.0)
+    return (drive + max(grav, 0.0)) / resist
+
+
+def grip_force(th: float, load: float) -> float:
+    """Inward force at each tip from a load hung on the claws (virtual work)."""
+    def drop(t):                                # apex to tip, grows as the claws shut
+        return apex_z(t) - float(rot(TIP, t)[1])
+    return load * -d(drop, th) / (2 * d(tip_x, th))
+
+
+def seat(th: float) -> dict[str, float]:
+    """Elbow stack corners in the cone; round elbow plan, square stack edge (conservative)."""
+    e = rot((0, A), th)
+    r0 = socket()["r_mouth"]
+    slope = math.tan(math.radians(SOCK_HALF))
+    best = (math.inf, 0.0)
+    for a in np.linspace(0, math.pi / 2, 91):
+        r = math.hypot(e[0] + RING * math.cos(a), STACK / 2)
+        z_wall = (r0 - r) / slope               # height above the mouth where the cone has radius r
+        z_e = z_wall - RING * math.sin(a)       # elbow center height for this contact
+        if z_e < best[0]:
+            best = (z_e, r)
+    return {"elbow_z": best[0], "r": best[1], "apex_z": best[0] + e[1], "pivot_z": best[0] - e[1]}
+
+
+def socket() -> dict[str, float]:
+    e = rot((0, A), theta_for(GRIP_MAX_R))
+    r_mouth = max(math.hypot(e[0] + RING * math.cos(a), STACK / 2)
+                  + (SEAT_Z + RING * math.sin(a)) * math.tan(math.radians(SOCK_HALF))
+                  for a in np.linspace(0, math.pi / 2, 91))
+    r_bore = math.hypot(RING, STACK / 2) + SOCK_CLR
+    return {"r_mouth": r_mouth, "r_bore": r_bore,
+            "cone_h": (r_mouth - r_bore) / math.tan(math.radians(SOCK_HALF))}
+
+
+def lock_slip(th: float) -> float:
+    """How far a tip can open before a seated elbow meets the cone, fixed line (mm).
+    The apex is held: opening moves the elbow out AND up, both into the wall."""
+    s = seat(th)
+    r0, slope = socket()["r_mouth"], math.tan(math.radians(SOCK_HALF))
+    clr = 0.3                                   # hole play, two pins (0.1 mm each) and print error
+    t = th
+    while t < 80:
+        t += 0.05
+        e = rot((0, A), t)
+        z_e = s["apex_z"] - e[1]
+        pen = max(math.hypot(e[0] + RING * math.cos(a), STACK / 2)
+                  - (r0 - (z_e + RING * math.sin(a)) * slope) for a in np.linspace(0, 1.57, 46))
+        if pen > clr:
+            break
+    return tip_x(t) - tip_x(th)
+
+
+def stress(th: float, load: float) -> dict[str, float]:
+    """One arm (two plates) carries half the load at its tip plus the grip force."""
+    n = grip_force(th, load)
+    p = rot(TIP, th)
+    m_pivot = abs(p[0]) * load / 2 + abs(p[1]) * n
+    t = 2 * T
+    b = 6.4                                     # pivot ring width
+    i_net = t * (b ** 3 - HOLE_D ** 3) / 12
+    link = load / 2 / math.cos(math.radians(th))
+    # inside corner of the claw: tip force on the lever from the shank
+    m_claw = math.hypot(load / 2, n) * (TIP[0] + W_ARM / 2)
+    shank = min(arm_outline().intersection(LineString([(-20, z), (20, z)])).length
+                for z in np.arange(-L_TIP + 4.0, -4.0, 0.25))
+    m_shank = math.hypot(load / 2, n) * math.hypot(TIP[0] + SHANK_BOW, L_TIP - 4.0)
+    pivot = math.hypot(link * 2, n)
+    return {"arm": m_pivot * b / 2 / i_net, "claw": m_claw / (t * 4.5 ** 2 / 6),
+            "shank": m_shank / (t * shank ** 2 / 6),
+            "link": link / (T * (2 * RING - HOLE_D)),
+            "bearing": pivot / (2 * T * PIN_D),
+            "pin_shear": pivot / 2 / (math.pi / 4 * PIN_D ** 2)}
+
+
+def layer_clash(th: float) -> float:
+    """Overlap of parts that share a layer, away from their common pin (mm2)."""
+    arm_a, arm_b = place(arm_outline(), th), place(arm_outline(), th, True)
+    link_a, link_b = link_at(th), link_at(th, True)
+    # side layers: arm B with the links of arm A's elbow; center: the mirror image
+    return max(arm_b.intersection(link_a).area, arm_a.intersection(link_b).area)
+
+
+def extrude(poly, z0: float):
+    import manifold3d as m3  # type: ignore[import-not-found]
+    import trimesh
+    poly = orient(poly, 1.0)                    # outside counter-clockwise, holes clockwise
+    rings = [np.array(r.coords)[:-1] for r in (poly.exterior, *poly.interiors)]
+    cs = m3.CrossSection(rings)
+    mesh = m3.Manifold.extrude(cs, T).translate((0, 0, z0)).to_mesh()
+    return trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts))
+
+
+def assembly(th: float, knob=False):
+    """(name, color, mesh) list in the pivot frame, X open, Y stack, Z up."""
+    import trimesh
+    tf = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]])
+    red, dark, pin = (0.80, 0.16, 0.14), (0.22, 0.24, 0.28), (0.75, 0.75, 0.78)
+    arm, out = arm_outline(), []
+    for k in (-1, 0):
+        out.append(("arm A", red, extrude(place(arm, th), k * T)))
+    for k in (-2, 1):
+        out.append(("arm B", dark, extrude(place(arm, th, True), k * T)))
+        out.append(("link A", dark, extrude(link_at(th), k * T)))
+    out.append(("link B", red, extrude(link_at(th, True), -T)))
+    e = rot((0, A), th)
+    out.append(("spacer", pin, extrude(translate(spacer_outline(), -e[0], e[1]), 0.0)))
+    for x, z in ((0, 0), (e[0], e[1]), (-e[0], e[1]), (0, apex_z(th))):
+        c = trimesh.creation.cylinder(PIN_D / 2, STACK, sections=24)
+        c.apply_translation((x, z, 0))
+        out.append(("pin", pin, c))
+    for _, _, m in out:
+        m.apply_transform(tf)
+    if knob:
+        b = trimesh.creation.icosphere(3, KNOB_R)
+        out.append(("knob", (0.85, 0.65, 0.2), b))
+    return out
+
+
+def write() -> None:
+    for name, poly in (("cargo_hook_arm", arm_outline()), ("cargo_hook_link", link_outline()),
+                       ("cargo_hook_spacer", spacer_outline())):
+        extrude(poly, 0.0).export(STL_DIR / f"{name}.stl")
+        print(f"wrote {name}.stl")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--write", action="store_true")
+    args = ap.parse_args()
+    fails: list[str] = []
+
+    def check(ok: bool, text: str) -> None:
+        print(("PASS  " if ok else "FAIL  ") + text)
+        if not ok:
+            fails.append(text)
+
+    m, so = masses(), socket()
+    th_ball, th_neck, th_max = (theta_for(r) for r in (KNOB_R, NECK_R, GRIP_MAX_R))
+    print(f"hook {m['total']:.1f} g ({m['total'] / 28.3495:.2f} oz); arm {m['arm']:.2f} g, "
+          f"link {m['link']:.2f} g; angles: shut {TH_CLOSED:.1f}, neck {th_neck:.1f}, "
+          f"knob {th_ball:.1f}, widest {th_max:.1f} deg")
+    clash = max(layer_clash(t) for t in np.arange(TH_CLOSED, th_max + 5, 1.0))
+    check(clash < 0.01, f"motion: same-layer overlap {clash:.2f} mm2, shut to "
+          f"{th_max + 5:.0f} deg")
+    ths = np.arange(TH_CLOSED, th_ball, 0.5)
+    om = [opening_margin(float(t)) for t in ths]
+    check(min(om) > 1.5, f"opens on the knob under its own weight: worst margin {min(om):.2f} "
+          f"at {ths[int(np.argmin(om))]:.1f} deg (friction {MU} ASSUMED)")
+    knob = Point(0.0, knob_z(th_neck)).buffer(KNOB_R)
+    foul = place(arm_outline(), th_neck).intersection(knob).area
+    check(foul < 0.05, f"knob seated on the claws, arms clear of it: overlap {foul:.2f} mm2")
+    wall = [arm_outline().intersection(LineString([(-20, z), (20, z)])).length
+            for z in np.arange(-L_TIP + 4.0, -4.0, 0.25)]
+    check(min(wall) > 3.0, f"narrowest shank {min(wall):.1f} mm")
+    g = -d(potential, th_ball)
+    print(f"      slack line, knob inside: gravity {'opens' if g > 0 else 'shuts'} the claws "
+          f"({abs(g) * 1e-3 * G:.3f} N*mm)")
+    room = -float(rot(TIP, th_ball)[1]) - 3.2 - 2 * KNOB_R
+    check(room > 1.0, f"knob fits under the pivot: {room:.1f} mm spare below it as the claws shut")
+    for half, name in ((NECK_R, "1/4 in neck"), (GRIP_MAX_R, "widest neck")):
+        th = theta_for(half)
+        n = grip_force(th, PAYLOAD_N)
+        check(n > 0, f"{name}: tension shuts the claws, {n:.1f} N each side at 8 oz")
+        slip = lock_slip(th)
+        lip = KNOB_R - NECK_R
+        check(slip < lip / 2, f"{name}: socket stops the claws after {slip:.2f} mm each side "
+              f"({lip:.2f} mm would free the knob)")
+        st = stress(th, SHED_HI)
+        worst = max(st, key=lambda k: st[k])
+        fos = min(SY / st[k] if k != "pin_shear" else 0.577 * SY / st[k] for k in st)
+        check(fos > 2.0, f"{name}: factor {fos:.1f} on yield at {SHED_HI} N, highest {worst} "
+              f"{st[worst]:.0f} MPa")
+    n25 = PAYLOAD_N * N_SLUNG
+    print(f"      8 oz at {N_SLUNG} g pulls {n25:.1f} N; clutch sheds by {SHED_HI} N")
+    phi = math.degrees(math.atan(MU))
+    check(SOCK_HALF > phi + 10, f"clean drop: socket half angle {SOCK_HALF:.0f} deg against a "
+          f"{phi:.1f} deg friction angle, so the elbows cannot wedge")
+    ap_hi = max(seat(float(t))["apex_z"] for t in np.linspace(theta_for(NECK_R), th_max, 20))
+    ap_shut = seat(TH_CLOSED)["apex_z"]
+    top = max(ap_hi, ap_shut) + RING + 0.5
+    print(f"socket: mouth radius {so['r_mouth']:.2f}, cone {so['cone_h']:.2f} high at "
+          f"{SOCK_HALF:.0f} deg half angle, bore radius {so['r_bore']:.2f} to {top:.2f}, "
+          f"eyelet to {top + EYELET:.2f} mm above the belly's outside face")
+    check(so["r_mouth"] + SOCKET_WALL <= KEEPOUT_R,
+          f"socket radius {so['r_mouth'] + SOCKET_WALL:.1f}"
+          f" inside the {KEEPOUT_R:.0f} mm reservation")
+    for th, name in ((TH_CLOSED, "empty"), (th_neck, "on the knob")):
+        low = seat(th)["pivot_z"] + place(arm_outline(), th).bounds[1]
+        print(f"      stowed {name}: hook hangs {-low:.1f} mm ({-low / IN:.2f} in) below the belly")
+    if args.write:
+        write()
+    print("RESULT", "FAIL" if fails else "PASS")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 88259050.7633,
-   "T_W": 0.909879,
+   "I_pitch_gmm2": 88376438.717488,
+   "T_W": 0.907715,
    "cg": [
-    -0.052679,
-    349.626769,
-    154.084994
+    -0.052554,
+    349.602437,
+    153.884934
    ],
-   "k_pitch_mm": 113.291,
-   "mass_g": 6876.515562
+   "k_pitch_mm": 113.231372,
+   "mass_g": 6892.915562
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 88649636.776476,
-   "T_W": 0.896966,
+   "I_pitch_gmm2": 88768252.440039,
+   "T_W": 0.894862,
    "cg": [
-    -0.051932,
-    349.187841,
-    154.580525
+    -0.05181,
+    349.164883,
+    154.382136
    ],
-   "k_pitch_mm": 112.732808,
-   "mass_g": 6975.515562
+   "k_pitch_mm": 112.675825,
+   "mass_g": 6991.915562
   },
   "hover_4000": {
-   "I_pitch_gmm2": 86107224.741672,
-   "T_W": 0.92711,
+   "I_pitch_gmm2": 86235779.72869,
+   "T_W": 0.924862,
    "cg": [
-    -0.053677,
-    349.516775,
-    158.064853
+    -0.053547,
+    349.49225,
+    157.851366
    ],
-   "k_pitch_mm": 112.955982,
-   "mass_g": 6748.715562
+   "k_pitch_mm": 112.90317,
+   "mass_g": 6765.115562
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94997145.842643,
-   "T_W": 0.924644,
+   "I_pitch_gmm2": 95124827.229375,
+   "T_W": 0.922408,
    "cg": [
-    -0.053534,
-    340.355151,
-    158.336896
+    -0.053405,
+    340.352842,
+    158.123318
    ],
-   "k_pitch_mm": 118.485803,
-   "mass_g": 6766.715562
+   "k_pitch_mm": 118.421984,
+   "mass_g": 6783.115562
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094997,
-  "I_lbm_in2": 324.621842,
+  "I_kg_m2": 0.095125,
+  "I_lbm_in2": 325.058152,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.664795
+  "k_pitch_in": 4.662283
  },
  "rows_hover": [
   {
@@ -1218,6 +1218,54 @@
    "name": "SHIM-WINCH-CLUTCH",
    "ref": "SHIM-WINCH-CLUTCH",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    70.0
+   ],
+   "kind": "BOM",
+   "mass_g": 13.28,
+   "name": "HOOK-ARM-304",
+   "ref": "HOOK-ARM-304",
+   "source": "BOM Unit_Mass_g; ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    70.0
+   ],
+   "kind": "BOM",
+   "mass_g": 2.49,
+   "name": "HOOK-LINK-304",
+   "ref": "HOOK-LINK-304",
+   "source": "BOM Unit_Mass_g; ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    70.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.23,
+   "name": "HOOK-SPACER-304",
+   "ref": "HOOK-SPACER-304",
+   "source": "BOM Unit_Mass_g; ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    70.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.4,
+   "name": "PIN-HOOK-0625",
+   "ref": "PIN-HOOK-0625",
+   "source": "BOM Unit_Mass_g; ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)"
   },
   {
    "cg": [
@@ -2769,7 +2817,7 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2374.726857,
+  "BOM": 2391.126857,
   "GAP": 398.6984,
   "NACELLE": 2107.888945,
   "PRINT": 1867.401359

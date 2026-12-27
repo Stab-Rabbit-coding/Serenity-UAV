@@ -602,6 +602,58 @@
       "Notes": "2026-12-26, Brief S7-PAWL C. One 0.002 in shim moves the shed load about 7 %. Size to be matched to stock. Mass ESTIMATE."
     },
     {
+      "Ref": "HOOK-ARM-304",
+      "Description": "Cargo hook arm, 0.060 in 304 stainless sheet, two center and two side plates — gravity scissor claw",
+      "Category": "Structural Hardware",
+      "Qty": "4",
+      "Unit_Mass_g": "3.32",
+      "Total_Mass_g": "13.28",
+      "Supplier": "Laser-cut sheet, shop to be selected",
+      "Supplier_PN_or_Search": "airframe/stls/fuselage/cargo/cargo_hook_arm.stl outline",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Owner 2026-12-27: passive gravity claw. tools/cargo_hook_fit.py. Mass from geometry. Price and supplier not yet sourced."
+    },
+    {
+      "Ref": "HOOK-LINK-304",
+      "Description": "Cargo hook link, 0.060 in 304 stainless sheet — elbow to apex",
+      "Category": "Structural Hardware",
+      "Qty": "3",
+      "Unit_Mass_g": "0.83",
+      "Total_Mass_g": "2.49",
+      "Supplier": "Laser-cut sheet, shop to be selected",
+      "Supplier_PN_or_Search": "airframe/stls/fuselage/cargo/cargo_hook_link.stl outline",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Owner 2026-12-27: passive gravity claw. tools/cargo_hook_fit.py. Mass from geometry. Price and supplier not yet sourced."
+    },
+    {
+      "Ref": "HOOK-SPACER-304",
+      "Description": "Cargo hook spacer, 0.060 in 304 stainless — fills the single-link elbow",
+      "Category": "Hardware",
+      "Qty": "1",
+      "Unit_Mass_g": "0.23",
+      "Total_Mass_g": "0.23",
+      "Supplier": "Laser-cut sheet, shop to be selected",
+      "Supplier_PN_or_Search": "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl outline",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Owner 2026-12-27: passive gravity claw. tools/cargo_hook_fit.py. Mass from geometry. Price and supplier not yet sourced."
+    },
+    {
+      "Ref": "PIN-HOOK-0625",
+      "Description": "Hook pin, 1/16 in dia x 1/4 in, 18-8 stainless — press fit in the side plates",
+      "Category": "Hardware",
+      "Qty": "4",
+      "Unit_Mass_g": "0.1",
+      "Total_Mass_g": "0.4",
+      "Supplier": "To be selected",
+      "Supplier_PN_or_Search": "1/16 in x 1/4 in 18-8 stainless dowel pin",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Owner 2026-12-27: passive gravity claw. tools/cargo_hook_fit.py. Mass from geometry. Price and supplier not yet sourced."
+    },
+    {
       "Ref": "KEEPER-WINCH",
       "Description": "Keeper bar, 1mm aluminium, pedestal-to-pedestal — winch independent secondary capture",
       "Category": "Hardware",
