@@ -43,7 +43,7 @@ TAIL = os.path.join(CARGO, "chin_node_tail_bar.stl")
 TOE = os.path.join(CARGO, "chin_node_toe.stl")
 GAP = 2.0          # static gap, cargo_layout_fit nodes
 SHELF_GAP = 0.3    # shelf over the chin floor: a fixed plate on four bosses
-TRAY_Z0 = 170.5    # twin_head_pack_fit: TRAY_ZC - TRAY_H / 2
+TRAY_Z0 = 170.5 - 2.4  # underside: twin_head_pack_fit TRAY_ZC - TRAY_H / 2, less the floor (RAIL_T)
 FE_POWER_Y0 = 318.0  # cargo_duct_layout_fit Flight Engineer power module, forward face
 G_ULT = 3.0 * 79.4  # factor 3.0 on the 79.4 g limit load (docs/BAY_A_FWD_LAYOUT.md section 3)
 ALLOW = 86.0 - 6.0  # MPa [REF-MAT-019], X-Y
@@ -137,7 +137,7 @@ def way_out(shelf: trimesh.Trimesh, hull, path=EXIT_PATH) -> tuple[float, tuple]
     for b in cd.kept_boxes():                             # tilt drives and aft nodes
         if "N1" not in b.name and "chin" not in b.name:
             world += clf.to_man(clf.box(b.x0, b.x1, b.y0, b.y1, b.z0, b.z1))
-    world += clf.to_man(clf.box(-34.75, 34.75, 163, 283, TRAY_Z0, TRAY_Z0 + 41))
+    world += clf.to_man(clf.box(-34.75, 34.75, 163, 283, TRAY_Z0, TRAY_Z0 + 43.4))
     world += clf.to_man(clf.box(-27.5, 27.5, FE_POWER_Y0, FE_POWER_Y0 + 57, 163, 208))
     py = clf.NF_HOLES[0][1] + 3.5
     pz = float(trimesh.load(TOE, force="mesh").bounds[0][2])

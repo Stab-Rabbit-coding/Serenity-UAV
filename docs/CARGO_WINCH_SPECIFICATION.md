@@ -438,7 +438,11 @@ fingertip over the claws in the recess and pull down, then slide the ring aft.
 
 > **CAUTION:** The winch shall be inhibited while the hook is in the pocket. Paying out piles loose line
 > in the bay, and reeling in pulls the hook against the pocket up to the shed load. Nothing senses this
-> state yet (WBS CARGO-HOOK-STOW).
+> state.
+
+**Winch inhibit, PROVISIONAL** (not yet confirmed by the owner; not yet in firmware). The winch gateway shall
+refuse every winch command unless a cargo flight is set and the crew has confirmed that the hook is out of
+its pocket. The default at power-up shall be off. This adds no parts, but it relies on the crew's check.
 
 If the fingers fail, the hook stays on the line and hangs just below the belly.
 
