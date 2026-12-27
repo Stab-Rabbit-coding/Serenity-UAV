@@ -780,6 +780,17 @@ Derivation: `docs/LANDING_GEAR_ANALYSIS.md` §4.8. Gate:
     none is quantified. Needs CFD or a bench hover; no number is asserted.
     **BLOCKS first flight.**
 
+- [ ] **LG-32 The 3.0 in gear is below the minimum safe belly clearance (Theme G; found
+    2026-12-27).** `tools/landing_gear_ground_clearance.py` on main after PR 354 says FAIL. The
+    minimum safe belly clearance is 3.172 in (80.56 mm) and the 3.0 in gear gives 3.150 in
+    (80.0 mm). The surplus over the reserve budget at 5 deg is −0.026 in (−0.66 mm), at worst
+    azimuth 357 deg, port, with first contact fore-port. The pivot shift onto the nacelle CG
+    (PR 354, owner 2026-12-27, PIVOT_Z_64_F1 104.55 mm) added −0.003 in (−0.08 mm) of that.
+    Before PR 354 the same tool read −0.023 in (−0.58 mm) and a 3.169 in (80.47 mm) minimum, so
+    most of the shortfall came first (when it started is not traced). Size the fix here: a longer
+    leg, a lower reserve item with a reason, or less nozzle drop in hover. Then re-run the tool.
+    Theme N does not change the gear.
+
 - [x] **LG-31 — CLOSED 2026-09-21, found already resolved.** Re-checked against
     the current file: `serenity_assembly.py` already wires in
     `lg_r6_3_0in_hull_legs.stl` (the 1.5 in compound is explicitly commented
