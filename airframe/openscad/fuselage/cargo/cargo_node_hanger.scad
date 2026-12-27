@@ -3,8 +3,11 @@
 // cargo_node_hanger.scad -- roof hanger and slide-in carrier for aft avionics nodes N2 and N4.
 //
 // WBS NODE-SADDLE.  Replaces the pouch saddle that hung on the retired battery cradle.  Each node
-// is a bare PocketBeagle 2 Industrial and cape: 55 x 35 mm boards, four corner holes 3 mm in from
-// each edge (Pilot.kicad_pcb, TACCO.kicad_pcb).  It screws to the carrier on the bench.  The
+// is a bare PocketBeagle 2 Industrial and cape: 55 x 35 mm boards, four cape corner holes 3 mm in
+// from each edge (Pilot.kicad_pcb, TACCO.kicad_pcb).  The cape's outer face goes toward the carrier
+// and its #0-80 socket heads sit under the PB2-I, which plugs on last (see
+// tools/gen_bay_a_fwd_mounts.py; cape holes 1.8 mm, WBS NODE-CAPE-HOLES).  CN3's cape stands with its
+// board X = 55 end up, FC3's with its X = 0 end up, so the tall parts meet their windows.  The
 // carrier then slides up between two hangers and one #2-56 screw, driven from below through the
 // belly panel opening, locks it.  Station: tools/cargo_duct_layout_fit.py (node N2 / node N4).
 //
@@ -30,9 +33,9 @@ SIDE = -1;
 
 BL = 55.0; BW = 35.0; HI = 3.0;       // board along Z, along Y, hole inset
 BY0 = 384.0; BZ0 = 164.5;             // board forward edge, bottom edge
-STACK = 16.0;                         // PB2-I plus cape, both component sides (22 less old foam)
+STACK = 1.6 + 2.54 + 9.0;             // cape PCB, strip insulator, PB2-I (calipers 2026-12-27)
 XP0 = 30.4; TP = 2.0;                 // carrier inboard face |X|, thickness
-SO = 2.0;                             // standoff height
+SO = 5.0;                             // post height, clears the side-entry connectors
 CUP = [35.0, 397.7]; ZC = 225.9;      // antenna cup centre, top of the foot (cup floor underside 226.0)
 ZT = 222.0;                           // top of carrier, bottom of the feet
 SLIP = 0.25;                          // carrier in groove, per side
@@ -45,6 +48,7 @@ SHELF = 2.0;
 SX = [24.5, 41.5];                    // foot screws |X|
 SY = [388.0, 407.5];                  // foot screws Y, forward and aft hanger
 SC = fs_clear(FS_2_56); NUT = fs_nut_af(FS_2_56) / cos(30) + 0.3;
+SB = fs_clear(FS_0_80); NUTB = fs_nut_af(FS_0_80) / cos(30) + 0.3;   // board screws
 LX = 38.0;                            // lock screw |X|, aft hanger only
 // The tilt brake, its guide and the worm wheel sit just outboard of the forward hanger (|X| from
 // 35.1, Z 128 to 193, up to Y 404), so nothing on it passes XF below ZF.
@@ -64,9 +68,12 @@ module carrier() difference() {
             // weight and cooling windows; the top one also clears the antenna connector
             translate([XP0 - 1, BY0 + 7, BZ0 + 5]) cube([TP + 2, BW - 14, 19]);
             translate([XP0 - 1, BY0 + 7, BZ0 + 29]) cube([TP + 2, BW - 14, 40]);
+        // window for Pilot's J-PWM (FC3, port)
+        translate([XP0 - 1, BY0 + BW - 8.5, BZ0 + BL - 28.8]) cube([TP + 2, 6.7, 22]);
         }
         for (y = [HI, BW - HI], z = [HI, BL - HI])
-            xhole(BY0 + y, BZ0 + z, XP0 - SO, SO + 0.1, 6.0);
+            translate([XP0 - SO, BY0 + y, BZ0 + z]) rotate([0, 90, 0])
+                cylinder(h = SO + 0.1, d1 = 4.4, d2 = 6.0);   // tapered off the cape's nearest pads
         // shelf under the hangers, takes the lock screws
         translate([XP0, RY[0] - RW, ZB - SHELF])
             cube([XF - XP0, RY[1] - RY[0] + 2 * RW, SHELF]);
@@ -75,7 +82,8 @@ module carrier() difference() {
         translate([XP0, BY0 + 6, ZB - SHELF]) cube([TP + 1.4, BW - 12, 5]);
     }
     for (y = [HI, BW - HI], z = [HI, BL - HI]) {
-        xhole(BY0 + y, BZ0 + z, XP0 - SO - 1, 20, SC);
+        xhole(BY0 + y, BZ0 + z, XP0 - SO - 1, 20, SB);
+        translate([XP0 + TP - 1.6, BY0 + y, BZ0 + z]) rotate([0, 90, 0]) cylinder(h = 2, d = NUTB, $fn = 6);
     }
     zhole(LX, LY, ZB - SHELF - 1, SHELF + 2, SC);
 }

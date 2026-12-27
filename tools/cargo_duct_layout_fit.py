@@ -92,7 +92,7 @@ FE_LOGIC = (60.0, 40.0, 18.0)  # logic module, "about 60 x 40 x 18 mm" (plan Sum
 # Re-laid on edge under R16 (plan OQ6); envelopes from the kept boxes of cargo_layout_fit and OQ6:
 # N2/N4 with boards, carrier and roof hangers: X (inboard, outboard), Y, Z of the exported meshes
 CARRIER_X = (12.4, 41.2)  # the part that leaves through the belly panel
-AFT_NODE = (12.4, 45.5, 379.0, 424.0, 161.4, 225.9)
+AFT_NODE = (12.2, 45.5, 379.0, 424.0, 161.4, 225.9)
 OBSERVER_EDGE = (20.0, 50.0, 62.0)  # 46 x 58 board plus its open mount frame, 2026-12-27
 #                                    (OQ6; ASSUMED)
 RELAID = ("node N2", "node N4", "observer")
