@@ -16,7 +16,7 @@
     "source": "[SRC] REF-SENSOR-042, samtec_tsm_catalog.pdf: insulator 0.100 in, lead style -04 post 0.120 in, the shortest offered. The insulator and the posts are on the same side of the cape."
   },
   "stacking": {
-    "rule": "Cape pins fully inserted in the PB2-I sockets, header insulator flush on the socket face, no other gap (owner, 2026-12-27; the reading of 'flush' is to be confirmed).",
+    "rule": "Cape pins fully inserted in the PB2-I sockets, header insulator flush on the socket face, no other gap (owner, 2026-12-27, confirmed by decision card).",
     "cape_to_pb2_gap": 5.54,
     "height_margin": 0.5,
     "source": "[CALC] receptacle_h + insulator. Tallest cape part under the PB2-I = gap less margin = 5.04 mm, less over the obstructions."
