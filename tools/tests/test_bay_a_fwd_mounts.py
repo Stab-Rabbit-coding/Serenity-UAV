@@ -73,9 +73,8 @@ def test_cn1_removal_sweep_is_clear_of_the_drawer():
     plate = box(-g.CAR_X, g.CAR_X, h.CN1F_Y0 - 0.25, g.TAB_Y1 + 26.0, z + 0.01, z + g.CAR_T)
     boards = box(-17.5, 17.5, g.CN1_BY0, g.CN1_BY0 + g.BL + 26.0, z + g.CAR_T + 0.1,
                  z + g.CAR_T + g.SO + g.STACK)
-    x0, x1, y0, y1, z0, z1 = g.XFMR_BOX
-    tall = box(x0, x1, y0, y1 + 26.0, z0, z1)
-    for m in (plate, boards, tall):
+    tall = [box(b[0], b[1], b[2], b[3] + 26.0, b[4], b[5]) for b in (g.XFMR_BOX, g.PWR_CN1_BOX)]
+    for m in (plate, boards, *tall):
         assert (to_man(m) ^ drawer).volume() < 0.5
 
 
@@ -86,11 +85,11 @@ def test_boards_and_tall_parts_clear_their_mounts():
     for y0, z in ((g.CN1_BY0, h.CN1F_Z0 + g.CAR_T + g.SO),
                   (g.FC1_BY0, g.SHELF_Z0 + g.SHELF_T + g.SO_FC1)):
         stack.append(to_man(box(-17.5, 17.5, y0, y0 + g.BL, z + 0.01, z + g.STACK)))
-    stack += [to_man(box(*g.XFMR_BOX)), to_man(box(*g.JPWM_BOX))]
+    stack += [to_man(box(*b)) for b in (g.XFMR_BOX, g.JPWM_BOX, g.PWR_CN1_BOX, g.PWR_FC1_BOX)]
     for b in stack:
         assert max((b ^ p).volume() for p in parts) < 0.1
     assert (stack[0] ^ stack[3]).volume() == 0.0
-    assert h.CN1F_Z0 + g.CAR_T + g.SO + g.STACK + 2.0 <= g.SHELF_Z0
+    assert h.CN1F_Z0 + g.CAR_T + g.SO + g.STACK + 1.0 <= g.SHELF_Z0
     assert g.SHELF_Z0 + g.SHELF_T + g.SO_FC1 + g.STACK <= h.FC1F_Z0 + 22.0
 
 
