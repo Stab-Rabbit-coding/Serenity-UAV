@@ -153,7 +153,11 @@ NODE_ST = {
     "simon": ((mlf.SIMON_XC, 0.5 * (mlf.SIMON_Y0 + mlf.SIMON_Y1), mlf.SIMON_ZC),
               "middle_layout_fit SIMON_* (stern stack)"),
 }
-FE_ST = ((mlf.FE_XC, mlf.FE_FOOT_YC, mlf.FE_ZC), "middle_layout_fit FE_CAN_*")
+# 2026-12-27: the box is two modules in the cargo duct (TEDF-06), no longer at the middle station.
+# Board mass split by envelope volume, 77 % power and 23 % logic (ASSUMED); fuses, shunts, cover
+# and hardware ride with the power module.
+FE_POWER_ST = ((0.5, 346.5, 185.5), "cargo_duct_layout_fit Flight Engineer power module")
+FE_ST = ((0.4, 358.4, 188.6), "cargo_duct_layout_fit Flight Engineer modules, 77/23 by volume")
 BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
             0.5 * (clf.BATT_Z0 + clf.BATT_Z1)), "cargo_layout_fit BATT_*")
 # H1-B (owner 2026-12-19): winch on the belly panel, fairlead under the tilt pivot.  Drum axis
@@ -322,9 +326,9 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "POST-FWD-49": (1, NAV_POST_F),
     "POST-AFT-49": (1, NAV_POST_A),
     "Flight Engineer": (1, FE_ST),
-    "FUSE-MAIN-150A": (1, FE_ST),
-    "FUSE-ESC-40A": (4, FE_ST),
-    "SHUNT-1MOHM": (5, FE_ST),
+    "FUSE-MAIN-150A": (1, FE_POWER_ST),
+    "FUSE-ESC-40A": (4, FE_POWER_ST),
+    "SHUNT-1MOHM": (5, FE_POWER_ST),
     "SPT5425LV-WINCH-LS2": (0, WINCH_ST),   # replaced 2026-12-20 by STS3032-WINCH
     "STS3032-WINCH": (1, WINCH_SERVO_ST),
     "SOL-CATCH-5V": (1, WINCH_SOL_ST),
@@ -418,11 +422,11 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     # of the cargo-duct boxes of cargo_duct_layout_fit.py (TEDF-06).
     "MOTOR-QF2822-2300KV-TAIL": (1, ((X_CL, 582.3, 165.25), "rear_cone_layout_fit motor")),
     "ROTOR-QX64-12B-TAIL": (1, ((X_CL, 620.65, 165.25), "rear_cone_layout_fit rotor")),
-    "OSESC-TAIL": (1, ((-7.5, 324.5, 195.0),
+    "OSESC-TAIL": (1, ((28.5, 324.5, 110.0),
                        "cargo_duct_layout_fit tail speed controller box centre")),
-    "SERVO-RCS-VALVE": (3, [((16.75, 320.5, 104.25), "cargo_duct_layout_fit RCS servo 1"),
-                            ((-17.25, 320.5, 104.25), "cargo_duct_layout_fit RCS servo 2"),
-                            ((30.75, 322.25, 100.5), "cargo_duct_layout_fit RCS servo 3")]),
+    "SERVO-RCS-VALVE": (3, [((-15.25, 320.5, 116.25), "cargo_duct_layout_fit RCS servo 1"),
+                            ((-29.25, 320.5, 102.25), "cargo_duct_layout_fit RCS servo 2"),
+                            ((5.5, 313.75, 102.25), "cargo_duct_layout_fit RCS servo 3")]),
 }
 
 # BOM mass overrides with the measurement behind them.
@@ -553,7 +557,7 @@ GAPS = [
     # off-board EMI hardening (owner 2026-12-27).  The FE still needs its mounting hardware and
     # an insulating cover: its bus bars and fuses carry the full battery current.
     ("FE insulating cover (0.5 mm sheet) + hardware",
-     mlf.guard_mass() + mlf.M_FE_HW, FE_ST,
+     mlf.guard_mass() + mlf.M_FE_HW, FE_POWER_ST,
      "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet"),
     ("Roof arming plug: four 5.7 mm contacts, copper bridges and bars", 66.0,
      ((0.0, 176.0, 230.0), "tools/generate_arming_plug.py plug centre"),
@@ -607,7 +611,7 @@ GAPS = [
      "ESTIMATE: envelope x PA CF"),
     ("Tail EDF hub fairing (shell)", 1.81, ((X_CL, 633.0, 165.25), TAIL_SRC),
      "ESTIMATE: envelope x PA CF"),
-    ("RCS servo gateway (CAN edge)", 6.0, ((-24.2, 320.75, 186.5),
+    ("RCS servo gateway (CAN edge)", 6.0, ((-4.25, 346.5, 217.2),
                                            "cargo_duct_layout_fit RCS gateway box centre"),
      "ESTIMATE 6 g, as CAN-PERIPH-GW-DOOR -- no BOM row"),
     ("Structural epoxy (West System 105/206 + 406), bonded joints", 40.0,

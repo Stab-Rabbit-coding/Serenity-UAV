@@ -1,47 +1,47 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 90800041.310165,
+   "I_pitch_gmm2": 88232044.824403,
    "T_W": 0.90257,
    "cg": [
-    -0.2837,
-    352.667652,
-    153.629219
+    -0.049948,
+    349.313572,
+    153.893788
    ],
-   "k_pitch_mm": 114.447765,
+   "k_pitch_mm": 112.817758,
    "mass_g": 6932.205251
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 91213039.519633,
+   "I_pitch_gmm2": 88622080.558168,
    "T_W": 0.889862,
    "cg": [
-    -0.279706,
-    352.189384,
-    154.127243
+    -0.049245,
+    348.88253,
+    154.388086
    ],
-   "k_pitch_mm": 113.897339,
+   "k_pitch_mm": 112.268025,
    "mass_g": 7031.205251
   },
   "hover_4000": {
-   "I_pitch_gmm2": 88677402.30757,
+   "I_pitch_gmm2": 86091067.166743,
    "T_W": 0.919522,
    "cg": [
-    -0.289029,
-    352.615672,
-    157.567946
+    -0.050886,
+    349.198595,
+    157.837484
    ],
-   "k_pitch_mm": 114.159326,
+   "k_pitch_mm": 112.482241,
    "mass_g": 6804.405251
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 97957178.103035,
+   "I_pitch_gmm2": 94947119.766855,
    "T_W": 0.917096,
    "cg": [
-    -0.288266,
-    343.520656,
-    157.839079
+    -0.050752,
+    340.112595,
+    158.107905
    ],
-   "k_pitch_mm": 119.825535,
+   "k_pitch_mm": 117.970153,
    "mass_g": 6822.405251
   }
  },
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.097957,
-  "I_lbm_in2": 334.736789,
+  "I_kg_m2": 0.094947,
+  "I_lbm_in2": 324.450894,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.717541
+  "k_pitch_in": 4.644494
  },
  "rows_hover": [
   {
@@ -1125,51 +1125,51 @@
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.4,
+    358.4,
+    188.6
    ],
    "kind": "BOM",
    "mass_g": 158.0,
    "name": "Flight Engineer",
    "ref": "Flight Engineer",
-   "source": "BOM Unit_Mass_g; middle_layout_fit FE_CAN_*"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer modules, 77/23 by volume"
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.5,
+    346.5,
+    185.5
    ],
    "kind": "BOM",
    "mass_g": 8.0,
    "name": "FUSE-MAIN-150A",
    "ref": "FUSE-MAIN-150A",
-   "source": "BOM Unit_Mass_g; middle_layout_fit FE_CAN_*"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.5,
+    346.5,
+    185.5
    ],
    "kind": "BOM",
    "mass_g": 8.0,
    "name": "FUSE-ESC-40A",
    "ref": "FUSE-ESC-40A",
-   "source": "BOM Unit_Mass_g; middle_layout_fit FE_CAN_*"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.5,
+    346.5,
+    185.5
    ],
    "kind": "BOM",
    "mass_g": 10.0,
    "name": "SHUNT-1MOHM",
    "ref": "SHUNT-1MOHM",
-   "source": "BOM Unit_Mass_g; middle_layout_fit FE_CAN_*"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
   },
   {
    "cg": [
@@ -2433,9 +2433,9 @@
   },
   {
    "cg": [
-    -7.5,
+    28.5,
     324.5,
-    195.0
+    110.0
    ],
    "kind": "BOM",
    "mass_g": 52.7,
@@ -2445,9 +2445,9 @@
   },
   {
    "cg": [
-    16.8,
+    -15.2,
     320.5,
-    104.2
+    116.2
    ],
    "kind": "BOM",
    "mass_g": 7.0,
@@ -2457,9 +2457,9 @@
   },
   {
    "cg": [
-    -17.2,
+    -29.2,
     320.5,
-    104.2
+    102.2
    ],
    "kind": "BOM",
    "mass_g": 7.0,
@@ -2469,9 +2469,9 @@
   },
   {
    "cg": [
-    30.8,
-    322.2,
-    100.5
+    5.5,
+    313.8,
+    102.2
    ],
    "kind": "BOM",
    "mass_g": 7.0,
@@ -2577,15 +2577,15 @@
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.5,
+    346.5,
+    185.5
    ],
    "kind": "GAP",
    "mass_g": 24.14,
    "name": "FE insulating cover (0.5 mm sheet) + hardware",
    "ref": "GAP",
-   "source": "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet; middle_layout_fit FE_CAN_*"
+   "source": "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet; cargo_duct_layout_fit Flight Engineer power module"
   },
   {
    "cg": [
@@ -2781,9 +2781,9 @@
   },
   {
    "cg": [
-    -24.2,
-    320.8,
-    186.5
+    -4.2,
+    346.5,
+    217.2
    ],
    "kind": "GAP",
    "mass_g": 6.0,

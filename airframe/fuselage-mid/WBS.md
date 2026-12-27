@@ -1546,7 +1546,7 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
       T/W 1.21; with the 8.0 oz payload T/W 1.17, below the WA-R18 1.2 floor
       (`docs/flight_envelope.md` Rev U.3). With the planned Flight Engineer box move
       `hover_trim_rcs.py --case projected` lands the CG +0.06 in (+1.4 mm) aft, inside the R23
-      window by 0.2 mm (PASS, provisional). **CG-FWD-S9 (open, 2026-12-27):** with the roof plug and the measured feeds the same move lands 0.04 in (1.1 mm) FORWARD of the pivot, 0.09 in (2.3 mm) short of the window (FAIL); about 25 to 50 % of the move lands inside. The bay layout uses the full move, so shift the packs or other weight aft before G2. `rear_cone_layout_fit.py` and
+      window by 0.2 mm (PASS, provisional). **CG-FWD-S9 (open, 2026-12-27):** the ledger now holds the Flight Engineer at its drawn cargo-bay stations, the roof plug and the measured feeds: CG 0.03 in (0.7 mm) aft of the pivot, 0.02 in (0.6 mm) short of the window (FAIL). The two packs 0.23 to 0.53 in (6 to 13 mm) farther aft bring it inside; tray station Y 172 (0.35 in (9 mm) aft, used before Bay A moved forward) gives 1.6 mm. Settle with BAYA-FWD before G2. `rear_cone_layout_fit.py` and
       `cargo_duct_layout_fit.py` now take these rows back out of their baseline so they do not
       count them twice. Open under this item: mesh-derived masses, the FE move, the bench
       balance allowance and the G2 decision.

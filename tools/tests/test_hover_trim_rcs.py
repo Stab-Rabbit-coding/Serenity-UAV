@@ -203,23 +203,17 @@ def test_every_limit_is_printed_and_enforced(capsys):
     assert ht.report(replace(PLAN, cg_y=ht.PIVOT_Y - 5.0), PLAIN) == 2
 
 
-def test_the_full_fe_move_overshoots_the_window_and_a_partial_move_lands_inside(capsys):
-    """The ledger of 2026-12-27 (roof arming plug, measured feed run) carries its CG farther forward
-    than that of 2026-12-15, whose full Flight Engineer move just reached the R23 window.  Today the
-    full move lands forward of the window and must be reported as a failure; 40 % of it lands inside
-    (WBS TEDF-14, CG-FWD-S9)."""
-    full, part = ht.projected_case(), ht.projected_case(0.4)
-    lo, hi = ht.cg_window(full, DESIGN, ht.HOVER_THROTTLE, 1.0)
-    assert full.d < lo
-    assert 1.5e-3 < lo - full.d < 3.0e-3  # about 0.09 in (2.3 mm) short
+def test_the_ledger_with_the_drawn_flight_engineer_lands_just_forward_of_the_window(capsys):
+    """Since 2026-12-27 the ledger carries the Flight Engineer at its drawn cargo-bay stations, the
+    roof arming plug and the measured feed run.  The CG lands 0.02 in (0.6 mm) forward of the R23
+    window, and the tool shall report that as a failure (WBS TEDF-14, CG-FWD-S9)."""
+    c = ht.projected_case()
+    assert c.d == ht.ledger_case().d  # no plan delta is left
+    lo, _ = ht.cg_window(c, DESIGN, ht.HOVER_THROTTLE, 1.0)
+    assert 0.0 < lo - c.d < 1.0e-3
     assert ht.main(["--case", "projected"]) == 2
-    lo, hi = ht.cg_window(part, DESIGN, ht.HOVER_THROTTLE, 1.0)
-    assert lo < part.d < hi
     out = capsys.readouterr().out
     assert "CG shortfall" in out and "Flight Engineer box move" in out
-    # with no move at all the CG is still aft of the window
-    none = ht.projected_case(0.0)
-    assert none.d > ht.cg_window(none, DESIGN, ht.HOVER_THROTTLE, 1.0)[1]
 
 
 def test_a_radial_jet_force_is_minus_the_exhaust_direction_and_unit_length():
