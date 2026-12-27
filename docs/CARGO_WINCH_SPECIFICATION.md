@@ -376,7 +376,7 @@ this in the line-shed bench test.
 ![Hook in four positions](figures/cargo_hook.png)
 
 A scissor claw hangs on the line. It has no servo and no spring. `tools/cargo_hook_fit.py` holds the
-geometry and is the gate (PASS 2026-12-27); `tools/cargo_hook_fig.py` draws the figure.
+geometry and is the gate (PASS 2026-12-27); `--figure` draws the figure.
 
 1. **Pick up.** The hook comes down over a knob on the payload. Its own weight drives the claws apart
    on the knob. The worst opening margin is 2.4 with friction 0.30 [ASSUMED].

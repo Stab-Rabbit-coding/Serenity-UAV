@@ -17,6 +17,7 @@ drop from the socket, strength, stowed envelope.
 
     python3 tools/cargo_hook_fit.py            # gate, exit 1 on FAIL
     python3 tools/cargo_hook_fit.py --write    # also write the STLs
+    python3 tools/cargo_hook_fit.py --figure   # also draw docs/figures/cargo_hook.png
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ import math
 import sys
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 from shapely.affinity import rotate, scale, translate
@@ -35,6 +37,7 @@ from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[1]
 STL_DIR = ROOT / "airframe/stls/fuselage/cargo"
+FIGURE = ROOT / "docs/figures/cargo_hook.png"
 
 IN = 25.4
 G = 9.80665
@@ -213,8 +216,8 @@ def grip_force(th: float, load: float) -> float:
 @lru_cache(maxsize=None)
 def profile(th: float) -> np.ndarray:
     """(r, z) of the linkage outline, pivot at 0; every layer taken at the full stack width."""
-    whole = unary_union([place(arm_outline(), th), place(arm_outline(), th, True),
-                         link_at(th), link_at(th, True)])
+    whole: Any = unary_union([place(arm_outline(), th), place(arm_outline(), th, True),
+                              link_at(th), link_at(th, True)])
     ring = np.asarray(whole.segmentize(0.2).exterior.coords)
     return np.c_[np.hypot(ring[:, 0], STACK / 2), ring[:, 1]]
 
@@ -336,9 +339,124 @@ def write() -> None:
         print(f"wrote {name}.stl")
 
 
+# --- figure ------------------------------------------------------------
+RED, DARK, GREEN, GOLD, BLUE = "#c8291f", "#30343c", "#15924a", "#d9a636", "#1c3f94"
+
+
+def _fill(ax, poly, color, z, dz):
+    from matplotlib import patches
+    for g in getattr(poly, "geoms", [poly]):
+        xy = np.array(g.exterior.coords) + [0, dz]
+        ax.add_patch(patches.Polygon(xy, closed=True, fc=color, ec="white", lw=0.7, zorder=z))
+
+
+def _hook(ax, th, dz=0.0, line=22.0, slack=False):
+    from matplotlib import patches
+    arm = arm_outline()
+    _fill(ax, link_at(th, True), RED, 3, dz)
+    _fill(ax, place(arm, th), RED, 4, dz)
+    _fill(ax, link_at(th), DARK, 5, dz)
+    _fill(ax, place(arm, th, True), DARK, 6, dz)
+    e = rot((0, A), th)
+    az = apex_z(th)
+    for x, z in ((0, 0), e, (-e[0], e[1]), (0, az)):
+        ax.add_patch(patches.Circle((x, z + dz), PIN_D / 2, fc="#d5d8de", ec="black", lw=0.5,
+                                    zorder=8))
+    t = np.linspace(0, 1, 40)
+    wob = 2.2 * np.sin(t * 9) * t if slack else 0 * t
+    ax.plot(wob, az + dz + t * line, color=GREEN, lw=2.4, zorder=2)
+
+
+def _knob(ax, zc):
+    from matplotlib import patches
+    ax.add_patch(patches.Circle((0, zc), KNOB_R, fc=GOLD, ec="black", lw=0.6, zorder=1))
+    ax.add_patch(patches.Rectangle((-NECK_R, zc - 22), 2 * NECK_R, 18, fc=GOLD, ec="none",
+                                   zorder=1))
+    ax.add_patch(patches.Rectangle((-15, zc - 30), 30, 8, fc="#b9bdc6", ec="black",
+                                   lw=0.6, zorder=1))
+
+
+def _arrow(ax, x0, z0, x1, z1):
+    ax.annotate("", (x1, z1), (x0, z0), zorder=9,
+                arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2))
+
+
+def socket_section(ax, th):
+    from matplotlib import patches
+    s, top = socket(), TOP_Z
+    w = SOCKET_WALL
+    for sg in (-1, 1):
+        pts = [(s["r_mouth"], 0), (s["r_bore"], s["cone_h"]), (s["r_bore"], top), (1.0, top + 1.5),
+               (2.2, top + EYELET), (s["r_bore"] + w, top + EYELET),
+               (s["r_bore"] + w, s["cone_h"] + 1.0), (s["r_mouth"] + w, 1.4), (22, 1.4), (22, 0)]
+        ax.add_patch(patches.Polygon([(sg * x, z) for x, z in pts], closed=True,
+                                      fc="#8fa3bf", ec="black", lw=0.7, zorder=0))
+    _hook(ax, th, dz=seat(th)["pivot_z"], line=14)
+
+
+def draw() -> None:
+    """Four positions and a 3-D view, to docs/figures/cargo_hook.png."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from mpl_toolkits.mplot3d import art3d  # type: ignore[import-untyped]
+
+    fig = plt.figure(figsize=(15, 7.2), dpi=170)
+    th_n, th_b = theta_for(NECK_R), theta_for(KNOB_R)
+    titles = ["1. Lower it onto the knob\n(line going slack)", "2. The knob pushes the claws open",
+              "3. Tension shuts the claws\nunder the knob",
+              "4. Pulled home: the socket\nblocks opening"]
+    axes = [fig.add_axes((0.01 + 0.185 * i, 0.04, 0.18, 0.92)) for i in range(4)]
+    for ax, t in zip(axes, titles):
+        ax.set_xlim(-24, 24)
+        ax.set_ylim(-62, 56)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.text(0, 56, t, fontsize=12.5, ha="center", va="top")
+    tip = rot(TIP, TH_CLOSED)[1]
+    _hook(axes[0], TH_CLOSED, slack=True)
+    slope = math.atan2(LEAD_DX, LEAD_DZ)
+    _knob(axes[0], tip - KNOB_R / math.sin(slope))
+    _arrow(axes[0], 15, 22, 15, 6)
+    _hook(axes[1], th_b, slack=True)
+    _knob(axes[1], rot(TIP, th_b)[1])
+    _arrow(axes[1], -13, -40, -21, -40)
+    _arrow(axes[1], 13, -40, 21, -40)
+    _hook(axes[2], th_n)
+    ball = knob_z(th_n)
+    _knob(axes[2], ball)
+    _arrow(axes[2], 8, 24, 8, 40)
+    _arrow(axes[2], -24, -20, -17, -20)
+    _arrow(axes[2], 24, -20, 17, -20)
+    socket_section(axes[3], th_n)
+    _knob(axes[3], ball + seat(th_n)["pivot_z"])
+    axes[3].text(10, 13, "fairlead\n(section)", fontsize=9.5)
+    axes[3].text(-23.5, -5, "belly skin", fontsize=9.5)
+    ax3: Any = fig.add_axes((0.745, 0.04, 0.25, 0.84), projection="3d")
+    light = np.array([0.4, -0.75, 0.55])
+    light /= np.linalg.norm(light)
+    tris, cols = [], []
+    for _, c, m in assembly(th_n):
+        tris.append(m.triangles)
+        sh = 0.45 + 0.55 * np.clip(m.face_normals @ light, 0, 1)
+        cols.append(np.clip(np.array(c)[None] * sh[:, None] * 1.25, 0, 1))
+    pc = art3d.Poly3DCollection(np.vstack(tris), facecolors=np.vstack(cols), edgecolors="none")
+    ax3.add_collection3d(pc)
+    ax3.set_xlim(-22, 22)
+    ax3.set_ylim(-22, 22)
+    ax3.set_zlim(-36, 24)
+    ax3.set_box_aspect((44, 44, 60), zoom=1.45)
+    ax3.view_init(18, -58)
+    ax3.axis("off")
+    ax3.set_title("0.060 in stainless plates,\nfour 1/16 in pins", fontsize=12.5)
+    fig.savefig(FIGURE)
+    print("wrote", FIGURE)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--figure", action="store_true", help="also draw docs/figures/cargo_hook.png")
     args = ap.parse_args()
     fails: list[str] = []
 
@@ -405,6 +523,8 @@ def main() -> int:
         print(f"      stowed {name}: hook hangs {-low:.1f} mm ({-low / IN:.2f} in) below the belly")
     if args.write:
         write()
+    if args.figure:
+        draw()
     print("RESULT", "FAIL" if fails else "PASS")
     return 1 if fails else 0
 

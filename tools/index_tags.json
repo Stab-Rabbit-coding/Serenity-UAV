@@ -18140,13 +18140,6 @@
       ],
       "archived": false
     },
-    "tools/cargo_hook_fig.py": {
-      "description": "Draw the gravity cargo hook from tools/cargo_hook_fit.py: docs/figures/cargo_hook.png.",
-      "tags": [
-        "build-tooling"
-      ],
-      "archived": false
-    },
     "tools/cargo_hook_fit.py": {
       "description": "Gravity cargo hook: geometry source, STL generator and gate (owner request, 2026-12-27).",
       "tags": [
@@ -24621,7 +24614,6 @@
       "tools/cargo_bay_mounts_check.py",
       "tools/cargo_bulkhead_context.py",
       "tools/cargo_duct_layout_fit.py",
-      "tools/cargo_hook_fig.py",
       "tools/cargo_hook_fit.py",
       "tools/cargo_layout_fit.py",
       "tools/cargo_observer_sensor_fit.py",
