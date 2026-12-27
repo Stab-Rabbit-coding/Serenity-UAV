@@ -145,11 +145,10 @@ def _pod_station(name: str) -> tuple[tuple[float, float, float], str]:
 
 NODE_ST = {
     "A": (_BAY_A_C, "head_layout_fit Bay A node CN1 + FC1 envelopes (mean centroid)"),
-    "chin": ((X_CL, 0.5 * (clf.N_CHIN_Y0 + clf.N_CHIN_Y1),
-              0.5 * (clf.N_CHIN_Z0 + clf.N_CHIN_Z1)),
-             "cargo_layout_fit N_CHIN_* (CN2/CN3)"),
+    "inara": ((X_CL, 0.5 * (clf.NF_Y0 + clf.NF_Y1), 0.5 * (clf.NF_Z0 + clf.NF_Z1)),
+              "cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"),
     "aft": ((X_CL, clf.N_AFT_Y0 + clf.NODE_T / 2, clf.N_AFT_Z0 + clf.NODE_L / 2 * 0.64),
-            "cargo_layout_fit N_AFT_* (FC2/FC3)"),
+            "cargo_layout_fit N_AFT_* (River: CN3/FC3)"),
     "simon": ((mlf.SIMON_XC, 0.5 * (mlf.SIMON_Y0 + mlf.SIMON_Y1), mlf.SIMON_ZC),
               "middle_layout_fit SIMON_* (stern stack)"),
 }
@@ -174,6 +173,8 @@ WINCH_PED_STBD = (X_CL + 18.4, 367.9, 106.6)
 WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
 FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 95.5),
                "fairlead on the belly panel under the tilt pivot, centreline (owner 2026-12-20)")
+HOOK_ST = ((X_CL, hd.SPAR_Y, 87.0 - 17.0),
+           "ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)")
 PAYLOAD_ST = ((X_CL, hd.SPAR_Y, 89.0 - 38.1),
               "ESTIMATE: stowed under the fairlead at the tilt pivot (H1-B, KD7)")
 TILT_ST = {"port": ((45.85, 353.3, 181.0), "tilt bracket centroid (placed STL)"),
@@ -281,6 +282,8 @@ PRINTED = [
     ("PRINT-WING-TIP-FAIRING", "wings/wing_tip_fairing_port.stl", 1, "hull"),
     ("PRINT-WING-TIP-FAIRING", "wings/wing_tip_fairing_stbd.stl", 1, "hull"),
     ("PRINT-CHIN-SHELF", "fuselage/cargo/chin_node_shelf.stl", 1, "hull"),
+    ("PRINT-CHIN-TAIL-BAR", "fuselage/cargo/chin_node_tail_bar.stl", 1, "hull"),
+    ("PRINT-CHIN-TOE", "fuselage/cargo/chin_node_toe.stl", 2, "hull"),
     # The INSTALLED (baked, aircraft-frame) bay meshes, not the *_print.stl bed
     # copies: those are part-local, so measuring them "hull" put all four bays at
     # the datum origin (CG Y -4.8 mm in R2; also wrong, by less, in R1).
@@ -308,27 +311,25 @@ PRINTED = [
 # Non-printed installed rows: ref -> (qty, station, source).  A station of
 # "pivot" splits the quantity evenly across both nacelle pivots.
 INSTALLED: dict[str, tuple[int, Any]] = {
-    "SERVO-CARGO": (1, DOOR_ST),   # payload release only (OQ10); door servos removed 2026-12-19
-    "CAN-PERIPH-GW-DOOR": (1, GW_DOOR_ST),
+    # Retired 2026-12-27 (owner): the winch pays its line off the spool to release the load (OQ10)
+    "SERVO-CARGO": (0, DOOR_ST),
+    "CAN-PERIPH-GW-DOOR": (0, GW_DOOR_ST),
     "PIN-3X18": (16, "pivot"),     # nozzle flap pins; not in the 64 mm roll-up
     "PIN-2X4": (16, "pivot"),
-    # Seven nodes (owner 2026-11-12, confirmed 2026-12-27): three full stacks plus one merged
-    # NoNFO-Pilot-PB2 board on one PB2-I at the stern (avionics/WBS.md section 1.11).
-    "PB2-I-FC": (3, "full"),
-    "PB2-I-CN": (3, "full"),
-    "Pilot": (3, "full"),
-    "TACCO": (3, "full"),
-    "PB2-I-STERN": (1, NODE_ST["simon"]),
-    "NoNFO-Pilot-PB2": (1, NODE_ST["simon"]),
+    # Six nodes (owner 2026-12-27): Shepherd and River are full stacks; Inara and Simon are one
+    # merged NoNFO-Pilot-PB2 board on one PB2-I each (avionics/WBS.md section 1.11).
+    "PB2-I-FC": (2, "full"),
+    "PB2-I-CN": (2, "full"),
+    "Pilot": (2, "full"),
+    "TACCO": (2, "full"),
+    "PB2-I-STERN": (2, [NODE_ST["inara"], NODE_ST["simon"]]),
+    "NoNFO-Pilot-PB2": (2, [NODE_ST["inara"], NODE_ST["simon"]]),
     "Commo": (2, ((X_CL, 355.7, 180.0), "ESTIMATE: Commo sub-modules, cargo")),
-    "MICROSD-LOG": (3, "full"),
+    "MICROSD-LOG": (4, "nodes"),
     "WIRE-49MHZ": (1, ((X_CL, 345.7, 252.0), "ESTIMATE: dorsal spine mid-length")),
     "POST-FWD-49": (1, NAV_POST_F),
     "POST-AFT-49": (1, NAV_POST_A),
     "Flight Engineer": (1, FE_ST),
-    "FUSE-MAIN-150A": (1, FE_POWER_ST),
-    "FUSE-ESC-40A": (4, FE_POWER_ST),
-    "SHUNT-1MOHM": (5, FE_POWER_ST),
     "SPT5425LV-WINCH-LS2": (0, WINCH_ST),   # replaced 2026-12-20 by STS3032-WINCH
     "STS3032-WINCH": (1, WINCH_SERVO_ST),
     "SOL-CATCH-5V": (1, WINCH_SOL_ST),
@@ -340,6 +341,10 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SPRING-WINCH-WAVE": (4, WINCH_ST),
     "LINING-WINCH": (2, WINCH_ST),
     "SHIM-WINCH-CLUTCH": (6, WINCH_ST),
+    "HOOK-ARM-304": (4, HOOK_ST),
+    "HOOK-LINK-304": (3, HOOK_ST),
+    "HOOK-SPACER-304": (1, HOOK_ST),
+    "PIN-HOOK-0625": (4, HOOK_ST),
     "KEEPER-WINCH": (1, WINCH_ST),
     "INSERT-256-KEEPER": (2, WINCH_ST),
     "SCREW-256-KEEPER": (2, WINCH_ST),
@@ -361,7 +366,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
                        "MEASURED run: spar axis and tools/fuselage_feed_route.py")),
     "WIRE-28AWG-STP": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-length signal run")),
     "WIRE-26AWG-NSV-PWR": (2, WIRE_ST),                # nozzle-servo power pair, per nacelle
-    "CONDUIT-PTFE": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-hull-length conduit")),
+    "CONDUIT-PTFE": (0, ((X_CL, 345.7, 170.0), "retired 2026-12-27: laced bundle")),
     "LED-WS2812C-NAC": (4, "pivot"),
     "INSERT-M3-WING": (8, SPAR_ST),
     "SCREW-440-SHCS-SPAR": (4, SPAR_ST),    # M1 integral spar clamp, 2 per side (Brief M D4)
@@ -477,6 +482,10 @@ NACELLE = {
 }
 
 EXCLUDED = {
+    # Counted twice until 2026-12-27: the 158 g row already holds fuses, holders and shunts.
+    "FUSE-MAIN-150A": "inside the Flight Engineer 158 g assembly row",
+    "FUSE-ESC-40A": "inside the Flight Engineer 158 g assembly row",
+    "SHUNT-1MOHM": "inside the Flight Engineer 158 g assembly row",
     "CF-PLATE-2MM": "procurement sheet mass; installed thwarts + ring are GAP-style rows "
                     "(CF_PLATE_PARTS)",
     "BATT-6S-2800": "alternate pack; the configurations pick ONE battery",
@@ -600,8 +609,20 @@ GAPS = [
      ((float(PITOT_TIP_C[0]), float(PITOT_TIP_C[1]), float(PITOT_TIP_C[2])),
       "head_layout_fit PITOT_TUBE_A (the probe is ~10 mm forward)"),
      "ASSUMED 3 g -- the probe is owner-built (head_layout_fit PITOT-01); weigh at build"),
+    # Isolated CAN-FD GPS pucks for the two dorsal cups (owner 2026-10-12, avionics/WBS.md, open
+    # item): neither had a mass row.  No part is selected and no board exists, so 10 g each is
+    # ASSUMED, a placeholder to weigh against.  X, Y are merge_cargo_interior.T5_GPS_STATIONS.
+    ("GPS puck, isolated CAN-FD (port cup)", 10.0,
+     ((34.85, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"),
+     "ASSUMED 10 g -- no part selected; weigh at build"),
+    ("GPS puck, isolated CAN-FD (stbd cup)", 10.0,
+     ((-35.15, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"),
+     "ASSUMED 10 g -- no part selected; weigh at build"),
     ("CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)", 12.0, WINCH_ST,
-     "ESTIMATE 6 g each, as CAN-PERIPH-GW-DOOR -- no BOM rows"),
+     "ESTIMATE 6 g each, N_STACKS=1 gateway board -- no BOM rows"),
+    ("Harness lacing and adhesive clips (replace the PTFE conduit)", 1.5,
+     ((X_CL, 345.7, 170.0), "ESTIMATE: full-length signal run"),
+     "ASSUMED 1.5 g -- weigh at build"),
     # Tail EDF printed and fused parts and the RCS gateway (2026-12-15, owner direction).  Masses
     # and stations are the envelope estimates of tools/rear_cone_layout_fit.py evaluate()['parts']
     # on the tail axis (X 0, Z 165.25); the meshes replace them under TEDF-11/TEDF-14 (plan U14).
@@ -626,7 +647,7 @@ GAPS = [
      "(tools/hover_trim_rcs.py); re-size after every mass change"),
     ("RCS servo gateway (CAN edge)", 6.0, ((-4.25, 346.5, 217.2),
                                            "cargo_duct_layout_fit RCS gateway box centre"),
-     "ESTIMATE 6 g, as CAN-PERIPH-GW-DOOR -- no BOM row"),
+     "ESTIMATE 6 g, N_STACKS=1 gateway board -- no BOM row"),
     ("Structural epoxy (West System 105/206 + 406), bonded joints", 40.0,
      ((X_CL, 345.7, 160.0), "ESTIMATE: spar sockets, flanges, collars, keel"),
      "ESTIMATE -- no installed-mass row (kit row is stock)"),
@@ -773,10 +794,10 @@ def station_items(bom: dict[str, dict]) -> list[Item]:
             for site, (p, s) in NODE_ST.items():
                 items.append(Item(f"{ref} (node {site})", ref, unit * qty / 4, p,
                                   None, f"{msrc}; {s}", "BOM"))
-        elif st == "full":                           # the three full stacks, not the stern
-            for site in ("A", "chin", "aft"):
+        elif st == "full":                           # Shepherd and River, not the merged stacks
+            for site in ("A", "aft"):
                 p, s = NODE_ST[site]
-                items.append(Item(f"{ref} (node {site})", ref, unit * qty / 3, p,
+                items.append(Item(f"{ref} (node {site})", ref, unit * qty / 2, p,
                                   None, f"{msrc}; {s}", "BOM"))
         elif isinstance(st, list):
             # One station per unit-group: the quantity splits evenly across the list.
@@ -863,7 +884,7 @@ COOLING_AIRFLOW: dict[str, Any] = {
         "Flight Engineer box": 3.0,  # ASSUMED
         "tail speed controller": "21.7 W at 50 A, x (I/50)^2 (tools/nacelle_esc_thermal.py)",
     },
-    "governing_node": "CN2/CN3 chin (0.31 in / 8 mm spreader room per side)",
+    "governing_node": "CN2/CN3 chin (retired 2026-12-27; recompute for Inara, INARA-THERM)",
     # minimum flow at which every node passes, L/s: (plain screened ramp, louvred ramp K 2.3)
     "need_lps": {
         "avg_no_guides": [18.8, 24.8],

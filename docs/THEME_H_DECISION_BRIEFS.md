@@ -447,7 +447,7 @@ The tandem fan thrust brief is parked in Theme N (owner, 2026-12-27): `docs/THEM
 Bay stress with the drawn parts (same method as check 3, hatch and plug carrying nothing): 2,764 / 3,174 psi (19 / 22 MPa) down and
 side, 9,997 psi (69 MPa) nose-on, each a little below the X1 column. The nose-on case is still over the limit, as it is for the closed hull.
 Mass: rails, straps, fasteners and seal 1.3 oz (38 g), less the retired sleds and gate and a lighter plug. The hover CG takes a
-0.14 oz (4 g) tail weight, now in the ledger; Theme A's changes will need more. The text below is the brief as decided.
+0.14 oz (4 g) tail weight, now in the ledger. The text below is the brief as decided.
 
 ![Pack hatch as drawn](figures/pack_hatch.png)
 

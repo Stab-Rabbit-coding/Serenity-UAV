@@ -32,3 +32,19 @@ def test_simon_flight_control_drops_in_the_balanced_square():
     squares = [q for q in pb.latin_squares() if q[("River", "Flight Control")] == "P"]
     best = min(squares, key=pb.score)
     assert best[("Simon", "Flight Control")] in ("C", "E")
+
+
+def test_recorded_matrix_is_the_best_square_and_keeps_every_primary():
+    now = {(s, r): lv for s, row in pb.CURRENT.items() for r, lv in zip(pb.ROLES, row)}
+    squares = [q for q in pb.latin_squares() if q[("River", "Flight Control")] == "P"]
+    assert now in squares
+    assert pb.score(now) == min(pb.score(q) for q in squares)
+    before = {"Shepherd": "APCE", "Inara": "CEAP", "River": "EAPC", "Simon": "PCEA"}
+    assert all(row.index("P") == before[s].index("P") for s, row in pb.CURRENT.items())
+
+
+def test_recorded_matrix_matches_pace_md():
+    pace = Path(__file__).resolve().parents[2] / "avionics" / "PACE.md"
+    text = pace.read_text(encoding="utf-8")
+    for s, row in pb.CURRENT.items():
+        assert f"| {s} | " + " | ".join(row) + " |" in text

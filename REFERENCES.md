@@ -1727,7 +1727,7 @@ FEA cross-check (ANSYS Workbench, linear-elastic model, Table 11): simulated fle
 | **Section applied** | "Minimum mechanical properties" for plate, sheet and strip, listed against ASTM A240 / ASME SA-240 / ASTM A666: tensile strength 515 MPa (75 ksi), yield strength 205 MPa (30 ksi), elongation 40 %. Corroborated for A240 type 304 plate tensile (75,000 psi) by 49 CFR 179.300-7 (<https://www.law.cornell.edu/cfr/text/49/179.300-7>). |
 | **Physical property applied** | Data sheet "ATI 302/304/304L/305" (linked above), "Physical Properties": density 0.285 lb/in^3 (7.90 g/cm^3), read 2026-10-26. |
 | **Not provided** | No bearing allowable for a pin in a plate. Where this repository checks steel bearing it uses the 205 MPa yield as the bearing limit (conservative design judgment, not a published bearing allowable). |
-| **Cited in** | `docs/LG_BELLCRANK_LOAD_PATH_STUDY.md`; `tools/lg_bellcrank_fbd.py` (stainless thrust plates, clevis plates) |
+| **Cited in** | `docs/LG_BELLCRANK_LOAD_PATH_STUDY.md`; `tools/lg_bellcrank_fbd.py` (stainless thrust plates, clevis plates); `docs/CARGO_WINCH_SPECIFICATION.md` §3.6.2 and `tools/cargo_hook_fit.py` (cargo hook plates) |
 | **Openness / sourcing** | Public web page; ATI is US-domiciled (structural material, not silicon; AGENTS.md §5 not engaged). |
 
 

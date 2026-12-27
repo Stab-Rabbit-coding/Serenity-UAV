@@ -128,6 +128,7 @@ def checks():
         "rail stbd wall": (-hw - RAIL_T, -hw, TRAY_Y0, TRAY_Y1, z0 - RAIL_T, z1),
         "rail port lip": (hw - RAIL_LIP, hw, TRAY_Y0, TRAY_Y1, z0 - RAIL_T, z0),
         "rail stbd lip": (-hw, -hw + RAIL_LIP, TRAY_Y0, TRAY_Y1, z0 - RAIL_T, z0),
+        "floor": (-hw, hw, TRAY_Y0, TRAY_Y1, z0 - RAIL_T, z0),
         "forward end plate": (-hw, hw, TRAY_Y0 - STOP_T, TRAY_Y0, z0 - RAIL_T, z1),
         "aft end plate": (-hw, hw, TRAY_Y1, TRAY_Y1 + STOP_T, z0 - RAIL_T, z1),
     }
