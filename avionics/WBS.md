@@ -1156,7 +1156,7 @@ customer. Plan and sprints S34–S41:
     box. New tool `tools/nonfo_simon_fit.py`. A fail goes to the owner as a brief.
     **DONE 2026-11-14 (S34):** `tools/nonfo_simon_fit.py` PASS standing portrait (3.40 in
     vertical), 1 mm to starboard, harness zone to port; landscape fails. Margin 1 mm: re-run on
-    the placed board's STEP in S38. Stack 0.777 in (19.74 mm) tall.
+    the placed board's STEP in S38. Stack 0.616 in (15.64 mm) tall (PB2-I measured 2026-12-27).
 - [x] **NFP-MASS** — Stern stack mass gate: ≤ 0.108 lbm (49 g) holds the credit (S34).
     Baseline is the pouched pair, 0.236 lbm (107 g) (`tools/middle_layout_fit.py` CN4 58 g +
     FC4 49 g). The −58 g credit assumed a merged board as light as Pilot (31 g). First
