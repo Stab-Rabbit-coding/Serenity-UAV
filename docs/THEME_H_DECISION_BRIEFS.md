@@ -222,7 +222,8 @@ benefit with a guard pass that could not fail.
 > to real equipment or hardware — even where no life-safety risk exists — carries a risk of
 > equipment damage or property loss.
 
-**Owner decision pending.**
+**Owner decision (2026-12-27): X1 chosen.** Keep 0.079 in with no foam, and press-test the bare 0.060 in
+skin (`docs/HULL_SKIN_PRESS_TEST.md`).
 
 **Question.** With a 0.060 in (1.52 mm) PA12-CF fuselage skin, how thick must the 2 lb/ft³ pour foam
 behind it be to give enough stiffness, and is that skin better than today's 0.079 in (2.0 mm) wall?
@@ -410,6 +411,7 @@ A second cycle on the revised brief has not run.
 ### Changelog
 
 - 2026-12-27: drafted; one fresh-context review, changes made.
+- 2026-12-27: owner chose X1; test panels, frames and steps added.
 
 Regenerate: `tools/hull_skin_thin.py`, `tools/hull_foam_fit.py`, `tools/hull_foam_skin.py`, then
 `tools/brief_h2_fig.py`.

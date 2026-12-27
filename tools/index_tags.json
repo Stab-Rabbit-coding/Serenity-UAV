@@ -1092,6 +1092,14 @@
       ],
       "archived": false
     },
+    "airframe/openscad/coupons/hull_skin_press_test.scad": {
+      "description": "hull_skin_press_test.scad -- panels and frames for the bare 0.060 in fuselage skin press test",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/coupons/pa12cf_qual_coupons.scad": {
       "description": "pa12cf_qual_coupons.scad -- SLS PA12-CF material-qualification coupons for the print-bureau test",
       "tags": [
@@ -2435,6 +2443,78 @@
       "description": "PA12-CF qualification coupons (print-bureau attachments)",
       "tags": [
         "documentation",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_flat.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -11137,6 +11217,13 @@
       "tags": [
         "documentation",
         "propulsion"
+      ],
+      "archived": false
+    },
+    "docs/HULL_SKIN_PRESS_TEST.md": {
+      "description": "Hull skin press test: bare 0.060 in against 0.079 in",
+      "tags": [
+        "documentation"
       ],
       "archived": false
     },
@@ -19846,6 +19933,7 @@
       "docs/FDM_U6_MARGIN_RECHECK.md",
       "docs/FIRST_FLIGHT_READINESS.md",
       "docs/FIXED_NOZZLE_FALLBACK.md",
+      "docs/HULL_SKIN_PRESS_TEST.md",
       "docs/LANDING_GEAR_ANALYSIS.md",
       "docs/LG_BELLCRANK_LOAD_PATH_STUDY.md",
       "docs/LG_SIDE_HIT_FAILURE_MODES.md",
@@ -21141,6 +21229,7 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/openscad/coupons/hull_skin_press_test.scad",
       "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
       "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
@@ -21299,6 +21388,15 @@
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
       "airframe/stls/coupons/README.md",
+      "airframe/stls/coupons/hull_skin_press_frame_flat.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl",
       "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
       "airframe/stls/coupons/pa12cf_coupon_d638.stl",
       "airframe/stls/coupons/pa12cf_coupon_d7774_flap_fatigue.stl",
@@ -21545,6 +21643,7 @@
       "airframe/blender-scripts/verify_shells.py",
       "airframe/freecad/assembly/SerenityAssembly.FCStd.bak2",
       "airframe/freecad/assembly/leg_2_scaled-oriented.stl",
+      "airframe/openscad/coupons/hull_skin_press_test.scad",
       "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
       "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
@@ -21701,6 +21800,15 @@
       "airframe/placeholders/wiring/Wire_28AWG_STP_bundle_500mm.stl",
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_flat.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl",
       "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
       "airframe/stls/coupons/pa12cf_coupon_d638.stl",
       "airframe/stls/coupons/pa12cf_coupon_d7774_flap_fatigue.stl",

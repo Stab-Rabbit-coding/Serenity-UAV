@@ -1505,13 +1505,14 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     where otherwise justified in writing; move the ledger and BOM printed-part density from DuraForm
     PA CF 1.11 g/cc to PA12-CF 1.08 g/cc (`tools/fdm_materials.py`, REF-MAT-019). Re-report AUW and
     T/W (payload case at the 1.2 floor). Plan Rev U Theme H addition 2026-12-20.
-    - Density done (PR 354). 2026-12-27: `tools/hull_skin_thin.py` thins 215 in2 (1,389 cm2) of plain skin, 2.5 oz (71 g);
-      joints, mounts and the landing path keep full wall. The hull interior is the tail EDF air duct, so foam has
-      nothing rigid behind it. The earlier 0.86 x stiffness figure for 0.50 in foam was wrong (assumed modulus); see Brief H2.
-    - 2026-12-27: owner chose ribs; trial meshes showed the panel relief splits the thinned area into 140 patches, so
-      ribs broke into 420 short pieces. Unbroken 0.16 in ribs must cross skin that keeps full wall: net -4.9 g forward,
-      +2.1 to +3.6 g aft, about zero. No mesh published. OPEN, owner: Brief H2 (`docs/THEME_H_DECISION_BRIEFS.md`): matching foam
-      is 0.45 in for -12 to +2 g; recommends the 0.079 in wall, no foam, and a coupon test of bare 0.060 in.
+    - Density done (PR 354). 2026-12-27: `tools/hull_skin_thin.py` thins 215 in2 (1,389 cm2) of plain skin, 2.5 oz (71 g); joints,
+      mounts and the landing path keep full wall. Printed ribs tried and dropped: about zero net. No mesh published.
+    - Brief H2 (`docs/THEME_H_DECISION_BRIEFS.md`): matching foam is 0.45 in for -12 to +2 g. Owner chose X1 2026-12-27:
+      keep 0.079 in, no foam (interim); revisit after HULL-SKIN-PRESS.
+- [ ] **HULL-SKIN-PRESS** — [STD] Print and press the bare 0.060 in skin panels (`docs/HULL_SKIN_PRESS_TEST.md`,
+    `airframe/stls/coupons/hull_skin_press_*`). Pass at 2.5 in radius opens up to 2.5 oz (71 g) on the skin already cleared.
+    If it passes: replace the 4 and 10 mm keep margins of `tools/hull_skin_thin.py` with a checked reason per area, and check
+    crash and buckling loads of the head and cargo bay. Owner prints and presses.
 - [ ] **HATCH-FAST-1** — [STD] Belly service panel fasteners (owner direction 2026-11-16): captive
     quarter-turn panel fasteners in metal receptacles retained in the printed frame (no thread in the
     printed plastic), captive in the panel, panel tethered or hinged, rated cycle life set by the
