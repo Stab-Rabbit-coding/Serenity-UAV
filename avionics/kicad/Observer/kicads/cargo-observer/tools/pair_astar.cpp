@@ -1,3 +1,4 @@
+// Copyright 2026 Steve Griffing
 // Grid A* search [REF-ALG-001]: Hart, Nilsson, Raphael, IEEE Trans. SSC
 // 4(2):100-107, 1968, doi:10.1109/TSSC.1968.300136. MIT license. Written by
 // Claude Opus 5.5 (AI). Coupled-pair centreline A* - C++ core of
