@@ -18527,7 +18527,7 @@
       "archived": false
     },
     "tools/cargo_duct_layout_fit.py": {
-      "description": "cargo_duct_layout_fit.py -- the sealed cargo bay as the tail EDF's air duct, with its",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],

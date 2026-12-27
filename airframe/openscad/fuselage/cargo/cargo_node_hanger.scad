@@ -33,9 +33,10 @@ SIDE = -1;
 
 BL = 55.0; BW = 35.0; HI = 3.0;       // board along Z, along Y, hole inset
 BY0 = 384.0; BZ0 = 164.5;             // board forward edge, bottom edge
-STACK = 1.6 + 2.54 + 9.0;             // cape PCB, strip insulator, PB2-I (calipers 2026-12-27)
+STACK = 1.6 + 3.81 + 9.0;             // cape PCB, TSM-DV strip body, PB2-I (calipers 2026-12-27)
 XP0 = 30.4; TP = 2.0;                 // carrier inboard face |X|, thickness
-SO = 5.0;                             // post height, clears the side-entry connectors
+SO = 4.8;                             // post height: over the side-entry connectors (4.25), and
+                                      // 2 mm left to the Flight Engineer logic module
 CUP = [35.0, 397.7]; ZC = 225.9;      // antenna cup centre, top of the foot (cup floor underside 226.0)
 ZT = 222.0;                           // top of carrier, bottom of the feet
 SLIP = 0.25;                          // carrier in groove, per side
@@ -66,8 +67,8 @@ module carrier() difference() {
             translate([XP0, RY[0] + SLIP, ZB - SHELF])
                 cube([TP, RY[1] - RY[0] - 2 * SLIP, ZT - ZB + SHELF - 0.5]);
             // weight and cooling windows; the top one also clears the antenna connector
-            translate([XP0 - 1, BY0 + 7, BZ0 + 5]) cube([TP + 2, BW - 14, 19]);
-            translate([XP0 - 1, BY0 + 7, BZ0 + 29]) cube([TP + 2, BW - 14, 40]);
+            translate([XP0 - 1, BY0 + 7, BZ0 + 5]) cube([TP + 2, BW - 14, 14.5]);
+            translate([XP0 - 1, BY0 + 7, BZ0 + 24.5]) cube([TP + 2, BW - 14, 44.5]);
         // window for Pilot's J-PWM (FC3, port)
         translate([XP0 - 1, BY0 + BW - 8.5, BZ0 + BL - 28.8]) cube([TP + 2, 6.7, 22]);
         }

@@ -46,10 +46,12 @@ PLACED = {"Flight Engineer power": (-27, 28, 318, 375, 163, 208),
           "winch stack": (-24, 25.5, 331, 370.5, 89, 136),
           "winch servo": (25, 56.9, 348.3, 380.3, 113, 125),
           "winch pawl and solenoid": (-26, -10, 368.5, 407.5, 108.9, 134.6)}
-BOARDS = (12.26, 25.4, 384.0, 419.0, 164.5, 219.5)  # N4 cape and PB2-I; N2 is its mirror
+BOARDS = (11.19, 25.6, 384.0, 419.0, 164.5, 219.5)  # N4 cape and PB2-I; N2 is its mirror
 # Tall parts on the capes' outer faces, through the carrier windows (gen_bay_a_fwd_mounts.py)
-XFMR = (-34.3, -25.4, 392.9, 404.1, 205.9, 218.1)   # N2, TACCO T-RMII2
-JPWM = (25.4, 33.78, 411.3, 416.4, 191.5, 211.9)    # N4, Pilot J-PWM, no plug
+XFMR = (-31.25, -25.6, 392.9, 404.1, 205.9, 218.1)   # N2, TACCO T-RMII2
+JPWM = (25.6, 35.25, 411.3, 416.4, 191.5, 211.9)    # N4, Pilot J-PWM, no plug
+PWR = {"N2 power connector": (-32.24, -25.6, 405.7, 411.7, 190.7, 201.9),
+       "N4 power connector": (25.6, 32.24, 396.6, 407.8, 212.9, 218.9)}
 OBS_BOARD = (3.0, 4.6, 372.0, 418.0, 97.0, 155.0)
 LEGS = 12                                           # lg_r6_3_0in_hull_legs in wall_meshes()
 LOAD = 135.5                                        # N per node, FOS 3.0 included
@@ -136,7 +138,7 @@ def main() -> int:
     b4 = block(BOARDS)
     items += [("N4 boards", b4), ("N2 boards", port(b4)),
               ("N2 transformer", block(XFMR)), ("N4 J-PWM", block(JPWM)),
-              ("Observer frame", parts[OBS])]
+              *((n, block(b)) for n, b in PWR.items()), ("Observer frame", parts[OBS])]
     items += list(tilt.items())
     for i, (n, m) in enumerate(items):
         if not m.is_volume:
