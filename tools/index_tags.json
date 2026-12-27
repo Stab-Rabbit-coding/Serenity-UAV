@@ -8536,7 +8536,7 @@
       "archived": false
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/net_astar.cpp": {
-      "description": "include <cstdio>",
+      "description": "include <cstdlib>",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8552,7 +8552,7 @@
       "archived": false
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_astar.cpp": {
-      "description": "include <cstdio>",
+      "description": "include <cstdlib>",
       "tags": [
         "avionics-hardware",
         "pcb-design"
