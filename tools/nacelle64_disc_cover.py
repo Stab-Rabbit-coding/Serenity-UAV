@@ -86,8 +86,12 @@ def scad_params() -> tuple[dict, list]:
         subprocess.run(["openscad", "-o", str(out), str(echo)], check=True,
                        capture_output=True, timeout=600)
         txt = out.read_text()
-    vals = ast.literal_eval(re.search(r"DISC = (\[.*?\])\n", txt).group(1))
-    boss = ast.literal_eval(re.search(r"BOSS = (\[\[.*?\]\])\n", txt).group(1))
+    md = re.search(r"DISC = (\[.*?\])\n", txt)
+    mb = re.search(r"BOSS = (\[\[.*?\]\])\n", txt)
+    if md is None or mb is None:
+        raise SystemExit("the pod SCAD did not echo the cover parameters")
+    vals = ast.literal_eval(md.group(1))
+    boss = ast.literal_eval(mb.group(1))
     return dict(zip(KEYS, vals)), boss
 
 
@@ -104,7 +108,9 @@ def skin_mesh(box: tuple[float, float, float, float, float, float]) -> trimesh.T
         st = Path(td) / "s.stl"
         subprocess.run(["openscad", "--backend=manifold", "-o", str(st), str(sc)], check=True,
                        capture_output=True, timeout=900)
-        return trimesh.load(st, force="mesh")
+        mesh = trimesh.load(st, force="mesh")
+        assert isinstance(mesh, trimesh.Trimesh)
+        return mesh
 
 
 def rrect_sdf(y, z, half_w, z0, z1, r):
