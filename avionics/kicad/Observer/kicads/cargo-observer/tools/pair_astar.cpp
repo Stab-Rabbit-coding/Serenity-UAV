@@ -1,3 +1,4 @@
+// Grid A* search [REF-ALG-001]: Hart, Nilsson, Raphael, IEEE Trans. SSC 4(2):100-107, 1968, doi:10.1109/TSSC.1968.300136. MIT license. Written by Claude Opus 5.5 (AI).
 // Coupled-pair centreline A* - C++ core of tools/pair_router.py (same rules).
 // State = (cell, layer, side, dir, run).  8 directions, 45-degree bends only
 // after >= min_run straight cells, via-pair transitions between any layers
@@ -36,6 +37,7 @@ int main(int argc, char** argv) {
     for (auto& g : goals) pf >> g.r >> g.c >> g.L >> g.d >> g.s;
     int rmin, cmin, rmax, cmax; pf >> rmin >> cmin >> rmax >> cmax;
     long long max_expand; pf >> max_expand;
+    int start_run = 0; if (!(pf >> start_run)) start_run = 0;   // optional: initial straight-run credit
     const size_t NC = (size_t)NX * NY;
     auto rd = [&](const std::string& fn, size_t bytes) {
         std::vector<char> v(bytes);
@@ -71,7 +73,10 @@ int main(int argc, char** argv) {
     };
     typedef std::pair<float, uint64_t> QE;
     std::priority_queue<QE, std::vector<QE>, std::greater<QE>> pq;
-    uint64_t s0 = IDX(sr, sc, sL, ss, sd, min_run);
+    // run credit at the start (params, default 0): 0 forces min_run straight cells before the first
+    // bend so the offset conductors cannot miter back across GEN fan-in stubs (CSI_D0, 2026-12-27);
+    // the Ethernet starts pass min_run (their U2 fan-in already sets the geometry).
+    uint64_t s0 = IDX(sr, sc, sL, ss, sd, std::min(start_run, min_run));
     g[s0] = 0; pq.push({(float)H(sr, sc), s0});
     long long n = 0; uint64_t found = UINT64_MAX;
     auto decode = [&](uint64_t i, int& r, int& c, int& L, int& s, int& d, int& run) {

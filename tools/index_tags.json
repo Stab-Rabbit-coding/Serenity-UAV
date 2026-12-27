@@ -8391,6 +8391,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair_gen.py": {
+      "description": "Generic coupled-pair router (same A* core as do_pair.py / do_pair2.py) for",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py": {
       "description": "Turn a routed pair centreline (path_*.json from do_pair.py) into copper.",
       "tags": [
@@ -8433,6 +8441,14 @@
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_router.py": {
       "description": "Coupled differential-pair centreline router on a 45-degree grid.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py": {
+      "description": "Reroute the MIPI CSI-2 lanes (CLK, D0) as coupled pairs away from U2's west",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8529,6 +8545,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/tune_pair.py": {
+      "description": "Length-tune one conductor of an emitted pair with rectangular bumps.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/view.py": {
       "description": "Python script",
       "tags": [
@@ -8594,7 +8618,7 @@
       "archived": false
     },
     "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.md": {
-      "description": "trial_cargo_6layer_x2_eth_rev2: Ethernet chain re-placement (2026-12-27)",
+      "description": "trial_cargo_6layer_x2_eth_rev2: Ethernet chain re-placement and CSI reroute (2026-12-27)",
       "tags": [
         "avionics-hardware",
         "documentation",
@@ -23600,12 +23624,14 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair2.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair_gen.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/net_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/obst.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_router.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/place_eth.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/prune_dangling.py",
@@ -23617,6 +23643,7 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step2.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step4_power.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/tune_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/view.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/zoom.py",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2.kicad_dru",
@@ -24113,12 +24140,14 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair2.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair_gen.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/net_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/obst.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_router.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/place_eth.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/prune_dangling.py",
@@ -24130,6 +24159,7 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step2.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step4_power.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/tune_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/view.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/zoom.py",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2.kicad_dru",

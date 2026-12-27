@@ -73,6 +73,15 @@ def build_lines(J):
             Nl[-1] = (Nl[-1][0] - ux * JOG, Nl[-1][1] - uy * JOG); Nl.append(nv)
             vias.append(('P', pv)); vias.append(('N', nv))
         lines['P'].append((L, Pl)); lines['N'].append((L, Nl))
+    if J.get('approach') == 'GEN':
+        # generic endpoints (do_pair_gen.py): straight fan-in from each start pad
+        # centre to its conductor's first point, and from the last point to each
+        # goal pad centre
+        for k, pad in (('P', J['sp'][0]), ('N', J['sp'][1])):
+            L, pl = lines[k][0]; lines[k][0] = (L, [tuple(pad)] + pl)
+        for k, pad in (('P', J['gp'][0]), ('N', J['gp'][1])):
+            L, pl = lines[k][-1]; lines[k][-1] = (L, pl + [tuple(pad)])
+        return lines, vias
     # U2 fan-in (first leg, F.Cu)
     (upx, upy), (unx, uny) = J['u2']
     sx, cy = J['start']
@@ -130,6 +139,8 @@ def emit(board, J, lines, vias, width=0.20, out=None):
     t = re.sub(r'(\(via\s*\n\s*\(at [^)]*\)\s*\n\s*)\(size ([0-9.e-]+)\)',
                lambda m: m.group(1) + ('(size 0.5)' if float(m.group(2)) < 0.1 else f'(size {m.group(2)})'), t)
     open(fn, 'w').write(t)
+    # refill planes after the size patch (the first fill cleared around a size-~0 via)
+    b2 = pcbnew.LoadBoard(fn); pcbnew.ZONE_FILLER(b2).Fill(b2.Zones()); pcbnew.SaveBoard(fn, b2)
 
 
 if __name__ == '__main__':

@@ -48,13 +48,31 @@ def build(board, name, out_json, min_run=4):
     gy = (tpy + tny) / 2
     gx = tpx + SPLIT_X
     free, vf, soft, vs = dp.masks(b, {Pn, Nn}, start=(sx, cy))
+    # The pair's OWN transformer pads are invisible to masks() (own nets excluded),
+    # so an N via or conductor could land on the P pad (seen on IN_RX, 2026-12-27).
+    # The 45-deg split onto the pads is emitted separately, so the routed centreline
+    # never needs them: paint both pads (inflated like any obstacle) into B.Cu + vias.
+    import numpy as np
+    from PIL import Image, ImageDraw
+    infl = pcbnew.FromMM(dp.W + dp.G / 2 + dp.C + 0.04)
+    for pad in (TP, TN):
+        ps = pcbnew.SHAPE_POLY_SET()
+        pad.TransformShapeToPolygon(ps, pcbnew.B_Cu, infl, pcbnew.FromMM(0.005), pcbnew.ERROR_OUTSIDE)
+        img = Image.new('1', (free[0].shape[1], free[0].shape[0]), 0); d = ImageDraw.Draw(img)
+        for i in range(ps.OutlineCount()):
+            o = ps.Outline(i)
+            pts = [((pcbnew.ToMM(o.CPoint(j).x) - obst.X0) / dp.GRID, (pcbnew.ToMM(o.CPoint(j).y) - obst.Y0) / dp.GRID)
+                   for j in range(o.PointCount())]
+            if len(pts) >= 3: d.polygon(pts, fill=1)
+        a = np.array(img, dtype=bool)
+        free[dp.LAYERS.index('B.Cu')] &= ~a; vf &= ~a
     # re-open the goal approach strip (it lies east of LINE_X, so only the pads'
     # own keep-off could close it - those are own-net and already excluded)
     # several landing offsets: the 45-deg split arms open away from the centreline,
     # so a longer offset can straddle an obstacle sitting between the two pads
     goals = [(tpx + sx_, gy, 'B.Cu', 4, +1) for sx_ in SPLITS]
     path, n = pr.route_cpp(free, vf, soft, (sx, cy), goals, dp.GRID, obst.X0, obst.Y0, dp.LAYERS,
-                           start_layer='F.Cu', start_dir=4, start_side=+1, min_run=min_run, viasoft=vs,
+                           start_layer='F.Cu', start_dir=4, start_side=+1, min_run=min_run, start_run=min_run, viasoft=vs,
                            viasoft_cost=60.0,
                            window=(LINE_X - 0.5, min(cy, gy) - 8, sx + 2, max(cy, gy) + 8))
     print(name, 'expanded', n, 'found' if path else 'NO PATH')
