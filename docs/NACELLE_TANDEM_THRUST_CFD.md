@@ -99,7 +99,7 @@ Same model at mesh 0.566 mm (wide nozzles at 0.8 mm). Screening values, not desi
 | Nozzle opened past the present stop, stock fans | 1.417 to 1.496 in (36 to 38 mm) | 0.64 to 0.65 | 37 to 39 A |
 
 Thrust goes as power to the 2/3, so a factor of 0.90 needs about 14 % more shaft power than the QX motor's
-57 A row. Options and choice: `docs/THEME_H_DECISION_BRIEFS.md` Brief H3.
+57 A row. Options and choice: `docs/THEME_N_DECISION_BRIEFS.md` Brief H3.
 
 ## Limits
 
