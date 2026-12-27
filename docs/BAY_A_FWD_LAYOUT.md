@@ -28,9 +28,7 @@ Do not copy numbers from this document into tools. Read them from the tools.
 ## 2. Layout
 
 Both pouches lie flat on the centreline with the connector edge aft. Each
-pouch is 1.46 × 2.28 × 0.87 in (37 × 58 × 22 mm). The bare stacks are TACCO 0.829 in (21.05 mm)
-and Pilot 0.947 in (24.06 mm) tall (`tools/pb2i_stack.py`), so the 22 mm envelope is short for
-Pilot (`avionics/WBS.md` PB2-STACK).
+pouch is 1.46 × 2.28 × 0.87 in (37 × 58 × 22 mm).
 
 | Item | Y | Z | Note |
 | --- | --- | --- | --- |
@@ -49,7 +47,7 @@ shelf floor.
 | CN1 drawer | bonded | floor edges on the chin skin, Y 60–128 |
 | CN1 carrier | removable | nose under the drawer lip, 2 × #2-56 at the aft tab |
 | FC1 shelf | removable | 4 × #2-56 into nuts in the drawer bosses |
-| Boards | removable | 4 × #2-56 flat head per node, nuts on top |
+| Boards | removable | 4 × #0-80 socket head per node, nuts in the plate |
 | Hatch flange | bonded | 0.12 in (3 mm) under the skin, sides aft of Y 90 |
 | Hatch cover | removable | 8 × #2-56 into inserts, plus forward tongue |
 
@@ -62,6 +60,24 @@ are fixed.
 **Hatch insert:** McMaster-Carr 94459A240, #2-56 × 0.157 in (4.0 mm), hole
 0.129 in (3.28 mm) maximum, read on the product page 2026-12-26. The flange
 hole is 0.128 in (3.25 mm).
+
+**Board stack** *(2026-12-27, the owner's caliper readings).* The PB2-I
+measures 0.354 in (9.0 mm) from its sockets to the USB-C shell. On its header
+insulator it stands 0.454 in (11.54 mm) above the cape. Its board covers the
+cape's corner holes, so each cape goes outer face to the plate, on posts
+0.197 in (5.0 mm) tall under CN1 and 0.256 in (6.5 mm) under FC1. Windows clear
+the TACCO Ethernet transformer and Pilot's J-PWM. CN1 tops out 0.093 in
+(2.36 mm) under the FC1 shelf.
+
+> **CAUTION:** Plug the PB2-I on after the four board screws are in, and fit
+> its two lacing ties. Pin friction alone may let it leave the cape, which
+> can damage both boards.
+
+The cape corner holes are 0.071 in (1.8 mm) (owner, 2026-12-27). Each tie goes
+over the PB2-I, down past both long edges of the boards, under a lug in the
+plate edge, and back over. The ties sit 0.21 in (5.3 mm) from each board end
+and do not touch the cape's outer face. Their lacing tape is not selected
+(WBS NODE-PB2-TIE).
 
 **Retention design load:** 30.5 lbf (135.5 N) per node in every direction
 (79.4 g limit, FOS 3.0). `gen_bay_a_fwd_mounts.py --statics` checks each
