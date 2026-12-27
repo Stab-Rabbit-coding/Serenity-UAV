@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Polygon as MplPoly  # noqa: E402
-from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # type: ignore[import-untyped]  # noqa: E402
+from mpl_toolkits.mplot3d import art3d  # type: ignore[import-untyped]  # noqa: E402
 
 import cargo_hook_fit as h  # noqa: E402
 
@@ -107,7 +107,7 @@ def main() -> None:
         tris.append(m.triangles)
         sh = 0.45 + 0.55 * np.clip(m.face_normals @ light, 0, 1)
         cols.append(np.clip(np.array(c)[None] * sh[:, None] * 1.25, 0, 1))
-    pc = Poly3DCollection(np.vstack(tris), facecolors=np.vstack(cols), edgecolors="none")
+    pc = art3d.Poly3DCollection(np.vstack(tris), facecolors=np.vstack(cols), edgecolors="none")
     ax3.add_collection3d(pc)
     ax3.set_xlim(-22, 22)
     ax3.set_ylim(-22, 22)
