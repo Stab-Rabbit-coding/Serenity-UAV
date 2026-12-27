@@ -4185,6 +4185,16 @@ catalogue, and the CNAF entry had been filed under the same ID — see Removed /
 
 ---
 
+### REF-ALG-001: Hart, Nilsson and Raphael — "A Formal Basis for the Heuristic Determination of Minimum Cost Paths" (A* search)
+
+| Field | Value |
+|---|---|
+| **Publication** | *IEEE Transactions on Systems Science and Cybernetics*, vol. 4, no. 2 (1968), pp. 100–107 |
+| **DOI** | <https://doi.org/10.1109/TSSC.1968.300136> |
+| **Applied requirements** | The A* best-first search with an admissible heuristic, used as the grid router for single nets and coupled differential pairs. |
+
+**Used in:** `avionics/kicad/Observer/kicads/cargo-observer/tools/README.md`, `tools/pair_astar.cpp`, `tools/net_astar.cpp`.
+
 ## Removed / Superseded Citations
 
 The following references appeared in earlier versions of project files but have been removed
