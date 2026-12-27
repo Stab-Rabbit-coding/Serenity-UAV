@@ -469,7 +469,7 @@
       "Supplier_PN_or_Search": "PROVISIONAL Adafruit 2776",
       "Est_Unit_Price_USD": "4.00",
       "Est_Total_Price_USD": "4.00",
-      "Notes": "2026-12-26, Brief S7-PAWL C, PROVISIONAL (owner to accept). The pawl only locks, so it needs 0.09 lbf (0.4 N), not 2.5 N. Adafruit 2776: 4.5 ohm, 1.1 A at 5 V, 80 gf at 3 mm, 12.6 g (REF-SENSOR-073); DigiKey lists it as intermittent duty (search excerpt, UNVERIFIED), so FLEX_PWM_IO shall drop to a hold current after pull-in. Alternate Delta DSTL-0216-05 is continuous duty at 0.2 A, but DigiKey no longer carries it and its force was not found. Mass 15 g is an allowance. docs/CARGO_WINCH_SPECIFICATION.md §3.5; de-energised = catch engaged (fail-safe); AO3400 N-FET + SS34 flyback"
+      "Notes": "2026-12-26, Brief S7-PAWL C, ACCEPTED by the owner 2026-12-27 for the bench test. The pawl only locks, so it needs 0.09 lbf (0.4 N), not 2.5 N. Adafruit 2776: 4.5 ohm, 1.1 A at 5 V, 80 gf at 3 mm, 12.6 g (REF-SENSOR-073); DigiKey lists it as intermittent duty (search excerpt, UNVERIFIED), so FLEX_PWM_IO shall drop to a hold current after pull-in. Alternate Delta DSTL-0216-05 is continuous duty at 0.2 A, but DigiKey no longer carries it and its force was not found. Mass 15 g is an allowance. docs/CARGO_WINCH_SPECIFICATION.md §3.5; de-energised = catch engaged (fail-safe); AO3400 N-FET + SS34 flyback"
     },
     {
       "Ref": "BRG-R1038ZZ",
@@ -560,7 +560,7 @@
       "Supplier_PN_or_Search": "PROVISIONAL Rulon J sheet, dry (filled PTFE)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "2026-12-26, Brief S7-PAWL C, PROVISIONAL (owner to accept). Rulon J dry, listed friction 0.12 to 0.20 (search excerpt, UNVERIFIED; no data against PA12-CF). Alternate: PTFE with Super Lube 21030 grease. The bench test sets the shims. Mass ESTIMATE."
+      "Notes": "2026-12-26, Brief S7-PAWL C, ACCEPTED by the owner 2026-12-27 for the bench test. Rulon J dry, listed friction 0.12 to 0.20 (search excerpt, UNVERIFIED; no data against PA12-CF). Alternate: PTFE with Super Lube 21030 grease. The bench test sets the shims. Mass ESTIMATE."
     },
     {
       "Ref": "SHIM-WINCH-CLUTCH",

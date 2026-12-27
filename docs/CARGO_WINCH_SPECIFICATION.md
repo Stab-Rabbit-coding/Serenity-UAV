@@ -309,7 +309,7 @@ page, Lee Spring values from a search excerpt and UNVERIFIED):
 |---|---|
 | Type | Pull-type linear solenoid |
 | Supply | 5.4 V (RAIL-2), **only while paying out**: full voltage to pull in, then a reduced hold current by PWM on `FLEX_PWM_IO` |
-| Part, PROVISIONAL (owner to accept) | Adafruit 2776: 4.5 Ω, 1.1 A at 5 V, 0.18 lbf (80 gf, 0.8 N) at 0.12 in (3 mm), 0.44 oz (12.6 g) with its own return spring [REF-SENSOR-073]. DigiKey lists it as intermittent duty (search excerpt); body size is UNVERIFIED |
+| Part, accepted by the owner 2026-12-27 for the bench test | Adafruit 2776: 4.5 Ω, 1.1 A at 5 V, 0.18 lbf (80 gf, 0.8 N) at 0.12 in (3 mm), 0.44 oz (12.6 g) with its own return spring [REF-SENSOR-073]. DigiKey lists it as intermittent duty (search excerpt); body size is UNVERIFIED |
 | Alternate | Delta DSTL-0216-05: continuous duty, 27 Ω, 0.2 A, 0.106 in (2.7 mm) stroke, 0.378 × 0.520 in body [REF-SENSOR-072]. DigiKey no longer carries it, and its pull force was not found |
 | Link to the pawl | Loop of 0.032 in lockwire through a 0.047 in hole in the pawl's side lug and the plunger |
 | Stroke | ≥ 0.07 in (1.7 mm) |
@@ -492,7 +492,7 @@ All values from `tools/winch_hardware_sizing.py`.
 The brief asked for two springs so that one break does not drop the load. Two nested *pairs* do the same and also halve the
 stack's stiffness, so shims and wear change the shed load half as much.
 
-**Lining shortlist, PROVISIONAL (owner to accept).** No maker publishes friction against printed PA12-CF, so the bench
+**Lining shortlist. The owner accepted choice 1 on 2026-12-27 for the bench test, not yet for flight.** No maker publishes friction against printed PA12-CF, so the bench
 test decides. All values are from search excerpts, UNVERIFIED.
 
 | Choice | Listed friction | For | Against |

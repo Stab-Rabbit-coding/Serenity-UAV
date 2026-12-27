@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -18122,6 +18122,20 @@
       ],
       "archived": false
     },
+    "tools/hull_skin_options.py": {
+      "description": "hull_skin_options.py -- fuselage skin options for HULL-FDM-SKIN: mass and stiffness.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_skin_thin.py": {
+      "description": "hull_skin_thin.py -- thin the plain fuselage skin from 0.079 in (2.0 mm) to 0.060 in",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/import-specctra-ses.py": {
       "description": "Companion to export-specctra-dsn.py: import a freerouting-produced",
       "tags": [
@@ -24102,6 +24116,8 @@
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",
+      "tools/hull_skin_options.py",
+      "tools/hull_skin_thin.py",
       "tools/import-specctra-ses.py",
       "tools/joint_register.py",
       "tools/kicad_add_part.py",
