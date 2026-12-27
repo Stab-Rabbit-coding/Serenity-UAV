@@ -9550,7 +9550,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod": {
+    "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod": {
       "description": "KiCad footprint",
       "tags": [
         "avionics-hardware",
@@ -9558,7 +9558,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod": {
+    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod": {
       "description": "KiCad footprint",
       "tags": [
         "avionics-hardware",
@@ -23755,8 +23755,8 @@
       "avionics/kicad/Serenity-Custom.pretty/M3_Chassis_Lug_PGND.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MAXI_Blade_Fuseholder_2P.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod",
+      "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod",
-      "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Murata_Type2EL_LGA107.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/PGND_ViaPad_1p2mm.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Pigtail_7W_DirectSolder.kicad_mod",
@@ -24234,8 +24234,8 @@
       "avionics/kicad/Serenity-Custom.pretty/M3_Chassis_Lug_PGND.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MAXI_Blade_Fuseholder_2P.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod",
+      "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod",
-      "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Murata_Type2EL_LGA107.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/PGND_ViaPad_1p2mm.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Pigtail_7W_DirectSolder.kicad_mod",

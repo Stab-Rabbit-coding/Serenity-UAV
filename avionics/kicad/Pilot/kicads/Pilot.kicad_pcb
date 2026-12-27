@@ -5178,12 +5178,12 @@
 			)
 		)
 	)
-	(footprint "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring"
+	(footprint "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring"
 		(layer "F.Cu")
 		(uuid "47456ef0-6e0f-427c-ac7d-44995a57633d")
 		(at 124 119.5)
-		(descr "M2.5 mounting hole, 2.7 mm drill, 3.6 mm annular PGND ring for the cape chassis bond")
-		(tags "Serenity Pilot MountingHole_2.7mm_M2.5_PGND_Ring")
+		(descr "#0-80 mounting hole, 1.8 mm drill, 3.6 mm annular PGND ring for the cape chassis bond")
+		(tags "Serenity Pilot MountingHole_1.8mm_No0-80_PGND_Ring")
 		(property "Reference" "H3"
 			(at 0 -1 0)
 			(layer "F.Fab")
@@ -5195,7 +5195,7 @@
 				)
 			)
 		)
-		(property "Value" "M2.5 PGND"
+		(property "Value" "#0-80 PGND"
 			(at 0 1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5246,7 +5246,7 @@
 		(pad "1" thru_hole circle
 			(at 0 0)
 			(size 3.6 3.6)
-			(drill 2.7)
+			(drill 1.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 60 "PGND")
@@ -12819,12 +12819,12 @@
 			)
 		)
 	)
-	(footprint "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring"
+	(footprint "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring"
 		(layer "F.Cu")
 		(uuid "b85ade20-abcf-4f0d-9331-68f1c7cd0cff")
 		(at 173 90.5)
-		(descr "M2.5 mounting hole, 2.7 mm drill, 3.6 mm annular PGND ring for the cape chassis bond")
-		(tags "Serenity Pilot MountingHole_2.7mm_M2.5_PGND_Ring")
+		(descr "#0-80 mounting hole, 1.8 mm drill, 3.6 mm annular PGND ring for the cape chassis bond")
+		(tags "Serenity Pilot MountingHole_1.8mm_No0-80_PGND_Ring")
 		(property "Reference" "H2"
 			(at 0 -1 0)
 			(layer "F.Fab")
@@ -12836,7 +12836,7 @@
 				)
 			)
 		)
-		(property "Value" "M2.5 PGND"
+		(property "Value" "#0-80 PGND"
 			(at 0 1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12887,7 +12887,7 @@
 		(pad "1" thru_hole circle
 			(at 0 0)
 			(size 3.6 3.6)
-			(drill 2.7)
+			(drill 1.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 60 "PGND")
@@ -12895,12 +12895,12 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring"
+	(footprint "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring"
 		(layer "F.Cu")
 		(uuid "b92ee2aa-4b00-4da8-8650-90c372aa9c47")
 		(at 173 119.5)
-		(descr "M2.5 mounting hole, 2.7 mm drill, 3.6 mm annular PGND ring for the cape chassis bond")
-		(tags "Serenity Pilot MountingHole_2.7mm_M2.5_PGND_Ring")
+		(descr "#0-80 mounting hole, 1.8 mm drill, 3.6 mm annular PGND ring for the cape chassis bond")
+		(tags "Serenity Pilot MountingHole_1.8mm_No0-80_PGND_Ring")
 		(property "Reference" "H4"
 			(at 0 -1 0)
 			(layer "F.Fab")
@@ -12912,7 +12912,7 @@
 				)
 			)
 		)
-		(property "Value" "M2.5 PGND"
+		(property "Value" "#0-80 PGND"
 			(at 0 1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12963,7 +12963,7 @@
 		(pad "1" thru_hole circle
 			(at 0 0)
 			(size 3.6 3.6)
-			(drill 2.7)
+			(drill 1.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 60 "PGND")
@@ -13696,12 +13696,12 @@
 			)
 		)
 	)
-	(footprint "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring"
+	(footprint "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring"
 		(layer "F.Cu")
 		(uuid "df7663b7-1fac-4ef2-a510-d76c10bcf962")
 		(at 124 90.5)
-		(descr "M2.5 mounting hole, 2.7 mm drill, 3.6 mm annular PGND ring for the cape chassis bond")
-		(tags "Serenity Pilot MountingHole_2.7mm_M2.5_PGND_Ring")
+		(descr "#0-80 mounting hole, 1.8 mm drill, 3.6 mm annular PGND ring for the cape chassis bond")
+		(tags "Serenity Pilot MountingHole_1.8mm_No0-80_PGND_Ring")
 		(property "Reference" "H1"
 			(at 0 -1 0)
 			(layer "F.Fab")
@@ -13713,7 +13713,7 @@
 				)
 			)
 		)
-		(property "Value" "M2.5 PGND"
+		(property "Value" "#0-80 PGND"
 			(at 0 1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13764,7 +13764,7 @@
 		(pad "1" thru_hole circle
 			(at 0 0)
 			(size 3.6 3.6)
-			(drill 2.7)
+			(drill 1.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(net 60 "PGND")

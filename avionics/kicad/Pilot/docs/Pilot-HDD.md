@@ -30,7 +30,7 @@ does not provide. Related documents: [`Pilot-ICD-External.md`](Pilot-ICD-Externa
 | Thickness | 0.063 in (1.6 mm) as drawn in the board setup; **no stackup is defined** (section 7) |
 | Components | 136: 67 on F, 69 on B (131 SMD, 5 through-hole) |
 | Nets | 112 with pads (205 in the schematic including unconnected pins) |
-| Mounting | 4 x M2.5 on PGND rings (r 2.75 mm keep-out); stacks on the PB2-I's two 2 x 18 rails, 0.218 in (5.54 mm) gap |
+| Mounting | 4 x #0-80 on PGND rings (r 2.75 mm keep-out); stacks on the PB2-I's two 2 x 18 rails, 0.218 in (5.54 mm) gap |
 | Mass | **OPEN:** not computed. The bare 6-layer FR-4 board is of the order of 6 g; component mass needs the BOM mass roll-up (WBS). |
 
 The PB2-I's tall parts (microSD socket 1.0 mm, JST-SH 2.95 mm) limit B-side component height under

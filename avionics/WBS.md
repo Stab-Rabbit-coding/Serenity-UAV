@@ -1160,7 +1160,7 @@ customer. Plan and sprints S34–S41:
 - [ ] **PB2-STACK** — Apply the measured PB2-I (`avionics/kicad/pb2i_mechanical.json`, `tools/pb2i_stack.py`) to every
     node. Bare stacks: TACCO 0.868 in (22.04 mm), Pilot 0.847 in (21.52 mm). Open: the Bay A shelf and cargo hanger assume
     0.63 in (16 mm) and 0.079 in (2 mm) standoffs (Theme H); header insulator sits flush on the sockets (owner, 2026-12-27).
-    Pilot and TACCO corner holes: 0.106 in (2.7 mm) to 0.071 in (1.8 mm) for #0-80, owner decision pending.
+    Pilot and TACCO corner holes: 0.106 in (2.7 mm) to 0.071 in (1.8 mm) for #0-80, done 2026-12-27 (owner); pads, parts and routing unchanged.
     Only pin friction holds the PB2-I to its cape: Theme H to draw a strap or bail from the plate.
 - [x] **NFP-MASS** — Stern stack mass gate: ≤ 0.108 lbm (49 g) holds the credit (S34).
     Baseline is the pouched pair, 0.236 lbm (107 g) (`tools/middle_layout_fit.py` CN4 58 g +
