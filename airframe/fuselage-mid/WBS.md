@@ -1519,6 +1519,12 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     owner at G1 (planning figure 1,000 cycles, ASSUMED). Source and verify the exact part against
     its datasheet before naming it (requires verification). 2026-12-20 (owner: the fasteners shall carry the winch and cargo): `tools/belly_panel_fastener_load.py` sets the demand, panel 79 x 126 mm, 10 fasteners, winch 164 g + Observer + payload on it. Governing case slung at the slip shed x snatch 2.0: 1.33 lbf limit, 5.32 lbf (23.7 N) ultimate per fastener (joint FOS 4.0); line-break containment 21.9 lbf (97.5 N) per fastener. MINIMUM SPEC (owner 2026-12-20): each fastener and its receptacle in the printed frame shall carry >= 5.32 lbf (23.7 N) ultimate tension in flight and shall hold >= 21.9 lbf (97.5 N) line-break containment without the panel releasing (ASSUMED n 3.0, snatch 2.0, 4-fastener share, prying 1.3). Fastener selection is a Theme H deliverable. Part of TEDF-10/TEDF-11; bench test AE9
     in the P3 bench phase.
+    - 2026-12-27 candidates, none selected and nothing to order: (a) Camloc (Howmet) 5F miniature stud and receptacle, search
+      summary only: 150 lbf (670 N) ultimate, 100 lbf (450 N) working; datasheet not opened, REQUIRES VERIFICATION. (b) Southco DZUS
+      Panex 4 mm, clip-on, bracket or rivet-plate receptacle: 30 lbf (133 N) maximum load without distortion, read from the maker's D3
+      sheet (docs.rs-online.com/1be3/0900766b8139ac89.pdf); D3 is replaced by D8, so the D8 figure is needed. Its 12 lbf (53 N)
+      front-load clip fails the 21.9 lbf (97.5 N) line-break case. On these figures the metal parts pass and the receptacle's hold in the
+      printed frame is what AE9 must prove. Mouser keyword search found neither; DigiKey returned nothing. Open: mass of 10, envelope, price.
     - 2026-12-19, owner (issue #335 thread): some cargo-bay requirements need parts attached to
       the panel itself. The winch stays on the cargo-bay floor (KD7); the fairlead sits where the
       load line leaves the belly (KD7: under the tilt pivot, Y 339.4 mm, inside the panel field
