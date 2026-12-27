@@ -82,7 +82,7 @@ context. The pre-Rev-N hand-drawn cards are archived in
 |-------|-------|-------|
 | `00` | — | Cover |
 | `01`–`05` | 0 | Print prep, hull + collars, nacelles/trunnions/nozzles, cargo/tilt/gear parts, CF cuts + machined parts |
-| `06`–`09` | 1 | Hull join, wing root (bonded flange, releasable spar), landing gear + bays, cargo doors + latch |
+| `06`–`09` | 1 | Hull join, wing root (bonded flange, releasable spar), landing gear + bays, belly service panel + winch |
 | `10`–`11` | 3 | Worm tilt drive + pin brake, trunnion + pinion |
 | `12`–`14` | 2 | 64 mm EDF install, shingled nozzle + servo, PDB-to-ESC power route |
 | `15`–`16` | 4 | Void formers, foam pour |

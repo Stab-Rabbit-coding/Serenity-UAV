@@ -99,7 +99,7 @@ the validated component extents.
 | Section | Role | Length | Key Features |
 |---------|------|--------|--------------|
 | **Head** | Nose cone + sensor mount | ~90 mm | Bow sensor pod apertures; cockpit cap (GPS antenna access) |
-| **Cargo Bay** | Sealed tail-EDF air duct + external-cargo winch | ~150 mm | Doors fused into the skin, one belly service hatch, louvred forward ramp intake; SPT5425LV/LibreServo v2 winch on the floor, fairlead under the tilt pivot (the clamshell doors and the gondola shell are retired) |
+| **Cargo Bay** | Sealed tail-EDF air duct + external-cargo winch | ~150 mm | Doors fused into the skin, one belly service hatch, louvred forward ramp intake; STS3032 winch on the belly service panel, fairlead under the tilt pivot (the clamshell doors and the gondola shell are retired) |
 | **Middle / Neck** | Avionics + power + fuel (battery) | ~230 mm | Horseshoe ring frame; Flight Engineer PDB mount; battery bay; 4× avionics bays (A–D); foam fill; keel rod |
 | **Rear** | Tail cone + tail EDF pusher shroud | ~140 mm | Tail EDF and fixed elliptical tail nozzle (first build); three RCS exhausts; landing-gear hard points |
 | **Wings** | Port + stbd lift surfaces | 486 mm span (19.1 in) | Fixed, bonded 20 mm CF spar (Rev T1); bonded root moment flanges; wing + spar clamps into the fuselage (releasable) |
@@ -121,7 +121,7 @@ the validated component extents.
 | Landing gear (wire + mounts) | ~436 | 15.4 | R6 canonical (1.5 in): leg+bay+foot 310g + wires 91g + pins/bolts 34g; see docs/LANDING_GEAR_ANALYSIS.md §11.6 (open item LG-18: target ≤300g pending mass-reduction pass) |
 | Avionics (all 8 nodes, capes, TPM, SD cards) | ~432 | 15.2 | 8× PB2-I (104g) + 4× Pilot (124g) + 4× TACCO (160g) + Commo (Rev T: one standalone node, mass pending PCB roll-up; the two Rev S capes were 40g) + 4× microSD (4g); excludes cable/conduit |
 | Power (battery + PDB + ESCs) | ~925 | 32.6 | 6S 4000 mAh LiPo (750g) + Flight Engineer PDB (75g) + 4× 40A BLHeli32 ESCs (100g) |
-| Cargo bay internals (gondola, door, winch, servo) | ~180 | 6.3 | SPT5425LV winch servo (LibreServo v2), ratchet, latch, Dyneema line |
+| Cargo bay internals (winch, servo; estimate made with the retired gondola and doors) | ~180 | 6.3 | STS3032 winch servo, clutch, ratchet, Dyneema line; the ledger holds the current mass |
 | Payload bay (empty) | — | — | Rated for 226 g (8 oz) cargo |
 | **Total AUW** | ~3,911 | ~137.9 | Phase 5–10 (no aft EDF); corrected 2026-08-22 from a stale ~2,768g figure — see TODO.md §0.10.1 |
 | **Former Phase 11 addition (aft EDF, RCS)** | ~+362 | ~+12.8 | 55 mm EDF, RCS solenoids/valves, rear nozzle housing |

@@ -750,7 +750,7 @@
     two 62×42 mm dorsal panel openings. Z-range must be 0..163 mm; all features inside hull skin.
     **BLOCKS Phase 0 cargo section printing.**
 
-- [ ] Add DRV8833-tray boss locations to `cargo_sect_shell24.scad` interior drawing notes
+- [x] (superseded 2026-09-21: the DRV8833 and its tray are retired, and the doors it drove followed on 2026-11-16, TEDF-10; closed 2026-12-26, S8) Add DRV8833-tray boss locations to `cargo_sect_shell24.scad` interior drawing notes
     (Phase 1 pre-pour checklist reference). **The N20 motor-mount boss is dropped** — the
     winch now mounts on two pedestals, tracked separately in §1.1.1.2.1a.
 - [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the skin and the belly service panel with captive fasteners replaces them, plan 002 KD5 and R12) Add SG90 bell-crank boss to inner face of each door panel for pushrod attachment.
@@ -826,7 +826,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
             - [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the skin and the belly service panel with captive fasteners replaces them, plan 002 KD5 and R12) DOOR-REWORK-SEQ — gateway shall sequence port-open before stbd-open and stbd-close before port-close (`docs/CARGO_DOOR_GATEWAY_SPEC.md` §4 DOOR_COMMAND); CAUTION: stbd is unlatched while port is open — doors operated in hover/low speed only.
         - [x] **★ BRAKE-GUIDE-MOUNT — found 2026-10-19 by `tools/placement_audit.py`:** the tilt brake guide (both sides) lands on a cut-out in the bracket web — 2.9 mm from any bracket material, its 2 × M2.5 have nothing to bolt to. The brake is the unpowered nacelle hold (WA-R16). Fix the web slot in `tilt_actuator_bracket.scad` (lines ~218–233) or move the guide tab; re-run the audit. **DONE 2026-10-26:** the web's worm "slot" was a 34 mm disc (hull of r 17 cylinders whose fore centre sat behind the 10 mm worm); now two rectangles sized to the worm and collar. 430 of 442 mm² of the guide footprint is backed and both M2.5 holes sit in full web; brackets re-exported (port/stbd mirrored).
         - [ ] **TILT-BRKT-STBD-SKIN — found 2026-10-19:** the starboard tilt bracket's fore-top corner (Y +2.6, Z 130–133) is 1.1–1.65 mm OUTSIDE the cargo outer skin (port is inside — the known 2.7 mm starboard flank narrowing). Chamfer/relieve the starboard corner at the shared parameter, re-merge. 2026-10-26: cargo rebuilt as the mirror of its port half (`merge_cargo_interior.SYMMETRIC_FROM_PORT`), so the stbd flank now equals the port; re-check with `tools/placement_audit.py` at close-out.
-        - [ ] **ASM-PLACE — `tools/placement_audit.py` 2026-10-19 remaining:** `Dorsal_Antenna_Fin` unplaced (at the origin); legacy no-source accessories `Cargo_GPS_Ring` (20 mm outside the skin), `Cargo_Release_Servo_Bracket` (2.5 mm off the hull), `Cargo_Door_Servo_Bracket` (SERVO-PLACE) still at estimates; `Wing_Stbd` sits 0.39 mm off its socket vs port 0.05 (symmetry). Retired from the assembly the same day: N20 winch mount/spool, DRV8833 tray, autolatch cradle.
+        - [ ] **ASM-PLACE — `tools/placement_audit.py` 2026-10-19 remaining:** `Dorsal_Antenna_Fin` unplaced (at the origin); legacy no-source accessories `Cargo_GPS_Ring` (20 mm outside the skin), `Cargo_Release_Servo_Bracket` (2.5 mm off the hull), ~~`Cargo_Door_Servo_Bracket` (SERVO-PLACE)~~ (door part, retired by TEDF-10; leaves the assembly with the doors in S48) still at estimates; `Wing_Stbd` sits 0.39 mm off its socket vs port 0.05 (symmetry). Retired from the assembly the same day: N20 winch mount/spool, DRV8833 tray, autolatch cradle.
         - [ ] **BHD-02c — owner decision C** — DECIDED 2026-10-10: handed fore bays + 4 mm backing plate. NOTE: at the moved fore station the bay no longer touches the CF spar (sweep: spar 0 mm³ for hip Y ≤ −16), so the upper-bolt relocation that C answered is not needed; confirm with the owner whether to keep the shared 4-bolt part.
         - [ ] **BHD-02d — gear-block reshape** per A–C (spar relief, relocated upper M3 at y 21, wing pockets), then census PASS at both stations.
         - [x] **BHD-02e — `landing_gear_wing_clearance.py` false CLEAR fixed** — DONE 2026-10-10: check 5 runs the real-mesh per-feature census; now reports INTERFERES (57 pairs) until BHD-02d lands; `--nominal-only` exits 3, never CLEAR.
@@ -894,7 +894,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     - [x] **GW-DOOR-4 — resolved by design, 2026-09-21.** Two independent door actuators
         (`SERVO-CARGO` qty 3 stands); the cross-link is software (shared `DOOR_COMMAND`
         frame) + the DOOR-SEAM-1 seam, not a shared actuator — see DOOR-LATCH above.
-    - [ ] **PRINT-GW-DOOR-TRAY hardware at order:** 4 × RX-M3x5.7 inserts, 4 × M3×8 SHCS,
+    - [x] (superseded 2026-11-16 by TEDF-10: no door servos, so no cargo-bay tray; the RCS gateway takes its own mount, `docs/CARGO_DOOR_GATEWAY_SPEC.md` §9; tray off the BOM 2026-12-19, closed 2026-12-26, S8) **PRINT-GW-DOOR-TRAY hardware at order:** 4 × RX-M3x5.7 inserts, 4 × M3×8 SHCS,
         3 cable ties (BOM row note).
     - [x] **CARGO-HINGE-SYNC — CLOSED 2026-09-21, single-sourced.**
         `generate_cargo_doors.py` now writes `cargo_door_hinge_params.py`

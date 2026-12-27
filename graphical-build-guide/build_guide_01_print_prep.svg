@@ -36,9 +36,7 @@
 <circle cx="40" cy="679" r="11" fill="#e8892a"/><text x="40" y="684" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">4</text>
 <text x="60" y="684" font-size="13" fill="#222">Order the forward hull section on the sPro 140 (lies flat there).</text>
 <circle cx="40" cy="701" r="11" fill="#e8892a"/><text x="40" y="706" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">5</text>
-<text x="60" y="706" font-size="13" fill="#222">Order the cargo doors in the same build as the forward hull section.</text>
-<circle cx="40" cy="723" r="11" fill="#e8892a"/><text x="40" y="728" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">6</text>
-<text x="60" y="728" font-size="13" fill="#222">On delivery: bead-blast check every blind hole; line-ream the door knuckles.</text>
+<text x="60" y="706" font-size="13" fill="#222">On delivery: bead-blast check every blind hole.</text>
 <rect x="20" y="760" width="1160" height="37" rx="5" fill="#ffffff" stroke="#2b5c8a" stroke-width="2"/>
 <text x="32" y="777" font-size="12" font-weight="bold" fill="#2b5c8a">NOTE</text>
 <text x="110" y="777" font-size="12" fill="#222">The repo orientations are a design-intent request, not a release instruction (owner decision 2026-11-01).</text>

@@ -136,8 +136,7 @@ CARDS = [
             "Send each STL with its material and requested build orientation.",
             "Agree the final orientation and machine for each part with 3D Systems.",
             "Order the forward hull section on the sPro 140 (lies flat there).",
-            "Order the cargo doors in the same build as the forward hull section.",
-            "On delivery: bead-blast check every blind hole; line-ream the door knuckles.",
+            "On delivery: bead-blast check every blind hole.",
         ],
         warn=[
             (
@@ -230,10 +229,6 @@ CARDS = [
                 "Tilt_",
                 "Twin_Pack",
                 "Chin_Node_Shelf",
-                "Gateway_Door_Tray",
-                "Door_Latch",
-                "Cargo_Door_Servo",
-                "Cargo_Release_Servo",
                 "LG_Bay",
                 "Cargo_FPV",
                 "Cargo_GPS",
@@ -248,16 +243,15 @@ CARDS = [
             ("2", "tilt_brake_guide + _stbd (MIRRORED print)", "PRINT-TILT-BRAKE-GUIDE"),
             ("4", "lg_r6_3_0in_bay_*_print.stl, 4 distinct", "PRINT-LG-*"),
             ("4", "leg frames (fore/aft) + 4 feet", "PRINT-LG-LEG-FRAME-3.0IN"),
-            ("", "doors, latch, servo brackets, door tray, shelf", "PRINT-CARGO-*"),
+            ("", "winch parts, fairlead, chin node shelf", "PRINT-CARGO-*"),
             ("1+2+1", "twin pack tray, 2 sleds, gate (head)", "twin_pack_tray.scad"),
         ],
         steps=[
             "Print the tilt brackets, worms, and wheels; the worm turns the wheel freely by hand.",
             "Print the starboard brake guide from its own STL; it is a mirror, not a copy.",
             "Print the four gear bays from the *_print.stl files; label each corner.",
-            "Print the cargo doors, latch brackets and cranks, door horns, and servo brackets.",
-            "Print the twin pack tray, sleds and gate, chin node shelf, GPS ring, FPV bezel, "
-            "and door tray.",
+            "Print the winch parts and the fairlead. There are no cargo doors to print.",
+            "Print the twin pack tray, sleds and gate, chin node shelf, GPS ring and FPV bezel.",
         ],
         warn=[
             (
@@ -421,8 +415,8 @@ CARDS = [
     dict(
         slug="cargo_doors",
         phase="PHASE 1 - HULL",
-        title="CARGO DOORS, LATCH, DOOR GATEWAY",
-        sub="Lapped clamshell doors, one bell-crank latch",
+        title="BELLY SERVICE PANEL AND WINCH",
+        sub="Picture still shows the RETIRED doors; new picture after sprint S48",
         view=dict(
             highlight=[
                 "Cargo_Door",
@@ -437,29 +431,27 @@ CARDS = [
             margin=1.2,
         ),
         parts=[
-            ("2", "cargo_door_{port,stbd}", "PRINT-CARGO-DOOR-*"),
-            ("1", "cargo_hinge_retention", ""),
-            ("2+2", "latch brackets (fixed) + bell-cranks", "PRINT-DOOR-LATCH-*"),
-            ("2", "door horns", "PRINT-DOOR-HORN"),
-            ("3", "SG90 servos: 2 doors + 1 release", "SERVO-CARGO"),
-            ("1", "door gateway card-edge tray", "PRINT-GW-DOOR-TRAY"),
+            ("2", "cargo_winch_pedestal_{port,stbd}", "PRINT-CARGO-WINCH-*"),
+            ("6", "spool, ring, plate, collar, pawl, coupler", "PRINT-CARGO-WINCH-*"),
+            ("1", "cargo_winch_fairlead", "PRINT-CARGO-WINCH-*"),
+            ("1", "STS3032 servo", "STS3032-WINCH"),
+            ("1", "belly panel + captive fasteners", "not designed yet, S48/S49"),
         ],
         steps=[
-            "Hang both doors on the hinge retention; they lap at the seam.",
-            "Fit each bell-crank on its pivot pin in its fixed bracket; the port crank carries the "
-            "latch hook.",
-            "Fit the door horns and pushrods.",
-            "Mount the door and release servos on their brackets; wire them to the door gateway.",
-            "Check that the hook drops into its fixed mortise with the doors closed.",
+            "Assemble the winch on the bench; hold the steel tube at both pedestals.",
+            "Bolt the pedestals and fairlead through the belly panel onto backing plates.",
+            "Connect the latched lead to the cargo-bay gateway.",
+            "Shim the clutch to shed at 1.80 lbf (8.0 N); check with a hanging weight.",
+            "Close the panel and lock every fastener.",
         ],
         warn=[
             (
-                "NOTE",
-                "The servos are bus-networked through their own gateway, "
-                "not driven from a local H-bridge.",
+                "WARNING",
+                "The load hangs on the clutch alone. Do not fly a slung load until the clutch "
+                "has passed its bench test (WBS WINCH-CLUTCH-TEST).",
             )
         ],
-        source="bom_revU.csv PRINT-DOOR-*, PRINT-GW-DOOR-TRAY; docs/CARGO_WINCH_SPECIFICATION.md",
+        source="docs/CARGO_WINCH_SPECIFICATION.md 3.8; fuselage-mid WBS TEDF-10, TEDF-11",
     ),
     dict(
         slug="tilt_drive",
@@ -1169,7 +1161,7 @@ def card_svg(i, card):
 
 PHASES = [  # build_plan rows, from REVN_BUILD_GUIDE_24IN.md Phase Overview
     ("0", "Print all parts + CF cuts", "01-05", "All parts printed, cut, machined"),
-    ("1", "Hull structure + provisions", "06-09", "Hull joined, wing root, gear, cargo doors"),
+    ("1", "Hull structure + provisions", "06-09", "Hull joined, wing root, gear, belly panel"),
     ("2", "Nacelle assembly", "12-14", "EDFs, servo nozzle, ESC power route"),
     ("3", "Tilt mechanism", "10-11", "Worm drive, brake, trunnion, -5/135 deg stops"),
     ("4", "Foam pour + close-up", "15-16", "Void formers, foam, lids"),
@@ -1180,7 +1172,7 @@ PHASES = [  # build_plan rows, from REVN_BUILD_GUIDE_24IN.md Phase Overview
         "First nodes, software, calibration, tethered hover",
     ),
     ("6", "Full 8-node architecture", "18-22", "Buses, security, lights, C2, sensors"),
-    ("7", "Cargo system", "09", "Doors, latch, winch delivery"),
+    ("7", "Cargo system", "09", "Belly panel winch, delivery"),
     ("8", "Finishing", "26", "Markings, records"),
     ("9-10", "Tuning + advanced autonomy", "-", "Flight envelope, BVLOS readiness"),
     ("11", "Aft EDF (deferred)", "-", "deferred/AGENTS.md"),
@@ -1240,7 +1232,7 @@ SUBSYSTEMS = [  # components_overview, from the guide's Rev U Configuration tabl
     ("Tilt", "20D 25:1 + six-start worm, pin brake, 14T/50T; stops -5/135 deg"),
     ("Nozzle", "Rev T3 shingled 8-flap; servo on measured tilt; spring to 105 %"),
     ("Gear", "3.0 in (76 mm) R6 legs, A1b couple, 4 conforming bays"),
-    ("Cargo", "Lapped clamshell doors, bell-crank latch, door gateway, winch"),
+    ("Cargo", "Sealed duct, no doors; belly service panel carrying the winch"),
     ("Avionics", "8 PB2-I nodes (4 Pilot + 4 TACCO) + Observer, Flight Engineer, Commo"),
     ("Power", "Flight Engineer PDB -> 10 AWG through the spar -> nacelle ESCs"),
     ("C2", "Wi-Fi, Zigbee, mLRS (TACCO); SiK 915 MHz, 49 MHz (Commo)"),

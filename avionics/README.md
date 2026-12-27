@@ -61,9 +61,9 @@ Ethernet ring with the 8 PACE nodes but is not itself one of them, so the ring's
 node count exceeds 8 — see `avionics/AGENTS.md` and `avionics/kicad/Observer/Observer.md`.
 
 **Bus-Gateway** (CAN-PERIPH-GW-1) is a secure CAN-FD/RS-485 edge node that brings bus connectivity
-to sensors/actuators that lack it natively — nacelle tilt Hall-effect encoders, SG90
-micro-servos (winch, cargo door), and per-EDF ESC telemetry. It is deployed in multiple physical
-instances (per-nacelle encoder gateway, per-EDF ESC gateway, cargo-door servo gateway); see
+to sensors/actuators that lack it natively — nacelle tilt Hall-effect encoders, cargo
+servos (winch, payload release), RCS valves, and per-EDF ESC telemetry. It is deployed in multiple physical
+instances (per-nacelle encoder gateway, per-EDF ESC gateway, cargo winch gateway, RCS gateway); see
 `avionics/kicad/Bus-Gateway/CAN-PERIPH-GW-1.md`. The Pilot/TACCO README bullets below describe
 these signals as if read/driven locally; several have since moved to bus-networked control
 through Bus-Gateway — check the per-board `.md` files for current wiring before assuming a
@@ -120,7 +120,7 @@ on them for fab, BOM, or integration decisions.
 - **Processor:** PocketBeagle2 Industrial (Cortex-A53, dual PRU real-time subsystem)
 - **Sensors:** 9-DOF IMU, barometric altimeter, GPS (u-blox M10Q)
 - **Motor Control:** 4× PWM outputs (ESC1–4) for nacelle EDFs; isolated gate drivers
-- **Actuators/feedback:** tilt servo, door servo, and winch servo control, plus nacelle tilt
+- **Actuators/feedback:** tilt servo and winch servo control, plus nacelle tilt
   angle feedback (AK7455 encoder) are being migrated to bus-networked control via Bus-Gateway
   rather than driven/read locally — see `avionics/kicad/Pilot/Pilot.md` and
   `avionics/kicad/Bus-Gateway/CAN-PERIPH-GW-1.md` for current wiring
@@ -138,7 +138,7 @@ on them for fab, BOM, or integration decisions.
   on the PB2-I's eMMC
 - **MIL-STD-1553C:** Holt HI-6138 protocol engine on SPI0 (since 2026-09-28)
 - **Form factor:** 60 × 35 mm, male TSM-DV-LC rails; U.FL antenna jacks
-- **Payload Interface:** cargo door/winch servo and sensor-expansion I/O — see Pilot note above;
+- **Payload Interface:** cargo winch servo and sensor-expansion I/O — see Pilot note above;
   much of this is moving to Bus-Gateway rather than local GPIO
 - **Isolation:** galvanic isolation on all buses
 - **Security:** TPM 2.0; CPLD write-blocker on μSD
@@ -187,7 +187,7 @@ sensor pod (nose) and cargo-bay nadir FPV mount.
 ### Bus-Gateway (CAN-PERIPH-GW-1) — Secure CAN-FD/RS-485 Edge Node
 
 - **Purpose:** brings authenticated bus connectivity to sensors/actuators without native bus
-  interfaces — nacelle tilt Hall-effect encoders, SG90 micro-servos (winch, cargo door),
+  interfaces — nacelle tilt Hall-effect encoders, cargo servos (winch, payload release),
   per-EDF ESC telemetry
 - **Security:** TPM 2.0 (SLB9672), isolated CAN-FD (ISOW1044) and RS-485 (ADM2795E)
 - **Deployment:** multiple physical instances, one per gateway role (see status file for the

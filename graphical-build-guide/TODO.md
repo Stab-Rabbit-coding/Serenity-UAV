@@ -169,7 +169,6 @@
 - [ ] Phase D (09/10): Rebuild `build_guide_19_foam_pour.svg`
 - [ ] Phase D (10/10): Rebuild `build_guide_20_node_placement.svg`
 - [ ] Phase E (1/6): Rebuild `build_guide_21_node_install.svg`
-- [ ] Phase E (2/6): Rebuild `build_guide_22_clamshell_doors.svg`
 - [ ] Phase E (3/6): Rebuild `build_guide_23_winch_latch.svg`
 - [ ] Phase E (4/6): Rebuild `build_guide_24_gondola.svg`
 - [ ] Phase E (5/6): Rebuild `build_guide_25_nacelle_mount.svg`

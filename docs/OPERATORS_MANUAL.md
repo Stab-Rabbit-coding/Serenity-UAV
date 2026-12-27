@@ -1,14 +1,14 @@
 <!-- SYNC-STAMP
-parent commit: 5a47775
-source digest: 8ab4ad1e2f45
+parent commit: 1a6ba50
+source digest: 5cda6100b500
 current-specification/auw_ledger.json: 20d3b9acd1
 current-specification/flight_limits.json: 1c66f71728
-docs/CARGO_WINCH_SPECIFICATION.md: c1c8cde928
+docs/CARGO_WINCH_SPECIFICATION.md: 3b7d3bc556
 docs/FIRST_FLIGHT_READINESS.md: b24b714027
 docs/POWER_DISTRIBUTION.md: 1f7533e9d9
 docs/failsafe_thresholds.md: 6af0586b02
 docs/flight_envelope.md: 5c79692c80
-graphical-build-guide/flight-phases/WBS.md: 9038ee40ce
+graphical-build-guide/flight-phases/WBS.md: 96e4c054f8
 tools/auw_ledger.py: b67abecc08
 tools/flight_envelope_endurance.py: ca7e5b160e
 -->
@@ -198,7 +198,7 @@ specific one and says so. Report an error or a disagreement by opening a work it
 The Serenity UAV is a high-wing tilt-rotor VTOL aircraft with a permanently bonded printed hull,
 two wings, and **two tilting nacelles**, each carrying **two
 64 mm EDFs in tandem (series)** [`docs/flight_envelope.md` "Design inputs"]. A belly cargo bay
-with a winch and clamshell doors carries a payload. Eight networked compute nodes fly the
+with a winch carries a payload on a line below the aircraft. Eight networked compute nodes fly the
 aircraft with PACE (Primary / Alternate / Contingency / Emergency) failover [root `AGENTS.md` §1].
 
 <!-- AUTO:config -->
@@ -341,26 +341,27 @@ Six RGB LEDs show red (port), green (starboard) and white (aft), with a white be
 [`graphical-build-guide/flight-phases/WBS.md` Phase 5]. They are the anti-collision lighting
 referred to in Ch. 3 for civil-twilight operations [REF-FAA-002 §107.29].
 
-### 2.6 Cargo system *(`docs/CARGO_WINCH_SPECIFICATION.md`; `docs/CARGO_DOOR_LATCH_SPEC.md`)*
+### 2.6 Cargo system *(`docs/CARGO_WINCH_SPECIFICATION.md`)*
 
-Clamshell doors, a winch and a one-way safety ratchet carry and lower the payload on a line
-(1.5 m / 4.9 ft) [`docs/flight_envelope.md` §6.2].
+A winch on the belly service panel carries and lowers the payload on a 4.9 ft (1.5 m) line. A
+ratchet and pawl hold it, and a clutch lets the line go at overload [`docs/flight_envelope.md` §6.2].
 
 | Condition | Solenoid | Ratchet | Spool | Outcome |
 | --- | --- | --- | --- | --- |
 | Normal, stowed | off | engaged | retract only | Payload held |
 | Commanded pay-out | on | retracted | free both ways | Controlled descent |
 | Overload, powered | on | retracted | slow pay-out | Sensed shed |
-| Overload, unpowered | off | cams out at 8.0 N | slow pay-out | Mechanical shed |
+| Overload, unpowered | off | engaged | clutch slips at 1.80 lbf (8.0 N) | Mechanical shed |
 | Comms loss or watchdog | off | engaged | retract only | Payload held; cannot pay out |
-| Total power loss | off | engaged | retract only | Payload held; ratchet still sheds above 8.0 N |
+| Total power loss | off | engaged | retract only | Payload held; clutch still sheds above 1.80 lbf (8.0 N) |
 
 [`docs/CARGO_WINCH_SPECIFICATION.md` §5.2]
 
 > **NOTE**
 >
-> The cargo **winch** is not a first-flight item (Phase 7). The cargo **doors** are
-> [`docs/FIRST_FLIGHT_READINESS.md`].
+> The cargo **winch** is not a first-flight item (Phase 7)
+> [`docs/FIRST_FLIGHT_READINESS.md`]. There are no cargo doors: the belly is closed by a service
+> panel held by captive quarter-turn fasteners.
 
 ## Chapter 3 — Operating limitations
 
@@ -535,7 +536,7 @@ The preflight is the Phase 5 **ABCD** check: Airframe, Battery, Comms, Docs.
    [`docs/LANDING_GEAR_ANALYSIS.md`]. Gear is **not flight-cleared** (Ch. 2.1).
 4. EDF intakes and nozzles clear of debris. Rotate each fan by hand: free, no rub.
 5. Nacelles tilt smoothly through 0°–90°; both nacelles are at the same angle (Ch. 6.4).
-6. Cargo doors open, close and latch; ratchet engaged; line spooled.
+6. Belly service panel closed, every fastener locked; pawl seated; line spooled.
 7. Weigh the aircraft. Record AUW and compare with the ledger. Balance per Ch. 5.2.
 
 ### 6.2 B — Battery
@@ -602,7 +603,7 @@ throttle until step 7.
 > **WARNING**
 >
 > **Servos power and move at T+20 ms**, before the flight controller finishes booting. Keep hands
-> and tools clear of the nacelles, nozzles and cargo doors when connecting the battery.
+> and tools clear of the nacelles, nozzles and winch when connecting the battery.
 
 > **NOTE**
 >
@@ -665,37 +666,41 @@ before the next.
 
 ## Chapter 9 — Cargo operations
 
-*Sources: `README.md` mission profile; `docs/CARGO_WINCH_SPECIFICATION.md`; `docs/CARGO_DOOR_LATCH_SPEC.md`.*
+*Sources: `README.md` mission profile; `docs/CARGO_WINCH_SPECIFICATION.md`.*
 
 > **NOTE**
 >
-> The winch is a Phase 7 item. The first flights carry no payload and keep the doors closed and
-> latched.
+> The winch is a Phase 7 item. The first flights carry no payload.
 
 ### 9.1 Payload
 
 Payload shall be 4 in × 3 in × 3 in (102 × 76 × 76 mm) and shall not exceed 8.0 oz (226.8 g).
 The payload shall be secured and its mass recorded before loading.
 
-### 9.2 Loading and release *[PLANNED — Phase 7]*
+### 9.2 Pickup and release *[PLANNED — Phase 7]*
 
-1. Land with the cargo doors facing the payload (aircraft level, Ch. 8.4).
-2. Open the doors; load and secure the payload; close and latch the doors; verify the latch.
-3. In flight, a commanded pay-out lowers the payload on the 1.5 m line; the ratchet disengages
-   only while commanded.
-4. Retrieval: lower the line, attach the hook, reel in, close the doors.
+The payload hangs outside on the line, under the belly fairlead. Nothing is loaded inside the aircraft.
+
+1. Before connecting the battery, check that every belly panel fastener is locked, and check the clutch
+   shed load with a hanging weight: 1.80 lbf (8.0 N) [`docs/CARGO_WINCH_SPECIFICATION.md` §3.8].
+2. Attach the payload to the hook. Lift until the line carries the load, then reel in to the hook recess.
+3. Limit the load factor to 2.5 g with a payload on the line (owner decision OD-15).
+4. In flight, a commanded pay-out lowers the payload on the 4.9 ft (1.5 m) line. The pawl lets go only
+   while commanded.
 
 > **WARNING**
 >
-> **Do not hand-feed the line or put hands in the bay with the battery connected.** The winch,
-> solenoid and doors move under power. The ratchet sheds the load mechanically at 8.0 N
-> [`docs/CARGO_WINCH_SPECIFICATION.md` §5.2].
+> **Keep people clear of the area under the aircraft.** The clutch is designed to let the load go if the
+> line snags or is overloaded, with or without power.
+
+> **WARNING**
+>
+> **Do not hand-feed the line or put hands near the fairlead with the battery connected.** The winch and
+> solenoid move under power.
 
 > **CAUTION**
 >
-> The cargo-door servos run on their own gateway board and the doors rely on a positive
-> mechanical latch, not friction. A door that does not latch shall be treated as a failure; land
-> and inspect [`docs/CARGO_DOOR_LATCH_SPEC.md`].
+> The belly panel carries the winch and the load. Do not fly with a panel fastener loose or missing.
 
 ## Chapter 10 — Shutdown and postflight
 
@@ -923,7 +928,7 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 
 `README.md` · `AGENTS.md` · `docs/flight_envelope.md` · `docs/failsafe_thresholds.md` ·
 `docs/POWER_DISTRIBUTION.md` · `docs/FIRST_FLIGHT_READINESS.md` · `docs/CARGO_WINCH_SPECIFICATION.md` ·
-`docs/CARGO_DOOR_LATCH_SPEC.md` · `docs/LANDING_GEAR_ANALYSIS.md` · `docs/TILT_DRIVE_CONTROL_SPEC.md` ·
+`docs/LANDING_GEAR_ANALYSIS.md` · `docs/TILT_DRIVE_CONTROL_SPEC.md` ·
 `docs/CG_RELOCATION_STUDY.md` · `graphical-build-guide/flight-phases/WBS.md` ·
 `graphical-build-guide/build_guide_25_test_flight.svg` · `gcs/README.md`
 
@@ -988,7 +993,7 @@ the text and tracked in `WBS.md` §0.10.3.
 
 ### C.1 Preflight (ABCD)
 
-- [ ] **A** Registration · airframe · gear · inlets · tilt · doors · weigh (Ch. 6.1)
+- [ ] **A** Registration · airframe · gear · inlets · tilt · belly panel · weigh (Ch. 6.1)
 - [ ] **B** Cells · connectors · strap · no swelling (Ch. 6.2)
 - [ ] **C** C2 heartbeat · GPS HDOP ≤ 1.5 · radios · lights (Ch. 6.3)
 - [ ] **D** Documents · ESC cal · spin · tilt cal · write-block · failover · tether test (Ch. 6.4)

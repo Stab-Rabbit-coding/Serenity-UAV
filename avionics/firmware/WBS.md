@@ -120,8 +120,9 @@
     - [ ] Receiver-side verification gate (discard unsigned/invalid before acting, mirrors §4.4 "Security message signing").
     - [ ] Bench test: signed/unsigned/corrupted-signature frame acceptance matrix.
 
-- [ ] **Cargo control** — DRV8833 winch H-bridge, ADS1231 load cell (payload weight sensing), SG90 door and release servos; state machine: IDLE → DEPLOY → DELIVERED → RETRACT → LATCHED.
-    - [ ] DRV8833 H-bridge winch driver.
+- [ ] **Cargo control** — STS3032 winch servo on the serial bus (Brief S7-BUS A), catch solenoid, ADS1231 load cell (payload weight sensing), AK7455 spool angle, release servo (OQ10); no doors (TEDF-10); state machine: IDLE → DEPLOY → DELIVERED → RETRACT → LATCHED.
+    - [x] (superseded: the DRV8833 is retired and the winch is an STS3032 serial-bus servo, owner 2026-12-20; closed 2026-12-26, S8) DRV8833 H-bridge winch driver.
+    - [ ] STS3032 winch driver: wired-AND half-duplex bus, wind-in before every pay-out, solenoid pull-in then hold current with an on-time limit (`docs/CARGO_WINCH_SPECIFICATION.md` §3.4, §3.5).
     - [ ] ADS1231 load-cell driver (line-tension sensing, overload cutoff): wait for DRDY/DOUT low, clock 24 bits, return SCLK low after every read (Standby entry otherwise); hardware is `LC-ADC`, WBS CARGO-LC-01.
     - [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the skin and the belly service panel with captive fasteners replaces them, plan 002 KD5 and R12) SG90 door + release servo driver.
     - [ ] State machine implementation: IDLE → DEPLOY → DELIVERED → RETRACT → LATCHED, with fault states.
