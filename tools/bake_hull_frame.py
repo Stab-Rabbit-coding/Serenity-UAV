@@ -304,6 +304,8 @@ for _side in ("Port", "Stbd"):
         f"nacelles/nacelle_internals_ref_64mm_{_s}.stl", _pl)
     COMPONENTS[f"NozzleServoCover64_{_side}"] = (
         f"nacelles/servo/nacelle_nozzle_servo_cover_64mm_{_s}.stl", _pl)
+    # Disconnect-pocket cover (owner 2026-12-27): tools/nacelle64_disc_cover.py, nacelle-local.
+    COMPONENTS[f"DiscCover64_{_side}"] = (f"nacelles/nacelle_disc_cover_64mm_{_s}.stl", _pl)
     COMPONENTS[f"EDF2Cartridge64_{_side}"] = (
         f"nacelles/edf_motor_mount_64mm_stage2_{_s}.stl", _pl)
     LOCAL_TRANSFORMS[f"EDF2Cartridge64_{_side}"] = (
