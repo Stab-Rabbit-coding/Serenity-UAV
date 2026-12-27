@@ -86,7 +86,13 @@ module carrier() difference() {
         translate([XP0 + TP - 1.6, BY0 + y, BZ0 + z]) rotate([0, 90, 0]) cylinder(h = 2, d = NUTB, $fn = 6);
     }
     zhole(LX, LY, ZB - SHELF - 1, SHELF + 2, SC);
+    // slots and grooved lugs for the two PB2-I ties (gen_bay_a_fwd_mounts.py with_tie_lugs)
+    for (z = [5.3, BL - 5.3], e = [0, 1]) translate([0, e ? BY0 + BW : BY0 - 1.2, BZ0 + z]) {
+        for (k = [-1, 1]) translate([XP0 - 1, 0, k * TW - TW / 2]) cube([TP + 2, 1.2, TW]);
+        translate([XP0 + TP - 0.6, -0.4, -TW / 2 - 0.01]) cube([2, 2.0, TW + 0.02]);
+    }
 }
+TW = 1.8;                             // tie width, slot width, lug width
 LY = RY[1] - 1.6;
 
 // hanger for one carrier edge; s = +1 forward (carrier edge at RY[0]), -1 aft

@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89041820.367108,
-   "T_W": 0.903867,
+   "I_pitch_gmm2": 89034411.633638,
+   "T_W": 0.903893,
    "cg": [
-    -0.038471,
-    349.480682,
-    153.892464
+    -0.038472,
+    349.483776,
+    153.891009
    ],
-   "k_pitch_mm": 113.415696,
-   "mass_g": 6922.256727
+   "k_pitch_mm": 113.412617,
+   "mass_g": 6922.056662
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 89432862.26405,
-   "T_W": 0.891123,
+   "I_pitch_gmm2": 89425482.008971,
+   "T_W": 0.891148,
    "cg": [
-    -0.037928,
-    349.046673,
-    154.387482
+    -0.03793,
+    349.049711,
+    154.386061
    ],
-   "k_pitch_mm": 112.860284,
-   "mass_g": 7021.256727
+   "k_pitch_mm": 112.857235,
+   "mass_g": 7021.056662
   },
   "hover_4000": {
-   "I_pitch_gmm2": 86901022.745908,
-   "T_W": 0.920868,
+   "I_pitch_gmm2": 86893695.255125,
+   "T_W": 0.920895,
    "cg": [
-    -0.039195,
-    349.36868,
-    157.84191
+    -0.039196,
+    349.371829,
+    157.840544
    ],
-   "k_pitch_mm": 113.092831,
-   "mass_g": 6794.456727
+   "k_pitch_mm": 113.089728,
+   "mass_g": 6794.256662
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94469208.459067,
-   "T_W": 0.918435,
+   "I_pitch_gmm2": 94462225.446342,
+   "T_W": 0.918462,
    "cg": [
-    -0.039091,
-    341.117114,
-    158.112715
+    -0.039093,
+    341.120012,
+    158.11136
    ],
-   "k_pitch_mm": 117.75877,
-   "mass_g": 6812.456727
+   "k_pitch_mm": 117.756147,
+   "mass_g": 6812.256662
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094469,
-  "I_lbm_in2": 322.817788,
+  "I_kg_m2": 0.094462,
+  "I_lbm_in2": 322.793926,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.636172
+  "k_pitch_in": 4.636069
  },
  "rows_hover": [
   {
@@ -178,11 +178,11 @@
   {
    "cg": [
     0.0,
-    97.6,
+    97.7,
     207.4
    ],
    "kind": "PRINT",
-   "mass_g": 3.69,
+   "mass_g": 3.63,
    "name": "bay_a_cn1_carrier",
    "ref": "PRINT-BAY-A-CARRIER",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -194,7 +194,7 @@
     230.0
    ],
    "kind": "PRINT",
-   "mass_g": 4.24,
+   "mass_g": 4.19,
    "name": "bay_a_fc1_shelf",
    "ref": "PRINT-BAY-A-SHELF",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -383,10 +383,10 @@
    "cg": [
     -31.4,
     401.0,
-    184.7
+    184.6
    ],
    "kind": "PRINT",
-   "mass_g": 3.6,
+   "mass_g": 3.55,
    "name": "cargo_node_carrier",
    "ref": "PRINT-NODE-SADDLE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -398,7 +398,7 @@
     185.6
    ],
    "kind": "PRINT",
-   "mass_g": 3.6,
+   "mass_g": 3.55,
    "name": "cargo_node_carrier",
    "ref": "PRINT-NODE-SADDLE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S9 2026-12-27: mirror of the N2 mesh centroid"
@@ -2916,7 +2916,7 @@
   "BOM": 2404.416857,
   "GAP": 417.6984,
   "NACELLE": 2107.888945,
-  "PRINT": 1864.452524
+  "PRINT": 1864.25246
  },
  "thrust_gf": 6256.8,
  "unclassified": []

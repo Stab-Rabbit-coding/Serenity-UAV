@@ -73,9 +73,10 @@ the TACCO Ethernet transformer and Pilot's J-PWM. CN1 tops out 0.093 in
 > its two lacing ties. Pin friction alone may let it leave the cape, which
 > can damage both boards.
 
-The cape corner holes are 0.071 in (1.8 mm) (owner, 2026-12-27). The ties go
-around the cape and PB2-I only, 0.26 in (6.5 mm) from each end of the boards,
-where neither cape has an edge connector. Their lacing tape is not selected
+The cape corner holes are 0.071 in (1.8 mm) (owner, 2026-12-27). Each tie goes
+over the PB2-I, down past both long edges of the boards, under a lug in the
+plate edge, and back over. The ties sit 0.21 in (5.3 mm) from each board end
+and do not touch the cape's outer face. Their lacing tape is not selected
 (WBS NODE-PB2-TIE).
 
 **Retention design load:** 30.5 lbf (135.5 N) per node in every direction

@@ -47,7 +47,8 @@ the PB2-I plugs on last, away from it.  Heights follow the owner's caliper
 readings of 2026-12-27.  The 2x18 strips leave 1.64 mm beside each hole, so
 only a #0-80 socket head fits there; the nut sits in the plate.  Windows clear
 TACCO's Ethernet transformer and Pilot's J-PWM.
-Two lacing ties around the cape and PB2-I hold the PB2-I (WBS NODE-PB2-TIE).
+Two lacing ties hold the PB2-I to the plate (WBS NODE-PB2-TIE): over the PB2-I,
+down past both long edges, under a lug in the plate edge, and back over.
 The capes need 1.8 mm corner holes (owner, 2026-12-27; WBS NODE-CAPE-HOLES).
 
 Retention load: limit 79.4 g in every direction (the head-cell rail's case,
@@ -116,7 +117,9 @@ PB2_H = 9.0  # PB2-I socket face to USB-C shell, owner's calipers 2026-12-27
 STACK = 1.6 + 2.54 + PB2_H  # cape PCB, strip insulator, PB2-I; above the posts
 SO, SO_FC1 = 5.0, 6.5  # post height at CN1 and FC1
 SO_D, SO_D1 = 6.0, 4.4  # post diameter at the plate and at the cape (nearest pad 2.57 mm off)
-TIE_X, TIE_W = (6.5, 48.5), 2.0  # tie stations along the board; no edge connector on either cape
+# Tie stations along the board, symmetric; neither cape has a long-edge connector there.  At each,
+# two TIE_W slots at the board edge leave a TIE_W lug between them, grooved below for the tie.
+TIE_X, TIE_W, TIE_GROOVE = (5.3, 49.7), 1.8, 0.6
 PB2_KG = 0.013  # the pins hold it only by friction, so ties around both boards take its load
 # Tall parts on the capes' outer faces: board X range, board Y range (KiCad, from the outline
 # corner), height.  Read from TACCO.kicad_pcb and Pilot.kicad_pcb 2026-12-27.
@@ -224,6 +227,19 @@ def tall_part(part, y0, z_board, forward):
     return (b0 - BW / 2, b1 - BW / 2, y0 + BL - a1, y0 + BL - a0, z_board - tall, z_board)
 
 
+def with_tie_lugs(m, y0, z0, t):
+    """Slots and lugs for the two PB2-I ties, both long edges of the board."""
+    for c in TIE_X:
+        for s in (1, -1):
+            for yc, xa, xb, za, zb in ((c - TIE_W, 17.7, 19.3, -1.0, t + 1.0),
+                                       (c + TIE_W, 17.7, 19.3, -1.0, t + 1.0),
+                                       (c, 17.4, 18.8, -1.0, TIE_GROOVE)):
+                x0, x1 = sorted((s * xa, s * xb))
+                m = m - to_man(box(x0, x1, y0 + yc - TIE_W / 2 - 0.01, y0 + yc + TIE_W / 2 + 0.01,
+                                   z0 + za, z0 + zb))
+    return m
+
+
 XFMR_BOX = tall_part(XFMR, CN1_BY0, h.CN1F_Z0 + CAR_T + SO, "x55")
 JPWM_BOX = tall_part(JPWM, FC1_BY0, SHELF_Z0 + SHELF_T + SO_FC1, "x0")
 
@@ -298,7 +314,7 @@ def cn1_carrier():
     y0 = h.CN1F_Y0 - 0.25
     m = to_man(box(-CAR_X, CAR_X, y0, TAB_Y1, z0, z0 + CAR_T))
     m = m - to_man(box(-10.0, 10.0, XFMR_BOX[2] - 1.0, CN1_BY0 + BL - 8.0, z0 - 1, z0 + CAR_T + 1))
-    m = with_posts(m, CN1_BY0, z0, CAR_T, SO)
+    m = with_tie_lugs(with_posts(m, CN1_BY0, z0, CAR_T, SO), CN1_BY0, z0, CAR_T)
     for s in (1, -1):
         m = m - to_man(cyl("z", s * TAB_X, TAB_Y, z0 - 1, z0 + CAR_T + 1, M25_CLEAR / 2))
     return _mesh(m)
@@ -319,7 +335,8 @@ def fc1_shelf(hull):
         for y in SH_Y:
             m = m - to_man(cyl("z", s * SH_X, y, SHELF_Z0 - 1, SHELF_Z0 + SHELF_T + 1,
                                M25_CLEAR / 2))
-    return _mesh(with_posts(m, FC1_BY0, SHELF_Z0, SHELF_T, SO_FC1))
+    m = with_posts(m, FC1_BY0, SHELF_Z0, SHELF_T, SO_FC1)
+    return _mesh(with_tie_lugs(m, FC1_BY0, SHELF_Z0, SHELF_T))
 
 
 def hatch_box():
@@ -411,7 +428,11 @@ def statics():
               f"{a:.0f} ({a * 145.04:,.0f} psi), {a / s:.1f} x over the FOS {FOS}")
     tie = FOS * PB2_KG * LIMIT_G * G0
     print(f"  NOTE  PB2-I pull off its pins: {tie:.0f} N ({tie / 4.448:.1f} lbf), "
-          f"{tie / 4 / 4.448:.1f} lbf in each leg of two lacing ties (WBS NODE-PB2-TIE)")
+          f"{tie / 8 / 4.448:.2f} lbf in each of the 8 legs of two ties (WBS NODE-PB2-TIE)")
+    lug = tie / 4 * 1.6 / (TIE_W * (SHELF_T - TIE_GROOVE) ** 2 / 6)
+    ok &= lug <= ALLOW_XY
+    print(f"  {'PASS' if lug <= ALLOW_XY else 'FAIL'}  tie lug: bending: {lug:.1f} MPa "
+          f"({lug * 145.04:,.0f} psi) of {ALLOW_XY:.0f}")
     t = max(aft / 2, f / 4)
     ok &= t <= SCREW_N
     print(f"  {'PASS' if t <= SCREW_N else 'FAIL'}  #2-56 screw tension {t:.0f} N ({t / 4.448:.0f} "
