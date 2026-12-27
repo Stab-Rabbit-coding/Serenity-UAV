@@ -4,13 +4,14 @@
 Compares, over the hull area that is plain 0.079 in (2.0 mm) wall today:
   today      2.0 mm skin, no foam
   foam       0.060 in skin + pour foam at a stated depth (owner rule 2026-12-19)
-  ribs       0.060 in skin + printed triangular (isogrid) ribs, no foam
+  ribs       0.060 in skin + printed triangle (isogrid) or diamond (+/-45 deg) ribs, no foam
 
 Why this tool exists: tools/sls_min_wall.py passes a 0.060 in skin "foam-backed" by treating the
 foam as an elastic foundation, which needs something rigid BEHIND the foam.  The fuselage interior
 is the tail EDF's open air duct, so the foam's inner face is free.  There the foam only adds
 bending stiffness to the skin.  This tool computes that (transformed section) and compares it with
-ribs (isogrid smear 3 b d / h, as in tools/aft_skin_thinning_study.py, REF-NASA-003).
+printed ribs.  CORRECTED 2026-12-27: the first version used the MASS smear 3 b d / h as if it were
+stiffness and overstated the ribs' stiffness (2.47 x instead of 1.17 x at 60 mm, 3 mm tall).
 
 Inputs: PLAIN_CM2 is the area tools/hull_skin_thin.py could thin on 2026-12-27, backed out from its
 measured volume change (37.5 and 28.6 cm3) over 0.476 mm.  The plain 2.0 mm wall totals about
@@ -18,6 +19,9 @@ measured volume change (37.5 and 28.6 cm3) over 0.476 mm.  The plain 2.0 mm wall
 Material: tools/fdm_materials.py (REF-MAT-019), modulus 5,800 MPa flexural with the ASSUMED 0.5 Z
 knockdown.  Foam 2 lb/ft3 at Ec 1.0 MPa ASSUMED (tools/sls_min_wall.py).
 Failure mode checked: skin bending rupture and deflection under the 10 lbf handling load.
+Limit of the rib rows: they count ribs over the thinned area only.  The trial build of 2026-12-27
+found that area split into 140 patches; unbroken ribs also cross skin that keeps full wall, and the
+net saving then falls to about zero (WBS HULL-FDM-SKIN).
 Not checked: rib buckling, fatigue, crash loads.  Engineering review required before use.
 
 Run:  python3 tools/hull_skin_options.py
@@ -41,6 +45,8 @@ E_SKIN = 5800.0 * 0.5    # MPa, flexural x ASSUMED Z knockdown
 S_SKIN = 160.0 * 0.5     # MPa, flexural strength x ASSUMED Z knockdown
 T_NOW, T_NEW = 2.0, 1.524
 G_OZ = 28.3495
+RIBS = (("triangle", 60.0, 3.0), ("triangle", 60.0, 4.0), ("diamond", 35.0, 3.0),
+        ("diamond", 40.0, 4.0), ("diamond", 45.0, 5.0), ("diamond", 45.0, 4.0))
 
 
 def stiffness(t: float, layers: list[tuple[float, float, float]]) -> float:
@@ -73,15 +79,24 @@ def main() -> int:
         ei = stiffness(T_NEW, [(mw.EC, depth, 1.0)])
         print(f"foam {depth / 25.4:.2f} in: adds {foam:.0f} g; net {(foam - thin) / G_OZ:+.1f} oz "
               f"({foam - thin:+.0f} g); stiffness {ei / now:.2f} x today")
-    for pitch, b, d in ((60.0, 1.524, 3.0), (50.0, 1.524, 3.0), (40.0, 1.524, 3.0)):
-        h = pitch * math.sqrt(3) / 2
-        frac = 3 * b / h                      # area fraction of the rib layer (isogrid smear)
-        rib = area * d * frac * RHO
-        ei = stiffness(T_NEW, [(E_SKIN, d, frac)])
-        fos, w = handling(T_NEW, h / 3)
-        print(f"ribs {b:.2f} x {d:.1f} mm at {pitch / 25.4:.1f} in: add {rib:.0f} g; net "
+    b = T_NEW
+    for kind, pitch, d in RIBS:
+        # Mass smears every rib; stiffness along any one direction only counts the ribs'
+        # component along it.  Triangles (isogrid, height h): mass 3 b / h, stiffness b / h
+        # [REF-NASA-003].  Diamonds (+/-45 deg, spacing p): mass 2 b / p, stiffness
+        # 2 (b / p) cos^4 45 = b / (2 p).
+        if kind == "triangle":
+            h = pitch * math.sqrt(3) / 2
+            mass_f, stiff_f, inradius = 3 * b / h, b / h, h / 3
+        else:
+            mass_f, stiff_f, inradius = 2 * b / pitch, b / (2 * pitch), pitch / 2
+        rib = area * d * mass_f * RHO
+        ei = stiffness(T_NEW, [(E_SKIN, d, stiff_f)])
+        fos, w = handling(T_NEW, inradius)
+        print(f"{kind} ribs {b / 25.4:.3f} x {d / 25.4:.2f} in at {pitch / 25.4:.2f} in "
+              f"({b:.2f} x {d:.1f} at {pitch:.0f} mm): add {rib:.0f} g; net "
               f"{(rib - thin) / G_OZ:+.1f} oz ({rib - thin:+.0f} g); stiffness {ei / now:.2f} x "
-              f"today; in the pocket handling FS {fos:.1f}, deflection {w:.2f} mm")
+              f"today; pocket handling FS {fos:.1f}, deflection {w:.2f} mm")
     return 0
 
 

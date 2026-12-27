@@ -1506,9 +1506,11 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     PA CF 1.11 g/cc to PA12-CF 1.08 g/cc (`tools/fdm_materials.py`, REF-MAT-019). Re-report AUW and
     T/W (payload case at the 1.2 floor). Plan Rev U Theme H addition 2026-12-20.
     - Density done (PR 354). 2026-12-27: `tools/hull_skin_thin.py` thins 215 in2 (1,389 cm2) of plain skin, 2.5 oz (71 g);
-      joints, mounts and the landing path keep full wall. OPEN, owner decision: backing. The hull interior is the tail
-      EDF air duct, so foam has nothing rigid behind it. `tools/hull_skin_options.py` (ESTIMATE): 0.50 in foam nets
-      -0.5 oz at 0.86 x today's stiffness; 0.12 in printed ribs net -1.1 oz at 2.5 x (recommended). Meshes not published.
+      joints, mounts and the landing path keep full wall. The hull interior is the tail EDF air duct, so foam has
+      nothing rigid behind it: `tools/hull_skin_options.py` (ESTIMATE) gives 0.50 in foam -0.5 oz at 0.86 x stiffness.
+    - 2026-12-27: owner chose ribs; trial meshes showed the panel relief splits the thinned area into 140 patches, so
+      ribs broke into 422 short pieces. Unbroken 0.16 in ribs must cross skin that keeps full wall: net -4.9 g forward,
+      +2.1 to +3.6 g aft, about zero. OPEN, owner: keep the 0.079 in wall (recommended), foam, or ribs. No mesh published.
 - [ ] **HATCH-FAST-1** — [STD] Belly service panel fasteners (owner direction 2026-11-16): captive
     quarter-turn panel fasteners in metal receptacles retained in the printed frame (no thread in the
     printed plastic), captive in the panel, panel tethered or hinged, rated cycle life set by the

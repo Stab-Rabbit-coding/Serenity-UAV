@@ -81,6 +81,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("hull")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--patch", help="also save the per-vertex move")
     args = ap.parse_args()
     m = trimesh.load(args.hull)
     v, n = np.array(m.vertices), np.array(m.vertex_normals)
@@ -130,6 +131,9 @@ def main() -> int:
     print(f"moved {(shift > 0).sum()}; volume {vol0 / 1e3:.1f} -> {out.volume / 1e3:.1f} cm3 "
           f"({(out.volume - vol0) * fm.rho_g_mm3():+.1f} g); watertight {out.is_watertight}; "
           f"faces turned over {turned.sum()}")
+    if args.patch:
+        np.savez_compressed(args.patch, shift=shift.astype(np.float32),
+                            normal=n.astype(np.float32))
     out.export(args.out)
     return 0
 
