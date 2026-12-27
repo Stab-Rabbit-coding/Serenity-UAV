@@ -1546,7 +1546,7 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
       T/W 1.21; with the 8.0 oz payload T/W 1.17, below the WA-R18 1.2 floor
       (`docs/flight_envelope.md` Rev U.3). With the planned Flight Engineer box move
       `hover_trim_rcs.py --case projected` lands the CG +0.06 in (+1.4 mm) aft, inside the R23
-      window by 0.2 mm (PASS, provisional). **CG-FWD-S9 (CLOSED 2026-12-27):** with the Flight Engineer at its drawn stations the CG fell 0.02 in (0.6 mm) short of the window; the pack tray moved 0.35 in (9 mm) aft to Y 172 and the CG is now 0.064 in (1.62 mm) aft of the pivot, 0.013 in (0.34 mm) inside the window. The margin is thin: re-run `hover_trim_rcs.py` after every mass change. Re-check before G2. `rear_cone_layout_fit.py` and
+      window by 0.2 mm (PASS, provisional). **CG-FWD-S9 (CLOSED 2026-12-27):** with the Flight Engineer at its drawn stations the CG fell 0.02 in (0.6 mm) short of the window; the pack tray moved 0.35 in (9 mm) aft to Y 172 and the CG is now 0.066 in (1.67 mm) aft of the pivot, 0.015 in (0.39 mm) inside the window. The margin is thin: re-run `hover_trim_rcs.py` after every mass change. Re-check before G2. `rear_cone_layout_fit.py` and
       `cargo_duct_layout_fit.py` now take these rows back out of their baseline so they do not
       count them twice. Open under this item: mesh-derived masses, the FE move, the bench
       balance allowance and the G2 decision.

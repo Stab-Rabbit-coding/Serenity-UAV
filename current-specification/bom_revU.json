@@ -1737,13 +1737,13 @@
       "Description": "cargo_winch_pedestal_stbd.stl — Stbd bearing pocket, pawl pivot held on both sides, spring pocket, solenoid saddle, PA12-CF",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "17.2",
-      "Total_Mass_g": "17.2",
+      "Unit_Mass_g": "19.8",
+      "Total_Mass_g": "19.8",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-SPOOL-R2",
