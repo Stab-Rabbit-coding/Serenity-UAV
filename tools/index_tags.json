@@ -2746,7 +2746,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/cargo_node_carrier.stl": {
-      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "structural"
@@ -10945,7 +10945,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (288 items)",
+      "description": "Bill of materials, CSV (289 items)",
       "tags": [
         "bom",
         "specification"
@@ -12867,6 +12867,13 @@
       "archived": false
     },
     "docs/figures/trunnion_interface_part2.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/winch_foot_pocket.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18216,7 +18223,7 @@
       "archived": false
     },
     "tools/cargo_duct_layout_fit.py": {
-      "description": "Python script",
+      "description": "cargo_duct_layout_fit.py -- the sealed cargo bay as the tail EDF's air duct, with its",
       "tags": [
         "build-tooling"
       ],
@@ -18514,8 +18521,7 @@
     "tools/gen_bay_a_fwd_mounts.py": {
       "description": "gen_bay_a_fwd_mounts.py -- Bay A forward node mounts and the canonical",
       "tags": [
-        "build-tooling",
-        "emi-hardening"
+        "build-tooling"
       ],
       "archived": false
     },
@@ -19969,6 +19975,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_winch_foot_pocket.py": {
+      "description": "Starboard winch foot with the hook pocket: published mesh, neighbors, and the way out.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/theme_n_od_briefs.py": {
       "description": "theme_n_od_briefs.py -- numbers and figures for the Theme N Owner Decision Briefs (2026-11-21).",
       "tags": [
@@ -20068,6 +20081,13 @@
       "tags": [
         "build-tooling",
         "project-tracking"
+      ],
+      "archived": false
+    },
+    "tools/winch_foot_strength.py": {
+      "description": "winch_foot_strength.py -- belly panel and starboard winch foot with the hook pocket (hull frame).",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -20570,6 +20590,7 @@
       "docs/figures/trunnion_interface_mass.png",
       "docs/figures/trunnion_interface_part1.png",
       "docs/figures/trunnion_interface_part2.png",
+      "docs/figures/winch_foot_pocket.png",
       "docs/figures/winch_pawl_engagement.png",
       "docs/figures/wing_xfoil/root146_182000.txt",
       "docs/figures/wing_xfoil/s1223_182000.txt",
@@ -21117,7 +21138,6 @@
       "tools/TOOL_REFERENCE.md",
       "tools/build_pm_data.py",
       "tools/cg_mass_reduction_study.py",
-      "tools/gen_bay_a_fwd_mounts.py",
       "tools/gen_todo_from_wbs.py",
       "tools/middle_layout_fit.py",
       "tools/nacelle_mass_cg.py",
@@ -24984,6 +25004,7 @@
       "tools/tests/test_tail_strike_requirement.py",
       "tools/tests/test_wbs_burndown.py",
       "tools/tests/test_wbs_issue_sync.py",
+      "tools/tests/test_winch_foot_pocket.py",
       "tools/theme_n_od_briefs.py",
       "tools/tile_drawings_letter.py",
       "tools/tilt_actuator_options.py",
@@ -24998,6 +25019,7 @@
       "tools/via-stitcher2.py",
       "tools/wbs_burndown.py",
       "tools/wbs_issue_sync.py",
+      "tools/winch_foot_strength.py",
       "tools/winch_hardware_sizing.py",
       "tools/winch_packaging_fit.py",
       "tools/wing_airfoil_integrity.py",

@@ -92,7 +92,7 @@ FE_LOGIC = (60.0, 40.0, 18.0)  # logic module, "about 60 x 40 x 18 mm" (plan Sum
 # Re-laid on edge under R16 (plan OQ6); envelopes from the kept boxes of cargo_layout_fit and OQ6:
 # N2/N4 with boards, carrier and roof hangers: X (inboard, outboard), Y, Z of the exported meshes
 CARRIER_X = (12.4, 41.2)  # the part that leaves through the belly panel
-AFT_NODE = (12.4, 45.5, 379.0, 424.0, 161.4, 225.9)
+AFT_NODE = (12.2, 45.5, 379.0, 424.0, 161.4, 225.9)
 OBSERVER_EDGE = (20.0, 50.0, 62.0)  # 46 x 58 board plus its open mount frame, 2026-12-27
 #                                    (OQ6; ASSUMED)
 RELAID = ("node N2", "node N4", "observer")
@@ -434,6 +434,9 @@ def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
         Box("hook recess (R15)", line_x() - HOOK_R, line_x() + HOOK_R,
             PIVOT_Y - HOOK_R, PIVOT_Y + HOOK_R,
             belly_z, belly_z + HOOK_DEPTH, "recess"),
+        # tools/cargo_hook_stow_fit.py: the tub that holds the empty hook flat, nuts included
+        Box("hook pocket (2026-12-27)", -37.2, -6.1, 345.6, 408.1, belly_z, belly_z + 14.8,
+            "recess"),
         guard_box(lg),
         Box("nacelle cable corridor (R11)", *CORRIDOR, "corridor"),
     ]
@@ -441,7 +444,7 @@ def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
 
 
 LINE_SYSTEM = ("winch drum", "winch stbd flange", "winch port flange", "fairlead boss",
-               "hook recess", "line guard")
+               "hook recess", "hook pocket", "line guard")
 
 
 # --- ramp louvre and screen (R5, R6, KD6) ------------------------------------------------------

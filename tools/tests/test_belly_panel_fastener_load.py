@@ -10,7 +10,8 @@ import belly_panel_fastener_load as b  # noqa: E402
 def test_cases_positive_and_line_case_governs():
     led = json.loads(b.LEDGER.read_text())
     loads = [b.per_fastener(d, ln) for _, d, ln in b.cases(led)]
-    assert all(x > 0 for x in loads)
+    # the snagged case is thrust less weight: negative while T/W is below 1 (2026-12-27)
+    assert loads[0] > 0 and loads[1] > 0
     assert max(loads) == loads[1]          # slung case at the slip shed governs
 
 
