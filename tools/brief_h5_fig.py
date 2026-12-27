@@ -102,11 +102,11 @@ def main() -> None:
              ("one_frame+", "one pack wide, frame (X1)")]
     for i, (k, _n) in enumerate(names):
         for d, (c, col) in enumerate((("down", GRN), ("side", BLU), ("nose_on", ORG))):
-            v = fe[k][c]["p995"] * 145.038
-            a.barh(-i + 0.27 - 0.27 * d, v, color=col, height=0.25,
+            psi = fe[k][c]["p995"] * 145.038
+            a.barh(-i + 0.27 - 0.27 * d, psi, color=col, height=0.25,
                    label={"down": "down", "side": "side", "nose_on": "nose-on, no bow crush"}[c]
                    if i == 0 else None)
-            a.text(v + 200, -i + 0.27 - 0.27 * d, f"{v:,.0f}", va="center", fontsize=9)
+            a.text(psi + 200, -i + 0.27 - 0.27 * d, f"{psi:,.0f}", va="center", fontsize=9)
     lim = b.S_ALLOW * 145.038
     a.axvline(lim, color="#222", ls="--")
     a.text(lim + 200, -4.75, f"allowable {lim:,.0f} psi (43 MPa,\nREF-MAT-019 halved)",
