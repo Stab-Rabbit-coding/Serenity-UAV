@@ -19686,6 +19686,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_nonfo_inara_fit.py": {
+      "description": "Tests for tools/nonfo_inara_fit.py (Inara's merged node: fit on the merged hull, shelf strength).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_nonfo_simon_fit.py": {
       "description": "Mesh-free tests for tools/nonfo_simon_fit.py (the hull fit itself runs as a tool).",
       "tags": [
@@ -24728,6 +24735,7 @@
       "tools/tests/test_nacelle_64_scale.py",
       "tools/tests/test_nacelle_esc_service.py",
       "tools/tests/test_nacelle_hollow_profile.py",
+      "tools/tests/test_nonfo_inara_fit.py",
       "tools/tests/test_nonfo_simon_fit.py",
       "tools/tests/test_nozzle64_f1_drive.py",
       "tools/tests/test_nozzle_servo_linkage.py",
