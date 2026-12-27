@@ -1290,6 +1290,8 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
     hinge-edge seam, X ±47–52, Y 317–378, retired with the fused doors under TEDF-10): specify the
     hatch gasket and its leak area (the cooling stream is suction; any opening becomes an inlet).
     Plan 002 U15. (S52)
+    - 2026-12-27 sizing (`tools/belly_panel_fastener_fit.py`): 0.12 x 0.125 in (3 x 3.2 mm) closed-cell silicone strip, inboard of the
+      studs, 25 % squeeze; panel edge at least 0.072 in (1.8 mm). Open: maker's data for a 9 psi grade (requires verification), leak limit.
 - [ ] **LG-AFT-BOLT-01** — Aft-port gear bay upper-fwd bolt (R2 47.2, 417.8, 134.4):
     driver-access keep-out clashes the port wing (979 mm³) after the wing shift; no
     seat within 30 mm. Aft bays NOT regenerated (last valid STLs kept). Re-site the
@@ -1519,14 +1521,12 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     owner at G1 (planning figure 1,000 cycles, ASSUMED). Source and verify the exact part against
     its datasheet before naming it (requires verification). 2026-12-20 (owner: the fasteners shall carry the winch and cargo): `tools/belly_panel_fastener_load.py` sets the demand, panel 79 x 126 mm, 10 fasteners, winch 164 g + Observer + payload on it. Governing case slung at the slip shed x snatch 2.0: 1.33 lbf limit, 5.32 lbf (23.7 N) ultimate per fastener (joint FOS 4.0); line-break containment 21.9 lbf (97.5 N) per fastener. MINIMUM SPEC (owner 2026-12-20): each fastener and its receptacle in the printed frame shall carry >= 5.32 lbf (23.7 N) ultimate tension in flight and shall hold >= 21.9 lbf (97.5 N) line-break containment without the panel releasing (ASSUMED n 3.0, snatch 2.0, 4-fastener share, prying 1.3). Fastener selection is a Theme H deliverable. Part of TEDF-10/TEDF-11; bench test AE9
     in the P3 bench phase.
-    - 2026-12-19, owner (issue #335 thread): some cargo-bay requirements need parts attached to
-      the panel itself. The winch stays on the cargo-bay floor (KD7); the fairlead sits where the
-      load line leaves the belly (KD7: under the tilt pivot, Y 339.4 mm, inside the panel field
-      Y 298-424), so it may mount on the panel; boards such as the Cargo Observer are oriented
-      for airflow (`airframe/AGENTS.md` "No PCB is an air dam"). The owner states the fairlead
-      goes at the CG; KD7 records the pivot, chosen over the hover CG. Owner 2026-12-19: the
-      fairlead station and the panel attachments are Theme H work (S7 winch, S8 cargo), settled
-      there, not in the BOM cleanup.
+    - 2026-12-27 `tools/belly_panel_fastener_fit.py`: leading candidate Camloc 5F stud with 5R2 receptacle [REF-STD-BOLT-003], 150 lbf
+      (667 N) ultimate, 100 lbf (445 N) working; the metal passes line break 4.6 x. Ten receptacles 0.34 oz (9.5 g). Not at Mouser.
+      Frame FAILS on width: 0.31 in (8 mm) land laid out, 0.62 in (15.7 mm) needed at each receptacle, 0.16 in (4 mm) thick there.
+      Widen only at the receptacles (14 mm all round cuts reach to N2 and N4 to 28 %). CORRECTED: with the Cargo Observer on it, the panel comes out at 24 deg, starboard edge down, only with side fasteners at Y 330 and 396 port, Y 313 and 356 starboard, three per end; other places need 42 to 60 deg. Panel edge 0.16 in (3.9 mm) for a soft gasket [REF-MAT-021]. Steps are engraved outside (owner 2026-12-27): `cargo_belly_panel_mark.scad`, print sample `belly_panel_mark_coupon.stl`; cut into the panel with the hull opening (S48/S49). WARNING: the packs load through this panel, so it opens with the battery connected: live bus bars, and the tail fan can start. BUILD-BLOCKING: a power cutoff worked from outside, owner choice pending 2026-12-27; mark line 1 waits on it.
+    - Fallback: Southco Panex 4 mm, 30 lbf (133 N) without distortion on the D3 sheet, replaced by D8 (requires verification).
+    - Open: owner accepts the part; price and source; stud mass; hull model; AE9. Winch and fairlead are on the panel (Brief H1-B).
 - [ ] **TEDF-11** — [STD] Separate parts: pusher shroud, valves, screen frame, flow
     guides, belly panel and its captive fasteners, window cover. Needs OD-22. Plan U11. (S49)
 - [ ] **TEDF-12** — [ADV] CFD case, still air and cruise. Plan U12. (S50)

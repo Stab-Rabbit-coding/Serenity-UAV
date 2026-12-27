@@ -7,6 +7,10 @@ execution: docs+process
 
 # plan: EMI/RF Design and Test Plan
 
+> **Owner scope change, 2026-12-27:** hardening off the PCBs (enclosures, ferrites, bond straps, foil
+> pouches) is given up. Checks of those items below no longer apply; on-board protection and
+> isolation checks stand. See `avionics/emi-hardening/WBS.md`.
+
 **Target repo:** Serenity-UAV (this repo)
 **Scope:** A phased EMI/RF design-and-test process spanning schematic capture,
 PCB layout, mechanical integration, and flight test — for every RF system

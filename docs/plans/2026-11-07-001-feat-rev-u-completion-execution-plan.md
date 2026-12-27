@@ -210,6 +210,10 @@ true at close-out. **−n** = minimum number of items closed in the sprint (`clo
 
 ### Theme N — Nacelle mechanical close (`airframe/wings-nacelles/WBS.md`)
 
+**Reopened 2026-12-27 (owner): tandem fan thrust, PARKED.** CFD gives a hover T/W of 0.91 with payload, so the rotor,
+stator and nozzle work reopens this theme. It is held here and is not part of Theme H. Item NAC-64-TANDEM-FACTOR
+(`tilt-spar/WBS.md`); brief and owner limits: `docs/THEME_N_DECISION_BRIEFS.md` Brief H3.
+
 **S1 — Clear the assembly clashes.** Goal: the 64 mm nacelle assembles and tilts with zero interference on
 both pod renders. Scope after the 2026-11-07 corrections: NAC-64-ASM-01 (spigot/cartridge, **done**, OD-1);
 NAC-64-ASM-02 (pinion sweep, **retracted**: a sign error in the first check, the pod relief is sufficient);

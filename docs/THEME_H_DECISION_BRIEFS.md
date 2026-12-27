@@ -416,6 +416,10 @@ A second cycle on the revised brief has not run.
 Regenerate: `tools/hull_skin_thin.py`, `tools/hull_foam_fit.py`, `tools/hull_foam_skin.py`, then
 `tools/brief_h2_fig.py`.
 
+## Brief H3 — moved to Theme N (2026-12-27)
+
+The tandem fan thrust brief is parked in Theme N (owner, 2026-12-27): `docs/THEME_N_DECISION_BRIEFS.md`, Brief H3.
+
 ## Brief S7-FM5 — Capture the pawl-spring preload adjuster (2026-12-20)
 
 > **WARNING — ENGINEERING REVIEW REQUIRED.** This brief recommends; it does not decide. Every

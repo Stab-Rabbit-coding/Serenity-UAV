@@ -1163,6 +1163,17 @@ REF-SENSOR-053 / REF-SENSOR-054) and XO (PRTR5V0U2X).
 
 **Used in:** `docs/plans/2026-11-02-001-feat-build-guide-joint-torque-and-sequence-plan.md`
 
+### REF-STD-BOLT-003: Howmet (Camloc) — 5F Series quick operating 1/4-turn fasteners
+
+| Field | Value |
+|---|---|
+| **Type** | Manufacturer data sheet, catalog pages A-14 to A-19 |
+| **URL** | <https://www.howmet.com/wp-content/uploads/sites/3/2023/05/Camloc_Quarter_Turn_5F_Series.pdf> |
+| **Retrieved** | 2026-12-27 (Claude Opus 5.6, PDF read directly) |
+| **Values read** | Ultimate tensile strength 150 lbf, working strength 100 lbf; stud grip step 0.015 in; 5R2 receptacle 1.02 x 0.38 in maximum, rivets 0.750 in apart, frame hole 0.305 to 0.315 in, 0.21 lb per 100; panel hole for retaining-ring studs 0.205 to 0.239 in by panel thickness; 5S3 ring 0.02 lb per 100 |
+| **Limits** | No stud weight and no price on the sheet; strengths are for the metal parts, not a printed frame |
+| **Used in** | `tools/belly_panel_fastener_fit.py`, WBS HATCH-FAST-1 |
+
 ---
 
 ## Part V-A — IPC PCB Design Standards
@@ -1933,7 +1944,18 @@ tail EDF (plan 002): `tools/tail_edf_flow.py`, `tools/hover_trim_rcs.py`,
 | **Retrieved** | 2026-10-05 (Claude Opus 5.5, curl over HTTP) |
 | **Values read** | 2W-25: Ø28 x 48 mm, Ø4 shaft, 110 g, 2720 KV, Io 2.2 A, Rm 0.016 ohm, 70 A max, 87 % max eff., 1100 W on 6S. 2W-30: Ø28 x 52 mm, Ø4 shaft, 130 g, 2200 KV, 80 A max, 1600 W on 8S (Rm/Io not published). 1W-35: Ø28 x 57 mm, Ø4 shaft, 155 g, 4000 KV, 130 A (5S). No mounting-hole pattern published on any page (also absent from turbines-rc.com listings). |
 | **Decision** | **REJECTED 2026-10-05 (owner, Stab-Rabbit-coding)** for the 64 mm nacelle on 6S: with the fixed QX 12-blade rotor, thrust is rpm/power-limited — 2W-25 reaches the QX design point only at 95 % of its 70 A rating (0.94x design thrust at a 10 % current margin); 2W-30 is voltage-limited on 6S (~0.86x); a mixed 2W-25 fwd / 2W-30 aft set gains ~+7 % only by exceeding the 2W-25 rating and loses the in-nacelle torque/gyro cancellation; a HET-matched rotor is power-limited to <= +7 % on 6S (HET motors are designed for 69 mm fans). Plus Ø4 shafts vs the QX 3 mm hub and no published bolt pattern. Analysis: session 2026-10-05, aeronautical-engineering skill (Euler stage model + actuator-disc T ~ P^(2/3)). Revisit only with an 8S power system (2W-30 rated 1600 W on 8S, ~1.3x thrust per stage, needs an 8S-matched rotor). |
-| **Applied to** | Recorded decision only — `airframe/wings-nacelles/WBS.md` NAC-64-MOTOR-HET (rejected); plan 2026-09-28-001 KTD9 note |
+| **Applied to** | `docs/THEME_N_DECISION_BRIEFS.md` Brief H3 (options X4, X5; parked, not approved). Recorded decision — `airframe/wings-nacelles/WBS.md` NAC-64-MOTOR-HET (rejected); plan 2026-09-28-001 KTD9 note |
+### REF-EDF-005: Urban et al. — Effect of Electric Ducted Fans Structural Arrangement on Their Performance Characteristics
+
+| Field | Value |
+|---|---|
+| **Type** | Peer-reviewed journal article, *Applied Sciences* 2023, 13(5), 2787; D. Urban, S. Kusmirek, V. Socha, L. Hanakova, K. Hylmar, J. Kraus (Czech Technical University in Prague) |
+| **URL** | <https://www.mdpi.com/2076-3417/13/5/2787>, DOI 10.3390/app13052787 |
+| **Retrieved** | 2026-12-27 (Claude Opus 5.6, WebFetch summary of the article page; the tables were not read directly — requires verification) |
+| **Values read** | Printed 12-blade fans at 0.2 kgf static thrust: one 50 mm rotor 135 W; two same-hand 50 mm rotors in series 204 W; 64 mm constant-area outlet about 148 W, outlet area ratio 1.7 116 W |
+| **Limits** | Small thrust, printed fans, vibration-limited; both rotors turned the same way for parts availability |
+| **Cited in** | `docs/THEME_N_DECISION_BRIEFS.md` Brief H3 |
+
 ### REF-STD-GEAR-001: ISO 53:1998 — Cylindrical gears for general and heavy engineering — Standard basic rack tooth profile
 
 | Field | Value |
@@ -2138,6 +2160,20 @@ which prints that caveat on every run.
 | **Limitation** | Typical values, not allowables. This is **not** the project's `FOAM-PU-2LB` kit, which has no data sheet: a stand-in until that kit's maker and data are known (WBS HULL-FDM-SKIN, **requires verification**). |
 
 **Used in:** `tools/hull_foam_skin.py`, `tools/hull_foam_fit.py`, `docs/THEME_H_DECISION_BRIEFS.md` Brief H2.
+
+---
+
+### REF-MAT-021: Rogers / Stockwell — Arlon closed-cell silicone sponge data sheet
+
+| Field | Value |
+| --- | --- |
+| **Issuing body** | Rogers Corporation (US), distributed by Stockwell Elastomerics (US). |
+| **Source** | <https://www.stockwell.com/data-sheets/rogers-arlon-data-sheet.pdf> (accessed and read 2026-12-27). Not committed (copyrighted). |
+| **Verified** | 2026-12-27: property table read from the PDF. |
+| **Values applied** | Compression deflection (ASTM D1056): soft grade 5 to 9 psi, medium grade 6 to 14 psi. Thickness 0.032 to 1.0 in. Compression set 29 %. |
+| **Limitation** | Typical values, not a leak rating. The belly panel's leak limit is still open (WBS HATCH-FAST-1). |
+
+**Used in:** `tools/belly_panel_fastener_fit.py`.
 
 ---
 
@@ -3665,7 +3701,7 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 |---|---|
 | **Official access** | <https://www.ti.com/lit/ds/symlink/tps54620.pdf> |
 | **URL status** | validated 2026-09-27 |
-| **Section applied** | Pin Functions (VQFN-14 RGY) |
+| **Section applied** | Pin Functions (VQFN-14 RGY); title and Absolute Maximum Ratings: VIN and PVIN 4.5 V (1.6 V PVIN) to 17 V operating, 20 V absolute maximum (read 2026-12-27) |
 | **Cited in** | Flight Engineer 5.3 V BEC rails (U_BEC_5V_1/2), Schottky-OR drop budget |
 
 ### REF-PWR-007: Texas Instruments TPS54540 — 4.5 A synchronous buck converter data sheet
