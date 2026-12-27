@@ -2746,7 +2746,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/cargo_node_carrier.stl": {
-      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "structural"
@@ -18825,8 +18825,7 @@
     "tools/gen_bay_a_fwd_mounts.py": {
       "description": "gen_bay_a_fwd_mounts.py -- Bay A forward node mounts and the canonical",
       "tags": [
-        "build-tooling",
-        "emi-hardening"
+        "build-tooling"
       ],
       "archived": false
     },
@@ -21432,7 +21431,6 @@
       "tools/TOOL_REFERENCE.md",
       "tools/build_pm_data.py",
       "tools/cg_mass_reduction_study.py",
-      "tools/gen_bay_a_fwd_mounts.py",
       "tools/gen_todo_from_wbs.py",
       "tools/middle_layout_fit.py",
       "tools/nacelle_mass_cg.py",
