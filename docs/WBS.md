@@ -973,8 +973,8 @@ Open items (mirrored to root `TODO.md` §0.10.3 by `tools/gen_todo_from_wbs.py`)
 
 
 - [ ] **CARGO-HOOK** — Gravity scissor hook (owner 2026-12-27; `docs/CARGO_WINCH_SPECIFICATION.md` §3.6.2,
-    `tools/cargo_hook_fit.py` PASS). Open: draw the locking socket in the fairlead after the duct check
-    (Theme H; duct check PASS, provisional). Owner 2026-12-27: the crew lifts the hook off, no latch. Pin fits, supplier and prices; bench test
+    `tools/cargo_hook_fit.py` PASS). The locking socket is drawn in the
+    fairlead (Theme H, 2026-12-27). Open: **a pocket in the belly panel that holds the empty hook flat against the belly when not in use (owner 2026-12-27)**. Owner 2026-12-27: the crew lifts the hook off, no latch. Pin fits, supplier and prices; bench test
     pickup, transit lock, line pull-out under the 0.56 oz (15.9 g) hook, and an unpowered drop. Blocks
     slung flight.
 - [ ] **CARGO-HOOK-STOW** — Belly pocket for the empty hook (owner 2026-12-27; winch spec §3.6.2,

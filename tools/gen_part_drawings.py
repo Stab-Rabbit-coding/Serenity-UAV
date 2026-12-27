@@ -115,7 +115,7 @@ PRINTED: tuple[tuple[str, str, int], ...] = (
     ("PRINT-TWIN-PACK-SLED", "fuselage/head/twin_pack_sled.stl", 2),
     ("PRINT-TWIN-PACK-GATE", "fuselage/head/twin_pack_gate.stl", 1),
     ("PRINT-BAY-A-DRAWER", "fuselage/head/bay_a_cn1_drawer.stl", 1),
-    ("PRINT-BAY-A-GATE", "fuselage/head/bay_a_cn1_gate.stl", 1),
+    ("PRINT-BAY-A-CARRIER", "fuselage/head/bay_a_cn1_carrier.stl", 1),
     ("PRINT-BAY-A-SHELF", "fuselage/head/bay_a_fc1_shelf.stl", 1),
     ("PRINT-BAY-A-HATCH-COVER", "fuselage/head/bay_a_hatch_cover.stl", 1),
     ("PRINT-BAY-A-HATCH-FLANGE", "fuselage/head/bay_a_hatch_flange.stl", 1),
