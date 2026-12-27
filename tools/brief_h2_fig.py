@@ -123,9 +123,9 @@ def main() -> None:
     a = ax[1, 1]
     names = (("X2", "X2: 0.45 in foam"), ("X3", "X3: 0.50 in foam"),
              ("X4", "X4: 0.25 in + glass"))
-    for i, (k, n) in enumerate(names):
+    for i, (opt, _) in enumerate(names):
         for j, (case, col) in enumerate((("patch", GRN), ("blanket", RED))):
-            lo, hi = sorted((r[k][f"net_g_{case}_2.0"], r[k][f"net_g_{case}_2.3"]))
+            lo, hi = sorted((r[opt][f"net_g_{case}_2.0"], r[opt][f"net_g_{case}_2.3"]))
             y = i + 0.2 * (2 * j - 1)
             a.plot([lo / 28.3495, hi / 28.3495], [y, y], color=col, lw=11, solid_capstyle="butt",
                    label=("foam only on the thinned patches" if j == 0 else

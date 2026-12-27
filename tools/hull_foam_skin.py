@@ -137,7 +137,7 @@ def disc(a: float, layers, nr: int = 60) -> dict:
 
 
 def build(t: float, h: float, kz: float, kf: float = 1.0, glass: bool = False):
-    lay = [(t, E_XY * kz, NU_S, None, 3)]
+    lay: list[tuple] = [(t, E_XY * kz, NU_S, None, 3)]
     if h:
         lay.append((h, E_F * kf, NU_F, G_F * kf, 6))
     if glass:
@@ -204,11 +204,11 @@ def main() -> int:
     print("square, singly curved panel, center deflection, in: X1 / X5 / X2 / X3")
     for a in (50.8, 101.6):
         for radius in (64.0, 150.0, 300.0, 1e9):
-            row = [panel(a, radius, t, h) for t, h in
-                   ((T_NOW, 0.0), (T_NEW, 0.0), (T_NEW, 11.43), (T_NEW, 12.7))]
-            out["curved"][f"{a / 25.4:.0f}in_R{radius:.0f}"] = row
+            curve = [panel(a, radius, t, h) for t, h in
+                     ((T_NOW, 0.0), (T_NEW, 0.0), (T_NEW, 11.43), (T_NEW, 12.7))]
+            out["curved"][f"{a / 25.4:.0f}in_R{radius:.0f}"] = curve
             print(f"  {a / 25.4:.0f} in, radius {radius / 25.4:,.1f} in: "
-                  + " / ".join(f"{w / 25.4:.3f}" for w in row))
+                  + " / ".join(f"{w / 25.4:.3f}" for w in curve))
     opts = {"X1": (T_NOW, 0.0, False), "X2": (T_NEW, 11.43, False),
             "X3": (T_NEW, 12.7, False), "X4": (T_NEW, 6.35, True), "bare": (T_NEW, 0.0, False)}
     for name, (t, h, gl) in opts.items():
