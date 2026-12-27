@@ -338,7 +338,7 @@ GND2_CANB to GND) break the 5 kV galvanic isolation requirement. They must be fi
       any accepted residuals with rule and reason. *(Met 2026-10-26 on `TACCO.kicad_pcb`; the
       5 soft findings remain accepted-class under the validator's severity policy.)*
 
-##### 1.2a.5 *Pilot DRC backlog — 250 hard violations (measured 2026-10-26)*
+##### 1.2a.5 *Pilot DRC backlog — 250 hard violations (measured 2026-10-26, cleared 2026-12-27)*
 
 **Measurement.** `tools/validate_kicad.py --changed-since origin/main --verbose` (KiCad 9.0.9
 `kicad-cli pcb drc --severity-error`) on `avionics/kicad/Pilot/kicads/Pilot.kicad_pcb` at branch
@@ -357,15 +357,14 @@ measured 79 hard on 2026-10-18, so the count grew during the Pilot re-route. The
 Pilot routing is open (§1.2a "Finish Pilot PCB"), so the unconnected nets remain part of this
 backlog.
 
-- [ ] Clear the 109 `clearance` findings. Re-route or move the offending tracks, pads, or vias.
-      Do not widen the netclass to pass the check.
-- [ ] Clear the 96 `hole_clearance` findings. Move the vias or pads, or resize the drill where the
-      design permits.
-- [ ] Clear the 44 `track_width` findings by widening the affected tracks to the netclass minimum.
-- [ ] Clear the `items_not_allowed` keepout intrusion.
-- [ ] Route the 212 unconnected items and record any that stay open as accepted, with reason.
-- [ ] Re-run `tools/validate_kicad.py` until `Pilot.kicad_pcb` reports 0 hard. Document any
-      accepted residuals with rule and reason.
+**Cleared 2026-12-27: 0 hard** (`tools/validate_kicad.py`; 878 tracks and vias kept, no part moved).
+
+- [x] Clear the 109 `clearance` and 96 `hole_clearance` findings. Every one was a via against a copper pour
+      that had not been refilled after routing. Refilled all zones.
+- [x] Clear the 44 `track_width` findings: widened from 0.0952 mm to the 0.127 mm board minimum.
+- [x] Clear the `items_not_allowed` finding: removed one 1.33 mm GND2_CAN track on B.Cu, outside the isolation
+      band, that joined X2Y-CAN pads 3 and 4. That link is open again in `docs/Pilot-Routing-Worklist.md`.
+- [ ] Route the 212 unconnected items by hand and record any that stay open as accepted, with reason.
 
 ##### 1.2a.6 *TACCO-2 hand-edited board — 93 hard violations (measured 2026-10-26); owner decision required*
 
@@ -1161,7 +1160,7 @@ customer. Plan and sprints S34–S41:
     node. Bare stacks: TACCO 0.829 in (21.05 mm), Pilot 0.947 in
     (24.06 mm); corrected 2026-12-27 from the Samtec, Wurth and Molex drawings. The header insulator sits flush on the sockets (owner, 2026-12-27).
     Pilot and TACCO corner holes: 0.106 in (2.7 mm) to 0.071 in (1.8 mm) for #0-80, done 2026-12-27 (owner); pads, parts and routing unchanged.
-    The owner keeps both stacks as they are, J-PWM fitted (2026-12-27). The Theme H node mounts (PR 367) fit them:
+    The owner keeps both stacks as they are, J-PWM fitted (2026-12-27). The Theme H node mounts (PR 369) fit them:
     `NODE_T` 22.0 mm in `tools/cargo_layout_fit.py` is the clear height above the plate, and tall parts pass through
     plate windows. FC1's J-PWM has no cable room, so it shall stay unplugged there.
     Lacing ties hold each PB2-I to its node plate (Theme H, NODE-PB2-TIE), at board X 0.209 in (5.3 mm) and 1.957 in

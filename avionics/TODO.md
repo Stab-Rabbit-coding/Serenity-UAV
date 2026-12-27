@@ -37,15 +37,10 @@
 - [ ] TACCO DTS drift (pre-existing, found 2026-09-28)
 - [ ] Docs sweep: change remaining "1553B" statements to 1553C once the…
 
-##### 1.2a.5 *Pilot DRC backlog — 250 hard violations (measured 2026-10-26)*
+##### 1.2a.5 *Pilot DRC backlog — 250 hard violations (measured 2026-10-26, cleared 2026-12-27)*
 → full detail: `WBS.md` §1.2a
 
-- [ ] Clear the 109 `clearance` findings
-- [ ] Clear the 96 `hole_clearance` findings
-- [ ] Clear the 44 `track_width` findings by widening the affected tracks…
-- [ ] Clear the `items_not_allowed` keepout intrusion.
-- [ ] Route the 212 unconnected items and record any that stay open as…
-- [ ] Re-run `tools/validate_kicad.py` until `Pilot.kicad_pcb` reports 0…
+- [ ] Route the 212 unconnected items by hand and record any that stay…
 
 ##### 1.2a.1 *Cape DRC / routing / ETH2 status (2026-06-12)* — see `avionics/kicad/README.md`
 → full detail: `WBS.md` §1.2a
