@@ -10,15 +10,16 @@ those of tools/nacelle_tandem_thrust_cfd.py and tools/brief_h3_thrust.py.
                  no-load current 2.2 A are the 2W-25's, ASSUMED to carry over; 87 % efficiency
                  ASSUMED (the 2W-25's maximum)
 
-Voltage bases: 6S at 24.0 V and 8S at 32.0 V on the motor (4.0 V per cell, the ledger's basis), and the
-nominal-sag rows 22.2 V and 29.6 V (3.7 V per cell).  A motor is throttled until its current is at its limit.
+Voltage bases: 6S at 24.0 V and 8S at 32.0 V on the motor (4.0 V per cell, the ledger's basis),
+and the nominal-sag rows 22.2 V and 29.6 V (3.7 V per cell).  A motor is throttled until its
+current is at its limit.
 
     python3 tools/brief_het_vs_qx.py
 """
 from __future__ import annotations
 
+import argparse
 import json
-import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -29,7 +30,8 @@ import brief_h3_thrust as h  # noqa: E402
 import nacelle_tandem_thrust_cfd as t  # noqa: E402
 
 ESC_PEAK_A = 70.0                 # OD-3 peak (docs/ESC_RATING_OD3_BRIEF.md)
-LIMIT = {"QX": 60.0, "HET": 70.0}  # QX: maker's 60 A for 10 s; HET: the ESC's 70 A peak (the motor itself is 80 A)
+# QX: maker's 60 A for 10 s; HET: the ESC's 70 A peak (the motor itself is 80 A).
+LIMIT = {"QX": 60.0, "HET": 70.0}
 # Rated electrical power per motor, W.  QX: the maker's highest row, 24 V x 57 A (REF-EDF-003).
 # HET 2W-30: 1,600 W on 8S (REF-EDF-004).  None = no cap (shows what the motor does out of rating).
 HET_EFF = 0.87
@@ -44,7 +46,7 @@ def fan_for(motor: str, base: dict[str, float], volts: float, amps: float) -> di
 
 def point(k: dict[str, float], motor: str, base: dict[str, float], volts: float,
           p_cap: float | None = None) -> dict[str, float]:
-    """Operating point at `volts`, throttled down until current and (if given) power are at limit."""
+    """Operating point at `volts`, throttled until current and (if given) power are at limit."""
     v, guess = volts, 60.0
     for _ in range(300):
         fan = fan_for(motor, base, v, guess)
@@ -76,7 +78,8 @@ def sensitivity(base: dict[str, float], m0: float) -> None:
     for eta in (base["eta"], 0.85, 0.80, 0.66):
         bb = {**base, "eta": eta}
         out = []
-        for n, mo, v, cap, mass in (("QX-6S", "QX", 24.0, None, m0), ("HET-6S", "HET", 24.0, None, het_m),
+        for n, mo, v, cap, mass in (("QX-6S", "QX", 24.0, None, m0),
+                                    ("HET-6S", "HET", 24.0, None, het_m),
                                     ("QX-8S rated", "QX", 32.0, 1368.0, m0),
                                     ("HET-8S rated", "HET", 32.0, 1600.0, het_m)):
             p = point(ko, mo, bb, v, cap)
@@ -105,14 +108,16 @@ def rows() -> list[dict[str, Any]]:
     m0 = led["configs"]["hover_twin_2200"]["mass_g"] + h.PAYLOAD_G
     spec = [("QX-6S", "QX", 24.0, None, 1368.0), ("QX-8S rated", "QX", 32.0, 1368.0, 1368.0),
             ("QX-8S over", "QX", 32.0, None, 1368.0), ("HET-6S", "HET", 24.0, None, 1600.0),
-            ("HET-8S rated", "HET", 32.0, 1600.0, 1600.0), ("HET-8S over", "HET", 32.0, None, 1600.0)]
+            ("HET-8S rated", "HET", 32.0, 1600.0, 1600.0),
+            ("HET-8S over", "HET", 32.0, None, 1600.0)]
     out = []
     for name, motor, v, cap, rated in spec:
         p = point(ko, motor, base, v, cap)
         mass = m0 + (4 * (h.HET_G - h.MOTOR_G) if motor == "HET" else 0.0)
         tot = 2 * p["thrust_N"] / t.G0 * 1000
-        out.append({"name": name, "motor": motor, "rated_w": rated, "mass_g": mass, "tw": tot / mass,
-                    "cut_oz": (mass - tot / h.FLOOR) / 28.3495, "total_n": 2 * p["thrust_N"], **p})
+        out.append({"name": name, "motor": motor, "rated_w": rated, "mass_g": mass,
+                    "tw": tot / mass, "cut_oz": (mass - tot / h.FLOOR) / 28.3495,
+                    "total_n": 2 * p["thrust_N"], **p})
     return out
 
 
@@ -120,7 +125,8 @@ def figure(rs: list[dict[str, Any]], path: Path) -> None:
     """Six-check sheet (power-electrical set; thermal is in the text)."""
     sys.path.insert(0, str(ROOT.parent / "SecureControllers/.claude/skills/decision-brief/scripts"))
     import brief_fig as bf  # type: ignore[import-not-found]  # noqa: PLC0415
-    checks = ("1  Electrical: power per fan against its rating", "2  Function: hover T/W with payload",
+    checks = ("1  Electrical: power per fan against its rating",
+              "2  Function: hover T/W with payload",
               "3  Structural integrity: purchased rotor load vs today",
               "4  Mechanism and component interactions",
               "5  Weight and balance: mass over (+) / under (-) the T/W 1.20 limit",
@@ -134,7 +140,8 @@ def figure(rs: list[dict[str, Any]], path: Path) -> None:
         a.plot([r["rated_w"]] * 2, [i - 0.4, i + 0.4], "k--")
         a.text(r["watts"], i, f" {r['watts']:.0f} W ({r['amps']:.0f} A)", va="center", fontsize=8)
     a.set_yticks(range(len(rs)), names, fontsize=8.5)
-    a.set_xlabel("dashed: rating (QX 1,368 W maker's top row; HET 1,600 W on 8S). red = over rating")
+    a.set_xlabel("dashed: rating (QX 1,368 W maker's top row; HET 1,600 W on 8S). "
+                 "red = over rating")
     a.set_xlim(0, 2600)
     bf.margins(ax[0, 1], names, [round(r["tw"], 2) for r in rs], h.FLOOR, "", "floor")
     base_rpm = rs[0]["rpm"]
@@ -150,14 +157,20 @@ def figure(rs: list[dict[str, Any]], path: Path) -> None:
     bf.margins(ax[1, 1], names, [round(r["cut_oz"], 1) for r in rs], 0.0, "oz", "limit",
                higher_is_ok=False)
     ax[1, 2].axis("off")
-    ax[1, 2].text(0.0, 0.95, "QX QF2822: 4 x M3 on 0.630 in (16.0 mm) circle, 3 mm shaft [REF-EDF-003].\n"
+    ax[1, 2].text(0.0, 0.95,
+                  "QX QF2822: 4 x M3 on 0.630 in (16.0 mm) circle, 3 mm shaft\n[REF-EDF-003].\n"
                   "HET 2W-30: no mounting pattern published [REF-EDF-004]:\nUNVERIFIED.\n\n"
-                  "Wire: 8S halves nothing at the motor; it adds volts, and the\nsame 10 AWG feeders "
-                  "carry the current.", fontsize=9.5, va="top")
+                  "Wire: 8S halves nothing at the motor; it adds volts, and the\n"
+                  "same 10 AWG feeders carry the current.", fontsize=9.5, va="top")
     bf.save(fig, path)
 
 
 def main() -> int:
+    """Print the table; draw the figure on request."""
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0],
+                                 epilog="example: python3 tools/brief_het_vs_qx.py --fig out.png")
+    ap.add_argument("--fig", type=Path, help="write the six-check sheet here")
+    a = ap.parse_args()
     ko = h.ducts()["pod_open"]
     base = t.calibrate(h.ducts())
     led = json.loads((ROOT / "current-specification/auw_ledger.json").read_text())
@@ -167,7 +180,8 @@ def main() -> int:
              ("HET-6S", "HET", 24.0, 22.2, None), ("HET-8S-rated", "HET", 32.0, 29.6, 1600.0),
              ("HET-8S-over", "HET", 32.0, 29.6, None)]
     print(f"mass today with payload {m0 / 453.592:.2f} lbm; ledger configuration hover_twin_2200")
-    print("case          V    V_eff  A/fan  W/fan  lbf/pod  factor  rpm    Mrel   T/W   cut oz  hover A")
+    print("case          V    V_eff  A/fan  W/fan  lbf/pod  factor  rpm    Mrel   T/W   "
+          "cut oz  hover A")
     for name, motor, v_full, v_nom, cap in cases:
         for v in (v_full, v_nom):
             p = point(ko, motor, base, v, cap)
@@ -175,8 +189,10 @@ def main() -> int:
             tot = 2 * p["thrust_N"] / t.G0 * 1000
             tw = tot / mass
             cut = (mass - tot / h.FLOOR) / 28.3495
-            print(f"{name:13s}{v:5.1f} {p['volts_eff']:6.1f} {p['amps']:6.1f} {p['watts']:6.0f} {p['thrust_N'] / 4.44822:7.2f}"
-                  f"  {p['thrust_N'] / 2 / h.RATED_N:6.3f} {p['rpm']:7.0f} {p['tip_mach_rel']:5.2f} {tw:6.2f} {cut:7.1f}"
+            print(f"{name:13s}{v:5.1f} {p['volts_eff']:6.1f} {p['amps']:6.1f} {p['watts']:6.0f} "
+                  f"{p['thrust_N'] / 4.44822:7.2f}"
+                  f"  {p['thrust_N'] / 2 / h.RATED_N:6.3f} {p['rpm']:7.0f} "
+                  f"{p['tip_mach_rel']:5.2f} {tw:6.2f} {cut:7.1f}"
                   f"  {p['amps'] / tw ** 1.5 if tw >= 1 else float('nan'):6.1f}")
     print("hover (T/W = 1, both nacelles carry the weight), current per fan from the model:")
     for n, mo, cap, mass in (("QX-8S rated", "QX", 1368.0, m0),
@@ -184,8 +200,8 @@ def main() -> int:
         hv = hover(mo, base, cap, mass)
         print(f"  {n}: {hv['v_hover']:.1f} V, {hv['amps_max']:.1f} A per fan (ESC sustained 44 A)")
     sensitivity(base, m0)
-    if "--fig" in sys.argv:
-        figure(rows(), Path(sys.argv[sys.argv.index("--fig") + 1]))
+    if a.fig:
+        figure(rows(), a.fig)
     return 0
 
 
