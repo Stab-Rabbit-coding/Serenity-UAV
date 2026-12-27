@@ -87,7 +87,7 @@ FE_POWER = (45.0, 70.0, 45.0)  # bus-bar power module, "about 45 x 70 x 45 mm" (
 FE_LOGIC = (60.0, 40.0, 18.0)  # logic module, "about 60 x 40 x 18 mm" (plan Summary)
 # Re-laid on edge under R16 (plan OQ6); envelopes from the kept boxes of cargo_layout_fit and OQ6:
 NODE_AFT = (58.0, 22.0, 47.0)  # N2/N4: 58 x 37 board, 22 along Y today, + 10 mm cable zone
-OBSERVER_EDGE = (20.0, 50.0, 62.0)  # 46 x 58 board grown 2 mm (Faraday can), owner 2026-12-20
+OBSERVER_EDGE = (20.0, 50.0, 62.0)  # 46 x 58 board plus its open mount frame, 2026-12-27
 #                                    (OQ6; ASSUMED)
 RELAID = ("node N2", "node N4", "observer")
 # The Cargo Observer looks down through its belly orifices (R25), so it sits on the floor: on

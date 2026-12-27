@@ -869,8 +869,8 @@ def assemble():
     # T5e, WORM_X -125.25), never mirrored (the worm has a hand; see
     # tilt_actuator_bracket.scad header).  The brake guide is the exception
     # (BHD-05): it is mirrored, from its own stbd STL.  Rev T5e adds the chin node shelf
-    # (chin_node_shelf.scad); the cargo Observer tray is an ENVELOPE only until
-    # cargo_vera_faraday.scad is re-authored in hull frame (OBS-CARGO).
+    # (chin_node_shelf.scad); S9 (2026-12-27) adds the Cargo Observer mount and
+    # the N2/N4 node hangers (NODE-SADDLE), all modelled in the hull frame.
     # -------------------------------------------------------------------
     print("[assembly] Rev T5e cargo equipment (tilt actuators, brake, chin shelf) ...", flush=True)
     # -89.2 mm port -> starboard translate, from the generated layout include
@@ -892,6 +892,11 @@ def assemble():
                  f"Tilt_Brake_Guide_{side}")
     # Battery_Cradle RETIRED 2026-10-31 (twin head pack tray, block above).
     add_mesh(doc, _stl("fuselage/cargo/chin_node_shelf.stl"), "Chin_Node_Shelf")
+    add_mesh(doc, _stl("fuselage/cargo/cargo_observer_mount.stl"), "Cargo_Observer_Mount")
+    # N2 set in place; the N4 set prints mirrored about X = 0 and is checked by
+    # tools/cargo_bay_mounts_check.py (no mirrored STL is published).
+    for part in ("carrier", "hanger_fwd", "hanger_aft"):
+        add_mesh(doc, _stl(f"fuselage/cargo/cargo_node_{part}.stl"), f"N2_Node_{part}")
 
     # -------------------------------------------------------------------
     # DORSAL ANTENNA FIN

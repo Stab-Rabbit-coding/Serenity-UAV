@@ -255,6 +255,12 @@ PRINTED = [
      ("st", WINCH_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
     ("PRINT-CARGO-WINCH-FAIRLEAD", "fuselage/cargo/cargo_winch_fairlead.stl", 1,
      ("st", FAIRLEAD_ST[0], "S7 2026-12-20: Rev C1 winch part, at the winch station")),
+    # S9 2026-12-27: N2 (starboard) set in place, and the mirrored N4 set at its mirror station
+    *[("PRINT-NODE-SADDLE", f"fuselage/cargo/cargo_node_{p}.stl", 1, at)
+      for p, x, y, z in (("carrier", 31.6, 402.0, 185.6), ("hanger_fwd", 33.9, 382.5, 208.2),
+                         ("hanger_aft", 33.6, 419.0, 204.4))
+      for at in ("hull", ("st", (x, y, z), "S9 2026-12-27: mirror of the N2 mesh centroid"))],
+    ("PRINT-CARGO-OBSERVER-MOUNT", "fuselage/cargo/cargo_observer_mount.stl", 1, "hull"),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_port.stl", 1, "hull"),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_stbd.stl", 1, "hull"),
     ("PRINT-TILT-WORM", "fuselage/cargo/tilt_actuator_worm.stl", 1, "hull"),
@@ -342,7 +348,6 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "LC-ADC": (1, WINCH_ST),   # ADS1231 load-cell ADC board, replaces HX711-LC (main, 2026-10-20)
     "DYNEEMA-SK75": (1, WINCH_ST),
     # PRINT-CARGO-WINCH-* (six Rev C1 parts) are mesh rows in PRINTED since S7 (2026-12-20)
-    "PRINT-NODE-SADDLE": (2, NODE_ST["aft"]),           # SCAD only, no STL yet
     "FOAM-GASKET-CARGO": (1, DOOR_ST),
     "CF-BAR-6X3": (1, KEEL_ST),
     "WIRE-6AWG": (1, WIRE_ST),
@@ -541,10 +546,10 @@ GAPS = [
     ("FE insulating cover (0.5 mm sheet) + hardware",
      mlf.guard_mass() + mlf.M_FE_HW, FE_ST,
      "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet"),
-    ("Cargo Observer node (vision/ToF/laser)", 60.0,
+    ("Cargo Observer node (vision/ToF/laser)", 56.0,
      ((X_CL, clf.OBSERVER_Y0 + clf.OBSERVER_T / 2, clf.OBSERVER_Z0 + clf.OBSERVER_W / 2),
       "cargo_layout_fit OBSERVER_*"),  # was a typed R1 Z 50 (below the R2 belly)
-     "ESTIMATE 60 g -- no BOM row; envelope 76.8 x 70.8 x 20 mm"),
+     "ESTIMATE 60 g less the 4.0 g printed mount, now its own row; board not weighed"),
     # Nose Observer (2026-11-15, WBS BAYA-FWD-08): in the head layout since Rev H2 but
     # never in this ledger.  60 g is the figure docs/CG_RELOCATION_STUDY.md section 2
     # assumes, the same as the cargo Observer estimate above.  The camera, ToF and laser

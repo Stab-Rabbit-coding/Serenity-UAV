@@ -86,9 +86,9 @@ Throughout the mission, the aircraft shall also:
 | Wing span | 19.1 in (486 mm) (`airframe/README.md`) |
 | Width over the nacelles | 23.9 in (608 mm), measured from the exported assembly 2026-12-15 |
 | Height on the 3.0 in gear | 10.6 in (268 mm), ground plane to head crown, measured from the exported assembly 2026-12-15 |
-| AUW, two cells + 8 oz payload (governing) | 15.15 lbm (6,874 g) = ledger `hover_twin_2200` + 226.8 g payload |
-| AUW, two cells, no payload | 14.65 lbm (6,647 g); CG 0.27 in (7.0 mm) aft of the tilt pivot (ledger `hover_twin_2200`), aft of the trim window until the planned Flight Engineer box move (`tools/hover_trim_rcs.py`) |
-| AUW, heaviest ledger case | 15.11 lbm (6,856 g) (ledger `heaviest_4000_payload`) |
+| AUW, two cells + 8 oz payload (governing) | 15.17 lbm (6,881 g) = ledger `hover_twin_2200` + 226.8 g payload |
+| AUW, two cells, no payload | 14.67 lbm (6,654 g); CG 0.27 in (7.0 mm) aft of the tilt pivot (ledger `hover_twin_2200`), aft of the trim window until the planned Flight Engineer box move (`tools/hover_trim_rcs.py`) |
+| AUW, heaviest ledger case | 15.13 lbm (6,863 g) (ledger `heaviest_4000_payload`) |
 | Payload (minimum) | 8.0 oz (226.8 g), 4 in × 3 in × 3 in, on the external sling |
 | Thrust, nacelles | 13.79 lbf (6,257 gf) = 4 × 83.60 ozf (2,370 gf) × 0.66 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The factor comes from CFD (`docs/NACELLE_TANDEM_THRUST_CFD.md`); a thrust stand has yet to confirm it (WBS NAC-64-TANDEM-FACTOR) |
 | T/W, nacelles only (hover) | **0.91 with payload, 0.94 without: the aircraft cannot hover** (floor 1.2; `docs/flight_envelope.md`). Thrust fixes are under study |
@@ -101,7 +101,7 @@ Throughout the mission, the aircraft shall also:
 | EMI hardening | On the boards only: isolation, filters, surge protection (no cages or ferrites) |
 
 *Masses, CG, and T/W come from `tools/auw_ledger.py` (run 2026-12-27, `--check`
-PASS) and `docs/flight_envelope.md`. They remain provisional: about 0.69 lbm (315 g) of the
+PASS) and `docs/flight_envelope.md`. They remain provisional: about 0.69 lbm (311 g) of the
 ledger is gap allowance and several rows are ESTIMATE. The tail EDF, its speed controller and
 the RCS hardware entered the BOM and the ledger on 2026-12-15 (+11.75 oz (333 g)), mostly as
 envelope estimates until TEDF-14 prices them from meshes (plan 2026-11-15-002, Theme C). The 0.9 tandem factor is an

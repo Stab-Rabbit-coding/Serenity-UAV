@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 87320273.100165,
-   "T_W": 0.925977,
+   "I_pitch_gmm2": 87361487.312522,
+   "T_W": 0.924988,
    "cg": [
-    -0.293493,
-    355.691138,
-    152.654088
+    -0.291807,
+    355.701026,
+    152.726835
    ],
-   "k_pitch_mm": 113.679314,
-   "mass_g": 6756.973255
+   "k_pitch_mm": 113.645408,
+   "mass_g": 6764.196861
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 87760942.082884,
-   "T_W": 0.912606,
+   "I_pitch_gmm2": 87801716.281396,
+   "T_W": 0.911645,
    "cg": [
-    -0.289255,
-    355.156987,
-    153.178922
+    -0.287597,
+    355.167295,
+    153.250067
    ],
-   "k_pitch_mm": 113.139976,
-   "mass_g": 6855.973255
+   "k_pitch_mm": 113.106685,
+   "mass_g": 6863.196861
   },
   "hover_4000": {
-   "I_pitch_gmm2": 85248984.622888,
-   "T_W": 0.943828,
+   "I_pitch_gmm2": 85286358.4004,
+   "T_W": 0.942801,
    "cg": [
-    -0.299152,
-    355.696072,
-    156.678131
+    -0.297426,
+    355.706145,
+    156.747898
    ],
-   "k_pitch_mm": 113.400488,
-   "mass_g": 6629.173255
+   "k_pitch_mm": 113.363595,
+   "mass_g": 6636.396861
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94898579.302932,
-   "T_W": 0.941272,
+   "I_pitch_gmm2": 94937571.846435,
+   "T_W": 0.940251,
    "cg": [
-    -0.298341,
-    346.352953,
-    156.95882
+    -0.296621,
+    346.373142,
+    157.028094
    ],
-   "k_pitch_mm": 119.484441,
-   "mass_g": 6647.173255
+   "k_pitch_mm": 119.444102,
+   "mass_g": 6654.396861
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094899,
-  "I_lbm_in2": 324.285023,
+  "I_kg_m2": 0.094938,
+  "I_lbm_in2": 324.418267,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.704112
+  "k_pitch_in": 4.702524
  },
  "rows_hover": [
   {
@@ -377,6 +377,90 @@
    "name": "cargo_winch_fairlead",
    "ref": "PRINT-CARGO-WINCH-FAIRLEAD",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+  },
+  {
+   "cg": [
+    -31.6,
+    402.0,
+    185.6
+   ],
+   "kind": "PRINT",
+   "mass_g": 3.72,
+   "name": "cargo_node_carrier",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    31.6,
+    402.0,
+    185.6
+   ],
+   "kind": "PRINT",
+   "mass_g": 3.72,
+   "name": "cargo_node_carrier",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S9 2026-12-27: mirror of the N2 mesh centroid"
+  },
+  {
+   "cg": [
+    -33.9,
+    382.5,
+    208.2
+   ],
+   "kind": "PRINT",
+   "mass_g": 3.62,
+   "name": "cargo_node_hanger_fwd",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    33.9,
+    382.5,
+    208.2
+   ],
+   "kind": "PRINT",
+   "mass_g": 3.62,
+   "name": "cargo_node_hanger_fwd",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S9 2026-12-27: mirror of the N2 mesh centroid"
+  },
+  {
+   "cg": [
+    -33.6,
+    419.0,
+    204.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 4.49,
+   "name": "cargo_node_hanger_aft",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    33.6,
+    419.0,
+    204.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 4.49,
+   "name": "cargo_node_hanger_aft",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S9 2026-12-27: mirror of the N2 mesh centroid"
+  },
+  {
+   "cg": [
+    2.3,
+    408.1,
+    110.2
+   ],
+   "kind": "PRINT",
+   "mass_g": 4.02,
+   "name": "cargo_observer_mount",
+   "ref": "PRINT-CARGO-OBSERVER-MOUNT",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -1325,18 +1409,6 @@
    "name": "DYNEEMA-SK75",
    "ref": "DYNEEMA-SK75",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
-  },
-  {
-   "cg": [
-    0.0,
-    416.2,
-    185.6
-   ],
-   "kind": "BOM",
-   "mass_g": 16.46,
-   "name": "PRINT-NODE-SADDLE",
-   "ref": "PRINT-NODE-SADDLE",
-   "source": "BOM Unit_Mass_g (FDM 1.05 basis) x PA12-CF 1.08/1.05; cargo_layout_fit N_AFT_* (FC2/FC3)"
   },
   {
    "cg": [
@@ -2497,10 +2569,10 @@
     129.6
    ],
    "kind": "GAP",
-   "mass_g": 60.0,
+   "mass_g": 56.0,
    "name": "Cargo Observer node (vision/ToF/laser)",
    "ref": "GAP",
-   "source": "ESTIMATE 60 g -- no BOM row; envelope 76.8 x 70.8 x 20 mm; cargo_layout_fit OBSERVER_*"
+   "source": "ESTIMATE 60 g less the 4.0 g printed mount, now its own row; board not weighed; cargo_layout_fit OBSERVER_*"
   },
   {
    "cg": [
@@ -2708,10 +2780,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2416.884,
-  "GAP": 315.1984,
+  "BOM": 2400.426857,
+  "GAP": 311.1984,
   "NACELLE": 2081.587626,
-  "PRINT": 1815.503229
+  "PRINT": 1843.183978
  },
  "thrust_gf": 6256.8,
  "unclassified": []
