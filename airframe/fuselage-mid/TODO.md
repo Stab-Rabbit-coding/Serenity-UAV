@@ -107,6 +107,7 @@
 → full detail: `WBS.md` Bay A forward
 
 - [ ] PACK-LOAD — build-blocking, found 2026-12-27
+- [ ] HULL-JOIN-Y260 — build-blocking, found 2026-12-27
 - [ ] BAYA-FWD-08 — Mass ledger: add drawer, shelf, gate, hatch…
 - [ ] BAYA-FWD-09 — Assembly/build guide: use `head_cargo_shell24_2mm_merge…
 - [ ] BAYA-FWD-10 — Hatch seal (rain/dust)

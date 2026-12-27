@@ -11623,13 +11623,6 @@
       ],
       "archived": false
     },
-    "docs/TANDEM_FAN_STAND_TEST.md": {
-      "description": "Tandem fan stand test: purchased 64 mm fans, 64 mm nacelle",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
     "docs/THEME_H_DECISION_BRIEFS.md": {
       "description": "Theme H Owner Decision Briefs",
       "tags": [
@@ -12126,7 +12119,21 @@
       ],
       "archived": false
     },
-    "docs/figures/brief_h4_het_vs_qx.png": {
+    "docs/figures/brief_h5.json": {
+      "description": "JSON data (9 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h5_fe.json": {
+      "description": "JSON data (7 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h5_six_checks.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -17940,18 +17947,32 @@
       ],
       "archived": false
     },
+    "tools/brief_h5_fe.py": {
+      "description": "brief_h5_fe.py -- voxel finite element comparison of the forward hull with the roof cut.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h5_fig.py": {
+      "description": "brief_h5_fig.py -- six-check sheet for Brief H5 (how the battery packs get in).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h5_pack_access.py": {
+      "description": "brief_h5_pack_access.py -- numbers for Brief H5: how the battery packs get into the head.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_h_esc_skin_fig.py": {
       "description": "brief_h_esc_skin_fig.py -- six-check figure for Owner Decision Brief H (ESC bays, true skin).",
       "tags": [
         "build-tooling",
         "power"
-      ],
-      "archived": false
-    },
-    "tools/brief_het_vs_qx.py": {
-      "description": "brief_het_vs_qx.py -- numbers for Brief H4: HET 2W-30 against the QX QF2822, on 6S and on 8S.",
-      "tags": [
-        "build-tooling"
       ],
       "archived": false
     },
@@ -20216,7 +20237,6 @@
       "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/SPRINT_GOVERNANCE.md",
       "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md",
-      "docs/TANDEM_FAN_STAND_TEST.md",
       "docs/THEME_H_DECISION_BRIEFS.md",
       "docs/THEME_N_DECISION_BRIEFS.md",
       "docs/THEME_N_LESSONS_LEARNED_2026-12-15.md",
@@ -20284,7 +20304,9 @@
       "docs/figures/brief_h2_sections.json",
       "docs/figures/brief_h2_six_checks.png",
       "docs/figures/brief_h3_six_checks.png",
-      "docs/figures/brief_h4_het_vs_qx.png",
+      "docs/figures/brief_h5.json",
+      "docs/figures/brief_h5_fe.json",
+      "docs/figures/brief_h5_six_checks.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -24509,8 +24531,10 @@
       "tools/brief_h1_fig.py",
       "tools/brief_h2_fig.py",
       "tools/brief_h3_thrust.py",
+      "tools/brief_h5_fe.py",
+      "tools/brief_h5_fig.py",
+      "tools/brief_h5_pack_access.py",
       "tools/brief_h_esc_skin_fig.py",
-      "tools/brief_het_vs_qx.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
       "tools/brief_j_port_b1_proxy.py",

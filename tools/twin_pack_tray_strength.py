@@ -48,8 +48,10 @@ def scad(name: str) -> float:
     raise KeyError(name)
 
 
-def frame(b: float, h: float, t: float, side: int, force: tuple[float, float]) -> np.ndarray:
-    """Peak fiber stress [MPa] of each element, solid wall; force [N/mm of Y] on one side."""
+def frame(b: float, h: float, t: float, side: int, force: tuple[float, float],
+          gone=()) -> np.ndarray:
+    """Peak fiber stress [MPa] of each element, solid wall; force [N/mm of Y] on one side.
+    Elements in `gone` are cut out (left with a millionth of their stiffness)."""
     corner = [(0.0, 0.0), (b, 0.0), (b, h), (0.0, h), (0.0, 0.0)]
     pts = np.array([np.array(p) + (np.array(q) - np.array(p)) * k / N_EL
                     for p, q in zip(corner, corner[1:]) for k in range(N_EL)])
@@ -61,6 +63,8 @@ def frame(b: float, h: float, t: float, side: int, force: tuple[float, float]) -
         le = float(np.hypot(*d))
         c, s = d / le
         ea, ei = E_MPA * t / le, E_MPA * t ** 3 / 12 / le ** 3
+        if i in gone:
+            ea, ei = ea * 1e-6, ei * 1e-6
         k = np.zeros((6, 6))
         k[np.ix_([0, 3], [0, 3])] = ea * np.array([[1, -1], [-1, 1]])
         k[np.ix_([1, 2, 4, 5], [1, 2, 4, 5])] = ei * np.array(
