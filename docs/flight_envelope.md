@@ -19,15 +19,15 @@ no payload.
 
 | Quantity | Value | Source |
 | --- | --- | --- |
-| AUW, two cells + payload (governing) | 15.17 lbm (6,881 g); weight 15.17 lbf (67.5 N) | ledger `hover_twin_2200` 14.67 lbm + 8.0 oz payload (`README.md`) |
-| AUW, two cells, no payload | 14.67 lbm (6,654 g); weight 14.67 lbf (65.3 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
-| AUW, three cells, no payload | 15.20 lbm (6,894 g); weight 15.20 lbf (67.6 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
-| Other ledger configurations | `hover_4000` 14.63 lbm (6,636 g), T/W 0.943; `cargo_2800_payload` 14.91 lbm (6,764 g), T/W 0.925; `heaviest_4000_payload` 15.13 lbm (6,863 g), T/W 0.912 | `auw_ledger.json`; V_min at 0° 102.7–104.4 kt in the tool output |
+| AUW, two cells + payload (governing) | 15.37 lbm (6,972 g); weight 15.37 lbf (68.4 N) | ledger `hover_twin_2200` 14.87 lbm + 8.0 oz payload (`README.md`) |
+| AUW, two cells, no payload | 14.87 lbm (6,745 g); weight 14.87 lbf (66.1 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
+| AUW, three cells, no payload | 15.40 lbm (6,985 g); weight 15.40 lbf (68.5 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
+| Other ledger configurations | `hover_4000` 14.83 lbm (6,727 g), T/W 0.930; `cargo_2800_payload` 15.11 lbm (6,855 g), T/W 0.913; `heaviest_4000_payload` 15.33 lbm (6,954 g), T/W 0.900 | `auw_ledger.json`; V_min at 0° 103.4–105.2 kt in the tool output |
 | Nacelle count / layout | 2 (port + starboard), each 2× 64 mm QX QF2822-2300KV EDF in tandem, co-rotating | `tools/auw_ledger.py`; `docs/NACELLE_64MM_VERIFICATION.md` |
 | Rated thrust per fan | 5.23 lbf = 83.60 ozf (2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle; 70 A Open-Secure-ESC | [REF-EDF-003] second sheet, QF2822-2300KV; ESC per OD-3 (2026-11-12), which superseded the 80 A of owner 2026-11-02 (`flight_limits.json` `fan.esc_a` = 70 since 2026-12-15) |
 | Total nacelle thrust | 13.79 lbf (6,257 gf, 61.4 N) | 4 × 83.60 ozf × **0.66 tandem factor** (CFD, owner 2026-12-27: the ledger states what is generated; not yet confirmed on a thrust stand; `flight_limits.json` `fan.tandem_factor`, `tools/auw_ledger.py`) |
-| T/W, two cells + payload | 0.909 | computed (13.79 lbf / 15.17 lbf) |
-| T/W, two cells, no payload | 0.940 | computed (13.79 lbf / 14.67 lbf) |
+| T/W, two cells + payload | 0.897 | computed (13.79 lbf / 15.37 lbf) |
+| T/W, two cells, no payload | 0.928 | computed (13.79 lbf / 14.87 lbf) |
 | Nacelle tilt range | −5° to +135°; **0° = horizontal (cruise)**, 90° = hover | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Wing area (both wings) | 0.2048 ft² = 29.49 in² (19,025 mm²) — planform unchanged | `airframe/openscad/wings/wings_s1223_revo.scad` |
 | Airfoil | **S1223/t17.7 (root) / S1223/t26.7 (tip)** — S1223 camber line, thickness envelope scaled ×1.46 / ×2.20. **NOT an S1223.** | `wings_s1223_revo.scad`; `docs/WING_ATTACH_INTERFACE.md` §4A |
@@ -37,7 +37,7 @@ no payload.
 | Air density (ISA sea level) | ρ = 0.002377 slug/ft³ = 0.0765 lbm/ft³ (1.225 kg/m³) | Standard atmosphere |
 
 > [!WARNING]
-> **The aircraft cannot hover at the computed thrust: T/W 0.91 with payload, 0.94 without**
+> **The aircraft cannot hover at the computed thrust: T/W 0.90 with payload, 0.93 without**
 > (`docs/NACELLE_TANDEM_THRUST_CFD.md`). The table above carries the CFD tandem factor, 0.66. Every
 > hover, tilt and endurance result in the sections below was derived at the retired 0.9 and is void
 > until a thrust fix is chosen. Do not attempt flight.

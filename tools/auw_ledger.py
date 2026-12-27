@@ -261,6 +261,8 @@ PRINTED = [
                          ("hanger_aft", 33.6, 419.0, 204.4))
       for at in ("hull", ("st", (x, y, z), "S9 2026-12-27: mirror of the N2 mesh centroid"))],
     ("PRINT-CARGO-OBSERVER-MOUNT", "fuselage/cargo/cargo_observer_mount.stl", 1, "hull"),
+    ("PRINT-ARMING-PLUG", "fuselage/arming_plug_cap.stl", 1, "hull"),
+    ("PRINT-ARMING-PLUG", "fuselage/arming_plug_socket.stl", 1, "hull"),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_port.stl", 1, "hull"),
     ("PRINT-TILT-BRACKET", "fuselage/cargo/tilt_actuator_bracket_stbd.stl", 1, "hull"),
     ("PRINT-TILT-WORM", "fuselage/cargo/tilt_actuator_worm.stl", 1, "hull"),
@@ -470,6 +472,8 @@ EXCLUDED = {
     "BATT-6S-4000": "the configurations pick ONE battery",
     "PRINT-BAY-A-HATCH-COVER": "the roof panel is inside the published merged hull's mass "
                                "(the hatch opening is cut only in the separate _hatch mesh)",
+    "CONN-ARMING-SOCKET": "priced in the gap row for the roof arming plug (ESTIMATE)",
+    "CONN-ARMING-PIN": "priced in the gap row for the roof arming plug (ESTIMATE)",
     "CELL-6S-2200": "the two twin-pack cells; priced from this row by twin_pack_items() in "
                     "hover_twin_2200 only (the other configurations pick one pack)",
     "BRG-MF104ZZ": "50 mm pivot bearing, superseded by the trunnion (Rev T4)",
@@ -546,6 +550,9 @@ GAPS = [
     ("FE insulating cover (0.5 mm sheet) + hardware",
      mlf.guard_mass() + mlf.M_FE_HW, FE_ST,
      "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet"),
+    ("Roof arming plug: four 5.7 mm contacts, copper bridges and bars", 66.0,
+     ((0.0, 176.0, 230.0), "tools/generate_arming_plug.py plug centre"),
+     "ESTIMATE: copper 17 g from the model, contacts 49 g from ASSUMED sleeve sizes; no leads"),
     ("Cargo Observer node (vision/ToF/laser)", 56.0,
      ((X_CL, clf.OBSERVER_Y0 + clf.OBSERVER_T / 2, clf.OBSERVER_Z0 + clf.OBSERVER_W / 2),
       "cargo_layout_fit OBSERVER_*"),  # was a typed R1 Z 50 (below the R2 belly)

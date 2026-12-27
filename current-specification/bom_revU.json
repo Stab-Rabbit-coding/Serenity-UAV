@@ -2656,6 +2656,45 @@
       "Notes": "2026-12-27 (S9 OBS-CARGO): replaces the cargo_vera_faraday shield can (owner dropped EMI hardening off the PCBs). 3 x #2-56 to the board, 3 x #2-56 to the panel."
     },
     {
+      "Ref": "PRINT-ARMING-PLUG",
+      "Description": "Roof arming plug prints: arming_plug_cap.stl (flush roof panel) and arming_plug_socket.stl (fixed under the head roof)",
+      "Category": "Printed Part",
+      "Qty": "1",
+      "Unit_Mass_g": "25.7",
+      "Total_Mass_g": "25.7",
+      "Supplier": "In-house 3D print",
+      "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "2026-12-27 (ARM-PLUG, owner): layout only; do not print until the contact sizes are verified."
+    },
+    {
+      "Ref": "CONN-ARMING-SOCKET",
+      "Description": "Amphenol RADSOK 5.7 mm knurled busbar socket, 120 A -- roof arming plug",
+      "Category": "Connector",
+      "Qty": "4",
+      "Unit_Mass_g": "0",
+      "Total_Mass_g": "0",
+      "Supplier": "DigiKey",
+      "Supplier_PN_or_Search": "10-737503-001",
+      "Est_Unit_Price_USD": "8.45",
+      "Est_Total_Price_USD": "33.80",
+      "Notes": "CANDIDATE 2026-12-27 [REF-CONN-RADSOK-001]; not approved for purchase. Mass is in the ledger gap row (ESTIMATE)."
+    },
+    {
+      "Ref": "CONN-ARMING-PIN",
+      "Description": "Amphenol RADSOK 5.7 mm solder pin, 17.8 mm mating length -- roof arming plug",
+      "Category": "Connector",
+      "Qty": "4",
+      "Unit_Mass_g": "0",
+      "Total_Mass_g": "0",
+      "Supplier": "DigiKey",
+      "Supplier_PN_or_Search": "10-737585-178",
+      "Est_Unit_Price_USD": "5.79",
+      "Est_Total_Price_USD": "23.16",
+      "Notes": "CANDIDATE 2026-12-27 [REF-CONN-RADSOK-001]; not approved for purchase. Mass is in the ledger gap row (ESTIMATE)."
+    },
+    {
       "Ref": "PRINT-CHIN-SHELF",
       "Description": "chin_node_shelf.stl -- shelf for the two chin-floor avionics nodes (CN2/CN3 pouches, flat under the battery nose), CF-PETG, 4 x #4-40 to floor bosses, 4 cam-strap slots",
       "Category": "Printed Part",

@@ -2599,6 +2599,22 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/arming_plug_cap.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/arming_plug_socket.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/battery_tray.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -10821,7 +10837,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (271 items)",
+      "description": "Bill of materials, CSV (274 items)",
       "tags": [
         "bom",
         "specification"
@@ -10829,7 +10845,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (269 items)",
+      "description": "Bill of materials, JSON (272 items)",
       "tags": [
         "bom",
         "specification"
@@ -11982,6 +11998,13 @@
     },
     "docs/feedback-sweep/state.yml": {
       "description": "YAML config",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/arming_plug.png": {
+      "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
       ],
@@ -18326,6 +18349,13 @@
       ],
       "archived": false
     },
+    "tools/generate_arming_plug.py": {
+      "description": "generate_arming_plug.py -- roof arming plug and socket above the head packs (hull frame, mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/generate_lg_a1b_housing.py": {
       "description": "Place the LG Option A1b flank-housing envelope at the fore corners.",
       "tags": [
@@ -20162,6 +20192,7 @@
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
+      "docs/figures/arming_plug.png",
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/belly_panel_fastener_fit.png",
       "docs/figures/belly_panel_mark.png",
@@ -21553,6 +21584,8 @@
       "airframe/stls/coupons/pa12cf_coupon_flap_component_fatigue.stl",
       "airframe/stls/coupons/pa12cf_coupon_insert.stl",
       "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
+      "airframe/stls/fuselage/arming_plug_cap.stl",
+      "airframe/stls/fuselage/arming_plug_socket.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -21971,6 +22004,8 @@
       "airframe/stls/coupons/pa12cf_coupon_flap_component_fatigue.stl",
       "airframe/stls/coupons/pa12cf_coupon_insert.stl",
       "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
+      "airframe/stls/fuselage/arming_plug_cap.stl",
+      "airframe/stls/fuselage/arming_plug_socket.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -24441,6 +24476,7 @@
       "tools/gen_head_cell_rail.py",
       "tools/gen_part_drawings.py",
       "tools/gen_todo_from_wbs.py",
+      "tools/generate_arming_plug.py",
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
       "tools/head_layout_fit.py",

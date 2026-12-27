@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 87404473.999289,
-   "T_W": 0.925073,
+   "I_pitch_gmm2": 90915866.206207,
+   "T_W": 0.912702,
    "cg": [
-    -0.290782,
-    355.912188,
-    152.698619
+    -0.286885,
+    353.500979,
+    153.754112
    ],
-   "k_pitch_mm": 113.678619,
-   "mass_g": 6763.571488
+   "k_pitch_mm": 115.161733,
+   "mass_g": 6855.250056
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 87846431.464745,
-   "T_W": 0.911728,
+   "I_pitch_gmm2": 91333559.221521,
+   "T_W": 0.899709,
    "cg": [
-    -0.286587,
-    355.375362,
-    153.222306
+    -0.282801,
+    353.005556,
+    154.255869
    ],
-   "k_pitch_mm": 113.140637,
-   "mass_g": 6862.571488
+   "k_pitch_mm": 114.601431,
+   "mass_g": 6954.250056
   },
   "hover_4000": {
-   "I_pitch_gmm2": 85330849.346251,
-   "T_W": 0.94289,
+   "I_pitch_gmm2": 88785706.109209,
+   "T_W": 0.93004,
    "cg": [
-    -0.296382,
-    355.921374,
-    156.719517
+    -0.292335,
+    353.464235,
+    157.740266
    ],
-   "k_pitch_mm": 113.398503,
-   "mass_g": 6635.771488
+   "k_pitch_mm": 114.880492,
+   "mass_g": 6727.450056
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 95008776.075914,
-   "T_W": 0.940339,
+   "I_pitch_gmm2": 98163440.980137,
+   "T_W": 0.927559,
    "cg": [
-    -0.29558,
-    346.586911,
-    156.999817
+    -0.291555,
+    344.263195,
+    158.014032
    ],
-   "k_pitch_mm": 119.494501,
-   "mass_g": 6653.771488
+   "k_pitch_mm": 120.633915,
+   "mass_g": 6745.450056
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.095009,
-  "I_lbm_in2": 324.661585,
+  "I_kg_m2": 0.098163,
+  "I_lbm_in2": 335.441626,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.704508
+  "k_pitch_in": 4.749367
  },
  "rows_hover": [
   {
@@ -460,6 +460,30 @@
    "mass_g": 4.02,
    "name": "cargo_observer_mount",
    "ref": "PRINT-CARGO-OBSERVER-MOUNT",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    0.0,
+    173.6,
+    246.9
+   ],
+   "kind": "PRINT",
+   "mass_g": 6.64,
+   "name": "arming_plug_cap",
+   "ref": "PRINT-ARMING-PLUG",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    0.0,
+    175.0,
+    231.9
+   ],
+   "kind": "PRINT",
+   "mass_g": 19.04,
+   "name": "arming_plug_socket",
+   "ref": "PRINT-ARMING-PLUG",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
@@ -2565,6 +2589,18 @@
   {
    "cg": [
     0.0,
+    176.0,
+    230.0
+   ],
+   "kind": "GAP",
+   "mass_g": 66.0,
+   "name": "Roof arming plug: four 5.7 mm contacts, copper bridges and bars",
+   "ref": "GAP",
+   "source": "ESTIMATE: copper 17 g from the model, contacts 49 g from ASSUMED sleeve sizes; no leads; tools/generate_arming_plug.py plug centre"
+  },
+  {
+   "cg": [
+    0.0,
     419.5,
     129.6
    ],
@@ -2781,9 +2817,9 @@
  ],
  "subtotals_hover_g": {
   "BOM": 2400.426857,
-  "GAP": 311.1984,
+  "GAP": 377.1984,
   "NACELLE": 2081.587626,
-  "PRINT": 1842.558605
+  "PRINT": 1868.237173
  },
  "thrust_gf": 6256.8,
  "unclassified": []
