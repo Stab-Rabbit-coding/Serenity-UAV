@@ -3616,6 +3616,42 @@
       ],
       "archived": false
     },
+    "airframe/stls/nacelles/nacelle_disc_cover_64mm_port.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 DiscCover64_Port 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nacelle_disc_cover_64mm_port_print.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nacelle_disc_cover_64mm_stbd.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 DiscCover64_Stbd 2026-06-11",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/nacelles/nacelle_disc_cover_64mm_stbd_print.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "propulsion",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl": {
       "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 NacelleInternals64_Port 2026-06-11",
       "tags": [
@@ -18381,6 +18417,13 @@
       ],
       "archived": false
     },
+    "tools/nacelle64_disc_cover.py": {
+      "description": "nacelle64_disc_cover.py -- generate the 64 mm nacelle disconnect-pocket cover (both sides).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/nacelle64_esc_bay_check.py": {
       "description": "nacelle64_esc_bay_check.py -- the 64 mm ESC bay covers fit their pods, and what the windows cost.",
       "tags": [
@@ -21369,6 +21412,10 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_port_print.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_stbd.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_stbd_print.stl",
       "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
       "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
@@ -21761,6 +21808,10 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_port_print.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_stbd.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_stbd_print.stl",
       "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
       "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
@@ -21910,6 +21961,10 @@
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power.stl",
       "airframe/stls/nacelles/esc/nacelle_esc_cover_64mm_stbd_b_power_print.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_port.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_port_print.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_stbd.stl",
+      "airframe/stls/nacelles/nacelle_disc_cover_64mm_stbd_print.stl",
       "airframe/stls/nacelles/nacelle_internals_ref_64mm_port.stl",
       "airframe/stls/nacelles/nacelle_internals_ref_64mm_stbd.stl",
       "airframe/stls/nacelles/nacelle_port_64mm.stl",
@@ -24136,6 +24191,7 @@
       "tools/min_stretch_relocation.py",
       "tools/mirror_claude_memory.py",
       "tools/nacelle64_assembly_check.py",
+      "tools/nacelle64_disc_cover.py",
       "tools/nacelle64_esc_bay_check.py",
       "tools/nacelle64_esc_feed_exact.py",
       "tools/nacelle64_esc_feed_options.py",
