@@ -28,7 +28,7 @@ def build(b, exclude_nets, inflate_mm, layers=SIG, edge_mm=0.5, track_ok=None, p
     """exclude_nets: names whose copper is NOT an obstacle (the nets being routed).
     track_ok(net)->bool: when given, only tracks/vias with track_ok(net) True are painted.
     pads=False skips pads (used to paint soft, rippable copper alone)."""
-    out = {}
+    out: dict[str, np.ndarray] = {}
     infl = pcbnew.FromMM(inflate_mm)
     err = pcbnew.FromMM(0.005)
     for lname, lid in layers.items():
