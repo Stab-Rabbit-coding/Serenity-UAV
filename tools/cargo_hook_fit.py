@@ -296,13 +296,13 @@ def layer_clash(th: float) -> float:
     return max(arm_b.intersection(link_a).area, arm_a.intersection(link_b).area)
 
 
-def extrude(poly, z0: float):
+def extrude(poly, z0: float, t: float = T):
     import manifold3d as m3  # type: ignore[import-not-found]
     import trimesh
     poly = orient(poly, 1.0)                    # outside counter-clockwise, holes clockwise
     rings = [np.array(r.coords)[:-1] for r in (poly.exterior, *poly.interiors)]
     cs = m3.CrossSection(rings)
-    mesh = m3.Manifold.extrude(cs, T).translate((0, 0, z0)).to_mesh()
+    mesh = m3.Manifold.extrude(cs, t).translate((0, 0, z0)).to_mesh()
     return trimesh.Trimesh(np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts))
 
 
