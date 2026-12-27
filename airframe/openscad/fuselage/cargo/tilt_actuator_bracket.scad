@@ -89,7 +89,7 @@
 //                 consequence is that the two sides turn opposite nacelle
 //                 senses for the same motor direction: declare per side.
 //   "wheel"    -- CF-PETG 40T m1, O4 bore, M3 grub, on the drive shaft; one
-//                 part, 2 off, translated for starboard like the worm
+//                 part, 2 off; turned 180 deg about Z for starboard (hub inboard)
 //   "motor"    -- Pololu 20D #3712 placeholder (not printed) for assembly views
 //   "assembly" -- everything, port side, for the FreeCAD assembly
 //
@@ -138,10 +138,11 @@ WEB_X0        = WEB_X1 - WALL_T;         // R2 50.1 -- 3.0 mm clear of the wheel
 // SHAFT_Y 352.3 -> 365.0); it was typed 309.7 = SHAFT_Y - 42.6 at the old shaft.
 WEB_Y0        = SHAFT_Y - 42.6;          // R2 322.4 (was 309.7, R1 4.0)
 WEB_Y1        = 403.2;                   // Rev T5e: board rails; 2 mm fwd of node N2 (R2 Y 405.2; R1 97.5)
+BOARD_WEB_Y1  = BOARD_Y0 + BOARD_L;      // 2026-12-27: tail of the web that carries the board rails
 WEB_Z0        = 150.0;                   // foot 2 pad bottom (151) sits on it; harness bores Z <= 149 (R1 70)
 WEB_Z1        = 213.0;                   // R2 (R1 133.0)
 FOOT_PAD      = 12.0;                    // square foot pad, matches shell boss
-FOOT_T        = 3.0;                     // pad thickness (outboard of the web)
+FOOT_T        = 3.0;                     // extra pad thickness (inboard of the web, upper feet)
 M3_CLR        = fs_clear(FS_4_40);       // #4-40 free clearance (was M3 3.4)  // SAE fit 2026-12-12 (owner; ASSUMED, verify vs vendor)
 M3_SLOT       = 0.6;                     // +/- shim travel in Z for centre-distance set-up
 MOTOR_R       = MOTOR_D / 2;
@@ -161,7 +162,7 @@ TIE_SLOT      = [1.6, 4.5];              // cable-tie slot (thickness x width)
 // rails on the web's OUTBOARD face (Rev T5e), board plane parallel to the
 // web, component side toward the web (RAIL_H standoff), bare back to the
 // skin.  BOARD_L / BOARD_W / BOARD_Y0 / BOARD_Z0 come from the params file
-// (hull Y extent 42.9, hull Z extent 36.5, R2 Y 360.7, Z 165).
+// (hull Y extent 42.9, hull Z extent 36.5).
 BOARD_PCB_T   = 1.6;
 RAIL_CLR      = 0.3;
 RAIL_H        = 4.0;                     // rail standoff (component clearance under the board)
@@ -200,6 +201,13 @@ module translate_side() {
     else children();
 }
 
+module turn_side() {
+    // The starboard wheel is the same part turned 180 deg about Z, so its hub stays inboard.
+    // Translated, as it was until 2026-12-27, the hub ran through the bracket web.
+    if (SIDE < 0) translate([2 * X_CL, 2 * SHAFT_Y, 0]) rotate([0, 0, 180]) children();
+    else children();
+}
+
 module cyl_y(r, y0, y1) {
     translate([0, y0, 0]) rotate([-90, 0, 0]) cylinder(r = r, h = y1 - y0);
 }
@@ -212,8 +220,13 @@ module cyl_x(r, x0, x1) {
 // ---------------------------------------------------------------------------
 module web_plate() {
     difference() {
-        translate([WEB_X0, WEB_Y0, WEB_Z0])
-            cube([WALL_T, WEB_Y1 - WEB_Y0, WEB_Z1 - WEB_Z0]);
+        union() {
+            translate([WEB_X0, WEB_Y0, WEB_Z0])
+                cube([WALL_T, WEB_Y1 - WEB_Y0, WEB_Z1 - WEB_Z0]);
+            // board tail, only as tall as the rails: the roof falls away aft of WEB_Y1
+            translate([WEB_X0, BOARD_Y0 - 2, BOARD_Z0 - RAIL_CLR - 2.0])
+                cube([WALL_T, BOARD_WEB_Y1 - BOARD_Y0 + 2, BOARD_W + 2 * RAIL_CLR + 4.0]);
+        }
         // motor clearance slot: the body runs forward of the face plate
         translate([WEB_X0 - 1, WEB_Y0 - 1, WORM_Z - MOTOR_R - GAP_MM])
             cube([WALL_T + 2, MOTOR_FACE_Y - WEB_Y0 + 1, MOTOR_D + 2 * GAP_MM]);
@@ -242,16 +255,21 @@ module web_plate() {
     }
 }
 
+module foot_hole(fy, fz) {
+    // #4-40 clearance, slotted +/- M3_SLOT in Z for the centre-distance shim
+    hull() for (dz = [-M3_SLOT, M3_SLOT])
+        translate([WEB_X0 - FOOT_T - 1, fy, fz + dz]) cyl_x(M3_CLR / 2, 0, WALL_T + FOOT_T + 2);
+}
+
 module foot_pads() {
+    // 2026-12-27: the web's outboard face seats on the hull bosses (both at X 52.1).  The pads used
+    // to stand outboard of it, 3 mm inside those bosses; now the two upper pads thicken the web
+    // inboard.  The lower foot stays at web thickness: the worm wheel runs 3 mm inboard of it.
     for (f = BRACKET_FEET) {
         fy = f[0]; fz = f[1];
-        difference() {
-            translate([WEB_X1 - EPS, fy - FOOT_PAD / 2, fz - FOOT_PAD / 2])
-                cube([FOOT_T + EPS, FOOT_PAD, FOOT_PAD]);
-            // M3 clearance, slotted +/- M3_SLOT in Z for the centre-distance shim
-            hull() for (dz = [-M3_SLOT, M3_SLOT])
-                translate([WEB_X0 - 1, fy, fz + dz]) cyl_x(M3_CLR / 2, 0, WALL_T + FOOT_T + 2);
-        }
+        pad = fz > WORM_Z ? FOOT_T : 0;
+        translate([WEB_X0 - pad, fy - FOOT_PAD / 2, fz - FOOT_PAD / 2])
+            cube([WALL_T + pad, FOOT_PAD, FOOT_PAD]);
     }
     // bridge from the pads back into the web where a pad lies outside it
     for (f = BRACKET_FEET) {
@@ -327,10 +345,10 @@ module board_rails() {
     for (top = [0, 1]) {
         zz = top ? BOARD_Z0 + BOARD_W + RAIL_CLR - 1.0 : BOARD_Z0 - RAIL_CLR - 2.0;
         difference() {
-            translate([WEB_X1 - EPS, BOARD_Y0 - 2, zz]) cube([rail_w, WEB_Y1 - BOARD_Y0 + 2, 3.0]);
+            translate([WEB_X1 - EPS, BOARD_Y0 - 2, zz]) cube([rail_w, BOARD_WEB_Y1 - BOARD_Y0 + 2, 3.0]);
             // slot: 1 mm cap left on the far side so the lip stays attached
             translate([WEB_X1 + RAIL_H, BOARD_Y0 - 1, top ? zz - 1 : zz + 1])
-                cube([BOARD_PCB_T + 2 * RAIL_CLR, WEB_Y1 - BOARD_Y0 + 4, 3.0]);
+                cube([BOARD_PCB_T + 2 * RAIL_CLR, BOARD_WEB_Y1 - BOARD_Y0 + 4, 3.0]);
         }
     }
     // forward stop
@@ -339,12 +357,16 @@ module board_rails() {
 }
 
 module bracket() {
-    union() {
-        web_plate();
-        foot_pads();
-        face_plate();
-        motor_cradle();
-        board_rails();
+    difference() {
+        union() {
+            web_plate();
+            foot_pads();
+            face_plate();
+            motor_cradle();
+            board_rails();
+        }
+        // cut last: until 2026-12-27 the web and the pad bridges filled these holes in
+        for (f = BRACKET_FEET) foot_hole(f[0], f[1]);
     }
 }
 
@@ -452,7 +474,7 @@ module motor() {
 
 // ---------------------------------------------------------------------------
 if (PART == "worm") translate_side() worm();
-else if (PART == "wheel") translate_side() wheel();
+else if (PART == "wheel") turn_side() wheel();
 else mirror_side() {
     if (PART == "bracket") bracket();
     else if (PART == "motor") motor();
@@ -463,5 +485,5 @@ else mirror_side() {
 }
 if (PART == "assembly") translate_side() {
     color("goldenrod") worm();
-    color("steelblue") wheel();
 }
+if (PART == "assembly") turn_side() color("steelblue") wheel();

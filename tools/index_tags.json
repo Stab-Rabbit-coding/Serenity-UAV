@@ -2935,7 +2935,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_bracket_port.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_bracket_port",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2943,7 +2943,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_bracket_stbd.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_bracket_stbd",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2951,7 +2951,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_wheel.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_wheel",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2959,7 +2959,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_worm.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_worm",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2967,7 +2967,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_brake_guide.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2975,7 +2975,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_brake_guide_stbd.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -18007,7 +18007,7 @@
       "archived": false
     },
     "tools/cargo_layout_fit.py": {
-      "description": "Python script",
+      "description": "cargo_layout_fit.py -- measure a proposed cargo-section equipment layout",
       "tags": [
         "build-tooling"
       ],

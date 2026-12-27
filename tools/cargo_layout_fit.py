@@ -260,7 +260,11 @@ BOARD_L, BOARD_W, BOARD_T = 42.9, 36.5, 7.4  # Y, Z, X
 # outboard face moved to X -113.85 (N_AFT_XC).  Grid-searched 2026-09-16: no
 # position forward of the worm clears the wall at Y < 12 / Z > 108 by 2 mm.
 BOARD_X0 = GEAR_X_OUT + 5.0  # -117.75, the web's outboard face
-BOARD_Y0, BOARD_Z0 = 360.70, 163.0  # R1 (55.0, 83.0)
+# 2026-12-27 (TILT-STATION): the shaft moved 0.50 in (12.7 mm) aft with the wing root, so the old
+# station (Y 360.7, Z 163.0) fouled the worm and two feet.  Grid search with 2.0 mm to the hull,
+# tilt drive, winch, N2 hanger and Flight Engineer: Y 380..384, Z 154..160.  Y 382.5 also keeps the
+# rail stop off the brake guide's screw heads (Y 378).
+BOARD_Y0, BOARD_Z0 = 382.50, 157.0
 # Old NSVMT DS3225 pads, still IN the published shell -- subtracted here so
 # the check reflects the shell AFTER this rev's merge (they are gated off).
 NSVMT_PAD_PORT = (9.85, 75.85, 320.70, 383.70, 164.0, 194.0)  # R1 (-160,-94,15,78,84,114)

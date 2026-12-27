@@ -266,7 +266,7 @@ PRINTED = [
     ("PRINT-TILT-WORM", "fuselage/cargo/tilt_actuator_worm.stl", 1, "hull"),
     ("PRINT-TILT-WORM", "fuselage/cargo/tilt_actuator_worm.stl", 1, ("dx", -89.2)),
     ("PRINT-TILT-WHEEL", "fuselage/cargo/tilt_actuator_wheel.stl", 1, "hull"),
-    ("PRINT-TILT-WHEEL", "fuselage/cargo/tilt_actuator_wheel.stl", 1, ("dx", -89.2)),
+    ("PRINT-TILT-WHEEL", "fuselage/cargo/tilt_actuator_wheel.stl", 1, ("dx", -88.2)),
     ("PRINT-TILT-BRAKE-GUIDE", "fuselage/cargo/tilt_brake_guide.stl", 1, "hull"),
     ("PRINT-TILT-BRAKE-GUIDE", "fuselage/cargo/tilt_brake_guide_stbd.stl", 1, "hull"),
     # (wing tilt pinion) rows removed 2026-12-14: the pinion is MACHINED brass or steel, never

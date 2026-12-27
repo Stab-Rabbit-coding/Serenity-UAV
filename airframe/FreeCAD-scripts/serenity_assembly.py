@@ -882,7 +882,11 @@ def assemble():
                             ("tilt_actuator_wheel", "Tilt_Wheel")):
             obj = add_mesh(doc, _stl(f"fuselage/cargo/{part}.stl"), f"{label}_{side}")
             if obj is not None and dx:
-                place_mesh(obj, (dx, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0))
+                # The wheel is turned 180 deg about Z, so that its hub stays inboard.  Until
+                # 2026-12-27 it was translated, which put the hub through the bracket web.
+                place_mesh(obj, (dx, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0) if part.endswith("worm") else
+                           (2.0 * hd.X_CL, 2.0 * _scad_param(_T5_PARAMS, "SHAFT_Y"), 0.0,
+                            0.0, 0.0, 1.0, 0.0))
         # BHD-05 (2026-10-07): the brake guide is NOT symmetric about the worm
         # axis, so starboard is a MIRRORED print (tilt_brake.scad SIDE=-1),
         # already in hull frame -- never the translated port part, which put

@@ -209,6 +209,9 @@ def build() -> dict[str, dict]:
         dx = STBD_DX if mir else 0.0
         wheel = clf.cyl("x", SHAFT_Y, SHAFT_Z, clf.GEAR_X_OUT - clf.WHEEL_FACE + dx,
                         clf.GEAR_X_OUT + dx, clf.WHEEL_PD / 2 + clf.GEAR_MODULE)
+        if mir:                       # the starboard wheel is turned about Z (2026-12-27)
+            wheel = clf.cyl("x", SHAFT_Y, SHAFT_Z, -clf.GEAR_X_OUT,
+                            clf.WHEEL_FACE - clf.GEAR_X_OUT, clf.WHEEL_PD / 2 + clf.GEAR_MODULE)
         add(f"wheel swept {side}", wheel, side, "swept")
         worm = clf.cyl("y", clf.WORM_X + dx, clf.WORM_Z, clf.WORM_YC - clf.WORM_LEN / 2,
                        clf.WORM_YC + clf.WORM_LEN / 2 + clf.WORM_HUB_L,

@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 87361487.312522,
-   "T_W": 0.924988,
+   "I_pitch_gmm2": 87404473.999289,
+   "T_W": 0.925073,
    "cg": [
-    -0.291807,
-    355.701026,
-    152.726835
+    -0.290782,
+    355.912188,
+    152.698619
    ],
-   "k_pitch_mm": 113.645408,
-   "mass_g": 6764.196861
+   "k_pitch_mm": 113.678619,
+   "mass_g": 6763.571488
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 87801716.281396,
-   "T_W": 0.911645,
+   "I_pitch_gmm2": 87846431.464745,
+   "T_W": 0.911728,
    "cg": [
-    -0.287597,
-    355.167295,
-    153.250067
+    -0.286587,
+    355.375362,
+    153.222306
    ],
-   "k_pitch_mm": 113.106685,
-   "mass_g": 6863.196861
+   "k_pitch_mm": 113.140637,
+   "mass_g": 6862.571488
   },
   "hover_4000": {
-   "I_pitch_gmm2": 85286358.4004,
-   "T_W": 0.942801,
+   "I_pitch_gmm2": 85330849.346251,
+   "T_W": 0.94289,
    "cg": [
-    -0.297426,
-    355.706145,
-    156.747898
+    -0.296382,
+    355.921374,
+    156.719517
    ],
-   "k_pitch_mm": 113.363595,
-   "mass_g": 6636.396861
+   "k_pitch_mm": 113.398503,
+   "mass_g": 6635.771488
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94937571.846435,
-   "T_W": 0.940251,
+   "I_pitch_gmm2": 95008776.075914,
+   "T_W": 0.940339,
    "cg": [
-    -0.296621,
-    346.373142,
-    157.028094
+    -0.29558,
+    346.586911,
+    156.999817
    ],
-   "k_pitch_mm": 119.444102,
-   "mass_g": 6654.396861
+   "k_pitch_mm": 119.494501,
+   "mass_g": 6653.771488
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094938,
-  "I_lbm_in2": 324.418267,
+  "I_kg_m2": 0.095009,
+  "I_lbm_in2": 324.661585,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.702524
+  "k_pitch_in": 4.704508
  },
  "rows_hover": [
   {
@@ -464,24 +464,24 @@
   },
   {
    "cg": [
-    51.7,
-    354.3,
-    183.3
+    51.5,
+    369.0,
+    182.5
    ],
    "kind": "PRINT",
-   "mass_g": 17.72,
+   "mass_g": 17.4,
    "name": "tilt_actuator_bracket_port",
    "ref": "PRINT-TILT-BRACKET",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
-    -51.7,
-    354.3,
-    183.3
+    -51.5,
+    369.0,
+    182.5
    ],
    "kind": "PRINT",
-   "mass_g": 17.72,
+   "mass_g": 17.4,
    "name": "tilt_actuator_bracket_stbd",
    "ref": "PRINT-TILT-BRACKET",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -489,7 +489,7 @@
   {
    "cg": [
     44.6,
-    352.6,
+    365.3,
     182.1
    ],
    "kind": "PRINT",
@@ -501,7 +501,7 @@
   {
    "cg": [
     -44.6,
-    352.6,
+    365.3,
     182.1
    ],
    "kind": "PRINT",
@@ -513,7 +513,7 @@
   {
    "cg": [
     44.1,
-    352.3,
+    365.0,
     149.1
    ],
    "kind": "PRINT",
@@ -524,20 +524,20 @@
   },
   {
    "cg": [
-    -45.1,
-    352.3,
+    -44.1,
+    365.0,
     149.1
    ],
    "kind": "PRINT",
    "mass_g": 7.11,
    "name": "tilt_actuator_wheel",
    "ref": "PRINT-TILT-WHEEL",
-   "source": "MEASURED mesh, starboard copy translated dX -89.2 (serenity_assembly.py T5_STBD_DX)"
+   "source": "MEASURED mesh, starboard copy translated dX -88.2 (serenity_assembly.py T5_STBD_DX)"
   },
   {
    "cg": [
     41.5,
-    367.6,
+    380.3,
     181.9
    ],
    "kind": "PRINT",
@@ -549,7 +549,7 @@
   {
    "cg": [
     -41.5,
-    367.6,
+    380.3,
     181.9
    ],
    "kind": "PRINT",
@@ -1761,8 +1761,8 @@
   {
    "cg": [
     55.8,
-    382.2,
-    181.2
+    404.0,
+    175.2
    ],
    "kind": "BOM",
    "mass_g": 12.0,
@@ -1773,8 +1773,8 @@
   {
    "cg": [
     -55.8,
-    382.2,
-    181.2
+    404.0,
+    175.2
    ],
    "kind": "BOM",
    "mass_g": 12.0,
@@ -2783,7 +2783,7 @@
   "BOM": 2400.426857,
   "GAP": 311.1984,
   "NACELLE": 2081.587626,
-  "PRINT": 1843.183978
+  "PRINT": 1842.558605
  },
  "thrust_gf": 6256.8,
  "unclassified": []

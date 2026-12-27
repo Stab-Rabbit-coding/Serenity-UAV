@@ -2,7 +2,8 @@
 """cargo_bay_mounts_check.py -- fit and strength of the S9 cargo bay mounts (hull frame, mm).
 
 Parts: the Cargo Observer frame on the belly panel (cargo_observer_mount.scad) and the slide-in
-hangers of aft nodes N2 and N4 (cargo_node_hanger.scad).
+hangers of aft nodes N2 and N4 (cargo_node_hanger.scad).  The tilt drive prints are checked for
+fit only; the worm and wheel mesh with each other by design.
 
 Fit:       each part against the hull, its neighbours, and the placed cargo equipment.  The Observer
            frame stands on the panel, so the doors that the panel replaces are left out for it.
@@ -35,17 +36,19 @@ import cargo_duct_layout_fit as cdl  # noqa: E402
 STL = os.path.join(os.path.dirname(HERE), "airframe", "stls", "fuselage", "cargo")
 NODE = ("cargo_node_carrier", "cargo_node_hanger_fwd", "cargo_node_hanger_aft")
 OBS = "cargo_observer_mount"
+TILT = ("tilt_actuator_bracket_port", "tilt_actuator_bracket_stbd", "tilt_brake_guide",
+        "tilt_brake_guide_stbd", "tilt_actuator_worm", "tilt_actuator_wheel")
 # Placed equipment, from tools/cargo_duct_layout_fit.py (run 2026-12-27): X0 X1 Y0 Y1 Z0 Z1
-PLACED = {"Flight Engineer power": (-41, 4, 308, 378, 163, 208),
-          "Flight Engineer logic": (9, 27, 318, 378, 179, 219),
-          "tail speed controller": (-29, 4, 330, 374, 210, 225),
-          "RCS gateway": (-3, 10.6, 380, 405.5, 183, 232),
-          "brake guide (at the shaft bore)": (34.8, 50.2, 375.4, 392.5, 169.0, 195.1),
+PLACED = {"Flight Engineer power": (-27, 28, 318, 375, 163, 208),
+          "Flight Engineer logic": (-9, 9, 378, 418, 169, 229),
+          "tail speed controller": (-17, 16, 324, 368, 210, 225),
+          "RCS gateway": (19, 32.6, 396, 421.5, 98, 147),
           "winch stack": (-24, 25.5, 331, 370.5, 89, 136),
           "winch servo": (25, 56.9, 348.3, 380.3, 113, 125),
           "winch pawl and solenoid": (-26, -10, 368.5, 407.5, 108.9, 134.6)}
 BOARDS = (12.4, 28.4, 384.0, 419.0, 164.5, 219.5)   # N4 board stack; N2 is its mirror
 OBS_BOARD = (3.0, 4.6, 372.0, 418.0, 97.0, 155.0)
+LEGS = 12                                           # lg_r6_3_0in_hull_legs in wall_meshes()
 LOAD = 135.5                                        # N per node, FOS 3.0 included
 SCREW_Z = (167.5, 216.5)
 ALLOW = 86.0 - 6.0                                  # MPa [REF-MAT-019], X-Y
@@ -115,22 +118,36 @@ def main() -> int:
     parts = {n: trimesh.load_mesh(os.path.join(STL, n + ".stl")) for n in (*NODE, OBS)}
     gear = {k: block(v) for k, v in PLACED.items()}
     gear["Observer board"] = block(OBS_BOARD)
-    # The tilt drive, brake and controller boards at the shaft station of the hull bores.  The
-    # published actuator meshes still sit 0.50 in (12.7 mm) forward of it (WBS TILT-STATION).
+    # Envelopes of the parts that have no printed mesh: motors, brake solenoids, controller boards.
     for k in cdl.kept_boxes():
-        if k.name.startswith(("worm", "tilt", "brake", "motor", "bracket", "drive")):
+        if k.name.startswith(("tilt", "brake solenoid", "motor")):
             gear[k.name] = block((k.x0, k.x1, k.y0, k.y1, k.z0, k.z1))
+    tilt = {n: trimesh.load_mesh(os.path.join(STL, n + ".stl")) for n in TILT}
+    # Starboard uses the same prints: the worm is shifted (it has a hand), the wheel turned about Z.
+    worm, wheel = tilt[TILT[-2]].copy(), tilt[TILT[-1]].copy()
+    worm.apply_translation([-89.2, 0.0, 0.0])
+    wheel.apply_transform(np.array([[-1.0, 0, 0, 0], [0, -1, 0, 730.0], [0, 0, 1, 0],
+                                    [0, 0, 0, 1]]))
+    tilt["tilt_actuator_worm (stbd)"], tilt["tilt_actuator_wheel (stbd)"] = worm, wheel
     items = [(f"N2 {n}", parts[n]) for n in NODE] + [(f"N4 {n}", port(parts[n])) for n in NODE]
     b4 = block(BOARDS)
     items += [("N4 boards", b4), ("N2 boards", port(b4)), ("Observer frame", parts[OBS])]
+    items += list(tilt.items())
     for i, (n, m) in enumerate(items):
         if not m.is_volume:
             line(False, f"closed mesh: {n}")
             continue
+        if n in tilt and (v := common(m, walls[LEGS])) > 0.1:
+            print(f"OPEN  {n} against the drawn landing gear: {v:.0f} mm3 (WBS TILT-GEAR)")
         hits = [f"hull part {j} {v:.1f} mm3" for j, w in enumerate(walls)
-                if not (n == "Observer frame" and j in doors) and (v := common(m, w)) > 0.1]
-        hits += [f"{k} {v:.1f} mm3" for k, g in gear.items() if (v := common(m, g)) > 0.1]
-        hits += [f"{k} {v:.1f} mm3" for k, g in items[i + 1:] if (v := common(m, g)) > 0.1]
+                if not (n in tilt and j == LEGS) and not (n == "Observer frame" and j in doors)
+                and (v := common(m, w)) > 0.1]
+        own = n in tilt                             # the drive holds its own motor, brake and board
+        hits += [f"{k} {v:.1f} mm3" for k, g in gear.items()
+                 if not (own and k.startswith(("tilt", "brake", "motor")))
+                 and (v := common(m, g)) > 0.1]
+        hits += [f"{k} {v:.1f} mm3" for k, g in items[i + 1:]
+                 if not ("worm" in n and "wheel" in k) and (v := common(m, g)) > 0.1]
         line(not hits, f"clear: {n}" + (": " + ", ".join(hits) if hits else ""))
     for n in NODE[1:]:
         s, z, way = stress(parts[n])
