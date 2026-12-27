@@ -200,7 +200,10 @@ def test_every_limit_is_printed_and_a_failing_layout_exits_nonzero(ev, capsys):
     out = capsys.readouterr().out
     assert all(x[0] in out for x in ev["limits"])
     assert ok is all(cd.passed(x) for x in ev["limits"])
-    assert ok is False  # the on-edge Cargo Observer finds no floor station (owner decision)
+    assert ok is True  # the 46 x 58 mm Observer board (owner 2026-12-20) finds a place
+    name, value, op, limit, *rest = ev["limits"][0]
+    worse = (name, limit + (-1 if op == ">=" else 1), op, limit, *rest)
+    assert cd.report({**ev, "limits": [worse, *ev["limits"][1:]]}) is False
 
 
 # --- owner rules, 2026-11-19 (AGENTS.md; airframe/AGENTS.md "Interior Air Path") ---------------

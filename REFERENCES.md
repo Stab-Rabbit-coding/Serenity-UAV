@@ -3402,6 +3402,24 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 | **Cited in** | `docs/WIFI_MODULE_OD20_BRIEF.md` |
 | **Openness / sourcing** | Login-gated, not under NDA; supplied by the owner 2026-11-14. |
 
+### REF-SENSOR-072: Delta Electronics DSTL-0216-05 tubular pull solenoid (distributor page)
+
+| Field | Value |
+|---|---|
+| **Publisher** | DigiKey product page for Delta Electronics DSTL-0216-05 |
+| **URL** | <https://www.digikey.com/en/products/detail/delta-electronics/DSTL-0216-05/5213970> (opened 2026-12-26; the maker's data sheet was not reachable) |
+| **Values used** | Continuous duty, 5.4 VDC, 27 Ω, 1.1 W, stroke 0.106 in (2.70 mm), body 0.378 in dia × 0.520 in (9.60 × 13.20 mm); "no longer carried by DigiKey". Pull force **requires verification** (WBS fuselage-mid WINCH-CLUTCH-TEST) |
+| **Cited in** | `docs/CARGO_WINCH_SPECIFICATION.md` §3.5 |
+
+### REF-SENSOR-073: Adafruit 2776 mini push-pull solenoid, 5 V
+
+| Field | Value |
+|---|---|
+| **Publisher** | Adafruit Industries, product page 2776 |
+| **URL** | <https://www.adafruit.com/product/2776> (opened 2026-12-26) |
+| **Values used** | 5 V, 1.1 A, 4.5 Ω ± 5 %, 80 g at 3 mm, 12.6 g, body 20 mm long, captive armature with return spring. No duty rating is given |
+| **Cited in** | `docs/CARGO_WINCH_SPECIFICATION.md` §3.5, `tools/winch_hardware_sizing.py` |
+
 ### REF-SENSOR-071: Feetech STS3032 product specification, edition A/0
 
 | Field | Value |
