@@ -8,8 +8,9 @@ forward of it; the packs act where the tray walls meet the hull.
 Cases, all 79.4 g x 1.5 (plan 2026-10-26-001 R7): down, side, nose-on.  Nose-on puts the inertia
 of everything aft of Y 147 through the nose, the worst it can be: no crush of the bow is counted.
 Configurations: closed; full = 3.0 in wide opening; full_frame; full_keyed (frame, and the hatch
-joined to it at teeth); one_frame, one_keyed (opening one pack wide, port side).  A trailing "+"
-closes the gaps the published mesh has at Y 254 to 284 (needed for a sensible answer).
+joined to it at teeth); one_frame, one_keyed (opening one pack wide, port side);
+drawn (generate_pack_hatch.py and generate_arming_plug.py parts; hatch and plug carry nothing).
+A trailing "+" closes the gaps the published mesh has at Y 254 to 284: needed.
 The arming plug well (Y 157 to 171) is part of every opening, no bar between: conservative.
 Read-out: von Mises at brick centers, 95 %, 99.5 % and highest brick beside the opening, against
 the 43 MPa build-axis value.  Brick steps make single-brick peaks unreliable: compare
@@ -68,6 +69,16 @@ def voxels(repaired: bool) -> np.ndarray:
     return v | nd.binary_closing(v, sq) | nd.binary_closing(v, sq[:, :, ::-1])
 
 
+def bricks(mesh: trimesh.Trimesh) -> np.ndarray:
+    """The bricks whose centers lie inside a mesh."""
+    gx, gz = np.meshgrid(X, Z, indexing="ij")
+    v = np.zeros((len(X), len(Y), len(Z)), bool)
+    for j, y in enumerate(Y):
+        if mesh.bounds[0, 1] < y + 0.013 < mesh.bounds[1, 1]:
+            v[:, j] = shapely.contains_xy(b.section(mesh, y + 0.013), gx, gz)
+    return v
+
+
 def largest(v: np.ndarray) -> np.ndarray:
     lab, _ = nd.label(v)
     return lab == np.bincount(lab.ravel())[1:].argmax() + 1
@@ -78,6 +89,18 @@ def configure(v0: np.ndarray, name: str) -> tuple[np.ndarray, float]:
     if name == "closed":
         return largest(v0), 0.0
     gx, gy, gz = np.meshgrid(X, Y, Z, indexing="ij", sparse=True)
+    if name == "drawn":
+        import generate_arming_plug as ap
+        import generate_pack_hatch as gh
+        plug = trimesh.creation.box(bounds=[[-ap.HX, ap.YC - ap.HY, SEAM_Z],
+                                            [ap.HX, ap.YC + ap.HY, 280.0]])
+        v = v0 & ~bricks(gh.seam_prism(gh.SEAM_GAP / 2)) & ~bricks(plug)
+        add = [trimesh.load(gh.OUT / f"pack_hatch_rail_{s}.stl") for s in ("stbd", "port")]
+        new = np.logical_or.reduce([bricks(m) for m in add + [trimesh.load(gh.SOCKET)]])
+        # the bond line is thinner than a brick: rails touch the skin above them
+        out = nd.binary_closing(np.pad(v | new, 2), np.ones((3, 1, 3), bool))[2:-2, 2:-2, 2:-2]
+        out &= ~(bricks(gh.seam_prism(gh.SEAM_GAP / 2)) & ~new) & ~(bricks(plug) & ~new)
+        return largest(out), float(sum(m.volume for m in add) * rho_g_mm3())
     x_lo, x_hi = (-38.0, 38.0) if name.startswith("full") else (-3.5, 38.0)
     seam = (gx > x_lo) & (gx < x_hi) & (gy > 171) & (gy < 296) & (gz > SEAM_Z)
     plug = (abs(gx) < 28) & (gy > 157) & (gy <= 171) & (gz > SEAM_Z)

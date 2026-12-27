@@ -118,7 +118,7 @@ GAP = 2.0  # mm static clearance, equipment to hull and to each other (cargo_lay
 ESC_BOX = (44.0, 33.0, 15.0)  # OSESC-NAC folded board 44 x 33 (nacelle_esc_thermal) + parts
 GATEWAY_BOX = (49.0, 13.6, 25.5)  # SKIPPER-CAN-PERIPH-GW-PCB, N_STACKS=1 (door-gateway envelope)
 SERVO_BOX = (CM07_LUGS, CM07[1] + 4.0, CM07[2] + 6.0)  # CM07 over lugs + horn and cable exit
-FAIRLEAD_R, FAIRLEAD_H = 8.0, 10.0  # boss radius, height above the belly
+FAIRLEAD_R, FAIRLEAD_H = 8.7, 18.9  # hook socket (2026-12-27): lip radius, top above the belly
 HOOK_R, HOOK_DEPTH = 14.0, 12.0  # hook / magnet recess in the belly (R15)
 GUARD_R = 7.0  # line guard tube radius around the line, drum to fairlead (R26)
 REACH = 10.0  # mm: a footprint edge this far inside the panel opening is reachable
@@ -416,8 +416,9 @@ def guard_box(lg: dict[str, float]) -> Box:
 
 def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
     # The hook recess bulges HOOK_DEPTH into the bay right under the drum's forward edge, so
-    # the winch stands on a printed plinth that lifts its stack clear of it (and of the boss).
-    z = belly_z + max(HOOK_DEPTH, FAIRLEAD_H) + GAP
+    # the winch stands on a printed plinth that lifts its stack clear of it.  The socket's narrow
+    # throat rises between the drum flanges, forward of the drum; the overlap check covers it.
+    z = belly_z + HOOK_DEPTH + GAP
     kept = kept_boxes()
     hand = 1
     for hand in (1, -1):  # the hand whose servo clears the kept tilt drive
