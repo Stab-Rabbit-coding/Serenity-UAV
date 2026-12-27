@@ -239,7 +239,7 @@ positive-stop shoulder — no friction-only fits.
 | `cargo_winch_clutch_collar.stl` | 0.06 oz (1.8 g) | Clutch spring seat; print flat |
 | `cargo_winch_pawl.stl` | 0.01 oz (0.4 g) | Locking pawl; print flat |
 | `cargo_winch_dog_coupler.stl` | 0.01 oz (0.3 g) | Lost-motion servo coupler; print on end |
-| `cargo_winch_fairlead.stl` | 0.11 oz (3 g) | Line exit guide, 0.39 in (10 mm) throat radius |
+| `cargo_winch_fairlead.stl` | 0.09 oz (2.6 g) | Line exit and hook socket: a 40° cone, 0.45 in (11.3 mm) mouth radius, into a 0.22 in (5.7 mm) radius bore. Keeps the retracted hook shut; three #4-40 screws |
 
 Material: FDM PA12-CF (OD-26, OD-27).
 

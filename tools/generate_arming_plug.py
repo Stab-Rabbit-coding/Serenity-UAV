@@ -36,16 +36,16 @@ sys.path.insert(0, HERE)
 import winch_packaging_fit as wp  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(HERE), "airframe", "stls", "fuselage")
-YC = 160.5                      # plug center station
+YC = 163.0                      # plug center station
 PX = (-21.0, -7.0, 7.0, 21.0)   # contacts across the aircraft: bus, pack, pack, bus
-HX, HY = 28.0, 7.0              # half size of the roof panel
+HX, HY = 28.0, 5.0              # half size of the roof panel
 CLR = 0.3                       # plug to socket, per side
-WALL = 2.0
+WALL = 1.6
 Z_BRIDGE = 239.0                # underside of the copper bridges = plug seat
-BRIDGE = (26.0, 10.0, 2.0)
+BRIDGE = (26.0, 7.2, 3.0)
 PIN_D, PIN_L = 5.7, 17.8        # [REF-CONN-RADSOK-001]
 DECK = 1.5                      # insulating deck over the live socket bars
-BAR = (12.0, 10.0, 2.0)         # socket bar, each contact (lead tab extra)
+BAR = (12.0, 9.8, 2.0)          # socket bar, each contact (lead tab extra)
 SLEEVE_D, SLEEVE_L = 9.5, 18.0  # ASSUMED, sleeve below the bar
 TAIL_D = 4.0                    # ASSUMED, solder tail of the pin
 FLOOR = 1.6
@@ -197,7 +197,7 @@ def main() -> int:
     line(body.volume < 1.0, f"socket under the roof skin: {body.volume:.0f} mm3 shared")
     line(RATED_A >= 1.5 * PACK_A, f"contact {RATED_A:.0f} A against {PACK_A:.0f} A per pack in "
                                   f"hover: {RATED_A / PACK_A:.1f} x [REF-CONN-RADSOK-001]")
-    dens = PACK_A / (BRIDGE[0] * BRIDGE[2])
+    dens = PACK_A / ((BRIDGE[1] - TAIL_D) * BRIDGE[2])         # beside a pin, the narrowest place
     cu = sum(m.volume for m in bridges + bars) * RHO_CU
     pl = sum(m.volume for m in parts.values()) * RHO_P
     met = (np.pi / 4) * (4 * PIN_D ** 2 * PIN_L

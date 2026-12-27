@@ -1035,13 +1035,13 @@
       "Description": "twin_pack_tray.stl — Twin flat battery tray (SLS), ceiling-mounted in the forward hull",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "66",
-      "Total_Mass_g": "66",
+      "Unit_Mass_g": "69.8",
+      "Total_Mass_g": "69.8",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-03) NEW. Twin flat battery pack parts for the one-piece forward hull (docs/BATTERY_TRIM_ENDURANCE_OPTIONS.md section 6). PRINT FROM airframe/stls/fuselage/head/twin_pack_tray.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]). Replaces the retired battery cradle, head-cell rail, sled and catch. OPEN: gate latch and catch statics on PA CF for 2 x 321 g at 79.4 g; the AUW ledger battery model still uses the pre-twin-pack pack position. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 86.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-03) NEW. Twin flat battery pack parts for the one-piece forward hull (docs/BATTERY_TRIM_ENDURANCE_OPTIONS.md section 6). PRINT FROM airframe/stls/fuselage/head/twin_pack_tray.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]). Replaces the retired battery cradle, head-cell rail, sled and catch. OPEN: gate latch and catch statics on PA CF for 2 x 321 g at 79.4 g; the AUW ledger battery model still uses the pre-twin-pack pack position. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 66 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TWIN-PACK-SLED",
@@ -1685,13 +1685,13 @@
       "Description": "cargo_winch_pedestal_stbd.stl — Stbd bearing pocket, pawl pivot held on both sides, spring pocket, solenoid saddle, PA12-CF",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "17.3",
-      "Total_Mass_g": "17.3",
+      "Unit_Mass_g": "17.2",
+      "Total_Mass_g": "17.2",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-SPOOL-R2",
@@ -1776,13 +1776,13 @@
       "Description": "cargo_winch_fairlead.stl — line exit fairlead, 10 mm lip radius, at X +7.5 (0.30 in port) under the tilt pivot",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "2.9",
-      "Total_Mass_g": "2.9",
+      "Unit_Mass_g": "2.5",
+      "Total_Mass_g": "2.5",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "PETG — see FIL-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.3 and §8 note (single line, owner 2026-12-20) Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.3 and §8 note (single line, owner 2026-12-20) Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 2.9 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-GPS-RETENTION",
@@ -2660,13 +2660,13 @@
       "Description": "Roof arming plug prints: arming_plug_cap.stl (flush roof panel) and arming_plug_socket.stl (fixed under the head roof)",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "25.7",
-      "Total_Mass_g": "25.7",
+      "Unit_Mass_g": "15.1",
+      "Total_Mass_g": "15.1",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "2026-12-27 (ARM-PLUG, owner): layout only; do not print until the contact sizes are verified."
+      "Notes": "2026-12-27 (ARM-PLUG, owner): layout only; do not print until the contact sizes are verified. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 23.6 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "CONN-ARMING-SOCKET",

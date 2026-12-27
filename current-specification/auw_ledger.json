@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 88325459.137636,
-   "T_W": 0.902088,
+   "I_pitch_gmm2": 88905005.44469,
+   "T_W": 0.900149,
    "cg": [
-    -0.049917,
-    349.192092,
-    153.871053
+    -0.057115,
+    349.212705,
+    153.987948
    ],
-   "k_pitch_mm": 112.8473,
-   "mass_g": 6935.911761
+   "k_pitch_mm": 113.095202,
+   "mass_g": 6950.848959
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 88714927.778161,
-   "T_W": 0.889393,
+   "I_pitch_gmm2": 89293802.903892,
+   "T_W": 0.887508,
    "cg": [
-    -0.049215,
-    348.762986,
-    154.365411
+    -0.056313,
+    348.78422,
+    154.479617
    ],
-   "k_pitch_mm": 112.297225,
-   "mass_g": 7034.911761
+   "k_pitch_mm": 112.543587,
+   "mass_g": 7049.848959
   },
   "hover_4000": {
-   "I_pitch_gmm2": 86185586.589308,
-   "T_W": 0.919021,
+   "I_pitch_gmm2": 86759005.818435,
+   "T_W": 0.917009,
    "cg": [
-    -0.050854,
-    349.074898,
-    157.812175
+    -0.058184,
+    349.096154,
+    157.922631
    ],
-   "k_pitch_mm": 112.513331,
-   "mass_g": 6808.111761
+   "k_pitch_mm": 112.763368,
+   "mass_g": 6823.048959
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 93721870.208667,
-   "T_W": 0.916598,
+   "I_pitch_gmm2": 94298278.00876,
+   "T_W": 0.914597,
    "cg": [
-    -0.05072,
-    340.840613,
-    158.082516
+    -0.058031,
+    340.879792,
+    158.192092
    ],
-   "k_pitch_mm": 117.17468,
-   "mass_g": 6826.111761
+   "k_pitch_mm": 117.406065,
+   "mass_g": 6841.048959
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.093722,
-  "I_lbm_in2": 320.264002,
+  "I_kg_m2": 0.094298,
+  "I_lbm_in2": 322.233689,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.613176
+  "k_pitch_in": 4.622286
  },
  "rows_hover": [
   {
@@ -129,27 +129,39 @@
   },
   {
    "cg": [
-    0.0,
-    224.3,
-    191.1
+    -3.4,
+    232.6,
+    187.8
    ],
    "kind": "PRINT",
-   "mass_g": 65.99,
+   "mass_g": 69.77,
    "name": "twin_pack_tray",
    "ref": "PRINT-TWIN-PACK-TRAY",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
-    0.0,
-    232.0,
-    172.0
+    -10.4,
+    224.0,
+    230.7
    ],
    "kind": "PRINT",
-   "mass_g": 11.42,
-   "name": "twin_pack_sled",
-   "ref": "PRINT-TWIN-PACK-SLED",
-   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: two sleds in the tray lanes, Y 172-292 (BATTERY_TRIM_ENDURANCE_OPTIONS 6)"
+   "mass_g": 10.52,
+   "name": "pack_hatch_rail_stbd",
+   "ref": "PRINT-PACK-HATCH-RAILS",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    32.4,
+    257.2,
+    213.8
+   ],
+   "kind": "PRINT",
+   "mass_g": 7.23,
+   "name": "pack_hatch_rail_port",
+   "ref": "PRINT-PACK-HATCH-RAILS",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -198,18 +210,6 @@
    "name": "bay_a_hatch_flange",
    "ref": "PRINT-BAY-A-HATCH-FLANGE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
-  },
-  {
-   "cg": [
-    0.0,
-    294.0,
-    190.0
-   ],
-   "kind": "PRINT",
-   "mass_g": 3.24,
-   "name": "twin_pack_gate",
-   "ref": "PRINT-TWIN-PACK-GATE",
-   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: hinged aft gate at the aft end of the pack band"
   },
   {
    "cg": [
@@ -290,7 +290,7 @@
     106.6
    ],
    "kind": "PRINT",
-   "mass_g": 17.31,
+   "mass_g": 17.24,
    "name": "cargo_winch_pedestal_stbd",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
@@ -371,10 +371,10 @@
    "cg": [
     0.0,
     339.4,
-    94.0
+    95.5
    ],
    "kind": "PRINT",
-   "mass_g": 2.87,
+   "mass_g": 2.55,
    "name": "cargo_winch_fairlead",
    "ref": "PRINT-CARGO-WINCH-FAIRLEAD",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
@@ -466,11 +466,11 @@
   {
    "cg": [
     0.0,
-    173.6,
-    246.9
+    162.7,
+    248.6
    ],
    "kind": "PRINT",
-   "mass_g": 6.64,
+   "mass_g": 4.36,
    "name": "arming_plug_cap",
    "ref": "PRINT-ARMING-PLUG",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -478,11 +478,11 @@
   {
    "cg": [
     0.0,
-    175.0,
-    231.9
+    162.2,
+    234.5
    ],
    "kind": "PRINT",
-   "mass_g": 19.04,
+   "mass_g": 10.79,
    "name": "arming_plug_socket",
    "ref": "PRINT-ARMING-PLUG",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -1685,7 +1685,7 @@
    "mass_g": 16.0,
    "name": "BATT-STRAP-CAM",
    "ref": "BATT-STRAP-CAM",
-   "source": "BOM Unit_Mass_g; chin node shelf; the packs use the tray gate"
+   "source": "BOM Unit_Mass_g; chin node shelf"
   },
   {
    "cg": [
@@ -2613,15 +2613,39 @@
   },
   {
    "cg": [
+    -6.0,
+    226.0,
+    232.0
+   ],
+   "kind": "GAP",
+   "mass_g": 8.0,
+   "name": "Pack hatch fasteners and seal",
+   "ref": "GAP",
+   "source": "ESTIMATE: two 5R2 receptacles 1.9 g [REF-STD-BOLT-003], two studs 4 g and seal 2 g ASSUMED; tools/generate_pack_hatch.py quarter turn stations"
+  },
+  {
+   "cg": [
+    9.0,
+    232.0,
+    195.0
+   ],
+   "kind": "GAP",
+   "mass_g": 12.0,
+   "name": "Pack straps and pads",
+   "ref": "GAP",
+   "source": "ESTIMATE: two 3/4 in webbing straps with buckles 5 g each, pads 2 g; no part chosen; twin_pack_tray.scad STRAP_Y"
+  },
+  {
+   "cg": [
     0.0,
-    176.0,
+    163.0,
     230.0
    ],
    "kind": "GAP",
-   "mass_g": 66.0,
+   "mass_g": 61.0,
    "name": "Roof arming plug: four 5.7 mm contacts, copper bridges and bars",
    "ref": "GAP",
-   "source": "ESTIMATE: copper 17 g from the model, contacts 49 g from ASSUMED sleeve sizes; no leads; tools/generate_arming_plug.py plug centre"
+   "source": "ESTIMATE: copper 12 g from the model, contacts 49 g from ASSUMED sleeve sizes; no leads; tools/generate_arming_plug.py plug center"
   },
   {
    "cg": [
@@ -2805,6 +2829,18 @@
   },
   {
    "cg": [
+    0.0,
+    640.0,
+    165.2
+   ],
+   "kind": "GAP",
+   "mass_g": 4.0,
+   "name": "Tail trim weight",
+   "ref": "GAP",
+   "source": "SIZED: brings the hover CG 0.008 in (0.2 mm) inside the window with the pack hatch booked (tools/hover_trim_rcs.py); re-size after every mass change; rear-cone ballast provision (R34)"
+  },
+  {
+   "cg": [
     -4.2,
     346.5,
     217.2
@@ -2842,9 +2878,9 @@
  ],
  "subtotals_hover_g": {
   "BOM": 2461.826857,
-  "GAP": 377.1984,
+  "GAP": 396.1984,
   "NACELLE": 2107.888945,
-  "PRINT": 1861.197558
+  "PRINT": 1857.134757
  },
  "thrust_gf": 6256.8,
  "unclassified": []

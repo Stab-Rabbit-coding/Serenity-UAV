@@ -199,9 +199,9 @@ PITOT_TURN_Z1 = 237.0
 # it): outboard of the twin tray's port rail wall, Y 160..300.
 PORT_CH_X0, PORT_CH_X1, PORT_CH_Z0, PORT_CH_Z1 = 38.5, 48.5, 193.0, 201.0
 PORT_CH_Y0, PORT_CH_Y1 = 160.0, 300.0
-# Drop from the CN1 run to the port channel: riser + crossover at Y 148..158
-# (forward of the tray stop plate), crossover floor Z 197.
-DROP_Y0, DROP_Z0 = 148.0, 197.0
+# Drop from the CN1 run to the port channel: riser + crossover at Y 146..156
+# (forward of the arming plug socket, Y 156.4), crossover floor Z 197.
+DROP_Y0, DROP_Z0 = 146.0, 197.0
 BUNDLE_NEAR_MAX = 25.0  # mm^3 inside the gap allowed for a harness bundle
 # Access hatch (owner 2026-11-01: joints on canonical lines).  QMx Sheet Six
 # [REF-CAD-003] places the avionics bay forward of the pilot's station with an

@@ -19,15 +19,15 @@ no payload.
 
 | Quantity | Value | Source |
 | --- | --- | --- |
-| AUW, two cells + payload (governing) | 15.55 lbm (7,053 g); weight 15.55 lbf (69.1 N) | ledger `hover_twin_2200` 15.05 lbm + 8.0 oz payload (`README.md`) |
-| AUW, two cells, no payload | 15.05 lbm (6,826 g); weight 15.05 lbf (66.9 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
-| AUW, three cells, no payload | 15.58 lbm (7,066 g); weight 15.58 lbf (69.3 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
-| Other ledger configurations | `hover_4000` 15.01 lbm (6,808 g), T/W 0.919; `cargo_2800_payload` 15.29 lbm (6,936 g), T/W 0.902; `heaviest_4000_payload` 15.51 lbm (7,035 g), T/W 0.889 | `auw_ledger.json`; V_min at 0° 104.0–105.8 kt in the tool output |
+| AUW, two cells + payload (governing) | 15.58 lbm (7,068 g); weight 15.58 lbf (69.3 N) | ledger `hover_twin_2200` 15.08 lbm + 8.0 oz payload (`README.md`) |
+| AUW, two cells, no payload | 15.08 lbm (6,841 g); weight 15.08 lbf (67.1 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
+| AUW, three cells, no payload | 15.61 lbm (7,081 g); weight 15.61 lbf (69.4 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
+| Other ledger configurations | `hover_4000` 15.04 lbm (6,823 g), T/W 0.917; `cargo_2800_payload` 15.32 lbm (6,951 g), T/W 0.900; `heaviest_4000_payload` 15.54 lbm (7,050 g), T/W 0.888 | `auw_ledger.json`; V_min at 0° 104.2–105.9 kt in the tool output |
 | Nacelle count / layout | 2 (port + starboard), each 2× 64 mm QX QF2822-2300KV EDF in tandem, co-rotating | `tools/auw_ledger.py`; `docs/NACELLE_64MM_VERIFICATION.md` |
 | Rated thrust per fan | 5.23 lbf = 83.60 ozf (2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle; 70 A Open-Secure-ESC | [REF-EDF-003] second sheet, QF2822-2300KV; ESC per OD-3 (2026-11-12), which superseded the 80 A of owner 2026-11-02 (`flight_limits.json` `fan.esc_a` = 70 since 2026-12-15) |
 | Total nacelle thrust | 13.79 lbf (6,257 gf, 61.4 N) | 4 × 83.60 ozf × **0.66 tandem factor** (CFD, owner 2026-12-27: the ledger states what is generated; not yet confirmed on a thrust stand; `flight_limits.json` `fan.tandem_factor`, `tools/auw_ledger.py`) |
-| T/W, two cells + payload | 0.887 | computed (13.79 lbf / 15.55 lbf) |
-| T/W, two cells, no payload | 0.917 | computed (13.79 lbf / 15.05 lbf) |
+| T/W, two cells + payload | 0.885 | computed (13.79 lbf / 15.58 lbf) |
+| T/W, two cells, no payload | 0.915 | computed (13.79 lbf / 15.08 lbf) |
 | Nacelle tilt range | −5° to +135°; **0° = horizontal (cruise)**, 90° = hover | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Wing area (both wings) | 0.2048 ft² = 29.49 in² (19,025 mm²) — planform unchanged | `airframe/openscad/wings/wings_s1223_revo.scad` |
 | Airfoil | **S1223/t17.7 (root) / S1223/t26.7 (tip)** — S1223 camber line, thickness envelope scaled ×1.46 / ×2.20. **NOT an S1223.** | `wings_s1223_revo.scad`; `docs/WING_ATTACH_INTERFACE.md` §4A |
@@ -37,7 +37,7 @@ no payload.
 | Air density (ISA sea level) | ρ = 0.002377 slug/ft³ = 0.0765 lbm/ft³ (1.225 kg/m³) | Standard atmosphere |
 
 > [!WARNING]
-> **The aircraft cannot hover at the computed thrust: T/W 0.89 with payload, 0.92 without**
+> **The aircraft cannot hover at the computed thrust: T/W 0.89 with payload, 0.91 without**
 > (`docs/NACELLE_TANDEM_THRUST_CFD.md`). The table above carries the CFD tandem factor, 0.66. Every
 > hover, tilt and endurance result in the sections below was derived at the retired 0.9 and is void
 > until a thrust fix is chosen. Do not attempt flight.
@@ -93,7 +93,7 @@ V_min(θ)      = 0  (thrust alone supports weight — no minimum airspeed)   oth
 with zero forward airspeed (θ_hover, solving sin(θ) = W/T):
 
 - Two cells + payload: none (T/W 0.89, below 1.0)
-- Two cells, no payload: none (T/W 0.92, below 1.0)
+- Two cells, no payload: none (T/W 0.91, below 1.0)
 
 ### V_min table
 
@@ -106,7 +106,7 @@ with zero forward airspeed (θ_hover, solving sin(θ) = W/T):
 | 30° | 79.0 kt (40.6 m/s) | 76.6 kt (39.4 m/s) | |
 | 40° | 69.4 kt (35.7 m/s) | 66.7 kt (34.3 m/s) | |
 | θ_hover | none | none | T/W is below 1.0: no tilt carries the weight on thrust alone |
-| 90° | none (vertical T/W 0.89) | none (0.92) | **Cannot hover** |
+| 90° | none (vertical T/W 0.89) | none (0.91) | **Cannot hover** |
 | 120° (backing thrust) | none (vertical T/W 0.77) | none (0.79) | **Thrust alone does not support weight** |
 | 130° | none (vertical T/W 0.68) | none (0.70) | As above |
 | 135° (`flight_limits.json` tilt max) | none (vertical T/W 0.63) | none (0.65) | Below 1.0: the aircraft sinks unless airspeed adds wing lift |

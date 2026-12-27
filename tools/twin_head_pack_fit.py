@@ -11,10 +11,9 @@ Result of the 2026-10-31 search (this file records and re-proves it):
                stop plate Y 168..172 (2026-12-27, balance; was Y 163 from
                2026-11-01).  Rail = RAIL_T ceiling, side walls and
                RAIL_LIP lips (bonded to the skin like today's rail).
-    LOADING    each pack on its own sled, lifted in through the open clamshell
-               doors (payload removed, as today), slid FORWARD on the
-               centreline (corridor |X| <= 17.75, Y 292..400, Zc 189.5) and stepped
-               17.4 mm sideways into its lane at the tray.
+    LOADING    from above, through a roof hatch over the port lane (owner
+               2026-12-27, Brief H5 X1; checked by tools/generate_pack_hatch.py).
+               The old way in through the belly is blocked by the FE power box.
     TRUNK      nose avionics trunk re-routed off the centreline to a port side
                channel X 38.5..48.5, Z 193..201 (was over the rail ceiling).
 
@@ -23,7 +22,7 @@ Preconditions (both already in branch plans):
     (docs/SLS_27IN_TWO_SECTION_TRIM_STUDY.md two-section scheme); with the
     collar the tray clips its ring at Y 230-240;
   * the cargo battery cradle and its forward hangers are removed (the cargo
-    band becomes the loading corridor / optional third-pack station).
+    band becomes the optional third-pack station).
 
 Obstacles: head and cargo shells (post-merge), every cargo-layout and
 head-layout envelope except the retired head cell / sled / rail / catch /
@@ -66,12 +65,8 @@ TRAY_Y0, TRAY_Y1 = 172.0, 292.0  # 2026-12-27 balance (CG-FWD-S9); 163 from 2026
 STOP_T = 4.0
 LANE_X = TRAY_W / 4  # 17.375: lane centre off the centreline
 RAIL_T, RAIL_LIP = h.RAIL_T, h.RAIL_LIP
-CORRIDOR_Y1 = 400.0
 TRUNK_X0, TRUNK_X1, TRUNK_Z0, TRUNK_Z1 = h.PORT_CH_X0, h.PORT_CH_X1, h.PORT_CH_Z0, h.PORT_CH_Z1
-# Loading corridor runs 1.5 mm LOWER than the tray (Zc 189.5): at Zc 191 it
-# grazes the cargo roof aft of Y 292.  The sled steps up a 1.5 mm chamfered
-# ramp at the tray's aft edge.  Payload is out during loading (as today).
-CORRIDOR_ZC = 189.5
+CORRIDOR_ZC = 189.5  # third-pack station aft of the tray (no longer a way in)
 GAP = 1.0
 # Bay A reference layout (head_layout_fit --bay-a side): the side-by-side
 # pouches held the tray at Y 172.  Read-only: a side run never writes SCAD.
@@ -124,19 +119,17 @@ def checks():
     hw = TRAY_W / 2
     statics = {  # must clear shell AND every envelope by GAP
         "pack band (both lanes)": (-hw, hw, TRAY_Y0, TRAY_Y1, z0, z1),
-        "loading corridor (one pack, centreline)": (-LANE_W / 2, LANE_W / 2, TRAY_Y1,
-                                                    CORRIDOR_Y1, CORRIDOR_ZC - TRAY_H / 2,
-                                                    CORRIDOR_ZC + TRAY_H / 2),
         "trunk (port side channel)": (TRUNK_X0, TRUNK_X1, h.PORT_CH_Y0, h.PORT_CH_Y1,
                                       TRUNK_Z0, TRUNK_Z1),
     }
     rail = {  # may seat on the skin; must clear every envelope
-        "rail ceiling": (-hw - RAIL_T, hw + RAIL_T, TRAY_Y0, TRAY_Y1, z1, z1 + RAIL_T),
+        "stbd half ceiling": (-hw - RAIL_T, 0.0, TRAY_Y0, TRAY_Y1, z1, z1 + RAIL_T),
         "rail port wall": (hw, hw + RAIL_T, TRAY_Y0, TRAY_Y1, z0 - RAIL_T, z1),
         "rail stbd wall": (-hw - RAIL_T, -hw, TRAY_Y0, TRAY_Y1, z0 - RAIL_T, z1),
         "rail port lip": (hw - RAIL_LIP, hw, TRAY_Y0, TRAY_Y1, z0 - RAIL_T, z0),
         "rail stbd lip": (-hw, -hw + RAIL_LIP, TRAY_Y0, TRAY_Y1, z0 - RAIL_T, z0),
-        "stop plate": (-hw, hw, TRAY_Y0 - STOP_T, TRAY_Y0, z0 - RAIL_T, z1),
+        "forward end plate": (-hw, hw, TRAY_Y0 - STOP_T, TRAY_Y0, z0 - RAIL_T, z1),
+        "aft end plate": (-hw, hw, TRAY_Y1, TRAY_Y1 + STOP_T, z0 - RAIL_T, z1),
     }
     return statics, rail
 
@@ -175,8 +168,7 @@ def main():
           f"lanes at X +/-{LANE_X:.2f}; gap {GAP} mm")
     for name, b in statics.items():
         m = grown(*b)
-        hits = {k: (m ^ o).volume() for k, o in obs.items()
-                if not (name.startswith("loading") and k == "cargo: payload")}
+        hits = {k: (m ^ o).volume() for k, o in obs.items()}
         # the port link joins the channel by design: allow its designed overlap
         # (10 x 2 x 8 mm grown by GAP -> ~270 mm^3), never more, and print it
         link = hits.pop("head: trunk: port link", None) if name.startswith("trunk") else None
@@ -184,8 +176,7 @@ def main():
             hits["head: trunk: port link (over mate allowance)"] = link
         hits = {k: v for k, v in hits.items() if v > 0.5}
         sv = (m ^ shell).volume()
-        # the corridor sweeps the cargo skin where the hull narrows at the
-        # door hinge line; under 25 mm^3 is a grid / facet artefact
+        # under 25 mm^3 is a grid / facet artefact
         ok = not hits and sv <= 25.0
         fails += not ok
         print(f"  {'ok  ' if ok else 'FAIL'} {name:42s} shell {sv:7.1f} mm3  "

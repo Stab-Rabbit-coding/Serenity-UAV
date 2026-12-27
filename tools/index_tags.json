@@ -1424,7 +1424,7 @@
       "archived": false
     },
     "airframe/openscad/fuselage/twin_pack_tray.scad": {
-      "description": "twin_pack_tray.scad -- twin flat battery tray, sleds and aft gate for two",
+      "description": "twin_pack_tray.scad -- twin flat battery tray for two Tattu R-Line 6S 2200 packs forward of the",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2937,7 +2937,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/generate_cargo_mounts.py": {
-      "description": "generate_cargo_mounts.py",
+      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See CLAUDE.md.",
       "tags": [
         "structural"
       ],
@@ -3141,6 +3141,30 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/head/pack_hatch.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/head/pack_hatch_rail_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/head/twin_pack_gate.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -3158,7 +3182,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/head/twin_pack_tray.stl": {
-      "description": "STL mesh (binary)",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -10873,7 +10897,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (280 items)",
+      "description": "Bill of materials, CSV (282 items)",
       "tags": [
         "bom",
         "specification"
@@ -11623,6 +11647,13 @@
       ],
       "archived": false
     },
+    "docs/TANDEM_FAN_STAND_TEST.md": {
+      "description": "Tandem fan stand test: purchased 64 mm fans, 64 mm nacelle",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/THEME_H_DECISION_BRIEFS.md": {
       "description": "Theme H Owner Decision Briefs",
       "tags": [
@@ -12040,13 +12071,6 @@
       ],
       "archived": false
     },
-    "docs/figures/arming_plug.png": {
-      "description": "Rendered image / reference photo",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
     "docs/figures/battery_bay_twin_tray.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -12119,6 +12143,13 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_h4_het_vs_qx.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_h5.json": {
       "description": "JSON data (9 top-level keys)",
       "tags": [
@@ -12127,7 +12158,7 @@
       "archived": false
     },
     "docs/figures/brief_h5_fe.json": {
-      "description": "JSON data (7 top-level keys)",
+      "description": "JSON data (8 top-level keys)",
       "tags": [
         "documentation"
       ],
@@ -12718,6 +12749,13 @@
       "archived": false
     },
     "docs/figures/odb_theme_n_f.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/pack_hatch.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -17976,6 +18014,13 @@
       ],
       "archived": false
     },
+    "tools/brief_het_vs_qx.py": {
+      "description": "brief_het_vs_qx.py -- numbers for Brief H4: HET 2W-30 against the QX QF2822, on 6S and on 8S.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_j_aft_lug_fig.py": {
       "description": "brief_j_aft_lug_fig.py -- Brief J figure: retaining the KST CM07's aft lug in the F1-B drive.",
       "tags": [
@@ -18462,6 +18507,13 @@
       "tags": [
         "build-tooling",
         "security"
+      ],
+      "archived": false
+    },
+    "tools/generate_pack_hatch.py": {
+      "description": "generate_pack_hatch.py -- roof hatch for the flight packs, and its bonded frame (hull frame, mm).",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -20237,6 +20289,7 @@
       "docs/SPAR_COLLAR_DECISION_BRIEF.md",
       "docs/SPRINT_GOVERNANCE.md",
       "docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md",
+      "docs/TANDEM_FAN_STAND_TEST.md",
       "docs/THEME_H_DECISION_BRIEFS.md",
       "docs/THEME_N_DECISION_BRIEFS.md",
       "docs/THEME_N_LESSONS_LEARNED_2026-12-15.md",
@@ -20293,7 +20346,6 @@
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
-      "docs/figures/arming_plug.png",
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/belly_panel_fastener_fit.png",
       "docs/figures/belly_panel_mark.png",
@@ -20304,6 +20356,7 @@
       "docs/figures/brief_h2_sections.json",
       "docs/figures/brief_h2_six_checks.png",
       "docs/figures/brief_h3_six_checks.png",
+      "docs/figures/brief_h4_het_vs_qx.png",
       "docs/figures/brief_h5.json",
       "docs/figures/brief_h5_fe.json",
       "docs/figures/brief_h5_six_checks.png",
@@ -20388,6 +20441,7 @@
       "docs/figures/odb_theme_n_d.png",
       "docs/figures/odb_theme_n_e.png",
       "docs/figures/odb_theme_n_f.png",
+      "docs/figures/pack_hatch.png",
       "docs/figures/trunnion_interface_angular.png",
       "docs/figures/trunnion_interface_brief.json",
       "docs/figures/trunnion_interface_current.png",
@@ -21759,6 +21813,9 @@
       "airframe/stls/fuselage/head/head_cell_catch.stl",
       "airframe/stls/fuselage/head/head_cell_rail.stl",
       "airframe/stls/fuselage/head/head_cell_sled.stl",
+      "airframe/stls/fuselage/head/pack_hatch.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_port.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl",
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
@@ -22176,6 +22233,9 @@
       "airframe/stls/fuselage/head/head_cell_catch.stl",
       "airframe/stls/fuselage/head/head_cell_rail.stl",
       "airframe/stls/fuselage/head/head_cell_sled.stl",
+      "airframe/stls/fuselage/head/pack_hatch.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_port.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl",
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
@@ -24535,6 +24595,7 @@
       "tools/brief_h5_fig.py",
       "tools/brief_h5_pack_access.py",
       "tools/brief_h_esc_skin_fig.py",
+      "tools/brief_het_vs_qx.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
       "tools/brief_j_port_b1_proxy.py",
@@ -24602,6 +24663,7 @@
       "tools/generate_arming_plug.py",
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
+      "tools/generate_pack_hatch.py",
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",

@@ -172,7 +172,7 @@ WINCH_ENC_ST = ((X_CL - 5.9, 360.5, 103.0), "generate_cargo_mounts encoder board
 WINCH_PED_PORT = (X_CL - 31.1, 361.2, 104.3)
 WINCH_PED_STBD = (X_CL + 18.4, 367.9, 106.6)
 WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
-FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 94.0),
+FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 95.5),
                "fairlead on the belly panel under the tilt pivot, centreline (owner 2026-12-20)")
 PAYLOAD_ST = ((X_CL, hd.SPAR_Y, 89.0 - 38.1),
               "ESTIMATE: stowed under the fairlead at the tilt pivot (H1-B, KD7)")
@@ -216,9 +216,10 @@ PRINTED = [
     ("PRINT-HEAD-CARGO-ONEPIECE", "fuselage/head_cargo_shell24_2mm_merged.stl", 1, "hull"),
     ("PRINT-MIDDLE-REAR-ONEPIECE", "fuselage/middle_rear_shell24_2mm_merged.stl", 1, "hull"),
     ("PRINT-TWIN-PACK-TRAY", "fuselage/head/twin_pack_tray.stl", 1, "hull"),
-    ("PRINT-TWIN-PACK-SLED", "fuselage/head/twin_pack_sled.stl", 2,
-     ("st", (X_CL, 232.0, 172.0),
-      "ESTIMATE: two sleds in the tray lanes, Y 172-292 (BATTERY_TRIM_ENDURANCE_OPTIONS 6)")),
+    # Roof hatch (Brief H5 X1, owner 2026-12-27).  The hatch itself is NOT listed: it is cut from
+    # the published hull's roof, whose mass already carries it.
+    ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_rail_stbd.stl", 1, "hull"),
+    ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_rail_port.stl", 1, "hull"),
     # Bay A forward node mounts (tools/gen_bay_a_fwd_mounts.py), published in the hull frame.
     # TEDF-01 (2026-11-17): they were in the head layout gate but not in this ledger.  The hatch
     # cover is NOT listed: it is the roof panel of the published merged hull (section check
@@ -227,8 +228,6 @@ PRINTED = [
     ("PRINT-BAY-A-CARRIER", "fuselage/head/bay_a_cn1_carrier.stl", 1, "hull"),
     ("PRINT-BAY-A-SHELF", "fuselage/head/bay_a_fc1_shelf.stl", 1, "hull"),
     ("PRINT-BAY-A-HATCH-FLANGE", "fuselage/head/bay_a_hatch_flange.stl", 1, "hull"),
-    ("PRINT-TWIN-PACK-GATE", "fuselage/head/twin_pack_gate.stl", 1,
-     ("st", (X_CL, 294.0, 190.0), "ESTIMATE: hinged aft gate at the aft end of the pack band")),
     ("PRINT-CARGO-MIDDLE-COLLAR", "fuselage/cargo_middle_splice_collar.stl", 1, "hull"),
     ("PRINT-WINGS-S1223", "wings/wing_port_s1223_revo.stl", 1, "hull"),
     ("PRINT-WINGS-S1223", "wings/wing_stbd_s1223_revo.stl", 1, "hull"),
@@ -378,7 +377,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "LG-A1B-CF-CHEEK": (8, ((X_CL, 355.7, 110.0), "gear bays, 4 corners (sym)")),
     "LG-HARDWARE-MISC": (1, ((X_CL, 355.7, 110.0), "gear bays, 4 corners (sym)")),
     "LG-SAFETY-CORD": (4, ((X_CL, 355.7, 80.0), "gear, 4 corners (sym)")),
-    "BATT-STRAP-CAM": (2, ((X_CL, 273.0, 157.0), "chin node shelf; the packs use the tray gate")),
+    "BATT-STRAP-CAM": (2, ((X_CL, 273.0, 157.0), "chin node shelf")),
     "INSERT-M25-BRASS": (8, HATCH_ST),
     "SCREW-256-BAY-A": (1, ((X_CL, 112.0, 230.0), "ESTIMATE: Bay A boards, shelf and hatch")),
     "BATT-FOAM-SILICONE": (1, BATT_ST),
@@ -511,6 +510,9 @@ EXCLUDED = {
     "SHAFT-CF-3MM": "gear-train shafts, deleted",
     "BRG-MR63ZZ": "gear-train bearings, deleted",
     "PTFE-SLEEVE-4MM": "gear-train shaft sleeve, deleted",
+    "PRINT-PACK-HATCH": "cut from the roof of the published hull, whose mass already carries it",
+    "PRINT-TWIN-PACK-SLED": "retired 2026-12-27, Qty 0: packs load from above (Brief H5 X1)",
+    "PRINT-TWIN-PACK-GATE": "retired 2026-12-27, Qty 0: fixed aft end plate on the tray",
     "PRINT-BAY-A-GATE": "retired 2026-12-27, Qty 0: the CN1 carrier screws replace it",
     "PRINT-VOID-FORMER-CARGO": "PLA foam-pour tooling, removed after cure",
 }
@@ -562,9 +564,14 @@ GAPS = [
     ("FE insulating cover (0.5 mm sheet) + hardware",
      mlf.guard_mass() + mlf.M_FE_HW, FE_POWER_ST,
      "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet"),
-    ("Roof arming plug: four 5.7 mm contacts, copper bridges and bars", 66.0,
-     ((0.0, 176.0, 230.0), "tools/generate_arming_plug.py plug centre"),
-     "ESTIMATE: copper 17 g from the model, contacts 49 g from ASSUMED sleeve sizes; no leads"),
+    ("Pack hatch fasteners and seal", 8.0,
+     ((-6.0, 226.0, 232.0), "tools/generate_pack_hatch.py quarter turn stations"),
+     "ESTIMATE: two 5R2 receptacles 1.9 g [REF-STD-BOLT-003], two studs 4 g and seal 2 g ASSUMED"),
+    ("Pack straps and pads", 12.0, ((9.0, 232.0, 195.0), "twin_pack_tray.scad STRAP_Y"),
+     "ESTIMATE: two 3/4 in webbing straps with buckles 5 g each, pads 2 g; no part chosen"),
+    ("Roof arming plug: four 5.7 mm contacts, copper bridges and bars", 61.0,
+     ((0.0, 163.0, 230.0), "tools/generate_arming_plug.py plug center"),
+     "ESTIMATE: copper 12 g from the model, contacts 49 g from ASSUMED sleeve sizes; no leads"),
     ("Cargo Observer node (vision/ToF/laser)", 56.0,
      ((X_CL, clf.OBSERVER_Y0 + clf.OBSERVER_T / 2, clf.OBSERVER_Z0 + clf.OBSERVER_W / 2),
       "cargo_layout_fit OBSERVER_*"),  # was a typed R1 Z 50 (below the R2 belly)
@@ -614,6 +621,9 @@ GAPS = [
      "ESTIMATE: envelope x PA CF"),
     ("Tail EDF hub fairing (shell)", 1.81, ((X_CL, 633.0, 165.25), TAIL_SRC),
      "ESTIMATE: envelope x PA CF"),
+    ("Tail trim weight", 4.0, ((X_CL, 640.0, 165.25), "rear-cone ballast provision (R34)"),
+     "SIZED: brings the hover CG 0.008 in (0.2 mm) inside the window with the pack hatch booked "
+     "(tools/hover_trim_rcs.py); re-size after every mass change"),
     ("RCS servo gateway (CAN edge)", 6.0, ((-4.25, 346.5, 217.2),
                                            "cargo_duct_layout_fit RCS gateway box centre"),
      "ESTIMATE 6 g, as CAN-PERIPH-GW-DOOR -- no BOM row"),

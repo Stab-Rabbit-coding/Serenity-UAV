@@ -434,6 +434,23 @@ The tandem fan thrust brief is parked in Theme N (owner, 2026-12-27): `docs/THEM
 > to real equipment or hardware — even where no life-safety risk exists — carries a risk of
 > equipment damage or property loss.
 
+**OWNER DECISION 2026-12-27: X1, roof hatch one pack wide, port side.** Drawn the same day
+(`tools/generate_pack_hatch.py`; figure below). Four things changed from the brief while drawing it:
+
+- **The tray lid is gone.** A lid bolted across the port half does not close the hoops again (factor of safety 1.1 to 1.4). A
+  fixed plate at each end of the tray stops the sway instead, and two straps hold the port pack: 3.27 or better against 3.0.
+- **The quarter turns sit on two ears along the starboard edge,** at Y 7.8 and 10.0 in (198 and 254 mm). At the aft edge the tray is
+  only 0.04 in (1 mm) under the roof. The hatch tilts up on its port tongues and draws off to starboard.
+- **The frame is two rails,** not a ring. The arming socket's aft wall is the forward sill, the tray's top bar the aft one.
+- **The arming plug** went to Y 6.4 in (163 mm), and is slimmer fore and aft to clear the nose wiring.
+
+Bay stress with the drawn parts (same method as check 3, hatch and plug carrying nothing): 2,764 / 3,174 psi (19 / 22 MPa) down and
+side, 9,997 psi (69 MPa) nose-on, each a little below the X1 column. The nose-on case is still over the limit, as it is for the closed hull.
+Mass: rails, straps, fasteners and seal 1.3 oz (38 g), less the retired sleds and gate and a lighter plug. The hover CG takes a
+0.14 oz (4 g) tail weight, now in the ledger; Theme A's changes will need more. The text below is the brief as decided.
+
+![Pack hatch as drawn](figures/pack_hatch.png)
+
 **Question.** How do the two packs get into the head, and what does that do to the roof antennas and
 to the belly panel's fasteners?
 
@@ -631,6 +648,7 @@ Two cycles, each by an independent reader with fresh context.
 
 ### Changelog
 
+- 2026-12-27: owner chose X1; drawn result and four changes added at the top.
 - 2026-12-27: drafted as "H4", renamed H5 (Theme N's motor brief already holds H4); hatch redesigned to one pack wide after the first independent review.
 
 Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ one_frame+ one_keyed+`, then
