@@ -68,6 +68,7 @@ STATOR_SLV = (ROTOR_Z + 11.7, ROTOR_Z + STAGE + 0.5)
 AFT_SLV = (ROTOR_Z + STAGE + 0.5, NOZ_Z)
 ESC_BAY_CG = 95.0 * A    # bays centred with the stretched shell
 DISC_BAY_Z = 51.0 * A    # 10 AWG disconnect bay (wrapper ESC_DISC_Z)
+DISC_COVER_X, DISC_COVER_Z = 45.8, 48.0   # cover CG, nacelle-local (nacelle64_disc_cover.py)
 PIVOT_Z_SET = nacelle_64_scale.pivot_z()   # PIVOT_Z currently set in the 64 mm wrapper
 # Brief Q option Q6: GS22759-34-10 ETFE, 32.4 lb/1000 ft (48.2 g/m), Glenair GS22759-34 sheet
 # (research_notes/UAV ESC wire market survey/verified_feed_wire.md, table row /34).
@@ -89,6 +90,10 @@ def jumper_lateral_rows() -> list[tuple[float, float, float]]:
         rows += [(float(L) / 1000.0 * ETFE_10AWG_G_PER_M, float(c[0]), float(c[1]))
                  for L, c in zip(seg, mid)]
     rows.append((4 * 2.1, 40.5, 0.0))     # lugs: X_LUG, stud line centred on y 0
+    rows.append((4 * 2.1, 39.3, 0.0))     # OD-17 feed lugs, one layer below (ring X 38.1, barrel
+    #                                       40.5; owner 2026-12-27)
+    cov = printed_by_ref()["PRINT-NAC64-DISC-COVER"] + 2 * (0.47 + 0.2)
+    rows.append((cov, DISC_COVER_X, 0.0))  # disconnect-pocket cover (nacelle64_disc_cover.py)
     return rows
 
 
@@ -227,6 +232,8 @@ def printed_by_ref() -> dict[str, float]:
             g("servo/nacelle_nozzle_servo_cover_64mm_port_print.stl")
             + g("servo/nacelle_nozzle_servo_cover_64mm_stbd_print.stl")
         ),
+        "PRINT-NAC64-DISC-COVER": 0.5 * (g("nacelle_disc_cover_64mm_port_print.stl")
+                                         + g("nacelle_disc_cover_64mm_stbd_print.stl")),
         "PRINT-NAC64-ESC-COVER": 0.125 * sum(
             g(f"esc/nacelle_esc_cover_64mm_{s}_{b}_print.stl")
             for s in ("port", "stbd")
@@ -305,6 +312,13 @@ def rows_64(pod_stl: Path) -> list[tuple[str, float, float, str]]:
          ("ESTIMATE: copper tongue 0.741 x 0.282 x 0.039 in + barrel 0.22 OD x 0.13 ID x "
           "0.28 in (ASSUMED) at 8.9 g/cm3, 2.1 g each; lug straight forward of the stud; "
           "weigh the purchased parts")),
+        ("4 x #6 ring lug, Molex 19069-0023 (OD-17 feeds)", 4 * 2.1, DISC_BAY_Z + 9.4,
+         ("ESTIMATE: as the jumper lug, 2.1 g each; one per stud under the jumper lug, body aft "
+          "of the stud (owner 2026-12-27); weigh the purchased parts")),
+        ("Disconnect-pocket cover + 2 x #2-56 screw and insert",
+         printed_by_ref()["PRINT-NAC64-DISC-COVER"] + 2 * (0.47 + 0.2), DISC_COVER_Z,
+         ("MEASURED nacelle_disc_cover_64mm_*_print.stl (tools/nacelle64_disc_cover.py, owner "
+          "2026-12-27); screws and inserts as the NSV cover rows (0.47 + 0.2 g)")),
         ("4 x #6-32 brass stud + nut + insert (disconnect bay)", 4 * 1.2 * (3.505 / 3.0) ** 2,
          DISC_BAY_Z,
          ("ESTIMATE: BOM STUD-M3-BRASS 1.2 g x (3.505/3.0)^2 for the #6-32 SAE fit "

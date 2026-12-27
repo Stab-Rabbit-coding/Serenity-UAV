@@ -589,6 +589,13 @@ for _side in ("port", "stbd"):
         "R-PLATE: curved shell-patch orientation estimate; verify at SERVO-01.a",
         "V",
     )
+    ORIENT[f"nacelles/nacelle_disc_cover_64mm_{_side}_print.stl"] = (
+        "Z",
+        "PA CF",
+        "cover handling / flex; inner face down (tools/nacelle64_disc_cover.py)",
+        "R-PLATE: curved shell-patch orientation estimate (owner 2026-12-27 cover)",
+        "V",
+    )
 
 # Hull-frame copies of parts that ship a leg-local *_print.stl; not print files.
 NOT_PRINT = {
@@ -602,6 +609,8 @@ NOT_PRINT = {
     "nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl",
     "nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl",
     "nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl",
+    "nacelles/nacelle_disc_cover_64mm_port.stl",
+    "nacelles/nacelle_disc_cover_64mm_stbd.stl",
     # H1 housing reference solid (tools/nacelle64_esc_housing.py --out), imported by
     # nacelle_esc_cover_64mm.scad; the printed parts are the ESC B housing-covers.
     "nacelles/esc/h1_esc_housing_64mm_solid.stl",
