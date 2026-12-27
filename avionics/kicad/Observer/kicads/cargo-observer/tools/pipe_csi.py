@@ -12,7 +12,7 @@ import pcbnew, do_pair as dp, do_pair_gen as g, emit_pair as ep
 dp.C = 0.15   # FINE netclass clearance (CSI_*), .kicad_pro
 E_, SE, S, SW, W, NW, N, NE = range(8)
 KEEP = [(199.0, 147.6, 225.05, 176.0)]
-JOBS = {
+JOBS: dict[str, dict[str, object]] = {
     'CLK_CAM1': dict(P='CSI_CLK_P', N='CSI_CLK_N', start=(('U_SOM', 'B31'), ('U_SOM', 'B32'), 'B.Cu', W, 1.7),
                      goals=[(('J_CAM1', '1'), ('J_CAM1', '2'), 'F.Cu', S, 1.5)]),
     'D0_CAM1': dict(P='CSI_D0_P', N='CSI_D0_N', start=(('U_SOM', 'A35'), ('U_SOM', 'A36'), 'B.Cu', E_, 1.7),

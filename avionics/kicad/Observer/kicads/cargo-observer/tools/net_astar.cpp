@@ -1,3 +1,4 @@
+// Copyright 2026 Steve Griffing
 // Grid A* search [REF-ALG-001]: Hart, Nilsson, Raphael, IEEE Trans. SSC
 // 4(2):100-107, 1968, doi:10.1109/TSSC.1968.300136. MIT license. Written by
 // Claude Opus 5.5 (AI). Single-track multi-layer A* (45-degree grid, min
@@ -17,6 +18,8 @@
 #include <fstream>
 #include <iostream>
 #include <algorithm>
+#include <functional>
+#include <utility>
 static const int DX[8] = {1, 1, 0, -1, -1, -1, 0, 1};
 static const int DY[8] = {0, 1, 1, 1, 0, -1, -1, -1};
 int              main(int argc, char **argv) {

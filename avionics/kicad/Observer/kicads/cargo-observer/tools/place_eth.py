@@ -49,7 +49,7 @@ for f in list(b.GetFootprints()):
     if not inside(x, y): continue
     nets = {p.GetNetname() for p in f.Pads()}
     # free-spot search on B.Cu: grid of candidates, outside box, not over any other copper (+0.3)
-    o = obst.build(b, set(), 0.3, {'B.Cu': pcbnew.B_Cu})['B.Cu']
+    obs: np.ndarray = obst.build(b, set(), 0.3, {'B.Cu': pcbnew.B_Cu})['B.Cu']
     fb = f.GetBoundingBox(False, False); hw, hh = mm(fb.GetWidth()) / 2, mm(fb.GetHeight()) / 2
     best = None
     for dx in np.arange(-14, 14.01, 0.25):
@@ -58,9 +58,9 @@ for f in list(b.GetFootprints()):
             if inside(nx, ny) or nx - hw < 200.6 or ny - hh < 130.6 or ny + hh > 187.4: continue
             c0 = int((nx - hw - obst.X0) / obst.RES); c1 = int((nx + hw - obst.X0) / obst.RES)
             r0 = int((ny - hh - obst.Y0) / obst.RES); r1 = int((ny + hh - obst.Y0) / obst.RES)
-            if c0 < 0 or r0 < 0 or r1 >= o.shape[0] or c1 >= o.shape[1]: continue
+            if c0 < 0 or r0 < 0 or r1 >= obs.shape[0] or c1 >= obs.shape[1]: continue
             # own-net copper is allowed under the part (it reconnects)
-            if o[r0:r1 + 1, c0:c1 + 1].any(): continue
+            if obs[r0:r1 + 1, c0:c1 + 1].any(): continue
             me = CY.get(f.GetReference())
             if me:   # courtyard must not overlap another B-side courtyard
                 ox, oy = nx - x, ny - y

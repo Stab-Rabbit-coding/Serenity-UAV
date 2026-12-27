@@ -91,8 +91,14 @@ FE_POWER = (55.0, 57.0, 45.0)
 FE_LOGIC = (60.0, 40.0, 18.0)  # logic module, "about 60 x 40 x 18 mm" (plan Summary)
 # Re-laid on edge under R16 (plan OQ6); envelopes from the kept boxes of cargo_layout_fit and OQ6:
 # N2/N4 with boards, carrier and roof hangers: X (inboard, outboard), Y, Z of the exported meshes
-CARRIER_X = (12.4, 41.2)  # the part that leaves through the belly panel
-AFT_NODE = (12.2, 45.5, 379.0, 424.0, 161.4, 225.9)
+CARRIER_X = (11.1, 41.2)  # the part that leaves through the belly panel
+# One box used to take in the open air outboard of the carrier too.  Drawn 2026-12-27 as the board
+# stack with its carrier, and apart from it what reaches further out (sections of the three STLs).
+AFT_NODE = (11.1, 36.2, 379.0, 424.0, 161.4, 225.9)
+AFT_HANGER = ((36.2, 41.3, 417.0, 424.0, 161.4, 173.0),   # lock screw block
+              (36.2, 45.5, 379.0, 384.1, 195.0, 225.9),   # forward hanger
+              (36.2, 45.5, 418.9, 424.0, 192.0, 225.9),   # aft hanger
+              (36.2, 45.5, 379.0, 424.0, 221.9, 225.9))   # feet under the antenna cup
 OBSERVER_EDGE = (20.0, 50.0, 62.0)  # 46 x 58 board plus its open mount frame, 2026-12-27
 #                                    (OQ6; ASSUMED)
 RELAID = ("node N2", "node N4", "observer")
@@ -317,6 +323,9 @@ def kept_boxes() -> list[Box]:
     for name, side in (("node N2 FC2", -1), ("node N4 FC3", 1)):
         x0, x1 = sorted((side * AFT_NODE[0], side * AFT_NODE[1]))
         out.append(Box(name, x0, x1, *AFT_NODE[2:], "kept", serviceable=True))
+        for k, b in enumerate(AFT_HANGER):
+            x0, x1 = sorted((side * b[0], side * b[1]))
+            out.append(Box(f"hanger {name[5:7]} {k + 1}", x0, x1, *b[2:], "kept"))
     for name, x0, x1 in (("brake guide", 34.8, 50.2), ("brake guide (stbd)", -50.2, -34.8)):
         out.append(Box(name, x0, x1, 375.4, 392.5, 169.0, 195.1, "kept"))
     return out

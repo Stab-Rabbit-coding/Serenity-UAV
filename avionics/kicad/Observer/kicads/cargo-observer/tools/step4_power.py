@@ -27,7 +27,7 @@ for u in [u['items'] for u in d['unconnected_items']]:
             bad, unc, _ = drc('p4_job')
             if len(bad) > len(bad0) or unc >= unc0:
                 shutil.copy(BOARD + '.bak', BOARD); continue
-            print(f"[{net}] ok {'plane ' + kw.get('plane_layer', '') if kw.get('plane_layer') else 'pad-pad'} len {info['length']} vias {info['vias']} w {w}  unc {unc0}->{unc}")
+            print(f"[{net}] ok {'plane ' + str(kw.get('plane_layer', '')) if kw.get('plane_layer') else 'pad-pad'} len {info['length']} vias {info['vias']} w {w}  unc {unc0}->{unc}")
             bad0, unc0 = bad, unc; ok = True; break
         if ok: break
     if not ok: print(f'[{net}] not resolved', [(i['description'][:45], i['pos']['x'], i['pos']['y']) for i in u])

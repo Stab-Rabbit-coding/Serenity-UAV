@@ -8,7 +8,8 @@ def drc():
     subprocess.run(['kicad-cli', 'pcb', 'drc', '--severity-all', '--format', 'json', '-o', 'drc_rip.json', B], capture_output=True)
     return json.load(open('drc_rip.json'))
 nm = lambda s: s[s.index('[') + 1:s.index(']')] if '[' in s else None
-whole, spots = set(), []
+whole: set = set()
+spots: list = []
 for it in range(6):
     d = drc(); whole_n = set(); spots = []
     for v in d['violations']:
