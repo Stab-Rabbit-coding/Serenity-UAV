@@ -353,7 +353,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "FOAM-GASKET-CARGO": (1, DOOR_ST),
     "CF-BAR-6X3": (1, KEEL_ST),
     "WIRE-6AWG": (1, WIRE_ST),
-    "WIRE-10AWG": (1, WIRE_ST),
+    "WIRE-10AWG": (1, ((X_CL, 338.0, 148.0),
+                       "MEASURED run: spar axis and tools/fuselage_feed_route.py")),
     "WIRE-28AWG-STP": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-length signal run")),
     "WIRE-26AWG-NSV-PWR": (2, WIRE_ST),                # nozzle-servo power pair, per nacelle
     "CONDUIT-PTFE": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-hull-length conduit")),

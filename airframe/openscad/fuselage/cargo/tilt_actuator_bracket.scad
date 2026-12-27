@@ -167,6 +167,11 @@ BOARD_PCB_T   = 1.6;
 RAIL_CLR      = 0.3;
 RAIL_H        = 4.0;                     // rail standoff (component clearance under the board)
 RAIL_CAP      = 1.2;                     // outboard lip of each rail (BOARD_T = RAIL_H + PCB + 2 CLR + CAP = 7.4)
+// Nacelle feed notch (WBS FEED-10AWG-FUSE): four 10 AWG feeds and the nav lead cross the web's
+// lower edge here (tools/fuselage_feed_route.py).  Open below, so the bracket lifts off the wires.
+FEED_Y        = [328.4, 344.0];
+FEED_Z1       = 153.8;                   // nav lead top 153.3
+FEED_TONGUE   = [6.0, 12.0, 2.5];        // cable-tie tongue above the wires, inboard of the web
 // Worm / collar slot through the web: the O26 worm reaches 6.5 mm and the
 // O14 collar 1.5 mm past the web plane
 SLOT_Y0       = WORM_YC - WORM_LEN / 2 - 1.5;
@@ -248,10 +253,11 @@ module web_plate() {
         for (dz = [-11, 11])
             translate([WEB_X0 - 1, BRAKE_Y + BRAKE_COLLAR_L / 2 + 1.0 + 2.5, WORM_Z + dz])
                 cyl_x(2.7 / 2, 0, WALL_T + 2);
-        // lightening windows (keep 6 mm bars) -- below the worm slot only
-        for (y = [WEB_Y0 + 6, SLOT_Y1 + 4])
-            translate([WEB_X0 - 1, y, WEB_Z0 + 4])
-                cube([WALL_T + 2, 14, 8]);
+        // lightening window -- below the worm slot only; the forward one became the feed notch
+        translate([WEB_X0 - 1, SLOT_Y1 + 4, WEB_Z0 + 4])
+            cube([WALL_T + 2, 14, 8]);
+        translate([WEB_X0 - 1, FEED_Y[0], WEB_Z0 - 1])
+            cube([WALL_T + 2, FEED_Y[1] - FEED_Y[0], FEED_Z1 - WEB_Z0 + 1]);
     }
 }
 
@@ -356,6 +362,14 @@ module board_rails() {
         cube([rail_w, 2.0, BOARD_W + 2 * RAIL_CLR + 4.0]);
 }
 
+module feed_tongue() {
+    // one cable tie goes over the tongue and under the bundle; the lip stops it sliding off
+    translate([WEB_X0 - FEED_TONGUE[0], 330.0, FEED_Z1]) {
+        cube([FEED_TONGUE[0] + EPS, FEED_TONGUE[1], FEED_TONGUE[2]]);
+        cube([1.2, FEED_TONGUE[1], FEED_TONGUE[2] + 1.2]);
+    }
+}
+
 module bracket() {
     difference() {
         union() {
@@ -364,6 +378,7 @@ module bracket() {
             face_plate();
             motor_cradle();
             board_rails();
+            feed_tongue();
         }
         // cut last: until 2026-12-27 the web and the pad bridges filled these holes in
         for (f = BRACKET_FEET) foot_hole(f[0], f[1]);

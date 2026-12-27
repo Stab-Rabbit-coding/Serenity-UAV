@@ -87,8 +87,32 @@ def signatures_match(a, b):
 
 
 def render(scad, part, out_path):
+    """Export one PART.  Returns (ok, note).
+
+    A four-corner part of a SCAD that has fore and aft builds is rendered once per BAY_STATION
+    and joined, because the wire rows, stop pin and backbone differ between the stations.
+    The retired 1.5in SCAD still draws all four corners with its aft build.
+    """
+    with open(scad, encoding="utf-8") as fh:
+        stations = part in ("hull_legs", "hull_stance") and "BAY_STATION pair only" in fh.read()
+    if not stations:
+        return render_one(scad, part, out_path)
+    halves = []
+    with tempfile.TemporaryDirectory(prefix="lg_station_") as tmp:
+        # the ground plane and belly ghost of hull_stance belong in one half only
+        for station, name in (("fore", part), ("aft", "hull_legs")):
+            half = os.path.join(tmp, f"{station}.stl")
+            ok, note = render_one(scad, name, half, "-D", f'BAY_STATION="{station}"')
+            if not ok:
+                return False, f"{station}: {note}"
+            halves.append(trimesh.load(half))
+    trimesh.util.concatenate(halves).export(out_path)
+    return True, f"{os.path.getsize(out_path) / 1e6:.1f} MB (fore + aft)"
+
+
+def render_one(scad, part, out_path, *defines):
     """Run one OpenSCAD export.  Returns (ok, note)."""
-    cmd = ["openscad", "-o", out_path, "-D", f'PART="{part}"', scad]
+    cmd = ["openscad", "-o", out_path, "-D", f'PART="{part}"', *defines, scad]
     try:
         got = subprocess.run(cmd, capture_output=True, text=True,
                              timeout=TIMEOUT_S)

@@ -3347,7 +3347,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/landing-gear/lg_r6_3_0in_hull_legs.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "landing-gear",
@@ -3356,7 +3356,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/landing-gear/lg_r6_3_0in_hull_stance.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "landing-gear",
@@ -12344,6 +12344,13 @@
       ],
       "archived": false
     },
+    "docs/figures/fuselage_feed_route.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/h1_esc_housing_canonical.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -18283,6 +18290,13 @@
       ],
       "archived": false
     },
+    "tools/fuselage_feed_route.py": {
+      "description": "fuselage_feed_route.py -- 10 AWG nacelle feeds and nav-light leads inside the hull (mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/gear_box_concept_fit.py": {
       "description": "Contour the canonical gear-box concept to the wing root (plan 2026-11-01-001).",
       "tags": [
@@ -20239,6 +20253,7 @@
       "docs/figures/brief_s7_pawl_checks.png",
       "docs/figures/brief_s7_pawl_layout.png",
       "docs/figures/brief_s7_pawl_options.png",
+      "docs/figures/fuselage_feed_route.png",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
       "docs/figures/nacelle64_bay_stud_interaction.png",
@@ -24467,6 +24482,7 @@
       "tools/fdm_whatif.py",
       "tools/flight_envelope_endurance.py",
       "tools/frame_inventory.py",
+      "tools/fuselage_feed_route.py",
       "tools/gear_box_concept_fit.py",
       "tools/gear_box_hull_merge.py",
       "tools/gen_bay_a_fwd_mounts.py",

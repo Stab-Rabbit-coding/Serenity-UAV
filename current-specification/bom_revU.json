@@ -2504,13 +2504,13 @@
       "Description": "tilt_actuator_bracket_{port,stbd}.stl -- worm-drive actuator bracket, CF-PETG (3 feet to shell bosses, O20 motor cradle, worm slot, controller-board rails on the OUTBOARD face)",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "17.4",
-      "Total_Mass_g": "34.8",
+      "Unit_Mass_g": "17.7",
+      "Total_Mass_g": "35.4",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): web Y 4..97.5, feet (10.6/124.09), (40/124.09), (64/77); board rails outboard of the web at Y 55..97.9 / Z 83..119.5 (T5d-2: the T5b rails ran through the worm); worm/collar slot (T5d-3); face plate flat-bottomed at the motor underside. Exported volume x 1.05 g/cm3. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad PART=bracket SIDE=+/-1; mass = STL volume 18,291 mm3 x 1.05 g/cm3 as-printed. 3 x M3 heat-set + M3x8 SHCS per side (into the shell's T5 foot bosses), 2 x M3x6 to the gearmotor face. Print web DOWN, 4 perimeters, 40% gyroid. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.7 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): web Y 4..97.5, feet (10.6/124.09), (40/124.09), (64/77); board rails outboard of the web at Y 55..97.9 / Z 83..119.5 (T5d-2: the T5b rails ran through the worm); worm/collar slot (T5d-3); face plate flat-bottomed at the motor underside. Exported volume x 1.05 g/cm3. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad PART=bracket SIDE=+/-1; mass = STL volume 18,291 mm3 x 1.05 g/cm3 as-printed. 3 x M3 heat-set + M3x8 SHCS per side (into the shell's T5 foot bosses), 2 x M3x6 to the gearmotor face. Print web DOWN, 4 perimeters, 40% gyroid. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.4 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TILT-WORM",

@@ -203,20 +203,23 @@ def test_every_limit_is_printed_and_enforced(capsys):
     assert ht.report(replace(PLAN, cg_y=ht.PIVOT_Y - 5.0), PLAIN) == 2
 
 
-def test_the_fe_move_on_the_ledger_with_the_tail_hardware_lands_just_inside_the_window(capsys):
-    """Since 2026-12-15 the ledger carries the tail EDF, speed controller and RCS hardware, so only
-    the plan's Flight Engineer box move is applied on top.  The full move lands the CG inside the
-    R23 window by a thin margin; without the move the CG is aft of it (gate G2 / OD-23 to watch)."""
-    c = ht.projected_case()
-    lo, hi = ht.cg_window(c, DESIGN, ht.HOVER_THROTTLE, 1.0)
-    assert lo <= c.d <= hi
-    assert c.d - lo < 0.5e-3  # under 0.02 in (0.5 mm) of margin: no slack for the as-built spread
-    assert ht.main(["--case", "projected"]) == 0
+def test_the_full_fe_move_overshoots_the_window_and_a_partial_move_lands_inside(capsys):
+    """The ledger of 2026-12-27 (roof arming plug, measured feed run) carries its CG farther forward
+    than that of 2026-12-15, whose full Flight Engineer move just reached the R23 window.  Today the
+    full move lands forward of the window and must be reported as a failure; 40 % of it lands inside
+    (WBS TEDF-14, CG-FWD-S9)."""
+    full, part = ht.projected_case(), ht.projected_case(0.4)
+    lo, hi = ht.cg_window(full, DESIGN, ht.HOVER_THROTTLE, 1.0)
+    assert full.d < lo
+    assert 1.5e-3 < lo - full.d < 3.0e-3  # about 0.09 in (2.3 mm) short
+    assert ht.main(["--case", "projected"]) == 2
+    lo, hi = ht.cg_window(part, DESIGN, ht.HOVER_THROTTLE, 1.0)
+    assert lo < part.d < hi
     out = capsys.readouterr().out
     assert "CG shortfall" in out and "Flight Engineer box move" in out
-    # moving the FE box less (a smaller forward move) leaves the CG aft of the window
-    half = ht.projected_case(0.5)
-    assert half.d > c.d and half.d > ht.cg_window(half, DESIGN, ht.HOVER_THROTTLE, 1.0)[1]
+    # with no move at all the CG is still aft of the window
+    none = ht.projected_case(0.0)
+    assert none.d > ht.cg_window(none, DESIGN, ht.HOVER_THROTTLE, 1.0)[1]
 
 
 def test_a_radial_jet_force_is_minus_the_exhaust_direction_and_unit_length():

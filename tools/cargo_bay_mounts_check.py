@@ -41,8 +41,8 @@ TILT = ("tilt_actuator_bracket_port", "tilt_actuator_bracket_stbd", "tilt_brake_
 # Placed equipment, from tools/cargo_duct_layout_fit.py (run 2026-12-27): X0 X1 Y0 Y1 Z0 Z1
 PLACED = {"Flight Engineer power": (-27, 28, 318, 375, 163, 208),
           "Flight Engineer logic": (-9, 9, 378, 418, 169, 229),
-          "tail speed controller": (-17, 16, 324, 368, 210, 225),
-          "RCS gateway": (19, 32.6, 396, 421.5, 98, 147),
+          "tail speed controller": (21, 36, 308, 341, 88, 132),
+          "RCS gateway": (-17, 8.5, 322, 371, 210.4, 224),
           "winch stack": (-24, 25.5, 331, 370.5, 89, 136),
           "winch servo": (25, 56.9, 348.3, 380.3, 113, 125),
           "winch pawl and solenoid": (-26, -10, 368.5, 407.5, 108.9, 134.6)}

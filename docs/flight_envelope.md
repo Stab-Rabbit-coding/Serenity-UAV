@@ -19,15 +19,15 @@ no payload.
 
 | Quantity | Value | Source |
 | --- | --- | --- |
-| AUW, two cells + payload (governing) | 15.37 lbm (6,972 g); weight 15.37 lbf (68.4 N) | ledger `hover_twin_2200` 14.87 lbm + 8.0 oz payload (`README.md`) |
-| AUW, two cells, no payload | 14.87 lbm (6,745 g); weight 14.87 lbf (66.1 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
-| AUW, three cells, no payload | 15.40 lbm (6,985 g); weight 15.40 lbf (68.5 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
-| Other ledger configurations | `hover_4000` 14.83 lbm (6,727 g), T/W 0.930; `cargo_2800_payload` 15.11 lbm (6,855 g), T/W 0.913; `heaviest_4000_payload` 15.33 lbm (6,954 g), T/W 0.900 | `auw_ledger.json`; V_min at 0° 103.4–105.2 kt in the tool output |
+| AUW, two cells + payload (governing) | 15.37 lbm (7,023 g); weight 15.37 lbf (68.9 N) | ledger `hover_twin_2200` 14.98 lbm + 8.0 oz payload (`README.md`) |
+| AUW, two cells, no payload | 14.98 lbm (6,796 g); weight 14.98 lbf (66.6 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
+| AUW, three cells, no payload | 15.51 lbm (7,036 g); weight 15.51 lbf (69.0 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
+| Other ledger configurations | `hover_4000` 14.94 lbm (6,778 g), T/W 0.923; `cargo_2800_payload` 15.22 lbm (6,906 g), T/W 0.906; `heaviest_4000_payload` 15.44 lbm (7,005 g), T/W 0.893 | `auw_ledger.json`; V_min at 0° 103.8–105.5 kt in the tool output |
 | Nacelle count / layout | 2 (port + starboard), each 2× 64 mm QX QF2822-2300KV EDF in tandem, co-rotating | `tools/auw_ledger.py`; `docs/NACELLE_64MM_VERIFICATION.md` |
 | Rated thrust per fan | 5.23 lbf = 83.60 ozf (2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle; 70 A Open-Secure-ESC | [REF-EDF-003] second sheet, QF2822-2300KV; ESC per OD-3 (2026-11-12), which superseded the 80 A of owner 2026-11-02 (`flight_limits.json` `fan.esc_a` = 70 since 2026-12-15) |
 | Total nacelle thrust | 13.79 lbf (6,257 gf, 61.4 N) | 4 × 83.60 ozf × **0.66 tandem factor** (CFD, owner 2026-12-27: the ledger states what is generated; not yet confirmed on a thrust stand; `flight_limits.json` `fan.tandem_factor`, `tools/auw_ledger.py`) |
-| T/W, two cells + payload | 0.897 | computed (13.79 lbf / 15.37 lbf) |
-| T/W, two cells, no payload | 0.928 | computed (13.79 lbf / 14.87 lbf) |
+| T/W, two cells + payload | 0.891 | computed (13.79 lbf / 15.37 lbf) |
+| T/W, two cells, no payload | 0.921 | computed (13.79 lbf / 14.98 lbf) |
 | Nacelle tilt range | −5° to +135°; **0° = horizontal (cruise)**, 90° = hover | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Wing area (both wings) | 0.2048 ft² = 29.49 in² (19,025 mm²) — planform unchanged | `airframe/openscad/wings/wings_s1223_revo.scad` |
 | Airfoil | **S1223/t17.7 (root) / S1223/t26.7 (tip)** — S1223 camber line, thickness envelope scaled ×1.46 / ×2.20. **NOT an S1223.** | `wings_s1223_revo.scad`; `docs/WING_ATTACH_INTERFACE.md` §4A |
@@ -37,7 +37,7 @@ no payload.
 | Air density (ISA sea level) | ρ = 0.002377 slug/ft³ = 0.0765 lbm/ft³ (1.225 kg/m³) | Standard atmosphere |
 
 > [!WARNING]
-> **The aircraft cannot hover at the computed thrust: T/W 0.90 with payload, 0.93 without**
+> **The aircraft cannot hover at the computed thrust: T/W 0.89 with payload, 0.92 without**
 > (`docs/NACELLE_TANDEM_THRUST_CFD.md`). The table above carries the CFD tandem factor, 0.66. Every
 > hover, tilt and endurance result in the sections below was derived at the retired 0.9 and is void
 > until a thrust fix is chosen. Do not attempt flight.
@@ -92,24 +92,24 @@ V_min(θ)      = 0  (thrust alone supports weight — no minimum airspeed)   oth
 **Critical tilt angle** — above which nacelle thrust alone supports weight
 with zero forward airspeed (θ_hover, solving sin(θ) = W/T):
 
-- Two cells + payload: **θ_hover ≈ 57.4°**
-- Two cells, no payload: θ_hover ≈ 54.7°
+- Two cells + payload: none (T/W 0.89, below 1.0)
+- Two cells, no payload: none (T/W 0.92, below 1.0)
 
 ### V_min table
 
 | Tilt θ | V_min, two cells + payload | V_min, two cells, no payload | Note |
 | --- | --- | --- | --- |
-| −5° (soft limit; mechanical stop −6°) | 112.3 kt (57.8 m/s) | 110.7 kt (56.9 m/s) | Above V_NE (87 kt) |
-| 0° (cruise) | 106.9 kt (55.0 m/s) | 105.2 kt (54.1 m/s) | Wings alone carry the weight; **above V_NE** |
-| 10° | 95.2 kt (49.0 m/s) | 93.3 kt (48.0 m/s) | **Above V_NE** |
-| 20° | 82.4 kt (42.4 m/s) | 80.2 kt (41.2 m/s) | Just below V_NE |
-| 30° | 68.1 kt (35.1 m/s) | 65.5 kt (33.7 m/s) | |
-| 40° | 52.0 kt (26.8 m/s) | 48.4 kt (24.9 m/s) | |
-| 57.4° / 54.7° (θ_hover) | 0 kt | 0 kt | Thrust alone equals weight |
-| 60°–90° | 0 kt | 0 kt | Fully thrust-borne |
-| 120° (backing thrust) | 0 kt (vertical T/W 1.03) | 0 kt (1.06) | |
-| 130° | 0 kt (vertical T/W 0.91) | 0 kt (0.94) | **Thrust alone no longer supports weight** |
-| 135° (`flight_limits.json` tilt max) | 0 kt (vertical T/W 0.84) | 0 kt (0.87) | Below 1.0: the aircraft sinks unless airspeed adds wing lift; hold only briefly |
+| −5° (soft limit; mechanical stop −6°) | 109.7 kt (56.4 m/s) | 108.0 kt (55.6 m/s) | Above V_NE (87 kt) |
+| 0° (cruise) | 105.7 kt (54.4 m/s) | 103.9 kt (53.5 m/s) | Wings alone carry the weight; **above V_NE** |
+| 10° | 97.2 kt (50.0 m/s) | 95.3 kt (49.0 m/s) | **Above V_NE** |
+| 20° | 88.1 kt (45.3 m/s) | 86.0 kt (44.3 m/s) | Two cells + payload is above V_NE (87 kt) |
+| 30° | 78.7 kt (40.5 m/s) | 76.4 kt (39.3 m/s) | |
+| 40° | 69.1 kt (35.5 m/s) | 66.4 kt (34.2 m/s) | |
+| θ_hover | none | none | T/W is below 1.0: no tilt carries the weight on thrust alone |
+| 90° | none (vertical T/W 0.89) | none (0.92) | **Cannot hover** |
+| 120° (backing thrust) | none (vertical T/W 0.77) | none (0.80) | **Thrust alone does not support weight** |
+| 130° | none (vertical T/W 0.68) | none (0.71) | As above |
+| 135° (`flight_limits.json` tilt max) | none (vertical T/W 0.63) | none (0.65) | Below 1.0: the aircraft sinks unless airspeed adds wing lift |
 
 **Important caveat on CL_max — strengthened at Rev S1e.** The 2.0 figure is
 wind-tunnel data at Re ≈ 100,000 for the **unmodified** S1223. This airframe's
