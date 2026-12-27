@@ -979,8 +979,8 @@ Open items (mirrored to root `TODO.md` §0.10.3 by `tools/gen_todo_from_wbs.py`)
     slung flight.
 - [ ] **CARGO-HOOK-STOW** — Belly pocket for the empty hook (owner 2026-12-27; winch spec §3.6.2,
     `tools/cargo_hook_stow_fit.py` PASS). Open: put the pocket in the belly panel and move or re-seat the
-    starboard winch foot, its two bolts and the solenoid column (Theme H, then rerun the duct check); how the
-    winch is inhibited while stowed (owner); print a coupon and measure the snap force and line groove.
+    starboard winch foot, its two bolts and the solenoid column (Theme H, then rerun the duct check); owner to
+    confirm the PROVISIONAL winch inhibit (off unless a cargo flight is set), then firmware; print a coupon and measure the snap force and line groove.
 
 ## §1.6 — Rev Q: Repo-Wide Architecture Propagation
 
