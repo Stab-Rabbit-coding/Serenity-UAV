@@ -139,7 +139,8 @@ def link_at(th: float, mirror=False):
 
 
 def masses() -> dict[str, float]:
-    arm, link, sp = (f().area * T * RHO for f in (arm_outline, link_outline, spacer_outline))
+    arm, link, sp = (p.area * T * RHO
+                     for p in (arm_outline(), link_outline(), spacer_outline()))
     pin = math.pi / 4 * PIN_D ** 2 * STACK * RHO
     return {"arm": arm, "link": link, "spacer": sp, "pin": pin,
             "total": 4 * arm + 3 * link + sp + 4 * pin}

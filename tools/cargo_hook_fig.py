@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Polygon as MplPoly  # noqa: E402
-from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
+from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # type: ignore[import-untyped]  # noqa: E402
 
 import cargo_hook_fit as h  # noqa: E402
 
@@ -99,7 +99,7 @@ def main() -> None:
     knob(axes[3], ball + h.seat(th_n)["pivot_z"])
     axes[3].text(10, 13, "fairlead\n(section)", fontsize=9.5)
     axes[3].text(-23.5, -5, "belly skin", fontsize=9.5)
-    ax: Any = fig.add_axes((0.745, 0.04, 0.25, 0.84), projection="3d")
+    ax3: Any = fig.add_axes((0.745, 0.04, 0.25, 0.84), projection="3d")
     light = np.array([0.4, -0.75, 0.55])
     light /= np.linalg.norm(light)
     tris, cols = [], []
@@ -108,14 +108,14 @@ def main() -> None:
         sh = 0.45 + 0.55 * np.clip(m.face_normals @ light, 0, 1)
         cols.append(np.clip(np.array(c)[None] * sh[:, None] * 1.25, 0, 1))
     pc = Poly3DCollection(np.vstack(tris), facecolors=np.vstack(cols), edgecolors="none")
-    ax.add_collection3d(pc)
-    ax.set_xlim(-22, 22)
-    ax.set_ylim(-22, 22)
-    ax.set_zlim(-36, 24)
-    ax.set_box_aspect((44, 44, 60), zoom=1.45)
-    ax.view_init(18, -58)
-    ax.axis("off")
-    ax.set_title("0.060 in stainless plates,\nfour 1/16 in pins", fontsize=12.5)
+    ax3.add_collection3d(pc)
+    ax3.set_xlim(-22, 22)
+    ax3.set_ylim(-22, 22)
+    ax3.set_zlim(-36, 24)
+    ax3.set_box_aspect((44, 44, 60), zoom=1.45)
+    ax3.view_init(18, -58)
+    ax3.axis("off")
+    ax3.set_title("0.060 in stainless plates,\nfour 1/16 in pins", fontsize=12.5)
     fig.savefig(OUT)
     print("wrote", OUT)
 
