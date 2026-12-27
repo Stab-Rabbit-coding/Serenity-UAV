@@ -5,22 +5,22 @@ U3, R2; KTD2, KTD7).
 
 Every station comes from tools/head_layout_fit.py (single source).  Parts:
 
-  bay_a_cn1_drawer.stl   BONDED.  Floor under CN1 (Z 203..206, Y 62..120),
+  bay_a_cn1_drawer.stl   BONDED.  Floor under CN1 (Z 203..206, Y 60..128),
                          clipped to the hull's inner skin so its edges bond to
-                         the skin; side walls X +-(19.5..21.9) from the floor to
-                         the FC1 shelf (Z 228.5), running aft to Y 146 so the
-                         shelf has a seat over the CN1 run; forward stop wall
-                         at Y 59.5..61.5.  Two M2.5 PGND lug bosses.
-  bay_a_cn1_gate.stl     REMOVABLE.  Low snap bar across CN1's aft end
-                         (Z 206..209) so the cables leave over it.
-  bay_a_fc1_shelf.stl    REMOVABLE.  Floor under FC1 (Z 228.5..230.5,
-                         Y 88..146) screwed to the drawer wall tops (4 x M2.5),
-                         with two slot pairs each side (X +-(22..28)) for two
-                         16 mm cam straps (BATT-STRAP-CAM) over FC1; each
-                         strap wraps the 2 mm plate bridge between its slots.
+                         the skin; side walls X +-(19.5..21.9) up to the FC1
+                         shelf (Z 228.5); forward stop wall with a lip that
+                         holds the carrier's nose down; nut bosses for the two
+                         carrier screws and the four shelf screws.
+  bay_a_cn1_carrier.stl  REMOVABLE.  2 mm plate under the bare CN1 boards.
+                         Boards screw to it on the bench.  It slides forward
+                         under the drawer lip and two #2-56 screws hold its
+                         aft tab, reached from above through the hatch.
+  bay_a_fc1_shelf.stl    REMOVABLE.  2 mm plate under the bare FC1 boards
+                         (Z 228.5..230.5, Y 88..146), 4 x #2-56 into nuts in
+                         the drawer bosses.  It lifts out with the boards on it.
   bay_a_hatch_cover.stl  REMOVABLE.  The canonical bridge-roof panel cut from
-                         the merged hull (spikes and all), 8 x M2.5 clearance
-                         holes.
+                         the merged hull (spikes and all), 8 x #2-56
+                         clearance holes.
   bay_a_hatch_flange.stl BONDED.  6 mm landing flange under the cut's sides
                          (aft of Y 90, clear of the Observer) and aft edge,
                          3 mm under the skin, with 8 insert bosses.  The
@@ -33,20 +33,24 @@ Every station comes from tools/head_layout_fit.py (single source).  Parts:
 SERVICE PATH (R2):
   1. Remove the 8 hatch screws, lift the cover's aft edge and draw it aft
      to free the forward tongue (opening Y 60..137, X +-27).
-  2. FC1: release both cam straps, unplug, lift the FC1 pouch nose-up and out
-     (its aft 9 mm sits under the Y 137 frame; tilt about the aft edge).
-  3. FC1 shelf: remove 4 screws, lift out.
-  4. CN1: unsnap the aft gate, unplug, slide CN1 aft 26 mm (clear of the
-     Observer, which ends at Y 86) and tilt it out through the opening.
+  2. FC1: unplug, remove the 4 shelf screws, lift the nose and draw the
+     FC1 shelf out with its boards (its aft 9 mm sits under the Y 137 frame).
+  3. CN1: unplug, remove the 2 carrier screws, slide the carrier aft 26 mm
+     (clear of the Observer, which ends at Y 86) and tilt it out through the
+     opening.
   Reverse to install.  The Observer stays in place throughout.
+
+Boards: bare PB2-I plus cape, 55 x 35 mm, four corner holes 3 mm in (the same
+stack as cargo_node_hanger.scad).  The foil pouches and cam straps went with
+the off-board EMI hardening (owner, 2026-12-27), and with them the PGND lugs.
 
 Retention load: limit 79.4 g in every direction (the head-cell rail's case,
 docs/BATTERY_MOUNT.md §8), FOS 3.0 -> 3 x 0.058 kg x 79.4 x g0 = 135.5 N per
-node.  The strap/snap/insert allowables are not yet cited: statics are an
-OPEN item (WBS), reported by --statics as PROVISIONAL.
+node.  Every joint is a screw into a nut or plain bearing on plastic, so no
+insert or snap allowable is needed; --statics checks each one.
 
-Material: printable composite first (owner material order); SLS PA12-CF per
-docs/SLS_MATERIAL_SELECTION_3DSYSTEMS.md.
+Material: printable composite first (owner material order); FDM PA12-CF20
+[REF-MAT-019].  Print the plates flat and the drawer on its floor.
 
 Run:
     /usr/bin/python3 tools/gen_bay_a_fwd_mounts.py            # write STLs
@@ -81,17 +85,17 @@ HULL_OUT = os.path.join(REPO, "airframe", "stls", "fuselage",
 SERVICE_PATH = """SERVICE PATH (R2):
   1. Remove the 8 hatch screws, lift the cover's aft edge and draw it aft
      to free the forward tongue (opening Y 60..137, X +-27).
-  2. FC1: release both cam straps, unplug, lift the FC1 pouch nose-up and out
-     (its aft 9 mm sits under the Y 137 frame; tilt about the aft edge).
-  3. FC1 shelf: remove 4 screws, lift out.
-  4. CN1: unsnap the aft gate, unplug, slide CN1 aft 26 mm (clear of the
-     Observer, which ends at Y 86) and tilt it out through the opening.
+  2. FC1: unplug, remove the 4 shelf screws, lift the nose and draw the
+     FC1 shelf out with its boards (its aft 9 mm sits under the Y 137 frame).
+  3. CN1: unplug, remove the 2 carrier screws, slide the carrier aft 26 mm
+     (clear of the Observer, which ends at Y 86) and tilt it out through the
+     opening.
   Reverse to install.  The Observer stays in place throughout."""
 # (also quoted in the module docstring; this constant is the source)
 
 G0 = 9.80665
 LIMIT_G, FOS = 79.4, 3.0
-NODE_KG = 0.058  # PB2-I 13 g + cape (TACCO 40 / Pilot 31) + pouch 5 g, heavier case
+NODE_KG = 0.058  # PB2-I 13 g + cape (TACCO 40 / Pilot 31) + 5 g for screws, heavier case
 
 # Drawer / shelf geometry (mm)
 FLOOR_T, SHELF_T = 3.0, 2.0
@@ -99,16 +103,26 @@ FLANGE_SHIFT = 3.0  # hatch flange depth under the skin (not 2.0: see hatch_part
 WALL_X0, WALL_X1 = 19.5, 21.9  # 1 mm off the pouch side (X 18.5), 2.4 mm wall
 CN1_TOP = h.CN1F_Z0 + clf.NODE_T  # 228
 SHELF_Z0 = CN1_TOP + 0.5  # 228.5
-DRAWER_Y1 = h.FC1F_Y0 + clf.NODE_L  # walls run aft to the FC1 shelf's aft end
+DRAWER_Y1 = h.FC1F_Y0 + clf.NODE_L  # the FC1 shelf's aft end
 STOP_T = 2.0
-GATE_H, GATE_T = 3.0, 2.0
-STRAP_W, SLOT_W = 16.0, 2.0  # 16 mm cam strap; 2 mm slots, 2 mm bridge between
-STRAP_X0, STRAP_X1 = 22.0, 28.0
-STRAP_Y = (h.FC1F_Y0 + 8.0, h.FC1F_Y0 + 34.0)  # strap slot starts (16 mm slots)
+BL, BW, HOLE_IN, STACK = 55.0, 35.0, 3.0, 16.0  # board Y, X, hole inset, PB2-I + cape height
+SO, SO_D = 2.0, 6.0  # standoff height, diameter
+CAR_T, CAR_X = 2.0, 19.25  # CN1 carrier thickness, half-width (0.25 mm off each wall)
+CN1_BY0 = 64.0  # CN1 board forward edge, clear of the lip
+FC1_BY0 = h.FC1F_Y0 + 1.5
+LIP_Y1, LIP_T, LIP_SLIP = 63.7, 1.5, 0.25  # drawer lip over the carrier's nose
+TAB_Y1, TAB_X, TAB_Y = 127.0, 14.0, 123.5  # carrier aft tab end; its screws
+FLOOR_Y1 = 128.0
+SH_X, SH_Y = 24.6, (h.FC1F_Y0 + 4.0, 131.0)  # shelf screws, all inside the hatch opening
+SH_W = 28.5  # shelf half-width
+WALL_Y1 = SH_Y[1] + 5.0  # drawer walls end behind the aft shelf screws
+FLOOR_WIN = (17.5, 78.0, 114.0)  # floor window: half-width, Y range
 # SAE fit 2026-12-12 (owner): #2-56 replaces M2.5 (clearance 0.096 in, insert bore
-# 0.126 in, ASSUMED: verify
-# against the insert datasheet).  Names kept for the callers.
-M25_CLEAR, M25_INSERT, BOSS_D = _fs("2-56").clear, _fs("2-56").insert, 7.0
+# 0.128 in: McMaster 94459A240, 0.157 in long, hole 0.129 in max, read on the product page
+# 2026-12-26 for the winch keeper).  Only the hatch flange uses inserts.  Names kept for callers.
+M25_CLEAR, M25_INSERT, BOSS_D = _fs("2-56").clear, 0.128 * 25.4, 7.0
+NUT_D, NUT_H = _fs("2-56").nut_af / np.cos(np.pi / 6) + 0.3, 1.9
+CSK_D, CSK_H = 0.172 * 25.4, 1.3  # #2 82 deg flat head, ASSUMED: check against the screw
 
 
 def _mesh(m, min_body_mm3=1.0):
@@ -130,9 +144,9 @@ def _mesh_once(m, min_body_mm3=1.0):
     # Slivers are dropped by manifold3d's own decomposition and the result is welded with its
     # merge map, not a positional merge_vertices(), which can fuse a sliver onto the body and
     # break watertightness (0.080 in hull rebuild, 2026-12-12).
-    from manifold3d import Manifold as _M
+    from manifold3d import Manifold as _M, OpType
     keep = [c for c in m.decompose() if c.volume() >= min_body_mm3]
-    m = _M.compose(keep) if len(keep) > 1 else keep[0]
+    m = _M.batch_boolean(keep, OpType.Add) if len(keep) > 1 else keep[0]
     mm = m.to_mesh64()
     faces = np.asarray(mm.tri_verts, dtype=np.int64)
     frm = np.asarray(mm.merge_from_vert, dtype=np.int64)
@@ -170,48 +184,100 @@ def skin_clipped_plate(hull, y0, y1, z0, z1, step=2.0, bite=0.0):
     return m
 
 
+def hexagon(x, y, z0, z1):
+    """Nut pocket with two flats across Y, so a nut slides in along X."""
+    c = trimesh.creation.cylinder(radius=NUT_D / 2, height=z1 - z0, sections=6)
+    c.apply_translation([x, y, 0.5 * (z0 + z1)])
+    return to_man(c)
+
+
+def board_holes(y0):
+    return [(sx * (BW / 2 - HOLE_IN), y) for sx in (1, -1)
+            for y in (y0 + HOLE_IN, y0 + BL - HOLE_IN)]
+
+
+def with_standoffs(m, y0, z0, t):
+    """Standoffs on a plate z0..z0+t; flat-head screws come up from below, nuts on the boards."""
+    for x, y in board_holes(y0):
+        m = m + to_man(cyl("z", x, y, z0, z0 + t + SO, SO_D / 2))
+        m = m - to_man(cyl("z", x, y, z0 - 0.1, z0 + t + SO + 0.1, M25_CLEAR / 2))
+        c = trimesh.creation.cone(radius=CSK_D / 2 + 0.1, height=CSK_D / 2 + 0.1, sections=36)
+        c.apply_translation([x, y, z0 - 0.01])
+        m = m - to_man(c)
+    return m
+
+
 def cn1_drawer(hull):
-    ny0, ny1 = h.CN1F_Y0, h.CN1F_Y0 + clf.NODE_L
-    floor = to_man(skin_clipped_plate(hull, ny0 - STOP_T, ny1, h.CN1F_Z0 - FLOOR_T, h.CN1F_Z0))
+    ny0 = h.CN1F_Y0
+    floor = to_man(skin_clipped_plate(hull, ny0 - STOP_T, FLOOR_Y1, h.CN1F_Z0 - FLOOR_T, h.CN1F_Z0))
     m = floor
     for s in (1, -1):
         x0, x1 = sorted((s * WALL_X0, s * WALL_X1))
-        m = m + to_man(box(x0, x1, ny0 - STOP_T, DRAWER_Y1, h.CN1F_Z0 - FLOOR_T, SHELF_Z0))
+        m = m + to_man(box(x0, x1, ny0 - STOP_T, WALL_Y1, h.CN1F_Z0 - FLOOR_T, SHELF_Z0))
     m = m + to_man(box(-WALL_X1, WALL_X1, ny0 - STOP_T - 0.5, ny0 - 0.5, h.CN1F_Z0, CN1_TOP))
-    # PGND lug bosses (M2.5 insert) on the floor, port and stbd, at the aft
-    # end where the floor is widest (at Y 68 they sank 520 mm^3 into the skin)
+    # bow air passes the stop wall above the lip
+    m = m - to_man(box(-16.0, 16.0, ny0 - 4.0, ny0, h.CN1F_Z0 + 7.0, CN1_TOP - 3.0))
+    # lip over the carrier's nose, carried by the stop wall
+    z = h.CN1F_Z0 + CAR_T + LIP_SLIP
+    m = m + to_man(box(-WALL_X1, WALL_X1, ny0 - 0.51, LIP_Y1, z, z + LIP_T))
+    fx, fy0, fy1 = FLOOR_WIN
+    m = m - to_man(box(-fx, fx, fy0, fy1, h.CN1F_Z0 - FLOOR_T - 1, h.CN1F_Z0 + 0.1))
     for s in (1, -1):
-        b = cyl("z", s * (WALL_X1 + 4.0), ny1 - 10.0, h.CN1F_Z0 - FLOOR_T, h.CN1F_Z0 + 4.0,
-                BOSS_D / 2)
-        m = m + to_man(b) - to_man(cyl("z", s * (WALL_X1 + 4.0), ny1 - 10.0, h.CN1F_Z0 - 0.5,
-                                       h.CN1F_Z0 + 4.1, M25_INSERT / 2))
-    # screw bosses on the wall tops for the FC1 shelf (4 x M2.5 insert)
-    for s in (1, -1):
-        for y in (h.FC1F_Y0 + 4.0, DRAWER_Y1 - 4.0):
-            x = s * 0.5 * (WALL_X0 + WALL_X1)
-            m = m - to_man(cyl("z", x, y, SHELF_Z0 - 6.0, SHELF_Z0 + 0.1, M25_INSERT / 2))
+        # carrier screw: nut pocket open below, filled before the drawer is bonded in
+        m = m + to_man(cyl("z", s * TAB_X, TAB_Y, h.CN1F_Z0 - 4.6, h.CN1F_Z0, 4.5))
+        m = m - to_man(cyl("z", s * TAB_X, TAB_Y, h.CN1F_Z0 - 5, h.CN1F_Z0 + 0.1, M25_CLEAR / 2))
+        m = m - hexagon(s * TAB_X, TAB_Y, h.CN1F_Z0 - 4.7, h.CN1F_Z0 - 4.6 + NUT_H)
+        # weight windows in the wings, ribs every 13 mm, 8 mm of edge left for the bond
+        for y in np.arange(82.0, 119.0, 13.0):
+            w = inner_half_width(hull, y, h.CN1F_Z0 - FLOOR_T + 0.05) - 8.0
+            if w > WALL_X1 + 7.0:
+                x0, x1 = sorted((s * (WALL_X1 + 3.0), s * w))
+                m = m - to_man(box(x0, x1, y, y + 9.0, h.CN1F_Z0 - FLOOR_T - 1, h.CN1F_Z0 + 0.1))
+        # wall windows let cooling air across CN1
+        x0, x1 = sorted((s * (WALL_X0 - 1), s * (WALL_X1 + 1)))
+        for y0, y1 in ((66.0, 84.0), (99.0, 122.0)):
+            m = m - to_man(box(x0, x1, y0, y1, h.CN1F_Z0 + 5.0, SHELF_Z0 - 5.0))
+        # shelf screw bosses: outside the wall, nut slid in from the outboard face
+        for y in SH_Y:
+            x0, x1 = sorted((s * WALL_X0, s * (SH_X + 3.4)))
+            m = m + to_man(box(x0, x1, y - 4.0, y + 4.0, SHELF_Z0 - 7.0, SHELF_Z0))
+            gus = trimesh.Trimesh(vertices=[[s * WALL_X0, y + d, zz] for d in (-4.0, 4.0)
+                                            for zz in (SHELF_Z0 - 15.0, SHELF_Z0 - 6.9)]
+                                  + [[s * (SH_X + 3.4), y + d, SHELF_Z0 - 6.9]
+                                     for d in (-4.0, 4.0)])
+            m = m + to_man(gus.convex_hull)
+            m = m - to_man(cyl("z", s * SH_X, y, SHELF_Z0 - 6.5, SHELF_Z0 + 0.1, M25_CLEAR / 2))
+            m = m - hexagon(s * SH_X, y, SHELF_Z0 - 4.4, SHELF_Z0 - 4.4 + NUT_H)
+            x0, x1 = sorted((s * SH_X, s * (SH_X + 5.0)))
+            af = _fs("2-56").nut_af / 2 + 0.15
+            m = m - to_man(box(x0, x1, y - af, y + af, SHELF_Z0 - 4.4, SHELF_Z0 - 4.4 + NUT_H))
     return _mesh(m - to_man(hull))  # conform: forward of Y ~76 the floor seats ON the chin skin
 
 
-def cn1_gate():
-    ny1 = h.CN1F_Y0 + clf.NODE_L
-    return box(-WALL_X1, WALL_X1, ny1 + 0.5, ny1 + 0.5 + GATE_T, h.CN1F_Z0, h.CN1F_Z0 + GATE_H)
+def cn1_carrier():
+    z0 = h.CN1F_Z0
+    y0 = h.CN1F_Y0 - 0.25
+    m = to_man(box(-CAR_X, CAR_X, y0, TAB_Y1, z0, z0 + CAR_T))
+    m = m - to_man(box(-10.0, 10.0, CN1_BY0 + 8.0, CN1_BY0 + BL - 8.0, z0 - 1, z0 + CAR_T + 1))
+    m = with_standoffs(m, CN1_BY0, z0, CAR_T)
+    for s in (1, -1):
+        m = m - to_man(cyl("z", s * TAB_X, TAB_Y, z0 - 1, z0 + CAR_T + 1, M25_CLEAR / 2))
+    return _mesh(m)
 
 
 def fc1_shelf(hull):
     y0, y1 = h.FC1F_Y0, DRAWER_Y1
     m = to_man(skin_clipped_plate(hull, y0, y1, SHELF_Z0, SHELF_Z0 + SHELF_T, bite=-2.5))
-    for s in (1, -1):
-        for ys in STRAP_Y:
-            # two slots per strap: down slot A, under the plate bridge, up slot B
-            for xa, xb in ((STRAP_X0, STRAP_X0 + SLOT_W), (STRAP_X1 - SLOT_W, STRAP_X1)):
-                x0, x1 = sorted((s * xa, s * xb))
-                m = m - to_man(box(x0, x1, ys, ys + STRAP_W + 0.5, SHELF_Z0 - 0.1,
-                                   SHELF_Z0 + SHELF_T + 0.1))
-        for y in (h.FC1F_Y0 + 4.0, DRAWER_Y1 - 4.0):
-            x = s * 0.5 * (WALL_X0 + WALL_X1)
-            m = m - to_man(cyl("z", x, y, SHELF_Z0 - 0.1, SHELF_Z0 + SHELF_T + 0.1, M25_CLEAR / 2))
-    return _mesh(m)
+    m = m ^ to_man(box(-SH_W, SH_W, y0, y1, SHELF_Z0 - 1, SHELF_Z0 + SHELF_T + 1))
+    m = m - to_man(box(-9.0, 9.0, y0 + 10.0, y1 - 12.0, SHELF_Z0 - 1, SHELF_Z0 + SHELF_T + 1))
+    for s in (1, -1):  # wings only where the screws are
+        for ya, yb in ((SH_Y[0] + 5.0, SH_Y[1] - 6.0), (SH_Y[1] + 5.0, y1 + 1.0)):
+            x0, x1 = sorted((s * 19.0, s * (SH_W + 1)))
+            m = m - to_man(box(x0, x1, ya, yb, SHELF_Z0 - 1, SHELF_Z0 + SHELF_T + 1))
+        for y in SH_Y:
+            m = m - to_man(cyl("z", s * SH_X, y, SHELF_Z0 - 1, SHELF_Z0 + SHELF_T + 1,
+                               M25_CLEAR / 2))
+    return _mesh(with_standoffs(m, FC1_BY0, SHELF_Z0, SHELF_T))
 
 
 def hatch_box():
@@ -262,12 +328,50 @@ def hatch_parts(hull):
     return _mesh(cover), _mesh(flange), _mesh(hull_cut)
 
 
+ALLOW_XY = 86.0 - 6.0  # MPa, in the layers [REF-MAT-019]
+ALLOW_Z = ALLOW_XY / 3.0  # MPa across the layers: ASSUMED, the sheet gives no Z strength
+SCREW_N = 0.0037 * 85e3 * 4.44822  # #2-56 stress area in2 x 85 ksi proof ASSUMED (alloy or 18-8)
+
+
 def statics():
+    """Each load path of one node under the design load F, which already holds FOS 3.0."""
     f = FOS * NODE_KG * LIMIT_G * G0
     print(f"retention design load per node: {FOS} x {NODE_KG} kg x {LIMIT_G} g = {f:.1f} N "
-          f"({f / 4.44822:.1f} lbf) in every direction")
-    print("allowables (cam strap, snap gate, M2.5 insert pull-out, bond shear): NOT CITED -> "
-          "statics PROVISIONAL (open WBS item)")
+          f"({f / 4.44822:.1f} lbf) in every direction, FOS {FOS} included")
+    span = TAB_Y - LIP_Y1
+    ya, yb = CN1_BY0 + HOLE_IN, CN1_BY0 + BL - HOLE_IN
+    aft = f / 2 * ((ya - LIP_Y1) + (yb - LIP_Y1)) / span  # up case, screws; lip takes the rest
+    rows = [
+        ("CN1 lip, up: bending", (f - aft) * (LIP_Y1 - h.CN1F_Y0 + 0.5)
+         / (2 * CAR_X * LIP_T ** 2 / 6), ALLOW_XY),
+        ("CN1 carrier aft tab, up: bending", aft * (TAB_Y - yb)
+         / ((2 * CAR_X - 2 * M25_CLEAR) * CAR_T ** 2 / 6), ALLOW_XY),
+        ("CN1 aft: bearing of 2 screws in the tab", f / (2 * M25_CLEAR * CAR_T), ALLOW_XY),
+    ]
+    (sx, _), out = board_holes(FC1_BY0)[0], 0.0
+    for by in (FC1_BY0 + HOLE_IN, FC1_BY0 + BL - HOLE_IN):  # corner load to the nearest screw
+        arm = min(np.hypot(SH_X - abs(sx), by - y) for y in SH_Y)
+        out = max(out, f / 4 * arm / (12.0 * SHELF_T ** 2 / 6))
+    rows += [
+        ("FC1 shelf, up: bending, board screw to shelf screw", out, ALLOW_XY),
+        ("FC1 shelf screws, side: bearing", f / (4 * M25_CLEAR * SHELF_T), ALLOW_XY),
+        ("nut on its 2.5 mm shelf-boss roof: shear across", f / 4
+         / (np.pi * _fs("2-56").nut_af * 2.5), ALLOW_Z),
+    ]
+    ok = True
+    for name, s, a in rows:
+        ok &= s <= a
+        print(f"  {'PASS' if s <= a else 'FAIL'}  {name}: {s:.1f} MPa ({s * 145.04:,.0f} psi) of "
+              f"{a:.0f} ({a * 145.04:,.0f} psi), {a / s:.1f} x over the FOS {FOS}")
+    t = max(aft / 2, f / 4)
+    ok &= t <= SCREW_N
+    print(f"  {'PASS' if t <= SCREW_N else 'FAIL'}  #2-56 screw tension {t:.0f} N ({t / 4.448:.0f} "
+          f"lbf) of {SCREW_N:.0f} N ({SCREW_N / 4.448:.0f} lbf)")
+    bond = 2 * f / (2 * (FLOOR_Y1 - h.CN1F_Y0) * FLOOR_T)
+    print(f"  OPEN  drawer edge bond: both nodes need {bond:.2f} MPa ({bond * 145.04:.0f} psi) in "
+          "shear; no adhesive data sheet for PA12-CF is held (bench coupon)")
+    if not ok:
+        raise SystemExit("statics FAILED")
     return f
 
 
@@ -289,7 +393,7 @@ def main():
     cover, flange, hull_cut = hatch_parts(hull)
     parts = [
         (cn1_drawer(hull), os.path.join(OUT_DIR, "bay_a_cn1_drawer.stl")),
-        (cn1_gate(), os.path.join(OUT_DIR, "bay_a_cn1_gate.stl")),
+        (cn1_carrier(), os.path.join(OUT_DIR, "bay_a_cn1_carrier.stl")),
         (fc1_shelf(hull), os.path.join(OUT_DIR, "bay_a_fc1_shelf.stl")),
         (cover, os.path.join(OUT_DIR, "bay_a_hatch_cover.stl")),
         (flange, os.path.join(OUT_DIR, "bay_a_hatch_flange.stl")),

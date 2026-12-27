@@ -31,10 +31,10 @@ PITCH = 5.4;
 X_LEFT = -37.0;                  // starboard end of every line
 Y_TOP = 300.0;                   // tops of the first line
 FONT = "Liberation Sans:style=Bold";
-// Line 1: the packs load through this panel, so they cannot be unplugged first.  Power is cut at
-// the arming plug in the roof above the packs (owner, 2026-12-27; WBS HATCH-FAST-1).
+// Line 1: power is cut at the arming plug in the roof (owner, 2026-12-27).  Screws, not quarter
+// turns, since the packs load through the roof hatch (Brief H5 X1; WBS HATCH-FAST-1).
 LINES = ["PULL ROOF ARMING PLUG",
-         "1 TURN 10 STUDS 1/4 TURN",
+         "1 REMOVE 10 SCREWS",
          "2 LOWER LEVEL 0.9 IN",
          "3 TIP STBD EDGE DOWN",
          "4 DRAW OUT, UNPLUG LEADS"];

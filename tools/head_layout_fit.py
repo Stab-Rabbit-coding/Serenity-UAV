@@ -176,7 +176,7 @@ SH_Y0 = 48.0
 # (TACCO) pouch lies FLAT on the centreline partly under the nose Observer,
 # and the FC1 (Pilot) pouch lies flat above CN1's aft end and the battery
 # rail ceiling.  Clearing the side-by-side Bay A lets the twin pack tray run
-# forward from Y 172 to Y 163 (the skin, not equipment, then binds at Zc 191).
+# forward from Y 172 to Y 163 (back at Y 172 since 2026-12-27, for balance).
 # Real-mesh probes 2026-11-01 against the merged head+cargo hull, 1 mm gap:
 #   * CN1 forward-most at Y 62 for Z0 206 (lower: bay insert and chin taper;
 #     higher: the Observer underside);
@@ -199,9 +199,9 @@ PITOT_TURN_Z1 = 237.0
 # it): outboard of the twin tray's port rail wall, Y 160..300.
 PORT_CH_X0, PORT_CH_X1, PORT_CH_Z0, PORT_CH_Z1 = 38.5, 48.5, 193.0, 201.0
 PORT_CH_Y0, PORT_CH_Y1 = 160.0, 300.0
-# Drop from the CN1 run to the port channel: riser + crossover at Y 148..158
-# (forward of the tray stop plate), crossover floor Z 197.
-DROP_Y0, DROP_Z0 = 148.0, 197.0
+# Drop from the CN1 run to the port channel: riser + crossover at Y 146..156
+# (forward of the arming plug socket, Y 156.4), crossover floor Z 197.
+DROP_Y0, DROP_Z0 = 146.0, 197.0
 BUNDLE_NEAR_MAX = 25.0  # mm^3 inside the gap allowed for a harness bundle
 # Access hatch (owner 2026-11-01: joints on canonical lines).  QMx Sheet Six
 # [REF-CAD-003] places the avionics bay forward of the pilot's station with an
@@ -543,7 +543,7 @@ def _bay_a_fwd(L):
         solid=box(-nh, nh, FC1F_Y0, FC1F_Y0 + nl, FC1F_Z0, FC1F_Z0 + nt), gap=1.0,
         note="over CN1's aft end and the rail ceiling (Pilot + PB2-I)")
     # CN1 cables run aft under FC1, above Z 215 so they also clear the twin
-    # tray's rail ceiling (Z 213.9) aft of Y 159, into FC1's cable zone.
+    # tray's rail ceiling (Z 213.9) aft of Y 168, into FC1's cable zone.
     tz0 = 216.0
     cw = (TRUNK_W + COAX_W) / 2  # ring/CAN/RS-485/5 V bundle + TACCO coax side by side
     L["trunk: CN1 run"] = dict(
@@ -558,7 +558,7 @@ def _bay_a_fwd(L):
     # twin tray's port rail wall sits against the skin above Z 205 and the
     # roof falls to Z 216 by Y 280, so nothing passes over or beside the tray.
     # The bundle leaves the CN1 run at its aft end, FORWARD of the tray stop
-    # plate (Y 159): riser down at the centreline, crossover outboard under
+    # plate (Y 168): riser down at the centreline, crossover outboard under
     # the Bay A pouches, short link aft into the port channel's forward end.
     ry0, ry1 = DROP_Y0, DROP_Y0 + 10.0
     L["trunk: riser"] = dict(
@@ -580,9 +580,10 @@ def _bay_a_fwd(L):
     # here once they exist.  Drawer and flange are bonded (skin seat).
     mounts = (
         ("Bay A CN1 drawer", "bay_a_cn1_drawer.stl", True,
-         ("Bay A node CN1 (fwd, flat)", "Bay A CN1 gate", "Bay A FC1 shelf")),
-        ("Bay A CN1 gate", "bay_a_cn1_gate.stl", False,
-         ("Bay A CN1 drawer", "Bay A CN1 cable zone")),
+         ("Bay A node CN1 (fwd, flat)", "Bay A CN1 carrier", "Bay A FC1 shelf",
+          "Bay A CN1 cable zone")),
+        ("Bay A CN1 carrier", "bay_a_cn1_carrier.stl", False,
+         ("Bay A CN1 drawer", "Bay A CN1 cable zone", "Bay A node CN1 (fwd, flat)")),
         ("Bay A FC1 shelf", "bay_a_fc1_shelf.stl", False,
          ("Bay A CN1 drawer", "Bay A node FC1 (raised, flat)")),
         ("Bay A hatch flange", "bay_a_hatch_flange.stl", True, ()),

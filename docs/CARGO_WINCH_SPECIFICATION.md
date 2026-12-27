@@ -239,7 +239,7 @@ positive-stop shoulder — no friction-only fits.
 | `cargo_winch_clutch_collar.stl` | 0.06 oz (1.8 g) | Clutch spring seat; print flat |
 | `cargo_winch_pawl.stl` | 0.01 oz (0.4 g) | Locking pawl; print flat |
 | `cargo_winch_dog_coupler.stl` | 0.01 oz (0.3 g) | Lost-motion servo coupler; print on end |
-| `cargo_winch_fairlead.stl` | 0.11 oz (3 g) | Line exit guide, 0.39 in (10 mm) throat radius; to gain the hook socket (§3.6.2) |
+| `cargo_winch_fairlead.stl` | 0.09 oz (2.6 g) | Line exit and hook socket: a 40° cone, 0.45 in (11.3 mm) mouth radius, into a 0.22 in (5.7 mm) radius bore. Keeps the retracted hook shut; three #4-40 screws |
 
 Material: FDM PA12-CF (OD-26, OD-27).
 
@@ -398,10 +398,10 @@ geometry and is the gate (PASS 2026-12-27); `--figure` draws the figure.
 | Strength | factor 18 on yield [REF-MAT-006] at 2.37 lbf (10.55 N), the top of the clutch's shed range |
 | Stowed | hangs 1.45 in (37 mm) below the belly skin |
 
-Socket asked of the fairlead, from the belly's outside face (not yet drawn, WBS
+Socket asked of the fairlead, from the belly's outside face (drawn 2026-12-27, WBS
 CARGO-HOOK; the envelope passes the duct layout check, provisional): mouth radius 0.446 in (11.32 mm); cone at 40° half angle to 0.264 in (6.70 mm);
 bore radius 0.224 in (5.70 mm) to 0.705 in (17.9 mm); line lip to 0.823 in (20.9 mm). The hook seats and
-locks in Theme H's drawn fairlead mesh (checked 2026-12-27; mesh not yet on main).
+locks in Theme H's drawn fairlead mesh (checked 2026-12-27).
 The friction angle needs a test on the printed cone.
 
 > **WARNING:** The simple claw grips again if the line is reeled in with the knob still inside it.

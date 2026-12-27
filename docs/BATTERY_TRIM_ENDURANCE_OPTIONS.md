@@ -121,9 +121,9 @@ band.
 
 | Item | Where |
 | --- | --- |
-| Pack band | 69.5 W × 41.0 H, Zc 191, Y 163–283 (Bay A forward, 2026-11-01; was Y 172–292). Both packs lie flat; the lanes are at X ±17.4. |
-| Tray | Ceiling, walls bonded to the skin (seat ≤ 52 mm³), full floor, and a forward stop at Y 159–163 (was Y 168–172). |
-| Loading | Each pack is lifted in on its own sled through the open clamshell doors, with the payload out. It slides forward on the centreline corridor (\|X\| ≤ 17.75, Y 292–400, Zc 189.5), climbs a 1.5 mm ramp, then steps sideways into its lane. |
+| Pack band | 69.5 W × 41.0 H, Zc 191, Y 172–292 (2026-12-27, for balance; Y 163–283 from 2026-11-01). Both packs lie flat; the lanes are at X ±17.4. |
+| Tray | Ceiling, walls bonded to the skin (seat ≤ 52 mm³), full floor, and a forward stop at Y 168–172. |
+| Loading | Each pack is lifted in on its own sled through the open clamshell doors, with the payload out. It slides forward on the centreline corridor (\|X\| ≤ 17.75, Y 292–400, Zc 189.5), climbs a 1.5 mm ramp, then steps sideways into its lane. **BLOCKED (2026-12-27):** the Flight Engineer power box at Y 318 leaves 1.0 in (26 mm) behind the tray mouth, and a pack is 1.34 in (34 mm) at its thinnest. Owner choice pending (WBS PACK-LOAD). |
 | Retention | A hinged aft gate. It has a pocket for each sled tail tab, which holds each pack fore/aft and laterally. |
 | Nose avionics trunk | Rerouted to a port side channel at X 38.5–48.5, Z 193–201. |
 | Optional third pack | The bare Tattu 6S 1600 (70 × 42 × 41 mm) fits only at Y ≈ 302–372, Zc 190, with 1 mm to the cargo roof above and the payload envelope below. There is no room for a sled or strap: with 1.5 mm of retention allowance it hits the roof or the payload. It does not block the payload, the hoist lines, the winch or the Observer tray, but it sits in the loading corridor, so it comes out first and goes in last. Observer line of sight not yet checked. A third 2200 does not fit (108 mm of room, needs 120). |

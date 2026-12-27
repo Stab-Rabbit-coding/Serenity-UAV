@@ -1424,7 +1424,7 @@
       "archived": false
     },
     "airframe/openscad/fuselage/twin_pack_tray.scad": {
-      "description": "twin_pack_tray.scad -- twin flat battery tray, sleds and aft gate for two",
+      "description": "twin_pack_tray.scad -- twin flat battery tray for two Tattu R-Line 6S 2200 packs forward of the",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2977,7 +2977,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/generate_cargo_mounts.py": {
-      "description": "generate_cargo_mounts.py",
+      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See CLAUDE.md.",
       "tags": [
         "structural"
       ],
@@ -3108,7 +3108,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl": {
+    "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -3116,7 +3116,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/fuselage/head/bay_a_cn1_gate.stl": {
+    "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -3181,6 +3181,30 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/head/pack_hatch.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/head/pack_hatch_rail_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/head/twin_pack_gate.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -3198,7 +3222,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/head/twin_pack_tray.stl": {
-      "description": "STL mesh (binary)",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -10913,7 +10937,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (284 items)",
+      "description": "Bill of materials, CSV (288 items)",
       "tags": [
         "bom",
         "specification"
@@ -11251,7 +11275,8 @@
     "docs/BAY_A_FWD_LAYOUT.md": {
       "description": "Bay A Forward \u2014 Layout, Mounts, Routes, and Access",
       "tags": [
-        "documentation"
+        "documentation",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -12086,13 +12111,6 @@
       ],
       "archived": false
     },
-    "docs/figures/arming_plug.png": {
-      "description": "Rendered image / reference photo",
-      "tags": [
-        "documentation"
-      ],
-      "archived": false
-    },
     "docs/figures/battery_bay_twin_tray.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -12166,6 +12184,27 @@
       "archived": false
     },
     "docs/figures/brief_h4_het_vs_qx.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h5.json": {
+      "description": "JSON data (9 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h5_fe.json": {
+      "description": "JSON data (8 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h5_six_checks.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -12757,6 +12796,13 @@
       "archived": false
     },
     "docs/figures/odb_theme_n_f.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/pack_hatch.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -17986,6 +18032,27 @@
       ],
       "archived": false
     },
+    "tools/brief_h5_fe.py": {
+      "description": "brief_h5_fe.py -- voxel finite element comparison of the forward hull with the roof cut.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h5_fig.py": {
+      "description": "brief_h5_fig.py -- six-check sheet for Brief H5 (how the battery packs get in).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h5_pack_access.py": {
+      "description": "brief_h5_pack_access.py -- numbers for Brief H5: how the battery packs get into the head.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_h_esc_skin_fig.py": {
       "description": "brief_h_esc_skin_fig.py -- six-check figure for Owner Decision Brief H (ESC bays, true skin).",
       "tags": [
@@ -18425,7 +18492,8 @@
     "tools/gen_bay_a_fwd_mounts.py": {
       "description": "gen_bay_a_fwd_mounts.py -- Bay A forward node mounts and the canonical",
       "tags": [
-        "build-tooling"
+        "build-tooling",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -18493,6 +18561,13 @@
       "tags": [
         "build-tooling",
         "security"
+      ],
+      "archived": false
+    },
+    "tools/generate_pack_hatch.py": {
+      "description": "generate_pack_hatch.py -- roof hatch for the flight packs, and its bonded frame (hull frame, mm).",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -20347,7 +20422,6 @@
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
-      "docs/figures/arming_plug.png",
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/belly_panel_fastener_fit.png",
       "docs/figures/belly_panel_mark.png",
@@ -20359,6 +20433,9 @@
       "docs/figures/brief_h2_six_checks.png",
       "docs/figures/brief_h3_six_checks.png",
       "docs/figures/brief_h4_het_vs_qx.png",
+      "docs/figures/brief_h5.json",
+      "docs/figures/brief_h5_fe.json",
+      "docs/figures/brief_h5_six_checks.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -20441,6 +20518,7 @@
       "docs/figures/odb_theme_n_d.png",
       "docs/figures/odb_theme_n_e.png",
       "docs/figures/odb_theme_n_f.png",
+      "docs/figures/pack_hatch.png",
       "docs/figures/trunnion_interface_angular.png",
       "docs/figures/trunnion_interface_brief.json",
       "docs/figures/trunnion_interface_current.png",
@@ -20956,6 +21034,7 @@
       "avionics/rev-s1/WBS.md",
       "docs/AVIONICS_PB2_REDESIGN.md",
       "docs/BATTERY_MOUNT.md",
+      "docs/BAY_A_FWD_LAYOUT.md",
       "docs/ETHERNET_PHY_TRADE.md",
       "docs/FIRST_FLIGHT_READINESS.md",
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
@@ -20994,6 +21073,7 @@
       "tools/TOOL_REFERENCE.md",
       "tools/build_pm_data.py",
       "tools/cg_mass_reduction_study.py",
+      "tools/gen_bay_a_fwd_mounts.py",
       "tools/gen_todo_from_wbs.py",
       "tools/middle_layout_fit.py",
       "tools/nacelle_mass_cg.py",
@@ -21807,8 +21887,8 @@
       "airframe/stls/fuselage/dorsal_antenna_fin.stl",
       "airframe/stls/fuselage/generate_conforming_collars.py",
       "airframe/stls/fuselage/generate_wing_root_flange.py",
+      "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl",
       "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl",
-      "airframe/stls/fuselage/head/bay_a_cn1_gate.stl",
       "airframe/stls/fuselage/head/bay_a_fc1_shelf.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_cover.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_flange.stl",
@@ -21816,6 +21896,9 @@
       "airframe/stls/fuselage/head/head_cell_catch.stl",
       "airframe/stls/fuselage/head/head_cell_rail.stl",
       "airframe/stls/fuselage/head/head_cell_sled.stl",
+      "airframe/stls/fuselage/head/pack_hatch.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_port.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl",
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
@@ -22229,8 +22312,8 @@
       "airframe/stls/fuselage/cargo/void_former_cargo_node_bay.stl",
       "airframe/stls/fuselage/cargo_middle_splice_collar.stl",
       "airframe/stls/fuselage/dorsal_antenna_fin.stl",
+      "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl",
       "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl",
-      "airframe/stls/fuselage/head/bay_a_cn1_gate.stl",
       "airframe/stls/fuselage/head/bay_a_fc1_shelf.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_cover.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_flange.stl",
@@ -22238,6 +22321,9 @@
       "airframe/stls/fuselage/head/head_cell_catch.stl",
       "airframe/stls/fuselage/head/head_cell_rail.stl",
       "airframe/stls/fuselage/head/head_cell_sled.stl",
+      "airframe/stls/fuselage/head/pack_hatch.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_port.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl",
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
@@ -24593,6 +24679,9 @@
       "tools/brief_h1_fig.py",
       "tools/brief_h2_fig.py",
       "tools/brief_h3_thrust.py",
+      "tools/brief_h5_fe.py",
+      "tools/brief_h5_fig.py",
+      "tools/brief_h5_pack_access.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_het_vs_qx.py",
       "tools/brief_j_aft_lug_fig.py",
@@ -24663,6 +24752,7 @@
       "tools/generate_arming_plug.py",
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
+      "tools/generate_pack_hatch.py",
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",

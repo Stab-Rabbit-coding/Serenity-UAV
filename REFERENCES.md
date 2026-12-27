@@ -1173,7 +1173,7 @@ REF-SENSOR-053 / REF-SENSOR-054) and XO (PRTR5V0U2X).
 | **Retrieved** | 2026-12-27 (Claude Opus 5.6, PDF read directly) |
 | **Values read** | Ultimate tensile strength 150 lbf, working strength 100 lbf; stud grip step 0.015 in; 5R2 receptacle 1.02 x 0.38 in maximum, rivets 0.750 in apart, frame hole 0.305 to 0.315 in, 0.21 lb per 100; panel hole for retaining-ring studs 0.205 to 0.239 in by panel thickness; 5S3 ring 0.02 lb per 100 |
 | **Limits** | No stud weight and no price on the sheet; strengths are for the metal parts, not a printed frame |
-| **Used in** | `tools/belly_panel_fastener_fit.py`, WBS HATCH-FAST-1 |
+| **Used in** | `tools/belly_panel_fastener_fit.py`, `tools/generate_pack_hatch.py`, `docs/THEME_H_DECISION_BRIEFS.md` Brief H5, WBS HATCH-FAST-1 and PACK-LOAD |
 
 ---
 

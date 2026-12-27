@@ -25,7 +25,7 @@ Components generated (all to thingverse-serenity/files-hollowed-18in/):
     cargo_winch_clutch_collar.stl   -- Spring collar, pinned to the tube (PA12-CF, 1)
     cargo_winch_pawl.stl            -- Ratchet pawl, locks only (PA12-CF, print 1)
     cargo_winch_dog_coupler.stl     -- Lost-motion servo-to-tube dog (PA12-CF, print 1)
-    cargo_winch_fairlead.stl        -- Line exit fairlead (PETG, print 1)
+    cargo_winch_fairlead.stl        -- Fairlead and hook socket (PA12-CF20, print 1)
     cargo_door_servo_bracket.stl    -- SG90 bracket, clamshell door actuator (CF-PETG, print 1)
     cargo_release_servo_bracket.stl -- SG90 bracket, payload release (CF-PETG, print 1)
     cargo_drv8833_tray.stl          -- DRV8833 H-bridge PCB tray (PETG, print 1)
@@ -320,9 +320,17 @@ SPLINE_BORE_D = 4.95                                # REF-SENSOR-071 6-9: 25T, O
 SPLINE_X = (25.0, 28.4)                             # REF-SENSOR-071 9: 3.4 mm spline
 DOG_EAR_W, DOG_SLOT_W = 2.4, 2.9                    # coupler ears in the tube's end slots
 HORN_SCREW_R = 1.25                                 # M2.3 x 5 horn screw, 6-13
-FAIRLEAD_THROAT_D, FAIRLEAD_LIP_R = 3.0, 10.0       # spec 3.3 "10 mm throat radius"
-FAIRLEAD_BOSS_R, FAIRLEAD_H = 8.0, 10.0             # cargo_duct_layout_fit FAIRLEAD_R/H
-FAIRLEAD_FLANGE_R, FAIRLEAD_FLANGE_T = 14.0, 2.0    # ASSUMED bolt flange on the panel
+# Fairlead = socket that keeps the retracted cargo hook shut (owner 2026-12-27).  Heights are above
+# the belly skin's OUTSIDE face; profile agreed with tools/cargo_hook_fit.py.
+SOCK_MOUTH_R, SOCK_BORE_R = 11.32, 5.70
+SOCK_CONE_DEG, SOCK_CONE_H, SOCK_BORE_H = 40.0, 6.70, 17.9
+SOCK_WALL, SOCK_LIP_R = 1.6, 3.0                    # lip for the line, above the straight bore
+SOCK_TAB_T, SOCK_TAB_R = 2.0, 4.5                   # tabs lie on the panel's inside face
+SOCK_SKIN_T = 2.0                                   # belly panel skin
+SOCK_SCREWS = ((-13.0, -10.9), (13.0, -10.9), (-5.0, 16.4))     # #4-40, clear of the winch feet
+NO4_CLR = 3.264                                     # #4 close clearance, 0.1285 in
+FAIRLEAD_DY = 17.1                                  # drum axle Y 356.5 aft of the pivot, Y 339.4
+SOCK_FOOT_CLR = 1.0                                 # gap to the starboard winch foot
 
 
 def disc_x(r, x0, x1, bore=0.0):
@@ -507,6 +515,8 @@ def make_winch_pedestal_stbd():
         block(SOL_X - 8, SOL_X + 8, SOL_FACE_Y, SOL_FACE_Y + 20, -WINCH_AXLE_H, SOL_Z + 1.0))
     return bsub(
         body,
+        moved(cyl(_socket_outer(SOCK_SKIN_T) + SOCK_FOOT_CLR, 20.0),             # hook socket
+              _T(0, -FAIRLEAD_DY, -WINCH_AXLE_H)),
         moved(cyl_y(SPRING_POCKET_D / 2, 10.0), _T(-12.5, seat0 - 5.0, SPRING_Z)),
         moved(cyl_x(PIVOT_CLR_R, 20.0), _T(-14.35, py, pz)),
         block(SOL_X - SOL_W / 2 - 0.15, SOL_X + SOL_W / 2 + 0.15, SOL_FACE_Y - 0.1, SOL_FACE_Y + 26,
@@ -588,29 +598,35 @@ def winch_hardware():
 LINE_X = 0.0                                         # winch_packaging_fit.WINCH_X
 
 
-def _fairlead_boss():
-    r0 = FAIRLEAD_THROAT_D / 2
-    h = FAIRLEAD_H
-    n = 12
-    inner = []                       # inner wall: arc of radius FAIRLEAD_LIP_R, top to bottom
-    for i in range(n + 1):
-        z = h - h * i / n
-        dz = z - h / 2
-        inner.append((r0 + FAIRLEAD_LIP_R - math.sqrt(max(FAIRLEAD_LIP_R ** 2 - dz ** 2, 0.0)), z))
-    # closed, counter-clockwise in (r, z) so the revolved solid has outward normals
-    prof = [(FAIRLEAD_BOSS_R, h)] + inner + [(FAIRLEAD_BOSS_R, 0.0), (FAIRLEAD_BOSS_R, h)]
-    return trimesh.creation.revolve(np.array(prof), sections=64)
+def _socket_outer(z):
+    """Outside radius of the socket cone at height z (wall SOCK_WALL square to the cone)."""
+    a = math.radians(SOCK_CONE_DEG)
+    return max(SOCK_MOUTH_R - z * math.tan(a) + SOCK_WALL / math.cos(a), SOCK_BORE_R + SOCK_WALL)
 
 
 def make_winch_fairlead():
-    """Fairlead boss through the belly panel under the tilt pivot on the centreline: throat 3 mm
-    with a 10 mm lip radius flaring to both faces (spec 3.3), bolt flange on the panel (FM3)."""
-    t = FAIRLEAD_FLANGE_T
-    flange = moved(cyl(FAIRLEAD_FLANGE_R, t), _T(0, 0, t / 2))
-    hole = cyl(FAIRLEAD_THROAT_D / 2 + 1.4, t * 3)
-    bolts = [moved(cyl(M3_CLR / 2, t * 3), _T(11.0 * math.cos(a), 11.0 * math.sin(a), 0))
-             for a in (0.0, 2 * math.pi / 3, 4 * math.pi / 3)]
-    return bunion(_fairlead_boss(), bsub(flange, hole, *bolts))   # part frame; sits at LINE_X
+    """Fairlead and hook socket through the belly panel under the tilt pivot.  A smooth cone meets
+    the bore with no step; at full retraction it blocks the hook's linkage elbows from swinging
+    out.  It holds nothing: with the line free, hook and load fall out.  Three tabs on the panel's
+    inside face, #4-40 screws from outside.  Part frame: X, Y about the line, Z 0 = outside face."""
+    r_b, r_o, lip = SOCK_BORE_R, SOCK_BORE_R + SOCK_WALL, SOCK_LIP_R
+    top = SOCK_BORE_H + lip
+    arc = [(r_b + lip * (1 - math.cos(t)), SOCK_BORE_H + lip * math.sin(t))
+           for t in np.linspace(0.0, math.pi / 2, 9)]
+    z_o = (_socket_outer(0.0) - r_o) / math.tan(math.radians(SOCK_CONE_DEG))
+    prof = ([(SOCK_MOUTH_R, 0.0), (_socket_outer(0.0), 0.0), (r_o, z_o), (r_o, SOCK_BORE_H - 1.0),
+             (r_b + lip, top - 1.2)] + arc[::-1] + [(r_b, SOCK_CONE_H), (SOCK_MOUTH_R, 0.0)])
+    body = trimesh.creation.revolve(np.array(prof), sections=128)
+    z0, t = SOCK_SKIN_T, SOCK_TAB_T
+    tabs = []
+    for x, y in SOCK_SCREWS:
+        d = math.hypot(x, y)
+        arm = moved(box(d, 2 * SOCK_TAB_R, t), _T(d / 2, 0, z0 + t / 2), _Rz(
+            math.degrees(math.atan2(y, x))))
+        tabs += [arm, moved(cyl(SOCK_TAB_R, t), _T(x, y, z0 + t / 2))]
+    core = moved(cyl(_socket_outer(z0 + t) - 0.5, 3 * t), _T(0, 0, z0 + t / 2))
+    holes = [moved(cyl(NO4_CLR / 2, 4 * t), _T(x, y, z0 + t / 2)) for x, y in SOCK_SCREWS]
+    return bunion(body, bsub(bunion(*tabs), core, *holes))
 
 
 WINCH_REV_S_PARTS = (

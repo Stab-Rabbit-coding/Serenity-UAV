@@ -420,6 +420,240 @@ Regenerate: `tools/hull_skin_thin.py`, `tools/hull_foam_fit.py`, `tools/hull_foa
 
 The tandem fan thrust brief is parked in Theme N (owner, 2026-12-27): `docs/THEME_N_DECISION_BRIEFS.md`, Brief H3.
 
+## Brief H5 — How the battery packs get in (2026-12-27)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation produced with this skill **must be independently reviewed
+> and accepted by a properly qualified individual** — a licensed Professional Engineer or an
+> equivalently qualified authority for the jurisdiction and discipline — **before it is applied to
+> any system carrying risk to life or safety.**
+
+> [!CAUTION]
+> **This skill informs engineering judgment; it does not replace it.** Applying unreviewed results
+> to real equipment or hardware — even where no life-safety risk exists — carries a risk of
+> equipment damage or property loss.
+
+**OWNER DECISION 2026-12-27: X1, roof hatch one pack wide, port side.** Drawn the same day
+(`tools/generate_pack_hatch.py`; figure below). Four things changed from the brief while drawing it:
+
+- **The tray lid is gone.** A lid bolted across the port half does not close the hoops again (factor of safety 1.1 to 1.4). A
+  fixed plate at each end of the tray stops the sway instead, and two straps hold the port pack: 3.27 or better against 3.0.
+- **The quarter turns sit on two ears along the starboard edge,** at Y 7.8 and 10.0 in (198 and 254 mm). At the aft edge the tray is
+  only 0.04 in (1 mm) under the roof. The hatch tilts up on its port tongues and draws off to starboard.
+- **The frame is two rails,** not a ring. The arming socket's aft wall is the forward sill, the tray's top bar the aft one.
+- **The arming plug** went to Y 6.4 in (163 mm), and is slimmer fore and aft to clear the nose wiring.
+
+Bay stress with the drawn parts (same method as check 3, hatch and plug carrying nothing): 2,764 / 3,174 psi (19 / 22 MPa) down and
+side, 9,997 psi (69 MPa) nose-on, each a little below the X1 column. The nose-on case is still over the limit, as it is for the closed hull.
+Mass: rails, straps, fasteners and seal 1.3 oz (38 g), less the retired sleds and gate and a lighter plug. The hover CG takes a
+0.14 oz (4 g) tail weight, now in the ledger. The text below is the brief as decided.
+
+![Pack hatch as drawn](figures/pack_hatch.png)
+
+**Question.** How do the two packs get into the head, and what does that do to the roof antennas and
+to the belly panel's fasteners?
+
+**Trigger.** WBS PACK-LOAD (2026-12-27, build-blocking): the Flight Engineer power box leaves 1.0 in
+(26 mm) behind the tray, and a pack is 1.34 in (34 mm) at its thinnest.
+
+**If nothing is decided.** The aircraft cannot be loaded. The hatch seal, the chin node shelf and the
+build guide wait too.
+
+**Bound by.** Canonical outer shape kept; roof arming plug (owner, 2026-12-27); winch and Cargo Observer
+on the belly panel (H1-B); 0.079 in (2.0 mm) wall, no foam (H2); 79.4 g crash load in every direction
+(plan `2026-10-26-001` R7); SAE fasteners; hover CG window.
+
+**Bottom line.** Recommend **X1, a roof hatch one pack wide**, port side, with a
+bonded frame. The first pack lifts out, then the second slides across and follows it. The belly panel then
+opens only for maintenance and should change from quarter turns to **screws**. No hull is cut until
+a fit gauge, the tray lid check and a load test pass.
+
+### What we measured
+
+1. **The belly is not a real way in.** A search over position and tilt finds no path with only the power box out,
+   so a quick-release power box does not solve it. The least that has to come out, besides the panel and winch, is
+   **four things: the Flight Engineer power and logic boxes, the RCS gateway and one aft flight-control node**.
+   The model uses plain boxes, tilts the pack but does not roll it, and counts no wires.
+2. **The packs lift straight out of the roof.** One pack needs a seam 1.6 x 4.9 in (41.5 x 125 mm), Y 6.7 to
+   11.7 in (171 to 296 mm), X 0.14 in (3.5 mm) starboard to 1.5 in (38 mm) port. The gap between the lips is 1.40 in
+   (35.5 mm) for a 1.34 in (34 mm) pack, and against the tray wall that leaves 0.02 in (0.6 mm) a side. Lengthwise
+   there is 0.12 in (3 mm) in all, after the pack moves 0.04 in (1 mm) aft. Leads need room too, so the seam will
+   likely have to grow. A printed gauge with real packs and leads settles it.
+   The tray has no wall between the packs, so the second one can slide over.
+3. **The hull is narrower than the seam at the neck.** At Y 7.2 to 7.8 in (182 to 199 mm) the port seam runs
+   out through the shoulder, so the hatch wraps over it. X1 does this on one side, X2 on both.
+4. **The arming plug as drawn is in the way** of the front 0.7 in (17 mm) of the packs, and no tilt gets a pack past
+   it. It has to move 0.45 in (11.5 mm) forward, with its four contacts in one row.
+
+### What about the antennas and other devices on top?
+
+Nothing is fixed over the packs yet, but two old bookings are:
+
+| Roof item | Station | With a roof hatch |
+| --- | --- | --- |
+| Bay A hatch | Y 2.4 to 5.4 in (60 to 137 mm) | clear |
+| Arming plug | drawn Y 6.3 to 7.6 in (159 to 193 mm) | moves forward, next to the hatch |
+| 49 MHz wire | ledger: roof centerline; WBS 2026-06-22: both flanks | keep the flank route |
+| Antenna fin | ledger ESTIMATE Y 12.0 in (306 mm), never placed | place it aft of Y 12.6 in (320 mm) |
+| GNSS cups | Y 15.5 to 17.0 in (393 to 431 mm); a move forward is planned (TEDF-07) | clear either way |
+| TACCO antennas (3) | not placed (BAYA-FWD-11) | keep off the hatch; X1 leaves starboard roof free |
+| Tail-end SMA stations | aft of Y 17 in (436 mm) | clear |
+
+Rule for all: **no antenna, wire or device mounts on the hatch**, so it comes off with no lead attached. The unplaced
+antennas are not proven to fit elsewhere; that check comes with BAYA-FWD-11.
+
+### Options
+
+- **X1 Roof hatch, one pack wide** — the roof surface itself becomes the panel. Tongues along the sides, two
+  quarter turns at the aft edge. A bonded frame, up to 0.20 in (5 mm) deep square to the skin and 0.35 in (9 mm) wide,
+  runs round the opening; it thins over the aft end of the tray. The hatch is counted as carrying no load.
+  The tray keeps a removable lid over the port pack.
+- **X2 Roof hatch, both packs wide, keyed** — 3.0 x 4.9 in (76 x 125 mm). The hatch has to carry hull load through close-fitting
+  teeth, about 200 lbf (900 N) a side, or the hull is much weaker.
+- **X3 Boxes come out through the belly** — quick disconnects on the four items in finding 1. No hull change.
+- **X4 Packs stay in** — fitted at build, charged in place through the arming socket and a balance lead.
+- **Dropped:** moving the power box (the layout tool finds no other place); a shorter hatch aft of the present plug (a pack
+  cannot tilt out); the Bay A hatch (2.1 x 3.0 in (54 x 77 mm), two nodes under it); no arming plug at all (the last
+  connector would be joined with the hatch open and the fans live).
+
+### Six checks
+
+![Brief H5: the six checks](figures/brief_h5_six_checks.png)
+
+| Check | X1 one pack wide | X2 both wide, keyed | X3 boxes out | X4 packs stay in |
+| --- | --- | --- | --- | --- |
+| **1 Statics and dynamics** (79.4 g x 1.5) | At Y 9.9 in (252 mm): shear 271 lbf (1,205 N), bending 891 lbf-in (101 N-m), side twist 993 lbf-in (112 N-m) | same | same loads, closed roof | as X3 |
+| **2 Function** (pack change) | Plug, 2 fasteners, hatch, tray lid, unplug, lift, slide, lift | Plug, 4 fasteners, hatch, tray lid, unplug, lift both | Plug, belly panel with winch, four boxes and their leads, then the packs | None in the field; wait for the charge |
+| **3 Structure**, down / side, against 6,237 psi (43 MPa) | 2,958 / 3,257 psi (20 / 22 MPa) | 2,305 / 2,480 psi (16 / 17 MPa); if the teeth are loose 2,953 / 3,367 psi | 3,359 / 3,108 psi (23 / 21 MPa) | as X3 |
+| **3 Structure**, nose-on, no bow crush counted | 10,494 psi (72 MPa), **over** | 10,824 psi (75 MPa), **over**; loose 16,231 psi | 7,792 psi (54 MPa), **over** | as X3 |
+| **4 Interactions** | Plug and fin move, rain seal | same, and every roof antenna loses more room | High-current joints opened at every flight | Damaged or swollen pack means the X3 teardown |
+| **4 Reaching the chin node** (Theme A, under the tray) | Driver through the tray floor reaches the port screws only | Reaches both sides | Under the tray, from aft | as X3 |
+| **5 Weight** | +0.7 oz (+20 g) | +1.1 oz (+32 g) | +2.8 oz (+80 g) ESTIMATE | +0.7 oz (+20 g) ESTIMATE |
+| **5 CG aft of pivot**, now / with Theme A cuts; window starts at 0.050 in (1.27 mm) | 0.040 / 0.044 in (1.02 / 1.13 mm), **outside**; 0.3 / 0.2 oz (9 / 6 g) at the tail fixes it | 0.033 / 0.037 in (0.84 / 0.95 mm), **outside**; 0.5 / 0.4 oz (13 / 10 g) | 0.071 / 0.075 in (1.80 / 1.91 mm), inside at 80 to 100 % throttle, past the 60 % edge | 0.038 / 0.042 in (0.96 / 1.07 mm), **outside**; 0.4 / 0.3 oz (10 / 8 g) |
+| **6 Canonical shape** | Surface unchanged; one seam, two flush heads | one longer seam, four heads | none | none |
+
+**How to read check 3.** The stress is the level that 99.5 % of the material beside the opening stays under, from a finite
+element model of 1 x 2 x 1 mm bricks. Without a frame the wide opening goes to 6,701 psi (46 MPa) in a side crash. With a
+frame, X1 comes out level with today's closed roof. If its hatch is given teeth as well, X1 drops to
+2,414 / 2,354 psi (17 / 16 MPa), as good as X2; worth drawing, but not counted on. A few single bricks at corners read higher, up to 13,500 psi (93 MPa) in
+X1 and 12,500 psi (86 MPa) in the closed hull; the brick steps make those unreliable. So this **compares** the options well
+but does **not** prove any of them.
+
+**Nose-on.** Even today's closed hull is over the limit if the nose is taken as rigid and the whole aircraft piles up behind
+it. A real bow crushes first and lowers that load. That is an existing question for the hull, but X1 makes it worse: by about a
+third over the whole bay, and **nearly double** beside the opening forward of Y 9.8 in (250 mm), 11,283 against 5,857 psi (78 against
+40 MPa). The test piece has to cover it.
+
+**Holding the packs down.** Each pack pulls up with 57 lbf (254 N) at 79.4 g, 86 lbf (382 N) with the 1.5 factor. Today's tray
+works because its hoops are closed. Cut the port half of its ceiling away and the factor of safety falls from 3.06 to **1.38** sideways,
+and 1.80 upward on the starboard half, against the 3.0 the tray is designed to. So the port half has to become a **removable lid that
+bolts back across the hoops**. It holds the pack and closes the tray again. It is not designed; 0.35 oz (10 g) is booked.
+
+> [!WARNING]
+> A pack that breaks loose in a crash can injure people and can burn. The hatch and its fasteners shall not be the only
+> thing that holds a pack.
+
+**The chin node.** Its four screws sit under the tray. In X1 the starboard pair cannot be reached from above, so the shelf needs
+tongues on the starboard side and screws on the port side, lined up with holes in the tray's mesh floor. The board itself
+leaves aft and down through the belly in every option, because the tray is wider than either opening. That last path has not been
+checked against the power box.
+
+### Does the belly panel change to screws?
+
+**Yes, if X1 or X2 is chosen.** The quarter turns were picked for a panel opened at every pack change. With a roof hatch it
+opens only to reach fuses, the winch or a board.
+
+| Belly panel, 10 fasteners | Quarter turn (Camloc 5F) | #4-40 screws into trapped steel locknuts |
+| --- | --- | --- |
+| Load if the winch line breaks, each | 21.9 lbf (97.5 N) against 100 lbf working [REF-STD-BOLT-003] | 21.9 lbf (97.5 N); nut and screw rating requires verification |
+| Frame width at each fastener | 0.62 in (15.7 mm) | 0.52 in (13.3 mm) |
+| Frame thickness needed | 0.143 in (3.6 mm) | 0.152 in (3.9 mm); 0.157 in (4.0 mm) planned |
+| Mass of ten, neither yet in the ledger | 1.1 oz (30 g), stud ASSUMED | 0.5 oz (13 g) ESTIMATE |
+| Panel removal | 24 deg tilt | 24 deg tilt, same fastener places |
+
+Steel nuts, not heat-set inserts, because a dropped load or a broken line pulls straight on them. The winch,
+fairlead and gasket do not change. The engraved text on the panel changes from fasteners to screws, and line 1,
+"PULL ROOF ARMING PLUG", stays.
+
+> [!WARNING]
+> The belly panel shall not be opened until the roof arming plug is out. With the plug in, the bus bars
+> behind the panel are live and the tail fan can start. The plug breaks both pack positives. X1 and X2
+> also let the packs be lifted out first; X3 and X4 do not.
+
+### Printing
+
+The frame prints on its own, flat side down, so its layers run along the sills, and bonds under the roof. The check above still uses
+the weaker build-axis strength. The hatch comes from the same roof surface and prints standing on its forward edge. Nothing
+needs the hull split. The opening should be drawn into the hull model, not sawn by hand.
+
+### Found on the way: the head barely joins the cargo bay
+
+Between Y 10.0 and 10.7 in (254 and 272 mm) the published hull has gaps of 0.05 to 0.13 in (1.2 to 3.3 mm) between the roof
+shell and the floor and gear housings. The roof shell alone carries the head there. The model as published moves the nose 8.5 in (216 mm)
+under the 79.4 g drop load; with the gaps closed it moves 0.17 in (4 mm). This is there **whatever is chosen here**. The numbers above assume the
+gaps are closed at the S48 re-cut.
+
+> [!WARNING]
+> The published forward hull shall not be printed for flight until these gaps are closed. The head carries the flight packs and could
+> break away, which would destroy the aircraft and could injure people below.
+
+### Recommendation
+
+**X1.** It changes packs without taking the aircraft apart, keeps half the roof, and matches the closed roof in a drop or side crash without
+needing the hatch to carry load. It costs 0.7 oz (20 g) plus about 0.3 oz (9 g) at the tail.
+
+**Strongest case against it.** It cuts both the narrowest part of the hull and the tray's closed hoops, and nearly doubles the nose-on
+stress beside the opening in a hull already over its limit. The second pack is worked sideways with 0.12 in (3 mm) to spare for leads, and the
+tray lid is not designed. X4 avoids all of that, at the price of no field pack change
+and of charging packs inside a plastic hull, where the Operators Manual asks for a fire-resistant container.
+
+### Still unverified
+
+- Strength in absolute terms: no mesh refinement, buckling, bond line or crash dynamics; build-axis strength factor 0.5 ASSUMED.
+- Nose-on load with a crushing bow.
+- Tray lid and its joints, hatch tongues, rain seal, and the frame bond.
+- The plug in one row at Y 6.5 in (164.5 mm): contact sleeve sizes ASSUMED; it trims the avionics trunk by about 0.04 in (1 mm). Not drawn.
+- Quarter-turn stud mass, locknut choice and rating; room for the unplaced antennas.
+
+### If chosen
+
+- **X1 or X2:** draw frame, hatch, tray lid and moved plug; **three gates before the hull is cut** (S48): a gauge with real
+  packs and leads, the tray check with its lid, and a load test of a printed bay;
+  chin shelf with Theme A; masses in the ledger and tail trim; belly panel to screws (HATCH-FAST-1); antennas off the hatch (BAYA-FWD-11);
+  one seal design for both roof hatches (BAYA-FWD-10).
+- **X3:** quick disconnects on every heavy lead, repeat-use belly fasteners.
+- **X4:** a charging procedure with a fire plan.
+
+### Adversarial review
+
+Two cycles, each by an independent reader with fresh context.
+
+- **Cycle 1** upheld top access and rejected the first hatch (both packs wide, not keyed). Its findings (seam wider than the neck, frame
+  thickness on the slope, plug well and hatch acting as one opening, a guessed corner factor, no nose-on case, no pack hold-down, CG on the edge,
+  missing narrower and keyed hatches, belly route tested without tilt) led to X1 as it now stands.
+- **Cycle 2: X1 stands with changes.** It reran the finite element cases and got the same numbers.
+
+| Cycle 2 finding | Answer |
+| --- | --- |
+| Cutting the tray ceiling breaks its closed hoops, unchecked | **Fixed**: computed, 1.38 against 3.0; removable lid added; its design is **open** |
+| Frame overlapped the aft end of the tray | **Fixed**: frame trimmed clear, all cases rerun |
+| Lift is tighter than stated; lead room not counted | **Fixed** in the text; fit with leads is **open** (gauge) |
+| Nose-on increase understated | **Fixed**: both regions given |
+| X1 with a keyed hatch not mentioned; "as strong as X2" wrong | **Fixed** |
+| "Least" belly teardown holds only inside the model | **Fixed**: limits stated |
+| Fastener station differed between figure and balance | **Fixed**: Y 11.4 in (290 mm) |
+| Hull gap needs a callout and a repeatable source | **Fixed**: WARNING; published hull added to the result file |
+
+
+### Changelog
+
+- 2026-12-27: owner chose X1; drawn result and four changes added at the top.
+- 2026-12-27: drafted as "H4", renamed H5 (Theme N's motor brief already holds H4); hatch redesigned to one pack wide after the first independent review.
+
+Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ one_frame+ one_keyed+`, then
+`tools/brief_h5_pack_access.py`, then `tools/brief_h5_fig.py`.
+
 ## Brief S7-FM5 — Capture the pawl-spring preload adjuster (2026-12-20)
 
 > **WARNING — ENGINEERING REVIEW REQUIRED.** This brief recommends; it does not decide. Every

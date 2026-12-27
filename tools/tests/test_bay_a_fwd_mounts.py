@@ -29,7 +29,7 @@ import gen_bay_a_fwd_mounts as g  # noqa: E402
 import head_layout_fit as h  # noqa: E402
 from cargo_layout_fit import box, to_man  # noqa: E402
 
-PARTS = ("bay_a_cn1_drawer", "bay_a_cn1_gate", "bay_a_fc1_shelf", "bay_a_hatch_cover",
+PARTS = ("bay_a_cn1_drawer", "bay_a_cn1_carrier", "bay_a_fc1_shelf", "bay_a_hatch_cover",
          "bay_a_hatch_flange")
 
 
@@ -46,9 +46,9 @@ def test_every_part_is_a_closed_solid():
 
 def test_service_path_is_stated_in_order():
     sp = g.SERVICE_PATH
-    steps = ["1.", "2.", "3.", "4."]
+    steps = ["1.", "2.", "3."]
     assert all(st in sp for st in steps)
-    order = [sp.index(k) for k in ("hatch screws", "FC1:", "FC1 shelf", "CN1:")]
+    order = [sp.index(k) for k in ("hatch screws", "FC1:", "CN1:")]
     assert order == sorted(order), "service steps out of order"
     assert "Observer stays in place" in sp
 
@@ -67,11 +67,27 @@ def test_hatch_is_on_the_canonical_panel():
 
 
 def test_cn1_removal_sweep_is_clear_of_the_drawer():
-    """CN1 slides aft 26 mm inside the drawer: the swept box never meets it."""
-    sweep = box(-18.5, 18.5, h.CN1F_Y0, h.CN1F_Y0 + 58.0 + 26.0, h.CN1F_Z0 + 0.1,
-                h.CN1F_Z0 + 22.0)
-    drawer = _load("bay_a_cn1_drawer")
-    assert (to_man(sweep) ^ to_man(drawer)).volume() < 0.5
+    """The carrier and its boards slide aft 26 mm inside the drawer and never meet it."""
+    drawer = to_man(_load("bay_a_cn1_drawer"))
+    z = h.CN1F_Z0
+    plate = box(-g.CAR_X, g.CAR_X, h.CN1F_Y0 - 0.25, g.TAB_Y1 + 26.0, z + 0.01, z + g.CAR_T)
+    boards = box(-17.5, 17.5, g.CN1_BY0, g.CN1_BY0 + g.BL + 26.0, z + g.CAR_T + 0.1,
+                 z + g.CAR_T + g.SO + g.STACK)
+    for m in (plate, boards):
+        assert (to_man(m) ^ drawer).volume() < 0.5
+
+
+def test_removable_parts_do_not_cut_into_each_other():
+    m = {n: to_man(_load(n)) for n in PARTS[:3]}
+    a, b, c = m.values()
+    assert max((a ^ b).volume(), (a ^ c).volume(), (b ^ c).volume()) < 0.1
+
+
+def test_shelf_and_carrier_screws_are_reached_through_the_hatch():
+    for x, y in [(g.SH_X, y) for y in g.SH_Y] + [(g.TAB_X, g.TAB_Y)]:
+        assert x + 2.1 <= h.HATCH_X and h.HATCH_Y0 < y - 2.1 and y + 2.1 < h.HATCH_Y1, (x, y)
+        # the shelf screws stand outside the FC1 boards
+    assert g.SH_X - 2.1 > g.BW / 2
 
 
 def test_cn1_slid_aft_clears_the_observer():
@@ -80,7 +96,7 @@ def test_cn1_slid_aft_clears_the_observer():
     assert (to_man(slid) ^ to_man(L["Observer board"]["solid"])).volume() < 0.5
 
 
-def test_statics_load_is_reported_provisional():
+def test_statics_load_and_every_check_passes():
     f = g.statics()
     assert abs(f - 3.0 * 0.058 * 79.4 * 9.80665) < 0.1
 
