@@ -5,6 +5,7 @@ License: MIT (SPDX-License-Identifier: MIT)
 """
 
 import json
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -28,9 +29,20 @@ class SyncOperatorsManualTest(unittest.TestCase):
         self.assertAlmostEqual(self.lim["fan"]["thrust_ozf"], 83.60, places=2)
 
     def test_derived_values(self) -> None:
-        # Happy path: T/W 9480/6318 and the critical angle asin(1/T/W).
-        self.assertEqual(self.vals["tw_pl"], "1.50")
-        self.assertEqual(self.vals["theta_pl"], "41.8")
+        # The computed factor puts thrust below weight, so hover values do not exist.
+        self.assertLess(float(self.vals["tw_pl"]), 1.0)
+        self.assertEqual(self.vals["theta_pl"], som.NO_HOVER)
+        self.assertIn("CANNOT HOVER", som.blocks(self.vals)["config"])
+        # Hand case: factor 1.0 gives T/W = 9480 / AUW and the critical angle asin(1 / T/W).
+        lim = json.loads(json.dumps(self.lim))
+        lim["fan"]["tandem_factor"] = 1.0
+        env = som._load_endurance()
+        env.FAN_T_GF = lim["fan"]["thrust_gf"]
+        v = som.compute(lim, env)
+        tw = 9480.0 / (env.AUW_S1_G + env.PAYLOAD_G)
+        self.assertEqual(v["tw_pl"], f"{tw:.2f}")
+        self.assertEqual(v["theta_pl"], f"{math.degrees(math.asin(1.0 / tw)):.1f}")
+        self.assertNotIn("CANNOT HOVER", som.blocks(v)["config"])
         self.assertEqual(self.vals["tilt_span"], "140")
 
     def test_render_is_idempotent(self) -> None:

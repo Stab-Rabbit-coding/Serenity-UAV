@@ -202,53 +202,79 @@
       "Ref": "PB2-I-FC",
       "Description": "PocketBeagle 2 Industrial AM6254 — FC node, Pilot",
       "Category": "Avionics",
-      "Qty": "4",
+      "Qty": "3",
       "Unit_Mass_g": "13",
-      "Total_Mass_g": "52",
+      "Total_Mass_g": "39",
       "Supplier": "BeagleBoard.org / DigiKey",
       "Supplier_PN_or_Search": "PocketBeagle 2 Industrial (AM6254)",
       "Est_Unit_Price_USD": "51.03",
-      "Est_Total_Price_USD": "204.12",
-      "Notes": "FC node upper slot in bays A/B/D/E; runs ArduPilot / flight control stack"
+      "Est_Total_Price_USD": "153.09",
+      "Notes": "FC node upper slot in bays A/B/D/E; runs ArduPilot / flight control stack *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
     },
     {
       "Ref": "PB2-I-CN",
       "Description": "PocketBeagle 2 Industrial AM6254 — CN node, TACCO",
       "Category": "Avionics",
-      "Qty": "4",
+      "Qty": "3",
       "Unit_Mass_g": "13",
-      "Total_Mass_g": "52",
+      "Total_Mass_g": "39",
       "Supplier": "BeagleBoard.org / DigiKey",
       "Supplier_PN_or_Search": "PocketBeagle 2 Industrial (AM6254)",
       "Est_Unit_Price_USD": "51.03",
-      "Est_Total_Price_USD": "204.12",
-      "Notes": "CN node lower slot in bays A/B/D/E; comms + logging + payload control"
+      "Est_Total_Price_USD": "153.09",
+      "Notes": "CN node lower slot in bays A/B/D/E; comms + logging + payload control *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+    },
+    {
+      "Ref": "PB2-I-STERN",
+      "Description": "PocketBeagle 2 Industrial AM6254 — stern node, NoNFO-Pilot-PB2",
+      "Category": "Avionics",
+      "Qty": "1",
+      "Unit_Mass_g": "13",
+      "Total_Mass_g": "13",
+      "Supplier": "BeagleBoard.org / DigiKey",
+      "Supplier_PN_or_Search": "PocketBeagle 2 Industrial (AM6254)",
+      "Est_Unit_Price_USD": "51.03",
+      "Est_Total_Price_USD": "51.03",
+      "Notes": "Seventh and last node (owner 2026-11-12, booked 2026-12-27)"
+    },
+    {
+      "Ref": "NoNFO-Pilot-PB2",
+      "Description": "NoNFO-Pilot-PB2 merged Pilot + TACCO board 86.4x53.3 mm — stern stack",
+      "Category": "Avionics",
+      "Qty": "1",
+      "Unit_Mass_g": "73.3",
+      "Total_Mass_g": "73.3",
+      "Supplier": "JLCPCB (fab from project gerbers)",
+      "Supplier_PN_or_Search": "SecureControllers kicad/NoNFO-Pilot/PB2",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Price open. Mass CALC (avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json): 1.6 mm board 19.3 + parts 55 - duplicates 10 (ASSUMED) + added 2 + fasteners 4 + mating halves 3 g"
     },
     {
       "Ref": "Pilot",
-      "Description": "Pilot PCB 55×35mm — Sensor + FC cape (tamper mesh on F.Cu/B.Cu nets TMESH_P/N)",
+      "Description": "Pilot PCB 55x35mm — EMI-hardened Pilot: ISOW1044BDFMR 5kV CAN FD isolation + ADM2795EBRWZ 5kV RS-485 isolation + ADIN1300BCPZ 1000BASE-T PHY + 2x ISO7642FDWRR 6-ch digital isolators + Wurth 749010012A ETH transformer + JST GH 4P + SRF2012 CMC + PRTR5V0U2X TVS",
       "Category": "Avionics",
-      "Qty": "0",
-      "Unit_Mass_g": "0",
-      "Total_Mass_g": "0",
+      "Qty": "3",
+      "Unit_Mass_g": "31",
+      "Total_Mass_g": "93",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "serenity/kicad/ Pilot gerbers + BOM",
-      "Est_Unit_Price_USD": "0",
-      "Est_Total_Price_USD": "0",
-      "Notes": "ARCHIVED Rev Q 2026-06-05 — superseded by Pilot."
+      "Est_Unit_Price_USD": "68.00",
+      "Est_Total_Price_USD": "204.00",
+      "Notes": "Pilot PCB 55x35mm EMI-hardened — ALL 4 FC positions — Rev Q primary FC cape. ISOW1044BDFMR 5kV CAN FD + ADM2795EBRWZ 5kV RS-485 + ADIN1300BCPZ 1000BASE-T. Gerbers pending DRC. DTS: cape-a2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
     },
     {
       "Ref": "TACCO",
-      "Description": "TACCO PCB 55×35mm — Comms + Logging + Payload cape (tamper mesh on F.Cu/B.Cu nets TMESH_P/N)",
+      "Description": "TACCO PCB 55x35mm — EMI-hardened TACCO: same CAN FD + RS-485 + Ethernet isolation stack as Pilot plus TACCO payload ICs (MAVLink, TI WL1837MOD WiFi/BT, SLB9672 TPM 2.0, ATF16V8BQL CPLD write-blocker, log microSD); P1+P2 passthrough socket rails on upper face for Commo XCVR stack (LoRa removed from XO — moved to Commo board Rev R1)",
       "Category": "Avionics",
-      "Qty": "0",
-      "Unit_Mass_g": "0",
-      "Total_Mass_g": "0",
+      "Qty": "3",
+      "Unit_Mass_g": "40",
+      "Total_Mass_g": "120",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "serenity/kicad/ TACCO gerbers + BOM",
-      "Est_Unit_Price_USD": "0",
-      "Est_Total_Price_USD": "0",
-      "Notes": "ARCHIVED Rev Q 2026-06-05 — superseded by TACCO."
+      "Est_Unit_Price_USD": "105.00",
+      "Est_Total_Price_USD": "315.00",
+      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see TODO §avionics. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
     },
     {
       "Ref": "RCRS-49",
@@ -267,27 +293,27 @@
       "Ref": "Pilot",
       "Description": "Pilot PCB 55x35mm — EMI-hardened Pilot: ISOW1044BDFMR 5kV CAN FD isolation + ADM2795EBRWZ 5kV RS-485 isolation + ADIN1300BCPZ 1000BASE-T PHY + 2x ISO7642FDWRR 6-ch digital isolators + Wurth 749010012A ETH transformer + JST GH 4P + SRF2012 CMC + PRTR5V0U2X TVS",
       "Category": "Avionics",
-      "Qty": "4",
+      "Qty": "3",
       "Unit_Mass_g": "31",
-      "Total_Mass_g": "124",
+      "Total_Mass_g": "93",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "serenity/kicad/ Pilot gerbers + BOM",
       "Est_Unit_Price_USD": "68.00",
-      "Est_Total_Price_USD": "272.00",
-      "Notes": "Pilot PCB 55x35mm EMI-hardened — ALL 4 FC positions — Rev Q primary FC cape. ISOW1044BDFMR 5kV CAN FD + ADM2795EBRWZ 5kV RS-485 + ADIN1300BCPZ 1000BASE-T. Gerbers pending DRC. DTS: cape-a2.dts"
+      "Est_Total_Price_USD": "204.00",
+      "Notes": "Pilot PCB 55x35mm EMI-hardened — ALL 4 FC positions — Rev Q primary FC cape. ISOW1044BDFMR 5kV CAN FD + ADM2795EBRWZ 5kV RS-485 + ADIN1300BCPZ 1000BASE-T. Gerbers pending DRC. DTS: cape-a2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
     },
     {
       "Ref": "TACCO",
       "Description": "TACCO PCB 55x35mm — EMI-hardened TACCO: same CAN FD + RS-485 + Ethernet isolation stack as Pilot plus TACCO payload ICs (MAVLink, TI WL1837MOD WiFi/BT, SLB9672 TPM 2.0, ATF16V8BQL CPLD write-blocker, log microSD); P1+P2 passthrough socket rails on upper face for Commo XCVR stack (LoRa removed from XO — moved to Commo board Rev R1)",
       "Category": "Avionics",
-      "Qty": "4",
+      "Qty": "3",
       "Unit_Mass_g": "40",
-      "Total_Mass_g": "160",
+      "Total_Mass_g": "120",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "serenity/kicad/ TACCO gerbers + BOM",
       "Est_Unit_Price_USD": "105.00",
-      "Est_Total_Price_USD": "420.00",
-      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see TODO §avionics. Gerbers pending DRC. DTS: cape-b2.dts"
+      "Est_Total_Price_USD": "315.00",
+      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see TODO §avionics. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
     },
     {
       "Ref": "Commo",
@@ -306,13 +332,13 @@
       "Ref": "MICROSD-LOG",
       "Description": "64GB microSD — TACCO write-blocked flight log",
       "Category": "Avionics",
-      "Qty": "4",
+      "Qty": "3",
       "Unit_Mass_g": "1",
-      "Total_Mass_g": "4",
+      "Total_Mass_g": "3",
       "Supplier": "Amazon",
       "Supplier_PN_or_Search": "Samsung 64GB microSD Class 10 U3",
       "Est_Unit_Price_USD": "12.00",
-      "Est_Total_Price_USD": "48.00",
+      "Est_Total_Price_USD": "36.00",
       "Notes": "Write-blocked; flight log storage; formatted FAT32 or ext4 per firmware"
     },
     {
@@ -469,7 +495,7 @@
       "Supplier_PN_or_Search": "PROVISIONAL Adafruit 2776",
       "Est_Unit_Price_USD": "4.00",
       "Est_Total_Price_USD": "4.00",
-      "Notes": "2026-12-26, Brief S7-PAWL C, PROVISIONAL (owner to accept). The pawl only locks, so it needs 0.09 lbf (0.4 N), not 2.5 N. Adafruit 2776: 4.5 ohm, 1.1 A at 5 V, 80 gf at 3 mm, 12.6 g (REF-SENSOR-073); DigiKey lists it as intermittent duty (search excerpt, UNVERIFIED), so FLEX_PWM_IO shall drop to a hold current after pull-in. Alternate Delta DSTL-0216-05 is continuous duty at 0.2 A, but DigiKey no longer carries it and its force was not found. Mass 15 g is an allowance. docs/CARGO_WINCH_SPECIFICATION.md §3.5; de-energised = catch engaged (fail-safe); AO3400 N-FET + SS34 flyback"
+      "Notes": "2026-12-26, Brief S7-PAWL C, ACCEPTED by the owner 2026-12-27 for the bench test. The pawl only locks, so it needs 0.09 lbf (0.4 N), not 2.5 N. Adafruit 2776: 4.5 ohm, 1.1 A at 5 V, 80 gf at 3 mm, 12.6 g (REF-SENSOR-073); DigiKey lists it as intermittent duty (search excerpt, UNVERIFIED), so FLEX_PWM_IO shall drop to a hold current after pull-in. Alternate Delta DSTL-0216-05 is continuous duty at 0.2 A, but DigiKey no longer carries it and its force was not found. Mass 15 g is an allowance. docs/CARGO_WINCH_SPECIFICATION.md §3.5; de-energised = catch engaged (fail-safe); AO3400 N-FET + SS34 flyback"
     },
     {
       "Ref": "BRG-R1038ZZ",
@@ -560,7 +586,7 @@
       "Supplier_PN_or_Search": "PROVISIONAL Rulon J sheet, dry (filled PTFE)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "2026-12-26, Brief S7-PAWL C, PROVISIONAL (owner to accept). Rulon J dry, listed friction 0.12 to 0.20 (search excerpt, UNVERIFIED; no data against PA12-CF). Alternate: PTFE with Super Lube 21030 grease. The bench test sets the shims. Mass ESTIMATE."
+      "Notes": "2026-12-26, Brief S7-PAWL C, ACCEPTED by the owner 2026-12-27 for the bench test. Rulon J dry, listed friction 0.12 to 0.20 (search excerpt, UNVERIFIED; no data against PA12-CF). Alternate: PTFE with Super Lube 21030 grease. The bench test sets the shims. Mass ESTIMATE."
     },
     {
       "Ref": "SHIM-WINCH-CLUTCH",
@@ -1009,13 +1035,13 @@
       "Description": "twin_pack_tray.stl — Twin flat battery tray (SLS), ceiling-mounted in the forward hull",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "86.1",
-      "Total_Mass_g": "86.1",
+      "Unit_Mass_g": "66",
+      "Total_Mass_g": "66",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-03) NEW. Twin flat battery pack parts for the one-piece forward hull (docs/BATTERY_TRIM_ENDURANCE_OPTIONS.md section 6). PRINT FROM airframe/stls/fuselage/head/twin_pack_tray.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]). Replaces the retired battery cradle, head-cell rail, sled and catch. OPEN: gate latch and catch statics on PA CF for 2 x 321 g at 79.4 g; the AUW ledger battery model still uses the pre-twin-pack pack position. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 88.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-03) NEW. Twin flat battery pack parts for the one-piece forward hull (docs/BATTERY_TRIM_ENDURANCE_OPTIONS.md section 6). PRINT FROM airframe/stls/fuselage/head/twin_pack_tray.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]). Replaces the retired battery cradle, head-cell rail, sled and catch. OPEN: gate latch and catch statics on PA CF for 2 x 321 g at 79.4 g; the AUW ledger battery model still uses the pre-twin-pack pack position. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 86.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TWIN-PACK-SLED",
@@ -2230,14 +2256,14 @@
       "Ref": "FAR-BOND-STRAP",
       "Description": "100 mm tinned-Cu braid bonding strap #4 ring lugs (SAE 2026-12-12; was M3) — cage chassis ground bond",
       "Category": "EMC/Shielding",
-      "Qty": "4",
+      "Qty": "0",
       "Unit_Mass_g": "10",
-      "Total_Mass_g": "40",
+      "Total_Mass_g": "0",
       "Supplier": "DigiKey / McMaster-Carr",
       "Supplier_PN_or_Search": "Panduit GB-10 series or Keystone 3645 braid + M3 compression lugs",
       "Est_Unit_Price_USD": "5.00",
-      "Est_Total_Price_USD": "20.00",
-      "Notes": "Rev R1: 1 per cage (down from 2); meets IEC 61000-5-2 bonding requirement; secondary bond path provided by M3 cage mounting screws through alodine Al to airframe; DC resistance ≤2.5 mΩ; 10 A fault-current rated SAE 2026-12-12 (owner, AGENTS.md): best-fit SAE size; hole sizes in airframe/openscad/fasteners_sae.scad are ASSUMED until checked against the vendor part."
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Rev R1: 1 per cage (down from 2); meets IEC 61000-5-2 bonding requirement; secondary bond path provided by M3 cage mounting screws through alodine Al to airframe; DC resistance ≤2.5 mΩ; 10 A fault-current rated SAE 2026-12-12 (owner, AGENTS.md): best-fit SAE size; hole sizes in airframe/openscad/fasteners_sae.scad are ASSUMED until checked against the vendor part. *** 2026-12-27 (owner): EMI hardening off the boards dropped; qty -> 0 ***"
     },
     {
       "Ref": "FAR-FT-PANEL",
@@ -2256,14 +2282,14 @@
       "Ref": "FAR-FERRITE-4MM",
       "Description": "Split ferrite clamp 4 mm bore type-31 NiZn — cable EMI at cage wall",
       "Category": "EMC/Shielding",
-      "Qty": "16",
+      "Qty": "0",
       "Unit_Mass_g": "5",
-      "Total_Mass_g": "80",
+      "Total_Mass_g": "0",
       "Supplier": "DigiKey / Mouser",
       "Supplier_PN_or_Search": "Würth 742 716 1 series or Fair-Rite 0431167281",
       "Est_Unit_Price_USD": "1.50",
-      "Est_Total_Price_USD": "24.00",
-      "Notes": "Rev R1: 4 per cage × 4 cages (reduced from 8); covers all primary cable penetrations: CAN FD ×2 + RS-485 + Ethernet; power and XCVR leads un-clamped (shorter runs inside foam void, low EM coupling risk); ~200 Ω impedance at 100 MHz"
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Rev R1: 4 per cage × 4 cages (reduced from 8); covers all primary cable penetrations: CAN FD ×2 + RS-485 + Ethernet; power and XCVR leads un-clamped (shorter runs inside foam void, low EM coupling risk); ~200 Ω impedance at 100 MHz *** 2026-12-27 (owner): EMI hardening off the boards dropped; qty -> 0 ***"
     },
     {
       "Ref": "SKIPPER-FAR-FAN",

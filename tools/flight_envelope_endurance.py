@@ -122,7 +122,9 @@ def hover_current(auw_g, v_load=V_NOM, stack=1.0):
 
 
 def endurance_s(auw_g, cap_ah, k):
-    """Hover time to the RTL trigger, s, for planning case k."""
+    """Hover time to the RTL trigger, s, for planning case k; 0 when thrust is below weight."""
+    if N_FANS * FAN_T_GF * k["stack"] < auw_g:
+        return 0.0
     return cap_ah * k["usable"] / hover_current(auw_g, k["v_load"], k["stack"]) * 3600.0
 
 
@@ -180,7 +182,7 @@ def main():
     print("=" * 78)
     print("Inputs: thrust", f"{t_total:.0f} gf ({t_total * LBM_PER_G:.2f} lbf, "
           f"{t_total / 1000 * G0:.1f} N) = 4 x {FAN_T_GF:.0f} gf [REF-EDF-003] incl. the "
-          f"{_LIM['fan'].get('tandem_factor', 1.0)} tandem factor (ASSUMED, ledger basis)")
+          f"{_LIM['fan'].get('tandem_factor', 1.0)} tandem factor (CFD, ledger basis)")
     print(f"usable capacity fraction {USABLE:.2f} ASSUMED; hover power by "
           "(T/T_ref)^1.5 scaling ASSUMED (constant FM and efficiency)")
     print("=" * 78)
@@ -201,14 +203,19 @@ def main():
     for name, m, cap in cases:
         w_n = m / 1000 * G0
         tw = t_total / m
-        th = math.degrees(math.asin(1.0 / tw))
+        can_hover = tw >= 1.0
+        th = math.degrees(math.asin(min(1.0, 1.0 / tw)))
         i_h = hover_current(m)
-        t_s = cap * USABLE / i_h * 3600.0
+        t_s = cap * USABLE / i_h * 3600.0 if can_hover else 0.0
         res[name] = (m, tw, th, i_h, t_s, cap)
         print(f"\n{name}: AUW {m * LBM_PER_G:.2f} lbm ({m:.0f} g), W {w_n:.1f} N")
-        print(f"  T/W {tw:.3f}   theta_hover {th:.1f} deg   hover bank bound "
-              f"{math.degrees(math.acos(1 / tw)):.1f} deg   density alt at T/W=1 "
-              f"{isa_sigma_alt_ft(1 / tw):,.0f} ft")
+        if can_hover:
+            print(f"  T/W {tw:.3f}   theta_hover {th:.1f} deg   hover bank bound "
+                  f"{math.degrees(math.acos(1 / tw)):.1f} deg   density alt at T/W=1 "
+                  f"{isa_sigma_alt_ft(1 / tw):,.0f} ft")
+        else:
+            print(f"  T/W {tw:.3f}   ** CANNOT HOVER at sea level: short by {m - t_total:.0f} gf; "
+                  "power and current below are what hover would need, past full throttle **")
         print(f"  hover per fan {m / N_FANS:.0f} gf -> {hover_fan_power(m / N_FANS):.0f} W; "
               f"total VBAT {i_h:.0f} A ({i_h / cap:.1f}C on {cap:.1f} Ah)")
         print(f"  hover endurance {t_s:.0f} s ({t_s / 60:.2f} min) on "

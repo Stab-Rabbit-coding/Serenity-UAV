@@ -208,6 +208,218 @@ benefit with a guard pass that could not fail.
   recommendation H1-C to H1-B.
 - 2026-12-19 — Owner chose H1-B (decision card in the project thread).
 
+## Brief H2 — How thick the foam must be behind a 0.060 in fuselage skin (2026-12-27)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation produced with this skill **must be independently reviewed
+> and accepted by a properly qualified individual** — a licensed Professional Engineer or an
+> equivalently qualified authority for the jurisdiction and discipline — **before it is applied to
+> any system carrying risk to life or safety.**
+
+> [!CAUTION]
+> **This skill informs engineering judgment; it does not replace it.** Applying unreviewed results
+> to real equipment or hardware — even where no life-safety risk exists — carries a risk of
+> equipment damage or property loss.
+
+**Owner decision (2026-12-27): X1 chosen.** Keep 0.079 in with no foam, and press-test the bare 0.060 in
+skin (`docs/HULL_SKIN_PRESS_TEST.md`).
+
+**Question.** With a 0.060 in (1.52 mm) PA12-CF fuselage skin, how thick must the 2 lb/ft³ pour foam
+behind it be to give enough stiffness, and is that skin better than today's 0.079 in (2.0 mm) wall?
+
+**Trigger.** Owner request, 2026-12-27: "Model with the 0.006\" plus foam. How thick does the foam
+need to be to provide enough stiffness?" 0.006 in is read as **0.060 in**, the owner's skin rule. At
+0.006 in (0.15 mm) the wall is thinner than one printed bead and cannot be printed watertight.
+
+**If nothing is decided.** The published hulls keep the 0.079 in wall, as an open exception to the
+skin rule (root `AGENTS.md` §7) with no recorded basis. WBS HULL-FDM-SKIN stays open.
+
+**Bound by.** Owner skin rule of 2026-12-19 (0.060 in skin + 0.5 in foam wherever possible; a thicker
+wall needs its load basis); the 8,000 mm² cargo-bay stream floor (owner, 2026-11-19); T/W of at least
+1.20; the outer mold line; the hull interior is the tail EDF's air passage (plan
+`2026-11-15-002`, §1.1.1.4.0). The parts catalog says not to foam the open cargo bay (`FOAM-PU-2LB`
+in `bom_revU.csv`), so any foam there reopens that note.
+
+**Bottom line.** **The foam needs to be about 0.45 in (11.4 mm) thick** to match today's wall, if it is
+as stiff as a maker's data sheet says. If ours is half as stiff, it needs 0.46 to 0.91 in. At 0.45 in it
+changes the aircraft by only **-0.4 to +0.1 oz (-12 to +2 g)**, so foam is not worth its risks.
+Recommend **X1: keep the 0.079 in wall for now, use no foam, and press-test a curved coupon of the bare
+0.060 in skin.** On the curved hull the bare skin may be stiff enough by itself, and it saves 2.5 oz
+(71 g).
+
+### What "enough stiffness" means here
+
+No standard sets a stiffness for the skin. This brief uses: **no more deflection than today's
+0.079 in wall under the same press**, 10 lbf (44.5 N) on a 0.5 in (12.7 mm) circle, on a 2 in and a
+4 in (51 and 102 mm) panel. The 10 lbf is the handling load ASSUMED in `tools/sls_min_wall.py`. That study also ASSUMES a limit of
+0.040 in (1.0 mm). Today's wall meets it on the 2 in panel (0.024 in) and not on the 4 in panel
+(0.099 in), so the table answers for both.
+Flight and crash loads are not covered here. `docs/AFT_SKIN_THINNING_STUDY.md` found crash bending
+margins of at least +5.1 even at 0.8 mm (0.031 in), but only for the section aft of Y 436 mm and in the
+older SLS material. That study used a harder press, 20 lbf (89 N); at that load today's wall falls to a
+factor of 2.1 and the bare 0.060 in skin to 1.2 on a flat 4 in panel.
+
+### What we measured
+
+1. **Foam properties.** The project's foam kit has no data sheet, so a comparable product stands in:
+   flexural modulus 690 psi (4.8 MPa), shear modulus 362 psi (2.5 MPa), free-rise density 2.3 lb/ft³
+   [REF-MAT-020 Typical Properties]. That is about five times stiffer than the 145 psi (1.0 MPa)
+   ASSUMED in earlier work. **This replaces the 2026-12-27 finding that 0.50 in of foam gives 0.86 of
+   today's stiffness; that figure was wrong because of the assumed modulus.**
+2. **Skin.** SUNLU PA12-CF at 1.08 g/cm³ (0.0390 lbm/in³) [REF-MAT-019], flexural modulus 5,800 MPa
+   (841,000 psi) and strength 160 MPa (23,200 psi), both halved because the print direction across the
+   skin is not controlled (ASSUMED).
+3. **Foam needed** (`tools/hull_foam_skin.py`, a finite-element disc that includes foam shear; the bare
+   wall agrees with the plate formula within 7 %):
+
+   | Case | 2 in (51 mm) panel | 4 in (102 mm) panel |
+   | --- | --- | --- |
+   | Foam as on the data sheet | **0.42 in (10.8 mm)** | **0.35 in (8.8 mm)** |
+   | Foam at 75 % of that stiffness | 0.52 in (13.2 mm) | 0.39 in (9.9 mm) |
+   | Foam at half | 0.91 in (23 mm) | 0.46 in (11.7 mm) |
+   | Meeting the 0.040 in limit instead, foam as on the sheet | 0.22 in (5.6 mm) | 0.63 in (16 mm) |
+   | Skin at full printed stiffness, foam as on the sheet | 0.91 in (23 mm) | 0.46 in (11.7 mm) |
+   | Skin at full printed stiffness, foam at 75 % or less | no practical thickness | 0.52 to 0.63 in (13 to 16 mm) |
+
+4. **The hull is curved, and that changes the ranking.** Over most of the thinned skin the tighter radius
+   is about 1.5 to 2.3 in (39 to 58 mm, reviewer's surface fit, approximate). Center deflection of a square
+   panel curved one way (same tool, `panel()`; edges simply supported, ASSUMED), against the 0.040 in limit:
+
+   | Panel and radius | X1 today | X5 bare 0.060 in | X2, 0.45 in foam |
+   | --- | --- | --- | --- |
+   | 2 in, radius 2.5 in (64 mm) | 0.007 in (0.2 mm) | 0.011 in (0.3 mm) | 0.008 in (0.2 mm) |
+   | 4 in, radius 2.5 in (64 mm) | 0.008 in (0.2 mm) | 0.015 in (0.4 mm) | 0.009 in (0.2 mm) |
+   | 4 in, radius 5.9 in (150 mm) | 0.017 in (0.4 mm) | 0.029 in (0.7 mm) | 0.019 in (0.5 mm) |
+   | 4 in, radius 11.8 in (300 mm) | 0.037 in (0.9 mm) | 0.062 in (1.6 mm), over the limit | 0.036 in (0.9 mm) |
+
+   So 0.45 in of foam still comes close to today's wall on curved skin, but the bare 0.060 in skin already
+   meets the limit there. Only flat or nearly flat skin needs help.
+5. **Where it fits** (`tools/hull_foam_fit.py`). Only the 215 in² (1,389 cm²) of plain skin that
+   `tools/hull_skin_thin.py` can thin is in play. Between 68 % and 72 % of the head and cargo-bay
+   skin has room for 0.45 to 0.50 in of foam, and 37 % or less of the exhaust section. Skin without
+   room must keep the full wall.
+6. **The middle neck is the choke point.** At Y 496 to 504 mm (19.5 to 19.8 in), behind the board
+   pouches, the open area is 7.9 in² (5,123 mm²). Foam of 0.25 in leaves 5.7 in² (3,650 mm²); 0.45 in
+   leaves 3.6 in² (2,343 mm²), less than the 5.0 in² (3,217 mm²) disc of the 64 mm tail rotor. So every
+   foam option leaves the skin at Y 484 to 512 mm alone. Foam over 0.25 in also takes the cargo-bay
+   entry (Y 288 to 296 mm) below the 8,000 mm² floor, so that skin stays full too.
+
+### Options
+
+| | X1 (recommended) | X2 | X3 | X4 | X5 |
+| --- | --- | --- | --- | --- | --- |
+| Skin | 0.079 in (2.0 mm), as today | 0.060 in | 0.060 in | 0.060 in | 0.060 in, bare |
+| Foam | none | 0.45 in (11.4 mm) | 0.50 in (12.7 mm), the owner's rule | 0.25 in (6.4 mm) | none |
+| Inner face | none | bare foam | bare foam | one ply of 1 oz/yd² glass cloth in epoxy | none |
+
+**Considered and dropped: printed ribs** (owner's pick earlier on 2026-12-27). The trial build netted
+-4.9 g forward and +2.1 to +3.6 g aft, about zero (WBS HULL-FDM-SKIN).
+
+### Six checks
+
+![Brief H2: the six checks](figures/brief_h2_six_checks.png)
+
+Panels are numbered as the rows below. In panel 2, the skin at those stations keeps its full wall in
+X2 and X3 for the reason shown.
+
+| Check | X1 | X2 | X3 | X4 | X5 |
+| --- | --- | --- | --- | --- | --- |
+| **1 Statics and dynamics** (10 lbf press, flat 4 in panel; the rim carries 10 lbf) | 0.099 in (2.52 mm) | 0.067 in (1.71 mm) | 0.057 in (1.45 mm) | 0.033 in (0.83 mm) | 0.224 in (5.69 mm), 2.3 times today |
+| flat 2 in panel | 0.024 in (0.60 mm) | 0.023 in (0.57 mm) | 0.021 in (0.53 mm) | 0.018 in (0.46 mm) | 0.053 in (1.35 mm) |
+| **2 Function** (tail EDF air) | no change | meets the bay floor only with the entry skin left alone; bare foam faces the fan | as X2 | meets the bay floor; the glass seals the foam | no change |
+| **3 Structural integrity** (lowest factor of safety under the press; 2.25 wanted) | skin 4.3 | foam bending **1.4**, skin 5.4 | foam bending **1.6**, skin 5.8 | foam shear 4.0, skin 6.7 | skin 2.5 |
+| **4 Interactions** | none | foam fits about 70 % of the skin; formers needed around every board, lead and mount | as X2 | foam fits 60 to 100 % by zone; glass laid by hand inside a closed hull | none |
+| **5 Weight and balance** | 0; T/W 1.203 | -0.4 to +0.1 oz (-12 to +2 g); T/W 1.203 to 1.205 | -0.3 to +0.2 oz (-7 to +7 g); T/W 1.202 to 1.205 | -0.9 to -0.5 oz (-27 to -13 g); T/W 1.206 to 1.208 | -2.5 oz (-71 g); T/W 1.215 |
+| **6 Canonical shape** | no change | drawn shape unchanged; foam swelling or shrinking could move a 0.060 in skin (not computed) | as X2 | as X2 | no change |
+
+Weight ranges run from foam placed only on the thinned patches at 2.0 lb/ft³ to foam poured across
+whole areas at 2.3 lb/ft³. The CG moves 0.004 in (0.1 mm) or less for X2 to X4 (X5 not computed). The ledger already carries
+22 g of hull foam (`tools/auw_ledger.py` `FOAM-PU-2LB`, "chin/head/flank pours"); if that is the same foam,
+X2 to X4 weigh up to 0.8 oz (22 g) less than shown. The glass figures in
+X4 (0.0018 in thick, 12 GPa, 68 g/m²) are ESTIMATES with no source.
+
+> [!WARNING]
+> Bare foam in X2 and X3 lies in the air the tail EDF draws. A piece that breaks loose goes into the
+> fan, and losing the tail EDF takes away hover pitch trim, which can destroy the aircraft.
+
+> [!WARNING]
+> Pouring two-part polyurethane foam exposes people to isocyanate. Inhaling it can cause lasting
+> breathing injury. The foam maker requires its safety data sheet to be read before use [REF-MAT-020].
+
+### Recommendation
+
+**X1, keep the 0.079 in wall, with no foam.** Foam can make the 0.060 in skin as stiff as today's wall, but the
+foam needed gives back 71 to 82 % of the plastic it replaces (0.45 in of foam against 0.019 in
+(0.48 mm) of PA12-CF), and foam across the relief lines takes the rest. The gain is under half an ounce. In return the build
+takes on a pour inside a closed hull around boards and leads, foam in the fan's air, a tighter duct and
+a foam with no data sheet. The foam's own bending strength is also short of the 2.25 factor.
+
+This is a waiver of the skin rule because foam gains little, not a load basis for a thicker wall. It
+should be **interim**: the bare 0.060 in skin (X5) is the option with real weight in it, and one curved
+coupon of each wall, pressed with 10 and 20 lbf, shows whether curved skin can go bare.
+
+**X4** is the stiffest on ESTIMATED glass data and saves up to 0.9 oz. It
+needs a glass data sheet, a test panel and hand layup, so it is a development job, not a print change.
+
+### Adversarial review
+
+Fresh-context reviewer, 1 cycle, verdict: **stands with changes**. It reproduced the numbers and found
+the faults in the assumptions. **Strongest case against X1:** the hull is curved, and on curved skin the
+bare 0.060 in wall already meets the 0.040 in limit, passes 2.25 on strength and saves 2.5 oz with no
+foam in the duct. Keeping 0.079 in everywhere pays 71 g for stiffness that no requirement asks for.
+A second cycle on the revised brief has not run.
+
+| # | Challenge | Class | Response |
+| --- | --- | --- | --- |
+| 1 | 0.45 in holds only for flat, simply supported discs; on a spherical cap no foam thickness matches | fixed, part rebutted | Curved-panel table added. The hull curves mainly one way, and there 0.45 in comes within 0.002 in of today's wall. |
+| 2 | Bare 0.060 in rejected on a flat-plate result | fixed | Curved results shown; coupon test added to the recommendation. |
+| 3 | X1 passes its own yardstick by construction and has no load basis | fixed | 0.040 in limit added; X1 called an interim waiver. |
+| 4 | The owner's rule (X3) is stiffer than X1 on flat panels | fixed | Shown in row 1; the case against foam is strength, air, pour and data, not stiffness. |
+| 5 | Foam strength should be 32 psi flexural, not 50 psi tensile | fixed | Factors now 1.4 and 1.6, both short of 2.25. |
+| 6 | Ledger already holds 22 g of hull foam | open | Stated under the table; what it covers must be settled before any foam option is built. |
+| 7 | Ribs missing | fixed | Listed as dropped, with the evidence. |
+| 8 | Thinning masks hold back skin that might be thinned (about 1,860 cm² by the reviewer's filter) | open | Would raise the X4 and X5 savings. Recheck the masks if X5 passes the coupon test. |
+| 9 | Aft study covers one section, an older material and a 20 lbf press | fixed | Stated, with factors at 20 lbf. |
+| 10 | Case with no practical foam thickness left out | fixed | Row added. |
+| 11 | Foam swelling and isocyanate hazard missing | fixed | Row 6 and a WARNING. |
+| 12 | Small mass and area mismatch (215 against 229 in²), figure omissions | fixed, part open | X5 added to the figure; foam mass may read about 6 % (2 to 3 g) high. |
+
+### Still unverified
+
+- The project's own foam: maker, stiffness, density as hand-mixed, and its bond to PA12-CF.
+- The PA12-CF stiffness across layers (0.5 factor ASSUMED). A stiffer skin needs *more* foam to match.
+- The real free panel sizes, edge support and curvature, zone by zone. Any flat, free panel near 4 in
+  across is over the 0.040 in limit in every option except X4, today's wall included.
+- The duct loss from foam elsewhere in the hull (`tools/tail_edf_flow.py` was not rerun).
+- Foam near the tail motor: the sheet reports up to 15 % dimensional change at 200 °F (93 °C).
+- Glass-face data and whether it can be laid in the closed hull (X4).
+- Buckling and crash loads of a 0.060 in head and cargo bay in PA12-CF.
+- Weight growth: X1 leaves about 20 g (0.7 oz) above the 1.20 T/W floor.
+
+### If chosen
+
+- **X1:** record the interim exception in root `AGENTS.md` §7, and add a WBS item for the coupon test: one
+  0.060 in and one 0.079 in PA12-CF panel at about 2.5 in radius and 4 in square, plus a flat pair, pressed
+  with 10 and 20 lbf. No mesh changes until it is read.
+- **X2 or X3:** identify the foam kit and get its data sheet, print and press a test panel, design the
+  formers, thin and republish three hull tarballs, and update the ledger.
+- **X4:** as X2, plus source the glass and epoxy, and a layup procedure.
+- **X5:** needs the owner to accept 1.5 to 2.3 times today's flex; `tools/sls_min_wall.py` (flat plate) fails
+  a bare 0.060 in skin above about a 1.5 in (38 mm) span.
+
+### Changelog
+
+- 2026-12-27: drafted; one fresh-context review, changes made.
+- 2026-12-27: owner chose X1; test panels, frames and steps added.
+
+Regenerate: `tools/hull_skin_thin.py`, `tools/hull_foam_fit.py`, `tools/hull_foam_skin.py`, then
+`tools/brief_h2_fig.py`.
+
+## Brief H3 — moved to Theme N (2026-12-27)
+
+The tandem fan thrust brief is parked in Theme N (owner, 2026-12-27): `docs/THEME_N_DECISION_BRIEFS.md`, Brief H3.
+
 ## Brief S7-FM5 — Capture the pawl-spring preload adjuster (2026-12-20)
 
 > **WARNING — ENGINEERING REVIEW REQUIRED.** This brief recommends; it does not decide. Every

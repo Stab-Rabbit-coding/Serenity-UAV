@@ -1,0 +1,75 @@
+{
+ "source": "tools/nacelle_tandem_thrust_cfd.py; OpenFOAM v1912; h = wall cell size [mm]",
+ "cases": {
+  "pod_closed": {
+   "h_mm": 0.566,
+   "thrust_N": 16.080036,
+   "mdot": 0.181111,
+   "dp_Pa": 5000.009002,
+   "disc_area_m2": 0.002726,
+   "thrust_disc_plus_wall_pressure_N": 16.338,
+   "drift_thrust": 1e-06,
+   "drift_mdot": -0.0
+  },
+  "pod_open": {
+   "h_mm": 0.566,
+   "thrust_N": 27.970532,
+   "mdot": 0.335334,
+   "dp_Pa": 5000.009,
+   "disc_area_m2": 0.002726,
+   "thrust_disc_plus_wall_pressure_N": 28.703556,
+   "drift_thrust": 0.001736,
+   "drift_mdot": 0.000562
+  },
+  "pod_r27": {
+   "h_mm": 0.566,
+   "thrust_N": 20.271753,
+   "mdot": 0.23063,
+   "dp_Pa": 5000.009001,
+   "disc_area_m2": 0.002726,
+   "thrust_disc_plus_wall_pressure_N": 20.660521,
+   "drift_thrust": 2e-06,
+   "drift_mdot": 0.0
+  },
+  "pod_r30": {
+   "h_mm": 0.566,
+   "thrust_N": 24.565935,
+   "mdot": 0.284524,
+   "dp_Pa": 5000.009,
+   "disc_area_m2": 0.002726,
+   "thrust_disc_plus_wall_pressure_N": 25.118777,
+   "drift_thrust": 0.000141,
+   "drift_mdot": 3.4e-05
+  },
+  "stock": {
+   "h_mm": 0.566,
+   "thrust_N": 21.184467,
+   "mdot": 0.260709,
+   "dp_Pa": 4500.00075,
+   "disc_area_m2": 0.002726,
+   "thrust_disc_plus_wall_pressure_N": 21.264052,
+   "drift_thrust": -3e-06,
+   "drift_mdot": -1.3e-05
+  },
+  "pod_r36": {
+   "h_mm": 0.8,
+   "thrust_N": 28.337088,
+   "mdot": 0.347687,
+   "dp_Pa": 5000.009,
+   "disc_area_m2": 0.002726,
+   "thrust_disc_plus_wall_pressure_N": 29.074592,
+   "drift_thrust": 0.008505,
+   "drift_mdot": 0.003238
+  },
+  "pod_r38": {
+   "h_mm": 0.8,
+   "thrust_N": 27.203526,
+   "mdot": 0.332054,
+   "dp_Pa": 5000.009,
+   "disc_area_m2": 0.002726,
+   "thrust_disc_plus_wall_pressure_N": 27.846397,
+   "drift_thrust": 0.004533,
+   "drift_mdot": 0.001617
+  }
+ }
+}

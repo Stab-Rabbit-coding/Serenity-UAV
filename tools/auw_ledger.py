@@ -111,17 +111,16 @@ I_NACELLE_KGM2 = 2.74e-3
 # 2370 gf at 24 V, 100 % throttle, 57.0 A (QX 2300KV manual sheet, recommended
 # ESC 80 A) [REF-EDF-003, second sheet].  Was 2135 gf (2400KV at 22.2 V).
 THRUST_PER_FAN_GF = 2370.0
-# Tandem factor (owner 2026-12-14): two fans in series per nacelle deliver 0.9 x the sum of their
-# rated static thrusts, ASSUMED (the 50 mm basis's stator factor), until a thrust-stand test of the
-# built stack gives a measured value (WBS NAC-64-TANDEM-FACTOR).  The fan model in the intake CFD
-# cannot give it: no rotor is modelled.
-TANDEM_FACTOR = 0.9
+# Tandem factor: thrust of two fans in series over the sum of their rated static thrusts.  COMPUTED
+# by OpenFOAM and fan matching at the open hover nozzle (tools/nacelle_tandem_thrust_cfd.py,
+# docs/NACELLE_TANDEM_THRUST_CFD.md; range 0.64-0.69); owner 2026-12-27: the ledger states what is
+# generated.  Was 0.9 ASSUMED (owner 2026-12-14).  A thrust stand has yet to confirm it.
+TANDEM_FACTOR = 0.66
 N_FANS = 4
 PAYLOAD_G = 226.8         # 8.0 oz mission payload, README.md "Payload capacity"
 T_W_FLOOR = 1.2           # WA-R18 hover floor; owner D4 still to confirm one number
 
 SPOOL_Z = clf.SPOOL_Z0 + 10.0
-NODE_POUCH_G = 5.0        # foil pouch per node, middle_layout_fit.py convention
 
 # Node stations (hull frame, centre of each node envelope).
 # Bay A (2026-11-15, WBS BAYA-FWD-08): the station is read from the published head
@@ -152,7 +151,7 @@ NODE_ST = {
     "aft": ((X_CL, clf.N_AFT_Y0 + clf.NODE_T / 2, clf.N_AFT_Z0 + clf.NODE_L / 2 * 0.64),
             "cargo_layout_fit N_AFT_* (FC2/FC3)"),
     "simon": ((mlf.SIMON_XC, 0.5 * (mlf.SIMON_Y0 + mlf.SIMON_Y1), mlf.SIMON_ZC),
-              "middle_layout_fit SIMON_* (CN4/FC4)"),
+              "middle_layout_fit SIMON_* (stern stack)"),
 }
 FE_ST = ((mlf.FE_XC, mlf.FE_FOOT_YC, mlf.FE_ZC), "middle_layout_fit FE_CAN_*")
 BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
@@ -301,12 +300,16 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "CAN-PERIPH-GW-DOOR": (1, GW_DOOR_ST),
     "PIN-3X18": (16, "pivot"),     # nozzle flap pins; not in the 64 mm roll-up
     "PIN-2X4": (16, "pivot"),
-    "PB2-I-FC": (4, "nodes"),
-    "PB2-I-CN": (4, "nodes"),
-    "Pilot": (4, "nodes"),
-    "TACCO": (4, "nodes"),
+    # Seven nodes (owner 2026-11-12, confirmed 2026-12-27): three full stacks plus one merged
+    # NoNFO-Pilot-PB2 board on one PB2-I at the stern (avionics/WBS.md section 1.11).
+    "PB2-I-FC": (3, "full"),
+    "PB2-I-CN": (3, "full"),
+    "Pilot": (3, "full"),
+    "TACCO": (3, "full"),
+    "PB2-I-STERN": (1, NODE_ST["simon"]),
+    "NoNFO-Pilot-PB2": (1, NODE_ST["simon"]),
     "Commo": (2, ((X_CL, 355.7, 180.0), "ESTIMATE: Commo sub-modules, cargo")),
-    "MICROSD-LOG": (4, "nodes"),
+    "MICROSD-LOG": (3, "full"),
     "WIRE-49MHZ": (1, ((X_CL, 345.7, 252.0), "ESTIMATE: dorsal spine mid-length")),
     "POST-FWD-49": (1, NAV_POST_F),
     "POST-AFT-49": (1, NAV_POST_A),
@@ -365,8 +368,9 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "BATT-STRAP-CAM": (2, BATT_ST),
     "BATT-FOAM-SILICONE": (1, BATT_ST),
     "MESH-VENT-SS": (1, BATT_ST),
-    "FAR-BOND-STRAP": (4, "nodes"),                     # one per node-stack pouch
-    "FAR-FERRITE-4MM": (16, ((X_CL, 365.7, 170.0), "ESTIMATE: cable exits, all nodes")),
+    # Off-board EMI hardening dropped 2026-12-27 (owner): Qty 0
+    "FAR-BOND-STRAP": (0, "nodes"),
+    "FAR-FERRITE-4MM": (0, ((X_CL, 365.7, 170.0), "retired")),
     "SKIPPER-TILT-ENC-PCB": (2, "pivot"),
     "HALL-SCR-M2-BRASS": (8, "pivot"),
     "GM-TILT-20D": (2, "tilt"),
@@ -535,11 +539,12 @@ GAPS = [
     ("Wing foam core (stbd)", 1.26,
      ((-127.7, 350.1, 146.0), "wings_s1223_revo.scad RENDER_FOAM_CORE centroid"),
      "wing core x 2 lb/ft3 foam"),
-    ("Node foil pouches x8", 8 * NODE_POUCH_G, "nodes",
-     "middle_layout_fit.py M_CN4/M_FC4 convention"),
-    ("FE can (1.0 mm 6061) + entry plate + hardware",
-     mlf.can_mass() + mlf.M_FE_PLATE + mlf.M_FE_HW, FE_ST,
-     "middle_layout_fit.py can_mass(), M_FE_PLATE, M_FE_HW"),
+    # The aluminum FE can, its brass entry plate and the node foil pouches left with the
+    # off-board EMI hardening (owner 2026-12-27).  The FE still needs its mounting hardware and
+    # an insulating cover: its bus bars and fuses carry the full battery current.
+    ("FE insulating cover (0.5 mm sheet) + hardware",
+     mlf.guard_mass() + mlf.M_FE_HW, FE_ST,
+     "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet"),
     ("Cargo Observer node (vision/ToF/laser)", 60.0,
      ((X_CL, clf.OBSERVER_Y0 + clf.OBSERVER_T / 2, clf.OBSERVER_Z0 + clf.OBSERVER_W / 2),
       "cargo_layout_fit OBSERVER_*"),  # was a typed R1 Z 50 (below the R2 belly)
@@ -738,6 +743,11 @@ def station_items(bom: dict[str, dict]) -> list[Item]:
             for site, (p, s) in NODE_ST.items():
                 items.append(Item(f"{ref} (node {site})", ref, unit * qty / 4, p,
                                   None, f"{msrc}; {s}", "BOM"))
+        elif st == "full":                           # the three full stacks, not the stern
+            for site in ("A", "chin", "aft"):
+                p, s = NODE_ST[site]
+                items.append(Item(f"{ref} (node {site})", ref, unit * qty / 3, p,
+                                  None, f"{msrc}; {s}", "BOM"))
         elif isinstance(st, list):
             # One station per unit-group: the quantity splits evenly across the list.
             for k, (p, s) in enumerate(st, 1):
@@ -898,7 +908,7 @@ def report(r: dict) -> None:
     print("\nSubtotals (hover config):")
     for k, v in sorted(r["subtotals_hover_g"].items(), key=lambda kv: -kv[1]):
         print(f"  {k:8} {v:8.1f} g  ({v * LBM_PER_G:5.2f} lbm)")
-    print(f"\nThrust: {N_FANS} x {THRUST_PER_FAN_GF:.0f} gf x tandem {TANDEM_FACTOR} (ASSUMED) = "
+    print(f"\nThrust: {N_FANS} x {THRUST_PER_FAN_GF:.0f} gf x tandem {TANDEM_FACTOR} (CFD) = "
           f"{r['thrust_gf']:.0f} gf ({r['thrust_gf'] * LBM_PER_G:.2f} lbf) [REF-EDF-003]")
     for name, p in r["configs"].items():
         x, y, z = p["cg"]

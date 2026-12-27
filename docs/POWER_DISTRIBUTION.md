@@ -343,6 +343,9 @@ derating should prevent sustained draws above 28 A in the nacelle environment.
 
 ### 6.0 500 W/m² Threat Environment
 
+> Superseded in part 2026-12-27 (owner): EMI hardening is on the PCBs only. The Flight Engineer
+> aluminum can, cable glands, ferrites and bond straps below are not fitted.
+
 The Serenity UAV design envelope includes operation near commercial broadcast and
 cellular antenna installations where ambient RF power density reaches **500 W/m²**.
 

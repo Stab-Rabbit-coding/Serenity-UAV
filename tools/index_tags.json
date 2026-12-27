@@ -1092,6 +1092,14 @@
       ],
       "archived": false
     },
+    "airframe/openscad/coupons/hull_skin_press_test.scad": {
+      "description": "hull_skin_press_test.scad -- panels and frames for the bare 0.060 in fuselage skin press test",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/coupons/pa12cf_qual_coupons.scad": {
       "description": "pa12cf_qual_coupons.scad -- SLS PA12-CF material-qualification coupons for the print-bureau test",
       "tags": [
@@ -1194,6 +1202,14 @@
     },
     "airframe/openscad/fuselage/cargo/bhd10_aft_strip_context.scad": {
       "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See AGENTS.md.",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/fuselage/cargo/cargo_belly_panel_mark.scad": {
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place.",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2439,6 +2455,86 @@
       ],
       "archived": false
     },
+    "airframe/stls/coupons/belly_panel_mark_coupon.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_flat.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -3014,7 +3110,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/head/twin_pack_tray.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "structural"
@@ -10721,7 +10817,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (272 items)",
+      "description": "Bill of materials, CSV (274 items)",
       "tags": [
         "bom",
         "specification"
@@ -10729,7 +10825,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (266 items)",
+      "description": "Bill of materials, JSON (268 items)",
       "tags": [
         "bom",
         "specification"
@@ -11176,6 +11272,13 @@
       ],
       "archived": false
     },
+    "docs/HULL_SKIN_PRESS_TEST.md": {
+      "description": "Hull skin press test: bare 0.060 in against 0.079 in",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/LANDING_GEAR_ANALYSIS.md": {
       "description": "Serenity UAV \u2014 Landing Gear Structural Analysis",
       "tags": [
@@ -11257,6 +11360,14 @@
         "documentation",
         "propulsion",
         "security"
+      ],
+      "archived": false
+    },
+    "docs/NACELLE_TANDEM_THRUST_CFD.md": {
+      "description": "Tandem nacelle hover thrust: OpenFOAM and fan matching",
+      "tags": [
+        "documentation",
+        "propulsion"
       ],
       "archived": false
     },
@@ -11880,6 +11991,20 @@
       ],
       "archived": false
     },
+    "docs/figures/belly_panel_fastener_fit.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/belly_panel_mark.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_g_esc_pivot.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -11889,6 +12014,41 @@
       "archived": false
     },
     "docs/figures/brief_h1_six_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_fit.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_foam.json": {
+      "description": "JSON data (4 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_sections.json": {
+      "description": "JSON data (2 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_six_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h3_six_checks.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -12320,6 +12480,14 @@
       ],
       "archived": false
     },
+    "docs/figures/nacelle_tandem_thrust_cfd.json": {
+      "description": "JSON data (2 top-level keys)",
+      "tags": [
+        "documentation",
+        "propulsion"
+      ],
+      "archived": false
+    },
     "docs/figures/nozzle64_cfd_gci.json": {
       "description": "JSON data (3 top-level keys)",
       "tags": [
@@ -12544,7 +12712,8 @@
     "docs/flight_envelope.md": {
       "description": "Serenity UAV \u2014 Flight Envelope Document",
       "tags": [
-        "documentation"
+        "documentation",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -17620,6 +17789,13 @@
       ],
       "archived": false
     },
+    "tools/belly_panel_fastener_fit.py": {
+      "description": "Belly service panel: does the quarter-turn receptacle fit the frame, does the frame hold it,",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/belly_panel_fastener_load.py": {
       "description": "Belly service panel fastener loads with the winch and Cargo Observer on the panel (H1-B).",
       "tags": [
@@ -17661,6 +17837,21 @@
       "description": "brief_h1_fig.py -- six-check figure for Theme H Brief H1 (winch on the belly panel; fairlead",
       "tags": [
         "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h2_fig.py": {
+      "description": "brief_h2_fig.py -- six-check sheet for Brief H2 (fuselage skin with foam).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h3_thrust.py": {
+      "description": "brief_h3_thrust.py -- numbers and figure for Brief H3: more thrust from the tandem nacelle.",
+      "tags": [
+        "build-tooling",
+        "propulsion"
       ],
       "archived": false
     },
@@ -17828,7 +18019,8 @@
     "tools/cg_mass_reduction_study.py": {
       "description": "cg_mass_reduction_study.py -- rank mass reductions aft of the hover thrust",
       "tags": [
-        "build-tooling"
+        "build-tooling",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -18145,7 +18337,7 @@
       "archived": false
     },
     "tools/hover_trim_rcs.py": {
-      "description": "Python script",
+      "description": "hover_trim_rcs.py -- hover pitch trim, RCS jet authority, CG window and the tilt-vectoring",
       "tags": [
         "build-tooling"
       ],
@@ -18153,6 +18345,35 @@
     },
     "tools/hull_datums.py": {
       "description": "Serenity UAV -- the aircraft datum (frame R2), defined ONCE.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_foam_fit.py": {
+      "description": "hull_foam_fit.py -- how deep can pour foam be behind the thinned fuselage skin, and what does",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_foam_skin.py": {
+      "description": "hull_foam_skin.py -- how thick must pour foam be behind a 0.060 in PA12-CF fuselage skin to",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
+    "tools/hull_skin_options.py": {
+      "description": "hull_skin_options.py -- fuselage skin options for HULL-FDM-SKIN: mass and stiffness.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_skin_thin.py": {
+      "description": "hull_skin_thin.py -- thin the plain fuselage skin from 0.079 in (2.0 mm) to 0.060 in",
       "tags": [
         "build-tooling"
       ],
@@ -18384,7 +18605,8 @@
     "tools/middle_layout_fit.py": {
       "description": "middle_layout_fit.py -- Rev U (carried forward from Rev T6) middle-section equipment layout and",
       "tags": [
-        "build-tooling"
+        "build-tooling",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -18660,6 +18882,15 @@
       "tags": [
         "build-tooling",
         "propulsion"
+      ],
+      "archived": false
+    },
+    "tools/nacelle_tandem_thrust_cfd.py": {
+      "description": "nacelle_tandem_thrust_cfd.py -- hover thrust of the 64 mm tandem nacelle (OpenFOAM + fan match).",
+      "tags": [
+        "build-tooling",
+        "propulsion",
+        "security"
       ],
       "archived": false
     },
@@ -19473,6 +19704,13 @@
       ],
       "archived": false
     },
+    "tools/twin_pack_tray_strength.py": {
+      "description": "twin_pack_tray_strength.py -- crash-load check of the open-mesh twin battery tray.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/validate_kicad.py": {
       "description": "validate_kicad.py \u2014 KiCad schematic/PCB validator for CI.",
       "tags": [
@@ -19825,6 +20063,7 @@
       "docs/FDM_U6_MARGIN_RECHECK.md",
       "docs/FIRST_FLIGHT_READINESS.md",
       "docs/FIXED_NOZZLE_FALLBACK.md",
+      "docs/HULL_SKIN_PRESS_TEST.md",
       "docs/LANDING_GEAR_ANALYSIS.md",
       "docs/LG_BELLCRANK_LOAD_PATH_STUDY.md",
       "docs/LG_SIDE_HIT_FAILURE_MODES.md",
@@ -19836,6 +20075,7 @@
       "docs/MATSPEC_SLS_PA_CF.md",
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
       "docs/NACELLE_64MM_VERIFICATION.md",
+      "docs/NACELLE_TANDEM_THRUST_CFD.md",
       "docs/NOZZLE_64MM_LOAD_STUDY.md",
       "docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md",
       "docs/NOZZLE_DRIVE_TRADE.md",
@@ -19918,8 +20158,15 @@
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
       "docs/figures/battery_bay_twin_tray.png",
+      "docs/figures/belly_panel_fastener_fit.png",
+      "docs/figures/belly_panel_mark.png",
       "docs/figures/brief_g_esc_pivot.png",
       "docs/figures/brief_h1_six_checks.png",
+      "docs/figures/brief_h2_fit.json",
+      "docs/figures/brief_h2_foam.json",
+      "docs/figures/brief_h2_sections.json",
+      "docs/figures/brief_h2_six_checks.png",
+      "docs/figures/brief_h3_six_checks.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -19979,6 +20226,7 @@
       "docs/figures/nacelle64_od1_spigot_cartridge.png",
       "docs/figures/nacelle64_sections.png",
       "docs/figures/nacelle64_war10_options.png",
+      "docs/figures/nacelle_tandem_thrust_cfd.json",
       "docs/figures/nozzle64_cfd_gci.json",
       "docs/figures/nozzle64_f1_drive.png",
       "docs/figures/nozzle64_flap_loads.json",
@@ -20530,6 +20778,7 @@
       "docs/WIFI_MODULE_OD20_BRIEF.md",
       "docs/brainstorms/2026-09-29-commo-standalone-node-requirements.md",
       "docs/electrical_fault_margins.md",
+      "docs/flight_envelope.md",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
       "docs/plans/2026-08-25-001-finish-avionics-plan.md",
       "docs/plans/2026-08-25-003-feat-emi-rf-design-test-plan-plan.md",
@@ -20549,7 +20798,9 @@
       "graphical-build-guide/flight-phases/WBS.md",
       "tools/TOOL_REFERENCE.md",
       "tools/build_pm_data.py",
+      "tools/cg_mass_reduction_study.py",
       "tools/gen_todo_from_wbs.py",
+      "tools/middle_layout_fit.py",
       "tools/nacelle_mass_cg.py",
       "tools/precommit_index.py",
       "tools/validate_kicad.py"
@@ -20789,6 +21040,7 @@
       "tools/cargo_bulkhead_context.py",
       "tools/gen_build_guide_cards.py",
       "tools/generate_lg_bays.py",
+      "tools/hull_foam_skin.py",
       "tools/kicad_relink.py",
       "tools/landing_gear_bay_function.py",
       "tools/landing_gear_bay_pad_fit.py",
@@ -20796,6 +21048,7 @@
       "tools/lg_side_hit_study.py",
       "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
+      "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nozzle64_cfd/gci.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
@@ -21115,6 +21368,7 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/openscad/coupons/hull_skin_press_test.scad",
       "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
       "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
@@ -21128,6 +21382,7 @@
       "airframe/openscad/fuselage/cargo/battery_cradle.scad",
       "airframe/openscad/fuselage/cargo/bhd02_options_context.scad",
       "airframe/openscad/fuselage/cargo/bhd10_aft_strip_context.scad",
+      "airframe/openscad/fuselage/cargo/cargo_belly_panel_mark.scad",
       "airframe/openscad/fuselage/cargo/cargo_bulkhead_context.scad",
       "airframe/openscad/fuselage/cargo/cargo_context_sections.scad",
       "airframe/openscad/fuselage/cargo/cargo_door_hinge_params.scad",
@@ -21273,6 +21528,16 @@
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
       "airframe/stls/coupons/README.md",
+      "airframe/stls/coupons/belly_panel_mark_coupon.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_flat.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl",
       "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
       "airframe/stls/coupons/pa12cf_coupon_d638.stl",
       "airframe/stls/coupons/pa12cf_coupon_d7774_flap_fatigue.stl",
@@ -21523,6 +21788,7 @@
       "airframe/blender-scripts/verify_shells.py",
       "airframe/freecad/assembly/SerenityAssembly.FCStd.bak2",
       "airframe/freecad/assembly/leg_2_scaled-oriented.stl",
+      "airframe/openscad/coupons/hull_skin_press_test.scad",
       "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
       "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
@@ -21536,6 +21802,7 @@
       "airframe/openscad/fuselage/cargo/battery_cradle.scad",
       "airframe/openscad/fuselage/cargo/bhd02_options_context.scad",
       "airframe/openscad/fuselage/cargo/bhd10_aft_strip_context.scad",
+      "airframe/openscad/fuselage/cargo/cargo_belly_panel_mark.scad",
       "airframe/openscad/fuselage/cargo/cargo_bulkhead_context.scad",
       "airframe/openscad/fuselage/cargo/cargo_context_sections.scad",
       "airframe/openscad/fuselage/cargo/cargo_door_hinge_params.scad",
@@ -21679,6 +21946,16 @@
       "airframe/placeholders/wiring/Wire_28AWG_STP_bundle_500mm.stl",
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
+      "airframe/stls/coupons/belly_panel_mark_coupon.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_flat.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl",
       "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
       "airframe/stls/coupons/pa12cf_coupon_d638.stl",
       "airframe/stls/coupons/pa12cf_coupon_d7774_flap_fatigue.stl",
@@ -22036,12 +22313,14 @@
       "docs/FIXED_NOZZLE_FALLBACK.md",
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
       "docs/NACELLE_64MM_VERIFICATION.md",
+      "docs/NACELLE_TANDEM_THRUST_CFD.md",
       "docs/NOZZLE_64MM_LOAD_STUDY.md",
       "docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md",
       "docs/NOZZLE_DRIVE_TRADE.md",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1c.scad",
+      "docs/figures/nacelle_tandem_thrust_cfd.json",
       "docs/handoffs/2026-11-02-nacelle-exterior-canon.md",
       "docs/images/nacelle_64mm_nozzle_servo_option1.png",
       "docs/images/nacelle_64mm_nozzle_servo_option2.png",
@@ -22122,6 +22401,7 @@
       "graphical-build-guide/build_guide_12_edf_install.svg",
       "graphical-build-guide/build_guide_13_nozzle_servo.svg",
       "graphical-build-guide/pngs/17_closeup_nacelle.png",
+      "tools/brief_h3_thrust.py",
       "tools/check_nacelle_deps.py",
       "tools/eval_nozzle_drive_64.py",
       "tools/nacelle_64_proportion_trade.py",
@@ -22137,6 +22417,7 @@
       "tools/nacelle_intake_cfd.py",
       "tools/nacelle_mass_cg.py",
       "tools/nacelle_mass_cg_64.py",
+      "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/nozzle_servo_linkage.py",
       "tools/nozzle_servo_linkage_64.py",
@@ -24083,12 +24364,15 @@
       "tools/auw_ledger.py",
       "tools/bake_hull_frame.py",
       "tools/bay_a_thermal_budget.py",
+      "tools/belly_panel_fastener_fit.py",
       "tools/belly_panel_fastener_load.py",
       "tools/bhd02_option_study.py",
       "tools/bhd10_aft_strip_options.py",
       "tools/blender_drawing_views.py",
       "tools/brief_g_esc_pivot_fig.py",
       "tools/brief_h1_fig.py",
+      "tools/brief_h2_fig.py",
+      "tools/brief_h3_thrust.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
@@ -24157,6 +24441,10 @@
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",
+      "tools/hull_foam_fit.py",
+      "tools/hull_foam_skin.py",
+      "tools/hull_skin_options.py",
+      "tools/hull_skin_thin.py",
       "tools/import-specctra-ses.py",
       "tools/joint_register.py",
       "tools/kicad_add_part.py",
@@ -24223,6 +24511,7 @@
       "tools/nacelle_intake_cfd.py",
       "tools/nacelle_mass_cg.py",
       "tools/nacelle_mass_cg_64.py",
+      "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/node_thermal_forced_air.py",
       "tools/nonfo_simon_fit.py",
@@ -24333,6 +24622,7 @@
       "tools/trunnion_interface_brief.py",
       "tools/try-via-again.py",
       "tools/twin_head_pack_fit.py",
+      "tools/twin_pack_tray_strength.py",
       "tools/validate_kicad.py",
       "tools/validate_stls.py",
       "tools/verify_bow_pod.py",
