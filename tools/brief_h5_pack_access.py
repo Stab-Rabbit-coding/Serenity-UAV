@@ -204,8 +204,8 @@ def balance(led: dict, fe: dict) -> dict[str, dict]:
            (1.2, 232.0), (-SLED_G, 232.0), (-CEIL_G / 2, 232.0), (STRAP_G, 232.0)]
     full = [(fe["full_keyed+"]["frame_g"], 232.0), (2.5, 232.0), (4 * FASTENER_G, 262.0),
             (1.5, 232.0), (-SLED_G, 232.0), (-CEIL_G, 232.0), (2 * STRAP_G, 232.0)]
-    opts = {"today": [], "X1": one + plug, "X2": full + plug, "X3": [(80.0, 372.0)],
-            "X4": [(20.0, 176.0)]}
+    opts: dict = {"today": [], "X1": one + plug, "X2": full + plug, "X3": [(80.0, 372.0)],
+                  "X4": [(20.0, 176.0)]}
     out: dict = {}
     for k, d in opts.items():
         rec: dict = {"dm_g": sum(a for a, _ in d)}
@@ -232,16 +232,21 @@ def main() -> int:
     res["hold_down_each_pack_lbf"] = {"limit": f_up / LBF, "ultimate": FS_ULT * f_up / LBF}
     res["lift_clear_in"] = (HATCHES["one"][1] - HATCHES["one"][0] - 2 * LIP - PACK_W) / IN
     brk = per_fastener(0.0, F_LINE_BREAK)
+
+    def tilt() -> int:
+        found = bp.least_tilt(bp.slices())
+        assert found is not None, "belly panel has no way out"
+        return found[0]
     # belly land with #4-40 screws into trapped 1/4 in locknuts (7.33 mm across corners)
     quarter = {"land_mm": bp.land_needed(), "t_mm": bp.land_thickness(brk),
-               "tilt": bp.least_tilt(bp.slices())[0]}
+               "tilt": tilt()}
     arm = bp.ROOT_CLR + 7.33 / 2
     width = 2 * arm + 6.35 - 2.95
     t = math.sqrt(6 * brk * arm * bp.KT * bp.FOS / (width * S_ALLOW))
     bp.REC_W, bp.REC_L = 7.33, 7.33
     res["belly"] = {"line_break_lbf": brk / LBF, "quarter_turn": quarter,
                     "screw": {"land_mm": bp.land_needed(), "t_mm": t,
-                              "tilt": bp.least_tilt(bp.slices())[0]},
+                              "tilt": tilt()},
                     "mass_quarter_g": 10 * FASTENER_G, "mass_screw_g": 10 * (SCREW_G + NUT_G)}
     OUT.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(res, indent=1))

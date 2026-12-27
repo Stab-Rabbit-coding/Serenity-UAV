@@ -209,7 +209,8 @@ def solve(v: np.ndarray, led: dict) -> dict:
             a += np.vstack([np.eye(3), s]) @ t
         sol = np.linalg.solve(a, np.r_[force, mom])
         return sol[:3] + np.cross(sol[3:], p)
-    res = {"bricks": int(v.sum()), "mass_g": float(v[:, 1:].sum() * DX * DY * DZ * rho_g_mm3())}
+    res: dict = {"bricks": int(v.sum()),
+                 "mass_g": float(v[:, 1:].sum() * DX * DY * DZ * rho_g_mm3())}
     from pypardiso import PyPardisoSolver
     direct = PyPardisoSolver(mtype=2)                       # symmetric positive definite
     upper = sp.triu(kk, format="csr")
@@ -217,8 +218,9 @@ def solve(v: np.ndarray, led: dict) -> dict:
     direct.factorize(upper)
     print(f"{kk.shape[0]} unknowns, factorized in {time.time() - t0:.0f} s", flush=True)
     bay = (Y[ej] > 160) & (Y[ej] < 300) & (Z[ek] > 195)
-    for case, d_ in (("down", [0, 0, -1.0]), ("side", [1.0, 0, 0]), ("nose_on", [0, 1.0, 0])):
-        d_ = np.array(d_)
+    for case, way in (("down", [0, 0, -1.0]), ("side", [1.0, 0, 0]),
+                      ("nose_on", [0, 1.0, 0])):
+        d_ = np.array(way)
         f = np.zeros((n, 3))
         if case == "nose_on":       # aft end held, nose pushed aft by the inertia behind it
             f[plate] += plate_load(N_ULT * aft_m * d_, aft_c)

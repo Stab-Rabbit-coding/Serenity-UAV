@@ -129,7 +129,7 @@ def main() -> int:
         ok &= low >= FOS
         print(f"  {name:22s} solid corner {corner:5.1f} MPa, mesh {mesh:5.1f} MPa, FOS {low:.2f}")
     half = N_EL // 2
-    cut = {"gone": port_open, "floor_held": True}
+    cut: dict = {"gone": port_open, "floor_held": True}
     report("down", frame(b_c, h_c, t, 0, (0.0, -q), **cut))
     report("to port", frame(b_c, h_c, t, 1, (q, 0.0), **cut))
     report("to starboard", frame(b_c, h_c, t, 3, (-q, 0.0), **cut))
