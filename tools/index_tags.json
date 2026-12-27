@@ -11859,6 +11859,34 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_h2_fit.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_foam.json": {
+      "description": "JSON data (4 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_sections.json": {
+      "description": "JSON data (2 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_six_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_h_esc_skin.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -17628,6 +17656,13 @@
       ],
       "archived": false
     },
+    "tools/brief_h2_fig.py": {
+      "description": "brief_h2_fig.py -- six-check sheet for Brief H2 (fuselage skin with foam).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_h_esc_skin_fig.py": {
       "description": "brief_h_esc_skin_fig.py -- six-check figure for Owner Decision Brief H (ESC bays, true skin).",
       "tags": [
@@ -18119,6 +18154,21 @@
       "description": "Serenity UAV -- the aircraft datum (frame R2), defined ONCE.",
       "tags": [
         "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_foam_fit.py": {
+      "description": "hull_foam_fit.py -- how deep can pour foam be behind the thinned fuselage skin, and what does",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_foam_skin.py": {
+      "description": "hull_foam_skin.py -- how thick must pour foam be behind a 0.060 in PA12-CF fuselage skin to",
+      "tags": [
+        "build-tooling",
+        "security"
       ],
       "archived": false
     },
@@ -19891,6 +19941,10 @@
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/brief_g_esc_pivot.png",
       "docs/figures/brief_h1_six_checks.png",
+      "docs/figures/brief_h2_fit.json",
+      "docs/figures/brief_h2_foam.json",
+      "docs/figures/brief_h2_sections.json",
+      "docs/figures/brief_h2_six_checks.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -20760,6 +20814,7 @@
       "tools/cargo_bulkhead_context.py",
       "tools/gen_build_guide_cards.py",
       "tools/generate_lg_bays.py",
+      "tools/hull_foam_skin.py",
       "tools/kicad_relink.py",
       "tools/landing_gear_bay_function.py",
       "tools/landing_gear_bay_pad_fit.py",
@@ -24048,6 +24103,7 @@
       "tools/blender_drawing_views.py",
       "tools/brief_g_esc_pivot_fig.py",
       "tools/brief_h1_fig.py",
+      "tools/brief_h2_fig.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
@@ -24116,6 +24172,8 @@
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",
+      "tools/hull_foam_fit.py",
+      "tools/hull_foam_skin.py",
       "tools/hull_skin_options.py",
       "tools/hull_skin_thin.py",
       "tools/import-specctra-ses.py",

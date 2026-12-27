@@ -17,7 +17,9 @@ Inputs: PLAIN_CM2 is the area tools/hull_skin_thin.py could thin on 2026-12-27, 
 measured volume change (37.5 and 28.6 cm3) over 0.476 mm.  The plain 2.0 mm wall totals about
 2,468 cm2; the rest is held at full wall by that tool's keep zones (joints, mounts, landing path).
 Material: tools/fdm_materials.py (REF-MAT-019), modulus 5,800 MPa flexural with the ASSUMED 0.5 Z
-knockdown.  Foam 2 lb/ft3 at Ec 1.0 MPa ASSUMED (tools/sls_min_wall.py).
+knockdown.  Foam 2 lb/ft3 at Ec 1.0 MPa ASSUMED (tools/sls_min_wall.py):
+SUPERSEDED for foam by tools/hull_foam_skin.py, which uses a maker's data sheet (REF-MAT-020, about
+5 x stiffer) and counts only skin where foam fits.  The foam rows here are too pessimistic.
 Failure mode checked: skin bending rupture and deflection under the 10 lbf handling load.
 Limit of the rib rows: they count ribs over the thinned area only.  The trial build of 2026-12-27
 found that area split into 140 patches; unbroken ribs also cross skin that keeps full wall, and the
