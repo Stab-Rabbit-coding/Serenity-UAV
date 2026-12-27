@@ -232,27 +232,19 @@ PHASE11_CAPTURE_MM2 = 3090.0
 # Masses for the ledger (g).  Kaylee PCB assembly per FlightEngineer.md
 # "Estimated Mass" (158 g; POWER_DISTRIBUTION.md SS14 says 198 -- flagged);
 # can 1.0 mm 6061 (computed below); nodes per airframe/README.md mass table
-# (PB2-I 13 g, Pilot 31 g, TACCO 40 g).  The foil pouches, the aluminum FE can and its brass
-# plate were dropped 2026-12-27 (owner: no EMI hardening off the boards).  The stern stack is one
-# NoNFO-Pilot-PB2 board on one PB2-I (zone_contract.json mass_g, less the pouch); its mass is
-# booked half to each of the two envelopes until the envelopes are redrawn (WBS NFP-SADDLE).
+# (PB2-I 13 g, Pilot 31 g, TACCO 40 g) + 5 g pouch each.
 M_FE_PCB = 158.0
+M_FE_PLATE = 25.0  # brass plate + EMC bushings (ASSUMED)
 M_FE_HW = 10.0
-M_STERN = 13.0 + 73.3
-M_CN4 = M_FC4 = M_STERN / 2
+M_CN4 = 13.0 + 40.0 + 5.0
+M_FC4 = 13.0 + 31.0 + 5.0
 TILT_AXIS_Y = cargo.SHAFT_Y  # 46.6 -- hover thrust line (D-T5-1)
 AUW_G = 3911.0  # airframe/README.md Phase 5-10
 
 
-def can_mass(wall=FE_WALL, rho=2.70e-3):
-    """Mass (g) of a closed box on the FE envelope; default the retired 6061-T6 can."""
+def can_mass():
     a = 2 * (FE_CAN_X * FE_CAN_Z + FE_CAN_X * FE_CAN_Y + FE_CAN_Z * FE_CAN_Y)
-    return a * wall * rho
-
-
-def guard_mass():
-    """Insulating FE cover, 0.5 mm sheet at 1.2 g/cm^3 (ESTIMATE, polycarbonate class)."""
-    return can_mass(0.5, 1.2e-3)
+    return a * FE_WALL * 2.70e-3  # g, 6061-T6 2.70 g/cm^3
 
 
 def rounded_box(x0, x1, y0, y1, z0, z1, r):
@@ -491,13 +483,14 @@ def airflow_report(shell_tm, solids):
 
 
 def cg_ledger():
-    m_can = guard_mass()
+    m_can = can_mass()
     rows = [
         ("Flight Engineer PCB assembly", M_FE_PCB, (FE_CAN_Y0 + FE_CAN_Y1) / 2),
-        ("Kaylee insulating cover (ESTIMATE)", m_can, (FE_CAN_Y0 + FE_CAN_Y1) / 2),
+        (f"Kaylee can ({FE_WALL:.1f} mm 6061)", m_can, (FE_CAN_Y0 + FE_CAN_Y1) / 2),
+        ("entry plate + EMC bushings", M_FE_PLATE, (FE_PLATE_Y0 + FE_PLATE_Y1) / 2),
         ("Kaylee hardware", M_FE_HW, FE_FOOT_YC),
-        ("Stern stack, lower half", M_CN4, (SIMON_Y0 + SIMON_Y1) / 2),
-        ("Stern stack, upper half", M_FC4, (SIMON_Y0 + SIMON_Y1) / 2),
+        ("CN4 XO node + pouch", M_CN4, (SIMON_Y0 + SIMON_Y1) / 2),
+        ("FC4 Pilot node + pouch", M_FC4, (SIMON_Y0 + SIMON_Y1) / 2),
     ]
     print("\nMass / CG ledger (hull-frame Y; moment about the tilt axis Y "
           f"{TILT_AXIS_Y}, + = nose-up-heavy aft):")
@@ -611,8 +604,8 @@ def main():
         p = os.path.join(REPO, "airframe", "openscad", "fuselage", "middle_layout_t6_params.scad")
         write_scad(p)
         print("wrote", os.path.relpath(p, REPO))
-    print(f"Kaylee can: {FE_CAN_X} x {FE_CAN_Z} x {FE_CAN_Y} mm ext, {guard_mass():.0f} g "
-          f"insulating cover; lid clearance over a {FE_COMP_MAX} mm component = {FE_CLEAR:.1f} mm")
+    print(f"Kaylee can: {FE_CAN_X} x {FE_CAN_Z} x {FE_CAN_Y} mm ext, {can_mass():.0f} g at "
+          f"{FE_WALL} mm; lid clearance over a {FE_COMP_MAX} mm component = {FE_CLEAR:.1f} mm")
     print(f"Y budget: sleeve {FWD_SLEEVE_Y1} | plate {FE_PLATE_Y0}..{FE_PLATE_Y1} | can "
           f"{FE_CAN_Y0}..{FE_CAN_Y1} | pouches {SIMON_Y0}..{SIMON_Y1} | "
           f"rear face {REAR_RESERVED_Y}")

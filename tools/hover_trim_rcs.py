@@ -124,10 +124,7 @@ def ledger_case() -> Case:
 PLAN_TABLE_ADDS_DELTA_MM = 8.4 - 0.8
 PLAN_TABLE_ADDS_G = 6840.0 - 6572.3
 PLAN_ADDS_DELTA_MM = 0.0  # in the ledger now
-# The box itself is lighter since 2026-12-27 (aluminum can and brass plate dropped, owner): the
-# same move shifts the CG less.  Box = Flight Engineer 158 + fuses 16 + shunts 10 g + housing, which
-# went from 66.8 to 24.1 g (auw_ledger.py); aircraft 6,840 -> 6,647 g.
-PLAN_FE_DELTA_MM = (2.3 - 8.4) * (208.1 / 250.8) * (6840.0 / 6647.2)
+PLAN_FE_DELTA_MM = 2.3 - 8.4
 PLAN_ADDS_G = 0.0  # in the ledger now
 
 

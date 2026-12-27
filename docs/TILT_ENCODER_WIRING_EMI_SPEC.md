@@ -2,7 +2,7 @@
 
 **Task:** 1.9.1 — Nacelle Tilt-Angle Feedback (Hall encoder)  
 **Subtask:** Wiring per EMI spec  
-**Design Objective:** Correct operation in 500 W/m² RF field (superseded 2026-12-27, owner: on-board hardening only)  
+**Design Objective:** Correct operation in 500 W/m² RF field  
 **Reference Standards:**  
 - NIST SP 800-207 Zero Trust [REF-NIST-001 §2.1, §2.2, §3.3]
 - Serenity AGENTS.md §1 (EMI hardening objective)

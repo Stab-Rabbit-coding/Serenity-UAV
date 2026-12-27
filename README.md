@@ -38,7 +38,7 @@ The design is held to the same rigor as a certifiable aircraft: real mass/CG/loa
 FAA/FCC/NIST standards vetting first on every design decision with any effect beyond cosmetics,
 redundant power and control paths throughout, and a zero-trust security model. Every onboard
 message is signed, authenticated, and logged to hardware-enforced non-executable storage, and the
-boards carry their own isolation, filtering and surge protection against EMI. Avionics, comms,
+aircraft is engineered to keep operating correctly inside a 500 W/m² RF field. Avionics, comms,
 and software are built for reuse across other UAV/UGV/USV platforms, not just this airframe. See
 [`AGENTS.md`](AGENTS.md) for the full authoritative project policy that governs every design
 decision in this repository.
@@ -52,8 +52,7 @@ decision in this repository.
 1. Take off VTOL.
 2. Land vertically and load and secure a 4 in × 3 in × 3 in, 8 oz payload.
 3. Take off VTOL with payload.
-4. Fly into a 500 W/m² broadband RF environment (under review: the boards alone carry the EMI
-   hardening since 2026-12-27, and operation at this level is not shown by analysis or test).
+4. Fly into a 500 W/m² broadband RF environment.
 5. Lower and release the payload onto a platform.
 6. Identify a 4 in × 3 in × 3 in payload on a moving platform.
 7. Synchronize flight with the platform.
@@ -86,22 +85,22 @@ Throughout the mission, the aircraft shall also:
 | Wing span | 19.1 in (486 mm) (`airframe/README.md`) |
 | Width over the nacelles | 23.9 in (608 mm), measured from the exported assembly 2026-12-15 |
 | Height on the 3.0 in gear | 10.6 in (268 mm), ground plane to head crown, measured from the exported assembly 2026-12-15 |
-| AUW, two cells + 8 oz payload (governing) | 15.15 lbm (6,874 g) = ledger `hover_twin_2200` + 226.8 g payload |
-| AUW, two cells, no payload | 14.65 lbm (6,647 g); CG 0.27 in (7.0 mm) aft of the tilt pivot (ledger `hover_twin_2200`), aft of the trim window until the planned Flight Engineer box move (`tools/hover_trim_rcs.py`) |
-| AUW, heaviest ledger case | 15.11 lbm (6,856 g) (ledger `heaviest_4000_payload`) |
+| AUW, two cells + 8 oz payload (governing) | 15.84 lbm (7,187 g) = ledger `hover_twin_2200` + 226.8 g payload |
+| AUW, two cells, no payload | 15.34 lbm (6,960 g); CG 0.29 in (7.4 mm) aft of the tilt pivot (ledger `hover_twin_2200`), aft of the trim window until the planned Flight Engineer box move (`tools/hover_trim_rcs.py`) |
+| AUW, heaviest ledger case | 15.81 lbm (7,169 g) (ledger `heaviest_4000_payload`) |
 | Payload (minimum) | 8.0 oz (226.8 g), 4 in × 3 in × 3 in, on the external sling |
-| Thrust, nacelles | 13.79 lbf (6,257 gf) = 4 × 83.60 ozf (2,370 gf) × 0.66 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The factor comes from CFD (`docs/NACELLE_TANDEM_THRUST_CFD.md`); a thrust stand has yet to confirm it (WBS NAC-64-TANDEM-FACTOR) |
-| T/W, nacelles only (hover) | **0.91 with payload, 0.94 without: the aircraft cannot hover** (floor 1.2; `docs/flight_envelope.md`). Thrust fixes are under study |
+| Thrust, nacelles | 18.81 lbf (8,532 gf) = 4 × 83.60 ozf (2,370 gf) × 0.9 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The tandem factor is ASSUMED until a thrust-stand test (WBS NAC-64-TANDEM-FACTOR) |
+| T/W, nacelles only (hover) | 1.19 with payload (**below the 1.2 design floor**), 1.23 without (`docs/flight_envelope.md`) |
 | Tail EDF in hover | QX 64 mm unit; pitch trim and RCS bleed-air supply only; never counted toward hover lift or T/W |
 | Nacelle tilt | −5° to +135°, 0° = horizontal (`current-specification/flight_limits.json`) |
 | Battery | Two Tattu R-Line 6S 2,200 mAh cells in the twin head tray (`bom_revU` CELL-6S-2200) |
 | Compute | 7 × PocketBeagle 2 Industrial (AM6254) nodes, PACE failover (`avionics/WBS.md` §1.11) |
 | Onboard buses | CAN FD, MIL-STD-1553C, RS-485, Ethernet; galvanic isolation at every bus terminal |
 | External C2 | Five links: Wi-Fi 5 GHz, ZigBee 2.4 GHz, mLRS, SiK 915 MHz, AX.25 49 MHz (47 CFR §15.235) |
-| EMI hardening | On the boards only: isolation, filters, surge protection (no cages or ferrites) |
+| EMI design objective | Correct operation in a 500 W/m² RF field |
 
-*Masses, CG, and T/W come from `tools/auw_ledger.py` (run 2026-12-27, `--check`
-PASS) and `docs/flight_envelope.md`. They remain provisional: about 0.69 lbm (315 g) of the
+*Masses, CG, and T/W come from `tools/auw_ledger.py` (run 2026-12-26, `--check`
+PASS) and `docs/flight_envelope.md`. They remain provisional: about 0.88 lbm (398 g) of the
 ledger is gap allowance and several rows are ESTIMATE. The tail EDF, its speed controller and
 the RCS hardware entered the BOM and the ledger on 2026-12-15 (+11.75 oz (333 g)), mostly as
 envelope estimates until TEDF-14 prices them from meshes (plan 2026-11-15-002, Theme C). The 0.9 tandem factor is an
@@ -190,9 +189,9 @@ its own Open-Secure-ESC (70 A, OD-3) in covered power and logic bays in the pod.
 
 **Powerplant and Tail EDF**
 
-Four nacelle EDFs give 13.79 lbf (6,257 gf) at the computed 0.66 tandem factor, a hover T/W of
-0.91 with payload (below hover; `docs/NACELLE_TANDEM_THRUST_CFD.md`), fed from
-two 6S cells through the Flight Engineer power distribution box. The QX 64 mm tail EDF draws its air through the fuselage, exhausts through the
+Four nacelle EDFs give 18.81 lbf (8,532 gf) at the assumed 0.9 tandem factor, a hover T/W of
+1.19 with payload (below the 1.2 floor), fed from two 6S cells through the EMI-hardened Flight Engineer power
+distribution box. The QX 64 mm tail EDF draws its air through the fuselage, exhausts through the
 fixed elliptical tail nozzle, and feeds three RCS bleed-air jets; it is the only hover pitch trim.
 
 [Power Distribution →](docs/POWER_DISTRIBUTION.md)

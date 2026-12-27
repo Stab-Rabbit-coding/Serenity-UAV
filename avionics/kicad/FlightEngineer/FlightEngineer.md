@@ -548,10 +548,6 @@ pending airframe integration.
 
 ## Flight Engineer Shielded Enclosure
 
-> RETIRED 2026-12-27 (owner): no EMI hardening off the PCBs. The board keeps its own filters,
-> Y-capacitors and TVS. An insulating cover replaces the can as the short-circuit guard
-> (`avionics/WBS.md` FE-COVER).
-
 To survive 500 W/m² (434 V/m) immersion, the Flight Engineer PCB is housed in a
 dedicated shielded aluminum enclosure that provides ≥ 60 dB shielding
 effectiveness (SE) from 1 MHz to 6 GHz. This reduces the external 434 V/m

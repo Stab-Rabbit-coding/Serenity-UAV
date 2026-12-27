@@ -49,7 +49,7 @@ Commo, Observer, and Bus-Gateway are standalone PCBs, not PB2-I capes. Observer'
   or STL used for fitting is exported or placed in the aircraft datum at its installed position.
 - **ERC/DRC:** root `AGENTS.md` §7 gate. Resolve every ERC violation and warning and every DRC
   violation and error, or record it (rule + reason) per root §7.
-- **Clearance floors** (on-board EMI hardening, REF-NIST-002 §6.2.5; values per REF-IPC-001,
+- **Clearance floors** (500 W/m² EMI objective, REF-NIST-002 §6.2.5; values per REF-IPC-001,
   IPC-2221B §3–4.2; never cite REF-IPC-002 for them):
     - copper-to-edge (`min_copper_edge_clearance`): 0.012 in (0.3 mm), all boards;
     - copper-to-copper (every netclass `clearance` and the board-wide `rules.clearance` /

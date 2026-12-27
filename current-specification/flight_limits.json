@@ -22,8 +22,8 @@
     "n_per_nacelle": 2,
     "n_nacelles": 2,
     "source": "REF-EDF-003 second sheet (QF2822-2300KV manual); ESC 70 A Open-Secure-ESC per OD-3 (owner, 2026-11-12), superseding the 80 A ESC of owner 2026-11-02 (the QX sheet recommends 80 A)",
-    "tandem_factor": 0.66,
-    "tandem_factor_source": "COMPUTED 2026-12-27: OpenFOAM and fan matching at the open hover nozzle, range 0.64-0.69 (docs/NACELLE_TANDEM_THRUST_CFD.md); booked by owner direction 2026-12-27. Was 0.9 ASSUMED. Not yet confirmed on a thrust stand (WBS NAC-64-TANDEM-FACTOR)."
+    "tandem_factor": 0.9,
+    "tandem_factor_source": "ASSUMED, owner direction 2026-12-14: two fans in series per nacelle give 0.9 x the sum of rated static thrust until a thrust-stand test (WBS NAC-64-TANDEM-FACTOR)"
   },
   "regulatory": {
     "v_ne_kt": 87.0,

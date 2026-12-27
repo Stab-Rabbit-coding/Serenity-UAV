@@ -776,16 +776,24 @@ reopen §1.2a.4.
 - [ ] **Merge `claude/cape-em-harsh-variants-9Yfr1` → master** after gerbers pass DRC and
     pre-compliance checklist is signed off.
 
-- [x] **Design Faraday cages / boxes to protect all PCBs** — RETIRED 2026-12-27 (owner: "give up
-    the emi hardening that is off the pcbs. keep the isolation and other hardening that's on the
-    boards"). No node cage, foil pouch, ferrite, bond strap or aluminum Flight Engineer can.
-- [ ] **FE-BEC-VIN** — [STD] The Flight Engineer feeds TPS54620 regulators (two, plus the third planned) from the
-    6S bus, 25.2 V full. TI rates them 4.5 to 17 V operating, 20 V absolute maximum [REF-PWR-006];
-    `FlightEngineer.md` lists them as "28 V". Confirm against the data sheet and pick a part rated for the
-    bus **before any board is powered** (found 2026-12-27, Brief H3 review of 8S).
-- [ ] **FE-COVER** — [STD] Design an insulating cover for the Flight Engineer's bus bars and fuses,
-    which carry the full battery current; the aluminum can used to guard them. The ledger holds a
-    24 g ESTIMATE for the cover and mounting hardware.
+- [ ] **Design Faraday cages / boxes to protect all PCBs** — minimize weight/space while meeting
+    the 500 W/m² design objective. Placeholder geometry (FAR-CAGE-AV 76×56×88 mm, FAR-GASKET-AV,
+    FAR-FAN-40, FAR-EMI-VENT-40, FAR-BOND-STRAP, FAR-FT-PANEL, FAR-FERRITE-4MM) already exists at
+    §1.1.5 (364 g / 0.80 lbm system total) — these sub-tasks convert the placeholders into
+    real, build-ready enclosures:
+    - [ ] **Shepherd's Room cage** (Cape-A-2 + TACCO stack, no Commo) — final wall thickness,
+        seam/gasket detail, FAR-FAN-40 mount, FAR-EMI-VENT-40 vent location.
+    - [ ] **Inara's Shuttle cage** (Cape-A-2 + TACCO stack, no Commo) — same scope as Shepherd's.
+    - [ ] **River's Room cage** (Cape-A-2 + TACCO + Commo stack) — add Commo board clearance and
+        LoRa/49 MHz feedthrough ports to the FAR-FT-PANEL design.
+    - [ ] **Simon's Medbay cage** (Cape-A-2 + TACCO + Commo stack) — same scope as River's Room.
+    - [ ] **Flight Engineer (PDB) enclosure** — verify whether the PDB needs a full Faraday cage or only a
+        bond strap to the keel ground plane (no TPM/RF on Flight Engineer; see §1.2 "Carry the tamper
+        signal over the link for the TPM-less boards").
+    - [ ] Bond each cage to the airframe ground reference via FAR-BOND-STRAP with no second
+        return path (avoid ground loops per §1.4.1 prose constraint).
+    - [ ] Re-run the §1.1.5 mass budget after all 5 enclosures are finalized — confirm cumulative
+        T/W stays ≥1.2 (currently estimated ~1.19–1.25, §1.1.5).
 
 - [ ] **Specify / implement tightly twisted pair bonded shielded wiring throughout the aircraft** —
     per-bus-type wiring spec (duplicates the per-bus breakdown tracked at §1.4.3/§1.4.4; this
@@ -1218,10 +1226,7 @@ customer. Plan and sprints S34–S41:
     Owner direction 2026-11-14 (PR #289). Starts with the stern stack (S34, S41); the same
     lines are owed for Pilot, TACCO, Commo, Flight Engineer, gateway and Observer.
 - [ ] **NFP-THERM** — Thermal load check for the stern stack at peak electrical load (S40).
-- [x] **NFP-LEDGER** — Enter the stern stack in the AUW ledger and BOM (S41). *(done 2026-12-27,
-    owner "7 pb2-i instead of 8": 7 PB2-I; stern stack 0.190 lbm (86.3 g) without the pouch. The
-    saving is 0.024 lbm (10.7 g), not the −58 g planned in October: the merged board is heavier
-    than Pilot (NFP-MASS).)*
+- [ ] **NFP-LEDGER** — Enter the stern stack in the AUW ledger and BOM (S41).
 - [ ] **NFP-SADDLE** — Couple the Simon saddle to the new outline in CI (S41).
 - [x] **NFP-POLICY** — Update root `AGENTS.md` §1 and §9 to seven nodes (S41). *(done 2026-11-17:
     root §1 roster, §9 Commo row, `avionics/AGENTS.md`, `avionics/PACE.md`, `CONCEPTS.md` "Node".)*

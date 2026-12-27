@@ -235,8 +235,8 @@ sensor pod (nose) and cargo-bay nadir FPV mount.
 - **Tamper-evident logging:** flight logs write to μSD via CPLD-mediated write-blocker
   (hardware-enforced, no post-flight modification)
 - **EMI hardening:** all PCBs conform to NIST SP 800-207 (zero trust) and IEC 62368-1 creepage/
-  clearance specs; hardening is on the boards only (owner 2026-12-27: no cages, pouches,
-  ferrites or bond straps), so operation in a 500 W/m² RF field is no longer claimed
+  clearance specs; all external connectors shielded; rated for operation in 500 W/m² RF
+  environment
 
 ## Documentation Files
 

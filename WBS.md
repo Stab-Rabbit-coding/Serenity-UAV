@@ -918,8 +918,8 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 ### 1.4 — EMI Hardening Beyond the PCBs (500 W/m^2 environment)
 → detail: `avionics/emi-hardening/WBS.md` §1.4
 
-- [x] PB2-I + Pilot Enclosure (retired 2026-12-27)
-- [x] PB2-I + XO Enclosure (retired 2026-12-27)
+- [ ] PB2-I + Pilot Enclosure
+- [ ] PB2-I + XO Enclosure
 - [x] Resolve total antenna count per stack against the PACE radio ta…
 - [x] Antenna mounts
 - [x] Feedlines

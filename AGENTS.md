@@ -21,8 +21,8 @@ Non-negotiable, project-wide requirements:
 - **Security**: every message, internal and external, is digitally signed, authenticated, and
   logged; every cape carries a TPM and every other PCB an SE; logs write to hardware-enforced
   non-executable microSD. Comply with NIST SP 800-207 Zero Trust [REF-NIST-001 §2.1, §2.2, §3.3].
-- **EMI hardening**: on the PCBs only (isolation, filters, TVS, clearances); no cages, pouches,
-  ferrites or bond straps (owner 2026-12-27). The 500 W/m² RF field objective is not claimed.
+- **EMI hardening**: design objective is correct operation in a 500 W/m² RF field (e.g., near a
+  radiating broadcast/cellular antenna).
 - Avionics, comms, and software are designed for reuse on other UAV/UGV/USV/robot platforms.
 
 **Propulsion (requirements only).** Each nacelle carries two EDFs in series, each

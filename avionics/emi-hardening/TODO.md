@@ -13,6 +13,12 @@
 
 ---
 
+#### 1.4.1 Faraday Enclosures
+→ full detail: `WBS.md` §1.4.1
+
+- [ ] PB2-I + Pilot Enclosure (Shepherd's Room / Inara's Shuttle
+- [ ] PB2-I + XO Enclosure (all 4 bays — TACCO, plus Commo in River's Room…
+
 #### 1.4.2. Antenna Placement and feedlines
 → full detail: `WBS.md` §1.4.2
 

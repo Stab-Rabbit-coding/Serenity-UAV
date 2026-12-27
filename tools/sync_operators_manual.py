@@ -80,7 +80,6 @@ RETIRED = [r"2400 ?KV", r"2,?135 ?gf", r"1,?265\.4", r"\b145 ?°", r"−5° to 1
 KEY_DOCS = ["README.md", "docs/flight_envelope.md", "docs/failsafe_thresholds.md"]
 
 G0 = 9.80665
-NO_HOVER = "[none]"  # thrust below weight: the quantity does not exist
 KT_PER_MS = 1.0 / 0.514444
 
 
@@ -119,7 +118,6 @@ def compute(lim: dict, E) -> dict[str, str]:
     v["tilt_max"] = f"{tilt['max_deg']:+.0f}"
     v["tilt_span"] = f"{tilt['max_deg'] - tilt['min_deg']:.0f}"
     v["fan_model"] = fan["model"]
-    v["tandem"] = f"{fan.get('tandem_factor', 1.0):g}"
     v["fan_ozf"] = f"{fan['thrust_ozf']:.2f}"
     v["fan_gf"] = _f(fan["thrust_gf"])
     v["fan_lbf"] = f"{fan['thrust_gf'] / 453.59237:.2f}"
@@ -138,12 +136,9 @@ def compute(lim: dict, E) -> dict[str, str]:
         v[f"auw_{k}_lbm"] = f"{m * E.LBM_PER_G:.2f}"
         tw = t_total_gf / m
         v[f"tw_{k}"] = f"{tw:.2f}"
-        if tw >= 1.0:
-            v[f"theta_{k}"] = f"{math.degrees(math.asin(1 / tw)):.1f}"
-            v[f"bank_{k}"] = f"{math.degrees(math.acos(1 / tw)):.1f}"
-            v[f"da1_{k}"] = _f(_round(E.isa_sigma_alt_ft(1 / tw), 100))
-        else:
-            v[f"theta_{k}"] = v[f"bank_{k}"] = v[f"da1_{k}"] = NO_HOVER
+        v[f"theta_{k}"] = f"{math.degrees(math.asin(1 / tw)):.1f}"
+        v[f"bank_{k}"] = f"{math.degrees(math.acos(1 / tw)):.1f}"
+        v[f"da1_{k}"] = _f(_round(E.isa_sigma_alt_ft(1 / tw), 100))
         for deg in (120, 130, int(tilt["max_deg"])):
             v[f"vtw_{k}_{deg}"] = f"{tw * math.sin(math.radians(deg)):.2f}"
         w_n = m * G0 / 1000
@@ -154,7 +149,7 @@ def compute(lim: dict, E) -> dict[str, str]:
     twf = ops["t_w_floor"]
     tw_pl = t_total_gf / cases["pl"]
     v["tw_floor"] = f"{twf:.1f}"
-    v["da_floor"] = _f(_round(E.isa_sigma_alt_ft(twf / tw_pl), 100)) if tw_pl >= twf else NO_HOVER
+    v["da_floor"] = _f(_round(E.isa_sigma_alt_ft(twf / tw_pl), 100))
 
     for name, case in E.CASES.items():
         for tag, m, cap in (
@@ -162,9 +157,6 @@ def compute(lim: dict, E) -> dict[str, str]:
             ("np", cases["np"], E.CAP_PAIR_AH),
             ("3c", cases["3c"], 6.0),
         ):
-            if t_total_gf * case["stack"] < m:
-                v[f"i_{name}_{tag}"] = v[f"c_{name}_{tag}"] = v[f"t_{name}_{tag}"] = NO_HOVER
-                continue
             cur = E.hover_current(m, case["v_load"], case["stack"])
             v[f"i_{name}_{tag}"] = f"{cur:.0f}"
             v[f"c_{name}_{tag}"] = f"{cur / cap:.0f}"
@@ -173,8 +165,8 @@ def compute(lim: dict, E) -> dict[str, str]:
     target = int(air * 1.30)
     v["target_s"] = str(target)
     v["target_min"] = f"{target / 60:.1f}"
-    for key, src in (("pct_plan", "t_PLANNING_pl"), ("pct_nom", "t_NOMINAL_pl")):
-        v[key] = "0" if v[src] == NO_HOVER else f"{float(v[src]) / target * 100:.0f}"
+    v["pct_plan"] = f"{float(v['t_PLANNING_pl']) / target * 100:.0f}"
+    v["pct_nom"] = f"{float(v['t_NOMINAL_pl']) / target * 100:.0f}"
     v["tw_throttle70"] = f"{tw_pl * 0.49:.2f}"
     v["tw_half"] = f"{tw_pl * 0.5:.2f}"
     v["tw_pl_pct_loss"] = f"{(1 - 1 / tw_pl) * 100:.0f}"
@@ -210,7 +202,7 @@ def blocks(v: dict[str, str]) -> dict[str, str]:
             "| Height | 7.93 in (201.5 mm) | same |",
             f"| Propulsion | 4 × 64 mm EDF, {v['fan_model']}, two per nacelle in tandem, co-rotating; {v['esc_a']} A ESCs | `current-specification/flight_limits.json`; [REF-EDF-003] |",
             f"| Rated thrust per fan | {v['fan_lbf']} lbf ({v['fan_ozf']} ozf, {v['fan_gf']} gf, {v['fan_n']} N) at {v['fan_a']} A, {v['fan_w']} W, {v['fan_v']} V, 100 % throttle | [REF-EDF-003] second sheet |",
-            f"| Total nacelle thrust | {v['tot_lbf']} lbf ({v['tot_gf']} gf, {v['tot_n']} N) — includes the {v['tandem']} tandem factor (CFD, not yet confirmed on a thrust stand) | `current-specification/flight_limits.json` |",
+            f"| Total nacelle thrust | {v['tot_lbf']} lbf ({v['tot_gf']} gf, {v['tot_n']} N) — includes the 0.9 tandem factor (ASSUMED until a thrust-stand test) | `current-specification/flight_limits.json` |",
             "| Battery | 6S, two cells (4.4 Ah pair) on a payload mission | `docs/flight_envelope.md`; `docs/BATTERY_SPLIT_OPTIONS.md` |",
             f"| AUW, two cells + {v['payload_oz']} oz payload | {v['auw_pl_lbm']} lbm ({v['auw_pl_g']} g) — **provisional** | `docs/flight_envelope.md` |",
             f"| T/W, two cells + payload | {v['tw_pl']} (design floor {v['tw_floor']}) | computed |",
@@ -218,14 +210,6 @@ def blocks(v: dict[str, str]) -> dict[str, str]:
             "| Payload | 8.0 oz (226.8 g) in a 4 in × 3 in × 3 in (102 × 76 × 76 mm) bay | `README.md` |",
         ]
     )
-    if v["theta_pl"] == NO_HOVER:
-        b["config"] += (
-            "\n\n> **WARNING**\n>\n"
-            f"> **THE AIRCRAFT CANNOT HOVER WITH PAYLOAD AT THIS THRUST.** T/W is {v['tw_pl']} with "
-            f"payload and {v['tw_np']} without. Do not attempt flight. Hover values that do not "
-            f"exist are printed as {NO_HOVER} in this manual "
-            "[`docs/NACELLE_TANDEM_THRUST_CFD.md`]."
-        )
     b["reg_limits"] = "\n".join(
         [
             "| Limit | Value | Source |",
@@ -318,7 +302,7 @@ def blocks(v: dict[str, str]) -> dict[str, str]:
             "| --- | --- | --- |",
             f"| AUW, two cells + payload | {v['auw_pl_lbm']} lbm ({v['auw_pl_g']} g) | Provisional |",
             f"| AUW, two cells, no payload | {v['auw_np_lbm']} lbm ({v['auw_np_g']} g) | Provisional |",
-            f"| T/W (payload / no payload) | {v['tw_pl']} / {v['tw_np']} | Computed; includes the {v['tandem']} tandem factor |",
+            f"| T/W (payload / no payload) | {v['tw_pl']} / {v['tw_np']} | Computed; includes the 0.9 tandem factor |",
             f"| Hover current, two cells + payload | {v['i_PLANNING_pl']} A planning ({v['i_NOMINAL_pl']} A nominal) | Computed |",
             f"| Hover endurance to RTH trigger | {v['t_PLANNING_pl']} s planning ({v['t_NOMINAL_pl']} s nominal) with payload; {v['t_PLANNING_np']} s / {v['t_NOMINAL_np']} s without | Computed |",
             f"| Hover endurance, three cells, no payload | {v['t_PLANNING_3c']} s planning ({v['t_NOMINAL_3c']} s nominal) | Computed |",
