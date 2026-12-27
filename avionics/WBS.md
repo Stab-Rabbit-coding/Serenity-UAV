@@ -1161,7 +1161,9 @@ customer. Plan and sprints S34–S41:
     node. Bare stacks: TACCO 0.868 in (22.04 mm), Pilot 0.847 in (21.52 mm). Open: the Bay A shelf and cargo hanger assume
     0.63 in (16 mm) and 0.079 in (2 mm) standoffs (Theme H); header insulator sits flush on the sockets (owner, 2026-12-27).
     Pilot and TACCO corner holes: 0.106 in (2.7 mm) to 0.071 in (1.8 mm) for #0-80, done 2026-12-27 (owner); pads, parts and routing unchanged.
-    Only pin friction holds the PB2-I to its cape: Theme H to draw a strap or bail from the plate.
+    Lacing ties hold each PB2-I to its node plate (Theme H, NODE-PB2-TIE), at board X 0.209 in (5.3 mm) and 1.957 in
+    (49.7 mm). On Pilot and TACCO, no connector shall be added on or moved further into the long edges at X 2.6 to 8.0 mm
+    and 47.0 to 52.4 mm. Accepted as placed: TACCO J-ETH (to X 47.5), Pilot J-PWM (from X 7.1), both clear of the ties.
 - [x] **NFP-MASS** — Stern stack mass gate: ≤ 0.108 lbm (49 g) holds the credit (S34).
     Baseline is the pouched pair, 0.236 lbm (107 g) (`tools/middle_layout_fit.py` CN4 58 g +
     FC4 49 g). The −58 g credit assumed a merged board as light as Pilot (31 g). First
