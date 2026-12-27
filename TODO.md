@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP  
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-26
 
 > **This file lists only currently-open (unchecked) tasks — one line each,
 > <=70 chars, no prose — for a fast "what's actually left" view.** Every
@@ -268,22 +268,22 @@
 - [ ] HULL-LEAK-04 Belly service hatch gasket (was the cargo door seam
 - [ ] LG-AFT-BOLT-01 Aft-port gear bolt driver access vs wing
 - [ ] HULL-FUSE-02 Fuse other bonded mounts into one-piece print
-- [ ] TEDF-02 Tail EDF: thermal model refresh (S45)
-- [ ] TEDF-05 Rear-cone layout: QX pusher, RCS exhausts (S44)
-- [ ] TEDF-06 Cargo duct layout: FE box forward, hatch (S44)
-- [ ] TEDF-07 Head layout: GNSS trade, ballast, inlets (S45)
-- [ ] ★ TEDF-08 Gate G1 Owner Decision Brief (OD-22) (S46)
-- [ ] TEDF-09 Aft hull provisions: ring, tube, RCS (S47)
-- [ ] TEDF-10 Forward hull: ramp, fused doors, belly panel (S48)
-- [ ] TEDF-11 Separate parts: shroud, valves, covers (S49)
-- [ ] TEDF-12 CFD case, still air and cruise (S50)
-- [ ] TEDF-13 Coupled cooling, thrust and trim analysis (S51)
-- [ ] TEDF-14 Mass, CG, bench balance, gate G2 (OD-23) (S52)
-- [ ] TEDF-15 Seal and aperture gate (S52)
-- [ ] TEDF-16 Specifications, build guide, closeout (S54)
-- [ ] TEDF-17 Control figures: mixer and tilt PID gains (S53)
-- [ ] OSESC-TAIL-1 Fifth OSESC controller for the tail EDF (S49)
-- [ ] OSESC-TAIL-2 Tail EDF controller fault behaviour spec (S54)
+- [ ] TEDF-02 Tail EDF: thermal model refresh (S45) (GH #292)
+- [ ] TEDF-05 Rear-cone layout: QX pusher, RCS exhausts (S44) (GH #292)
+- [ ] TEDF-06 Cargo duct layout: FE box forward, hatch (S44) (GH #292)
+- [ ] TEDF-07 Head layout: GNSS trade, ballast, inlets (S45) (GH #292)
+- [ ] ★ TEDF-08 Gate G1 Owner Decision Brief (OD-22) (S46) (GH #292)
+- [ ] TEDF-09 Aft hull provisions: ring, tube, RCS (S47) (GH #292)
+- [ ] TEDF-10 Forward hull: ramp, fused doors, belly panel (S48) (GH #292)
+- [ ] TEDF-11 Separate parts: shroud, valves, covers (S49) (GH #292)
+- [ ] TEDF-12 CFD case, still air and cruise (S50) (GH #292)
+- [ ] TEDF-13 Coupled cooling, thrust and trim analysis (S51) (GH #292)
+- [ ] TEDF-14 Mass, CG, bench balance, gate G2 (OD-23) (S52) (GH #292)
+- [ ] TEDF-15 Seal and aperture gate (S52) (GH #292)
+- [ ] TEDF-16 Specifications, build guide, closeout (S54) (GH #292)
+- [ ] TEDF-17 Control figures: mixer and tilt PID gains (S53) (GH #292)
+- [ ] OSESC-TAIL-1 Fifth OSESC controller for the tail EDF (S49) (GH #292)
+- [ ] OSESC-TAIL-2 Tail EDF controller fault behaviour spec (S54) (GH #292)
 
 #### 1.1.2 — Wings
 → detail: `airframe/wings-nacelles/WBS.md` §1.1.2
@@ -394,7 +394,7 @@
 - [ ] Add thermal vias under the MCU exposed pad (U1_2, Observer U3)
 - [ ] Resolve FlightEngineer ground-net naming (CM2_OUT_N on 108 nodes)
 - [ ] Clean up FlightEngineer's ~30 dangling no-connect flags
-- [ ] Close the Observer sch↔pcb parity gap (RS485_DE/TX/RX on U3)
+- [ ] Close the Observer sch↔pcb parity gap (RS485_DE/TX/RX on U3) (GH…
 - [ ] Place gateway lanes 3 and 4 (U1_3/U1_4, U2_3/U2_4 not on the PCB)
 - [ ] Decide whether Commo, Pilot, XO follow to the SLB 9672
 
@@ -463,7 +463,7 @@
 - [ ] ★ U1 — Retire Pilot J_ESC/J_SERVO PWM headers → CAN-FD/RS-485 trunk
 - [ ] U2 — Open-Secure-ESC tilt controller on the trunk (REF-ESC-001)
 - [ ] U3 — Open-Secure-ESC 50A/6S CAN-FD integration + governor rewrite
-- [ ] U4 — OpenServoCore SG90 TTL+CMAC bus finalize (re-check maturity)
+- [ ] U4 — OpenServoCore SG90 TTL+CMAC bus finalize (re-check maturity)…
 - [ ] U5 — Observer pitot-tube airspeed sensor; fix Pilot's stale claim
 - [ ] U6 — Fleet host+message auth wiring for ESC/servo/SG90 endpoints
 - [ ] ★ U7 — Per-board ERC/DRC/gerber closeout (6 boards)
