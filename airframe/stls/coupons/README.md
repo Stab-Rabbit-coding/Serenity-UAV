@@ -14,6 +14,9 @@ All are modelled flat on Z = 0 in mm. The bureau sets the build orientation give
 | `pa12cf_coupon_d7774_flap_fatigue.stl` | ASTM D7774-22 flexural-fatigue bar at the nozzle-flap depth (owner 2026-12-13) | 5.0 × 0.50 × 0.115 (127 × 12.7 × 2.92) | **Build flat** like the flight flap. Size follows the D790 bar; **REQUIRES VERIFICATION** against the D7774-22 specimen clause |
 | `pa12cf_coupon_flap_component_fatigue.stl` | Flight master flap, for the optional component fatigue test | 0.41 × 1.15 × 2.11 (10.4 × 29.2 × 53.7) | Copy of `nacelles/nozzles/nacelle_nozzle_flap_64mm_print.stl` (0.115 in shell); build flat |
 
+- **Hull skin press test** (2026-12-27, FDM PA12-CF, not a bureau request): `hull_skin_press_panel_*` and
+  `hull_skin_press_frame_*`, from `airframe/openscad/coupons/hull_skin_press_test.scad`. Radii 2.5 in, 6.0 in
+  and flat; panels 0.060 and 0.079 in. Printing and test steps: `docs/HULL_SKIN_PRESS_TEST.md`.
 - **D953 pin bearing:** no STL. The bureau builds the specimens to the current D953 edition (owner,
   2026-12-11).
 - **Checks:** every STL is watertight. The D638 widths were measured on the mesh: 0.500 in

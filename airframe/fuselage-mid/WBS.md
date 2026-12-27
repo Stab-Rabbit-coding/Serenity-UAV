@@ -793,8 +793,8 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     **WINCH-PAWL-REDESIGN (geometry DONE 2026-12-26, owner chose Brief S7-PAWL C):** one clutch, sprung by two nested
     pairs, sets the shed load; the pawl only locks; a tube in two bearings replaces the fixed axle, whose port clamp the
     servo bore had cut away. `tools/winch_hardware_sizing.py` PASS (25 parts, no clash, lowest FS 4.3).
-    **WINCH-CLUTCH-TEST (OPEN, blocks slung flight):** owner to accept the provisional solenoid and lining (spec §3.5,
-    §3.8.2); confirm spring washers; source ring magnet MAG-RING-WINCH (the old 4 mm magnet could not work); bench-test shed
+    **WINCH-CLUTCH-TEST (OPEN, blocks slung flight):** owner accepted the solenoid (Adafruit 2776) and dry Rulon J lining
+    for the bench test 2026-12-27 (spec §3.5, §3.8.2); flight use waits on that test; confirm spring washers; source ring magnet MAG-RING-WINCH (the old 4 mm magnet could not work); bench-test shed
     load, solenoid hold current, angle calibration (spec §8 item 5); firmware wind-in. Link + AK7455 post DRAWN 2026-12-26.
     Ledger 2026-12-26: servo, solenoid and pedestals now at their drawn centers, not the axle; CG moves 0.006 in (0.14 mm) aft.
     Cargo Observer (20 x 50 x 62 mm) keeps its place, Y 372-422, only with the button-head pivot screw: 0.08 in (2 mm) gap.
@@ -1505,6 +1505,14 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
     where otherwise justified in writing; move the ledger and BOM printed-part density from DuraForm
     PA CF 1.11 g/cc to PA12-CF 1.08 g/cc (`tools/fdm_materials.py`, REF-MAT-019). Re-report AUW and
     T/W (payload case at the 1.2 floor). Plan Rev U Theme H addition 2026-12-20.
+    - Density done (PR 354). 2026-12-27: `tools/hull_skin_thin.py` thins 215 in2 (1,389 cm2) of plain skin, 2.5 oz (71 g); joints,
+      mounts and the landing path keep full wall. Printed ribs tried and dropped: about zero net. No mesh published.
+    - Brief H2 (`docs/THEME_H_DECISION_BRIEFS.md`): matching foam is 0.45 in for -12 to +2 g. Owner chose X1 2026-12-27:
+      keep 0.079 in, no foam (interim); revisit after HULL-SKIN-PRESS.
+- [ ] **HULL-SKIN-PRESS** — [STD] Print and press the bare 0.060 in skin panels (`docs/HULL_SKIN_PRESS_TEST.md`,
+    `airframe/stls/coupons/hull_skin_press_*`). Pass at 2.5 in radius opens up to 2.5 oz (71 g) on the skin already cleared.
+    If it passes: replace the 4 and 10 mm keep margins of `tools/hull_skin_thin.py` with a checked reason per area, and check
+    crash and buckling loads of the head and cargo bay. Owner prints and presses.
 - [ ] **HATCH-FAST-1** — [STD] Belly service panel fasteners (owner direction 2026-11-16): captive
     quarter-turn panel fasteners in metal receptacles retained in the printed frame (no thread in the
     printed plastic), captive in the panel, panel tethered or hinged, rated cycle life set by the

@@ -2126,6 +2126,21 @@ which prints that caveat on every run.
 
 ---
 
+### REF-MAT-020: Grizzly Gold — 2lb HFO Pour Foam technical guide
+
+| Field | Value |
+| --- | --- |
+| **Issuing body** | Grizzly Gold (maker; 5 Colby Court, Waterloo, Ontario, Canada). Foreign maker; the test methods it cites are ASTM (US). |
+| **Date** | Not printed; PDF created 2021-03-18. |
+| **Source** | <https://img1.wsimg.com/blobby/go/9cb4c74d-89ab-4efc-afa3-102be417bad1/Grizzly%202lb%20Pour_Technical_Guide.pdf> (the maker's web host; accessed and read 2026-12-27; SHA-256 f0cb6457…3495). Not committed (copyrighted). |
+| **Verified** | 2026-12-27: "Typical Properties" table read from the PDF text. |
+| **Values applied** | Free-rise density 2.3 lb/ft³ (hand mix 2.3 to 2.5); flexural strength 32 psi and modulus 690 psi (ASTM D-790); shear strength 31 psi and modulus 362 psi (the sheet prints "ASTM D-273"); tensile strength 50 psi and modulus 770 psi (ASTM D-1623); compressive strength 24 psi (ASTM D-1621); dimensional change under 15 % at 200 °F (ASTM D-2126). |
+| **Limitation** | Typical values, not allowables. This is **not** the project's `FOAM-PU-2LB` kit, which has no data sheet: a stand-in until that kit's maker and data are known (WBS HULL-FDM-SKIN, **requires verification**). |
+
+**Used in:** `tools/hull_foam_skin.py`, `tools/hull_foam_fit.py`, `docs/THEME_H_DECISION_BRIEFS.md` Brief H2.
+
+---
+
 ### REF-MFG-001: 3D Systems — SLS Design Guide: Application and Design Tips (June 2019)
 
 | Field | Value |

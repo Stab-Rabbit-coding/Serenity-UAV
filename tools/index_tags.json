@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -1088,6 +1088,14 @@
         "landing-gear",
         "project-tracking",
         "security",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/coupons/hull_skin_press_test.scad": {
+      "description": "hull_skin_press_test.scad -- panels and frames for the bare 0.060 in fuselage skin press test",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -2435,6 +2443,78 @@
       "description": "PA12-CF qualification coupons (print-bureau attachments)",
       "tags": [
         "documentation",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_flat.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -11140,6 +11220,13 @@
       ],
       "archived": false
     },
+    "docs/HULL_SKIN_PRESS_TEST.md": {
+      "description": "Hull skin press test: bare 0.060 in against 0.079 in",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/LANDING_GEAR_ANALYSIS.md": {
       "description": "Serenity UAV \u2014 Landing Gear Structural Analysis",
       "tags": [
@@ -11853,6 +11940,34 @@
       "archived": false
     },
     "docs/figures/brief_h1_six_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_fit.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_foam.json": {
+      "description": "JSON data (4 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_sections.json": {
+      "description": "JSON data (2 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h2_six_checks.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -17628,6 +17743,13 @@
       ],
       "archived": false
     },
+    "tools/brief_h2_fig.py": {
+      "description": "brief_h2_fig.py -- six-check sheet for Brief H2 (fuselage skin with foam).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/brief_h_esc_skin_fig.py": {
       "description": "brief_h_esc_skin_fig.py -- six-check figure for Owner Decision Brief H (ESC bays, true skin).",
       "tags": [
@@ -18117,6 +18239,35 @@
     },
     "tools/hull_datums.py": {
       "description": "Serenity UAV -- the aircraft datum (frame R2), defined ONCE.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_foam_fit.py": {
+      "description": "hull_foam_fit.py -- how deep can pour foam be behind the thinned fuselage skin, and what does",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_foam_skin.py": {
+      "description": "hull_foam_skin.py -- how thick must pour foam be behind a 0.060 in PA12-CF fuselage skin to",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
+    "tools/hull_skin_options.py": {
+      "description": "hull_skin_options.py -- fuselage skin options for HULL-FDM-SKIN: mass and stiffness.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hull_skin_thin.py": {
+      "description": "hull_skin_thin.py -- thin the plain fuselage skin from 0.079 in (2.0 mm) to 0.060 in",
       "tags": [
         "build-tooling"
       ],
@@ -19782,6 +19933,7 @@
       "docs/FDM_U6_MARGIN_RECHECK.md",
       "docs/FIRST_FLIGHT_READINESS.md",
       "docs/FIXED_NOZZLE_FALLBACK.md",
+      "docs/HULL_SKIN_PRESS_TEST.md",
       "docs/LANDING_GEAR_ANALYSIS.md",
       "docs/LG_BELLCRANK_LOAD_PATH_STUDY.md",
       "docs/LG_SIDE_HIT_FAILURE_MODES.md",
@@ -19877,6 +20029,10 @@
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/brief_g_esc_pivot.png",
       "docs/figures/brief_h1_six_checks.png",
+      "docs/figures/brief_h2_fit.json",
+      "docs/figures/brief_h2_foam.json",
+      "docs/figures/brief_h2_sections.json",
+      "docs/figures/brief_h2_six_checks.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -20746,6 +20902,7 @@
       "tools/cargo_bulkhead_context.py",
       "tools/gen_build_guide_cards.py",
       "tools/generate_lg_bays.py",
+      "tools/hull_foam_skin.py",
       "tools/kicad_relink.py",
       "tools/landing_gear_bay_function.py",
       "tools/landing_gear_bay_pad_fit.py",
@@ -21072,6 +21229,7 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/openscad/coupons/hull_skin_press_test.scad",
       "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
       "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
@@ -21230,6 +21388,15 @@
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
       "airframe/stls/coupons/README.md",
+      "airframe/stls/coupons/hull_skin_press_frame_flat.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl",
       "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
       "airframe/stls/coupons/pa12cf_coupon_d638.stl",
       "airframe/stls/coupons/pa12cf_coupon_d7774_flap_fatigue.stl",
@@ -21476,6 +21643,7 @@
       "airframe/blender-scripts/verify_shells.py",
       "airframe/freecad/assembly/SerenityAssembly.FCStd.bak2",
       "airframe/freecad/assembly/leg_2_scaled-oriented.stl",
+      "airframe/openscad/coupons/hull_skin_press_test.scad",
       "airframe/openscad/coupons/pa12cf_qual_coupons.scad",
       "airframe/openscad/fasteners_sae.scad",
       "airframe/openscad/fuselage/access_panels_24in.scad",
@@ -21632,6 +21800,15 @@
       "airframe/placeholders/wiring/Wire_28AWG_STP_bundle_500mm.stl",
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_flat.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl",
+      "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_flat_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r2_5_079.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_060.stl",
+      "airframe/stls/coupons/hull_skin_press_panel_r6_0_079.stl",
       "airframe/stls/coupons/pa12cf_coupon_cover_boss.stl",
       "airframe/stls/coupons/pa12cf_coupon_d638.stl",
       "airframe/stls/coupons/pa12cf_coupon_d7774_flap_fatigue.stl",
@@ -24034,6 +24211,7 @@
       "tools/blender_drawing_views.py",
       "tools/brief_g_esc_pivot_fig.py",
       "tools/brief_h1_fig.py",
+      "tools/brief_h2_fig.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
@@ -24102,6 +24280,10 @@
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",
+      "tools/hull_foam_fit.py",
+      "tools/hull_foam_skin.py",
+      "tools/hull_skin_options.py",
+      "tools/hull_skin_thin.py",
       "tools/import-specctra-ses.py",
       "tools/joint_register.py",
       "tools/kicad_add_part.py",

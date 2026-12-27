@@ -189,9 +189,9 @@ information, and never use an ad hoc label ("IMPORTANT:", "ATTENTION:").
 - **Hull:** two sections joined by one internal splice collar, each shipped as a gzip tarball;
   a section larger than the confirmed printer envelope (OD-27) splits at a collared joint;
   no part is split before the owner confirms that envelope.
-- **Skin (owner 2026-12-19, WBS §0.16 FDM-U2):** wherever possible, every skin in the aircraft is
-  0.060 in (1.52 mm) PA12-CF backed by 0.5 in (12.7 mm) of 2 lbm/ft³ (32 kg/m³) closed-cell pour
-  foam. A thicker wall needs its load basis. Shells are watertight; mating faces stay open.
+- **Skin (owner 2026-12-19, FDM-U2):** 0.060 in (1.52 mm) PA12-CF on 0.5 in (12.7 mm) of 2 lbm/ft³
+  (32 kg/m³) closed-cell pour foam wherever possible; a thicker wall needs its load basis. Shells are
+  watertight; mating faces stay open. **Fuselage, interim (2026-12-27, Brief H2):** 0.079 in, no foam.
 - Integrate brackets, bosses, and ribs into the shell print wherever feasible; design every
   field-serviceable part for common hand-tool disassembly. Load-bearing mating joints need a
   2-wall contact annulus **and** a positive-stop shoulder, never friction fit alone.
