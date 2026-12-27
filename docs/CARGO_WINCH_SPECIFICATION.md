@@ -232,7 +232,7 @@ positive-stop shoulder — no friction-only fits.
 | Part (STL) | Mass | Function |
 |---|---|---|
 | `cargo_winch_pedestal_port.stl` | 0.59 oz (16.8 g) | Port bearing pocket and STS3032 cradle |
-| `cargo_winch_pedestal_stbd.stl` | 0.62 oz (17.6 g) | Starboard bearing pocket; pawl pivot held on both sides; pawl spring pocket; solenoid saddle |
+| `cargo_winch_pedestal_stbd.stl` | 0.70 oz (19.8 g) | Starboard bearing pocket; pawl pivot held on both sides; pawl spring pocket; solenoid saddle; hook pocket in its foot (§3.6.2). Print foot down, with support inside the pocket |
 | `cargo_winch_spool_r2.stl` | 0.21 oz (6.0 g) | Drum; **no anchor slot** |
 | `cargo_winch_ratchet_ring.stl` | 0.07 oz (2.0 g) | 24 teeth and the starboard clutch face; print flat |
 | `cargo_winch_pressure_plate.stl` | 0.03 oz (0.9 g) | Port clutch face; print flat |
@@ -412,11 +412,13 @@ The friction angle needs a test on the printed cone.
 > **CAUTION:** The hook pulled home leaves about 1.7 in (43 mm) under it on the landing gear, and
 > about 0.5 in (12 mm) after a hard landing. Set the load down before landing: a carried load touches first.
 
-**Stowed flat when not in use** (owner, 2026-12-27; `tools/cargo_hook_stow_fit.py` PASS; not yet in the
-panel drawing). An empty hook lies in a closed pocket in the belly panel, starboard and aft of the
+**Stowed flat when not in use** (owner, 2026-12-27; `tools/cargo_hook_stow_fit.py` PASS; drawn into
+the starboard winch foot, `generate_cargo_mounts.py`). An empty hook lies in a closed pocket in the belly panel, starboard and aft of the
 fairlead, with nothing below the skin. A slung load still rides upright in the socket, claws locked.
 
 ![Hook stowed flat in the belly panel](figures/cargo_hook_stowed.png)
+
+![The pocket is one part with the starboard winch foot](figures/winch_foot_pocket.png)
 
 | Item | Value |
 |---|---|
@@ -424,7 +426,11 @@ fairlead, with nothing below the skin. A slung load still rides upright in the s
 | Forward end | the ring slides under a lip 0.16 in (4 mm) long; line tension pulls it farther in |
 | Claw end | two printed snap fingers. Computed hold 2.0 to 3.7 lbf (8.9 to 16.6 N) for friction 0.10 to 0.40 [ASSUMED] |
 | Socket | the cone keeps its shape. A groove 0.063 in (1.6 mm) wide for the line meets it; the hook is 0.24 in (6.1 mm) thick and cannot enter |
-| Added mass | about 0.08 oz (2.4 g), ESTIMATE |
+| Printed part | one part with the starboard winch pedestal (`generate_cargo_mounts.py`). It drops through a cutout in the belly panel, flush outside, and its flange bears on the panel's inside face. The solenoid column stands on the pocket's roof |
+| Screws | four #4-40 flat heads from outside with locknuts: two through the flange, two up the claw-end corners. They replace the foot's two M3 bolts and its backing plate |
+| Strength | 99.5th percentile stress 2,575 psi (17.8 MPa) at the 67.4 lbf (300 N) line break x 1.5, and 1,152 psi (7.9 MPa) at the 79.4 g crash load x 1.5, against 5,802 psi (40 MPa); the solid foot it replaces reads 2,836 and 1,514 psi (`tools/winch_foot_strength.py`, flat panel, screws rigid). One corner brick at the panel cutout reaches 6,100 psi (42 MPa) at line break: round the cutout's corners (S48) |
+| Panel removal | unchanged: 24° tilt, starboard edge down (`tools/belly_panel_fastener_fit.py`) |
+| Added mass | 0.18 oz (5.0 g): 2.6 g printed, 2.4 g fasteners less the plate, ESTIMATE |
 
 To stow: pay out about 6 in (150 mm) of line. Slide the ring under the lip with the claws low, and lay
 the line in its groove. Press the claws up until both fingers snap. Take in the slack. To deploy: hook a
@@ -685,7 +691,7 @@ asserted here because it is not yet verified in `REFERENCES.md`.
 |---|---|---|---|
 | **FM1** | Shaft slides out of a pedestal | **Friction only** (M3 pinch screw) | *(2026-12-26)* **Cross pins trapped in closed slots** in the ring and collar; both bosses sit between the two bearings, which stop on shoulders in the pedestals. No circlips, no clamp. |
 | **FM2** | Printed drum cracks; spool leaves the axle in pieces | Bearings pressed **into printed plastic** | **Continuous steel tube** through the drum, ring, plate, collar and both bearings. |
-| **FM3** | Pedestal tears out of the hull | M3 heat-set inserts in printed shell | **Through-bolts with an aluminum backing plate** on the far side of the bay floor. Positive, and inspectable without disassembly. |
+| **FM3** | Pedestal tears out of the hull | M3 heat-set inserts in printed shell | **Through-bolts with an aluminum backing plate** on the far side of the bay floor (port). Starboard since 2026-12-27: four through-screws, and a flange inside the panel that line pull seats. Positive, and inspectable without disassembly. |
 | **FM4** | Any single retention omitted at assembly, or a pedestal cracks | *(nothing)* | **Keeper bar** spanning both pedestals over the spool, bolted at both ends. Independent secondary capture — the assembly cannot fall clear even if FM1–FM3 all fail. |
 | **FM5** | Pawl-spring preload adjuster turns or departs | *(2026-12-26, owner Brief S7-FM5 D)* | **No adjuster:** spring in a blind fixed-seat pocket with 0.004 in (0.1 mm) shims at its closed end; nothing threaded can turn. Trim by removing the pawl pivot screw. The clutch springs trim with shims under the collar (§3.8.2). |
 
@@ -1098,7 +1104,7 @@ See §3.3. All are STLs from
 | `SCREW-256-ENC` | #2-56 × 3/16 in brass button-head screw | 2 | Encoder board to its post |
 | `ENC-AK7455-SPOOL` | AKM AK7455 off-axis angle sensor board, `ENC-NACELLE-1` | 1 | [REF-SENSOR-008], fleet-standard; mates the gateway's existing `J_ENC` pigtail — **no new part number, no board change** (§3.7.3) |
 | `KEEPER-WINCH` | Keeper bar, 1 mm Al, pedestal-to-pedestal | 1 | FM4 — independent secondary capture; #2-56 screws and inserts (§3.4) |
-| `PLATE-PEDESTAL` | Aluminium backing plate, pedestal through-bolt | 2 | FM3 — replaces heat-set-insert-only mounting |
+| `PLATE-PEDESTAL` | Aluminium backing plate, port pedestal through-bolt | 1 | FM3 — replaces heat-set-insert-only mounting |
 | `FET-AO3400` | AO3400 N-FET, SOT-23 | 1 | Existing project part |
 | `DIODE-SS34` | SS34 flyback diode | 1 | Across solenoid coil |
 | — | M3 heat-set inserts + M3 × 8 SHCS | 8 + 8 | Pedestals → cargo frame |

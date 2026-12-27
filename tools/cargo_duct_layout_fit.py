@@ -434,6 +434,9 @@ def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
         Box("hook recess (R15)", line_x() - HOOK_R, line_x() + HOOK_R,
             PIVOT_Y - HOOK_R, PIVOT_Y + HOOK_R,
             belly_z, belly_z + HOOK_DEPTH, "recess"),
+        # tools/cargo_hook_stow_fit.py: the tub that holds the empty hook flat, nuts included
+        Box("hook pocket (2026-12-27)", -37.2, -6.1, 345.6, 408.1, belly_z, belly_z + 14.8,
+            "recess"),
         guard_box(lg),
         Box("nacelle cable corridor (R11)", *CORRIDOR, "corridor"),
     ]
@@ -441,7 +444,7 @@ def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
 
 
 LINE_SYSTEM = ("winch drum", "winch stbd flange", "winch port flange", "fairlead boss",
-               "hook recess", "line guard")
+               "hook recess", "hook pocket", "line guard")
 
 
 # --- ramp louvre and screen (R5, R6, KD6) ------------------------------------------------------

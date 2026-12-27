@@ -38,7 +38,8 @@ LINES = ["PULL ROOF ARMING PLUG",
          "2 LOWER LEVEL 0.9 IN",
          "3 TIP STBD EDGE DOWN",
          "4 DRAW OUT, UNPLUG LEADS"];
-ARROW = [-32.0, 344.0];          // tail end, starboard side, clear of the fairlead flange
+ARROW = [-34.0, 333.0];          // tail end, starboard side, forward of the hook pocket (Y 343) and
+                                 // clear of its forward screw at (-23, 337)
 
 // text drawn for a reader below: +x stays +X (port), text "up" is -Y (forward)
 module mark_2d() {
