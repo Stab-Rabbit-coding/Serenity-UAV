@@ -2560,6 +2560,177 @@ raise it. Voltage and motor power change thrust; they hardly change how well two
 **First step when this resumes:** run one stock fan in its own shroud on a thrust stand. Under 90 % of 5.22 lbf
 (2,370 gf) at 24 V, re-base the ledger before choosing anything.
 
+## Brief H4 — HET 2W-30 against the QX QF2822, on 6S and on 8S (2026-12-27)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
+> result, calculation, and recommendation produced with this skill **must be independently reviewed
+> and accepted by a properly qualified individual** — a licensed Professional Engineer or an
+> equivalently qualified authority for the jurisdiction and discipline — **before it is applied to
+> any system carrying risk to life or safety.**
+
+> [!CAUTION]
+> **This skill informs engineering judgment; it does not replace it.** Applying unreviewed results
+> to real equipment or hardware — even where no life-safety risk exists — carries a risk of
+> equipment damage or property loss.
+
+**Question.** With the purchased QX 12-blade rotor kept, does the HET 2W-30 motor give more hover thrust than the
+QX QF2822-2300KV, and does that change on 8S? Owner, 2026-12-27: "Include the HET motor in the analysis. Give me
+a full decision-brief comparison between it and the QX-Motor at 6S and 8S."
+
+**Trigger.** Brief H3 puts T/W with payload at 0.91 against the 1.20 floor (WA-R18). The owner's limits since:
+purchased 64 mm rotors only, no printed or SLS rotors; own stators; 8S last resort. This brief re-runs
+Brief H3's X4 and X5 with a purchased rotor instead of a custom one.
+
+**If nothing is decided.** The aircraft cannot hover: 59.3 oz (1,681 g) over the mass T/W 1.20 allows.
+
+**Bound by.** Canonical outer shape; the Open-Secure-ESC at 70 A peak and 44 A sustained (OD-3); the QX motor at
+60 A for 10 s and 3 to 6S [REF-EDF-003]; HET's 2W-30 at 80 A and 1,600 W on 8S [REF-EDF-004]. **This brief
+deliberately reopens the 2026-10-05 HET rejection and the 6S-only power system.**
+
+**Bottom line.** The motor brand is not the lever. **Power into the purchased rotor is.** The tandem duct holds
+each fan to 926 W of the maker's 1,368 W on 6S. No 6S option hovers: HET-6S needs 43.9 oz (1,245 g) off (but
+0.86 to 0.98 T/W, see below), QX-6S 59.3 oz (1,681 g). 8S at each motor's own rating can hover: HET-8S 1.31,
+QX-8S 1.17, **but only if fan efficiency is near the model's 0.97.** At 0.85 HET-8S is 1.19, at 0.80 it is 1.15,
+and at the blade CFD's 0.66 it is 1.01. **Recommend: stay on 6S with the QX and measure first; the stand test
+is the gate for any 8S spend.** Name HET-8S the fallback, not a decision. Do not buy HET motors for 6S.
+
+### Brief H4: what we measured
+
+- **Method.** `python3 tools/brief_het_vs_qx.py` reuses Brief H3's fan model and duct curves
+  (`tools/brief_h3_thrust.py`, `docs/figures/nacelle_tandem_thrust_cfd.json`). The rotor keeps its purchased
+  blade angle. Each motor is throttled until it meets its current limit and, where marked *rated*, its
+  power rating. Voltage basis is 4.0 V per cell: 24.0 V on 6S and 32.0 V on 8S.
+- **Cross-check, a second method.** Thrust goes as power to the 2/3 in one duct. From QX-6S (926 W per fan,
+  6.87 lbf per pod) the rule gives 8.88 lbf at 1,362 W and 9.84 lbf at 1,587 W. The model gives 8.85 and 9.84.
+- **Why 6S is stuck.** In the tandem duct the CFD loads each fan to only 38.6 A at 24 V, not the 57 A it draws
+  on the maker's stand. Only more rotor speed loads it further, and the 6S bus caps the speed at 49,429 rpm.
+  More voltage, not a better motor, adds rotor speed and power.
+- **HET on 6S rests on an assumption.** HET does not publish the 2W-30's resistance. The 2W-25's 0.016 ohm is
+  ASSUMED. At 0.016 ohm HET-6S gives 7.39 lbf per pod, T/W 0.98. At 0.030 ohm it gives 0.94, at 0.045 ohm 0.90,
+  and at 0.065 ohm (the fitted QX figure) 0.86, which matches the 0.86 recorded in REF-EDF-004. **Read HET-6S
+  as 0.86 to 0.98.** The 8S rated rows do not move with resistance (1.31 at every value tried), because
+  power sets them. At the 4.0 V per cell basis; at 3.7 V per cell (22.2 V) the 6S rows fall to 0.79 (QX) and 0.84 (HET).
+- **Fan efficiency scales everything** (`sensitivity()` in the tool; the fan efficiency is scaled, not refitted,
+  so these are bounds). T/W, with oz over (+) or under (−) the limit:
+
+  | Fan efficiency | QX-6S | HET-6S | QX-8S rated | HET-8S rated |
+  | --- | --- | --- | --- | --- |
+  | 0.97 (model) | 0.91 (+59) | 0.98 (+44) | 1.17 (+7) | 1.31 (−21) |
+  | 0.85 | 0.86 (+68) | 0.94 (+52) | 1.07 (+27) | 1.19 (+1) |
+  | 0.80 | 0.84 (+72) | 0.93 (+55) | 1.02 (+36) | 1.15 (+9) |
+  | 0.66 (blade CFD) | 0.78 (+86) | 0.87 (+67) | 0.90 (+61) | 1.01 (+38) |
+
+  HET-8S clears the floor only if fan efficiency is about 0.85 or better. The 0.97 comes from fitting the
+  maker's table; the blade CFD gives 0.66; neither is measured.
+
+### Brief H4: the options
+
+All use the purchased QX 12-blade rotor, the same duct, nozzle open, mass as the ledger (15.15 lbm (6,874 g)
+with payload; HET saves 1.4 oz (40 g)). No 8S pack, ESC or regulator mass is counted.
+
+- **QX-6S.** Today's motor and bus. 926 W, 39 A per fan.
+- **HET-6S.** 2W-30 at 24 V; resistance ASSUMED. 1,037 W, 43 A per fan.
+- **QX-8S rated.** QX motor throttled to its maker's top row, 1,368 W. **Outside the maker's 3 to 6S rating** [REF-EDF-003].
+- **HET-8S rated.** 2W-30 throttled to HET's 1,600 W on 8S.
+- **QX winding of higher KV on 6S** (not in the table). With resistance and no-load current held at the 2300 KV
+  fit, which is crude: 2400 KV gives T/W 0.96 (+48 oz); 3300 KV 0.99 (+43 oz) but draws 59.6 A and is throttled;
+  3500 KV 0.93 (+54 oz). Better than HET-6S's low end, no 8S rework, still no hover. The maker lists 2100, 2300,
+  3300 and 4300 KV on its store and 2200, 2400, 3500, 3800 and 4300 KV on the manual [REF-EDF-003]; no 2500 to
+  3000 KV winding is listed. Its real resistance and no-load current are UNVERIFIED.
+- **QX-8S over and HET-8S over.** Same motors, current limit only (60 A and 70 A). Shown to bound what the
+  motor can do; both pass their power rating (1,843 W against 1,368 W; 2,157 W against 1,600 W) and are **not recommended**.
+
+### Brief H4: checks
+
+Check set: avionics and power-electrical (`docs/DOC_TEMPLATES.md`), as a motor is the subject.
+
+![Brief H4 six checks](figures/brief_h4_het_vs_qx.png)
+
+| Check | QX-6S | HET-6S | QX-8S rated | HET-8S rated |
+| --- | --- | --- | --- | --- |
+| Electrical: power and current per fan; limit | 926 W, 38.6 A; inside | 1,037 W, 43.2 A; inside | 1,362 W, 49.4 A; at rating, **motor not rated for 8S** | 1,587 W, 57.1 A; at rating, ESC 70 A peak |
+| Function: thrust per pod; T/W with payload (fan efficiency 0.97) | 6.87 lbf (30.6 N); **0.91** | 7.39 lbf (32.9 N); **0.98** (0.86 to 0.98) | 8.85 lbf (39.4 N); **1.17** | 9.84 lbf (43.8 N); **1.31** |
+| Hover current per fan, solved at T/W 1 (ESC 44 A sustained) | cannot hover | cannot hover | 42.4 A at 25.3 V; 1.6 A margin | 44.0 A at 24.2 V; **no margin** |
+| Structural integrity: rotor speed; stress and burst energy vs today | 49,429 rpm; 1.00 | 51,278 rpm; 1.08 | 56,094 rpm; 1.29 | 59,150 rpm; 1.43 |
+| Mechanism and interactions | none | 4 mm shaft, adapter to the rotor bore; mount pattern unpublished | as QX-6S, plus 8S bus | as HET-6S, plus 8S bus |
+| Weight and balance: mass over (+) or under (−) the T/W 1.20 limit | +59.3 oz (1,681 g) | +43.9 oz (1,245 g) | +6.6 oz (187 g) | −21.3 oz (−604 g) |
+| Wire harness, fastener, mounting fit | same | HET pattern UNVERIFIED | same 10 AWG feeders | as HET-6S |
+| Thermal: motor loss at rated power, 13 % ASSUMED | ~120 W | ~135 W | ~177 W | ~206 W |
+| Canonical shape | Internal only | Internal only | Internal only | Internal only |
+
+The *rated* rows are set at their power ratings by construction, and the 6S rows pass their current limits
+because the limit is applied to the same row. These show where each motor sits, not that it passes an
+independent test. The power-to-the-2/3 cross-check shares the model's duct constants, so it confirms
+internal consistency, not the physics.
+
+Statics: the free-body vectors are Brief H3's (thrust of both nacelles against the weight); T/W is the ratio.
+**Not counted here:** an 8S pack, ESC and regulator mass, and the weight of the changes in the list below.
+
+**Rotor load rises on 8S.** The purchased rotor turns 13 to 20 % faster, so its stress goes up 29 to 43 %
+(speed squared). Its material and burst speed are not published in anything read. The one vendor page read
+lists a similar 64 mm rotor as fiber-reinforced nylon, 11 g, not as a rated part
+([Turbines RC](https://www.turbines-rc.com/en/rotors/1129-changesun-12-blade-64mm-edf-ducted-fan-rotor.html)).
+
+> [!WARNING]
+> A rotor that bursts at 56,000 to 59,000 rpm throws fragments that can injure or blind. Test each 8S
+> motor and rotor pair behind a closed steel guard, to at least 15 % over its top no-load speed, with nobody
+> in the plane of the rotor.
+
+> [!CAUTION]
+> 8S puts a 33.6 V full-charge bus on ESC transistors rated 40 V (TPHR8504PL), and on Flight Engineer
+> regulators already over their 20 V absolute maximum at 25.2 V [REF-PWR-006, WBS FE-BEC-VIN]. Both need a rework before any 8S run.
+
+### Brief H4: recommendation
+
+1. **Do not buy HET motors for 6S.** The gain (T/W 0.91 to 0.86–0.98) depends on a resistance HET does not
+   publish, and still leaves 43.9 oz to find. A higher-KV QX winding (2400 KV, T/W about 0.96) does about as
+   well for the price of a part you already buy, and is also unverified.
+2. **Run the stand test first** (`docs/TANDEM_FAN_STAND_TEST.md`, test 0 on one stock fan). It sets the real fan
+   efficiency, which scales every figure here.
+3. **Name HET-8S rated the fallback,** not a decision. At fan efficiency 0.97 it alone clears the floor inside
+   every motor rating (T/W 1.31, 21.3 oz in hand), but only if efficiency measures about 0.85 or better. Its hover
+   current sits at the ESC's 44 A sustained limit, and its price is the 8S rework you weighed heavily against.
+4. **QX-8S is not a safe shortcut:** 1.17 needs 6.6 oz more off, and the motor is outside the maker's 3 to 6S rating.
+
+### Brief H4: adversarial review
+
+One fresh-context reviewer, one round: **the recommendation stands with changes**, made above.
+
+**Strongest case against it:** "HET-8S is the fallback because it clears the floor" holds only at the fitted fan
+efficiency of 0.97; at the blade CFD's 0.66 it is 1.01, and the stand test could show that after the 8S rework is
+paid for. The recommendation already sends the owner to the stand test first, and now names that gate.
+
+| # | Finding | Class | Response |
+| --- | --- | --- | --- |
+| 1 | Fan efficiency 0.66 removes the 8S hover | fixed | Sensitivity table; HET-8S needs about 0.85 |
+| 2 | Hover current scaled by power, not solved | fixed | Solved: 42.4 A and 44.0 A, margin 1.6 A and none |
+| 3 | Higher-KV QX winding on 6S not examined | fixed | Option added: 0.93 to 0.99, no hover |
+| 4 | HET-6S 0.98 is the optimistic end | fixed | Shown as 0.86 to 0.98 |
+| 5 | 8S pack, ESC and regulator mass not counted | open | In the unverified list |
+| 6 | "Bus cannot push the fan to 57 A" was wrong | fixed | Duct loading, reworded |
+| 7 | Sag basis and cap applied to the harder-worked fan | fixed | 3.7 V per cell 6S rows stated |
+| 8 | REF-EDF-004 and REF-EDF-005 support little | open | The 87 % efficiency is the 2W-25's; REF-EDF-005 is a summary read |
+| 9 | Rated rows pass by construction | fixed | Stated plainly |
+
+### Brief H4: still unverified
+
+- HET 2W-30 resistance, no-load current and efficiency (2W-25 values stand in); its 6S power rating.
+- Mount pattern, and whether a QX rotor fits the 4 mm shaft by an adapter; HET availability today.
+- The QX rotor's material, burst speed and balance at 56,000 to 66,000 rpm.
+- Fan efficiency (0.97 fitted to the maker's table; blade CFD says 0.66) and any loss from two same-hand fans in series [REF-EDF-005].
+- The model holds the purchased blade angle fixed; stall at higher speed is not checked.
+- Pack, ESC, regulator and fuse changes for 8S, and their mass. None is in the weight row; the 21.3 oz of HET-8S
+  margin is the allowance for them.
+- The real resistance and no-load current of a higher-KV QX winding.
+
+### Brief H4: changelog
+
+- 2026-12-27: drafted; one fresh-context review changed the bottom line (8S hover depends on fan efficiency),
+  corrected the hover currents and added the higher-KV QX option.
+
+Regenerate: `python3 tools/brief_het_vs_qx.py --fig docs/figures/brief_h4_het_vs_qx.png`.
+
 ## Changelog
 
 - 2026-11-21 — first issue: briefs A–E (Claude Opus 5.5).
