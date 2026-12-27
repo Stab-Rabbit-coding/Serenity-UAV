@@ -396,7 +396,7 @@ geometry and is the gate (PASS 2026-12-27); `--figure` draws the figure.
 | Parts | 4 arms, 3 links, 1 spacer, all 0.060 in 304 stainless; 4 pins, 1/16 in |
 | Mass | 0.56 oz (15.9 g). The weight works the claws and pulls the line out |
 | Strength | factor 18 on yield [REF-MAT-006] at 2.37 lbf (10.55 N), the top of the clutch's shed range |
-| Stowed | hangs 1.45 in (37 mm) below the belly skin |
+| Pulled home, upright | hangs 1.45 in (37 mm) below the belly skin |
 
 Socket asked of the fairlead, from the belly's outside face (not yet drawn, WBS
 CARGO-HOOK; the envelope passes the duct layout check, provisional): mouth radius 0.446 in (11.32 mm); cone at 40° half angle to 0.264 in (6.70 mm);
@@ -409,8 +409,32 @@ The friction angle needs a test on the printed cone.
 > Keep hands away from the hook while the winch has power. (Owner, 2026-12-27: the crew lifts the hook
 > off; no alternating latch.)
 
-> **CAUTION:** The stowed hook leaves about 1.7 in (43 mm) under it on the landing gear, and
+> **CAUTION:** The hook pulled home leaves about 1.7 in (43 mm) under it on the landing gear, and
 > about 0.5 in (12 mm) after a hard landing. Set the load down before landing: a carried load touches first.
+
+**Stowed flat when not in use** (owner, 2026-12-27; `tools/cargo_hook_stow_fit.py` PASS; not yet in the
+panel drawing). An empty hook lies in a closed pocket in the belly panel, starboard and aft of the
+fairlead, with nothing below the skin. A slung load still rides upright in the socket, claws locked.
+
+![Hook stowed flat in the belly panel](figures/cargo_hook_stowed.png)
+
+| Item | Value |
+|---|---|
+| Pocket | 1.22 × 2.46 in (31 × 62.5 mm) outside; top 0.38 in (9.6 mm) above the belly's outside face, 0.54 in (13.6 mm) over the fingertip recess |
+| Forward end | the ring slides under a lip 0.16 in (4 mm) long; line tension pulls it farther in |
+| Claw end | two printed snap fingers. Computed hold 2.0 to 3.7 lbf (8.9 to 16.6 N) for friction 0.10 to 0.40 [ASSUMED] |
+| Socket | the cone keeps its shape. A groove 0.063 in (1.6 mm) wide for the line meets it; the hook is 0.24 in (6.1 mm) thick and cannot enter |
+| Added mass | about 0.08 oz (2.4 g), ESTIMATE |
+
+To stow: pay out about 6 in (150 mm) of line. Slide the ring under the lip with the claws low, and lay
+the line in its groove. Press the claws up until both fingers snap. Take in the slack. To deploy: hook a
+fingertip over the claws in the recess and pull down, then slide the ring aft.
+
+> **CAUTION:** The winch shall be inhibited while the hook is in the pocket. Paying out piles loose line
+> in the bay, and reeling in pulls the hook against the pocket up to the shed load. Nothing senses this
+> state yet (WBS CARGO-HOOK-STOW).
+
+If the fingers fail, the hook stays on the line and hangs just below the belly.
 
 ### 3.7 Spool position sensing, and the servo back-drive problem (R7)
 

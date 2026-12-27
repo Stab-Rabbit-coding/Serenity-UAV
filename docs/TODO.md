@@ -62,6 +62,7 @@
 - [ ] Sync `bom_revO.json` ↔ `bom_revO.csv` — verify all XCVR-49MHZ-1 BOM…
 - [ ] Rewrite build-guide Phase 2/3 steps for the Rev T mechanism (added…
 - [ ] CARGO-HOOK — Gravity scissor hook (owner 2026-12-27
+- [ ] CARGO-HOOK-STOW — Belly pocket for the empty hook (owner 2026-12-27
 
 ## §1.8 — Dimensioned Drawing Package (issue #334, owner 2026-12-19)
 → full detail: `WBS.md` §1.8
