@@ -509,7 +509,8 @@ and its rejected/harder alternatives), not a layout fix.
 ## References
 
 1. `docs/AVIONICS_PB2_REDESIGN.md` — fleet architecture, part list, power budgets.
-2. `docs/CARGO_SECTION_LAYOUT.md` — node envelope (58×37×22 mm pouch), GPS antenna cups.
+2. `docs/CARGO_SECTION_LAYOUT.md` — node envelope (58×37×22 mm pouch; the Pilot stack itself is 0.947 in
+   (24.06 mm) tall, `tools/pb2i_stack.py`), GPS antenna cups.
 3. `docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html` — the
    ranked options that produced the Rev T design decisions, including the
    ideas that were tried and refuted (populating F.Cu between the PB2 rail

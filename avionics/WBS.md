@@ -1159,9 +1159,11 @@ customer. Plan and sprints S34–S41:
     the placed board's STEP in S38. Stack 0.666 in (16.91 mm) tall (PB2-I measured 2026-12-27).
 - [ ] **PB2-STACK** — Apply the measured PB2-I (`avionics/kicad/pb2i_mechanical.json`, `tools/pb2i_stack.py`) to every
     node. Bare stacks: TACCO 0.829 in (21.05 mm), Pilot 0.947 in
-    (24.06 mm), or 0.829 in (21.05 mm) without J-PWM; corrected 2026-12-27 from the Samtec, Wurth and Molex drawings. Open: the Bay A shelf and cargo hanger assume
+    (24.06 mm); corrected 2026-12-27 from the Samtec, Wurth and Molex drawings. Open: the Bay A shelf and cargo hanger assume
     0.63 in (16 mm) and 0.079 in (2 mm) standoffs (Theme H); header insulator sits flush on the sockets (owner, 2026-12-27).
     Pilot and TACCO corner holes: 0.106 in (2.7 mm) to 0.071 in (1.8 mm) for #0-80, done 2026-12-27 (owner); pads, parts and routing unchanged.
+    The owner keeps both stacks as they are, J-PWM fitted (2026-12-27). Open (Theme H): `NODE_T` 22.0 mm in
+    `tools/cargo_layout_fit.py` and its users is short for Pilot by 0.081 in (2.06 mm).
     Lacing ties hold each PB2-I to its node plate (Theme H, NODE-PB2-TIE), at board X 0.209 in (5.3 mm) and 1.957 in
     (49.7 mm). On Pilot and TACCO, no connector shall be added on or moved further into the long edges at X 2.6 to 8.0 mm
     and 47.0 to 52.4 mm. Accepted as placed: TACCO J-ETH (to X 47.5), Pilot J-PWM (from X 7.1), both clear of the ties.

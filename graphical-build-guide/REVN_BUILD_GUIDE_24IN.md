@@ -291,7 +291,7 @@ pre-Rev N ring-plate layout). Cure 2 h minimum.
 **4. Install M2.5 nylon standoffs in bays A, B, D, E.**
 - Floor standoffs (6mm): TACCO (55×35mm) hole pattern
 - Inter-cape standoffs (20mm): Pilot (55×35mm) hole pattern above TACCO
-- Verify 44mm total stack height clears bay void former
+- **Note:** the 44 mm total and these standoffs predate the measured stacks. Each node is one PB2-I on one cape: TACCO 0.829 in (21.05 mm), Pilot 0.947 in (24.06 mm), bare (`tools/pb2i_stack.py`). Use the Theme H node mounts.
 
 **5. Wing root, spar clamp inserts, and the wing + spar sub-assembly.** **DRAFT — not bench-verified.**
 

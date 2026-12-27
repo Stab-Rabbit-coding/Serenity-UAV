@@ -114,7 +114,9 @@ moves to the ledger (A0), not to a rail.
 Owner direction: all four control nodes (Inara = CN2 + FC2, River = CN3 + FC3)
 stay in the cargo section, any orientation, in a Faraday **pouch** (foil, ~1 mm)
 rather than the rigid tray, with cable room. Node envelope used: PB2I + cape
-stack **58 × 37 × 22 mm** pouch-inclusive (stack height VERIFY at first article),
+stack **58 × 37 × 22 mm** pouch-inclusive (2026-09-15 planning figure; the bare stack heights
+from the measured PB2-I, 2026-12-27, are TACCO 0.829 in (21.05 mm), Pilot 0.947 in (24.06 mm), NoNFO 0.666 in (16.91 mm);
+`tools/pb2i_stack.py`. The 22 mm envelope is short for Pilot, `avionics/WBS.md` PB2-STACK),
 plus a 10 mm cable zone on the connector edge. Every candidate was proved by
 `tools/cargo_layout_fit.py` against the shell and every other envelope.
 

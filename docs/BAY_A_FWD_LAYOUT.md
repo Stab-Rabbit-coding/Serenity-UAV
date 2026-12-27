@@ -28,7 +28,9 @@ Do not copy numbers from this document into tools. Read them from the tools.
 ## 2. Layout
 
 Both pouches lie flat on the centreline with the connector edge aft. Each
-pouch is 1.46 × 2.28 × 0.87 in (37 × 58 × 22 mm).
+pouch is 1.46 × 2.28 × 0.87 in (37 × 58 × 22 mm). The bare stacks are TACCO 0.829 in (21.05 mm)
+and Pilot 0.947 in (24.06 mm) tall (`tools/pb2i_stack.py`), so the 22 mm envelope is short for
+Pilot (`avionics/WBS.md` PB2-STACK).
 
 | Item | Y | Z | Note |
 | --- | --- | --- | --- |
