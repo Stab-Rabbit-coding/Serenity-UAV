@@ -289,9 +289,9 @@ implemented by Claude Opus 5.5):** the PB2 rails were 2.54 mm from the long edge
 - **Rails:** now at **4.80 mm** from each edge, 25.4 mm apart (PB2 SRM Fig. 3.45). They are
   Samtec **TSM-118-04-L-DV-LC** male SMT strips on the bottom face, the same as TACCO, because
   the PB2-I carries female receptacles. The -LC clip NPTHs are at ±20.32 mm on each rail.
-- **Bottom-face height limit:** the stack gap is ~5.54 mm, which allows ≤ 5.04 mm parts on
+- **Bottom-face height limit:** the stack gap is 6.81 mm (corrected 2026-12-27), which allows ≤ 6.31 mm parts on
   B.Cu, less over the PB2-I microSD (pin-1/2 end) and JST-SH (pin-35/36 end).
-  - Both Ethernet transformers (8.9 mm) move to the top-right.
+  - Both Ethernet transformers (5.65 mm max) move to the top-right.
   - The 1553 transformer (4.70 mm) sits on B.Cu between the band and the JST-SH.
   - The GPS (2.5 mm) moves to B.Cu over the microSD.
 - **Isolation band (TACCO scheme):**

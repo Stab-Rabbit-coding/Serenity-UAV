@@ -9223,7 +9223,7 @@
       "archived": false
     },
     "avionics/kicad/Pilot/scripts/gen_pilot_pcb.py": {
-      "description": "Python script",
+      "description": "gen_pilot_pcb.py \u2014 Build the Pilot (CAPE-A-2) PCB from the schematic netlist.",
       "tags": [
         "avionics-hardware",
         "pcb-design",

@@ -2130,7 +2130,7 @@ finish_pilot_pcb.py — finish_pilot_pcb.py — Import a freerouting session, fi
 gen_pilot_bom.py — gen_pilot_bom.py — Write the Pilot assembly BOM (CSV) from the schematic. [avionics-hardware, bom, pcb-design]
 gen_pilot_footprints.py — gen_pilot_footprints.py — Author the project-custom land patterns Pilot needs. [avionics-hardware, emi-hardening, pcb-design]
 gen_pilot_icd.py — gen_pilot_icd.py — Generate the Pilot Interface Control Documents from the design data. [avionics-hardware, pcb-design]
-gen_pilot_pcb.py — Python script [avionics-hardware, pcb-design, security]
+gen_pilot_pcb.py — gen_pilot_pcb.py — Build the Pilot (CAPE-A-2) PCB from the schematic netlist. [avionics-hardware, pcb-design, security]
 gen_pilot_routing_worklist.py — gen_pilot_routing_worklist.py — List the Pilot board's open connections for hand routing. [avionics-hardware, pcb-design]
 gen_pilot_sch.py — gen_pilot_sch.py — Author the datasheet-accurate Pilot (CAPE-A-2) schematic. [avionics-hardware, pcb-design, security]
 grid_route_pilot.py — grid_route_pilot.py — Rule-aware grid router for Pilot's remaining unconnected items. [avionics-hardware, pcb-design, security]

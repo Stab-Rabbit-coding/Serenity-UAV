@@ -19,12 +19,12 @@
   "stack": {
     "carrier_t": 1.6,
     "carrier_bottom_max": 1.0,
-    "rail_insulator": 2.54,
+    "rail_seat_h": 3.81,
     "pb2_max_height": 9.5,
     "hold_down_bridge": 1.0,
     "under_pb2_max": 5.04,
-    "carrier_top_max_outside_shadow": 8.9,
-    "source": "[MEASURED] owner, calipers, 2026-12-27: PB2-I 9.0 mm (0.354 in) from the header sockets' mating face to the USB-C shell, plus 0.5 mm allowance [ASSUMED]; replaces the 13.6 mm in PB2 SRM Table 3.2, whose basis the manual does not give. [SRC] SRM 1.6 mm PCB; gen_pilot_pcb.py PB2_GAP (3.0 receptacle + 2.54 insulator) and B_MAX_H 5.04; 8.9 mm = Wurth 749010012A magnetics (tallest carrier part). [ASSUMED] carrier bottom face 0402-class passives only (1.0 mm), bridge 1.0 mm."
+    "carrier_top_max_outside_shadow": 9.65,
+    "source": "[MEASURED] owner, calipers, 2026-12-27: PB2-I 9.0 mm (0.354 in) from the header sockets' mating face to the USB-C shell, plus 0.5 mm allowance [ASSUMED]; replaces the 13.6 mm in PB2 SRM Table 3.2, whose basis the manual does not give. [SRC] SRM 1.6 mm PCB; Samtec TSM catalog F-226, -DV end view: insulator face 3.81 mm off the board (corrected 2026-12-27 from 2.54), so the gap is 6.81 mm; under_pb2_max stays at the tighter 5.04 mm. 9.65 mm = TSM-108-01 header, 3.81 + 5.84 post (tallest carrier part; the Wurth 749010012A is 5.4 +/- 0.25 mm, not the 8.9 mm used before). [ASSUMED] carrier bottom face 0402-class passives only (1.0 mm), bridge 1.0 mm."
   },
   "zones": [
     {"name": "iso_island", "x0": 0.0, "x1": 27.0, "y0": 0.0, "y1": 54.61, "note": "GND2 island: ISOW1044, ISOW1412, HI-6138 + PM-DB2791S, both Ethernet magnetics; locking JST-GH field connectors on the -X edge. One seam to the logic zone, crossed only by isolator pins."},

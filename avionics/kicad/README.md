@@ -54,7 +54,7 @@ checks that the layouts agree.
 | Height, header socket face to USB-C shell | 0.354 | 9.0 |
 
 Cape pins go fully into the PB2-I sockets, header insulator on the socket face. The cape's circuit board then
-sits 0.218 in (5.54 mm) from the PB2-I's circuit board.
+sits 0.268 in (6.81 mm) from the PB2-I's circuit board: 3.0 mm sockets plus the header's 3.81 mm standoff.
 
 ## Supporting files
 

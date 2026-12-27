@@ -10,9 +10,9 @@ import pb2i_stack as p  # noqa: E402
 
 def test_heights():
     d = p.load()
-    assert abs(p.pb2_side(d) - 11.54) < 1e-9
-    assert abs(p.stack("TACCO", d) - 22.04) < 1e-9
-    assert abs(p.stack("Pilot", d) - 21.52) < 1e-9
+    assert abs(p.pb2_side(d) - 12.81) < 1e-9
+    assert abs(p.stack("TACCO", d) - 21.05) < 1e-9
+    assert abs(p.stack("Pilot", d) - 24.06) < 1e-9
 
 
 def test_gate_passes_and_can_fail():

@@ -1156,9 +1156,10 @@ customer. Plan and sprints S34–S41:
     box. New tool `tools/nonfo_simon_fit.py`. A fail goes to the owner as a brief.
     **DONE 2026-11-14 (S34):** `tools/nonfo_simon_fit.py` PASS standing portrait (3.40 in
     vertical), 1 mm to starboard, harness zone to port; landscape fails. Margin 1 mm: re-run on
-    the placed board's STEP in S38. Stack 0.616 in (15.64 mm) tall (PB2-I measured 2026-12-27).
+    the placed board's STEP in S38. Stack 0.666 in (16.91 mm) tall (PB2-I measured 2026-12-27).
 - [ ] **PB2-STACK** — Apply the measured PB2-I (`avionics/kicad/pb2i_mechanical.json`, `tools/pb2i_stack.py`) to every
-    node. Bare stacks: TACCO 0.868 in (22.04 mm), Pilot 0.847 in (21.52 mm). Open: the Bay A shelf and cargo hanger assume
+    node. Bare stacks: TACCO 0.829 in (21.05 mm), Pilot 0.947 in
+    (24.06 mm), or 0.829 in (21.05 mm) without J-PWM; corrected 2026-12-27 from the Samtec, Wurth and Molex drawings. Open: the Bay A shelf and cargo hanger assume
     0.63 in (16 mm) and 0.079 in (2 mm) standoffs (Theme H); header insulator sits flush on the sockets (owner, 2026-12-27).
     Pilot and TACCO corner holes: 0.106 in (2.7 mm) to 0.071 in (1.8 mm) for #0-80, done 2026-12-27 (owner); pads, parts and routing unchanged.
     Lacing ties hold each PB2-I to its node plate (Theme H, NODE-PB2-TIE), at board X 0.209 in (5.3 mm) and 1.957 in
@@ -1799,7 +1800,7 @@ REFERENCES.md Removed/Superseded Citations).
         `PocketBeagle2_2x18_P{1,2}_Socket` footprints. Pilot needs the male Samtec
         TSM-118-04-L-DV-LC strips, the same as TACCO (`Serenity-Custom:PocketBeagle2_2x18_P{1,2}_TSM-DV-LC`),
         because the PB2-I carries female receptacles.
-      - Height: apply the same bottom-face height budget (~5.54 mm stack gap; PB2-I microSD and
+      - Height: apply the same bottom-face height budget (6.81 mm stack gap; PB2-I microSD and
         JST-SH obstructions).
       - Then re-floor-plan the rail-dependent geometry, regenerate, and re-gate (ERC 0, DRC 0
         errors, parity 0).
@@ -1839,11 +1840,11 @@ REFERENCES.md Removed/Superseded Citations).
       capes move to Samtec **TSM-118-04-L-DV-LC** SMT male strips (`samtec_tsm-dv-footprint.pdf`
       Rev F Fig. 1: 1.27 x 3.68 mm pads, centres +/-2.475 mm; -LC holes 1.19 mm NPTH at
       +/-20.32 mm). Lead style -04 is the shortest post (3.05 mm, for low-profile sockets), so the
-      cape-to-PB2 gap is the minimum the strip allows: 3.0 + 2.54 = ~5.54 mm. Owner rule: keep the
+      cape-to-PB2 gap is the minimum the strip allows: 3.0 + 3.81 = 6.81 mm (corrected 2026-12-27). Owner rule: keep the
       stack as low as possible while clearing every obstacle; plan heights from the cape's needs.
       Bottom-face budget 5.0 mm (0.5 mm margin), less over the PB2-I microSD (12 x 7 x 1 mm, pin-1/2
       end) and JST-SH UART (pin-35/36 end; height and both positions to be confirmed by
-      measurement). T-ETH (~8.9 mm) is top-face only; J-SD (1.42 mm) moves to the bottom face.
+      measurement). T-ETH (5.65 mm max) is top-face only; J-SD (1.42 mm) moves to the bottom face.
       **Placement closed 2026-10-05:** J-SD becomes the Molex 105162-0001 1.45 mm microSD header
       (owner; land per SD-105162-001 sheet 2, cross-checked against the Molex/Ultra Librarian
       model; -40 to +85 C), and the +1V8_RF buck (TPS62933 + 3015 inductor + 5 passives) becomes

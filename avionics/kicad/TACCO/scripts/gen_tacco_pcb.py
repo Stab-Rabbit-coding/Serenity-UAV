@@ -226,7 +226,7 @@ FIXED: Dict[str, Tuple[float, float, float, str]] = {
     # --- 2026-10-05 floor-plan anchors on the SSM-DV rails: the auto-placer alone left
     # T-RMII2 / U-3V3RF / L-1V8RF without a site (largest-first order fills the open pockets
     # before them); each is pinned to the pocket a what-if sweep found for it.
-    "T-RMII2": (47.5, 20.5, 0, F),       # 8.9 mm tall: top face only (PB2-I gap ~5.5 mm)
+    "T-RMII2": (47.5, 20.5, 0, F),       # 5.65 mm tall max; kept on the top face
     "MLRS-MCU": (17.5, 13.5, 0, B),    # bottom face between the P1 rail and the band
     "TPM": (39.8, 21.0, 0, B),         # beside its SPI0_B/TPM pins on P2 (u 36-49): B.Cu-only escape stays short
     "1553-XFM": (31.0, 18.0, 90, B),   # 4.70 mm: bottom face, clear of both PB2-I obstructions, under the band
@@ -378,13 +378,13 @@ UNDER_BAND_OK = {"1553-XFM", "J-MLRS-SWD", "TPM", "NOR-FLASH", "SD-WB", "1553-XC
 
 
 # Bottom-face height budget (owner 2026-10-05): the PB2-I's female receptacles stand 3.0 mm
-# (owner caliper) and the TSM-DV insulator is 2.54 mm (samtec_tsm_catalog.pdf), so the cape's
-# B.Cu face sits ~5.54 mm above the PB2-I top.  Two PB2-I parts stand proud between the rails:
+# (owner caliper) and the TSM-DV insulator face is 3.81 mm off the cape (samtec_tsm_catalog.pdf), so the cape's
+# B.Cu face sits 6.81 mm above the PB2-I top.  Two PB2-I parts stand proud between the rails:
 # the 12 x 7 x 1 mm microSD socket at the pin-1/2 end and the 3-pin JST-SH UART at the
 # pin-35/36 end (owner photo; positions estimated from it — confirm by measurement).
 PLACEMENT_SEED = 1
 PB2_GAP = json.loads((Path(__file__).resolve().parents[2] / "pb2i_mechanical.json").read_text(
-    encoding="utf-8"))["stacking"]["cape_to_pb2_gap"]  # 5.54
+    encoding="utf-8"))["stacking"]["cape_to_pb2_gap"]  # 6.81
 H_MARGIN = 0.5
 B_MAX_H = PB2_GAP - H_MARGIN
 # (u0, v0, u1, v1, obstruction height) in board u,v; generous boxes around the estimates.
@@ -399,7 +399,7 @@ B_OVERHANG_MAX_H = 8.0   # stays inside the 22 mm pouch stack (CARGO_SECTION_LAY
 # Seated heights above the board (mm), from the archived datasheets where noted; parts not
 # listed are assumed <= 2.0 mm (chip passives, QFN/TSSOP/SOIC, 3015 inductors at 1.5 mm).
 PART_HEIGHT = {
-    "T-RMII2": 8.9,        # 749010012A.pdf drawing (to confirm: read from the text layer)
+    "T-RMII2": 5.65,       # 749010012A.pdf drawing, 5.4 +/- 0.25
     "1553-XFM": 4.70,    # PremierMagnetics_DB2791S.pdf Fig. 2, .185 in
     "TVS-1553P": 2.44, "TVS-1553N": 2.44,  # SMA (DO-214AC) body
     "J-SD": 1.42,        # Molex 104031-0811 product spec (1.42 mm height)

@@ -6,7 +6,7 @@ Reads avionics/kicad/pb2i_mechanical.json (owner's caliper readings, 2026-12-27)
 height of each node's stack, bare boards, no cables plugged in, no allowance.  The gate checks that
 the layouts agree with the source.  A cape has parts on both faces:
 
-    cape parts above | cape PCB | insulator + PB2-I socket face to USB-C shell
+    cape parts above | cape PCB | header standoff + PB2-I socket face to USB-C shell
 
     python3 tools/pb2i_stack.py        # table and gate, exit 1 on FAIL
 """
@@ -21,10 +21,11 @@ REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "avionics/kicad/pb2i_mechanical.json"
 NONFO = REPO / "avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json"
 CAPE_T = 1.6                # Pilot and TACCO .kicad_pcb board thickness
-# Tallest part on the face away from the PB2-I
+# Tallest part on the face away from the PB2-I, nominal.  Next below: T-RMII2 5.4 +/- 0.25
+# (749010012A drawing; 8.9 was its pad row length), JST-GH side entry 4.25 (eGH.pdf).
 CAPE_TOP = {
-    "TACCO": (8.9, "Ethernet transformer T-RMII2, Wurth 749010012A"),
-    "Pilot": (2.54 + 5.84, "J-PWM header, Samtec TSM-108-01, bare posts, no plug"),
+    "TACCO": (6.64, "PWR-IN, Molex 105313-1204 (SD-105313-100), no plug"),
+    "Pilot": (3.81 + 5.84, "J-PWM header, Samtec TSM-108-01-L-DV, no plug"),
 }
 NODES = {"CN1 (Shepherd)": "TACCO", "CN3 (River)": "TACCO", "FC1 (Shepherd)": "Pilot",
          "FC3 (River)": "Pilot"}
@@ -37,7 +38,7 @@ def load(path: Path = SOURCE) -> dict[str, Any]:
 
 def pb2_side(d: dict[str, Any]) -> float:
     """Cape face to the top of the USB-C shell, seated."""
-    return d["rail"]["insulator"] + d["board"]["height"]
+    return d["rail"]["seat_h"] + d["board"]["height"]
 
 
 def stack(cape: str, d: dict[str, Any]) -> float:
@@ -48,9 +49,9 @@ def checks(d: dict[str, Any], contract: dict[str, Any]) -> list[tuple[str, bool]
     b, r, s, n = d["board"], d["rail"], d["stacking"], contract["stack"]
     shadow = contract["pb2_shadow"]
     return [
-        ("cape gap is socket plus insulator",
-         abs(s["cape_to_pb2_gap"] - b["receptacle_h"] - r["insulator"]) < 1e-9),
-        ("NoNFO contract uses the same insulator", n["rail_insulator"] == r["insulator"]),
+        ("cape gap is socket plus header standoff",
+         abs(s["cape_to_pb2_gap"] - b["receptacle_h"] - r["seat_h"]) < 1e-9),
+        ("NoNFO contract uses the same header standoff", n["rail_seat_h"] == r["seat_h"]),
         ("NoNFO contract holds the measured height", n["pb2_max_height"] >= b["height"]),
         ("NoNFO underside limit fits the gap",
          n["under_pb2_max"] <= s["cape_to_pb2_gap"] - s["height_margin"] + 1e-9),
@@ -69,7 +70,7 @@ def main() -> int:
         print(f"  {node:16s} {cape:6s} {h:5.2f} mm ({h / 25.4:.3f} in); outer face: "
               f"{CAPE_TOP[cape][1]}")
     n = c["stack"]
-    h = sum(n[k] for k in ("carrier_bottom_max", "carrier_t", "rail_insulator",
+    h = sum(n[k] for k in ("carrier_bottom_max", "carrier_t", "rail_seat_h",
                            "pb2_max_height", "hold_down_bridge"))
     print(f"  Inara, Simon     NoNFO  {h:5.2f} mm ({h / 25.4:.3f} in), with its 0.5 mm allowance "
           "and 1.0 mm bridge")

@@ -331,10 +331,10 @@ NODE_CABLE = 10.0  # connector-edge clearance
 _NF = nonfo.load_contract()
 NF_L = _NF["outline"]["w"] + 2 * nonfo.ALLOW  # 88.36 along Y
 NF_W = _NF["outline"]["h"] + 2 * nonfo.ALLOW  # 56.61 across X
-NF_T = nonfo.stack_height(_NF)  # 15.64
+NF_T = nonfo.stack_height(_NF)  # 16.91
 NF_Y0 = 225.0
 NF_Y1 = NF_Y0 + NF_L  # 313.36: 4.6 mm forward of the Flight Engineer power module (Y 318)
-NF_Z0 = 148.7  # lowest part on the carrier's bottom face; top 164.34, twin tray underside 168.1
+NF_Z0 = 148.7  # lowest part on the carrier's bottom face; top 165.61, twin tray underside 168.1
 NF_Z1 = NF_Z0 + NF_T
 NF_BOARD_Z = NF_Z0 + _NF["stack"]["carrier_bottom_max"]  # underside of the board itself
 # aft strip nodes: X = board length (58), Y = stack (22), Z = board height (37)

@@ -179,7 +179,7 @@ FIXED: Dict[str, Tuple[float, float, float, str]] = {
     "J-ANT": (3.0, 8.6, 0, F),
     "IMU": (22.0, 12.2, 0, F),
     "U-3V3": (28.6, 11.8, 0, F), "L-3V3": (33.0, 11.6, 0, F),
-    "T-RMII2": (42.0, 8.65, 0, F), "T-USB1": (42.0, 20.15, 0, F),   # 8.9 mm tall: top face only
+    "T-RMII2": (42.0, 8.65, 0, F), "T-USB1": (42.0, 20.15, 0, F),   # kept on the top face
     "J-ETH-RMII2": (51.7, 10.6, 90, F), "J-ETH-USB1": (51.7, 20.4, 90, F),
     # isolation band: transceivers straddle its top edge, bus connectors at the bottom edge
     "CAN-TR": (14.2, ISO_TR_V, 0, F), "RS485": (28.0, ISO_TR_V, 0, F),
@@ -277,11 +277,11 @@ def tht_rects(fp: pcbnew.FOOTPRINT) -> List[Rect]:
 
 
 # Bottom-face height budget (same stack as TACCO, owner 2026-10-05): the PB2-I's female
-# receptacles stand 3.0 mm and the TSM-DV insulator 2.54 mm, so the cape's B.Cu face sits
-# ~5.54 mm above the PB2-I top; its microSD socket (pin-1/2 end) and JST-SH UART
+# receptacles stand 3.0 mm and the TSM-DV insulator face 3.81 mm off the cape, so the cape's B.Cu face sits
+# 6.81 mm above the PB2-I top; its microSD socket (pin-1/2 end) and JST-SH UART
 # (pin-35/36 end) stand proud between the rails (positions estimated from the owner's photo).
 PB2_GAP = json.loads((Path(__file__).resolve().parents[2] / "pb2i_mechanical.json").read_text(
-    encoding="utf-8"))["stacking"]["cape_to_pb2_gap"]  # 5.54
+    encoding="utf-8"))["stacking"]["cape_to_pb2_gap"]  # 6.81
 H_MARGIN = 0.5
 B_MAX_H = PB2_GAP - H_MARGIN
 PB2_OBSTRUCTIONS = [
@@ -290,7 +290,7 @@ PB2_OBSTRUCTIONS = [
 ]
 # seated heights (mm); unlisted parts are taken as <= 2.0 mm (chip passives, QFN/SOIC)
 PART_HEIGHT = {
-    "T-RMII2": 8.9, "T-USB1": 8.9,             # Wurth 749010012A drawing
+    "T-RMII2": 5.65, "T-USB1": 5.65,           # Wurth 749010012A drawing, 5.4 +/- 0.25
     "1553-XFM": 4.70,                        # PremierMagnetics_DB2791S.pdf Fig. 2, .185 in
     "TVS-1553P": 2.44, "TVS-1553N": 2.44,    # SMA (DO-214AC) body
     "GPS": 2.5,                              # u-blox MAX-M10S 9.7 x 10.1 x 2.5 mm
