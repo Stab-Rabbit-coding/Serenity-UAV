@@ -1,5 +1,5 @@
 # License: MIT — see LICENSES/MIT (SPDX-License-Identifier: MIT)
-"""Tests for tools/nonfo_inara_fit.py (Inara's merged node: fit on the merged hull, shelf strength)."""
+"""Tests for tools/nonfo_inara_fit.py (Inara node: hull fit and shelf strength)."""
 import sys
 from pathlib import Path
 

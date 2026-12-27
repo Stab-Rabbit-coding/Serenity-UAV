@@ -44,6 +44,7 @@ def test_recorded_matrix_is_the_best_square_and_keeps_every_primary():
 
 
 def test_recorded_matrix_matches_pace_md():
-    text = (Path(__file__).resolve().parents[2] / "avionics" / "PACE.md").read_text(encoding="utf-8")
+    pace = Path(__file__).resolve().parents[2] / "avionics" / "PACE.md"
+    text = pace.read_text(encoding="utf-8")
     for s, row in pb.CURRENT.items():
         assert f"| {s} | " + " | ".join(row) + " |" in text

@@ -122,8 +122,8 @@ def main() -> int:
     for name, s in strength(shelf, mass):
         ok = s <= ALLOW
         bad += not ok
-        print(f"  {'ok  ' if ok else 'FAIL'} {name}: {s * MPA_PSI:,.0f} psi ({s:.0f} MPa), allowable "
-              f"{ALLOW * MPA_PSI:,.0f} psi ({ALLOW:.0f} MPa)")
+        print(f"  {'ok  ' if ok else 'FAIL'} {name}: {s * MPA_PSI:,.0f} psi ({s:.0f} MPa), "
+              f"allowable {ALLOW * MPA_PSI:,.0f} psi ({ALLOW:.0f} MPa)")
     print(f"RESULT: {'PASS' if not bad else 'FAIL'}")
     return 1 if bad else 0
 

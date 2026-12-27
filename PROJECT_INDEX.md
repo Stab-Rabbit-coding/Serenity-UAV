@@ -3881,7 +3881,7 @@ test_nacelle64_nav_route.py — Unit tests for tools/nacelle64_nav_route.py (rou
 test_nacelle_64_scale.py — Regression tests for tools/nacelle_64_scale.py (S5 F0/F1 nozzle layout switch, 2026-11-29). [build-tooling, propulsion]
 test_nacelle_esc_service.py — Vendored, unmodified copy of the Open-Secure-ESC board (provenance and licence in [build-tooling, power, propulsion]
 test_nacelle_hollow_profile.py — Regression tests for tools/nacelle_hollow_profile.py (WBS NAC-64-HOLLOW-SKIN). [build-tooling, propulsion]
-test_nonfo_inara_fit.py — Tests for tools/nonfo_inara_fit.py (Inara's merged node: fit on the merged hull, shelf strength). [build-tooling]
+test_nonfo_inara_fit.py — Tests for tools/nonfo_inara_fit.py (Inara node: hull fit and shelf strength). [build-tooling]
 test_nonfo_simon_fit.py — Mesh-free tests for tools/nonfo_simon_fit.py (the hull fit itself runs as a tool). [build-tooling]
 test_nozzle64_f1_drive.py — Regression tests for the F1-B nozzle drive tools (code review test gaps, S5 2026-12-06). [build-tooling]
 test_nozzle_servo_linkage.py — Tests for tools/nozzle_servo_linkage.py — servo nozzle drive (plan U2). [build-tooling, propulsion]

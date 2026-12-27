@@ -19708,7 +19708,7 @@
       "archived": false
     },
     "tools/tests/test_nonfo_inara_fit.py": {
-      "description": "Tests for tools/nonfo_inara_fit.py (Inara's merged node: fit on the merged hull, shelf strength).",
+      "description": "Tests for tools/nonfo_inara_fit.py (Inara node: hull fit and shelf strength).",
       "tags": [
         "build-tooling"
       ],
