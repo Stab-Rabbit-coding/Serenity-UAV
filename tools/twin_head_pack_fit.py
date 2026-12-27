@@ -7,9 +7,9 @@ A and F; plan 003 R10 "battery cells, not dead ballast").
 Result of the 2026-10-31 search (this file records and re-proves it):
 
     TWIN TRAY  band 69.5 W x 41.0 H (2 x 34 lateral + 0.75 per side per pack,
-               38.5 tall + 1.25 per side), centre Z 191, Y 163..283,
-               stop plate Y 159..163 (Bay A forward, 2026-11-01; was Y 172 with
-               the side-by-side Bay A).  Rail = RAIL_T ceiling, side walls and
+               38.5 tall + 1.25 per side), centre Z 191, Y 172..292,
+               stop plate Y 168..172 (2026-12-27, balance; was Y 163 from
+               2026-11-01).  Rail = RAIL_T ceiling, side walls and
                RAIL_LIP lips (bonded to the skin like today's rail).
     LOADING    each pack on its own sled, lifted in through the open clamshell
                doors (payload removed, as today), slid FORWARD on the
@@ -47,6 +47,9 @@ import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+if __name__ == "__main__":  # the ledger imports this file by name: run that copy, not a second one
+    import twin_head_pack_fit
+    sys.exit(twin_head_pack_fit.main())
 import cg_relocation_study as c  # noqa: E402
 import hull_datums as hd  # noqa: E402  (PENDING_PIVOT_SHIFT)
 
@@ -59,7 +62,7 @@ LANE_W = CELL_H + 2 * LAT  # 35.5: pack lies FLAT (34 lateral, 38.5 tall)
 TRAY_W = 2 * LANE_W - 1.5  # 69.5: lanes share the centre 1.5 mm
 TRAY_H = 41.0  # 38.5 + 2 x 1.25 (KTD5)
 TRAY_ZC = 191.0
-TRAY_Y0, TRAY_Y1 = 163.0, 283.0  # Bay A forward, published 2026-11-01 (side: 172..292)
+TRAY_Y0, TRAY_Y1 = 172.0, 292.0  # 2026-12-27 balance (CG-FWD-S9); 163 from 2026-11-01
 STOP_T = 4.0
 LANE_X = TRAY_W / 4  # 17.375: lane centre off the centreline
 RAIL_T, RAIL_LIP = h.RAIL_T, h.RAIL_LIP

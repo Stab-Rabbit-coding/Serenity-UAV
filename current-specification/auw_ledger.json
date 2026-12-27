@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 88232044.824403,
-   "T_W": 0.90257,
+   "I_pitch_gmm2": 88325459.137636,
+   "T_W": 0.902088,
    "cg": [
-    -0.049948,
-    349.313572,
-    153.893788
+    -0.049917,
+    349.192092,
+    153.871053
    ],
-   "k_pitch_mm": 112.817758,
-   "mass_g": 6932.205251
+   "k_pitch_mm": 112.8473,
+   "mass_g": 6935.911761
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 88622080.558168,
-   "T_W": 0.889862,
+   "I_pitch_gmm2": 88714927.778161,
+   "T_W": 0.889393,
    "cg": [
-    -0.049245,
-    348.88253,
-    154.388086
+    -0.049215,
+    348.762986,
+    154.365411
    ],
-   "k_pitch_mm": 112.268025,
-   "mass_g": 7031.205251
+   "k_pitch_mm": 112.297225,
+   "mass_g": 7034.911761
   },
   "hover_4000": {
-   "I_pitch_gmm2": 86091067.166743,
-   "T_W": 0.919522,
+   "I_pitch_gmm2": 86185586.589308,
+   "T_W": 0.919021,
    "cg": [
-    -0.050886,
-    349.198595,
-    157.837484
+    -0.050854,
+    349.074898,
+    157.812175
    ],
-   "k_pitch_mm": 112.482241,
-   "mass_g": 6804.405251
+   "k_pitch_mm": 112.513331,
+   "mass_g": 6808.111761
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94947119.766855,
-   "T_W": 0.917096,
+   "I_pitch_gmm2": 93721870.208667,
+   "T_W": 0.916598,
    "cg": [
-    -0.050752,
-    340.112595,
-    158.107905
+    -0.05072,
+    340.840613,
+    158.082516
    ],
-   "k_pitch_mm": 117.970153,
-   "mass_g": 6822.405251
+   "k_pitch_mm": 117.17468,
+   "mass_g": 6826.111761
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094947,
-  "I_lbm_in2": 324.450894,
+  "I_kg_m2": 0.093722,
+  "I_lbm_in2": 320.264002,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.644494
+  "k_pitch_in": 4.613176
  },
  "rows_hover": [
   {
@@ -130,7 +130,7 @@
   {
    "cg": [
     0.0,
-    215.3,
+    224.3,
     191.1
    ],
    "kind": "PRINT",
@@ -142,23 +142,23 @@
   {
    "cg": [
     0.0,
-    223.0,
+    232.0,
     172.0
    ],
    "kind": "PRINT",
    "mass_g": 11.42,
    "name": "twin_pack_sled",
    "ref": "PRINT-TWIN-PACK-SLED",
-   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: two sleds in the tray lanes, Y 163-283 (BATTERY_TRIM_ENDURANCE_OPTIONS 6)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: two sleds in the tray lanes, Y 172-292 (BATTERY_TRIM_ENDURANCE_OPTIONS 6)"
   },
   {
    "cg": [
     0.0,
-    96.7,
-    210.5
+    99.5,
+    211.0
    ],
    "kind": "PRINT",
-   "mass_g": 24.84,
+   "mass_g": 19.18,
    "name": "bay_a_cn1_drawer",
    "ref": "PRINT-BAY-A-DRAWER",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -166,23 +166,23 @@
   {
    "cg": [
     0.0,
-    121.5,
-    207.5
+    95.4,
+    207.1
    ],
    "kind": "PRINT",
-   "mass_g": 0.28,
-   "name": "bay_a_cn1_gate",
-   "ref": "PRINT-BAY-A-GATE",
+   "mass_g": 3.86,
+   "name": "bay_a_cn1_carrier",
+   "ref": "PRINT-BAY-A-CARRIER",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
     0.0,
-    117.7,
-    229.5
+    116.7,
+    229.6
    ],
    "kind": "PRINT",
-   "mass_g": 9.87,
+   "mass_g": 4.28,
    "name": "bay_a_fc1_shelf",
    "ref": "PRINT-BAY-A-SHELF",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -194,7 +194,7 @@
     255.2
    ],
    "kind": "PRINT",
-   "mass_g": 6.91,
+   "mass_g": 6.9,
    "name": "bay_a_hatch_flange",
    "ref": "PRINT-BAY-A-HATCH-FLANGE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -202,7 +202,7 @@
   {
    "cg": [
     0.0,
-    285.0,
+    294.0,
     190.0
    ],
    "kind": "PRINT",
@@ -1678,14 +1678,38 @@
   {
    "cg": [
     0.0,
-    318.7,
-    189.0
+    273.0,
+    157.0
    ],
    "kind": "BOM",
    "mass_g": 16.0,
    "name": "BATT-STRAP-CAM",
    "ref": "BATT-STRAP-CAM",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit BATT_*"
+   "source": "BOM Unit_Mass_g; chin node shelf; the packs use the tray gate"
+  },
+  {
+   "cg": [
+    0.0,
+    115.0,
+    250.0
+   ],
+   "kind": "BOM",
+   "mass_g": 1.6,
+   "name": "INSERT-M25-BRASS",
+   "ref": "INSERT-M25-BRASS",
+   "source": "BOM Unit_Mass_g; Bay A hatch flange, 8 screw bosses (gen_bay_a_fwd_mounts.py)"
+  },
+  {
+   "cg": [
+    0.0,
+    112.0,
+    230.0
+   ],
+   "kind": "BOM",
+   "mass_g": 9.8,
+   "name": "SCREW-256-BAY-A",
+   "ref": "SCREW-256-BAY-A",
+   "source": "BOM Unit_Mass_g; ESTIMATE: Bay A boards, shelf and hatch"
   },
   {
    "cg": [
@@ -2817,10 +2841,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2450.426857,
+  "BOM": 2461.826857,
   "GAP": 377.1984,
   "NACELLE": 2107.888945,
-  "PRINT": 1868.891048
+  "PRINT": 1861.197558
  },
  "thrust_gf": 6256.8,
  "unclassified": []

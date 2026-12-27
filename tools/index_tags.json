@@ -3068,7 +3068,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl": {
+    "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -3076,7 +3076,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/fuselage/head/bay_a_cn1_gate.stl": {
+    "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -10873,7 +10873,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (278 items)",
+      "description": "Bill of materials, CSV (280 items)",
       "tags": [
         "bom",
         "specification"
@@ -11211,7 +11211,8 @@
     "docs/BAY_A_FWD_LAYOUT.md": {
       "description": "Bay A Forward \u2014 Layout, Mounts, Routes, and Access",
       "tags": [
-        "documentation"
+        "documentation",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -17853,7 +17854,7 @@
       "archived": false
     },
     "tools/auw_ledger.py": {
-      "description": "Python script",
+      "description": "Serenity UAV -- bottom-up all-up-weight, CG, pitch inertia and hover T/W.",
       "tags": [
         "build-tooling"
       ],
@@ -18371,7 +18372,8 @@
     "tools/gen_bay_a_fwd_mounts.py": {
       "description": "gen_bay_a_fwd_mounts.py -- Bay A forward node mounts and the canonical",
       "tags": [
-        "build-tooling"
+        "build-tooling",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -20879,6 +20881,7 @@
       "avionics/rev-s1/WBS.md",
       "docs/AVIONICS_PB2_REDESIGN.md",
       "docs/BATTERY_MOUNT.md",
+      "docs/BAY_A_FWD_LAYOUT.md",
       "docs/ETHERNET_PHY_TRADE.md",
       "docs/FIRST_FLIGHT_READINESS.md",
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
@@ -20917,6 +20920,7 @@
       "tools/TOOL_REFERENCE.md",
       "tools/build_pm_data.py",
       "tools/cg_mass_reduction_study.py",
+      "tools/gen_bay_a_fwd_mounts.py",
       "tools/gen_todo_from_wbs.py",
       "tools/middle_layout_fit.py",
       "tools/nacelle_mass_cg.py",
@@ -21724,8 +21728,8 @@
       "airframe/stls/fuselage/dorsal_antenna_fin.stl",
       "airframe/stls/fuselage/generate_conforming_collars.py",
       "airframe/stls/fuselage/generate_wing_root_flange.py",
+      "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl",
       "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl",
-      "airframe/stls/fuselage/head/bay_a_cn1_gate.stl",
       "airframe/stls/fuselage/head/bay_a_fc1_shelf.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_cover.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_flange.stl",
@@ -22141,8 +22145,8 @@
       "airframe/stls/fuselage/cargo/void_former_cargo_node_bay.stl",
       "airframe/stls/fuselage/cargo_middle_splice_collar.stl",
       "airframe/stls/fuselage/dorsal_antenna_fin.stl",
+      "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl",
       "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl",
-      "airframe/stls/fuselage/head/bay_a_cn1_gate.stl",
       "airframe/stls/fuselage/head/bay_a_fc1_shelf.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_cover.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_flange.stl",

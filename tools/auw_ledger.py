@@ -194,6 +194,7 @@ TILT_PART_ST = {
     "OSESC-TILT-TC": (_TCB, "cargo_layout_fit tilt controller board centre"),
 }
 SPAR_ST = ((X_CL, hd.SPAR_Y, hd.SPAR_Z), "wing spar station, both sides (sym)")
+HATCH_ST = ((X_CL, 115.0, 250.0), "Bay A hatch flange, 8 screw bosses (gen_bay_a_fwd_mounts.py)")
 DOOR_ST = ((X_CL, (hd.CARGO_BAY_Y_FWD + hd.CARGO_BAY_Y_AFT) / 2, 88.0),
            "clamshell door aperture (hull_datums.CARGO_BAY_*)")
 GW_DOOR_ST = ((X_CL, 305.7, 90.0), "ESTIMATE: fwd belly slab (CARGO_DOOR_GATEWAY_SPEC)")
@@ -216,18 +217,18 @@ PRINTED = [
     ("PRINT-MIDDLE-REAR-ONEPIECE", "fuselage/middle_rear_shell24_2mm_merged.stl", 1, "hull"),
     ("PRINT-TWIN-PACK-TRAY", "fuselage/head/twin_pack_tray.stl", 1, "hull"),
     ("PRINT-TWIN-PACK-SLED", "fuselage/head/twin_pack_sled.stl", 2,
-     ("st", (X_CL, 223.0, 172.0),
-      "ESTIMATE: two sleds in the tray lanes, Y 163-283 (BATTERY_TRIM_ENDURANCE_OPTIONS 6)")),
+     ("st", (X_CL, 232.0, 172.0),
+      "ESTIMATE: two sleds in the tray lanes, Y 172-292 (BATTERY_TRIM_ENDURANCE_OPTIONS 6)")),
     # Bay A forward node mounts (tools/gen_bay_a_fwd_mounts.py), published in the hull frame.
     # TEDF-01 (2026-11-17): they were in the head layout gate but not in this ledger.  The hatch
     # cover is NOT listed: it is the roof panel of the published merged hull (section check
     # 2026-11-17: 100 % inside that hull), whose mass already carries it.
     ("PRINT-BAY-A-DRAWER", "fuselage/head/bay_a_cn1_drawer.stl", 1, "hull"),
-    ("PRINT-BAY-A-GATE", "fuselage/head/bay_a_cn1_gate.stl", 1, "hull"),
+    ("PRINT-BAY-A-CARRIER", "fuselage/head/bay_a_cn1_carrier.stl", 1, "hull"),
     ("PRINT-BAY-A-SHELF", "fuselage/head/bay_a_fc1_shelf.stl", 1, "hull"),
     ("PRINT-BAY-A-HATCH-FLANGE", "fuselage/head/bay_a_hatch_flange.stl", 1, "hull"),
     ("PRINT-TWIN-PACK-GATE", "fuselage/head/twin_pack_gate.stl", 1,
-     ("st", (X_CL, 285.0, 190.0), "ESTIMATE: hinged aft gate at the aft end of the pack band")),
+     ("st", (X_CL, 294.0, 190.0), "ESTIMATE: hinged aft gate at the aft end of the pack band")),
     ("PRINT-CARGO-MIDDLE-COLLAR", "fuselage/cargo_middle_splice_collar.stl", 1, "hull"),
     ("PRINT-WINGS-S1223", "wings/wing_port_s1223_revo.stl", 1, "hull"),
     ("PRINT-WINGS-S1223", "wings/wing_stbd_s1223_revo.stl", 1, "hull"),
@@ -377,7 +378,9 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "LG-A1B-CF-CHEEK": (8, ((X_CL, 355.7, 110.0), "gear bays, 4 corners (sym)")),
     "LG-HARDWARE-MISC": (1, ((X_CL, 355.7, 110.0), "gear bays, 4 corners (sym)")),
     "LG-SAFETY-CORD": (4, ((X_CL, 355.7, 80.0), "gear, 4 corners (sym)")),
-    "BATT-STRAP-CAM": (2, BATT_ST),
+    "BATT-STRAP-CAM": (2, ((X_CL, 273.0, 157.0), "chin node shelf; the packs use the tray gate")),
+    "INSERT-M25-BRASS": (8, HATCH_ST),
+    "SCREW-256-BAY-A": (1, ((X_CL, 112.0, 230.0), "ESTIMATE: Bay A boards, shelf and hatch")),
     "BATT-FOAM-SILICONE": (1, BATT_ST),
     "MESH-VENT-SS": (1, BATT_ST),
     # Off-board EMI hardening dropped 2026-12-27 (owner): Qty 0
@@ -508,7 +511,7 @@ EXCLUDED = {
     "SHAFT-CF-3MM": "gear-train shafts, deleted",
     "BRG-MR63ZZ": "gear-train bearings, deleted",
     "PTFE-SLEEVE-4MM": "gear-train shaft sleeve, deleted",
-    "INSERT-M25-BRASS": "sector-gear mount inserts, deleted with the gear train",
+    "PRINT-BAY-A-GATE": "retired 2026-12-27, Qty 0: the CN1 carrier screws replace it",
     "PRINT-VOID-FORMER-CARGO": "PLA foam-pour tooling, removed after cure",
 }
 

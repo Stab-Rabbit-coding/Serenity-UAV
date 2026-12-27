@@ -850,7 +850,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
 - [ ] **ENC-DAUGHTER — AEAT-8800-Q24 sensor daughter** for the brake-guide pocket (QFN-24 carrier, Ø6 diametric magnet on the collar axis, 6-pin 1.25 mm lead ≈ 35 mm to the controller's J7; `symbols/AEAT_8800_Q24` in the Open-Secure-ESC repo) — a Serenity print/PCB item, not in the controller BOM.
 - [ ] **20D VERIFY — mounting-hole spacing (15 mm assumed) and Ø7 boss** against the Pololu 20D dimension diagram before printing the face plate; output-shaft axial rating unpublished (27 N worm thrust at stall — thrust washer fallback).
 - [x] **TACCO-60 — VOID 2026-10-07.** TACCO returned to 55 x 35 mm (avionics/kicad/TACCO/TACCO.md §13b); the Rev T5g / T6a envelope changes and the nose-tray widening were reverted to their pre-2026-10-06 text, so no re-export is owed for them. `tools/check_tacco_envelope_sync.py` stays in the pre-commit hook and CI; the PENDING lines it still prints come from earlier non-geometric edits (licence headers, gateway constants) to those sources, not from this change.
-- [ ] **CHIN-STRAPS — add 4 × BATT-STRAP-CAM** to the order for the chin node shelf (BOM note on PRINT-CHIN-SHELF).
+- [ ] **CHIN-STRAPS — redraw the chin node shelf for bare boards (2026-12-27)**, slid in from aft and locked from below: its four #4-40 screws sit under the boards and cannot be reached once the battery tray is bonded in. Drops the cam straps. Wait for PACK-LOAD.
 - [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the hull skin, plan 002 KD5) **Cargo door re-fit (U1)** still open — see 1.1.1.2.1 "Clamshell door halves"; the T5 shell moved no aperture geometry.
 - [x] **Rev T5f — cargo-door servo gateway mount points (2026-09-21, Claude Opus 5).**
     `GW-CARGO-DOOR` (`docs/CARGO_DOOR_GATEWAY_SPEC.md`) placed standing transverse on the
@@ -1245,19 +1245,18 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
 
 - [x] **BAYA-FWD-01** — Bay A forward published: CN1 flat under the Observer (Y 62–120),
     FC1 flat above it (Y 88–146, Z 230.5); `head_layout_fit.py` default, side mode read-only.
-- [x] **BAYA-FWD-02** — Twin pack tray published at Y 163–283 (stop Y 159–163);
+- [x] **BAYA-FWD-02** — Twin pack tray published at Y 163–283, moved to Y 172–292 on 2026-12-27 (CG-FWD-S9);
     `twin_pack_tray_params.scad` + tray/sled/gate STLs regenerated.
 - [x] **BAYA-FWD-03** — Harness routes gated (ROUTES table): CN1 run → riser → crossover
     (Y 148–158, forward of the tray stop) → port link → port channel.
 - [x] **BAYA-FWD-04** — Mounts + canonical bridge-roof hatch generated and gated
     (`tools/gen_bay_a_fwd_mounts.py`): CN1 drawer, CN1 gate, FC1 shelf, hatch cover/flange,
     merged hull with the opening cut.
-- [ ] **BAYA-FWD-05** — Verify the hatch seam stations (Y 60 / Y 137, X ±27) against a
-    full-resolution QMx Sheet Six [REF-CAD-003] (repo copy is a low-res extract).
-- [ ] **BAYA-FWD-06** — Retention statics: cite cam-strap, snap-gate, M2.5 insert pull-out
-    and bond-shear allowables against 30.5 lbf (135.5 N) per node; statics now PROVISIONAL.
-- [ ] **BAYA-FWD-07** — Select the M2.5 heat-set insert (bore assumed 3.6 mm) from its
-    datasheet, per the sourcing rules; update `M25_INSERT`.
+- [x] **BAYA-FWD-05** — Checked 2026-12-27 against Sheet Six [REF-CAD-003], scaled on the roof crown and the chin steps (about 0.5 mm per pixel): window aft edge near Y 67, escape hatch Y 96–107,
+    lounge aft wall near Y 143. The panel holds the canonical hatch; its seams sit within 0.3 in (7 mm) of the drawn frames, the limit of this copy, and stay on the modelled frames.
+- [x] **BAYA-FWD-06** — DONE 2026-12-27: mounts redrawn for bare boards (carrier, shelf, screws into nuts); `gen_bay_a_fwd_mounts.py --statics` PASS at 30.5 lbf (135.5 N) per node, FOS 3.0. Open: drawer bond coupon, 99 psi (0.68 MPa) shear.
+- [x] **BAYA-FWD-07** — DONE 2026-12-27: McMaster 94459A240 (#2-56 x 0.157 in), hole 0.128 in (3.25 mm); hatch flange only.
+- [ ] **PACK-LOAD** — build-blocking, found 2026-12-27: the packs cannot be loaded through the belly. The Flight Engineer power box (Y 318–375, Z 163–208) leaves 1.0 in (26 mm) behind the tray mouth; a pack is 1.34 in (34 mm) at its thinnest. Owner card posted: roof hatch over the packs (recommended), box pulls out first, or packs stay in and charge in place.
 - [ ] **BAYA-FWD-08** — Mass ledger: add drawer, shelf, gate, hatch flange/cover and any fan
     to `tools/auw_ledger.py`; re-run the CG roll-up.
     - 2026-11-15, done: Bay A node station now read from `tools/head_layout_fit.py`
@@ -1265,7 +1264,7 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
       configuration `hover_twin_2200` carries the two cells in the published twin tray.
       Hover CG with the twin tray: 0.03 in (0.8 mm) aft of the pivot. The retired single
       cargo pack (`hover_4000`) read 0.40 in (10.2 mm) aft.
-    - Still open: drawer, shelf, gate, hatch flange and cover masses; nose pods and
+    - Drawer, carrier, shelf, flange and screws booked 2026-12-27 (screws ESTIMATE). Still open: nose pods and
       pitot masses; a BOM row for the 6S 2200 cells; owner decision to make
       `hover_twin_2200` the headline configuration for the tools that read `hover_4000`.
 - [ ] **BAYA-FWD-09** — Assembly/build guide: use `head_cargo_shell24_2mm_merged_hatch.stl`
@@ -1273,7 +1272,7 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
     - 2026-12-01: `serenity_assembly.py` now imports the hatch-integrated hull; the assembly
       Makefile extracts the published middle/rear hull archive. Build-guide updates and the
       retired single-cell equipment audit remain open.
-- [ ] **BAYA-FWD-10** — Hatch seal (rain/dust) and cover-to-PGND bond decision.
+- [ ] **BAYA-FWD-10** — Hatch seal (rain/dust). The cover-to-PGND bond is dropped with the off-board EMI hardening (owner, 2026-12-27).
 - [ ] **BAYA-FWD-11** — Place the TACCO antennas and cut the 3 MMCX coax leads to length
     (plan 003 deferred antenna placement).
 - [x] **HULL-LEAK-01** — Spar bore + mortise were stale at Y 326.7 after the 0.5 in aft
@@ -1546,7 +1545,7 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
       T/W 1.21; with the 8.0 oz payload T/W 1.17, below the WA-R18 1.2 floor
       (`docs/flight_envelope.md` Rev U.3). With the planned Flight Engineer box move
       `hover_trim_rcs.py --case projected` lands the CG +0.06 in (+1.4 mm) aft, inside the R23
-      window by 0.2 mm (PASS, provisional). **CG-FWD-S9 (open, 2026-12-27):** the ledger now holds the Flight Engineer at its drawn cargo-bay stations, the roof plug and the measured feeds: CG 0.03 in (0.7 mm) aft of the pivot, 0.02 in (0.6 mm) short of the window (FAIL). The two packs 0.23 to 0.53 in (6 to 13 mm) farther aft bring it inside; tray station Y 172 (0.35 in (9 mm) aft, used before Bay A moved forward) gives 1.6 mm. Settle with BAYA-FWD before G2. `rear_cone_layout_fit.py` and
+      window by 0.2 mm (PASS, provisional). **CG-FWD-S9 (CLOSED 2026-12-27):** with the Flight Engineer at its drawn stations the CG fell 0.02 in (0.6 mm) short of the window; the pack tray moved 0.35 in (9 mm) aft to Y 172 and the CG is now 0.057 in (1.45 mm) aft of the pivot, 0.007 in (0.17 mm) inside the window. The margin is thin: re-run `hover_trim_rcs.py` after every mass change. Re-check before G2. `rear_cone_layout_fit.py` and
       `cargo_duct_layout_fit.py` now take these rows back out of their baseline so they do not
       count them twice. Open under this item: mesh-derived masses, the FE move, the bench
       balance allowance and the G2 decision.

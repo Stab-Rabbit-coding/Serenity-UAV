@@ -65,8 +65,8 @@ def test_hover_trim_use_is_at_or_below_half_at_the_hover_throttle():
 
 
 def test_a_cg_outside_the_window_exits_nonzero(capsys):
-    """Covers AE4. The ledger's CG sits forward of the pivot, outside the window."""
-    assert ht.main([]) == 2
+    """Covers AE4. A CG forward of the pivot is outside the window."""
+    assert ht.report(replace(PLAN, cg_y=ht.PIVOT_Y - 1.0), PLAIN) == 2
     out = capsys.readouterr().out
     assert "FAIL R23" in out
     assert ht.main(["--case", "plan", "--louvre-k", "0"]) == 0
@@ -203,17 +203,15 @@ def test_every_limit_is_printed_and_enforced(capsys):
     assert ht.report(replace(PLAN, cg_y=ht.PIVOT_Y - 5.0), PLAIN) == 2
 
 
-def test_the_ledger_with_the_drawn_flight_engineer_lands_just_forward_of_the_window(capsys):
-    """Since 2026-12-27 the ledger carries the Flight Engineer at its drawn cargo-bay stations, the
-    roof arming plug and the measured feed run.  The CG lands 0.02 in (0.6 mm) forward of the R23
-    window, and the tool shall report that as a failure (WBS TEDF-14, CG-FWD-S9)."""
+def test_the_ledger_with_the_packs_moved_aft_sits_inside_the_window(capsys):
+    """2026-12-27: with the Flight Engineer at its drawn cargo-bay stations, the roof arming plug
+    and the feed run in the ledger, the pack tray at Y 172 puts the CG inside the R23 window."""
     c = ht.projected_case()
     assert c.d == ht.ledger_case().d  # no plan delta is left
-    lo, _ = ht.cg_window(c, DESIGN, ht.HOVER_THROTTLE, 1.0)
-    assert 0.0 < lo - c.d < 1.0e-3
-    assert ht.main(["--case", "projected"]) == 2
-    out = capsys.readouterr().out
-    assert "CG shortfall" in out and "Flight Engineer box move" in out
+    lo, hi = ht.cg_window(c, DESIGN, ht.HOVER_THROTTLE, 1.0)
+    assert lo < c.d < hi
+    assert ht.main(["--case", "projected"]) == 0
+    assert "OK   R23" in capsys.readouterr().out
 
 
 def test_a_radial_jet_force_is_minus_the_exhaust_direction_and_unit_length():

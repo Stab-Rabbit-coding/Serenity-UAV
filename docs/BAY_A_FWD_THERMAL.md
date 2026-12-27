@@ -28,6 +28,9 @@ made it visible.
 
 ## 2. Heat paths (thermal routes)
 
+**Out of date (2026-12-27):** the boards are now bare, on standoffs, in mounts with open walls. The
+pouch film and gap pad steps below no longer exist. Re-run with BAYA-FWD-T3.
+
 Tiers are cumulative (KTD5): each tier adds its control to the ones above.
 
 0. **None.** Board → pouch film → bay air → head skin → outside air
