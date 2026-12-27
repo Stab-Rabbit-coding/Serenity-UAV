@@ -49,6 +49,7 @@ A = 10.0                    # pivot to elbow, and elbow to apex
 SHANK_BOW = 3.0             # shank set outward below the pivot, room for the knob
 RING = 2.6                  # end-ring radius around each pin
 W_ARM = 5.2                 # arm width
+W_LINK = 3.2                # link waist, narrow so that it clears the socket bore
 TH_CLOSED = 20.0            # deg from vertical, claw tips touching
 L_TIP = 21.0                # claw tip below the pivot along the arm
 LEAD_DX, LEAD_DZ = 9.0, 10.0  # lead-in face: out and down from the tip, claws shut
@@ -65,7 +66,8 @@ MU_PIN = 0.30               # ASSUMED
 
 # locking socket asked of the fairlead (belly outside face = 0, up is positive)
 SOCK_HALF = 40.0            # deg, cone half angle
-SOCK_CLR = 0.3              # radial clearance in the straight bore over the apex
+BORE_R = 5.7                # straight bore over the cone
+TOP_Z = 17.9                # roof of the bore: nothing may touch it
 SEAT_Z = 1.0                # lowest elbow contact above the mouth
 EYELET = 3.0                # eyelet thickness over the bore
 SOCKET_WALL = 1.6
@@ -112,7 +114,8 @@ def arm_outline() -> BaseGeometry:
 
 
 def link_outline() -> BaseGeometry:
-    body: BaseGeometry = LineString([(0, 0), (0, A)]).buffer(RING)
+    body = unary_union([LineString([(0, 0), (0, A)]).buffer(W_LINK / 2),
+                        Point(0, 0).buffer(RING), Point(0, A).buffer(RING)])
     for z in (0.0, A):
         body = body.difference(Point(0, z).buffer(HOLE_D / 2))
     return body
@@ -207,45 +210,55 @@ def grip_force(th: float, load: float) -> float:
     return load * -d(drop, th) / (2 * d(tip_x, th))
 
 
-def seat(th: float) -> dict[str, float]:
-    """Elbow stack corners in the cone; round elbow plan, square stack edge (conservative)."""
-    e = rot((0, A), th)
-    r0 = socket()["r_mouth"]
-    slope = math.tan(math.radians(SOCK_HALF))
-    best = (math.inf, 0.0)
-    for a in np.linspace(0, math.pi / 2, 91):
-        r = math.hypot(e[0] + RING * math.cos(a), STACK / 2)
-        z_wall = (r0 - r) / slope               # height above the mouth where the cone has radius r
-        z_e = z_wall - RING * math.sin(a)       # elbow center height for this contact
-        if z_e < best[0]:
-            best = (z_e, r)
-    return {"elbow_z": best[0], "r": best[1], "apex_z": best[0] + e[1], "pivot_z": best[0] - e[1]}
+@lru_cache(maxsize=None)
+def profile(th: float) -> np.ndarray:
+    """(r, z) of the linkage outline, pivot at 0; every layer taken at the full stack width."""
+    whole = unary_union([place(arm_outline(), th), place(arm_outline(), th, True),
+                         link_at(th), link_at(th, True)])
+    ring = np.asarray(whole.segmentize(0.2).exterior.coords)
+    return np.c_[np.hypot(ring[:, 0], STACK / 2), ring[:, 1]]
 
 
+@lru_cache(maxsize=1)
 def socket() -> dict[str, float]:
+    """Mouth sized so the elbows of the widest grip touch the cone just inside it."""
+    slope = math.tan(math.radians(SOCK_HALF))
     e = rot((0, A), theta_for(GRIP_MAX_R))
     r_mouth = max(math.hypot(e[0] + RING * math.cos(a), STACK / 2)
-                  + (SEAT_Z + RING * math.sin(a)) * math.tan(math.radians(SOCK_HALF))
+                  + (SEAT_Z + RING * math.sin(a)) * slope
                   for a in np.linspace(0, math.pi / 2, 91))
-    r_bore = math.hypot(RING, STACK / 2) + SOCK_CLR
-    return {"r_mouth": r_mouth, "r_bore": r_bore,
-            "cone_h": (r_mouth - r_bore) / math.tan(math.radians(SOCK_HALF))}
+    return {"r_mouth": r_mouth, "r_bore": BORE_R, "cone_h": (r_mouth - BORE_R) / slope}
+
+
+def wall_z(r: np.ndarray) -> np.ndarray:
+    """Highest z the socket allows at radius r (mouth at 0)."""
+    so = socket()
+    slope = math.tan(math.radians(SOCK_HALF))
+    cone = (so["r_mouth"] - r) / slope
+    return np.where(r <= so["r_bore"], TOP_Z, cone)
+
+
+def seat(th: float) -> dict[str, float]:
+    """Where the hook stops when pulled home, and which part of the linkage touches."""
+    pr = profile(th)
+    room = wall_z(pr[:, 0]) - pr[:, 1]
+    i = int(np.argmin(room))
+    z = float(room[i])
+    e = rot((0, A), th)[1]
+    return {"pivot_z": z, "apex_z": z + apex_z(th), "elbow_z": z + float(e),
+            "touch_from_elbow": abs(float(pr[i, 1]) - float(e))}
 
 
 def lock_slip(th: float) -> float:
-    """How far a tip can open before a seated elbow meets the cone, fixed line (mm).
-    The apex is held: opening moves the elbow out AND up, both into the wall."""
-    s = seat(th)
-    r0, slope = socket()["r_mouth"], math.tan(math.radians(SOCK_HALF))
+    """How far a tip can open before the linkage meets the cone, with the apex held (mm).
+    Opening moves the elbow out AND up, both into the wall."""
+    apex = seat(th)["apex_z"]
     clr = 0.3                                   # hole play, two pins (0.1 mm each) and print error
     t = th
     while t < 80:
-        t += 0.05
-        e = rot((0, A), t)
-        z_e = s["apex_z"] - e[1]
-        pen = max(math.hypot(e[0] + RING * math.cos(a), STACK / 2)
-                  - (r0 - (z_e + RING * math.sin(a)) * slope) for a in np.linspace(0, 1.57, 46))
-        if pen > clr:
+        t += 0.1
+        pr = profile(round(t, 3))
+        if np.max(pr[:, 1] + apex - apex_z(t) - wall_z(pr[:, 0])) > clr:
             break
     return tip_x(t) - tip_x(th)
 
@@ -267,7 +280,7 @@ def stress(th: float, load: float) -> dict[str, float]:
     pivot = math.hypot(link * 2, n)
     return {"arm": m_pivot * b / 2 / i_net, "claw": m_claw / (t * 4.5 ** 2 / 6),
             "shank": m_shank / (t * shank ** 2 / 6),
-            "link": link / (T * (2 * RING - HOLE_D)),
+            "link": link / (T * min(2 * RING - HOLE_D, W_LINK)),
             "bearing": pivot / (2 * T * PIN_D),
             "pin_shear": pivot / 2 / (math.pi / 4 * PIN_D ** 2)}
 
@@ -375,12 +388,15 @@ def main() -> int:
     phi = math.degrees(math.atan(MU))
     check(SOCK_HALF > phi + 10, f"clean drop: socket half angle {SOCK_HALF:.0f} deg against a "
           f"{phi:.1f} deg friction angle, so the elbows cannot wedge")
-    ap_hi = max(seat(float(t))["apex_z"] for t in np.linspace(theta_for(NECK_R), th_max, 20))
-    ap_shut = seat(TH_CLOSED)["apex_z"]
-    top = max(ap_hi, ap_shut) + RING + 0.5
+    span = [float(t) for t in np.linspace(TH_CLOSED, th_max, 15)]
+    apex = max(seat(t)["apex_z"] for t in span) + RING
     print(f"socket: mouth radius {so['r_mouth']:.2f}, cone {so['cone_h']:.2f} high at "
-          f"{SOCK_HALF:.0f} deg half angle, bore radius {so['r_bore']:.2f} to {top:.2f}, "
-          f"eyelet to {top + EYELET:.2f} mm above the belly's outside face")
+          f"{SOCK_HALF:.0f} deg half angle, bore radius {so['r_bore']:.2f} to {TOP_Z:.2f}, "
+          f"eyelet to {TOP_Z + EYELET:.2f} mm above the belly's outside face")
+    check(apex < TOP_Z - 0.5, f"apex tops out at {apex:.1f} mm, under the {TOP_Z} mm roof")
+    grips = [t for t in span if t >= th_neck - 0.1]
+    off = max(seat(t)["touch_from_elbow"] for t in grips)
+    check(off <= RING, f"the elbows, not the links, touch the cone at every grip ({off:.1f} mm)")
     check(so["r_mouth"] + SOCKET_WALL <= KEEPOUT_R,
           f"socket radius {so['r_mouth'] + SOCKET_WALL:.1f}"
           f" inside the {KEEPOUT_R:.0f} mm reservation")

@@ -55,8 +55,7 @@ def arrow(ax, x0, z0, x1, z1):
 
 
 def socket_section(ax, th):
-    s, top = h.socket(), 0.0
-    top = max(h.seat(float(t))["apex_z"] for t in np.linspace(h.TH_CLOSED, 41, 30)) + h.RING + 0.5
+    s, top = h.socket(), h.TOP_Z
     w = h.SOCKET_WALL
     for sg in (-1, 1):
         pts = [(s["r_mouth"], 0), (s["r_bore"], s["cone_h"]), (s["r_bore"], top), (1.0, top + 1.5),

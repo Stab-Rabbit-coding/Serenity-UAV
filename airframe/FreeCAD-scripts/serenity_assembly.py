@@ -896,6 +896,8 @@ def assemble():
                  f"Tilt_Brake_Guide_{side}")
     # Battery_Cradle RETIRED 2026-10-31 (twin head pack tray, block above).
     add_mesh(doc, _stl("fuselage/cargo/chin_node_shelf.stl"), "Chin_Node_Shelf")
+    add_mesh(doc, _stl("fuselage/cargo/chin_node_tail_bar.stl"), "Chin_Node_Tail_Bar")
+    add_mesh(doc, _stl("fuselage/cargo/chin_node_toe.stl"), "Chin_Node_Toe_Port")  # starboard: mirror
     add_mesh(doc, _stl("fuselage/cargo/cargo_observer_mount.stl"), "Cargo_Observer_Mount")
     # N2 set in place; the N4 set prints mirrored about X = 0 and is checked by
     # tools/cargo_bay_mounts_check.py (no mirrored STL is published).

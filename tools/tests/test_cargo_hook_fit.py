@@ -25,12 +25,20 @@ def test_high_friction_stops_the_knob_opening_the_claws(monkeypatch):
     assert h.opening_margin(h.TH_CLOSED) < 1.5
 
 
-def test_a_flat_socket_does_not_lock(monkeypatch):
-    monkeypatch.setattr(h, "SOCK_HALF", 80.0)
-    assert h.lock_slip(h.theta_for(h.NECK_R)) > 0
-    monkeypatch.setattr(h, "socket", lambda: {"r_mouth": 60.0})
-    monkeypatch.setattr(h, "seat", lambda th: {"apex_z": 5.0})
+def test_without_a_socket_nothing_locks(monkeypatch):
+    monkeypatch.setattr(h, "wall_z", lambda r: 0 * r + 100.0)
     assert h.lock_slip(h.theta_for(h.NECK_R)) > h.KNOB_R - h.NECK_R
+
+
+def test_the_link_bodies_count_in_the_socket_check(monkeypatch):
+    # the first socket (bore 4.31 mm) stopped the links before the elbows reached the cone
+    monkeypatch.setattr(h, "BORE_R", 4.31)
+    h.socket.cache_clear()
+    try:
+        assert h.seat(h.theta_for(h.NECK_R))["touch_from_elbow"] > h.RING
+    finally:
+        monkeypatch.undo()
+        h.socket.cache_clear()
 
 
 @pytest.mark.parametrize("name, poly", [("arm", h.arm_outline), ("link", h.link_outline),

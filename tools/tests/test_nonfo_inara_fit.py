@@ -24,3 +24,17 @@ def test_a_thin_shelf_fails():
     zc = shelf.bounds[1][2]
     shelf.vertices[:, 2] = zc + (shelf.vertices[:, 2] - zc) * 0.5
     assert max(s for _, s in nif.strength(shelf, 86.0)) > nif.ALLOW
+
+
+def test_a_straight_slide_aft_hits_the_power_module():
+    shelf = trimesh.load(nif.SHELF, force="mesh")
+    empty = nif.clf.to_man(nif.clf.box(200, 201, 200, 201, 0, 1))
+    worst, _ = nif.way_out(shelf, empty, path=((0, 0, 0), (30, 0, 0)))
+    assert worst > 1.0
+
+
+def test_the_way_out_clears_the_cradle_tray_and_power_module():
+    shelf = trimesh.load(nif.SHELF, force="mesh")
+    empty = nif.clf.to_man(nif.clf.box(200, 201, 200, 201, 0, 1))
+    worst, pose = nif.way_out(shelf, empty)
+    assert worst < 1.0, pose

@@ -975,7 +975,7 @@ Open items (mirrored to root `TODO.md` §0.10.3 by `tools/gen_todo_from_wbs.py`)
 - [ ] **CARGO-HOOK** — Gravity scissor hook (owner 2026-12-27; `docs/CARGO_WINCH_SPECIFICATION.md` §3.6.2,
     `tools/cargo_hook_fit.py` PASS). Open: draw the locking socket in the fairlead after the duct check
     (Theme H; duct check PASS, provisional). Owner 2026-12-27: the crew lifts the hook off, no latch. Pin fits, supplier and prices; bench test
-    pickup, transit lock, line pull-out under the 0.58 oz (16.4 g) hook, and an unpowered drop. Blocks
+    pickup, transit lock, line pull-out under the 0.56 oz (15.9 g) hook, and an unpowered drop. Blocks
     slung flight.
 
 ## §1.6 — Rev Q: Repo-Wide Architecture Propagation

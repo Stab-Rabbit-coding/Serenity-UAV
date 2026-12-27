@@ -60,6 +60,10 @@ NONFO_CONTRACT = "avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json"
 STLS = {
     "airframe/stls/fuselage/cargo/chin_node_shelf.stl": [
         "airframe/openscad/fuselage/cargo/chin_node_shelf.scad", CARGO_PARAMS],
+    "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl": [
+        "airframe/openscad/fuselage/cargo/chin_node_shelf.scad", CARGO_PARAMS],
+    "airframe/stls/fuselage/cargo/chin_node_toe.stl": [
+        "airframe/openscad/fuselage/cargo/chin_node_shelf.scad", CARGO_PARAMS],
     "airframe/stls/fuselage/cargo/void_former_cargo_node_bay.stl": [
         "tools/gen_cargo_void_formers.py", CARGO_FIT],
     "airframe/stls/fuselage/simon_node_saddle.stl": [

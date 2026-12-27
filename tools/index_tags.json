@@ -2897,6 +2897,22 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 chin_node_tail_bar",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/chin_node_toe.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 chin_node_toe",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/door_horn.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -10897,7 +10913,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (282 items)",
+      "description": "Bill of materials, CSV (284 items)",
       "tags": [
         "bom",
         "specification"
@@ -10905,7 +10921,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (276 items)",
+      "description": "Bill of materials, JSON (278 items)",
       "tags": [
         "bom",
         "specification"
@@ -17884,7 +17900,7 @@
       "archived": false
     },
     "tools/auw_ledger.py": {
-      "description": "Serenity UAV -- bottom-up all-up-weight, CG, pitch inertia and hover T/W.",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -21771,6 +21787,8 @@
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
+      "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl",
+      "airframe/stls/fuselage/cargo/chin_node_toe.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_stbd.stl",
@@ -22197,6 +22215,8 @@
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
+      "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl",
+      "airframe/stls/fuselage/cargo/chin_node_toe.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_stbd.stl",

@@ -379,11 +379,11 @@ A scissor claw hangs on the line. It has no servo and no spring. `tools/cargo_ho
 geometry and is the gate (PASS 2026-12-27); `tools/cargo_hook_fig.py` draws the figure.
 
 1. **Pick up.** The hook comes down over a knob on the payload. Its own weight drives the claws apart
-   on the knob. The worst opening margin is 2.5 with friction 0.30 [ASSUMED].
+   on the knob. The worst opening margin is 2.4 with friction 0.30 [ASSUMED].
 2. **Hold.** Line tension shuts the claws under the knob. A slack line does not open them: with the
    knob inside, the weight of the claws shuts them.
 3. **Transit.** Pulled home, the linkage elbows seat in a cone in the fairlead. The claws can open
-   only if the elbows move out and up, into the cone. Each tip can move 0.022 in (0.56 mm); it needs
+   only if the elbows move out and up, into the cone. Each tip can move 0.023 in (0.6 mm); it needs
    0.125 in (3.2 mm) to free the knob.
 4. **Shed.** The cone does not wedge the hook: its half angle is 40°, against a friction angle of
    16.7°. By that analysis the hook and load drop out when the line runs free. Bench-test this.
@@ -394,13 +394,14 @@ geometry and is the gate (PASS 2026-12-27); `tools/cargo_hook_fig.py` draws the 
 | Widest neck the socket locks | 0.63 in (16 mm) |
 | Lead-in | the knob center within about 0.25 in (6 mm) of the hook center |
 | Parts | 4 arms, 3 links, 1 spacer, all 0.060 in 304 stainless; 4 pins, 1/16 in |
-| Mass | 0.58 oz (16.4 g). The weight works the claws and pulls the line out |
+| Mass | 0.56 oz (15.9 g). The weight works the claws and pulls the line out |
 | Strength | factor 18 on yield [REF-MAT-006] at 2.37 lbf (10.55 N), the top of the clutch's shed range |
 | Stowed | hangs 1.45 in (37 mm) below the belly skin |
 
 Socket asked of the fairlead, from the belly's outside face (not yet drawn, WBS
-CARGO-HOOK; the envelope passes the duct layout check, provisional): mouth radius 0.446 in (11.32 mm); cone at 40° half angle to 0.329 in (8.36 mm);
-bore radius 0.170 in (4.31 mm) to 0.665 in (16.9 mm); line eyelet to 0.783 in (19.9 mm).
+CARGO-HOOK; the envelope passes the duct layout check, provisional): mouth radius 0.446 in (11.32 mm); cone at 40° half angle to 0.264 in (6.70 mm);
+bore radius 0.224 in (5.70 mm) to 0.705 in (17.9 mm); line lip to 0.823 in (20.9 mm). The hook seats and
+locks in Theme H's drawn fairlead mesh (checked 2026-12-27; mesh not yet on main).
 The friction angle needs a test on the printed cone.
 
 > **WARNING:** The simple claw grips again if the line is reeled in with the knob still inside it.

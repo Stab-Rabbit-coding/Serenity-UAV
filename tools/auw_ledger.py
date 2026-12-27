@@ -282,6 +282,8 @@ PRINTED = [
     ("PRINT-WING-TIP-FAIRING", "wings/wing_tip_fairing_port.stl", 1, "hull"),
     ("PRINT-WING-TIP-FAIRING", "wings/wing_tip_fairing_stbd.stl", 1, "hull"),
     ("PRINT-CHIN-SHELF", "fuselage/cargo/chin_node_shelf.stl", 1, "hull"),
+    ("PRINT-CHIN-TAIL-BAR", "fuselage/cargo/chin_node_tail_bar.stl", 1, "hull"),
+    ("PRINT-CHIN-TOE", "fuselage/cargo/chin_node_toe.stl", 2, "hull"),
     # The INSTALLED (baked, aircraft-frame) bay meshes, not the *_print.stl bed
     # copies: those are part-local, so measuring them "hull" put all four bays at
     # the datum origin (CG Y -4.8 mm in R2; also wrong, by less, in R1).
