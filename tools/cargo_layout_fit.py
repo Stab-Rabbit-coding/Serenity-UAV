@@ -320,7 +320,11 @@ CRADLE_XC = BATT_XC
 # zero 2 mm-near volume on both sides, first try.  They sit on a printed
 # CHIN SHELF (chin_node_shelf.scad) on four floor bosses; the shelf's two
 # inboard lips (1.6 x 4 mm) stand at the cable channel's floor.
-NODE_L, NODE_H, NODE_T = 58.0, 37.0, 22.0  # pouch-inclusive: board length, board height, stack
+# Clear height over the plate, not the bare stack: TACCO is 21.05 mm, Pilot 24.06 mm (2026-12-27),
+# but each cape's tall parts drop into windows in its plate, so the seats at FC1 and CN1 need 21.9
+# and 19.4 mm (tests/test_bay_a_fwd_mounts.py).  The aft strip seats below are superseded by
+# cargo_node_hanger.scad (tools/cargo_duct_layout_fit.py, cargo_bay_mounts_check.py).
+NODE_L, NODE_H, NODE_T = 58.0, 37.0, 22.0  # board length, board height, clear height
 NODE_CABLE = 10.0  # connector-edge clearance
 # Chin node (owner 2026-12-27): Inara is one merged Pilot-NoNFO stack on one PB2-I and replaces
 # the CN2/CN3 pouch pair.  River's CN3 moves to the aft-port node seat that FC2 leaves (N2).  The
