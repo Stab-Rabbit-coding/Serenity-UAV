@@ -1,5 +1,5 @@
 <!-- SYNC-STAMP
-parent commit: 58cb2bf
+parent commit: 2740c00
 source digest: 758555557b50
 current-specification/auw_ledger.json: 8e9a4e892f
 current-specification/flight_limits.json: 0bbbaf5fe3
