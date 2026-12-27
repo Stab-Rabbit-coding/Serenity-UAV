@@ -263,7 +263,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     0.73 (exit radius 1.06 in (27 mm)): T/W 0.91 to 1.01 with payload. Record, checks and limits:
     `docs/NACELLE_TANDEM_THRUST_CFD.md`; tool `tools/nacelle_tandem_thrust_cfd.py`.
     - **Owner 2026-12-27:** the ledger states what is generated, so it carries 0.66 (T/W 0.91 with
-      payload). Next: a decision brief on thrust fixes that keep the canonical shape.
+      payload). **Owner decision pending:** `docs/THEME_H_DECISION_BRIEFS.md` Brief H3 (thrust fixes).
+    - **NAC-64-BUS-248A:** check the 150 A main fuse, connector and feed wires against 228 A (present
+      motors, rated) to 248 A (Brief H3 X4) at full throttle.
     - The thrust stand test on the built tandem stack shall come before any hover.
 - [x] **SPAR-20-AERO** — **CLOSED 2026-12-19 (owner): "Aero sign-off approved."** The owner accepts
     the 2-D XFOIL polars (2026-12-14) and the 2-D RANS lean sweep (2026-12-15) below as meeting Brief O

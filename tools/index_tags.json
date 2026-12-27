@@ -11982,6 +11982,13 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_h3_six_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_h_esc_skin.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -12404,6 +12411,14 @@
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/nacelle_tandem_thrust_cfd.json": {
+      "description": "JSON data (2 top-level keys)",
+      "tags": [
+        "documentation",
+        "propulsion"
       ],
       "archived": false
     },
@@ -17759,6 +17774,14 @@
       ],
       "archived": false
     },
+    "tools/brief_h3_thrust.py": {
+      "description": "brief_h3_thrust.py -- numbers and figure for Brief H3: more thrust from the tandem nacelle.",
+      "tags": [
+        "build-tooling",
+        "propulsion"
+      ],
+      "archived": false
+    },
     "tools/brief_h_esc_skin_fig.py": {
       "description": "brief_h_esc_skin_fig.py -- six-check figure for Owner Decision Brief H (ESC bays, true skin).",
       "tags": [
@@ -20061,6 +20084,7 @@
       "docs/figures/brief_h2_foam.json",
       "docs/figures/brief_h2_sections.json",
       "docs/figures/brief_h2_six_checks.png",
+      "docs/figures/brief_h3_six_checks.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -20120,6 +20144,7 @@
       "docs/figures/nacelle64_od1_spigot_cartridge.png",
       "docs/figures/nacelle64_sections.png",
       "docs/figures/nacelle64_war10_options.png",
+      "docs/figures/nacelle_tandem_thrust_cfd.json",
       "docs/figures/nozzle64_cfd_gci.json",
       "docs/figures/nozzle64_f1_drive.png",
       "docs/figures/nozzle64_flap_loads.json",
@@ -22197,6 +22222,7 @@
       "docs/figures/brief_j/nozzle_servo_f1b_params_J0.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1a.scad",
       "docs/figures/brief_j/nozzle_servo_f1b_params_J1c.scad",
+      "docs/figures/nacelle_tandem_thrust_cfd.json",
       "docs/handoffs/2026-11-02-nacelle-exterior-canon.md",
       "docs/images/nacelle_64mm_nozzle_servo_option1.png",
       "docs/images/nacelle_64mm_nozzle_servo_option2.png",
@@ -22277,6 +22303,7 @@
       "graphical-build-guide/build_guide_12_edf_install.svg",
       "graphical-build-guide/build_guide_13_nozzle_servo.svg",
       "graphical-build-guide/pngs/17_closeup_nacelle.png",
+      "tools/brief_h3_thrust.py",
       "tools/check_nacelle_deps.py",
       "tools/eval_nozzle_drive_64.py",
       "tools/nacelle_64_proportion_trade.py",
@@ -24246,6 +24273,7 @@
       "tools/brief_g_esc_pivot_fig.py",
       "tools/brief_h1_fig.py",
       "tools/brief_h2_fig.py",
+      "tools/brief_h3_thrust.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_j_aft_lug_fig.py",
       "tools/brief_j_measure.py",
