@@ -390,7 +390,7 @@ def socket_section(ax, th):
                (2.2, top + EYELET), (s["r_bore"] + w, top + EYELET),
                (s["r_bore"] + w, s["cone_h"] + 1.0), (s["r_mouth"] + w, 1.4), (22, 1.4), (22, 0)]
         ax.add_patch(patches.Polygon([(sg * x, z) for x, z in pts], closed=True,
-                                      fc="#8fa3bf", ec="black", lw=0.7, zorder=0))
+                                     fc="#8fa3bf", ec="black", lw=0.7, zorder=0))
     _hook(ax, th, dz=seat(th)["pivot_z"], line=14)
 
 
