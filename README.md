@@ -191,7 +191,7 @@ its own Open-Secure-ESC (70 A, OD-3) in covered power and logic bays in the pod.
 **Powerplant and Tail EDF**
 
 Four nacelle EDFs give 13.79 lbf (6,257 gf) at the computed 0.66 tandem factor, a hover T/W of
-0.91 with payload (below hover; `docs/NACELLE_TANDEM_THRUST_CFD.md`), fed from
+0.90 with payload (below hover; `docs/NACELLE_TANDEM_THRUST_CFD.md`), fed from
 two 6S cells through the Flight Engineer power distribution box. The QX 64 mm tail EDF draws its air through the fuselage, exhausts through the
 fixed elliptical tail nozzle, and feeds three RCS bleed-air jets; it is the only hover pitch trim.
 
