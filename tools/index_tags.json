@@ -1208,6 +1208,14 @@
       ],
       "archived": false
     },
+    "airframe/openscad/fuselage/cargo/cargo_belly_panel_mark.scad": {
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place.",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/fuselage/cargo/cargo_bulkhead_context.scad": {
       "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See AGENTS.md.",
       "tags": [
@@ -2443,6 +2451,14 @@
       "description": "PA12-CF qualification coupons (print-bureau attachments)",
       "tags": [
         "documentation",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/coupons/belly_panel_mark_coupon.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -11946,6 +11962,13 @@
       ],
       "archived": false
     },
+    "docs/figures/belly_panel_mark.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_g_esc_pivot.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -20093,6 +20116,7 @@
       "docs/feedback-sweep/state.yml",
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/belly_panel_fastener_fit.png",
+      "docs/figures/belly_panel_mark.png",
       "docs/figures/brief_g_esc_pivot.png",
       "docs/figures/brief_h1_six_checks.png",
       "docs/figures/brief_h2_fit.json",
@@ -21315,6 +21339,7 @@
       "airframe/openscad/fuselage/cargo/battery_cradle.scad",
       "airframe/openscad/fuselage/cargo/bhd02_options_context.scad",
       "airframe/openscad/fuselage/cargo/bhd10_aft_strip_context.scad",
+      "airframe/openscad/fuselage/cargo/cargo_belly_panel_mark.scad",
       "airframe/openscad/fuselage/cargo/cargo_bulkhead_context.scad",
       "airframe/openscad/fuselage/cargo/cargo_context_sections.scad",
       "airframe/openscad/fuselage/cargo/cargo_door_hinge_params.scad",
@@ -21460,6 +21485,7 @@
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
       "airframe/stls/coupons/README.md",
+      "airframe/stls/coupons/belly_panel_mark_coupon.stl",
       "airframe/stls/coupons/hull_skin_press_frame_flat.stl",
       "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl",
       "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl",
@@ -21729,6 +21755,7 @@
       "airframe/openscad/fuselage/cargo/battery_cradle.scad",
       "airframe/openscad/fuselage/cargo/bhd02_options_context.scad",
       "airframe/openscad/fuselage/cargo/bhd10_aft_strip_context.scad",
+      "airframe/openscad/fuselage/cargo/cargo_belly_panel_mark.scad",
       "airframe/openscad/fuselage/cargo/cargo_bulkhead_context.scad",
       "airframe/openscad/fuselage/cargo/cargo_context_sections.scad",
       "airframe/openscad/fuselage/cargo/cargo_door_hinge_params.scad",
@@ -21872,6 +21899,7 @@
       "airframe/placeholders/wiring/Wire_28AWG_STP_bundle_500mm.stl",
       "airframe/placeholders/wiring/Wire_49MHz_antenna_0p3mm_470mm.stl",
       "airframe/placeholders/wiring/Wire_4AWG_silicone_200mm_pair.stl",
+      "airframe/stls/coupons/belly_panel_mark_coupon.stl",
       "airframe/stls/coupons/hull_skin_press_frame_flat.stl",
       "airframe/stls/coupons/hull_skin_press_frame_r2_5.stl",
       "airframe/stls/coupons/hull_skin_press_frame_r6_0.stl",
