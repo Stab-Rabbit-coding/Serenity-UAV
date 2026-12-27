@@ -1237,8 +1237,12 @@ customer. Plan and sprints S34–S41:
 - [ ] **INARA-THERM** — [CAUTION] Cooling of Inara's board, 15.6 W peak in the chin [ASSUMED lines in
     the zone contract]; `tools/node_thermal_forced_air.py` still models the eight-pouch layout. Do it
     with NFP-THERM, before fabrication.
-- [ ] **INARA-ACCESS** — The pack tray covers the board's four screws. Prove removal with the pack
-    access that the owner picks for S9; re-run the harness lengths for River's CN3.
+- [ ] **INARA-ACCESS** — [CAUTION] Do not print the chin shelf yet: its screws may be out of reach. The
+    pack tray covers all four board screws, and the one-pack port roof hatch that Brief H5 recommends
+    (owner choice pending) reaches only X -0.5 to 35 mm. Redraw the shelf with starboard tongues and
+    port screws, or an aft lock worked through the belly. Prove the board's way out aft and down past
+    the Flight Engineer power module (Z 163 to 208 against the board top at Z 168.4). Re-run the
+    harness lengths for River's CN3.
 - [ ] **HARN-LACE** — Pick lacing tape and adhesive clips to replace the PTFE conduit (owner
     2026-12-27); check chafe at bulkheads and moving parts. 1.5 g is ASSUMED.
 - [ ] **NFP-SADDLE** — Couple the Simon saddle to the new outline in CI (S41).
