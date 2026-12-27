@@ -46,7 +46,7 @@ covers the cape's, so the cape's outer face (F.Cu) goes toward the plate and
 the PB2-I plugs on last, away from it.  Heights follow the owner's caliper
 readings of 2026-12-27.  The 2x18 strips leave 1.64 mm beside each hole, so
 only a #0-80 socket head fits there; the nut sits in the plate.  Windows clear
-TACCO's Ethernet transformer and Pilot's J-PWM.
+TACCO's Ethernet transformer and power connector, and Pilot's J-PWM.
 Two lacing ties hold the PB2-I to the plate (WBS NODE-PB2-TIE): over the PB2-I,
 down past both long edges, under a lug in the plate edge, and back over.
 The capes need 1.8 mm corner holes (owner, 2026-12-27; WBS NODE-CAPE-HOLES).
@@ -114,17 +114,21 @@ DRAWER_Y1 = h.FC1F_Y0 + clf.NODE_L  # the FC1 shelf's aft end
 STOP_T = 2.0
 BL, BW, HOLE_IN = 55.0, 35.0, 3.0  # board Y, X, hole inset
 PB2_H = 9.0  # PB2-I socket face to USB-C shell, owner's calipers 2026-12-27
-STACK = 1.6 + 2.54 + PB2_H  # cape PCB, strip insulator, PB2-I; above the posts
-SO, SO_FC1 = 5.0, 6.5  # post height at CN1 and FC1
+STACK = 1.6 + 3.81 + PB2_H  # cape PCB, TSM-DV strip body [Samtec F-226], PB2-I; above the posts
+SO, SO_FC1 = 5.0, 7.5  # post height at CN1 and FC1
 SO_D, SO_D1 = 6.0, 4.4  # post diameter at the plate and at the cape (nearest pad 2.57 mm off)
 # Tie stations along the board, symmetric; neither cape has a long-edge connector there.  At each,
 # two TIE_W slots at the board edge leave a TIE_W lug between them, grooved below for the tie.
 TIE_X, TIE_W, TIE_GROOVE = (5.3, 49.7), 1.8, 0.6
 PB2_KG = 0.013  # the pins hold it only by friction, so ties around both boards take its load
 # Tall parts on the capes' outer faces: board X range, board Y range (KiCad, from the outline
-# corner), height.  Read from TACCO.kicad_pcb and Pilot.kicad_pcb 2026-12-27.
-XFMR = (41.4, 53.6, 14.9, 26.1, 8.9)  # TACCO T-RMII2 with its leads
-JPWM = (7.6, 28.0, 2.6, 7.7, 8.38)  # Pilot J-PWM, no plug fitted
+# corner), height.  Places from TACCO.kicad_pcb and Pilot.kicad_pcb; heights from the makers'
+# drawings, read in the avionics thread 2026-12-27 (Wurth 749010012A, Molex SD-105313-100,
+# Samtec F-226).  The drawn PWR-IN footprint may be shallower than the real body: verify.
+XFMR = (41.4, 53.6, 14.9, 26.1, 5.65)  # TACCO T-RMII2 with its leads
+PWR_CN1 = (26.2, 37.4, 7.3, 13.3, 6.64)  # TACCO PWR-IN
+PWR_FC1 = (0.6, 6.6, 12.6, 23.8, 6.64)  # Pilot PWR-IN
+JPWM = (7.6, 28.0, 2.6, 7.7, 9.65)  # Pilot J-PWM, no plug fitted
 CAR_T, CAR_X = 2.0, 19.25  # CN1 carrier thickness, half-width (0.25 mm off each wall)
 CN1_BY0 = 64.0  # CN1 board forward edge, clear of the lip
 FC1_BY0 = h.FC1F_Y0 + 1.5
@@ -241,6 +245,8 @@ def with_tie_lugs(m, y0, z0, t):
 
 
 XFMR_BOX = tall_part(XFMR, CN1_BY0, h.CN1F_Z0 + CAR_T + SO, "x55")
+PWR_CN1_BOX = tall_part(PWR_CN1, CN1_BY0, h.CN1F_Z0 + CAR_T + SO, "x55")
+PWR_FC1_BOX = tall_part(PWR_FC1, FC1_BY0, SHELF_Z0 + SHELF_T + SO_FC1, "x0")
 JPWM_BOX = tall_part(JPWM, FC1_BY0, SHELF_Z0 + SHELF_T + SO_FC1, "x0")
 
 
@@ -274,9 +280,6 @@ def cn1_drawer(hull):
     m = m + to_man(box(-WALL_X1, WALL_X1, ny0 - 0.51, LIP_Y1, z, z + LIP_T))
     fx, fy0, fy1 = FLOOR_WIN
     m = m - to_man(box(-fx, fx, fy0, fy1, h.CN1F_Z0 - FLOOR_T - 1, h.CN1F_Z0 + 0.1))
-    # TACCO's transformer hangs into the floor and slides aft through the same window
-    m = m - to_man(box(-10.0, 10.0, XFMR_BOX[2] - 1.0, fy0 + 0.1, h.CN1F_Z0 - FLOOR_T - 1,
-                       h.CN1F_Z0 + 0.1))
     for s in (1, -1):
         # carrier screw: nut pocket open below, filled before the drawer is bonded in
         m = m + to_man(cyl("z", s * TAB_X, TAB_Y, h.CN1F_Z0 - 4.6, h.CN1F_Z0, 4.5))
@@ -313,7 +316,7 @@ def cn1_carrier():
     z0 = h.CN1F_Z0
     y0 = h.CN1F_Y0 - 0.25
     m = to_man(box(-CAR_X, CAR_X, y0, TAB_Y1, z0, z0 + CAR_T))
-    m = m - to_man(box(-10.0, 10.0, XFMR_BOX[2] - 1.0, CN1_BY0 + BL - 8.0, z0 - 1, z0 + CAR_T + 1))
+    m = m - to_man(box(-11.5, 10.0, XFMR_BOX[2] - 1.0, CN1_BY0 + BL - 8.0, z0 - 1, z0 + CAR_T + 1))
     m = with_tie_lugs(with_posts(m, CN1_BY0, z0, CAR_T, SO), CN1_BY0, z0, CAR_T)
     for s in (1, -1):
         m = m - to_man(cyl("z", s * TAB_X, TAB_Y, z0 - 1, z0 + CAR_T + 1, M25_CLEAR / 2))

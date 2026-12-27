@@ -19,8 +19,8 @@ no payload.
 
 | Quantity | Value | Source |
 | --- | --- | --- |
-| AUW, two cells + payload (governing) | 15.52 lbm (7,039 g); weight 15.52 lbf (69.0 N) | ledger `hover_twin_2200` 15.02 lbm + 8.0 oz payload (`README.md`) |
-| AUW, two cells, no payload | 15.02 lbm (6,812 g); weight 15.02 lbf (66.8 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
+| AUW, two cells + payload (governing) | 15.52 lbm (7,040 g); weight 15.52 lbf (69.0 N) | ledger `hover_twin_2200` 15.02 lbm + 8.0 oz payload (`README.md`) |
+| AUW, two cells, no payload | 15.02 lbm (6,813 g); weight 15.02 lbf (66.8 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
 | AUW, three cells, no payload | 15.55 lbm (7,054 g); weight 15.55 lbf (69.2 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
 | Other ledger configurations | `hover_4000` 14.98 lbm (6,796 g), T/W 0.921; `cargo_2800_payload` 15.26 lbm (6,924 g), T/W 0.904; `heaviest_4000_payload` 15.48 lbm (7,023 g), T/W 0.891 | `auw_ledger.json`; V_min at 0° 103.9–105.7 kt in the tool output |
 | Nacelle count / layout | 2 (port + starboard), each 2× 64 mm QX QF2822-2300KV EDF in tandem, co-rotating | `tools/auw_ledger.py`; `docs/NACELLE_64MM_VERIFICATION.md` |

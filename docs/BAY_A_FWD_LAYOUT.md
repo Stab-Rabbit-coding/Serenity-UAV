@@ -61,13 +61,16 @@ are fixed.
 0.129 in (3.28 mm) maximum, read on the product page 2026-12-26. The flange
 hole is 0.128 in (3.25 mm).
 
-**Board stack** *(2026-12-27, the owner's caliper readings).* The PB2-I
-measures 0.354 in (9.0 mm) from its sockets to the USB-C shell. On its header
-insulator it stands 0.454 in (11.54 mm) above the cape. Its board covers the
-cape's corner holes, so each cape goes outer face to the plate, on posts
-0.197 in (5.0 mm) tall under CN1 and 0.256 in (6.5 mm) under FC1. Windows clear
-the TACCO Ethernet transformer and Pilot's J-PWM. CN1 tops out 0.093 in
-(2.36 mm) under the FC1 shelf.
+**Board stack** *(2026-12-27, the owner's caliper readings and the makers'
+drawings).* The PB2-I measures 0.354 in (9.0 mm) from its sockets to the USB-C
+shell. On its header strip it stands 0.504 in (12.81 mm) above the cape. With
+the tallest part on the other face, the bare TACCO stack is 0.829 in (21.05 mm)
+and the bare Pilot stack 0.947 in (24.06 mm). The PB2-I covers the cape's
+corner holes, so each cape goes outer face to the plate, on posts 0.197 in
+(5.0 mm) tall under CN1 and 0.295 in (7.5 mm) under FC1. Windows take the TACCO
+transformer and power connector and Pilot's J-PWM. CN1 tops out 0.043 in
+(1.09 mm) under the FC1 shelf, so no cable can plug into J-PWM at FC1. That
+header is a portability port and carries nothing on this aircraft.
 
 > **CAUTION:** Plug the PB2-I on after the four board screws are in, and fit
 > its two lacing ties. Pin friction alone may let it leave the cape, which

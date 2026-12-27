@@ -3638,7 +3638,7 @@ build_pm_data.py — build_pm_data.py -- derive the Rev U command-center data fr
 cargo_bay_envelope.py — Measure the cargo bay's usable interior envelope, and gate the mission payload. [build-tooling]
 cargo_bay_mounts_check.py — cargo_bay_mounts_check.py -- fit and strength of the S9 cargo bay mounts (hull frame, mm). [build-tooling, security]
 cargo_bulkhead_context.py — In-context fit of the port and starboard cargo-bay bulkheads (side walls). [build-tooling, security]
-cargo_duct_layout_fit.py — cargo_duct_layout_fit.py -- the sealed cargo bay as the tail EDF's air duct, with its [build-tooling]
+cargo_duct_layout_fit.py — Python script [build-tooling]
 cargo_hook_fit.py — Gravity cargo hook: geometry source, STL generator and gate (owner request, 2026-12-27). [build-tooling]
 cargo_hook_stow_fit.py — Belly pocket that holds the empty cargo hook flat (owner request, 2026-12-27): shape and gate. [build-tooling]
 cargo_layout_fit.py — Python script [build-tooling]
