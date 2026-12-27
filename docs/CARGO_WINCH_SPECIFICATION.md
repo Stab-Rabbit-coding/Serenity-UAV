@@ -405,7 +405,8 @@ The friction angle needs a test on the printed cone.
 
 > **WARNING:** The simple claw grips again if the line is reeled in with the knob still inside it.
 > After a set-down, the ground crew shall spread the claws and lift the hook clear before hoisting.
-> Keep hands away from the hook while the winch has power.
+> Keep hands away from the hook while the winch has power. (Owner, 2026-12-27: the crew lifts the hook
+> off; no alternating latch.)
 
 > **CAUTION:** The stowed hook leaves about 1.7 in (43 mm) under it on the landing gear, and
 > about 0.5 in (12 mm) after a hard landing. Set the load down before landing: a carried load touches first.
