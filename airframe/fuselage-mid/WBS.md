@@ -1290,6 +1290,8 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
     hinge-edge seam, X ±47–52, Y 317–378, retired with the fused doors under TEDF-10): specify the
     hatch gasket and its leak area (the cooling stream is suction; any opening becomes an inlet).
     Plan 002 U15. (S52)
+    - 2026-12-27 sizing (`tools/belly_panel_fastener_fit.py`): 0.12 x 0.125 in (3 x 3.2 mm) closed-cell silicone strip, inboard of the
+      studs, 25 % squeeze; panel edge at least 0.072 in (1.8 mm). Open: maker's data for a 9 psi grade (requires verification), leak limit.
 - [ ] **LG-AFT-BOLT-01** — Aft-port gear bay upper-fwd bolt (R2 47.2, 417.8, 134.4):
     driver-access keep-out clashes the port wing (979 mm³) after the wing shift; no
     seat within 30 mm. Aft bays NOT regenerated (last valid STLs kept). Re-site the

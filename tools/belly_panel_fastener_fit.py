@@ -12,6 +12,9 @@ Checks
      stud hole, b = receptacle length less the hole; t = sqrt(6 M Kt / (b S)).
   3. Removal.  Search in the X-Z plane (slide, lower, tilt) for a path of the panel with the winch
      stack on it through the opening.  Every station is projected on one plane (conservative).
+  4. Gasket.  Panel edge as a beam between fasteners, simply supported (conservative), under the
+     gasket line load; the bow must leave the gasket squeezed at mid-span.  Bow per side is on
+     the panel only; the frame is taken as rigid.
 
 Stated limits: hull interior, wiring and hands are not modelled in check 3.  Elastic, static,
 isotropic with the ASSUMED build-axis knockdown of tools/fdm_materials.py.  Bench pull test AE9
@@ -58,6 +61,11 @@ WINCH = ((-24, -14.5, 109, 135), (-14.7, -11, 104, 134), (-11, 9.8, 106, 132),
 ROOT_CLR, WEB, GASKET = 1.0, 2.0, 3.0    # mm
 KT, FOS = 2.0, 1.5                       # hole concentration; on the one-time line-break load
 CLEAR = 1.0                              # mm a side while the stack comes out
+SPAN = 45.0                              # mm, cargo_duct_layout_fit FASTENER_PITCH
+SQUEEZE_P = 9.0 * 0.00689476             # MPa at 25 %, closed-cell silicone; REQUIRES VERIFICATION
+SQUEEZE, SQUEEZE_MIN = 0.25, 0.10        # at the fastener; least allowed at mid-span
+GASKET_T = 0.125 * IN                    # mm, free thickness
+EDGE_W = 14.0                            # mm of panel edge that bends with the gasket
 FRAME_T = 4.0                            # mm, land thickness proposed at each receptacle
 
 
@@ -68,6 +76,14 @@ def land_needed() -> float:
 def land_thickness(force: float) -> float:
     m = force * (ROOT_CLR + REC_W / 2.0)
     return math.sqrt(6.0 * m * KT * FOS / ((REC_L - HOLE) * design("tensile_ult_mpa")))
+
+
+def panel_edge_thickness() -> tuple[float, float]:
+    """(panel edge thickness mm, gasket preload per fastener N) that keep the seal squeezed."""
+    line = SQUEEZE_P * GASKET                            # N/mm along the edge
+    bow = (SQUEEZE - SQUEEZE_MIN) * GASKET_T
+    inertia = 5.0 * line * SPAN ** 4 / (384.0 * design("flex_mod_mpa") * bow)
+    return (12.0 * inertia / EDGE_W) ** (1.0 / 3.0), line * SPAN
 
 
 def assembly():
@@ -153,6 +169,11 @@ def main(argv: list[str] | None = None) -> int:
               f"{max(abs(p[2]) for p in path)} deg of tilt; it does not drop straight out")
     print(f"Ten 5R2 receptacles {10 * REC_G / 28.3495:.2f} oz ({10 * REC_G:.1f} g); stud mass is "
           "not on the sheet: weigh one")
+    edge, preload = panel_edge_thickness()
+    print(f"Gasket {GASKET / IN:.2f} x {GASKET_T / IN:.3f} in, closed-cell silicone near 9 psi at "
+          f"25 % (REQUIRES VERIFICATION): panel edge at least {edge / IN:.3f} in ({edge:.1f} mm) "
+          f"thick over a {SPAN / IN:.2f} in pitch; adds {preload / LBF:.1f} lbf "
+          f"({preload:.1f} N) to each fastener")
     if a.fig and path:
         figure(a.fig, half, path)
     ok = t <= FRAME_T and path is not None and WORK >= brk
