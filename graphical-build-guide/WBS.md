@@ -394,7 +394,7 @@ guide, not the operator's manual, carries how it was built.)*
 - [ ] **Phase A (06/10): Rebuild `overview_bottom.svg`** — Generate bottom silhouette from 24" Rev R1 canonical CAD geometry.
 - [ ] **Phase A (07/10): Rebuild `overview_isometric.svg`** — Generate isometric silhouette from 24" Rev R1 canonical CAD geometry.
 - [ ] **Phase A (08/10): Rebuild `overview_close_up_head.svg`** — Generate close-up silhouette of 24" nose flat and bow sensor pod.
-- [ ] **Phase A (09/10): Rebuild `overview_close_up_cargo.svg`** — Generate close-up silhouette of clamshell doors and winch mounts.
+- [ ] **Phase A (09/10): Rebuild `overview_close_up_cargo.svg`** — Generate close-up silhouette of the belly service panel, fairlead and winch mounts (doors retired, TEDF-10; wait for the S48 hull).
 - [ ] **Phase A (10/10): Rebuild `overview_close_up_rear.svg`** — Generate close-up silhouette of aft engine-room and tandem EDF bays.
 - [x] **Phase B (1/2): Rebuild `build_plan.svg`** DONE 2026-10-31 (`tools/gen_build_guide_cards.py`). — Update master construction sequence flow chart to map 26 steps and milestones.
 - [x] **Phase B (2/2): Rebuild `components_overview.svg`** DONE 2026-10-31 (`tools/gen_build_guide_cards.py`). — Update exploded physical component map with 45 CAD-derived BOM parts.
@@ -428,9 +428,9 @@ guide, not the operator's manual, carries how it was built.)*
 - [ ] **Phase D (09/10): Rebuild `build_guide_19_foam_pour.svg`** — PU foam zone-controlled injection (3 shots aft->fwd, <=60 mL per batch).
 - [ ] **Phase D (10/10): Rebuild `build_guide_20_node_placement.svg`** — **STALE Pilot/B fix:** Update 8-node arch placement showing all 8 nodes carrying activePilot and TACCO (XO) with uniform 5 kV galvanic isolation. Depict Commo transceivers only in River's Room and Simon's Medbay nodes (per `REF-FCC-003`).
 - [ ] **Phase E (1/6): Rebuild `build_guide_21_node_install.svg`** — **STALE Pilot/B fix:** Rebuild flight control node mounting card showingPilot and TACCO (XO) physical mounting, CAN FD terminal access, and isolated port wiring.
-- [ ] **Phase E (2/6): Rebuild `build_guide_22_clamshell_doors.svg`** — Clamshell cargo doors, hinges at X≈-117.6mm, -222.5mm, and hinge retention blocks.
-- [ ] **Phase E (3/6): Rebuild `build_guide_23_winch_latch.svg`** — Winch spool (STS3215 servo,
-    twin pedestals, ratchet ring + pawl) and autolatch cargo cradle assembly card. Must show
+- [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the skin and the belly service panel with captive fasteners replaces them, plan 002 KD5 and R12; closed 2026-12-26, S8) **Phase E (2/6): Rebuild `build_guide_22_clamshell_doors.svg`** — Clamshell cargo doors, hinges at X≈-117.6mm, -222.5mm, and hinge retention blocks.
+- [ ] **Phase E (3/6): Rebuild `build_guide_23_winch_latch.svg`** — Winch spool (STS3032 servo,
+    twin pedestals on the belly panel, clutch pack, ratchet ring + pawl) assembly card; the autolatch cradle is retired. Must show
     the spool supported at BOTH ends, not on the motor shaft.
 - [ ] **Phase E (4/6): Rebuild `build_guide_24_gondola.svg`** — Gondola payload containment build and connection points.
 - [ ] **Phase E (5/6): Rebuild `build_guide_25_nacelle_mount.svg`** — 50mm tandem EDF nacelle mounting, iris nozzle gear train, and sector gear.

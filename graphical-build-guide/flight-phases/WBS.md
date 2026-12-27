@@ -364,16 +364,16 @@ Array A (hosted by FC3, River's room / Bay C):
 
 - [x] (superseded 2026-11-16 by TEDF-10: the cargo doors are fused into the skin and the belly service panel with captive fasteners replaces them, plan 002 KD5 and R12) Install 3mm CF door hinge pins; attach clamshell door halves (spring-loaded to open).
 
-- [ ] Install the STS3215 winch train: both winch pedestals, the Ø4 mm fixed axle,
-    the spool (2× MR84ZZ) and its ratchet ring, the pawl + spring + catch solenoid.
-    Wind 1.5 m Dyneema; attach auto-latch cradle via double-bowline. **Do NOT anchor
-    the inboard end** — it is friction-retained so the line can shed at overload
-    (`docs/CARGO_WINCH_SPECIFICATION.md` §3.6). Bench-calibrate the pawl spring to an
-    8.0 N ± 1.0 N slip threshold before flight. (DRV8833 stays for the door/release servos.)
+- [ ] Install the winch on the belly service panel: STS3032 servo, both pedestals, the 3/8 in steel
+    tube in its two bearings, the spool between its two clutch linings, ratchet ring, pressure plate,
+    springs and collar, pawl, solenoid, spool angle board and keeper bar. Wind 4.9 ft (1.5 m) of Dyneema.
+    **Do NOT anchor the inboard end**: it is held by friction so the line can shed at overload
+    (`docs/CARGO_WINCH_SPECIFICATION.md` §3.6). Set the clutch with shims to shed at 1.80 lbf (8.0 N) and
+    check it with a hanging weight before each slung flight (§3.8). The pawl spring sets no load.
 
 - [x] (superseded 2026-11-16 by TEDF-10: the belly service panel with captive fasteners replaces the doors, plan 002) Install SG90 door-actuator servo (spring-assist open, servo pull-close via bell-crank).
 
-- [ ] Install SG90 payload-release servo; connect to DRV8833 IN1/IN2 via PWM→resistor divider→GPIO. *(2026-11-16: whether the release servo survives the fused doors is G1 question OQ10 of plan 002; the DRV8833 breakout row was removed from the BOM.)*
+- [ ] Install SG90 payload-release servo, driven by the cargo gateway (the DRV8833 is retired). *(2026-11-16: whether the release servo survives the fused doors is G1 question OQ10 of plan 002; the DRV8833 breakout row was removed from the BOM.)*
 
 - [ ] Route control leads through PWR conduit belly tap to CN master (CN1 or CN2 — winner of CN master election).
 
@@ -387,7 +387,7 @@ Array A (hosted by FC3, River's room / Bay C):
 
 - [ ] Winch deploy 1.5m: straight descent, line clear
 
-- [ ] Winch retract: auto-latch clicks and holds at top
+- [ ] Winch retract: pawl seats and holds the load with the solenoid off
 
 - [ ] 250g load test: winch deploy + retract × 5; latch holds
 

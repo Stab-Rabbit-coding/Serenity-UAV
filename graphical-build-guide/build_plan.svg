@@ -15,7 +15,7 @@
 <rect x="28" y="162" width="92" height="50" rx="6" fill="#e8892a"/>
 <text x="74" y="194" font-size="18" font-weight="bold" fill="#1f2a36" text-anchor="middle">1</text>
 <text x="136" y="184" font-size="15" font-weight="bold" fill="#1f2a36">Hull structure + provisions</text>
-<text x="136" y="203" font-size="12" fill="#444">Hull joined, wing root, gear, cargo doors</text>
+<text x="136" y="203" font-size="12" fill="#444">Hull joined, wing root, gear, belly panel</text>
 <text x="1156" y="194" font-size="13" fill="#7a6f5c" text-anchor="end">cards 06-09</text>
 <rect x="28" y="220" width="1144" height="50" rx="6" fill="#fff" stroke="#c9c4b8"/>
 <rect x="28" y="220" width="92" height="50" rx="6" fill="#e8892a"/>
@@ -51,7 +51,7 @@
 <rect x="28" y="510" width="92" height="50" rx="6" fill="#e8892a"/>
 <text x="74" y="542" font-size="18" font-weight="bold" fill="#1f2a36" text-anchor="middle">7</text>
 <text x="136" y="532" font-size="15" font-weight="bold" fill="#1f2a36">Cargo system</text>
-<text x="136" y="551" font-size="12" fill="#444">Doors, latch, winch delivery</text>
+<text x="136" y="551" font-size="12" fill="#444">Belly panel winch, delivery</text>
 <text x="1156" y="542" font-size="13" fill="#7a6f5c" text-anchor="end">cards 09</text>
 <rect x="28" y="568" width="1144" height="50" rx="6" fill="#fff" stroke="#c9c4b8"/>
 <rect x="28" y="568" width="92" height="50" rx="6" fill="#e8892a"/>
