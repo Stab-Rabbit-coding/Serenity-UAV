@@ -103,6 +103,8 @@ PRINTED: tuple[tuple[str, str, int], ...] = (
     ("PRINT-NOZ64-BELLCRANK", "nacelles/servo/nacelle_nozzle_servo_bellcrank_64mm_stbd.stl", 1),
     ("PRINT-NOZ64-SERVO-COVER", "nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl", 1),
     ("PRINT-NOZ64-SERVO-COVER", "nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl", 1),
+    ("PRINT-NAC64-DISC-COVER", "nacelles/nacelle_disc_cover_64mm_port.stl", 1),
+    ("PRINT-NAC64-DISC-COVER", "nacelles/nacelle_disc_cover_64mm_stbd.stl", 1),
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_fore-port.stl", 1),
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_fore-stbd.stl", 1),
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_aft-port.stl", 1),
