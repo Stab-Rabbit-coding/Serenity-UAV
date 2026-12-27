@@ -6,9 +6,11 @@ This is the single mass ledger the first-flight plan asks for (plan
 row with a mass, a hull-frame station and the source of both:
 
 * PRINTED parts are MEASURED: STL volume x the datasheet solid density of the
-  part's SLS material (tools/sls_materials.py: DuraForm PA CF 1.11 g/cc, PA11 1.03
-  g/cc, ASTM D792; REF-MAT-015/016).  Until Rev U this was the FDM CF-PETG bulk
-  density 1.05 g/cc; the SLS part is the same STL printed fully dense.
+  part's material: FDM PA12-CF 1.08 g/cc (tools/fdm_materials.py, REF-MAT-019,
+  ISO 1183; OD-27, density fix 2026-12-26), PA11 1.03 g/cc at the gear foot
+  (REF-MAT-016).  Rev U priced them at SLS DuraForm PA CF 1.11 g/cc; before Rev U
+  at the FDM CF-PETG bulk density 1.05 g/cc.  The tail-EDF envelope ESTIMATE rows
+  (rear_cone_layout_fit) still carry the PA CF figure until their meshes exist.
   Hull-frame (baked/generated) STLs give their own CG and inertia tensor;
   part-local STLs give mass only and take an ESTIMATED station.
 * The two NACELLE rotating assemblies come from tools/nacelle_mass_cg_64.py
@@ -67,6 +69,7 @@ REPO = HERE.parent
 sys.path.insert(0, str(HERE))
 import cargo_layout_fit as clf  # noqa: E402  (sibling tool, path set above)
 import sls_materials as sls  # noqa: E402  datasheet densities (single source)
+import fdm_materials as fdm  # noqa: E402  FDM PA12-CF (REF-MAT-019)
 import middle_layout_fit as mlf  # noqa: E402
 import head_layout_fit as hlf  # noqa: E402  Bay A nodes, nose Observer, battery cell
 import twin_head_pack_fit as twin  # noqa: E402  twin pack tray station
@@ -76,14 +79,17 @@ BOM = REPO / "current-specification" / "bom_revU.csv"
 OUT_JSON = REPO / "current-specification" / "auw_ledger.json"
 STL = REPO / "airframe" / "stls"
 
-# Printed parts are SLS (Rev U).  PA11 at the impact parts, PA CF everywhere else
-# (owner decisions 2026-10-31, tools/sls_materials.py assignment rule).
+# Printed parts are FDM PA12-CF (OD-26/OD-27, owner 2026-12-19; SUNLU TDS SL-TE-WI-108,
+# REF-MAT-019, 1.08 g/cc, tools/fdm_materials.py).  Until 2026-12-26 this ledger still priced
+# them at the SLS DuraForm PA CF density, 1.11 g/cc (owner 2026-12-26: apply the density fix).
+# The landing-gear foot keeps its PA11 impact-part assignment (owner 2026-10-31) until its own
+# FDM material is chosen.  1.08 is the solid-resin density, so FDM masses here are upper bounds.
 SLS_PA11_STEMS = {"lg_r6_common_foot"}
 
 
 def sls_material(stem: str) -> dict:
-    """SLS material for a printed STL (by file stem)."""
-    return sls.PA11 if stem in SLS_PA11_STEMS else sls.PA_CF
+    """Printed material for an STL (by file stem): PA11 at the impact parts, else PA12-CF."""
+    return sls.PA11 if stem in SLS_PA11_STEMS else fdm.PA12_CF
 
 
 LBM_PER_G = 1.0 / 453.592
@@ -655,17 +661,40 @@ def printed_items() -> list[Item]:
     return items
 
 
+def _nacelle_local_pod() -> Path:
+    """The published (hull-baked) starboard pod brought back to its nacelle-local frame, which
+    nacelle_mass_cg_64 needs for the CG (volume, so mass, is frame-free)."""
+    import tempfile
+    import nacelle64_assembly_check as asm  # noqa: PLC0415
+    import trimesh  # noqa: PLC0415
+    pod = trimesh.load(REPO / "airframe/stls/nacelles/nacelle_stbd_64mm.stl", force="mesh")
+    pod.apply_transform(asm.hull_to_local("stbd"))
+    out = Path(tempfile.mkdtemp(prefix="ledger_pod_")) / "pod_local.stl"
+    pod.export(out)
+    return out
+
+
 def nacelle_items() -> list[Item]:
+    """Each nacelle at its measured CG in HOVER (tilt 90, intake up; owner 2026-12-27: model the
+    offset).  Nacelle-local (x tilt axis, y ventral, z aft from the intake) maps to hull
+    (x, -z, -y) in cruise and, nose-up 90 deg, to (x, -y, -(z - PIVOT_Z)) about the pivot: a CG
+    dorsal of the axis sits AFT of it in hover.  Port mirrors x."""
     items = []
-    pod = REPO / "airframe/stls/nacelles/nacelle_stbd_64mm.stl"
-    total = nac64.roll_up(pod)["total_g"]
+    pod = _nacelle_local_pod()
+    ru = nac64.roll_up(pod)
+    total = ru["total_g"]
+    lat = nac64.lateral(pod, total)
+    dz = ru["cg_z"] - nac64.PIVOT_Z_SET
     i_own = I_NACELLE_KGM2 * 1e9                       # g.mm^2, tilt (X) axis
     for side, p in PIVOT.items():
+        sx = 1.0 if side == "stbd" else -1.0
+        off = np.array([sx * lat["cg_x_mm"], -lat["cg_y_mm"], -dz])
         inertia = np.diag([i_own, i_own, i_own])       # pitch term is the one used
         items.append(Item(f"Nacelle {side} rotating assembly (64 mm)", "NACELLE",
-                          total, p, inertia,
-                          "tools/nacelle_mass_cg_64.py roll-up at the hull pivot",
-                          "NACELLE"))
+                          total, np.asarray(p, float) + off, inertia,
+                          "tools/nacelle_mass_cg_64.py roll-up; hover CG offset from the pivot "
+                          f"(x {off[0]:+.2f}, y {off[1]:+.2f}, z {off[2]:+.2f} mm; cross-axis "
+                          "part ESTIMATE, lateral())", "NACELLE"))
     # OD-17 option D, re-baked 2026-11-21 (S3 NAC-64-REBAKE): the published pod now carries the
     # moved joint's collar boss, so the 20.8 g "render delta" is measured in the roll-up above and
     # is retired here.  The 0.91 in (23 mm) of extra CF spar is NOT in the BOM yet (SPAR-CF-20X16
@@ -688,8 +717,8 @@ def station_items(bom: dict[str, dict]) -> list[Item]:
         msrc = MASS_OVERRIDE.get(ref, (0, "BOM Unit_Mass_g"))[1]
         if row["Category"] == "Printed Part" and ref not in MASS_OVERRIDE:
             # No STL prices this part; its BOM mass is on the FDM 1.05 g/cc basis.
-            unit = sls.sls_from_fdm_mass(unit)
-            msrc = "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05"
+            unit = sls.sls_from_fdm_mass(unit, fdm.PA12_CF)
+            msrc = "BOM Unit_Mass_g (FDM 1.05 basis) x PA12-CF 1.08/1.05"
         if st == "pivot":
             for side, p in PIVOT.items():
                 items.append(Item(f"{ref} ({side})", ref, unit * qty / 2, p, None,

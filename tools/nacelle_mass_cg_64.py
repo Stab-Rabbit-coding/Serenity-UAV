@@ -76,6 +76,22 @@ JUMPER_SCAD = (Path(__file__).resolve().parent.parent / "airframe" / "openscad" 
                / "etfe_jumpers_64mm_path.scad")
 
 
+def jumper_lateral_rows() -> list[tuple[float, float, float]]:
+    """(mass g, x, y) rows for the ETFE jumpers (per path segment) and their four lugs."""
+    import re
+    import numpy as np
+    rows = []
+    for blk in JUMPER_SCAD.read_text().split('    ["')[1:]:
+        p = np.array([[float(v) for v in m.groups()] for m in
+                      re.finditer(r"\[(-?[\d.]+), (-?[\d.]+), (-?[\d.]+)\]", blk)])
+        seg = np.linalg.norm(np.diff(p, axis=0), axis=1)
+        mid = 0.5 * (p[1:] + p[:-1])
+        rows += [(float(L) / 1000.0 * ETFE_10AWG_G_PER_M, float(c[0]), float(c[1]))
+                 for L, c in zip(seg, mid)]
+    rows.append((4 * 2.1, 40.5, 0.0))     # lugs: X_LUG, stud line centred on y 0
+    return rows
+
+
 def jumpers() -> tuple[float, float]:
     """Total centreline length [m] and length-weighted Z [mm] of the four ETFE jumpers, read
     from the generated path file (tools/nacelle64_jumper_takeoff.py --build)."""
@@ -333,8 +349,10 @@ def lateral(pod_stl: Path, total_g: float) -> dict:
     horizontal); the X offset only moves load between the two trunnion bearings.  MEASURED: pod and
     cartridge (mesh centroids).  ESTIMATE: ESC boards and covers at their bays' azimuths (G1 table,
     weighted by bay length) at r 33.5 / 43; the F1-B drive at its shaft and pivot (az 281.8 /
-    270.1, r 40.2 / 39.3).  On-axis rows (motors, rotors, nozzle, cans) contribute nothing; harness
-    rows are left out (ESTIMATE, a few grams near the trunnion)."""
+    270.1, r 40.2 / 39.3).  MEASURED path: the four Q6 ETFE jumpers (2026-12-27; 31 g, off-axis
+    round the forward ring) and their lugs on the stud line.  On-axis rows (motors, rotors, nozzle,
+    cans) contribute nothing; the other harness rows are left out (ESTIMATE, a few grams near the
+    trunnion)."""
     mesh = base.trimesh.load_mesh(pod_stl, force="mesh")
     cart = base.trimesh.load_mesh(base.REPO / str(CART_STL), force="mesh")
     pod_m = float(mesh.volume * base.RHO_PRINT)
@@ -346,7 +364,8 @@ def lateral(pod_stl: Path, total_g: float) -> dict:
     drv = _az_xy([(281.8, 1.0), (270.1, 1.0)], 39.75)
     cov_g = 2 * printed_by_ref()["PRINT-NAC64-ESC-COVER"]
     rows = [(pod_m, *mesh.center_mass[:2]), (cart_m, *cart.center_mass[:2]),
-            (47.6, *esc_a), (47.6, *esc_b), (cov_g, *cov_a), (cov_g, *cov_b), (10.5, *drv)]
+            (47.6, *esc_a), (47.6, *esc_b), (cov_g, *cov_a), (cov_g, *cov_b), (10.5, *drv),
+            *jumper_lateral_rows()]
     mx = sum(r[0] * r[1] for r in rows) / total_g
     my = sum(r[0] * r[2] for r in rows) / total_g
     moment = total_g / 1000.0 * 9.80665 * abs(my) / 1000.0   # N.m, CG offset horizontal
