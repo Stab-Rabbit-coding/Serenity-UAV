@@ -284,6 +284,8 @@ Insert PTFE sleeves in all 4 holes, seal each with silicone. Mount GPS patch ant
 
 ## 8. Feed 8× PTFE conduits nose-to-tail through hull
 
+> **Note:** PTFE conduits are retired (owner, 2026-12-27). Lace each bundle and clip it to the hull along the same routes. Every conduit step in this guide now means "lace and clip". Where foam is poured beside a bundle, keep a removable former there so the bundle stays free.
+
 | Conduit  | Route                                        | Signal                                                                                   |
 | -------- | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | CAN-FD   | Port keel rail, full length                  | CAN FD — CN1→FC1→CN2→FC2→CN3→FC3→CN4→FC4; 120Ω at CN1 and FC4                            |

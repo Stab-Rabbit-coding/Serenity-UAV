@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 88349125.829696,
-   "T_W": 0.905509,
+   "I_pitch_gmm2": 88259050.7633,
+   "T_W": 0.909879,
    "cg": [
-    -0.052426,
-    349.472841,
-    153.942214
+    -0.052679,
+    349.626769,
+    154.084994
    ],
-   "k_pitch_mm": 113.076242,
-   "mass_g": 6909.705251
+   "k_pitch_mm": 113.291,
+   "mass_g": 6876.515562
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 88739774.475928,
-   "T_W": 0.892718,
+   "I_pitch_gmm2": 88649636.776476,
+   "T_W": 0.896966,
    "cg": [
-    -0.051686,
-    349.038166,
-    154.437415
+    -0.051932,
+    349.187841,
+    154.580525
    ],
-   "k_pitch_mm": 112.52273,
-   "mass_g": 7008.705251
+   "k_pitch_mm": 112.732808,
+   "mass_g": 6975.515562
   },
   "hover_4000": {
-   "I_pitch_gmm2": 86205399.113429,
-   "T_W": 0.922573,
+   "I_pitch_gmm2": 86107224.741672,
+   "T_W": 0.92711,
    "cg": [
-    -0.053414,
-    349.360485,
-    157.899906
+    -0.053677,
+    349.516775,
+    158.064853
    ],
-   "k_pitch_mm": 112.743464,
-   "mass_g": 6781.905251
+   "k_pitch_mm": 112.955982,
+   "mass_g": 6748.715562
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 95079374.630305,
-   "T_W": 0.92013,
+   "I_pitch_gmm2": 94997145.842643,
+   "T_W": 0.924644,
    "cg": [
-    -0.053273,
-    340.243992,
-    158.171057
+    -0.053534,
+    340.355151,
+    158.336896
    ],
-   "k_pitch_mm": 118.247435,
-   "mass_g": 6799.905251
+   "k_pitch_mm": 118.485803,
+   "mass_g": 6766.715562
   }
  },
  "cooling_airflow": {
@@ -52,7 +52,7 @@
    140.0,
    116.0
   ],
-  "governing_node": "CN2/CN3 chin (0.31 in / 8 mm spreader room per side)",
+  "governing_node": "CN2/CN3 chin (retired 2026-12-27; recompute for Inara, INARA-THERM)",
   "heat_sources_w": {
    "CN node avg / peak": [
     3.0,
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.095079,
-  "I_lbm_in2": 324.902832,
+  "I_kg_m2": 0.094997,
+  "I_lbm_in2": 324.621842,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.655411
+  "k_pitch_in": 4.664795
  },
  "rows_hover": [
   {
@@ -610,11 +610,11 @@
   {
    "cg": [
     0.0,
-    282.0,
-    145.2
+    275.6,
+    144.4
    ],
    "kind": "PRINT",
-   "mass_g": 9.63,
+   "mass_g": 8.14,
    "name": "chin_node_shelf",
    "ref": "PRINT-CHIN-SHELF",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -801,30 +801,6 @@
   },
   {
    "cg": [
-    0.0,
-    357.7,
-    88.0
-   ],
-   "kind": "BOM",
-   "mass_g": 9.0,
-   "name": "SERVO-CARGO",
-   "ref": "SERVO-CARGO",
-   "source": "BOM Unit_Mass_g; clamshell door aperture (hull_datums.CARGO_BAY_*)"
-  },
-  {
-   "cg": [
-    0.0,
-    305.7,
-    90.0
-   ],
-   "kind": "BOM",
-   "mass_g": 6.0,
-   "name": "CAN-PERIPH-GW-DOOR",
-   "ref": "CAN-PERIPH-GW-DOOR",
-   "source": "BOM Unit_Mass_g; ESTIMATE: fwd belly slab (CARGO_DOOR_GATEWAY_SPEC)"
-  },
-  {
-   "cg": [
     255.9,
     339.4,
     146.9
@@ -886,18 +862,6 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 13.0,
-   "name": "PB2-I-FC (node chin)",
-   "ref": "PB2-I-FC",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
     416.2,
     185.6
    ],
@@ -905,7 +869,7 @@
    "mass_g": 13.0,
    "name": "PB2-I-FC (node aft)",
    "ref": "PB2-I-FC",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
   },
   {
    "cg": [
@@ -922,18 +886,6 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 13.0,
-   "name": "PB2-I-CN (node chin)",
-   "ref": "PB2-I-CN",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
     416.2,
     185.6
    ],
@@ -941,7 +893,7 @@
    "mass_g": 13.0,
    "name": "PB2-I-CN (node aft)",
    "ref": "PB2-I-CN",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
   },
   {
    "cg": [
@@ -958,18 +910,6 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 31.0,
-   "name": "Pilot (node chin)",
-   "ref": "Pilot",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
     416.2,
     185.6
    ],
@@ -977,7 +917,7 @@
    "mass_g": 31.0,
    "name": "Pilot (node aft)",
    "ref": "Pilot",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
   },
   {
    "cg": [
@@ -994,18 +934,6 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 40.0,
-   "name": "TACCO (node chin)",
-   "ref": "TACCO",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
     416.2,
     185.6
    ],
@@ -1013,7 +941,19 @@
    "mass_g": 40.0,
    "name": "TACCO (node aft)",
    "ref": "TACCO",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+  },
+  {
+   "cg": [
+    0.0,
+    271.2,
+    158.6
+   ],
+   "kind": "BOM",
+   "mass_g": 13.0,
+   "name": "PB2-I-STERN (1)",
+   "ref": "PB2-I-STERN",
+   "source": "BOM Unit_Mass_g; cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"
   },
   {
    "cg": [
@@ -1023,9 +963,21 @@
    ],
    "kind": "BOM",
    "mass_g": 13.0,
-   "name": "PB2-I-STERN",
+   "name": "PB2-I-STERN (2)",
    "ref": "PB2-I-STERN",
    "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
+  },
+  {
+   "cg": [
+    0.0,
+    271.2,
+    158.6
+   ],
+   "kind": "BOM",
+   "mass_g": 73.3,
+   "name": "NoNFO-Pilot-PB2 (1)",
+   "ref": "NoNFO-Pilot-PB2",
+   "source": "BOM Unit_Mass_g; cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"
   },
   {
    "cg": [
@@ -1035,7 +987,7 @@
    ],
    "kind": "BOM",
    "mass_g": 73.3,
-   "name": "NoNFO-Pilot-PB2",
+   "name": "NoNFO-Pilot-PB2 (2)",
    "ref": "NoNFO-Pilot-PB2",
    "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
   },
@@ -1066,14 +1018,14 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
+    271.2,
+    158.6
    ],
    "kind": "BOM",
    "mass_g": 1.0,
-   "name": "MICROSD-LOG (node chin)",
+   "name": "MICROSD-LOG (node inara)",
    "ref": "MICROSD-LOG",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"
   },
   {
    "cg": [
@@ -1085,7 +1037,19 @@
    "mass_g": 1.0,
    "name": "MICROSD-LOG (node aft)",
    "ref": "MICROSD-LOG",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+  },
+  {
+   "cg": [
+    0.0,
+    494.7,
+    160.5
+   ],
+   "kind": "BOM",
+   "mass_g": 1.0,
+   "name": "MICROSD-LOG (node simon)",
+   "ref": "MICROSD-LOG",
+   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
   },
   {
    "cg": [
@@ -1470,18 +1434,6 @@
    "name": "WIRE-26AWG-NSV-PWR",
    "ref": "WIRE-26AWG-NSV-PWR",
    "source": "BOM Unit_Mass_g; ESTIMATE: battery (Y 13) -> FE (Y 162) -> nacelles"
-  },
-  {
-   "cg": [
-    0.0,
-    345.7,
-    170.0
-   ],
-   "kind": "BOM",
-   "mass_g": 8.5,
-   "name": "CONDUIT-PTFE",
-   "ref": "CONDUIT-PTFE",
-   "source": "BOM Unit_Mass_g; ESTIMATE: full-hull-length conduit"
   },
   {
    "cg": [
@@ -2681,7 +2633,19 @@
    "mass_g": 12.0,
    "name": "CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)",
    "ref": "GAP",
-   "source": "ESTIMATE 6 g each, as CAN-PERIPH-GW-DOOR -- no BOM rows; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+   "source": "ESTIMATE 6 g each, N_STACKS=1 gateway board -- no BOM rows; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    345.7,
+    170.0
+   ],
+   "kind": "GAP",
+   "mass_g": 1.5,
+   "name": "Harness lacing and adhesive clips (replace the PTFE conduit)",
+   "ref": "GAP",
+   "source": "ASSUMED 1.5 g -- weigh at build; ESTIMATE: full-length signal run"
   },
   {
    "cg": [
@@ -2777,7 +2741,7 @@
    "mass_g": 6.0,
    "name": "RCS servo gateway (CAN edge)",
    "ref": "GAP",
-   "source": "ESTIMATE 6 g, as CAN-PERIPH-GW-DOOR -- no BOM row; cargo_duct_layout_fit RCS gateway box centre"
+   "source": "ESTIMATE 6 g, N_STACKS=1 gateway board -- no BOM row; cargo_duct_layout_fit RCS gateway box centre"
   },
   {
    "cg": [
@@ -2805,10 +2769,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2407.926857,
-  "GAP": 397.1984,
+  "BOM": 2374.726857,
+  "GAP": 398.6984,
   "NACELLE": 2107.888945,
-  "PRINT": 1868.891048
+  "PRINT": 1867.401359
  },
  "thrust_gf": 6256.8,
  "unclassified": []

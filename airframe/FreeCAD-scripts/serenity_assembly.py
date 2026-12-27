@@ -624,7 +624,7 @@ def assemble():
     # DOOR-REWORK (2026-10-26): the bell-crank is its own part (it turns on the pivot pin).
     add_mesh(doc, _stl("fuselage/cargo/door_latch_crank_port.stl"), "Door_Latch_Crank_Port")
     add_mesh(doc, _stl("fuselage/cargo/door_latch_crank_stbd.stl"), "Door_Latch_Crank_Stbd")
-    add_mesh(doc, _stl("fuselage/cargo/gateway_door_tray.stl"), "Gateway_Door_Tray")
+    # gateway_door_tray.stl retired 2026-12-27 with the payload-release servo
 
     door_servo = add_mesh(
         doc, _stl("fuselage/cargo/cargo_door_servo_bracket.stl"), "Cargo_Door_Servo_Bracket"

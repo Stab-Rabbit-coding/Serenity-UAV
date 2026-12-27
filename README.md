@@ -30,7 +30,7 @@ component here is fabricated or procured, not conceptual. A two-part SLS-printed
 forward head+cargo section and a one-piece aft middle+rear section, joined by one internal splice
 collar) carries two tilting tandem-EDF nacelles and a tail EDF that draws all of its air through
 the fuselage to cool the avionics. The cargo bay is a sealed air duct; the payload rides outside
-the hull on a sling from a floor-mounted winch. Seven PocketBeagle 2 Industrial compute nodes and a
+the hull on a sling from a floor-mounted winch. Six PocketBeagle 2 Industrial compute nodes and a
 standalone Commo radio node share every flight-critical function under PACE
 (Primary/Alternate/Contingency/Emergency) failover.
 
@@ -86,9 +86,9 @@ Throughout the mission, the aircraft shall also:
 | Wing span | 19.1 in (486 mm) (`airframe/README.md`) |
 | Width over the nacelles | 23.9 in (608 mm), measured from the exported assembly 2026-12-15 |
 | Height on the 3.0 in gear | 10.6 in (268 mm), ground plane to head crown, measured from the exported assembly 2026-12-15 |
-| AUW, two cells + 8 oz payload (governing) | 15.49 lbm (7,027 g) = ledger `hover_twin_2200` + 226.8 g payload |
-| AUW, two cells, no payload | 14.99 lbm (6,800 g); CG 0.03 in (0.8 mm) aft of the tilt pivot (ledger `hover_twin_2200`), 0.02 in (0.4 mm) forward of the hover trim window until the packs move aft (`tools/hover_trim_rcs.py`) |
-| AUW, heaviest ledger case | 15.45 lbm (7,009 g) (ledger `heaviest_4000_payload`) |
+| AUW, two cells + 8 oz payload (governing) | 15.42 lbm (6,994 g) = ledger `hover_twin_2200` + 226.8 g payload |
+| AUW, two cells, no payload | 14.92 lbm (6,767 g); CG 0.04 in (1.0 mm) aft of the tilt pivot (ledger `hover_twin_2200`), 0.01 in (0.3 mm) forward of the hover trim window until the packs move aft (`tools/hover_trim_rcs.py`) |
+| AUW, heaviest ledger case | 15.38 lbm (6,976 g) (ledger `heaviest_4000_payload`) |
 | Payload (minimum) | 8.0 oz (226.8 g), 4 in × 3 in × 3 in, on the external sling |
 | Thrust, nacelles | 13.79 lbf (6,257 gf) = 4 × 83.60 ozf (2,370 gf) × 0.66 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The factor comes from CFD (`docs/NACELLE_TANDEM_THRUST_CFD.md`); a thrust stand has yet to confirm it (WBS NAC-64-TANDEM-FACTOR) |
 | T/W, nacelles only (hover) | **0.89 with payload, 0.92 without: the aircraft cannot hover** (floor 1.2; `docs/flight_envelope.md`). Thrust fixes are under study |
@@ -205,8 +205,8 @@ fixed elliptical tail nozzle, and feeds three RCS bleed-air jets; it is the only
 
 **Avionics**
 
-Seven PocketBeagle 2 Industrial nodes: Shepherd, Inara, and River are full Pilot + TACCO stacks,
-Simon is one PB2-I plus a trust-module MCU (OD-19 option B), and **Commo** is a standalone 49 MHz
+Six PocketBeagle 2 Industrial nodes: Shepherd and River are full Pilot + TACCO stacks, Inara and
+Simon are each one merged Pilot-NoNFO board on one PB2-I, and **Commo** is a standalone 49 MHz
 + SiK radio node at the antennas. Every node has isolated buses (5 kV at PB2-I nodes),
 TPM- or SE-backed signed logging, and MIL-STD-1553C; the **Skipper** ground control station
 closes the loop.

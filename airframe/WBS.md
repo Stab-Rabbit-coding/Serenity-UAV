@@ -483,7 +483,7 @@ run with `freecadcmd airframe/FreeCAD-scripts/serenity_placeholders_assembly.py`
 | EPS blue foam board 25mm | 500×250 mm | Void formers A–E; Owens Corning Foamular 150 |
 | Johnson's Paste Wax | 1 tin | Void former release agent (2 coats) |
 | 3M 4016 closed-cell gasket tape | 1 roll | Access panel frame lips |
-| PTFE tube 5mm OD × 3mm ID | 6 m | 8 conduits (CAN FD, RS-485, 1553A, 1553B, ETH×2, SERVO-PWR, MAIN-PWR) |
+| Harness lacing tape and adhesive clips | as needed | Replace the PTFE conduits (owner, 2026-12-27; part open, WBS HARN-LACE) |
 | M2.5 nylon hex standoff 6mm | 16× | TACCO floor mounts (4 per bay × 4 bays) |
 | M2.5 nylon hex standoff 20mm | 16× | Pilot inter-cape spacing |
 | M2.5 × 8mm SS button screws | 64× | Standoff attachment + panel B/E fasteners |
@@ -524,7 +524,7 @@ run with `freecadcmd airframe/FreeCAD-scripts/serenity_placeholders_assembly.py`
 | Item | Qty | Approx. Cost | Notes |
 |------|-----|-------------|-------|
 | STS3215 serial-bus servo | 1× | ~$25 | Winch drive (supersedes N20 DC motor) |
-| SG90 servo | 3× now, 1× after U14 | ~$3ea | Payload release only after U14: the two door servos leave the BOM with the fused-door hull rebuild (TEDF-10, plan 002 U14); survival of this one is G1 question OQ10), on the gateway board now repurposed for `GW-RCS` |
+| SG90 servo | 0 | — | Retired: door servos 2026-12-19 (fused doors), payload-release servo 2026-12-27 (owner; the winch releases the load by paying its line off the spool) |
 | Dyneema SK75 0.5mm braid | 2 m | ~$4 | Winch line |
 | Closed-cell foam gasket tape | — | — | Gondola-to-hull perimeter seal |
 

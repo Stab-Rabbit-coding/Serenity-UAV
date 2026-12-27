@@ -129,7 +129,7 @@ def former_in_box(shell_man, design_box, seed):
 
 # Rev T5e node bay: the shelf + two pouched nodes + 2 mm, floor to the
 # battery underside
-NODE_BAY_X1 = clf.N_CHIN_X_IN + clf.NODE_H + 2.0  # 44.0
+NODE_BAY_X1 = 44.0  # unchanged 2026-12-27: it encloses the narrower NoNFO board (X +-28.3)
 NODE_BAY_X0 = 2 * clf.X_CL - NODE_BAY_X1  # -44.0
 NODE_BAY_Z1 = clf.BATT_Z0  # 170
 

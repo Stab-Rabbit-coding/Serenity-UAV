@@ -1285,7 +1285,7 @@
       "archived": false
     },
     "airframe/openscad/fuselage/cargo/chin_node_shelf.scad": {
-      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See AGENTS.md.",
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place; the STL imports",
       "tags": [
         "cad-mesh",
         "structural"
@@ -18073,7 +18073,7 @@
       "archived": false
     },
     "tools/cargo_layout_fit.py": {
-      "description": "cargo_layout_fit.py -- measure a proposed cargo-section equipment layout",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -18998,6 +18998,14 @@
       "description": "node_thermal_forced_air.py -- forced-air thermal budget for every CN/FC",
       "tags": [
         "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/nonfo_inara_fit.py": {
+      "description": "nonfo_inara_fit.py -- fit and shelf strength of Inara's merged Pilot-NoNFO node (hull frame, mm).",
+      "tags": [
+        "build-tooling",
+        "security"
       ],
       "archived": false
     },
@@ -21145,6 +21153,7 @@
       "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
       "tools/nacelle_tandem_thrust_cfd.py",
+      "tools/nonfo_inara_fit.py",
       "tools/nozzle64_cfd/gci.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
@@ -24626,6 +24635,7 @@
       "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/node_thermal_forced_air.py",
+      "tools/nonfo_inara_fit.py",
       "tools/nonfo_simon_fit.py",
       "tools/nozzle64_cfd/beam.py",
       "tools/nozzle64_cfd/gci.py",

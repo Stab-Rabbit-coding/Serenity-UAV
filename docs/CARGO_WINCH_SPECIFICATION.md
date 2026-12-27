@@ -353,6 +353,24 @@ its last turns the line **pulls free of the drum entirely** and falls away. The
 `cargo_winch_fairlead.stl` throat keeps the freed end from wedging between
 flange and pedestal on its way out.
 
+#### 3.6.1 The winch is the only load release (owner, 2026-12-27)
+
+The payload-release servo and its gateway are retired (plan 2026-11-15-002 OQ10). To set a load
+down, the winch lowers it until the load cell reads slack, and the ground crew unhooks it. To drop
+a load, the gateway lifts the pawl and the servo pays out until the line runs off the spool. The
+line and hook leave with the load, so the spool needs a new line before the next slung flight.
+
+> **WARNING:** Dropped line and load can injure people below. A commanded release should need two
+> separate operator actions. The area below shall be clear.
+
+> **CAUTION:** Without winch power, the line sheds only above the 1.80 lbf (8.0 N) slip load. An
+> 8 oz (227 g) load weighs 0.50 lbf (2.2 N) and stays attached. The retired servo had the same limit:
+> it also needed power.
+
+The load must overcome the 0.16 lbf (0.7 N) that the last two turns hold (estimate above). An 8 oz
+load does so with a factor of 3.2. A load lighter than about 2.5 oz (71 g) may hang on; measure
+this in the line-shed bench test.
+
 ### 3.7 Spool position sensing, and the servo back-drive problem (R7)
 
 **The question this section answers:** during an overload shed, does the servo
