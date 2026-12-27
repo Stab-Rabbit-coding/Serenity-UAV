@@ -17,6 +17,9 @@ All are modelled flat on Z = 0 in mm. The bureau sets the build orientation give
 - **Hull skin press test** (2026-12-27, FDM PA12-CF, not a bureau request): `hull_skin_press_panel_*` and
   `hull_skin_press_frame_*`, from `airframe/openscad/coupons/hull_skin_press_test.scad`. Radii 2.5 in, 6.0 in
   and flat; panels 0.060 and 0.079 in. Printing and test steps: `docs/HULL_SKIN_PRESS_TEST.md`.
+- **Belly panel removal mark** (2026-12-27, not a bureau request): `belly_panel_mark_coupon.stl`, from
+  `airframe/openscad/fuselage/cargo/cargo_belly_panel_mark.scad`. Flat sample, marked face down, to check
+  that the 0.14 in (3.6 mm) letters read.
 - **D953 pin bearing:** no STL. The bureau builds the specimens to the current D953 edition (owner,
   2026-12-11).
 - **Checks:** every STL is watertight. The D638 widths were measured on the mesh: 0.500 in

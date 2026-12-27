@@ -2163,6 +2163,20 @@ which prints that caveat on every run.
 
 ---
 
+### REF-MAT-021: Rogers / Stockwell — Arlon closed-cell silicone sponge data sheet
+
+| Field | Value |
+| --- | --- |
+| **Issuing body** | Rogers Corporation (US), distributed by Stockwell Elastomerics (US). |
+| **Source** | <https://www.stockwell.com/data-sheets/rogers-arlon-data-sheet.pdf> (accessed and read 2026-12-27). Not committed (copyrighted). |
+| **Verified** | 2026-12-27: property table read from the PDF. |
+| **Values applied** | Compression deflection (ASTM D1056): soft grade 5 to 9 psi, medium grade 6 to 14 psi. Thickness 0.032 to 1.0 in. Compression set 29 %. |
+| **Limitation** | Typical values, not a leak rating. The belly panel's leak limit is still open (WBS HATCH-FAST-1). |
+
+**Used in:** `tools/belly_panel_fastener_fit.py`.
+
+---
+
 ### REF-MFG-001: 3D Systems — SLS Design Guide: Application and Design Tips (June 2019)
 
 | Field | Value |

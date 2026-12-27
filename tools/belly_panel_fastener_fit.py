@@ -11,7 +11,8 @@ Checks
   2. Bending.  Land as a cantilever from the hull skin, load at the stud, net width beside the
      stud hole, b = receptacle length less the hole; t = sqrt(6 M Kt / (b S)).
   3. Removal.  Search in the X-Z plane (slide, lower, tilt) for a path of the panel with the winch
-     stack on it through the opening.  Every station is projected on one plane (conservative).
+     stack and the Cargo Observer on it through the opening.  Each bay station is checked with its
+     own opening width, because the land is wide only at the receptacles.
   4. Gasket.  Panel edge as a beam between fasteners, simply supported (conservative), under the
      gasket line load; the bow must leave the gasket squeezed at mid-span.  Bow per side is on
      the panel only; the frame is taken as rigid.
@@ -30,6 +31,7 @@ License: MIT -- see LICENSES/MIT (SPDX-License-Identifier: MIT)
 from __future__ import annotations
 
 import argparse
+import itertools
 import math
 import sys
 from collections import deque
@@ -53,16 +55,23 @@ REC_G = 0.21 * 453.592 / 100.0           # g each
 # Layout: tools/cargo_duct_layout_fit.py PANEL_X, PANEL_EDGE and its placed winch stack
 PANEL_X, LAND = 47.5, 8.0
 FLOOR = 89.0
-WINCH = ((-24, -14.5, 109, 135), (-14.7, -11, 104, 134), (-11, 9.8, 106, 132),
-         (9.8, 19, 106, 132), (19, 25.5, 109, 135), (-24, 25.5, 135, 136),
-         (-24.1, -7, 112.3, 134.6), (-26, -10, 108.9, 121.6), (25, 56.9, 113, 125),
-         (-24, 25.5, 89, 109), (-14, 14, 89, 101))   # last two: plinth (ASSUMED solid), recess
+# Everything that leaves with the panel: (X0, X1, Z0, Z1, Y0, Y1)
+STACK = ((-24, -14.5, 109, 135, 342.5, 370.5), (-14.7, -11, 104, 134, 341.5, 371.5),
+         (-11, 19, 106, 132, 343.5, 369.5), (19, 25.5, 109, 135, 344.5, 385),
+         (-24, 25.5, 135, 136, 353, 368.5), (-24.1, -7, 112.3, 134.6, 368.5, 391),
+         (-26, -10, 108.9, 121.6, 376.7, 407.5), (25, 56.9, 113, 125, 348.3, 380.3),  # servo
+         (-24, 25.5, 89, 109, 331, 391), (-14, 14, 89, 101, 325, 353.5),  # plinth (solid), recess
+         (-5, 15, 94, 155, 372, 421.5), (-11, 21, 94, 96, 386, 421.5))    # Observer and its foot
+OPEN_Y = (298.0, 424.0)
+# Side fasteners, Y; three more on each end land.  None on the port land beside the servo and
+# none on the starboard land beside the Observer: either one there raises the tilt to 42 deg.
+PORT_Y, STBD_Y, PER_END = (330.0, 396.0), (313.0, 356.0), 3
 # ASSUMED
 ROOT_CLR, WEB, GASKET = 1.0, 2.0, 3.0    # mm
 KT, FOS = 2.0, 1.5                       # hole concentration; on the one-time line-break load
 CLEAR = 1.0                              # mm a side while the stack comes out
-SPAN = 45.0                              # mm, cargo_duct_layout_fit FASTENER_PITCH
-SQUEEZE_P = 9.0 * 0.00689476             # MPa at 25 %, closed-cell silicone; REQUIRES VERIFICATION
+SPAN = 80.0                              # mm, longest edge between two fasteners (layout above)
+SQUEEZE_P = 9.0 * 0.00689476             # MPa, upper end of 5 to 9 psi, soft grade [REF-MAT-021]
 SQUEEZE, SQUEEZE_MIN = 0.25, 0.10        # at the fastener; least allowed at mid-span
 GASKET_T = 0.125 * IN                    # mm, free thickness
 EDGE_W = 14.0                            # mm of panel edge that bends with the gasket
@@ -86,63 +95,91 @@ def panel_edge_thickness() -> tuple[float, float]:
     return (12.0 * inertia / EDGE_W) ** (1.0 / 3.0), line * SPAN
 
 
-def assembly():
-    """Panel plate and the winch stack, as seated (X, Z in mm)."""
+def plate():
     lo = FLOOR - FRAME_T
-    return unary_union([box(x0, z0, x1, z1) for x0, x1, z0, z1 in WINCH]
-                       + [box(-24, lo - 2.0, 24, FLOOR),
-                          box(-PANEL_X, lo - 2.0, PANEL_X, lo - 0.5)])
+    return [box(-24, lo - 2.0, 24, FLOOR), box(-PANEL_X, lo - 2.0, PANEL_X, lo - 0.5)]
 
 
-def removal(half: float) -> list[tuple[int, int, int]] | None:
-    """Breadth-first path (dx, dz mm, tilt deg) out through an opening of half-width `half`."""
-    lo, h = FLOOR - FRAME_T, half - CLEAR
-    land = unary_union([box(-90, lo, -h, FLOOR), box(h, lo, 90, FLOOR)])
-    prepare(land)
-    turned = {t: affinity.rotate(assembly(), t, origin=(0, FLOOR)) for t in range(-60, 61, 3)}
+def slices(port=PORT_Y, stbd=STBD_Y) -> list[tuple]:
+    """(section, starboard half-opening, port half-opening) for each distinct bay station."""
+    reach = REC_L / 2.0 + WEB
+    wide, slim = PANEL_X - LAND, PANEL_X - land_needed()
+    cuts = {*OPEN_Y, *(v for b in STACK for v in b[4:])}
+    cuts |= {y + d for y in (*port, *stbd) for d in (-reach, reach)}
+    out: dict[tuple[float, float], set] = {}
+    for y0, y1 in itertools.pairwise(sorted(cuts)):
+        mid = (y0 + y1) / 2.0
+        here = tuple(b[:4] for b in STACK if b[4] < mid < b[5])
+        if here and OPEN_Y[0] < mid < OPEN_Y[1]:
+            key = (slim if any(abs(mid - y) < reach for y in stbd) else wide,
+                   slim if any(abs(mid - y) < reach for y in port) else wide)
+            out.setdefault(key, set()).update(here)
+    return [(unary_union([box(x0, z0, x1, z1) for x0, x1, z0, z1 in v] + plate()), *k)
+            for k, v in out.items()]
+
+
+def removal(cap: int, layout: list[tuple]) -> list[tuple[int, int, int]] | None:
+    """Breadth-first path (dx, dz mm, tilt deg), tilt no more than `cap`, clear at every station."""
+    lo, items = FLOOR - FRAME_T, []
+    for sec, hs, hp in layout:
+        land = unary_union([box(-90, lo, CLEAR - hs, FLOOR), box(hp - CLEAR, lo, 90, FLOOR)])
+        prepare(land)
+        items.append(({t: affinity.rotate(sec, t, origin=(0, FLOOR))
+                       for t in range(-9, cap + 1, 3)}, land))
     start = (0, 0, 0)
-    if turned[0].intersects(land):
-        return None
     back: dict[tuple[int, int, int], tuple[int, int, int] | None] = {start: None}
     todo = deque([start])
     while todo:
         cur = todo.popleft()
         x, z, t = cur
-        if turned[t].bounds[3] + z < lo:
+        if all(turned[t].bounds[3] + z < lo for turned, _ in items):
             path = [cur]
             while (prev := back[path[-1]]) is not None:
                 path.append(prev)
             return path[::-1]
-        for dx, dz, dt in ((2, 0, 0), (-2, 0, 0), (0, -2, 0), (0, 2, 0), (0, 0, 3), (0, 0, -3)):
+        for dx, dz, dt in ((1, 0, 0), (-1, 0, 0), (0, -1, 0), (0, 1, 0), (0, 0, 3), (0, 0, -3)):
             nxt = (x + dx, z + dz, t + dt)
-            if nxt in back or nxt[2] not in turned or abs(nxt[0]) > 60 or not -130 <= nxt[1] <= 0:
+            if (nxt in back or not -9 <= nxt[2] <= cap or abs(nxt[0]) > 40
+                    or not -110 <= nxt[1] <= 0):
                 continue
-            if not affinity.translate(turned[nxt[2]], nxt[0], nxt[1]).intersects(land):
+            if all(not affinity.translate(turned[nxt[2]], nxt[0], nxt[1]).intersects(land)
+                   for turned, land in items):
                 back[nxt] = cur
                 todo.append(nxt)
     return None
 
 
-def figure(path: str, half: float, steps: list[tuple[int, int, int]]) -> None:
+def least_tilt(layout: list[tuple]) -> tuple[int, list[tuple[int, int, int]]] | None:
+    for cap in range(0, 61, 3):
+        path = removal(cap, layout)
+        if path:
+            return cap, path
+    return None
+
+
+def figure(path: str, steps: list[tuple[int, int, int]]) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(1, 4, figsize=(15, 5.2), sharey=True)
-    lo = FLOOR - FRAME_T
-    picks = [steps[int(i * (len(steps) - 1) / 3)] for i in range(4)]
-    for k, (ax, (x, z, t)) in enumerate(zip(axes, picks)):
-        g = affinity.translate(affinity.rotate(assembly(), t, origin=(0, FLOOR)), x, z)
+    fig, axes = plt.subplots(1, 4, figsize=(15, 5.6), sharey=True)
+    lo, half = FLOOR - FRAME_T, PANEL_X - LAND
+    whole = unary_union([box(b[0], b[2], b[1], b[3]) for b in STACK] + plate())
+    drop = next(i for i, p in enumerate(steps) if p[2] > 0) - 1
+    full = next(i for i, p in enumerate(steps) if p[2] == max(q[2] for q in steps))
+    for k, (ax, i) in enumerate(zip(axes, (0, drop, full, len(steps) - 1))):
+        x, z, t = steps[i]
+        g = affinity.translate(affinity.rotate(whole, t, origin=(0, FLOOR)), x, z)
         for p in getattr(g, "geoms", [g]):
             ax.fill(*[[c / IN for c in v] for v in p.exterior.xy], color="#5b8fb9")
         for s in (-1, 1):
-            xs = sorted((s * half, s * 70.0))
-            ax.fill_between([v / IN for v in xs], lo / IN, FLOOR / IN, color="#444")
-        ax.set_title(f"{k + 1}. tilt {abs(t)} deg, lowered {-z / IN:.1f} in")
+            xs = sorted((s * half / IN, s * 70.0 / IN))
+            ax.fill_between(xs, lo / IN, FLOOR / IN, color="#444")
+        ax.set_title(f"{k + 1}. tilt {t} deg, lowered {-z / IN:.1f} in")
         ax.set_aspect("equal")
-        ax.set_xlabel("X, in (+ port)")
+        ax.set_xlabel("X, in (starboard - / port +)")
     axes[0].set_ylabel("Height, in (hull frame)")
-    fig.suptitle(f"Belly panel with the winch on it, out through a {2 * half / IN:.2f} in opening "
-                 "(blue: panel and winch; gray: hull frame)")
+    fig.suptitle("Belly panel coming out with the winch and Cargo Observer on it, seen from "
+                 "forward looking aft (blue: panel and equipment; gray: hull frame)")
     fig.tight_layout()
     fig.savefig(path, dpi=140)
 
@@ -153,8 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     brk = per_fastener(0.0, F_LINE_BREAK)
     need, t = land_needed(), land_thickness(brk)
-    half = PANEL_X - need
-    path = removal(half)
+    out = least_tilt(slices())
     print(f"Metal parts: line break {brk / LBF:.1f} lbf against {WORK / LBF:.0f} working, "
           f"{ULT / LBF:.0f} ultimate: PASS, {WORK / brk:.1f} x on working")
     print(f"Land width: {need / IN:.2f} in ({need:.1f} mm) needed at each receptacle, "
@@ -162,21 +198,24 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Land thickness: {t / IN:.3f} in ({t:.1f} mm) needed, {FRAME_T / IN:.3f} in "
           f"({FRAME_T:.1f} mm) proposed: {'PASS' if FRAME_T >= t else 'FAIL'} "
           f"(Kt {KT}, FOS {FOS} on line break, build-axis strength, ASSUMED)")
-    if path is None:
-        print(f"Removal through {2 * half / IN:.2f} in: FAIL, no path found")
+    n = len(PORT_Y) + len(STBD_Y) + 2 * PER_END
+    print(f"Fasteners: {n}; port side Y {PORT_Y}, starboard side Y {STBD_Y}, {PER_END} each end")
+    if out is None:
+        print("Removal with winch and Observer on the panel: FAIL, no path within 60 deg")
     else:
-        print(f"Removal through {2 * half / IN:.2f} in ({2 * half:.0f} mm): PASS, needs up to "
-              f"{max(abs(p[2]) for p in path)} deg of tilt; it does not drop straight out")
+        drop = next(-p[1] for p in out[1] if p[2] > 0)
+        print(f"Removal with winch and Observer on the panel: PASS, tilt {out[0]} deg, starboard "
+              f"edge down; lower {drop / IN:.1f} in level before tilting")
     print(f"Ten 5R2 receptacles {10 * REC_G / 28.3495:.2f} oz ({10 * REC_G:.1f} g); stud mass is "
           "not on the sheet: weigh one")
     edge, preload = panel_edge_thickness()
-    print(f"Gasket {GASKET / IN:.2f} x {GASKET_T / IN:.3f} in, closed-cell silicone near 9 psi at "
-          f"25 % (REQUIRES VERIFICATION): panel edge at least {edge / IN:.3f} in ({edge:.1f} mm) "
+    print(f"Gasket {GASKET / IN:.2f} x {GASKET_T / IN:.3f} in, soft closed-cell silicone, 9 psi "
+          f"[REF-MAT-021]: panel edge at least {edge / IN:.3f} in ({edge:.1f} mm) "
           f"thick over a {SPAN / IN:.2f} in pitch; adds {preload / LBF:.1f} lbf "
           f"({preload:.1f} N) to each fastener")
-    if a.fig and path:
-        figure(a.fig, half, path)
-    ok = t <= FRAME_T and path is not None and WORK >= brk
+    if a.fig and out:
+        figure(a.fig, out[1])
+    ok = t <= FRAME_T and out is not None and WORK >= brk
     print("OPEN: widen the land at the receptacles in the hull model; bench pull test AE9")
     return 0 if ok else 1
 
