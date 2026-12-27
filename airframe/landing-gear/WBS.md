@@ -789,7 +789,9 @@ Derivation: `docs/LANDING_GEAR_ANALYSIS.md` §4.8. Gate:
     Before PR 354 the same tool read −0.023 in (−0.58 mm) and a 3.169 in (80.47 mm) minimum, so
     most of the shortfall came first (when it started is not traced). Size the fix here: a longer
     leg, a lower reserve item with a reason, or less nozzle drop in hover. Then re-run the tool.
-    Theme N does not change the gear.
+    Theme N does not change the gear. Update 2026-12-27: the nacelle pocket fixes moved the pivot to
+    104.25 mm (owner rule, pivot on the CG). The same tool now reads a 3.194 in (81.13 mm) minimum and
+    a −0.048 in (−1.23 mm) surplus, so the pocket fixes made it 0.022 in (0.57 mm) worse.
 
 - [x] **LG-31 — CLOSED 2026-09-21, found already resolved.** Re-checked against
     the current file: `serenity_assembly.py` already wires in

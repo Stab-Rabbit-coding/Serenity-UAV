@@ -208,7 +208,8 @@ def plan_lead(V, D, dy, dz, done):
     Tries the original corridor (cost weight 4, first gallery voxel reached) and, since the
     2026-12-27 pivot shift to 104.55 mm left the ventral lead short of the bend rule at its
     gallery entry, a centre-hugging corridor (weight 25) aimed 4 mm inside the gallery, so the
-    spline turns inside it.  The best bend that passes wins."""
+    spline turns inside it; the 2026-12-27 shift to 104.25 mm added the in-between and deeper
+    corridors (weight 4-50, 2-6 mm inside).  The best bend that passes wins."""
     from scipy import ndimage  # noqa: PLC0415
 
     goal = V["gal"]
@@ -217,12 +218,14 @@ def plan_lead(V, D, dy, dz, done):
     ok[start] = True
     inside = ndimage.distance_transform_edt(goal) * PITCH
     best = None
-    for weight, depth in ((4.0, 0.0), (25.0, 4.0)):
+    for weight, depth in ((4.0, 0.0), (25.0, 4.0), (10.0, 2.0), (25.0, 6.0), (50.0, 4.0),
+                          (15.0, 3.0), (50.0, 6.0), (4.0, 2.0)):
         c = _smooth_lead(ok, marg, goal, inside, start, dy, dz, weight, depth)
         if c is not None and (best is None or c[0] > best[0]):
             best = c
     if best is None:
-        raise RuntimeError("no smooth path keeps the bend radius and clearances")
+        raise RuntimeError("no smooth path keeps the bend radius and clearances "
+                           f"(lead at dy {dy}, dz {dz})")
     c = best[1]
     if not goal[idx(c[-1])]:                              # finish inside the gallery
         t = (c[-1] - c[-2]) / np.linalg.norm(c[-1] - c[-2])

@@ -86,6 +86,8 @@ PARTS: tuple[tuple[str, str], ...] = (
     ("nacelles/nozzles/nacelle_nozzle_assembly_64mm_stbd_preview.stl", "nacelle"),
     ("nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl", "nacelle"),
     ("nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl", "nacelle"),
+    ("nacelles/nacelle_disc_cover_64mm_port.stl", "nacelle"),
+    ("nacelles/nacelle_disc_cover_64mm_stbd.stl", "nacelle"),
     ("fuselage/landing-gear/lg_r6_3_0in_hull_legs.stl", "gear"),
     ("fuselage/landing-gear/lg_r6_3_0in_bay_fore-port.stl", "gear"),
     ("fuselage/landing-gear/lg_r6_3_0in_bay_fore-stbd.stl", "gear"),

@@ -101,6 +101,11 @@ REQUIRED_PARTS = {
     "nacelles/esc/nacelle_esc_cover_64mm_stbd_b_logic_print.stl":
         "ESC B logic cover print mesh, starboard",
     "nacelles/servo/nacelle_nozzle_servo_cover_64mm_port.stl": "nozzle-servo access cover, port",
+    "nacelles/nacelle_disc_cover_64mm_port.stl": "disconnect-pocket cover, port",
+    "nacelles/nacelle_disc_cover_64mm_stbd.stl": "disconnect-pocket cover, starboard",
+    "nacelles/nacelle_disc_cover_64mm_port_print.stl": "disconnect-pocket cover print mesh, port",
+    "nacelles/nacelle_disc_cover_64mm_stbd_print.stl":
+        "disconnect-pocket cover print mesh, starboard",
     "nacelles/servo/nacelle_nozzle_servo_cover_64mm_stbd.stl":
         "nozzle-servo access cover, starboard",
     "nacelles/servo/nacelle_nozzle_servo_cover_64mm_port_print.stl":
