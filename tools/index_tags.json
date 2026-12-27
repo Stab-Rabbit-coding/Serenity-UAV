@@ -3094,7 +3094,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/head/twin_pack_tray.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "structural"
@@ -10765,7 +10765,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (268 items)",
+      "description": "Bill of materials, CSV (270 items)",
       "tags": [
         "bom",
         "specification"
@@ -10773,7 +10773,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (266 items)",
+      "description": "Bill of materials, JSON (268 items)",
       "tags": [
         "bom",
         "specification"
@@ -11308,6 +11308,14 @@
         "documentation",
         "propulsion",
         "security"
+      ],
+      "archived": false
+    },
+    "docs/NACELLE_TANDEM_THRUST_CFD.md": {
+      "description": "Tandem nacelle hover thrust: OpenFOAM and fan matching",
+      "tags": [
+        "documentation",
+        "propulsion"
       ],
       "archived": false
     },
@@ -12623,7 +12631,8 @@
     "docs/flight_envelope.md": {
       "description": "Serenity UAV \u2014 Flight Envelope Document",
       "tags": [
-        "documentation"
+        "documentation",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -17914,7 +17923,8 @@
     "tools/cg_mass_reduction_study.py": {
       "description": "cg_mass_reduction_study.py -- rank mass reductions aft of the hover thrust",
       "tags": [
-        "build-tooling"
+        "build-tooling",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -18231,7 +18241,7 @@
       "archived": false
     },
     "tools/hover_trim_rcs.py": {
-      "description": "Python script",
+      "description": "hover_trim_rcs.py -- hover pitch trim, RCS jet authority, CG window and the tilt-vectoring",
       "tags": [
         "build-tooling"
       ],
@@ -18499,7 +18509,8 @@
     "tools/middle_layout_fit.py": {
       "description": "middle_layout_fit.py -- Rev U (carried forward from Rev T6) middle-section equipment layout and",
       "tags": [
-        "build-tooling"
+        "build-tooling",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -18768,6 +18779,15 @@
       "tags": [
         "build-tooling",
         "propulsion"
+      ],
+      "archived": false
+    },
+    "tools/nacelle_tandem_thrust_cfd.py": {
+      "description": "nacelle_tandem_thrust_cfd.py -- hover thrust of the 64 mm tandem nacelle (OpenFOAM + fan match).",
+      "tags": [
+        "build-tooling",
+        "propulsion",
+        "security"
       ],
       "archived": false
     },
@@ -19581,6 +19601,13 @@
       ],
       "archived": false
     },
+    "tools/twin_pack_tray_strength.py": {
+      "description": "twin_pack_tray_strength.py -- crash-load check of the open-mesh twin battery tray.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/validate_kicad.py": {
       "description": "validate_kicad.py \u2014 KiCad schematic/PCB validator for CI.",
       "tags": [
@@ -19945,6 +19972,7 @@
       "docs/MATSPEC_SLS_PA_CF.md",
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
       "docs/NACELLE_64MM_VERIFICATION.md",
+      "docs/NACELLE_TANDEM_THRUST_CFD.md",
       "docs/NOZZLE_64MM_LOAD_STUDY.md",
       "docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md",
       "docs/NOZZLE_DRIVE_TRADE.md",
@@ -20643,6 +20671,7 @@
       "docs/WIFI_MODULE_OD20_BRIEF.md",
       "docs/brainstorms/2026-09-29-commo-standalone-node-requirements.md",
       "docs/electrical_fault_margins.md",
+      "docs/flight_envelope.md",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
       "docs/plans/2026-08-25-001-finish-avionics-plan.md",
       "docs/plans/2026-08-25-003-feat-emi-rf-design-test-plan-plan.md",
@@ -20662,7 +20691,9 @@
       "graphical-build-guide/flight-phases/WBS.md",
       "tools/TOOL_REFERENCE.md",
       "tools/build_pm_data.py",
+      "tools/cg_mass_reduction_study.py",
       "tools/gen_todo_from_wbs.py",
+      "tools/middle_layout_fit.py",
       "tools/nacelle_mass_cg.py",
       "tools/precommit_index.py",
       "tools/validate_kicad.py"
@@ -20910,6 +20941,7 @@
       "tools/lg_side_hit_study.py",
       "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
+      "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nozzle64_cfd/gci.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
@@ -22158,6 +22190,7 @@
       "docs/FIXED_NOZZLE_FALLBACK.md",
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
       "docs/NACELLE_64MM_VERIFICATION.md",
+      "docs/NACELLE_TANDEM_THRUST_CFD.md",
       "docs/NOZZLE_64MM_LOAD_STUDY.md",
       "docs/NOZZLE_64MM_WEAR_PLATE_BENCH_TEST.md",
       "docs/NOZZLE_DRIVE_TRADE.md",
@@ -22259,6 +22292,7 @@
       "tools/nacelle_intake_cfd.py",
       "tools/nacelle_mass_cg.py",
       "tools/nacelle_mass_cg_64.py",
+      "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/nozzle_servo_linkage.py",
       "tools/nozzle_servo_linkage_64.py",
@@ -24349,6 +24383,7 @@
       "tools/nacelle_intake_cfd.py",
       "tools/nacelle_mass_cg.py",
       "tools/nacelle_mass_cg_64.py",
+      "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/node_thermal_forced_air.py",
       "tools/nonfo_simon_fit.py",
@@ -24459,6 +24494,7 @@
       "tools/trunnion_interface_brief.py",
       "tools/try-via-again.py",
       "tools/twin_head_pack_fit.py",
+      "tools/twin_pack_tray_strength.py",
       "tools/validate_kicad.py",
       "tools/validate_stls.py",
       "tools/verify_bow_pod.py",

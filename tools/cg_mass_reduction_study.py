@@ -75,10 +75,10 @@ def opportunities():
         f"mass MEASURED {m:.1f} g; half the shell is horseshoe ring/legs/hatch frame kept at "
         "2.0 mm (ASSUMED 50 % panel area)", "skid arms and hatch frame stay; verify panel area "
         "on the mesh before cutting")
-    plate_brass = mlf.M_FE_PLATE * 0.8  # ASSUMED 80 % of the 25 g (ASSUMED) is the brass plate
+    plate_brass = 25.0 * 0.8  # ASSUMED; the plate was dropped 2026-12-27 (off-board EMI)
     add("FE entry plate brass -> 6061-T6", plate_brass * (1 - RHO_AL / RHO_BRASS),
         0.5 * (mlf.FE_PLATE_Y0 + mlf.FE_PLATE_Y1),
-        f"plate 25 g ASSUMED (middle_layout_fit M_FE_PLATE), brass share 80 % ASSUMED; "
+        f"plate 25 g ASSUMED (retired 2026-12-27), brass share 80 % ASSUMED; "
         f"density ratio {RHO_AL}/{RHO_BRASS} [REF-MAT-007, REF-MAT-009]",
         "material order prefers Al over brass (AGENTS.md); conductive EMC entry plate "
         "keeps its bushings. FE UNDER STUDY (coordinator): not counted", take=False)

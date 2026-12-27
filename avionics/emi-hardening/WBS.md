@@ -49,6 +49,11 @@
 ## §1.4 — EMI Hardening Beyond the PCBs (500 W/m^2 design objective)
 *(root `WBS.md` §1.4)*
 
+> **Scope change, owner 2026-12-27:** hardening off the PCBs is given up. The enclosures below are
+> retired, with the ferrites, bond straps and pouches. Isolation, filters and surge protection on
+> the boards stay. Cable work below continues only for signal integrity, not for the
+> 500 W/m² objective, which is no longer claimed.
+
 
 #### 1.4.1 Faraday Enclosures
 
@@ -66,25 +71,25 @@
 
 - Must protect the log uSD
 
-- [ ] **PB2-I + Pilot Enclosure** (Shepherd's Room / Inara's Shuttle — no Commo board):
-    - [ ] Confirm internal clearance for PB2-Industrial + Pilot stack height against
+- [x] *(retired 2026-12-27)* **PB2-I + Pilot Enclosure** (Shepherd's Room / Inara's Shuttle — no Commo board):
+    - [x] Confirm internal clearance for PB2-Industrial + Pilot stack height against
         the FAR-CAGE-AV placeholder envelope (76×56×88 mm, §1.1.5).
-    - [ ] Cut-outs for GPS/IMU/barometer sensor leads, ToF array cabling, servo/ESC
+    - [x] Cut-outs for GPS/IMU/barometer sensor leads, ToF array cabling, servo/ESC
         connectors, and the microSD log slot — each cut-out gets its own FAR-FT-PANEL
         feedthrough or grommet, not an open hole.
-    - [ ] Mount FAR-FAN-40 + FAR-EMI-VENT-40 on the low-pressure side of the enclosure;
+    - [x] Mount FAR-FAN-40 + FAR-EMI-VENT-40 on the low-pressure side of the enclosure;
         verify intake/exhaust path does not create a direct RF leakage slot.
-    - [ ] Bond enclosure to chassis ground via FAR-BOND-STRAP (single point, no loop).
-- [ ] **PB2-I + XO Enclosure** (all 4 bays — TACCO, plus Commo in River's Room /
+    - [x] Bond enclosure to chassis ground via FAR-BOND-STRAP (single point, no loop).
+- [x] *(retired 2026-12-27)* **PB2-I + XO Enclosure** (all 4 bays — TACCO, plus Commo in River's Room /
     Simon's Medbay only):
-    - [ ] Confirm internal clearance for PB2-Industrial + TACCO (+ Commo where fitted)
+    - [x] Confirm internal clearance for PB2-Industrial + TACCO (+ Commo where fitted)
         stack height against the FAR-CAGE-AV placeholder envelope.
-    - [ ] Cut-outs for CAN FD/RS-485/Ethernet/MIL-1553 connectors, SMA antenna feeds
+    - [x] Cut-outs for CAN FD/RS-485/Ethernet/MIL-1553 connectors, SMA antenna feeds
         (WiFi/SiK/LoRa per §1.4.2), and the microSD log slot — feedthrough or grommet
         per cut-out.
-    - [ ] River's Room / Simon's Medbay variant: add the LoRa + 49 MHz SMA feedthrough
+    - [x] River's Room / Simon's Medbay variant: add the LoRa + 49 MHz SMA feedthrough
         pair for Commo; Shepherd's Room / Inara's Shuttle variant omits these.
-    - [ ] Mount FAR-FAN-40 + FAR-EMI-VENT-40; bond via FAR-BOND-STRAP.
+    - [x] Mount FAR-FAN-40 + FAR-EMI-VENT-40; bond via FAR-BOND-STRAP.
 
 #### 1.4.2. Antenna Placement and feedlines
 

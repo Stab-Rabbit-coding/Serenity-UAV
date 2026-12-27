@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 90652724.477896,
-   "T_W": 1.220351,
+   "I_pitch_gmm2": 87320273.100165,
+   "T_W": 0.925977,
    "cg": [
-    -0.283651,
-    355.89456,
-    153.361493
+    -0.293493,
+    355.691138,
+    152.654088
    ],
-   "k_pitch_mm": 113.869495,
-   "mass_g": 6991.430932
+   "k_pitch_mm": 113.679314,
+   "mass_g": 6756.973255
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 91090022.835862,
-   "T_W": 1.203312,
+   "I_pitch_gmm2": 87760942.082884,
+   "T_W": 0.912606,
    "cg": [
-    -0.279691,
-    355.375232,
-    153.859095
+    -0.289255,
+    355.156987,
+    153.178922
    ],
-   "k_pitch_mm": 113.344145,
-   "mass_g": 7090.430932
+   "k_pitch_mm": 113.139976,
+   "mass_g": 6855.973255
   },
   "hover_4000": {
-   "I_pitch_gmm2": 88546574.468089,
-   "T_W": 1.243074,
+   "I_pitch_gmm2": 85248984.622888,
+   "T_W": 0.943828,
    "cg": [
-    -0.288933,
-    355.903113,
-    157.261248
+    -0.299152,
+    355.696072,
+    156.678131
    ],
-   "k_pitch_mm": 113.581846,
-   "mass_g": 6863.630932
+   "k_pitch_mm": 113.400488,
+   "mass_g": 6629.173255
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 98239442.46664,
-   "T_W": 1.239822,
+   "I_pitch_gmm2": 94898579.302932,
+   "T_W": 0.941272,
    "cg": [
-    -0.288177,
-    346.877773,
-    157.53085
+    -0.298341,
+    346.352953,
+    156.95882
    ],
-   "k_pitch_mm": 119.480562,
-   "mass_g": 6881.630932
+   "k_pitch_mm": 119.484441,
+   "mass_g": 6647.173255
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.098239,
-  "I_lbm_in2": 335.701336,
+  "I_kg_m2": 0.094899,
+  "I_lbm_in2": 324.285023,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.703959
+  "k_pitch_in": 4.704112
  },
  "rows_hover": [
   {
@@ -129,11 +129,11 @@
   {
    "cg": [
     0.0,
-    212.2,
+    215.3,
     191.1
    ],
    "kind": "PRINT",
-   "mass_g": 86.08,
+   "mass_g": 65.99,
    "name": "twin_pack_tray",
    "ref": "PRINT-TWIN-PACK-TRAY",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -800,18 +800,6 @@
   },
   {
    "cg": [
-    0.0,
-    494.7,
-    160.5
-   ],
-   "kind": "BOM",
-   "mass_g": 13.0,
-   "name": "PB2-I-FC (node simon)",
-   "ref": "PB2-I-FC",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (CN4/FC4)"
-  },
-  {
-   "cg": [
     -0.0,
     104.0,
     229.2
@@ -848,18 +836,6 @@
   },
   {
    "cg": [
-    0.0,
-    494.7,
-    160.5
-   ],
-   "kind": "BOM",
-   "mass_g": 13.0,
-   "name": "PB2-I-CN (node simon)",
-   "ref": "PB2-I-CN",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (CN4/FC4)"
-  },
-  {
-   "cg": [
     -0.0,
     104.0,
     229.2
@@ -893,18 +869,6 @@
    "name": "Pilot (node aft)",
    "ref": "Pilot",
    "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
-  },
-  {
-   "cg": [
-    0.0,
-    494.7,
-    160.5
-   ],
-   "kind": "BOM",
-   "mass_g": 31.0,
-   "name": "Pilot (node simon)",
-   "ref": "Pilot",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (CN4/FC4)"
   },
   {
    "cg": [
@@ -949,10 +913,22 @@
     160.5
    ],
    "kind": "BOM",
-   "mass_g": 40.0,
-   "name": "TACCO (node simon)",
-   "ref": "TACCO",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (CN4/FC4)"
+   "mass_g": 13.0,
+   "name": "PB2-I-STERN",
+   "ref": "PB2-I-STERN",
+   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
+  },
+  {
+   "cg": [
+    0.0,
+    494.7,
+    160.5
+   ],
+   "kind": "BOM",
+   "mass_g": 73.3,
+   "name": "NoNFO-Pilot-PB2",
+   "ref": "NoNFO-Pilot-PB2",
+   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
   },
   {
    "cg": [
@@ -1001,18 +977,6 @@
    "name": "MICROSD-LOG (node aft)",
    "ref": "MICROSD-LOG",
    "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
-  },
-  {
-   "cg": [
-    0.0,
-    494.7,
-    160.5
-   ],
-   "kind": "BOM",
-   "mass_g": 1.0,
-   "name": "MICROSD-LOG (node simon)",
-   "ref": "MICROSD-LOG",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (CN4/FC4)"
   },
   {
    "cg": [
@@ -1649,66 +1613,6 @@
    "name": "MESH-VENT-SS",
    "ref": "MESH-VENT-SS",
    "source": "BOM Unit_Mass_g; cargo_layout_fit BATT_*"
-  },
-  {
-   "cg": [
-    -0.0,
-    104.0,
-    229.2
-   ],
-   "kind": "BOM",
-   "mass_g": 10.0,
-   "name": "FAR-BOND-STRAP (node A)",
-   "ref": "FAR-BOND-STRAP",
-   "source": "BOM Unit_Mass_g; head_layout_fit Bay A node CN1 + FC1 envelopes (mean centroid)"
-  },
-  {
-   "cg": [
-    0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 10.0,
-   "name": "FAR-BOND-STRAP (node chin)",
-   "ref": "FAR-BOND-STRAP",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
-    416.2,
-    185.6
-   ],
-   "kind": "BOM",
-   "mass_g": 10.0,
-   "name": "FAR-BOND-STRAP (node aft)",
-   "ref": "FAR-BOND-STRAP",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
-  },
-  {
-   "cg": [
-    0.0,
-    494.7,
-    160.5
-   ],
-   "kind": "BOM",
-   "mass_g": 10.0,
-   "name": "FAR-BOND-STRAP (node simon)",
-   "ref": "FAR-BOND-STRAP",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (CN4/FC4)"
-  },
-  {
-   "cg": [
-    0.0,
-    365.7,
-    170.0
-   ],
-   "kind": "BOM",
-   "mass_g": 80.0,
-   "name": "FAR-FERRITE-4MM",
-   "ref": "FAR-FERRITE-4MM",
-   "source": "BOM Unit_Mass_g; ESTIMATE: cable exits, all nodes"
   },
   {
    "cg": [
@@ -2576,63 +2480,15 @@
   },
   {
    "cg": [
-    -0.0,
-    104.0,
-    229.2
-   ],
-   "kind": "GAP",
-   "mass_g": 10.0,
-   "name": "Node foil pouches x8 (node A)",
-   "ref": "GAP",
-   "source": "middle_layout_fit.py M_CN4/M_FC4 convention"
-  },
-  {
-   "cg": [
-    0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "GAP",
-   "mass_g": 10.0,
-   "name": "Node foil pouches x8 (node chin)",
-   "ref": "GAP",
-   "source": "middle_layout_fit.py M_CN4/M_FC4 convention"
-  },
-  {
-   "cg": [
-    0.0,
-    416.2,
-    185.6
-   ],
-   "kind": "GAP",
-   "mass_g": 10.0,
-   "name": "Node foil pouches x8 (node aft)",
-   "ref": "GAP",
-   "source": "middle_layout_fit.py M_CN4/M_FC4 convention"
-  },
-  {
-   "cg": [
-    0.0,
-    494.7,
-    160.5
-   ],
-   "kind": "GAP",
-   "mass_g": 10.0,
-   "name": "Node foil pouches x8 (node simon)",
-   "ref": "GAP",
-   "source": "middle_layout_fit.py M_CN4/M_FC4 convention"
-  },
-  {
-   "cg": [
     0.0,
     467.7,
     158.8
    ],
    "kind": "GAP",
-   "mass_g": 66.81,
-   "name": "FE can (1.0 mm 6061) + entry plate + hardware",
+   "mass_g": 24.14,
+   "name": "FE insulating cover (0.5 mm sheet) + hardware",
    "ref": "GAP",
-   "source": "middle_layout_fit.py can_mass(), M_FE_PLATE, M_FE_HW; middle_layout_fit FE_CAN_*"
+   "source": "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet; middle_layout_fit FE_CAN_*"
   },
   {
    "cg": [
@@ -2852,11 +2708,11 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2548.584,
-  "GAP": 397.8714,
+  "BOM": 2416.884,
+  "GAP": 315.1984,
   "NACELLE": 2081.587626,
-  "PRINT": 1835.587907
+  "PRINT": 1815.503229
  },
- "thrust_gf": 8532.0,
+ "thrust_gf": 6256.8,
  "unclassified": []
 }
