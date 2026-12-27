@@ -1,15 +1,15 @@
 <!-- SYNC-STAMP
-parent commit: a1b6e8e
-source digest: 8df5f782fbb7
-current-specification/auw_ledger.json: e63d3cc633
+parent commit: a69e88b
+source digest: 088d9a985c98
+current-specification/auw_ledger.json: 1ba984c317
 current-specification/flight_limits.json: 1c66f71728
 docs/CARGO_WINCH_SPECIFICATION.md: c1c8cde928
 docs/FIRST_FLIGHT_READINESS.md: b24b714027
 docs/POWER_DISTRIBUTION.md: 1f7533e9d9
 docs/failsafe_thresholds.md: 6af0586b02
-docs/flight_envelope.md: 7b6977fe66
+docs/flight_envelope.md: 8c24478539
 graphical-build-guide/flight-phases/WBS.md: 9038ee40ce
-tools/auw_ledger.py: 120ef7d6cf
+tools/auw_ledger.py: b566a1a959
 tools/flight_envelope_endurance.py: ca7e5b160e
 -->
 <!-- markdownlint-disable MD033 MD036 MD041 -->
@@ -211,7 +211,7 @@ aircraft with PACE (Primary / Alternate / Contingency / Emergency) failover [roo
 | Rated thrust per fan | 5.22 lbf (83.60 ozf, 2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle | [REF-EDF-003] second sheet |
 | Total nacelle thrust | 18.81 lbf (8,532 gf, 83.7 N) — includes the 0.9 tandem factor (ASSUMED until a thrust-stand test) | `current-specification/flight_limits.json` |
 | Battery | 6S, two cells (4.4 Ah pair) on a payload mission | `docs/flight_envelope.md`; `docs/BATTERY_SPLIT_OPTIONS.md` |
-| AUW, two cells + 8.0 oz payload | 15.67 lbm (7,110 g) — **provisional** | `docs/flight_envelope.md` |
+| AUW, two cells + 8.0 oz payload | 15.67 lbm (7,108 g) — **provisional** | `docs/flight_envelope.md` |
 | T/W, two cells + payload | 1.20 (design floor 1.2) | computed |
 | Nacelle tilt range | −5° to +135° (140° span); **0° = horizontal (cruise), 90° = vertical (hover)** | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Payload | 8.0 oz (226.8 g) in a 4 in × 3 in × 3 in (102 × 76 × 76 mm) bay | `README.md` |
@@ -891,8 +891,8 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 <!-- AUTO:performance -->
 | Parameter | Value | Status |
 | --- | --- | --- |
-| AUW, two cells + payload | 15.67 lbm (7,110 g) | Provisional |
-| AUW, two cells, no payload | 15.17 lbm (6,883 g) | Provisional |
+| AUW, two cells + payload | 15.67 lbm (7,108 g) | Provisional |
+| AUW, two cells, no payload | 15.17 lbm (6,882 g) | Provisional |
 | T/W (payload / no payload) | 1.20 / 1.24 | Computed; includes the 0.9 tandem factor |
 | Hover current, two cells + payload | 199 A planning (191 A nominal) | Computed |
 | Hover endurance to RTH trigger | 56 s planning (66 s nominal) with payload; 58 s / 69 s without | Computed |
@@ -946,7 +946,7 @@ The manual shall not be released for flight while any gate below is open.
 
 | # | Blocker | Effect on this manual |
 | --- | --- | --- |
-| 1 | Mass truth: AUW may exceed <!--V:auw_pl_g-->7,110<!--/V--> g; T/W may be below <!--V:tw_floor-->1.2<!--/V--> | Ch. 1, 3, 5, 14 |
+| 1 | Mass truth: AUW may exceed <!--V:auw_pl_g-->7,108<!--/V--> g; T/W may be below <!--V:tw_floor-->1.2<!--/V--> | Ch. 1, 3, 5, 14 |
 | 2 | Nozzle drive datum | Ch. 2.2, 12.8 |
 | 3 | Tilt actuator and non-self-locking train | Ch. 2.2, 12.8 |
 | 4 | Landing gear not cleared | Ch. 2.1, 8.4 |

@@ -661,17 +661,40 @@ def printed_items() -> list[Item]:
     return items
 
 
+def _nacelle_local_pod() -> Path:
+    """The published (hull-baked) starboard pod brought back to its nacelle-local frame, which
+    nacelle_mass_cg_64 needs for the CG (volume, so mass, is frame-free)."""
+    import tempfile
+    import nacelle64_assembly_check as asm  # noqa: PLC0415
+    import trimesh  # noqa: PLC0415
+    pod = trimesh.load(REPO / "airframe/stls/nacelles/nacelle_stbd_64mm.stl", force="mesh")
+    pod.apply_transform(asm.hull_to_local("stbd"))
+    out = Path(tempfile.mkdtemp(prefix="ledger_pod_")) / "pod_local.stl"
+    pod.export(out)
+    return out
+
+
 def nacelle_items() -> list[Item]:
+    """Each nacelle at its measured CG in HOVER (tilt 90, intake up; owner 2026-12-27: model the
+    offset).  Nacelle-local (x tilt axis, y ventral, z aft from the intake) maps to hull
+    (x, -z, -y) in cruise and, nose-up 90 deg, to (x, -y, -(z - PIVOT_Z)) about the pivot: a CG
+    dorsal of the axis sits AFT of it in hover.  Port mirrors x."""
     items = []
-    pod = REPO / "airframe/stls/nacelles/nacelle_stbd_64mm.stl"
-    total = nac64.roll_up(pod)["total_g"]
+    pod = _nacelle_local_pod()
+    ru = nac64.roll_up(pod)
+    total = ru["total_g"]
+    lat = nac64.lateral(pod, total)
+    dz = ru["cg_z"] - nac64.PIVOT_Z_SET
     i_own = I_NACELLE_KGM2 * 1e9                       # g.mm^2, tilt (X) axis
     for side, p in PIVOT.items():
+        sx = 1.0 if side == "stbd" else -1.0
+        off = np.array([sx * lat["cg_x_mm"], -lat["cg_y_mm"], -dz])
         inertia = np.diag([i_own, i_own, i_own])       # pitch term is the one used
         items.append(Item(f"Nacelle {side} rotating assembly (64 mm)", "NACELLE",
-                          total, p, inertia,
-                          "tools/nacelle_mass_cg_64.py roll-up at the hull pivot",
-                          "NACELLE"))
+                          total, np.asarray(p, float) + off, inertia,
+                          "tools/nacelle_mass_cg_64.py roll-up; hover CG offset from the pivot "
+                          f"(x {off[0]:+.2f}, y {off[1]:+.2f}, z {off[2]:+.2f} mm; cross-axis "
+                          "part ESTIMATE, lateral())", "NACELLE"))
     # OD-17 option D, re-baked 2026-11-21 (S3 NAC-64-REBAKE): the published pod now carries the
     # moved joint's collar boss, so the 20.8 g "render delta" is measured in the roll-up above and
     # is retired here.  The 0.91 in (23 mm) of extra CF spar is NOT in the BOM yet (SPAR-CF-20X16

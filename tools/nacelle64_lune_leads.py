@@ -203,22 +203,53 @@ def tube_mask(paths, shape) -> np.ndarray:
 
 
 def plan_lead(V, D, dy, dz, done):
-    from scipy.interpolate import splev, splprep  # noqa: PLC0415
-    from skimage.graph import MCP_Geometric  # noqa: PLC0415
+    """Smoothest lead from the lune to a feed gallery that keeps every clearance.
+
+    Tries the original corridor (cost weight 4, first gallery voxel reached) and, since the
+    2026-12-27 pivot shift to 104.55 mm left the ventral lead short of the bend rule at its
+    gallery entry, a centre-hugging corridor (weight 25) aimed 4 mm inside the gallery, so the
+    spline turns inside it.  The best bend that passes wins."""
+    from scipy import ndimage  # noqa: PLC0415
 
     goal = V["gal"]
     ok, marg = allowed(V, D, goal, tube_mask(done, goal.shape) if done else None)
     start = idx((X0 - 1.5, dy, PZ + dz))
     ok[start] = True
-    mcp = MCP_Geometric(np.where(ok, 1.0 + 4.0 / (1.0 + marg), np.inf))
+    inside = ndimage.distance_transform_edt(goal) * PITCH
+    best = None
+    for weight, depth in ((4.0, 0.0), (25.0, 4.0)):
+        c = _smooth_lead(ok, marg, goal, inside, start, dy, dz, weight, depth)
+        if c is not None and (best is None or c[0] > best[0]):
+            best = c
+    if best is None:
+        raise RuntimeError("no smooth path keeps the bend radius and clearances")
+    c = best[1]
+    if not goal[idx(c[-1])]:                              # finish inside the gallery
+        t = (c[-1] - c[-2]) / np.linalg.norm(c[-1] - c[-2])
+        c = np.vstack([c, c[-1] + t * 2.0])
+    return c
+
+
+def _smooth_lead(ok, marg, goal, inside, start, dy, dz, weight, depth):
+    from scipy.interpolate import splev, splprep  # noqa: PLC0415
+    from skimage.graph import MCP_Geometric  # noqa: PLC0415
+
+    mcp = MCP_Geometric(np.where(ok, 1.0 + weight / (1.0 + marg), np.inf))
     cum, _ = mcp.find_costs([start])
     gi = np.argwhere(goal)
     gi = gi[np.isfinite(cum[tuple(gi.T)])]
     if not len(gi):
         raise RuntimeError("no path from the lune to a feed gallery")
+    if depth > 0:
+        gi = gi[inside[tuple(gi.T)] >= depth]
+        if not len(gi):
+            return None
     p = np.array([pt(q) for q in mcp.traceback(tuple(gi[np.argmin(cum[tuple(gi.T)])]))])
-    k = next(i for i, x in enumerate(p) if goal[idx(x)])
-    q = string_pull(ok, p[:min(len(p), k + 12)])          # about 6 mm into the gallery
+    if depth > 0:
+        q = string_pull(ok, p)
+    else:
+        k = next(i for i, x in enumerate(p) if goal[idx(x)])
+        q = string_pull(ok, p[:min(len(p), k + 12)])      # about 6 mm into the gallery
     q = np.vstack([[X0 + 30, dy, PZ + dz], [X0 + 14, dy, PZ + dz], [X0 + 2, dy, PZ + dz], q])
     dense = []
     for u, v in zip(q[:-1], q[1:]):
@@ -228,7 +259,7 @@ def plan_lead(V, D, dy, dz, done):
     dense = np.array(dense + [q[-1]])
     w = np.where(dense[:, 0] > X0 - 1, 20.0, 1.0)         # hold the spar part on the lune line
     best = None
-    for s in (3, 5, 8, 10, 15, 20, 30, 40, 60, 80, 120, 160):
+    for s in (3, 5, 8, 10, 15, 20, 25, 28, 30, 40, 60, 80, 120, 160):
         tck, _ = splprep(dense.T, s=s, w=w)
         c = np.array(splev(np.linspace(0, 1, 700), tck)).T
         if any(not okp(ok, x) for x in c[c[:, 0] < X0 - 1.0]):
@@ -239,13 +270,7 @@ def plan_lead(V, D, dy, dz, done):
         r = float(bend_radius(c)[5:-5].min())
         if r >= R_MIN and (best is None or r > best[0]):
             best = (r, c)
-    if best is None:
-        raise RuntimeError("no smooth path keeps the bend radius and clearances")
-    c = best[1]
-    if not goal[idx(c[-1])]:                              # finish inside the gallery
-        t = (c[-1] - c[-2]) / np.linalg.norm(c[-1] - c[-2])
-        c = np.vstack([c, c[-1] + t * 2.0])
-    return c
+    return best
 
 
 def plan_servo_stub(V, D):
