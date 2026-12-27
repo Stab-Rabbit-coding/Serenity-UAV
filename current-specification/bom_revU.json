@@ -274,7 +274,7 @@
       "Supplier_PN_or_Search": "serenity/kicad/ TACCO gerbers + BOM",
       "Est_Unit_Price_USD": "105.00",
       "Est_Total_Price_USD": "315.00",
-      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see TODO §avionics. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see avionics/WBS.md. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
     },
     {
       "Ref": "RCRS-49",
@@ -313,7 +313,7 @@
       "Supplier_PN_or_Search": "serenity/kicad/ TACCO gerbers + BOM",
       "Est_Unit_Price_USD": "105.00",
       "Est_Total_Price_USD": "315.00",
-      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see TODO §avionics. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see avionics/WBS.md. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
     },
     {
       "Ref": "Commo",
@@ -323,7 +323,7 @@
       "Unit_Mass_g": "20",
       "Total_Mass_g": "40",
       "Supplier": "JLCPCB (fab from project gerbers)",
-      "Supplier_PN_or_Search": "Commo gerbers (redesign pending — see TODO §avionics)",
+      "Supplier_PN_or_Search": "Commo gerbers (redesign pending — see avionics/WBS.md)",
       "Est_Unit_Price_USD": "32.00",
       "Est_Total_Price_USD": "64.00",
       "Notes": "Commo XCVR sub-module — River's Room + Simon's Medbay only (Rev R1). LoRa RFM95W added (moved from TACCO); P1+P2 socket rails replace JST GH 6P for clean board-to-board stacking on XO passthrough rails. RF Z0=52.26Ohm PASS. PCB redesign required. Gerbers pending DRC."
@@ -417,7 +417,7 @@
       "Supplier_PN_or_Search": "avionics/kicad/ Flight Engineer gerbers + BOM",
       "Est_Unit_Price_USD": "65.00",
       "Est_Total_Price_USD": "65.00",
-      "Notes": "Rev A1: 6V/5A TPS54540 servo BEC removed; replaced with 5V/3A servo output from third TPS54620 instance sharing 5V rail (DS3218MG operates 4.8-7.4V; ~21 kg·cm at 5V vs 25 kg·cm at 6V — adequate for nacelle tilt loads with safety margin). Dual redundant 5V avionics SMPS retained. 5x INA226 current sense (0x40-0x44). BQ76930 cell monitor 0x08. 150A MAXI main fuse + 4x40A mini ESC fuses. PCB redesign required — see TODO §avionics. [Rev T mass correction: BOM carried 75 g (stale); the board's own documented populated-assembly mass is ~158 g bare (avionics/kicad/FlightEngineer/FlightEngineer.md:713-733: bare PCB ~32g + connectors ~24g + fuse holders/fuses ~15g + 5x INA226 ~1g + BQ76930 ~1g + 3x TPS546xx ~3g + passives ~10g + 5x shunts ~5g + MOSFET ~1g + C_DEC1-4 electrolytics ~16g + CM_ESC1-4/CM2 chokes ~50g); installed with the EMI enclosure/lid/gasket/glands/standoffs the doc gives ~278 g -- this BOM row carries the bare populated-PCB-assembly figure (158 g), consistent with how Pilot/TACCO/Commo are listed (no separate enclosure row exists for any of them either).]"
+      "Notes": "Rev A1: 6V/5A TPS54540 servo BEC removed; replaced with 5V/3A servo output from third TPS54620 instance sharing 5V rail (DS3218MG operates 4.8-7.4V; ~21 kg·cm at 5V vs 25 kg·cm at 6V — adequate for nacelle tilt loads with safety margin). Dual redundant 5V avionics SMPS retained. 5x INA226 current sense (0x40-0x44). BQ76930 cell monitor 0x08. 150A MAXI main fuse + 4x40A mini ESC fuses. PCB redesign required — see avionics/WBS.md. [Rev T mass correction: BOM carried 75 g (stale); the board's own documented populated-assembly mass is ~158 g bare (avionics/kicad/FlightEngineer/FlightEngineer.md:713-733: bare PCB ~32g + connectors ~24g + fuse holders/fuses ~15g + 5x INA226 ~1g + BQ76930 ~1g + 3x TPS546xx ~3g + passives ~10g + 5x shunts ~5g + MOSFET ~1g + C_DEC1-4 electrolytics ~16g + CM_ESC1-4/CM2 chokes ~50g); installed with the EMI enclosure/lid/gasket/glands/standoffs the doc gives ~278 g -- this BOM row carries the bare populated-PCB-assembly figure (158 g), consistent with how Pilot/TACCO/Commo are listed (no separate enclosure row exists for any of them either).]"
     },
     {
       "Ref": "FUSE-MAIN-150A",
@@ -2510,7 +2510,7 @@
       "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): web Y 4..97.5, feet (10.6/124.09), (40/124.09), (64/77); board rails outboard of the web at Y 55..97.9 / Z 83..119.5 (T5d-2: the T5b rails ran through the worm); worm/collar slot (T5d-3); face plate flat-bottomed at the motor underside. Exported volume x 1.05 g/cm3. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad PART=bracket SIDE=+/-1; mass = STL volume 18,291 mm3 x 1.05 g/cm3 as-printed. 3 x M3 heat-set + M3x8 SHCS per side (into the shell's T5 foot bosses), 2 x M3x6 to the gearmotor face. Print web DOWN, 4 perimeters, 40% gyroid. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 18.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): web Y 4..97.5, feet (10.6/124.09), (40/124.09), (64/77); board rails outboard of the web at Y 55..97.9 / Z 83..119.5 (T5d-2: the T5b rails ran through the worm); worm/collar slot (T5d-3); face plate flat-bottomed at the motor underside. Exported volume x 1.05 g/cm3. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad PART=bracket SIDE=+/-1; mass = STL volume 18,291 mm3 x 1.05 g/cm3 as-printed. 3 x M3 heat-set + M3x8 SHCS per side (into the shell's T5 foot bosses), 2 x M3x6 to the gearmotor face. Print web DOWN, 4 perimeters, 40% gyroid. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.4 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TILT-WORM",
@@ -2631,16 +2631,68 @@
     },
     {
       "Ref": "PRINT-NODE-SADDLE",
-      "Description": "node_saddle.stl -- avionics node saddle for a pouch-wrapped PB2I + cape, bolts to the battery cradle aft wall (4 x M3)",
+      "Description": "Aft node hanger set (one per node N2, N4): cargo_node_carrier.stl, cargo_node_hanger_fwd.stl, cargo_node_hanger_aft.stl; print the N4 set mirrored",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "8",
-      "Total_Mass_g": "16",
+      "Unit_Mass_g": "11.8",
+      "Total_Mass_g": "23.6",
       "Supplier": "In-house 3D print",
-      "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
+      "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): aft nodes moved to Y 99.5..121.5 (were 89.5..111.5) so the tilt-controller boards clear them; saddles on the cradle aft wall now need a 13 mm reach or a floor-standing design -- SCAD still NOT AUTHORED. Rev T5c 2026-09-15: N2 FC2 port / N4 FC3 stbd at Y 89.5..111.5, Z 87..124 (docs/CARGO_SECTION_LAYOUT.md 3a). SCAD NOT YET AUTHORED -- envelope proven in tools/cargo_layout_fit.py; mass estimate."
+      "Notes": "2026-12-27 (S9 NODE-SADDLE): slide-in carrier for the bare PB2-I + cape, hung from the dorsal antenna cup floor, 4 x #2-56 flat screws and nuts, 1 x #2-56 lock screw from below; tools/cargo_bay_mounts_check.py PASS. Replaces the never-authored pouch saddle on the retired battery cradle. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 12.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+    },
+    {
+      "Ref": "PRINT-CARGO-OBSERVER-MOUNT",
+      "Description": "cargo_observer_mount.stl: open frame that stands the 46 x 58 mm Cargo Observer on the belly panel",
+      "Category": "Printed Part",
+      "Qty": "1",
+      "Unit_Mass_g": "4",
+      "Total_Mass_g": "4",
+      "Supplier": "In-house 3D print",
+      "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "2026-12-27 (S9 OBS-CARGO): replaces the cargo_vera_faraday shield can (owner dropped EMI hardening off the PCBs). 3 x #2-56 to the board, 3 x #2-56 to the panel."
+    },
+    {
+      "Ref": "PRINT-ARMING-PLUG",
+      "Description": "Roof arming plug prints: arming_plug_cap.stl (flush roof panel) and arming_plug_socket.stl (fixed under the head roof)",
+      "Category": "Printed Part",
+      "Qty": "1",
+      "Unit_Mass_g": "25.7",
+      "Total_Mass_g": "25.7",
+      "Supplier": "In-house 3D print",
+      "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "2026-12-27 (ARM-PLUG, owner): layout only; do not print until the contact sizes are verified."
+    },
+    {
+      "Ref": "CONN-ARMING-SOCKET",
+      "Description": "Amphenol RADSOK 5.7 mm knurled busbar socket, 120 A -- roof arming plug",
+      "Category": "Connector",
+      "Qty": "4",
+      "Unit_Mass_g": "0",
+      "Total_Mass_g": "0",
+      "Supplier": "DigiKey",
+      "Supplier_PN_or_Search": "10-737503-001",
+      "Est_Unit_Price_USD": "8.45",
+      "Est_Total_Price_USD": "33.80",
+      "Notes": "CANDIDATE 2026-12-27 [REF-CONN-RADSOK-001]; not approved for purchase. Mass is in the ledger gap row (ESTIMATE)."
+    },
+    {
+      "Ref": "CONN-ARMING-PIN",
+      "Description": "Amphenol RADSOK 5.7 mm solder pin, 17.8 mm mating length -- roof arming plug",
+      "Category": "Connector",
+      "Qty": "4",
+      "Unit_Mass_g": "0",
+      "Total_Mass_g": "0",
+      "Supplier": "DigiKey",
+      "Supplier_PN_or_Search": "10-737585-178",
+      "Est_Unit_Price_USD": "5.79",
+      "Est_Total_Price_USD": "23.16",
+      "Notes": "CANDIDATE 2026-12-27 [REF-CONN-RADSOK-001]; not approved for purchase. Mass is in the ledger gap row (ESTIMATE)."
     },
     {
       "Ref": "PRINT-CHIN-SHELF",

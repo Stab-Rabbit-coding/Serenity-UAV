@@ -1248,6 +1248,23 @@
       ],
       "archived": false
     },
+    "airframe/openscad/fuselage/cargo/cargo_node_hanger.scad": {
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place.",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/fuselage/cargo/cargo_observer_mount.scad": {
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place.",
+      "tags": [
+        "cad-mesh",
+        "emi-hardening",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/fuselage/cargo/cargo_sect_shell24.scad": {
       "description": "cargo_sect_shell24.scad",
       "tags": [
@@ -1263,15 +1280,6 @@
       "tags": [
         "cad-mesh",
         "security",
-        "structural"
-      ],
-      "archived": false
-    },
-    "airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad": {
-      "description": "cargo_vera_faraday.scad -- Rev S1 (2026-07-12)",
-      "tags": [
-        "cad-mesh",
-        "emi-hardening",
         "structural"
       ],
       "archived": false
@@ -2591,6 +2599,22 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/arming_plug_cap.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/arming_plug_socket.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/battery_tray.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -2697,6 +2721,38 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_node_carrier.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_observer_mount.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -2715,14 +2771,6 @@
     },
     "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl": {
       "description": "STL mesh (binary)",
-      "tags": [
-        "cad-mesh",
-        "structural"
-      ],
-      "archived": false
-    },
-    "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2903,7 +2951,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_bracket_port.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_bracket_port",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2911,7 +2959,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_bracket_stbd.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_bracket_stbd",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2919,7 +2967,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_wheel.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_wheel",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2927,7 +2975,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_worm.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_worm",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2935,7 +2983,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_brake_guide.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2943,7 +2991,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_brake_guide_stbd.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -3299,7 +3347,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/landing-gear/lg_r6_3_0in_hull_legs.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "landing-gear",
@@ -3308,7 +3356,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/landing-gear/lg_r6_3_0in_hull_stance.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "landing-gear",
@@ -4174,7 +4222,8 @@
       "description": "archives/ \u2014 compacted",
       "tags": [
         "archive",
-        "documentation"
+        "documentation",
+        "emi-hardening"
       ],
       "archived": true
     },
@@ -4236,6 +4285,13 @@
     },
     "archives/rev-T-frozen.tar.gz": {
       "description": "\b\u0000\u0000\u0000\u0000\u0000\u0002r\u001bYv.k<",
+      "tags": [
+        "archive"
+      ],
+      "archived": true
+    },
+    "archives/rev-U-cargo-observer-can-2026-12-27.tar.gz": {
+      "description": "nd\u0004o6:}\u0018A\u0010-PKW6$#.=K;\u0001\u0007[\u0014Tp`a\\\u00004F,w)\u0015Ad\u04fbEH,0Q",
       "tags": [
         "archive"
       ],
@@ -10817,7 +10873,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (274 items)",
+      "description": "Bill of materials, CSV (278 items)",
       "tags": [
         "bom",
         "specification"
@@ -10825,7 +10881,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (268 items)",
+      "description": "Bill of materials, JSON (272 items)",
       "tags": [
         "bom",
         "specification"
@@ -11990,6 +12046,13 @@
       ],
       "archived": false
     },
+    "docs/figures/arming_plug.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/battery_bay_twin_tray.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -12325,6 +12388,13 @@
       "archived": false
     },
     "docs/figures/brief_s7_pawl_options.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/fuselage_feed_route.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18000,6 +18070,14 @@
       ],
       "archived": false
     },
+    "tools/cargo_bay_mounts_check.py": {
+      "description": "cargo_bay_mounts_check.py -- fit and strength of the S9 cargo bay mounts (hull frame, mm).",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/cargo_bulkhead_context.py": {
       "description": "In-context fit of the port and starboard cargo-bay bulkheads (side walls).",
       "tags": [
@@ -18016,7 +18094,7 @@
       "archived": false
     },
     "tools/cargo_layout_fit.py": {
-      "description": "Python script",
+      "description": "cargo_layout_fit.py -- measure a proposed cargo-section equipment layout",
       "tags": [
         "build-tooling"
       ],
@@ -18269,6 +18347,13 @@
       ],
       "archived": false
     },
+    "tools/fuselage_feed_route.py": {
+      "description": "fuselage_feed_route.py -- 10 AWG nacelle feeds and nav-light leads inside the hull (mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/gear_box_concept_fit.py": {
       "description": "Contour the canonical gear-box concept to the wing root (plan 2026-11-01-001).",
       "tags": [
@@ -18335,6 +18420,13 @@
       ],
       "archived": false
     },
+    "tools/generate_arming_plug.py": {
+      "description": "generate_arming_plug.py -- roof arming plug and socket above the head packs (hull frame, mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/generate_lg_a1b_housing.py": {
       "description": "Place the LG Option A1b flank-housing envelope at the fore corners.",
       "tags": [
@@ -18358,7 +18450,7 @@
       "archived": false
     },
     "tools/hover_trim_rcs.py": {
-      "description": "hover_trim_rcs.py -- hover pitch trim, RCS jet authority, CG window and the tilt-vectoring",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -20179,6 +20271,7 @@
       "docs/electrical_fault_margins.md",
       "docs/failsafe_thresholds.md",
       "docs/feedback-sweep/state.yml",
+      "docs/figures/arming_plug.png",
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/belly_panel_fastener_fit.png",
       "docs/figures/belly_panel_mark.png",
@@ -20226,6 +20319,7 @@
       "docs/figures/brief_s7_pawl_checks.png",
       "docs/figures/brief_s7_pawl_layout.png",
       "docs/figures/brief_s7_pawl_options.png",
+      "docs/figures/fuselage_feed_route.png",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
       "docs/figures/nacelle64_bay_stud_interaction.png",
@@ -20745,13 +20839,14 @@
       "airframe/README.md",
       "airframe/TODO.md",
       "airframe/fuselage-joints/WBS.md",
+      "airframe/openscad/fuselage/cargo/cargo_observer_mount.scad",
       "airframe/openscad/fuselage/cargo/cargo_sect_shell24.scad",
-      "airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad",
       "airframe/openscad/fuselage/rcrs49_wire_post.scad",
       "airframe/openscad/nacelles/nacelle_trunnion_64mm.scad",
       "airframe/placeholders/faraday/Far_EMI_vent_40x40x6mm.stl",
       "airframe/placeholders/generate_placeholders.py",
       "airframe/wings-nacelles/tilt-spar/WBS.md",
+      "archives/README.md",
       "avionics/AGENTS.md",
       "avionics/README.md",
       "avionics/TODO.md",
@@ -21060,6 +21155,7 @@
       "tools/TOOL_REFERENCE.md",
       "tools/add_landing_gear_bosses.py",
       "tools/build_landing_gear_views.py",
+      "tools/cargo_bay_mounts_check.py",
       "tools/cargo_bulkhead_context.py",
       "tools/gen_build_guide_cards.py",
       "tools/generate_lg_bays.py",
@@ -21410,9 +21506,10 @@
       "airframe/openscad/fuselage/cargo/cargo_context_sections.scad",
       "airframe/openscad/fuselage/cargo/cargo_door_hinge_params.scad",
       "airframe/openscad/fuselage/cargo/cargo_layout_t5_params.scad",
+      "airframe/openscad/fuselage/cargo/cargo_node_hanger.scad",
+      "airframe/openscad/fuselage/cargo/cargo_observer_mount.scad",
       "airframe/openscad/fuselage/cargo/cargo_sect_shell24.scad",
       "airframe/openscad/fuselage/cargo/cargo_spar_drive.scad",
-      "airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad",
       "airframe/openscad/fuselage/cargo/chin_node_shelf.scad",
       "airframe/openscad/fuselage/cargo/door_latch_mechanism.scad",
       "airframe/openscad/fuselage/cargo/gateway_door_tray.scad",
@@ -21568,6 +21665,8 @@
       "airframe/stls/coupons/pa12cf_coupon_flap_component_fatigue.stl",
       "airframe/stls/coupons/pa12cf_coupon_insert.stl",
       "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
+      "airframe/stls/fuselage/arming_plug_cap.stl",
+      "airframe/stls/fuselage/arming_plug_socket.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -21581,10 +21680,13 @@
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_carrier.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl",
+      "airframe/stls/fuselage/cargo/cargo_observer_mount.stl",
       "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
-      "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_clutch_collar.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
@@ -21830,9 +21932,10 @@
       "airframe/openscad/fuselage/cargo/cargo_context_sections.scad",
       "airframe/openscad/fuselage/cargo/cargo_door_hinge_params.scad",
       "airframe/openscad/fuselage/cargo/cargo_layout_t5_params.scad",
+      "airframe/openscad/fuselage/cargo/cargo_node_hanger.scad",
+      "airframe/openscad/fuselage/cargo/cargo_observer_mount.scad",
       "airframe/openscad/fuselage/cargo/cargo_sect_shell24.scad",
       "airframe/openscad/fuselage/cargo/cargo_spar_drive.scad",
-      "airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad",
       "airframe/openscad/fuselage/cargo/chin_node_shelf.scad",
       "airframe/openscad/fuselage/cargo/door_latch_mechanism.scad",
       "airframe/openscad/fuselage/cargo/gateway_door_tray.scad",
@@ -21986,6 +22089,8 @@
       "airframe/stls/coupons/pa12cf_coupon_flap_component_fatigue.stl",
       "airframe/stls/coupons/pa12cf_coupon_insert.stl",
       "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
+      "airframe/stls/fuselage/arming_plug_cap.stl",
+      "airframe/stls/fuselage/arming_plug_socket.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -21998,10 +22103,13 @@
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_carrier.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl",
+      "airframe/stls/fuselage/cargo/cargo_observer_mount.stl",
       "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
-      "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_clutch_collar.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
@@ -22772,6 +22880,7 @@
       "archives/loose-zips.tar.gz",
       "archives/rev-T-and-earlier.tar.gz",
       "archives/rev-T-frozen.tar.gz",
+      "archives/rev-U-cargo-observer-can-2026-12-27.tar.gz",
       "archives/rev-U-g1-esc-covers-2026-12-01.tar.gz",
       "archives/rev-U-nozzle-print-meshes-2026-12-01.tar.gz",
       "archives/root-readme-deep-dive-2026-08-03.tar.gz",
@@ -24414,6 +24523,7 @@
       "tools/build_landing_gear_views.py",
       "tools/build_pm_data.py",
       "tools/cargo_bay_envelope.py",
+      "tools/cargo_bay_mounts_check.py",
       "tools/cargo_bulkhead_context.py",
       "tools/cargo_duct_layout_fit.py",
       "tools/cargo_layout_fit.py",
@@ -24451,6 +24561,7 @@
       "tools/fdm_whatif.py",
       "tools/flight_envelope_endurance.py",
       "tools/frame_inventory.py",
+      "tools/fuselage_feed_route.py",
       "tools/gear_box_concept_fit.py",
       "tools/gear_box_hull_merge.py",
       "tools/gen_bay_a_fwd_mounts.py",
@@ -24460,6 +24571,7 @@
       "tools/gen_head_cell_rail.py",
       "tools/gen_part_drawings.py",
       "tools/gen_todo_from_wbs.py",
+      "tools/generate_arming_plug.py",
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
       "tools/head_layout_fit.py",

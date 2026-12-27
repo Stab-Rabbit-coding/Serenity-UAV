@@ -89,9 +89,6 @@ PARTS = [
     # Batch D
     ("D", "cargo_cradle_autolatch",
      "fuselage/cargo/cargo_cradle_autolatch.stl", 1.0, 25, False, ""),
-    ("D", "cargo_vera_faraday", "fuselage/cargo/cargo_vera_faraday.stl", 1.0, 25, False,
-     "KNOWN DEFECT: lid body floats ~9mm above base in source STL -- reposition "
-     "in slicer/GUI before printing (see mesh-integrity report). Sliced as-is here."),
     # Rev U: the 50 mm nacelle parts that were listed in batches E-I are archived
     # (archives/rev-T-frozen.tar.gz).  64 mm parts below; bed is 150 x 150 x 150 mm.
     # Batch E -- nozzle (throat/ring are handed: print one of each side)

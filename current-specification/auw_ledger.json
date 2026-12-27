@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 87321756.902127,
-   "T_W": 0.922386,
+   "I_pitch_gmm2": 88232044.824403,
+   "T_W": 0.90257,
    "cg": [
-    -0.292355,
-    355.627516,
-    152.714193
+    -0.049948,
+    349.313572,
+    153.893788
    ],
-   "k_pitch_mm": 113.459675,
-   "mass_g": 6783.274574
+   "k_pitch_mm": 112.817758,
+   "mass_g": 6932.205251
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 87761555.727446,
-   "T_W": 0.909118,
+   "I_pitch_gmm2": 88622080.558168,
+   "T_W": 0.889862,
    "cg": [
-    -0.28815,
-    355.096322,
-    153.236156
+    -0.049245,
+    348.88253,
+    154.388086
    ],
-   "k_pitch_mm": 112.923975,
-   "mass_g": 6882.274574
+   "k_pitch_mm": 112.268025,
+   "mass_g": 7031.205251
   },
   "hover_4000": {
-   "I_pitch_gmm2": 85247627.602128,
-   "T_W": 0.940098,
+   "I_pitch_gmm2": 86091067.166743,
+   "T_W": 0.919522,
    "cg": [
-    -0.297969,
-    355.631209,
-    156.723487
+    -0.050886,
+    349.198595,
+    157.837484
    ],
-   "k_pitch_mm": 113.175295,
-   "mass_g": 6655.474574
+   "k_pitch_mm": 112.482241,
+   "mass_g": 6804.405251
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94891307.627174,
-   "T_W": 0.937563,
+   "I_pitch_gmm2": 94947119.766855,
+   "T_W": 0.917096,
    "cg": [
-    -0.297166,
-    346.325088,
-    157.002948
+    -0.050752,
+    340.112595,
+    158.107905
    ],
-   "k_pitch_mm": 119.244185,
-   "mass_g": 6673.474574
+   "k_pitch_mm": 117.970153,
+   "mass_g": 6822.405251
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094891,
-  "I_lbm_in2": 324.260174,
+  "I_kg_m2": 0.094947,
+  "I_lbm_in2": 324.450894,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.694653
+  "k_pitch_in": 4.644494
  },
  "rows_hover": [
   {
@@ -381,24 +381,132 @@
   },
   {
    "cg": [
-    51.7,
-    354.3,
-    183.3
+    -31.6,
+    402.0,
+    185.6
    ],
    "kind": "PRINT",
-   "mass_g": 17.72,
+   "mass_g": 3.72,
+   "name": "cargo_node_carrier",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    31.6,
+    402.0,
+    185.6
+   ],
+   "kind": "PRINT",
+   "mass_g": 3.72,
+   "name": "cargo_node_carrier",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S9 2026-12-27: mirror of the N2 mesh centroid"
+  },
+  {
+   "cg": [
+    -33.9,
+    382.5,
+    208.2
+   ],
+   "kind": "PRINT",
+   "mass_g": 3.62,
+   "name": "cargo_node_hanger_fwd",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    33.9,
+    382.5,
+    208.2
+   ],
+   "kind": "PRINT",
+   "mass_g": 3.62,
+   "name": "cargo_node_hanger_fwd",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S9 2026-12-27: mirror of the N2 mesh centroid"
+  },
+  {
+   "cg": [
+    -33.6,
+    419.0,
+    204.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 4.49,
+   "name": "cargo_node_hanger_aft",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    33.6,
+    419.0,
+    204.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 4.49,
+   "name": "cargo_node_hanger_aft",
+   "ref": "PRINT-NODE-SADDLE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S9 2026-12-27: mirror of the N2 mesh centroid"
+  },
+  {
+   "cg": [
+    2.3,
+    408.1,
+    110.2
+   ],
+   "kind": "PRINT",
+   "mass_g": 4.02,
+   "name": "cargo_observer_mount",
+   "ref": "PRINT-CARGO-OBSERVER-MOUNT",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    0.0,
+    173.6,
+    246.9
+   ],
+   "kind": "PRINT",
+   "mass_g": 6.64,
+   "name": "arming_plug_cap",
+   "ref": "PRINT-ARMING-PLUG",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    0.0,
+    175.0,
+    231.9
+   ],
+   "kind": "PRINT",
+   "mass_g": 19.04,
+   "name": "arming_plug_socket",
+   "ref": "PRINT-ARMING-PLUG",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    51.4,
+    368.4,
+    182.1
+   ],
+   "kind": "PRINT",
+   "mass_g": 17.73,
    "name": "tilt_actuator_bracket_port",
    "ref": "PRINT-TILT-BRACKET",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
-    -51.7,
-    354.3,
-    183.3
+    -51.4,
+    368.4,
+    182.1
    ],
    "kind": "PRINT",
-   "mass_g": 17.72,
+   "mass_g": 17.73,
    "name": "tilt_actuator_bracket_stbd",
    "ref": "PRINT-TILT-BRACKET",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -406,7 +514,7 @@
   {
    "cg": [
     44.6,
-    352.6,
+    365.3,
     182.1
    ],
    "kind": "PRINT",
@@ -418,7 +526,7 @@
   {
    "cg": [
     -44.6,
-    352.6,
+    365.3,
     182.1
    ],
    "kind": "PRINT",
@@ -430,7 +538,7 @@
   {
    "cg": [
     44.1,
-    352.3,
+    365.0,
     149.1
    ],
    "kind": "PRINT",
@@ -441,20 +549,20 @@
   },
   {
    "cg": [
-    -45.1,
-    352.3,
+    -44.1,
+    365.0,
     149.1
    ],
    "kind": "PRINT",
    "mass_g": 7.11,
    "name": "tilt_actuator_wheel",
    "ref": "PRINT-TILT-WHEEL",
-   "source": "MEASURED mesh, starboard copy translated dX -89.2 (serenity_assembly.py T5_STBD_DX)"
+   "source": "MEASURED mesh, starboard copy translated dX -88.2 (serenity_assembly.py T5_STBD_DX)"
   },
   {
    "cg": [
     41.5,
-    367.6,
+    380.3,
     181.9
    ],
    "kind": "PRINT",
@@ -466,7 +574,7 @@
   {
    "cg": [
     -41.5,
-    367.6,
+    380.3,
     181.9
    ],
    "kind": "PRINT",
@@ -1017,51 +1125,51 @@
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.4,
+    358.4,
+    188.6
    ],
    "kind": "BOM",
    "mass_g": 158.0,
    "name": "Flight Engineer",
    "ref": "Flight Engineer",
-   "source": "BOM Unit_Mass_g; middle_layout_fit FE_CAN_*"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer modules, 77/23 by volume"
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.5,
+    346.5,
+    185.5
    ],
    "kind": "BOM",
    "mass_g": 8.0,
    "name": "FUSE-MAIN-150A",
    "ref": "FUSE-MAIN-150A",
-   "source": "BOM Unit_Mass_g; middle_layout_fit FE_CAN_*"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.5,
+    346.5,
+    185.5
    ],
    "kind": "BOM",
    "mass_g": 8.0,
    "name": "FUSE-ESC-40A",
    "ref": "FUSE-ESC-40A",
-   "source": "BOM Unit_Mass_g; middle_layout_fit FE_CAN_*"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.5,
+    346.5,
+    185.5
    ],
    "kind": "BOM",
    "mass_g": 10.0,
    "name": "SHUNT-1MOHM",
    "ref": "SHUNT-1MOHM",
-   "source": "BOM Unit_Mass_g; middle_layout_fit FE_CAN_*"
+   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
   },
   {
    "cg": [
@@ -1330,18 +1438,6 @@
   {
    "cg": [
     0.0,
-    416.2,
-    185.6
-   ],
-   "kind": "BOM",
-   "mass_g": 16.46,
-   "name": "PRINT-NODE-SADDLE",
-   "ref": "PRINT-NODE-SADDLE",
-   "source": "BOM Unit_Mass_g (FDM 1.05 basis) x PA12-CF 1.08/1.05; cargo_layout_fit N_AFT_* (FC2/FC3)"
-  },
-  {
-   "cg": [
-    0.0,
     357.7,
     88.0
    ],
@@ -1378,14 +1474,14 @@
   {
    "cg": [
     0.0,
-    395.7,
-    160.0
+    338.0,
+    148.0
    ],
    "kind": "BOM",
-   "mass_g": 80.0,
+   "mass_g": 130.0,
    "name": "WIRE-10AWG",
    "ref": "WIRE-10AWG",
-   "source": "BOM Unit_Mass_g; ESTIMATE: battery (Y 13) -> FE (Y 162) -> nacelles"
+   "source": "BOM Unit_Mass_g; MEASURED run: spar axis and tools/fuselage_feed_route.py"
   },
   {
    "cg": [
@@ -1690,8 +1786,8 @@
   {
    "cg": [
     55.8,
-    382.2,
-    181.2
+    404.0,
+    175.2
    ],
    "kind": "BOM",
    "mass_g": 12.0,
@@ -1702,8 +1798,8 @@
   {
    "cg": [
     -55.8,
-    382.2,
-    181.2
+    404.0,
+    175.2
    ],
    "kind": "BOM",
    "mass_g": 12.0,
@@ -2337,9 +2433,9 @@
   },
   {
    "cg": [
-    -7.5,
+    28.5,
     324.5,
-    195.0
+    110.0
    ],
    "kind": "BOM",
    "mass_g": 52.7,
@@ -2349,9 +2445,9 @@
   },
   {
    "cg": [
-    16.8,
+    -15.2,
     320.5,
-    104.2
+    116.2
    ],
    "kind": "BOM",
    "mass_g": 7.0,
@@ -2361,9 +2457,9 @@
   },
   {
    "cg": [
-    -17.2,
+    -29.2,
     320.5,
-    104.2
+    102.2
    ],
    "kind": "BOM",
    "mass_g": 7.0,
@@ -2373,9 +2469,9 @@
   },
   {
    "cg": [
-    30.8,
-    322.2,
-    100.5
+    5.5,
+    313.8,
+    102.2
    ],
    "kind": "BOM",
    "mass_g": 7.0,
@@ -2481,15 +2577,27 @@
   },
   {
    "cg": [
-    0.0,
-    467.7,
-    158.8
+    0.5,
+    346.5,
+    185.5
    ],
    "kind": "GAP",
    "mass_g": 24.14,
    "name": "FE insulating cover (0.5 mm sheet) + hardware",
    "ref": "GAP",
-   "source": "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet; middle_layout_fit FE_CAN_*"
+   "source": "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet; cargo_duct_layout_fit Flight Engineer power module"
+  },
+  {
+   "cg": [
+    0.0,
+    176.0,
+    230.0
+   ],
+   "kind": "GAP",
+   "mass_g": 66.0,
+   "name": "Roof arming plug: four 5.7 mm contacts, copper bridges and bars",
+   "ref": "GAP",
+   "source": "ESTIMATE: copper 17 g from the model, contacts 49 g from ASSUMED sleeve sizes; no leads; tools/generate_arming_plug.py plug centre"
   },
   {
    "cg": [
@@ -2498,10 +2606,10 @@
     129.6
    ],
    "kind": "GAP",
-   "mass_g": 60.0,
+   "mass_g": 56.0,
    "name": "Cargo Observer node (vision/ToF/laser)",
    "ref": "GAP",
-   "source": "ESTIMATE 60 g -- no BOM row; envelope 76.8 x 70.8 x 20 mm; cargo_layout_fit OBSERVER_*"
+   "source": "ESTIMATE 60 g less the 4.0 g printed mount, now its own row; board not weighed; cargo_layout_fit OBSERVER_*"
   },
   {
    "cg": [
@@ -2673,9 +2781,9 @@
   },
   {
    "cg": [
-    -24.2,
-    320.8,
-    186.5
+    -4.2,
+    346.5,
+    217.2
    ],
    "kind": "GAP",
    "mass_g": 6.0,
@@ -2709,10 +2817,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2416.884,
-  "GAP": 315.1984,
+  "BOM": 2450.426857,
+  "GAP": 377.1984,
   "NACELLE": 2107.888945,
-  "PRINT": 1815.503229
+  "PRINT": 1868.891048
  },
  "thrust_gf": 6256.8,
  "unclassified": []

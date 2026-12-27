@@ -141,6 +141,7 @@ itself, the CF spar tube and 4130/17-4 PH/7075 allowables verification remains o
     - [REF-CONN-001: Samtec TSM series — 0.100in surface-mount terminal strip product data](#ref-conn-001-samtec-tsm-series--0100in-surface-mount-terminal-strip-product-data)
     - [REF-CONN-002: Pixhawk DS-009 — Pixhawk Connector Standard](#ref-conn-002-pixhawk-ds-009--pixhawk-connector-standard)
     - [REF-CONN-003: JST GH series — 1.25 mm pitch wire-to-board connector (eGH)](#ref-conn-003-jst-gh-series--125-mm-pitch-wire-to-board-connector-egh)
+    - [REF-CONN-RADSOK-001: Amphenol RADSOK SMT RADSERT contacts, IDS-86, and RADSOK power connectors, IB-10](#ref-conn-radsok-001-amphenol-radsok-smt-radsert-contacts-ids-86-and-radsok-power-connectors-ib-10)
     - [REF-FAB-001: Sunstone Circuits (ASC Sunstone) — PCB fabrication capabilities and PCB Data Checklist](#ref-fab-001-sunstone-circuits-asc-sunstone--pcb-fabrication-capabilities-and-pcb-data-checklist)
     - [REF-SENSOR-041: BeagleBoard.org PocketBeagle 2 — System Reference Manual (mechanical: board and header dimensions)](#ref-sensor-041-beagleboardorg-pocketbeagle-2--system-reference-manual-mechanical-board-and-header-dimensions)
     - [REF-SENSOR-042: Samtec SSM / SSW / TSW / TSM — .100 in socket and terminal strips (footprint, drawing, qualification)](#ref-sensor-042-samtec-ssm--ssw--tsw--tsm--100-in-socket-and-terminal-strips-footprint-drawing-qualification)
@@ -2144,7 +2145,7 @@ which prints that caveat on every run.
 | **Values applied** | Density 1.08 g/cm³ (ISO 1183); tensile strength 86 ± 6 MPa and elongation 13.7 ± 2.5 % (ISO 527/2, X-Y); flexural strength 160 ± 30 MPa and modulus 5,800 ± 300 MPa (ISO 178, X-Y); notched Izod 11.3 kJ/m² (X-Y), unnotched Izod 4.8 kJ/m² (Z-X); HDT 175 °C at 0.45 MPa (ISO 75); Tg 99 °C; melt 190 °C; UL 94 HB at 1.5 mm; nozzle 260–280 °C, bed 60–70 °C, dry 80–110 °C. Specimens printed at 100 % infill, 90° raster, 290 °C, 45 mm/s. |
 | **Not provided** | Carbon-fiber content on the sheet itself (20 % rests on the product being sold as PA12-CF20, the page the owner took this TDS from); tensile modulus; any Z (build-axis) tensile or flexural value; compressive or bearing strength; CTE; water absorption. |
 
-**Used in:** `tools/fdm_materials.py` (FDM-U1, WBS §0.16), `tools/fdm_whatif.py`, `docs/FDM_U6_MARGIN_RECHECK.md`.
+**Used in:** `tools/fdm_materials.py` (FDM-U1, WBS §0.16), `tools/fdm_whatif.py`, `docs/FDM_U6_MARGIN_RECHECK.md`, `tools/cargo_bay_mounts_check.py`.
 
 ---
 
@@ -3844,6 +3845,16 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 | **Section applied** | Ratings: 1.0 A AC/DC (AWG 26), 50 V AC/DC, -25 to +85 C including temperature rise, conductor AWG 30 to 26, 1.25 mm pitch |
 | **Cited in** | `avionics/kicad/Pilot/docs/Pilot-ICD-External.md` |
 | **Openness / sourcing** | Public catalogue sheet, no NDA. JST is Japan-domiciled |
+
+### REF-CONN-RADSOK-001: Amphenol RADSOK SMT RADSERT contacts, IDS-86, and RADSOK power connectors, IB-10
+
+| Field | Value |
+| --- | --- |
+| **Publisher** | Amphenol Industrial Operations, Nogales, Arizona, USA |
+| **Official access** | <https://amphenol-industrial.com/wp-content/uploads/2024/04/radsok-smt-radsert-ids-86.pdf> and <https://amphenol-industrial.com/wp-content/uploads/amphenol/radsok-power-connectors-ib-10.pdf>, both read 2026-12-27 |
+| **Section applied** | IDS-86 p. 1: 5.7 mm contact rated 120 A; p. 2: busbar knurled socket 10-737503-001, solder pin 10-737585-178, the last three digits are the mating pin length (17.8 mm). IB-10 p. 5 (printed): size 4 (5.7 mm) 120 A; printed p. 6 derating chart, single conductor in free air; printed p. 10: 100+ mating cycles, -40 to 125 C |
+| **Not given** | Sleeve, flange and solder-tail sizes, contact mass, insertion force: requires verification from the part drawings |
+| **Cited in** | `tools/generate_arming_plug.py`, `airframe/fuselage-mid/WBS.md`, `current-specification/bom_revU.csv` |
 
 ### REF-FAB-001: Sunstone Circuits (ASC Sunstone) — PCB fabrication capabilities and PCB Data Checklist
 

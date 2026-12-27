@@ -178,9 +178,6 @@ the `_print` files.
   Z->Z); 29 × 29 × 2 mm on the SLS 380. Critical: cosmetic / light. R-PLATE.
 - **`cargo_gps_retention_ring.stl`** (PA CF, confidence M): build Z = STL Z
   (X->X Y->Y Z->Z); 50 × 50 × 2 mm on the SLS 380. Critical: ring hoop. R-RING.
-- **`cargo_vera_faraday.stl`** (PA CF, confidence M): build Z = STL Z (X->X Y->Y
-  Z->Z); 77 × 71 × 33 mm on the SLS 380. Critical: enclosure, light. R-PLATE:
-  base flat.
 - **`cargo_winch_motor_mount.stl`** (PA CF, confidence M): build Z = STL Z (X->X
   Y->Y Z->Z); 36 × 28 × 15 mm on the SLS 380. Critical: motor torque reaction in
   base. R-PLATE.

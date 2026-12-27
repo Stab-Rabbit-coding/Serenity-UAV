@@ -31,10 +31,9 @@ PITCH = 5.4;
 X_LEFT = -37.0;                  // starboard end of every line
 Y_TOP = 300.0;                   // tops of the first line
 FONT = "Liberation Sans:style=Bold";
-// Line 1 is PROVISIONAL.  The packs are only reachable through this panel, so "unplug the battery"
-// cannot come first (owner, 2026-12-27).  It names the outside power cutoff that the owner is
-// choosing (WBS HATCH-FAST-1); do not engrave it until that part exists.
-LINES = ["POWER OFF: PULL PLUG",
+// Line 1: the packs load through this panel, so they cannot be unplugged first.  Power is cut at
+// the arming plug in the roof above the packs (owner, 2026-12-27; WBS HATCH-FAST-1).
+LINES = ["PULL ROOF ARMING PLUG",
          "1 TURN 10 STUDS 1/4 TURN",
          "2 LOWER LEVEL 0.9 IN",
          "3 TIP STBD EDGE DOWN",

@@ -143,12 +143,14 @@ def test_moving_an_envelope_into_the_stream_fails_the_gate(ev):
 
 def test_each_moved_item_has_a_fit_row_and_an_unplaced_one_names_why(ev):
     """FE split plan R1: the two FE modules (not the one-piece box) are gated, with the re-laid
-    Observer and aft nodes (R16, OQ6)."""
+    Observer (R16, OQ6).  The aft nodes hang on drawn roof hangers since 2026-12-27, so they are
+    fixed items; both tilt drives are counted."""
     names = [b.name for b in ev["moved"]]
     assert "Flight Engineer box" not in names
-    for n in ("Flight Engineer power module", "Flight Engineer logic module", "observer tray",
-              "node N2 FC2 (aft port)", "node N4 FC3 (aft stbd)"):
+    for n in ("Flight Engineer power module", "Flight Engineer logic module", "observer tray"):
         assert n in names
+    kept = {b.name for b in ev["placed"] if b.kind == "kept"}
+    assert {"node N2 FC2", "node N4 FC3", "motor", "motor (stbd)", "worm (stbd)"} <= kept
     for b in ev["moved"]:
         row = _rows(ev, f"placed clear of the hull, its neighbours and the stream: {b.name}")[0]
         assert (b.kind == "unplaced") is (not cd.passed(row))
@@ -228,7 +230,8 @@ def test_every_board_in_the_duct_is_checked_and_the_air_dams_are_caught(ev):
     for b in ev["moved"]:
         if cd.is_pcb(b.name) and b.kind != "unplaced":
             assert cd.passed(rows[b.name]), b.name
-    # the aft nodes and the Observer are re-laid, not kept across the flow (R16, OQ6)
+    # the Observer is re-laid (R16, OQ6); the aft nodes stay on their hangers, in line with the flow
     kept = {b.name for b in ev["placed"] if b.kind == "kept"}
-    assert not any(n.startswith(cd.RELAID) for n in kept)
+    assert not any(n.startswith("observer") for n in kept)
+    assert cd.passed(rows["node N2 FC2"]) and cd.passed(rows["node N4 FC3"])
     assert cd.passed(rows["tilt controller board"])
