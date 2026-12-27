@@ -64,11 +64,13 @@ except ImportError:  # pragma: no cover - environment guard
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sls_materials  # noqa: E402  datasheet densities (single source)
+import fdm_materials  # noqa: E402  FDM PA12-CF (REF-MAT-019)
 
-#: Density of a printed part, g/mm^3.  Rev U: SLS DuraForm PA CF datasheet solid
-#: density, 1.11 g/cc (3DS-30108A, ASTM D792; tools/sls_materials.py).  This was the
-#: calibrated FDM CF-PETG bulk density 1.05 g/cc until Rev U.
-RHO_PRINT = sls_materials.rho_g_mm3(sls_materials.PA_CF)
+#: Density of a printed part, g/mm^3: FDM PA12-CF solid density 1.08 g/cc (SUNLU TDS
+#: SL-TE-WI-108, REF-MAT-019, tools/fdm_materials.py; OD-27, owner density fix 2026-12-26).
+#: It was SLS DuraForm PA CF 1.11 g/cc (3DS-30108A) in Rev U before the FDM reversion, and
+#: the calibrated FDM CF-PETG bulk density 1.05 g/cc before that.
+RHO_PRINT = sls_materials.rho_g_mm3(fdm_materials.PA12_CF)
 #: NdFeB sintered magnet, g/mm^3 (K&J Magnetics material data, N42).
 RHO_NDFEB = 7.5e-3
 

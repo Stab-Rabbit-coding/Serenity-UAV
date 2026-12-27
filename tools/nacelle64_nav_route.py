@@ -75,7 +75,7 @@ PATH_SCAD = SCAD_DIR / "nav_wire_route_64mm_path.scad"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nacelle64_assembly_check as a  # noqa: E402
 
-PZ = a.PIVOT_Z                            # tilt axis Z (107.25)
+PZ = a.PIVOT_Z                            # tilt axis Z (104.55 since 2026-12-27)
 X0 = a.TRUNNION_X0                        # spar tip (60.81)
 NAV_WIRE_BORE = 2.4
 LEAD_OD_MAX = 2.2
@@ -98,11 +98,13 @@ def pol(r: float, az: float, z: float) -> list[float]:
 # Pod-side control points (tilt 0).  "c" = cartesian [x, y, z]; "p" = polar [r, az deg, z].
 CTRL = [
     ("c", [X0 + 30.0, LUNE_Y, PZ]), ("c", [X0 + 14.0, LUNE_Y, PZ]), ("c", [X0, LUNE_Y, PZ]),
-    ("c", [54.0, LUNE_Y - 0.6, PZ - 0.3]),   # dorsal of the feeds, which drop forward (-Z)
-    ("c", [47.0, -10.0, 106.0]),
-    ("c", [42.0, -14.0, 103.5]),
-    ("c", [38.0, -20.0, 99.5]),              # through the collar-cut wall
-    ("c", [32.0, -31.0, 96.0]),              # dorsal foam bay, az ~316
+    # Re-fitted 2026-12-27 for the pivot shift to 104.55 (owner: pivot onto the nacelle CG) by a
+    # random search on the bend radius from the 107.25 set; the pod check below verifies them.
+    ("c", [52.49, LUNE_Y - 0.44, PZ - 2.67]),   # dorsal of the feeds, which drop forward (-Z)
+    ("c", [46.33, -9.35, PZ - 2.34]),
+    ("c", [41.0, -15.35, PZ - 2.88]),
+    ("c", [37.04, -20.0, 98.55]),            # through the collar-cut wall
+    ("c", [32.57, -30.02, 94.51]),           # dorsal foam bay, az ~316
     ("c", [22.0, -41.0, 94.0]),              # ESC A logic bay, starboard-dorsal wall
     ("p", [44.0, 282.0, 92.0]),              # in the bay (ASSUMED lay, under the cover)
     ("p", [43.0, 262.0, 90.0]),

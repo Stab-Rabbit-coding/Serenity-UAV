@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 91754581.60263,
-   "T_W": 1.206781,
+   "I_pitch_gmm2": 90652724.477896,
+   "T_W": 1.220351,
    "cg": [
-    -0.284131,
-    355.722864,
-    153.363175
+    -0.283651,
+    355.89456,
+    153.361493
    ],
-   "k_pitch_mm": 113.920697,
-   "mass_g": 7070.050097
+   "k_pitch_mm": 113.869495,
+   "mass_g": 6991.430932
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 92190664.364051,
-   "T_W": 1.190116,
+   "I_pitch_gmm2": 91090022.835862,
+   "T_W": 1.203312,
    "cg": [
-    -0.280207,
-    355.211602,
-    153.855297
+    -0.279691,
+    355.375232,
+    153.859095
    ],
-   "k_pitch_mm": 113.399898,
-   "mass_g": 7169.050097
+   "k_pitch_mm": 113.344145,
+   "mass_g": 7090.430932
   },
   "hover_4000": {
-   "I_pitch_gmm2": 89649538.721773,
-   "T_W": 1.228996,
+   "I_pitch_gmm2": 88546574.468089,
+   "T_W": 1.243074,
    "cg": [
-    -0.289362,
-    355.728159,
-    157.218797
+    -0.288933,
+    355.903113,
+    157.261248
    ],
-   "k_pitch_mm": 113.638084,
-   "mass_g": 6942.250097
+   "k_pitch_mm": 113.581846,
+   "mass_g": 6863.630932
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 99327225.58877,
-   "T_W": 1.225818,
+   "I_pitch_gmm2": 98239442.46664,
+   "T_W": 1.239822,
    "cg": [
-    -0.288613,
-    346.805218,
-    157.485463
+    -0.288177,
+    346.877773,
+    157.53085
    ],
-   "k_pitch_mm": 119.459785,
-   "mass_g": 6960.250097
+   "k_pitch_mm": 119.480562,
+   "mass_g": 6881.630932
   }
  },
  "cooling_airflow": {
@@ -83,23 +83,23 @@
   "status": "PROVISIONAL -- ASSUMED heat loads, film coefficients and fan model"
  },
  "nacelle_printed_unit_g": {
-  "PRINT-NAC64-CARTRIDGE": 41.83,
-  "PRINT-NAC64-ESC-COVER": 7.38,
-  "PRINT-NAC64-POD": 332.42,
-  "PRINT-NAC64-TRUN-RETAINER": 1.93,
-  "PRINT-NAC64-TRUNNION": 12.79,
-  "PRINT-NOZ64-BELLCRANK": 0.4,
-  "PRINT-NOZ64-FLAP": 4.67,
-  "PRINT-NOZ64-FLAP-SEAL": 5.08,
-  "PRINT-NOZ64-RING": 6.64,
-  "PRINT-NOZ64-SERVO-COVER": 3.97,
-  "PRINT-NOZ64-THROAT": 26.31
+  "PRINT-NAC64-CARTRIDGE": 40.7,
+  "PRINT-NAC64-ESC-COVER": 7.18,
+  "PRINT-NAC64-POD": 323.34,
+  "PRINT-NAC64-TRUN-RETAINER": 1.88,
+  "PRINT-NAC64-TRUNNION": 12.45,
+  "PRINT-NOZ64-BELLCRANK": 0.39,
+  "PRINT-NOZ64-FLAP": 4.54,
+  "PRINT-NOZ64-FLAP-SEAL": 4.94,
+  "PRINT-NOZ64-RING": 6.46,
+  "PRINT-NOZ64-SERVO-COVER": 3.86,
+  "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.099327,
-  "I_lbm_in2": 339.418481,
+  "I_kg_m2": 0.098239,
+  "I_lbm_in2": 335.701336,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.703141
+  "k_pitch_in": 4.703959
  },
  "rows_hover": [
   {
@@ -109,10 +109,10 @@
     166.9
    ],
    "kind": "PRINT",
-   "mass_g": 673.56,
+   "mass_g": 655.35,
    "name": "head_cargo_shell24_2mm_merged",
    "ref": "PRINT-HEAD-CARGO-ONEPIECE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -121,10 +121,10 @@
     158.8
    ],
    "kind": "PRINT",
-   "mass_g": 437.71,
+   "mass_g": 425.88,
    "name": "middle_rear_shell24_2mm_merged",
    "ref": "PRINT-MIDDLE-REAR-ONEPIECE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -133,10 +133,10 @@
     191.1
    ],
    "kind": "PRINT",
-   "mass_g": 88.47,
+   "mass_g": 86.08,
    "name": "twin_pack_tray",
    "ref": "PRINT-TWIN-PACK-TRAY",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -145,10 +145,10 @@
     172.0
    ],
    "kind": "PRINT",
-   "mass_g": 11.73,
+   "mass_g": 11.42,
    "name": "twin_pack_sled",
    "ref": "PRINT-TWIN-PACK-SLED",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: two sleds in the tray lanes, Y 163-283 (BATTERY_TRIM_ENDURANCE_OPTIONS 6)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: two sleds in the tray lanes, Y 163-283 (BATTERY_TRIM_ENDURANCE_OPTIONS 6)"
   },
   {
    "cg": [
@@ -157,10 +157,10 @@
     210.5
    ],
    "kind": "PRINT",
-   "mass_g": 25.53,
+   "mass_g": 24.84,
    "name": "bay_a_cn1_drawer",
    "ref": "PRINT-BAY-A-DRAWER",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -169,10 +169,10 @@
     207.5
    ],
    "kind": "PRINT",
-   "mass_g": 0.29,
+   "mass_g": 0.28,
    "name": "bay_a_cn1_gate",
    "ref": "PRINT-BAY-A-GATE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -181,10 +181,10 @@
     229.5
    ],
    "kind": "PRINT",
-   "mass_g": 10.15,
+   "mass_g": 9.87,
    "name": "bay_a_fc1_shelf",
    "ref": "PRINT-BAY-A-SHELF",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -193,10 +193,10 @@
     255.2
    ],
    "kind": "PRINT",
-   "mass_g": 7.1,
+   "mass_g": 6.91,
    "name": "bay_a_hatch_flange",
    "ref": "PRINT-BAY-A-HATCH-FLANGE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -205,10 +205,10 @@
     190.0
    ],
    "kind": "PRINT",
-   "mass_g": 3.33,
+   "mass_g": 3.24,
    "name": "twin_pack_gate",
    "ref": "PRINT-TWIN-PACK-GATE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: hinged aft gate at the aft end of the pack band"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: hinged aft gate at the aft end of the pack band"
   },
   {
    "cg": [
@@ -217,10 +217,10 @@
     156.0
    ],
    "kind": "PRINT",
-   "mass_g": 16.7,
+   "mass_g": 16.25,
    "name": "cargo_middle_splice_collar",
    "ref": "PRINT-CARGO-MIDDLE-COLLAR",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -229,10 +229,10 @@
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 57.53,
+   "mass_g": 55.97,
    "name": "wing_port_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -241,10 +241,10 @@
     146.0
    ],
    "kind": "PRINT",
-   "mass_g": 57.53,
+   "mass_g": 55.97,
    "name": "wing_stbd_s1223_revo",
    "ref": "PRINT-WINGS-S1223",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -253,10 +253,10 @@
     147.1
    ],
    "kind": "PRINT",
-   "mass_g": 23.26,
+   "mass_g": 22.63,
    "name": "wing_root_flange_port",
    "ref": "PRINT-WING-ROOT-FLANGE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -265,10 +265,10 @@
     147.1
    ],
    "kind": "PRINT",
-   "mass_g": 23.26,
+   "mass_g": 22.63,
    "name": "wing_root_flange_stbd",
    "ref": "PRINT-WING-ROOT-FLANGE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -277,10 +277,10 @@
     104.3
    ],
    "kind": "PRINT",
-   "mass_g": 18.87,
+   "mass_g": 18.36,
    "name": "cargo_winch_pedestal_port",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-PORT",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
   },
   {
    "cg": [
@@ -289,10 +289,10 @@
     106.6
    ],
    "kind": "PRINT",
-   "mass_g": 17.79,
+   "mass_g": 17.31,
    "name": "cargo_winch_pedestal_stbd",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
   },
   {
    "cg": [
@@ -301,10 +301,10 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 5.44,
+   "mass_g": 5.29,
    "name": "cargo_winch_spool_r2",
    "ref": "PRINT-CARGO-WINCH-SPOOL-R2",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
   },
   {
    "cg": [
@@ -313,10 +313,10 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 2.08,
+   "mass_g": 2.03,
    "name": "cargo_winch_ratchet_ring",
    "ref": "PRINT-CARGO-WINCH-RATCHET-RING",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
   },
   {
    "cg": [
@@ -325,10 +325,10 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 0.96,
+   "mass_g": 0.93,
    "name": "cargo_winch_pressure_plate",
    "ref": "PRINT-CARGO-WINCH-PRESSURE-PLATE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
   },
   {
    "cg": [
@@ -337,10 +337,10 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 1.9,
+   "mass_g": 1.85,
    "name": "cargo_winch_clutch_collar",
    "ref": "PRINT-CARGO-WINCH-CLUTCH-COLLAR",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: one-clutch winch part, at the winch station"
   },
   {
    "cg": [
@@ -349,10 +349,10 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 0.41,
+   "mass_g": 0.4,
    "name": "cargo_winch_pawl",
    "ref": "PRINT-CARGO-WINCH-PAWL",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
   },
   {
    "cg": [
@@ -361,10 +361,10 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 0.34,
+   "mass_g": 0.33,
    "name": "cargo_winch_dog_coupler",
    "ref": "PRINT-CARGO-WINCH-DOG-COUPLER",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
   },
   {
    "cg": [
@@ -373,10 +373,10 @@
     94.0
    ],
    "kind": "PRINT",
-   "mass_g": 2.95,
+   "mass_g": 2.87,
    "name": "cargo_winch_fairlead",
    "ref": "PRINT-CARGO-WINCH-FAIRLEAD",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
   },
   {
    "cg": [
@@ -385,10 +385,10 @@
     183.3
    ],
    "kind": "PRINT",
-   "mass_g": 18.21,
+   "mass_g": 17.72,
    "name": "tilt_actuator_bracket_port",
    "ref": "PRINT-TILT-BRACKET",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -397,10 +397,10 @@
     183.3
    ],
    "kind": "PRINT",
-   "mass_g": 18.21,
+   "mass_g": 17.72,
    "name": "tilt_actuator_bracket_stbd",
    "ref": "PRINT-TILT-BRACKET",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -409,10 +409,10 @@
     182.1
    ],
    "kind": "PRINT",
-   "mass_g": 6.3,
+   "mass_g": 6.13,
    "name": "tilt_actuator_worm",
    "ref": "PRINT-TILT-WORM",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -421,7 +421,7 @@
     182.1
    ],
    "kind": "PRINT",
-   "mass_g": 6.3,
+   "mass_g": 6.13,
    "name": "tilt_actuator_worm",
    "ref": "PRINT-TILT-WORM",
    "source": "MEASURED mesh, starboard copy translated dX -89.2 (serenity_assembly.py T5_STBD_DX)"
@@ -433,10 +433,10 @@
     149.1
    ],
    "kind": "PRINT",
-   "mass_g": 7.31,
+   "mass_g": 7.11,
    "name": "tilt_actuator_wheel",
    "ref": "PRINT-TILT-WHEEL",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -445,7 +445,7 @@
     149.1
    ],
    "kind": "PRINT",
-   "mass_g": 7.31,
+   "mass_g": 7.11,
    "name": "tilt_actuator_wheel",
    "ref": "PRINT-TILT-WHEEL",
    "source": "MEASURED mesh, starboard copy translated dX -89.2 (serenity_assembly.py T5_STBD_DX)"
@@ -457,10 +457,10 @@
     181.9
    ],
    "kind": "PRINT",
-   "mass_g": 2.28,
+   "mass_g": 2.22,
    "name": "tilt_brake_guide",
    "ref": "PRINT-TILT-BRAKE-GUIDE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -469,10 +469,10 @@
     181.9
    ],
    "kind": "PRINT",
-   "mass_g": 2.28,
+   "mass_g": 2.22,
    "name": "tilt_brake_guide_stbd",
    "ref": "PRINT-TILT-BRAKE-GUIDE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -481,10 +481,10 @@
     146.8
    ],
    "kind": "PRINT",
-   "mass_g": 20.99,
+   "mass_g": 20.42,
    "name": "wing_tip_fairing_port",
    "ref": "PRINT-WING-TIP-FAIRING",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -493,10 +493,10 @@
     146.8
    ],
    "kind": "PRINT",
-   "mass_g": 20.99,
+   "mass_g": 20.42,
    "name": "wing_tip_fairing_stbd",
    "ref": "PRINT-WING-TIP-FAIRING",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -505,10 +505,10 @@
     145.2
    ],
    "kind": "PRINT",
-   "mass_g": 9.9,
+   "mass_g": 9.63,
    "name": "chin_node_shelf",
    "ref": "PRINT-CHIN-SHELF",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -517,10 +517,10 @@
     127.1
    ],
    "kind": "PRINT",
-   "mass_g": 16.3,
+   "mass_g": 15.86,
    "name": "lg_r6_3_0in_bay_fore-port",
    "ref": "PRINT-LG-BAY-PLATE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -529,10 +529,10 @@
     127.1
    ],
    "kind": "PRINT",
-   "mass_g": 16.3,
+   "mass_g": 15.86,
    "name": "lg_r6_3_0in_bay_fore-stbd",
    "ref": "PRINT-LG-BAY-PLATE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -541,10 +541,10 @@
     128.2
    ],
    "kind": "PRINT",
-   "mass_g": 16.2,
+   "mass_g": 15.76,
    "name": "lg_r6_3_0in_bay_aft-port",
    "ref": "PRINT-LG-BAY-PLATE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -553,10 +553,10 @@
     128.2
    ],
    "kind": "PRINT",
-   "mass_g": 16.2,
+   "mass_g": 15.76,
    "name": "lg_r6_3_0in_bay_aft-stbd",
    "ref": "PRINT-LG-BAY-PLATE",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc (hull frame)"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
@@ -565,10 +565,10 @@
     80.0
    ],
    "kind": "PRINT",
-   "mass_g": 88.13,
+   "mass_g": 85.75,
    "name": "lg_r6_3_0in_leg_frame",
    "ref": "PRINT-LG-LEG-FRAME-3.0IN",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: fore legs, midway hip Y -16 -> foot Y -46.5"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: fore legs, midway hip Y -16 -> foot Y -46.5"
   },
   {
    "cg": [
@@ -577,10 +577,10 @@
     80.0
    ],
    "kind": "PRINT",
-   "mass_g": 88.13,
+   "mass_g": 85.75,
    "name": "lg_r6_3_0in_leg_frame",
    "ref": "PRINT-LG-LEG-FRAME-3.0IN",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: aft legs, midway hip Y 100 -> foot Y 135"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: aft legs, midway hip Y 100 -> foot Y 135"
   },
   {
    "cg": [
@@ -613,10 +613,10 @@
     225.0
    ],
    "kind": "PRINT",
-   "mass_g": 2.65,
+   "mass_g": 2.58,
    "name": "cargo_gps_retention_ring",
    "ref": "PRINT-GPS-RETENTION",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: GPS cups Z >= 139 over the aft strip"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: GPS cups Z >= 139 over the aft strip"
   },
   {
    "cg": [
@@ -625,10 +625,10 @@
     140.0
    ],
    "kind": "PRINT",
-   "mass_g": 1.93,
+   "mass_g": 1.87,
    "name": "cargo_fpv_bezel",
    "ref": "PRINT-FPV-BEZEL",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: forward cargo"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: forward cargo"
   },
   {
    "cg": [
@@ -637,34 +637,34 @@
     250.0
    ],
    "kind": "PRINT",
-   "mass_g": 3.11,
+   "mass_g": 3.02,
    "name": "dorsal_antenna_fin",
    "ref": "PRINT-DORSAL-ANTENNA-FIN",
-   "source": "MEASURED mesh x DuraForm PA CF 1.11 g/cc; station ESTIMATE: dorsal, cargo"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: dorsal, cargo"
   },
   {
    "cg": [
-    255.9,
-    339.4,
-    146.9
+    254.6,
+    339.8,
+    146.8
    ],
    "kind": "NACELLE",
-   "mass_g": 1050.68,
+   "mass_g": 1036.89,
    "name": "Nacelle port rotating assembly (64 mm)",
    "ref": "NACELLE",
-   "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
+   "source": "tools/nacelle_mass_cg_64.py roll-up; hover CG offset from the pivot (x -1.21, y +0.40, z -0.06 mm; cross-axis part ESTIMATE, lateral())"
   },
   {
    "cg": [
-    -255.9,
-    339.4,
-    146.9
+    -254.6,
+    339.8,
+    146.8
    ],
    "kind": "NACELLE",
-   "mass_g": 1050.68,
+   "mass_g": 1036.89,
    "name": "Nacelle stbd rotating assembly (64 mm)",
    "ref": "NACELLE",
-   "source": "tools/nacelle_mass_cg_64.py roll-up at the hull pivot"
+   "source": "tools/nacelle_mass_cg_64.py roll-up; hover CG offset from the pivot (x +1.21, y +0.40, z -0.06 mm; cross-axis part ESTIMATE, lateral())"
   },
   {
    "cg": [
@@ -1369,10 +1369,10 @@
     185.6
    ],
    "kind": "BOM",
-   "mass_g": 16.91,
+   "mass_g": 16.46,
    "name": "PRINT-NODE-SADDLE",
    "ref": "PRINT-NODE-SADDLE",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g (FDM 1.05 basis) x PA12-CF 1.08/1.05; cargo_layout_fit N_AFT_* (FC2/FC3)"
   },
   {
    "cg": [
@@ -2221,10 +2221,10 @@
     146.9
    ],
    "kind": "BOM",
-   "mass_g": 4.23,
+   "mass_g": 4.01,
    "name": "PRINT-NOZ64-SERVO-COVER (port)",
    "ref": "PRINT-NOZ64-SERVO-COVER",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; at the port nacelle pivot"
+   "source": "BOM Unit_Mass_g (FDM 1.05 basis) x PA12-CF 1.08/1.05; at the port nacelle pivot"
   },
   {
    "cg": [
@@ -2233,10 +2233,10 @@
     146.9
    ],
    "kind": "BOM",
-   "mass_g": 4.23,
+   "mass_g": 4.01,
    "name": "PRINT-NOZ64-SERVO-COVER (stbd)",
    "ref": "PRINT-NOZ64-SERVO-COVER",
-   "source": "BOM Unit_Mass_g (FDM basis) x PA CF 1.11/1.05; at the stbd nacelle pivot"
+   "source": "BOM Unit_Mass_g (FDM 1.05 basis) x PA12-CF 1.08/1.05; at the stbd nacelle pivot"
   },
   {
    "cg": [
@@ -2852,10 +2852,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2549.475429,
+  "BOM": 2548.584,
   "GAP": 397.8714,
-  "NACELLE": 2109.156004,
-  "PRINT": 1885.747264
+  "NACELLE": 2081.587626,
+  "PRINT": 1835.587907
  },
  "thrust_gf": 8532.0,
  "unclassified": []

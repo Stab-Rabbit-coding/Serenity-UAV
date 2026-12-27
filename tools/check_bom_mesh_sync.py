@@ -2,7 +2,8 @@
 """check_bom_mesh_sync.py -- the BOM printed-part mass IS the mesh mass.
 
 The BOM is the procurement output, so every printed part's Unit_Mass_g must equal its
-measured STL mass: mesh volume x the datasheet SLS density (tools/sls_materials.py),
+measured STL mass: mesh volume x the datasheet density of its printed material (FDM PA12-CF
+1.08 g/cc, tools/fdm_materials.py; PA11 at the gear foot, tools/sls_materials.py),
 as priced in current-specification/auw_ledger.json by tools/auw_ledger.py.
 
 Check (default, stdlib only, no meshes needed -- it reads the committed ledger):
@@ -39,10 +40,13 @@ BOM_JSON = SPEC / "bom_revU.json"
 LEDGER = SPEC / "auw_ledger.json"
 #: Unit masses are stored to 0.1 g, so half a unit of the last place is the tolerance.
 TOL_G = 0.051
-STAMP = "Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07)"
+STAMP = "Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26)"
+#: The stamp used before the FDM density fix (2026-12-26); stripped on the next write.
+SLS_STAMP = "Mass synced to the STL mesh at the SLS datasheet density (Rev U, 2026-11-07)"
 OLD_STAMP = re.compile(r"Rev U SLS density norm \(2026-11-07\):.*?basis \(converted by the "
                        r"density ratio only\)\. ")
-SYNC_STAMP = re.compile(re.escape(STAMP) + r": was [0-9.]+ g\. Unit_Mass_g is authoritative"
+SYNC_STAMP = re.compile("(?:" + re.escape(STAMP) + "|" + re.escape(SLS_STAMP) + ")"
+                        r": was [0-9.]+ g\. Unit_Mass_g is authoritative"
                         r"; masses quoted earlier in this note are history\. ")
 
 
