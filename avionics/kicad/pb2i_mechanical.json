@@ -1,0 +1,24 @@
+{
+  "_doc": "PocketBeagle 2 Industrial (PB2-I) size and cape stacking rule: the one source for every PB2-I stack layout. Units mm. Serenity-UAV avionics/kicad/pb2i_mechanical.json is the master; SecureControllers kicad/ holds an identical copy. Reader and heights: Serenity-UAV tools/pb2i_stack.py. [MEASURED] = owner, calipers; [SRC] = cited source; [CALC] = computed here. SPDX-License-Identifier: CERN-OHL-W-2.0.",
+  "revision": "2026-12-27",
+  "board": {
+    "width": 35.0,
+    "length_with_usb": 56.0,
+    "height": 9.0,
+    "receptacle_h": 3.0,
+    "pcb_t": 1.6,
+    "source": "[MEASURED] owner, 2026-12-27, three readings confirmed by the owner: width 1.378 in (35.0 mm); length 2.205 in (56.0 mm) from the far board edge to the face of the USB-C shell; height 0.354 in (9.0 mm) from the mating face of the header sockets to the top of the USB-C shell. [MEASURED] owner, 2026-10-05: sockets 3.0 mm tall. [SRC] PCB 1.6 mm, REF-SENSOR-041 Table 3.2. That table's 13.6 mm maximum height does not match the board measured; do not use it."
+  },
+  "rail": {
+    "part": "Samtec TSM-118-04-L-DV-LC",
+    "insulator": 2.54,
+    "post": 3.05,
+    "source": "[SRC] REF-SENSOR-042, samtec_tsm_catalog.pdf: insulator 0.100 in, lead style -04 post 0.120 in, the shortest offered. The insulator and the posts are on the same side of the cape."
+  },
+  "stacking": {
+    "rule": "Cape pins fully inserted in the PB2-I sockets, header insulator flush on the socket face, no other gap (owner, 2026-12-27; the reading of 'flush' is to be confirmed).",
+    "cape_to_pb2_gap": 5.54,
+    "height_margin": 0.5,
+    "source": "[CALC] receptacle_h + insulator. Tallest cape part under the PB2-I = gap less margin = 5.04 mm, less over the obstructions."
+  }
+}

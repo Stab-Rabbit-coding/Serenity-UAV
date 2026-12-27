@@ -48,6 +48,7 @@ Author: Claude Opus 5, 2026-09-19.  Owner: sgriffing.  License: CERN-OHL-W-2.0 â
 
 from __future__ import annotations
 
+import json
 import math
 import re
 from pathlib import Path
@@ -279,7 +280,8 @@ def tht_rects(fp: pcbnew.FOOTPRINT) -> List[Rect]:
 # receptacles stand 3.0 mm and the TSM-DV insulator 2.54 mm, so the cape's B.Cu face sits
 # ~5.54 mm above the PB2-I top; its microSD socket (pin-1/2 end) and JST-SH UART
 # (pin-35/36 end) stand proud between the rails (positions estimated from the owner's photo).
-PB2_GAP = 3.0 + 2.54
+PB2_GAP = json.loads((Path(__file__).resolve().parents[2] / "pb2i_mechanical.json").read_text(
+    encoding="utf-8"))["stacking"]["cape_to_pb2_gap"]  # 5.54
 H_MARGIN = 0.5
 B_MAX_H = PB2_GAP - H_MARGIN
 PB2_OBSTRUCTIONS = [

@@ -41,6 +41,21 @@ board edge (PB2 System Reference Manual Fig. 3.45, REF-SENSOR-041). A fab blocke
 TACCO: the owner has yet to select the USB Wi-Fi module (`avionics/WBS.md` §1.2a). The open-item
 list for every board is in `avionics/TODO.md`; the full record is `avionics/WBS.md`.
 
+## PB2-I size and stack height
+
+`pb2i_mechanical.json` holds the owner's caliper readings of the PocketBeagle 2 Industrial (2026-12-27) and the
+stacking rule. Every PB2-I stack layout shall read it. `tools/pb2i_stack.py` prints each node's height and
+checks that the layouts agree.
+
+| Reading | in | mm |
+| --- | --- | --- |
+| Width | 1.378 | 35.0 |
+| Length, with the USB-C shell | 2.205 | 56.0 |
+| Height, header socket face to USB-C shell | 0.354 | 9.0 |
+
+Cape pins go fully into the PB2-I sockets, header insulator on the socket face. The cape's circuit board then
+sits 0.218 in (5.54 mm) from the PB2-I's circuit board.
+
 ## Supporting files
 
 | Path | Purpose |

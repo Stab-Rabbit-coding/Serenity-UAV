@@ -43,6 +43,7 @@ License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier
 """
 from __future__ import annotations
 
+import json
 import math
 import random
 import os
@@ -382,7 +383,8 @@ UNDER_BAND_OK = {"1553-XFM", "J-MLRS-SWD", "TPM", "NOR-FLASH", "SD-WB", "1553-XC
 # the 12 x 7 x 1 mm microSD socket at the pin-1/2 end and the 3-pin JST-SH UART at the
 # pin-35/36 end (owner photo; positions estimated from it — confirm by measurement).
 PLACEMENT_SEED = 1
-PB2_GAP = 3.0 + 2.54
+PB2_GAP = json.loads((Path(__file__).resolve().parents[2] / "pb2i_mechanical.json").read_text(
+    encoding="utf-8"))["stacking"]["cape_to_pb2_gap"]  # 5.54
 H_MARGIN = 0.5
 B_MAX_H = PB2_GAP - H_MARGIN
 # (u0, v0, u1, v1, obstruction height) in board u,v; generous boxes around the estimates.

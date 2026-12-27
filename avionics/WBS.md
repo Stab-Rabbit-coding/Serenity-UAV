@@ -1157,6 +1157,9 @@ customer. Plan and sprints S34–S41:
     **DONE 2026-11-14 (S34):** `tools/nonfo_simon_fit.py` PASS standing portrait (3.40 in
     vertical), 1 mm to starboard, harness zone to port; landscape fails. Margin 1 mm: re-run on
     the placed board's STEP in S38. Stack 0.616 in (15.64 mm) tall (PB2-I measured 2026-12-27).
+- [ ] **PB2-STACK** — Apply the measured PB2-I (`avionics/kicad/pb2i_mechanical.json`, `tools/pb2i_stack.py`) to every
+    node. Bare stacks: TACCO 0.868 in (22.04 mm), Pilot 0.847 in (21.52 mm). Open: the Bay A shelf and cargo hanger assume
+    0.63 in (16 mm) and 0.079 in (2 mm) standoffs (Theme H); owner to confirm what sits flush.
 - [x] **NFP-MASS** — Stern stack mass gate: ≤ 0.108 lbm (49 g) holds the credit (S34).
     Baseline is the pouched pair, 0.236 lbm (107 g) (`tools/middle_layout_fit.py` CN4 58 g +
     FC4 49 g). The −58 g credit assumed a merged board as light as Pilot (31 g). First

@@ -10649,6 +10649,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/pb2i_mechanical.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/replace_footprints.py": {
       "description": "Replace placeholder IC footprints in KiCad PCB files with proper library footprints.",
       "tags": [
@@ -19364,6 +19372,13 @@
       ],
       "archived": false
     },
+    "tools/pb2i_stack.py": {
+      "description": "PocketBeagle 2 Industrial stack heights from the one measured source.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/placement_audit.py": {
       "description": "Serenity UAV -- verify every placed part sits where it belongs in the hull frame.",
       "tags": [
@@ -19898,6 +19913,13 @@
       "tags": [
         "build-tooling",
         "redundancy-failover"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_pb2i_stack.py": {
+      "description": "PB2-I stack heights follow the measured source, and the gate catches a drifted layout.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -23869,6 +23891,7 @@
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-Margin.gbr",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-job.gbrjob",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer.drl/FlightEngineer.drl",
+      "avionics/kicad/pb2i_mechanical.json",
       "avionics/kicad/replace_footprints.py",
       "avionics/kicad/retarget_mspm0g351x_slb9672.py",
       "avionics/kicad/retarget_pcb_footprints.py",
@@ -24347,6 +24370,7 @@
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-Margin.gbr",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-job.gbrjob",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer.drl/FlightEngineer.drl",
+      "avionics/kicad/pb2i_mechanical.json",
       "avionics/kicad/replace_footprints.py",
       "avionics/kicad/retarget_mspm0g351x_slb9672.py",
       "avionics/kicad/retarget_pcb_footprints.py",
@@ -24879,6 +24903,7 @@
       "tools/od3_esc_figures.py",
       "tools/open_mating_faces.py",
       "tools/pace_balance.py",
+      "tools/pb2i_stack.py",
       "tools/placement_audit.py",
       "tools/plot_battery_bay.py",
       "tools/precommit_doc_wording.py",
@@ -24952,6 +24977,7 @@
       "tools/tests/test_nozzle64_f1_drive.py",
       "tools/tests/test_nozzle_servo_linkage.py",
       "tools/tests/test_pace_balance.py",
+      "tools/tests/test_pb2i_stack.py",
       "tools/tests/test_rear_cone_layout_fit.py",
       "tools/tests/test_sync_operators_manual.py",
       "tools/tests/test_tail_edf_flow.py",
