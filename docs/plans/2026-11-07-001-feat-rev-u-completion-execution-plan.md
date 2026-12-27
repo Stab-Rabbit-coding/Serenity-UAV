@@ -448,6 +448,10 @@ HULL-LEAK-04, PRINT-GW-DOOR-TRAY hardware.
   marked superseded by TEDF-10 with the reason recorded in its owning WBS file (owner direction: the belly service
   panel with captive quarter-turn fasteners replaces them). S8 only verifies that no door item is left open. The fused
   doors and the panel are built in S48 and the panel gasket in S52; no door swing check remains. −8.
+- **Current status (2026-12-26): CLOSED.** Every door item in the WBS files is closed with its reason, and the
+  Operator's Manual, build guide, cards and READMEs no longer tell the crew to fit, open or latch doors. Moved on, not
+  done here: panel fastener selection (HATCH-FAST-1), panel gasket (HULL-LEAK-04, S52), door meshes and the build card
+  picture (S48), renaming the door gateway and gasket BOM rows (TEDF-14), release servo (OQ10, owner). Blocks: none.
 - Est. 1 / 1 / 2.
 
 **S9 — Bay A forward and cargo-bay furniture.** *Changed 2026-11-16 (Theme C): GPS-ANT placement is a G1 trade, the bow under the bridge window against its alternatives (S44, S46, S48); the cargo bay furniture follows the cargo duct layout of S44; the Bay A fan is not built.* BAYA-FWD-05..11, NODE-SADDLE, OBS-CARGO, HARN-CLIP/BHD,

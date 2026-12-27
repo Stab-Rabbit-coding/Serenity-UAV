@@ -560,10 +560,10 @@ when the firmware task starts.
 
 **§3.8 created this hazard and did not address it.** Designating the spool as the
 sacrificial element means planning for it to degrade in service. A wear item
-directly above clamshell doors that open 180° to free air must therefore be
-*positively captive*, and Rev B's retention was not. *(2026-12-05: the doors are now fused
-shut and the bay is a sealed duct with a belly service hatch; the containment requirement is
-retained as written until the owner re-assesses it for that configuration.)*
+directly above the belly panel must therefore be
+*positively captive*, and Rev B's retention was not. *(2026-12-26: the doors are retired and the
+winch rides on the belly service panel, so the panel and its fasteners are part of the containment:
+21.9 lbf (97.5 N) per fastener at line break, §8 note.)*
 
 #### 3.10.1 The defect this exposes
 
@@ -610,9 +610,9 @@ Wear of the clutch linings lowers the shed load, which is the safe direction for
 sooner (§3.8.1 WARNING). Wear shall never degrade *retention*: the linings and the cross pins are separate features,
 and the steel tube stays whole when the linings are used up.
 
-**Containment must hold with the cargo doors open**, since that is both the normal
-operating state during a cargo evolution and the only geometry in which a released
-spool has a path to free air. Every fix above is doors-open-independent.
+**Containment shall hold without help from the hull.** The winch hangs on the belly panel, so a part that gets loose
+has only the panel, its fasteners and the fairlead opening between it and free air. Every fix above works inside the
+winch itself.
 
 ---
 
@@ -1091,8 +1091,7 @@ See §3.3. All are STLs from
    needs to be stated explicitly against the real regulatory text.
 3. **Add a containment check to the assembly and pre-flight cards** — both cross pins
    seated in their slots (visual), keeper bar fitted and torqued, backing plates present, slip
-   collar witness-mark intact. Doors-open inspection, since that is the geometry
-   in which a release escapes.
+   collar witness-mark intact. Every belly panel fastener locked.
 4. **★ FLIGHT-ENVELOPE DECISION — the shed threshold sits inside the maneuver
    envelope (§4.4).** At 8.0 N, a 2.0 g maneuver on the slung payload reaches
    0.98× the threshold and 2.5 g sheds the load. Choose: declare a ≈1.5 g
@@ -1118,9 +1117,8 @@ See §3.3. All are STLs from
     fairlead under load; capstan estimate (§3.6) is analytic, not measured.
 11. **Generator rewrite** — delete `make_motor_mount()` / `make_winch_spool()`,
     add the six parts in §3.3; mesh-validate per root `AGENTS.md` §7.
-12. **Pedestal mounting stations** — the retired mount anchored to the *gondola
-    ceiling* with M2 self-taps; the pedestals need real M3 boss stations in
-    `cargo_sect_shell24.scad`, FreeCAD-verified against the door swing envelope.
+12. **Pedestal mounting stations** — CLOSED 2026-12-26 (S8): the pedestals bolt through the belly
+    service panel onto backing plates (H1-B, FM3), so the hull needs no bosses for them. The panel itself is TEDF-11.
 13. ~~**DRV8833 consolidation (optional)** — door/release servos could move to the
     gateway's spare `FLEX_PWM_IO`, retiring `DRV8833-CARGO` and its tray.~~
     **CLOSED 2026-09-21, differently:** `FLEX_PWM_IO` is not spare — §5.1 assigns

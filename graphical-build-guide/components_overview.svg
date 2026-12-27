@@ -24,8 +24,8 @@
 <text x="740" y="415" font-size="12" fill="#222">3.0 in (76 mm) R6 legs, A1b couple, 4 conforming</text>
 <text x="740" y="430" font-size="12" fill="#222">bays</text>
 <text x="740" y="457" font-size="14" font-weight="bold" fill="#e8892a">Cargo</text>
-<text x="740" y="475" font-size="12" fill="#222">Lapped clamshell doors, bell-crank latch, door</text>
-<text x="740" y="490" font-size="12" fill="#222">gateway, winch</text>
+<text x="740" y="475" font-size="12" fill="#222">Sealed duct, no doors; belly service panel</text>
+<text x="740" y="490" font-size="12" fill="#222">carrying the winch</text>
 <text x="740" y="517" font-size="14" font-weight="bold" fill="#e8892a">Avionics</text>
 <text x="740" y="535" font-size="12" fill="#222">8 PB2-I nodes (4 Pilot + 4 TACCO) + Observer,</text>
 <text x="740" y="550" font-size="12" fill="#222">Flight Engineer, Commo</text>

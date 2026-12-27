@@ -232,7 +232,7 @@ the nose handles obstacle avoidance and rough size/orientation sizing of the mis
 **Cargo Handling**
 
 The cargo bay is a sealed tail-EDF air duct with the doors fused into the skin and one belly
-service hatch. A floor-mounted SPT5425LV winch (LibreServo v2) raises and lowers an 8 oz payload
+service panel. An STS3032 servo winch mounted on that panel raises and lowers an 8 oz payload
 on an external sling through a fairlead under the tilt pivot, guided by the downward-facing cargo
 **Observer** node.
 

@@ -296,7 +296,7 @@ centroid placement (`airframe/CLAUDE.md` "Assembly and Placement").
     permission gate; verified only by static review — balanced braces, no dangling
     variable references). **Remaining:**
     - [ ] Render + mesh-verify `cargo_sect_shell24.scad` (blocked this session; re-attempt).
-    - [ ] Must also clear the cargo bay door mechanism and Observer (cargo handling) hardware
+    - [ ] Must also clear the belly service panel, its winch (no doors since TEDF-10) and Observer (cargo handling) hardware
         — not checked this session.
     - [ ] `cargo_sect_shell24.scad` is a secondary reference — these bosses (and the fixed
         GPS/FPV/River-bay cuts) are NOT in the fabrication-ready mesh until

@@ -33,12 +33,11 @@
 <rect x="812" y="339" width="46" height="21" rx="4" fill="#1f2a36"/><text x="835.0" y="354" font-size="12" fill="#fff" text-anchor="middle">4x</text>
 <text x="866" y="354" font-size="13" fill="#222">leg frames (fore/aft) + 4 feet</text>
 <text x="866" y="370" font-size="11" fill="#7a6f5c">PRINT-LG-LEG-FRAME-3.0IN</text>
-<text x="812" y="394" font-size="13" fill="#222">doors, latch, servo brackets, door tray,</text>
-<text x="812" y="410" font-size="13" fill="#222">shelf</text>
-<text x="812" y="426" font-size="11" fill="#7a6f5c">PRINT-CARGO-*</text>
-<rect x="812" y="435" width="58" height="21" rx="4" fill="#1f2a36"/><text x="841.0" y="450" font-size="12" fill="#fff" text-anchor="middle">1+2+1x</text>
-<text x="878" y="450" font-size="13" fill="#222">twin pack tray, 2 sleds, gate (head)</text>
-<text x="878" y="466" font-size="11" fill="#7a6f5c">twin_pack_tray.scad</text>
+<text x="812" y="394" font-size="13" fill="#222">winch parts, fairlead, chin node shelf</text>
+<text x="812" y="410" font-size="11" fill="#7a6f5c">PRINT-CARGO-*</text>
+<rect x="812" y="419" width="58" height="21" rx="4" fill="#1f2a36"/><text x="841.0" y="434" font-size="12" fill="#fff" text-anchor="middle">1+2+1x</text>
+<text x="878" y="434" font-size="13" fill="#222">twin pack tray, 2 sleds, gate (head)</text>
+<text x="878" y="450" font-size="11" fill="#7a6f5c">twin_pack_tray.scad</text>
 <text x="28" y="592" font-size="15" font-weight="bold" fill="#1f2a36">INSTRUCTIONS</text>
 <circle cx="40" cy="613" r="11" fill="#e8892a"/><text x="40" y="618" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">1</text>
 <text x="60" y="618" font-size="13" fill="#222">Print the tilt brackets, worms, and wheels; the worm turns the wheel freely by hand.</text>
@@ -47,9 +46,9 @@
 <circle cx="40" cy="657" r="11" fill="#e8892a"/><text x="40" y="662" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">3</text>
 <text x="60" y="662" font-size="13" fill="#222">Print the four gear bays from the *_print.stl files; label each corner.</text>
 <circle cx="40" cy="679" r="11" fill="#e8892a"/><text x="40" y="684" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">4</text>
-<text x="60" y="684" font-size="13" fill="#222">Print the cargo doors, latch brackets and cranks, door horns, and servo brackets.</text>
+<text x="60" y="684" font-size="13" fill="#222">Print the winch parts and the fairlead. There are no cargo doors to print.</text>
 <circle cx="40" cy="701" r="11" fill="#e8892a"/><text x="40" y="706" font-size="12" font-weight="bold" fill="#1f2a36" text-anchor="middle">5</text>
-<text x="60" y="706" font-size="13" fill="#222">Print the twin pack tray, sleds and gate, chin node shelf, GPS ring, FPV bezel, and door tray.</text>
+<text x="60" y="706" font-size="13" fill="#222">Print the twin pack tray, sleds and gate, chin node shelf, GPS ring and FPV bezel.</text>
 <rect x="20" y="760" width="1160" height="37" rx="5" fill="#ffffff" stroke="#2b5c8a" stroke-width="2"/>
 <text x="32" y="777" font-size="12" font-weight="bold" fill="#2b5c8a">NOTE</text>
 <text x="110" y="777" font-size="12" fill="#222">The winch has no hull-frame STLs yet; print it from the PRINT-CARGO-WINCH-* rows. It is not shown.</text>
