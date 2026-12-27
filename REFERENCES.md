@@ -141,6 +141,7 @@ itself, the CF spar tube and 4130/17-4 PH/7075 allowables verification remains o
     - [REF-CONN-001: Samtec TSM series — 0.100in surface-mount terminal strip product data](#ref-conn-001-samtec-tsm-series--0100in-surface-mount-terminal-strip-product-data)
     - [REF-CONN-002: Pixhawk DS-009 — Pixhawk Connector Standard](#ref-conn-002-pixhawk-ds-009--pixhawk-connector-standard)
     - [REF-CONN-003: JST GH series — 1.25 mm pitch wire-to-board connector (eGH)](#ref-conn-003-jst-gh-series--125-mm-pitch-wire-to-board-connector-egh)
+    - [REF-CONN-RADSOK-001: Amphenol RADSOK SMT RADSERT contacts, IDS-86, and RADSOK power connectors, IB-10](#ref-conn-radsok-001-amphenol-radsok-smt-radsert-contacts-ids-86-and-radsok-power-connectors-ib-10)
     - [REF-FAB-001: Sunstone Circuits (ASC Sunstone) — PCB fabrication capabilities and PCB Data Checklist](#ref-fab-001-sunstone-circuits-asc-sunstone--pcb-fabrication-capabilities-and-pcb-data-checklist)
     - [REF-SENSOR-041: BeagleBoard.org PocketBeagle 2 — System Reference Manual (mechanical: board and header dimensions)](#ref-sensor-041-beagleboardorg-pocketbeagle-2--system-reference-manual-mechanical-board-and-header-dimensions)
     - [REF-SENSOR-042: Samtec SSM / SSW / TSW / TSM — .100 in socket and terminal strips (footprint, drawing, qualification)](#ref-sensor-042-samtec-ssm--ssw--tsw--tsm--100-in-socket-and-terminal-strips-footprint-drawing-qualification)
@@ -1172,7 +1173,7 @@ REF-SENSOR-053 / REF-SENSOR-054) and XO (PRTR5V0U2X).
 | **Retrieved** | 2026-12-27 (Claude Opus 5.6, PDF read directly) |
 | **Values read** | Ultimate tensile strength 150 lbf, working strength 100 lbf; stud grip step 0.015 in; 5R2 receptacle 1.02 x 0.38 in maximum, rivets 0.750 in apart, frame hole 0.305 to 0.315 in, 0.21 lb per 100; panel hole for retaining-ring studs 0.205 to 0.239 in by panel thickness; 5S3 ring 0.02 lb per 100 |
 | **Limits** | No stud weight and no price on the sheet; strengths are for the metal parts, not a printed frame |
-| **Used in** | `tools/belly_panel_fastener_fit.py`, WBS HATCH-FAST-1 |
+| **Used in** | `tools/belly_panel_fastener_fit.py`, `tools/generate_pack_hatch.py`, `docs/THEME_H_DECISION_BRIEFS.md` Brief H5, WBS HATCH-FAST-1 and PACK-LOAD |
 
 ---
 
@@ -1726,7 +1727,7 @@ FEA cross-check (ANSYS Workbench, linear-elastic model, Table 11): simulated fle
 | **Section applied** | "Minimum mechanical properties" for plate, sheet and strip, listed against ASTM A240 / ASME SA-240 / ASTM A666: tensile strength 515 MPa (75 ksi), yield strength 205 MPa (30 ksi), elongation 40 %. Corroborated for A240 type 304 plate tensile (75,000 psi) by 49 CFR 179.300-7 (<https://www.law.cornell.edu/cfr/text/49/179.300-7>). |
 | **Physical property applied** | Data sheet "ATI 302/304/304L/305" (linked above), "Physical Properties": density 0.285 lb/in^3 (7.90 g/cm^3), read 2026-10-26. |
 | **Not provided** | No bearing allowable for a pin in a plate. Where this repository checks steel bearing it uses the 205 MPa yield as the bearing limit (conservative design judgment, not a published bearing allowable). |
-| **Cited in** | `docs/LG_BELLCRANK_LOAD_PATH_STUDY.md`; `tools/lg_bellcrank_fbd.py` (stainless thrust plates, clevis plates) |
+| **Cited in** | `docs/LG_BELLCRANK_LOAD_PATH_STUDY.md`; `tools/lg_bellcrank_fbd.py` (stainless thrust plates, clevis plates); `docs/CARGO_WINCH_SPECIFICATION.md` §3.6.2 and `tools/cargo_hook_fit.py` (cargo hook plates) |
 | **Openness / sourcing** | Public web page; ATI is US-domiciled (structural material, not silicon; AGENTS.md §5 not engaged). |
 
 
@@ -2144,7 +2145,7 @@ which prints that caveat on every run.
 | **Values applied** | Density 1.08 g/cm³ (ISO 1183); tensile strength 86 ± 6 MPa and elongation 13.7 ± 2.5 % (ISO 527/2, X-Y); flexural strength 160 ± 30 MPa and modulus 5,800 ± 300 MPa (ISO 178, X-Y); notched Izod 11.3 kJ/m² (X-Y), unnotched Izod 4.8 kJ/m² (Z-X); HDT 175 °C at 0.45 MPa (ISO 75); Tg 99 °C; melt 190 °C; UL 94 HB at 1.5 mm; nozzle 260–280 °C, bed 60–70 °C, dry 80–110 °C. Specimens printed at 100 % infill, 90° raster, 290 °C, 45 mm/s. |
 | **Not provided** | Carbon-fiber content on the sheet itself (20 % rests on the product being sold as PA12-CF20, the page the owner took this TDS from); tensile modulus; any Z (build-axis) tensile or flexural value; compressive or bearing strength; CTE; water absorption. |
 
-**Used in:** `tools/fdm_materials.py` (FDM-U1, WBS §0.16), `tools/fdm_whatif.py`, `docs/FDM_U6_MARGIN_RECHECK.md`.
+**Used in:** `tools/fdm_materials.py` (FDM-U1, WBS §0.16), `tools/fdm_whatif.py`, `docs/FDM_U6_MARGIN_RECHECK.md`, `tools/cargo_bay_mounts_check.py`.
 
 ---
 
@@ -3844,6 +3845,16 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 | **Section applied** | Ratings: 1.0 A AC/DC (AWG 26), 50 V AC/DC, -25 to +85 C including temperature rise, conductor AWG 30 to 26, 1.25 mm pitch |
 | **Cited in** | `avionics/kicad/Pilot/docs/Pilot-ICD-External.md` |
 | **Openness / sourcing** | Public catalogue sheet, no NDA. JST is Japan-domiciled |
+
+### REF-CONN-RADSOK-001: Amphenol RADSOK SMT RADSERT contacts, IDS-86, and RADSOK power connectors, IB-10
+
+| Field | Value |
+| --- | --- |
+| **Publisher** | Amphenol Industrial Operations, Nogales, Arizona, USA |
+| **Official access** | <https://amphenol-industrial.com/wp-content/uploads/2024/04/radsok-smt-radsert-ids-86.pdf> and <https://amphenol-industrial.com/wp-content/uploads/amphenol/radsok-power-connectors-ib-10.pdf>, both read 2026-12-27 |
+| **Section applied** | IDS-86 p. 1: 5.7 mm contact rated 120 A; p. 2: busbar knurled socket 10-737503-001, solder pin 10-737585-178, the last three digits are the mating pin length (17.8 mm). IB-10 p. 5 (printed): size 4 (5.7 mm) 120 A; printed p. 6 derating chart, single conductor in free air; printed p. 10: 100+ mating cycles, -40 to 125 C |
+| **Not given** | Sleeve, flange and solder-tail sizes, contact mass, insertion force: requires verification from the part drawings |
+| **Cited in** | `tools/generate_arming_plug.py`, `airframe/fuselage-mid/WBS.md`, `current-specification/bom_revU.csv` |
 
 ### REF-FAB-001: Sunstone Circuits (ASC Sunstone) — PCB fabrication capabilities and PCB Data Checklist
 

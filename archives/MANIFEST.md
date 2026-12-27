@@ -17,12 +17,20 @@ relative to `archives/`. Unpack one with `tar -xzf archives/<name>.tar.gz -C arc
 | `loose-files.tar.gz` | 25 | 0.3 | `e504c11156086508…` |
 | `loose-zips.tar.gz` | 9 | 35.4 | `fa5e13f55c97f4d4…` |
 | `rev-T-and-earlier.tar.gz` | 23 | 0.3 | `eef9f9fee51ffbe5…` |
+| `rev-U-cargo-observer-can-2026-12-27.tar.gz` | 2 | 0.0 | `e67035d7eb0cc612c4bad8c4cee42465a86680121a00b5da98a75d0357a6f511` |
 | `rev-U-g1-esc-covers-2026-12-01.tar.gz` | 4 | 0.5 | `83b2d6efed0623d267a13e39b0105b1abe4f4bd7f1d22ddd134d619f1f0dd49a` |
 | `rev-U-nozzle-print-meshes-2026-12-01.tar.gz` | 6 | 0.4 | `f5f796dff6ffe6506d7e955c68821e3cdc85fb718e2864a45cf5fbf970897894` |
 | `root-readme-deep-dive-2026-08-03.tar.gz` | 2 | 0.0 | `6c6ccefea6b3530d…` |
 | `serenity.tar.gz` | 19 | 0.2 | `795c3faa88ed10ce…` |
 | `stale-20260601.tar.gz` | 66 | 0.4 | `0d1ef7b2922c718d…` |
 | `stl.tar.gz` | 52 | 23.1 | `f3eae4dcd74b97dc…` |
+
+## rev-U-cargo-observer-can-2026-12-27.tar.gz
+
+SHA-256 `e67035d7eb0cc612c4bad8c4cee42465a86680121a00b5da98a75d0357a6f511`
+
+- `rev-U-cargo-observer-can/airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad`
+- `rev-U-cargo-observer-can/airframe/stls/fuselage/cargo/cargo_vera_faraday.stl`
 
 ## rev-U-g1-esc-covers-2026-12-01.tar.gz
 

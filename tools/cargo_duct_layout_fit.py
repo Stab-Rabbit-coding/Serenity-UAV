@@ -83,11 +83,17 @@ DOOR_X, DOOR_Y0, DOOR_Y1 = 50.5, 307.7, 413.7  # the fused clamshell doors (KD5)
 FE_BOX = (75.0, 94.0, 36.0)  # the one-piece Flight Engineer (retired by the split, kept for
 #                              reference: tools/middle_layout_fit.py FE_CAN_*, FE_PLATE_Y)
 # Flight Engineer split (owner, 2026-11-19; docs/plans/2026-11-19-001-...-plan.md Summary, R1):
-FE_POWER = (45.0, 70.0, 45.0)  # bus-bar power module, "about 45 x 70 x 45 mm" (plan Summary, R2)
+# Bus-bar power module.  The plan Summary (R2) assumed "about 45 x 70 x 45 mm"; with both tilt
+# drives counted, 70 mm does not fit between the roof step (Y 318) and the aft nodes (Y 379).
+# 2026-12-27: same area and height, squarer (2.17 x 2.24 x 1.77 in).  ASSUMED: the board is not
+# drawn; Theme A shall design it to this.
+FE_POWER = (55.0, 57.0, 45.0)
 FE_LOGIC = (60.0, 40.0, 18.0)  # logic module, "about 60 x 40 x 18 mm" (plan Summary)
 # Re-laid on edge under R16 (plan OQ6); envelopes from the kept boxes of cargo_layout_fit and OQ6:
-NODE_AFT = (58.0, 22.0, 47.0)  # N2/N4: 58 x 37 board, 22 along Y today, + 10 mm cable zone
-OBSERVER_EDGE = (20.0, 50.0, 62.0)  # 46 x 58 board grown 2 mm (Faraday can), owner 2026-12-20
+# N2/N4 with boards, carrier and roof hangers: X (inboard, outboard), Y, Z of the exported meshes
+CARRIER_X = (12.4, 41.2)  # the part that leaves through the belly panel
+AFT_NODE = (12.4, 45.5, 379.0, 424.0, 161.4, 225.9)
+OBSERVER_EDGE = (20.0, 50.0, 62.0)  # 46 x 58 board plus its open mount frame, 2026-12-27
 #                                    (OQ6; ASSUMED)
 RELAID = ("node N2", "node N4", "observer")
 # The Cargo Observer looks down through its belly orifices (R25), so it sits on the floor: on
@@ -112,7 +118,7 @@ GAP = 2.0  # mm static clearance, equipment to hull and to each other (cargo_lay
 ESC_BOX = (44.0, 33.0, 15.0)  # OSESC-NAC folded board 44 x 33 (nacelle_esc_thermal) + parts
 GATEWAY_BOX = (49.0, 13.6, 25.5)  # SKIPPER-CAN-PERIPH-GW-PCB, N_STACKS=1 (door-gateway envelope)
 SERVO_BOX = (CM07_LUGS, CM07[1] + 4.0, CM07[2] + 6.0)  # CM07 over lugs + horn and cable exit
-FAIRLEAD_R, FAIRLEAD_H = 8.0, 10.0  # boss radius, height above the belly
+FAIRLEAD_R, FAIRLEAD_H = 8.7, 18.9  # hook socket (2026-12-27): lip radius, top above the belly
 HOOK_R, HOOK_DEPTH = 14.0, 12.0  # hook / magnet recess in the belly (R15)
 GUARD_R = 7.0  # line guard tube radius around the line, drum to fairlead (R26)
 REACH = 10.0  # mm: a footprint edge this far inside the panel opening is reachable
@@ -304,6 +310,15 @@ def kept_boxes() -> list[Box]:
             continue
         serv = name.startswith("observer")
         out.append(Box(name, x0, x1, y0, y1, z0, z1, "kept", serviceable=serv))
+        if item.get("mirror"):  # the starboard half; left out until 2026-12-27 (TILT-STATION)
+            out.append(Box(f"{name} (stbd)", -x1, -x0, y0, y1, z0, z1, "kept", serviceable=serv))
+    # Drawn 2026-12-27: the brake guides (tilt_brake.scad) and the aft nodes on their roof hangers
+    # (cargo_node_hanger.scad).  The node hangers are bolted to the roof, so they no longer move.
+    for name, side in (("node N2 FC2", -1), ("node N4 FC3", 1)):
+        x0, x1 = sorted((side * AFT_NODE[0], side * AFT_NODE[1]))
+        out.append(Box(name, x0, x1, *AFT_NODE[2:], "kept", serviceable=True))
+    for name, x0, x1 in (("brake guide", 34.8, 50.2), ("brake guide (stbd)", -50.2, -34.8)):
+        out.append(Box(name, x0, x1, 375.4, 392.5, 169.0, 195.1, "kept"))
     return out
 
 
@@ -401,8 +416,9 @@ def guard_box(lg: dict[str, float]) -> Box:
 
 def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
     # The hook recess bulges HOOK_DEPTH into the bay right under the drum's forward edge, so
-    # the winch stands on a printed plinth that lifts its stack clear of it (and of the boss).
-    z = belly_z + max(HOOK_DEPTH, FAIRLEAD_H) + GAP
+    # the winch stands on a printed plinth that lifts its stack clear of it.  The socket's narrow
+    # throat rises between the drum flanges, forward of the drum; the overlap check covers it.
+    z = belly_z + HOOK_DEPTH + GAP
     kept = kept_boxes()
     hand = 1
     for hand in (1, -1):  # the hand whose servo clears the kept tilt drive
@@ -418,6 +434,9 @@ def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
         Box("hook recess (R15)", line_x() - HOOK_R, line_x() + HOOK_R,
             PIVOT_Y - HOOK_R, PIVOT_Y + HOOK_R,
             belly_z, belly_z + HOOK_DEPTH, "recess"),
+        # tools/cargo_hook_stow_fit.py: the tub that holds the empty hook flat, nuts included
+        Box("hook pocket (2026-12-27)", -37.2, -6.1, 345.6, 408.1, belly_z, belly_z + 14.8,
+            "recess"),
         guard_box(lg),
         Box("nacelle cable corridor (R11)", *CORRIDOR, "corridor"),
     ]
@@ -425,7 +444,7 @@ def fixed_boxes(belly_z: float) -> tuple[list[Box], dict[str, Any]]:
 
 
 LINE_SYSTEM = ("winch drum", "winch stbd flange", "winch port flange", "fairlead boss",
-               "hook recess", "line guard")
+               "hook recess", "hook pocket", "line guard")
 
 
 # --- ramp louvre and screen (R5, R6, KD6) ------------------------------------------------------
@@ -526,6 +545,14 @@ def panel_field() -> tuple[float, float, float, float]:
 
 def reach_fraction(b: Box, opening) -> float:
     x0, x1, y0, y1 = opening
+    if b.name.startswith("node N") and b.kind == "kept" and b.y0 > PIVOT_Y:
+        # The node leaves on its carrier; the hangers stay on the roof.  After it drops clear of
+        # them it moves inboard, so count its footprint at the station nearest the centerline.
+        wide = CARRIER_X[1] - CARRIER_X[0]
+        out = min(CARRIER_X[1], x1 - REACH)
+        side = 1.0 if b.x0 > 0.0 else -1.0
+        xa, xb = sorted((side * (out - wide), side * out))
+        b = Box(b.name, xa, xb, b.y0, b.y1, b.z0, b.z1)
     fx = max(0.0, min(b.x1, x1 - REACH) - max(b.x0, x0 + REACH))
     fy = max(0.0, min(b.y1, y1 - REACH) - max(b.y0, y0 + REACH))
     return fx * fy / ((b.x1 - b.x0) * (b.y1 - b.y0))
@@ -536,7 +563,9 @@ def place_forward(name: str, size, placed: list[Box], y_lo=292.0, y_hi=430.0,
     """Most forward station (smallest Y) at which the item fits on the floor or on another
     face, clear of the hull, of every placed envelope and of the stream floor."""
     best: Box | None = None
-    orients = orientations(size, is_pcb(name))
+    # the power module lies flat, so that the tail speed controller fits above it
+    flat = name.startswith("Flight Engineer power")
+    orients = [size] if flat else orientations(size, is_pcb(name))
     for dx, dy, dz in orients:
         for y0 in np.arange(y_lo, y_hi - dy + 1e-9, y_step):
             if best is not None and y0 >= best.y0:
@@ -555,6 +584,8 @@ def place_forward(name: str, size, placed: list[Box], y_lo=292.0, y_hi=430.0,
                                       if math.isfinite(zf) and math.isfinite(zc) else [])
                 if name.startswith(FLOOR_ONLY):
                     zs = zs[:1]
+                if flat:  # lowest first, to leave the roof over it to the tail speed controller
+                    zs = sorted(zs)
                 for z0 in zs:
                     if not math.isfinite(z0) or z0 < zf - 1e-9 or z0 + dz > zc + 1e-9:
                         continue
@@ -609,7 +640,6 @@ def moved_items() -> list[tuple[str, tuple[float, float, float]]]:
     items = [("observer tray", OBSERVER_EDGE),
              ("Flight Engineer power module", FE_POWER),
              ("Flight Engineer logic module", FE_LOGIC),
-             ("node N2 FC2 (aft port)", NODE_AFT), ("node N4 FC3 (aft stbd)", NODE_AFT),
              ("tail speed controller", ESC_BOX), ("RCS gateway", GATEWAY_BOX)]
     items += [(f"RCS servo {k + 1}", SERVO_BOX) for k in range(N_RCS_SERVOS)]
     return items

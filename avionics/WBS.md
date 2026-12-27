@@ -516,6 +516,13 @@ reopen §1.2a.4.
         puck needs its own 5 V feed from the cargo rail (harness + connector pinout).
     - [ ] Add the puck as a fleet trust-module node (§1.9.2): own MCU + secure element.
     - [ ] Schematic, PCB, enclosure/cup adapter, `tools/cargo_layout_fit.py` envelope + gate.
+- [ ] **AVI-WEIGH-1: weigh the avionics rows the ledger carries as estimates (2026-12-27).** Populated
+    Observer (60 g placeholder predates the 46 x 58 mm outline), NoNFO-Pilot-PB2, Flight Engineer,
+    each GPS puck (10 g ASSUMED), harness lacing (1.5 g ASSUMED) and the inter-board
+    harness (no ledger row). Commo is booked as two 20 g modules; Rev T is one node, mass unknown.
+- [ ] [CAUTION] **FE-FUSE-PN: Flight Engineer fuse numbers not found (2026-12-27).** DigiKey and Mouser
+    searches return no Littelfuse 0297040.WXNV or 0297150.ZXNV, and no Wurth 7440640500. Confirm with the
+    makers, or replace them in the Flight Engineer split (plan 2026-11-19-001 OQ2, R9). Do not order.
 - [ ] **Add SBUS/UART DIP switch to Pilot** — add a 2-position DIP (or solder-jumper
     pair) to select SBUS vs. plain UART framing on the existing J_SBUS-equivalent
     pad, matching the J_SBUS line item already in Pilot.md §14's field-connector
@@ -1149,7 +1156,7 @@ customer. Plan and sprints S34–S41:
     box. New tool `tools/nonfo_simon_fit.py`. A fail goes to the owner as a brief.
     **DONE 2026-11-14 (S34):** `tools/nonfo_simon_fit.py` PASS standing portrait (3.40 in
     vertical), 1 mm to starboard, harness zone to port; landscape fails. Margin 1 mm: re-run on
-    the placed board's STEP in S38. Stack 0.777 in (19.74 mm) tall.
+    the placed board's STEP in S38. Stack 0.616 in (15.64 mm) tall (PB2-I measured 2026-12-27).
 - [x] **NFP-MASS** — Stern stack mass gate: ≤ 0.108 lbm (49 g) holds the credit (S34).
     Baseline is the pouched pair, 0.236 lbm (107 g) (`tools/middle_layout_fit.py` CN4 58 g +
     FC4 49 g). The −58 g credit assumed a merged board as light as Pilot (31 g). First
@@ -1222,6 +1229,22 @@ customer. Plan and sprints S34–S41:
     owner "7 pb2-i instead of 8": 7 PB2-I; stern stack 0.190 lbm (86.3 g) without the pouch. The
     saving is 0.024 lbm (10.7 g), not the −58 g planned in October: the merged board is heavier
     than Pilot (NFP-MASS).)*
+- [x] **INARA-NONFO** — Second merged stack, Inara (owner 2026-12-27; replaces "Inara stays a full
+    stack" above). Six PB2-I. Inara over Shepherd: every stack keeps its PACE Primary, Bay A keeps
+    its two mounts and bus-start terminations, and the CG stays near the window. River's CN3 moves
+    to the aft-port hanger. Board in the chin on a new shelf; fit and strength PASS in
+    `tools/nonfo_inara_fit.py`.
+- [ ] **INARA-THERM** — [CAUTION] Cooling of Inara's board, 15.6 W peak in the chin [ASSUMED lines in
+    the zone contract]; `tools/node_thermal_forced_air.py` still models the eight-pouch layout. Do it
+    with NFP-THERM, before fabrication.
+- [ ] **INARA-ACCESS** — Holder redrawn 2026-12-27 for the one-pack roof hatch (owner chose X1): the board
+    slides 0.08 in (2 mm) aft off two tongues once two belly-side screws are out, tips aft end down and
+    leaves through the belly with the power module in place (`tools/nonfo_inara_fit.py` PASS). The path is
+    tight against the module. [CAUTION] Dry-fit a printed set before relying on it. Open: cable
+    service loops of about 3.5 in (90 mm), since the forward connectors are out of reach; harness and
+    hand room are not modelled; fastener recount in the BOM; harness lengths for River's CN3.
+- [ ] **HARN-LACE** — Pick lacing tape and adhesive clips to replace the PTFE conduit (owner
+    2026-12-27); check chafe at bulkheads and moving parts. 1.5 g is ASSUMED.
 - [ ] **NFP-SADDLE** — Couple the Simon saddle to the new outline in CI (S41).
 - [x] **NFP-POLICY** — Update root `AGENTS.md` §1 and §9 to seven nodes (S41). *(done 2026-11-17:
     root §1 roster, §9 Commo row, `avionics/AGENTS.md`, `avionics/PACE.md`, `CONCEPTS.md` "Node".)*
@@ -1278,15 +1301,15 @@ customer. Plan and sprints S34–S41:
 
 - UAV Tasks with PACE prioritization and failover per stack (primary, alternative, contingency, emergency)
 
--- Watchdog: P - Simon; A - Shepherd; C - Inara; E - River
+-- Watchdog: P - Simon; A - Inara; C - Shepherd; E - River
 
--- Comms: P - Shepherd; A - River; C - Simon; E - Inara
+-- Comms: P - Shepherd; A - River; C - Inara; E - Simon
 
--- Flight Control: P - River; A - Inara; C - Shepherd; E - Simon
+-- Flight Control: P - River; A - Shepherd; C - Simon; E - Inara
 
 -- Payload Control: P - Inara; A - Simon; C - River; E - Shepherd
 
-- **Re-balanced 2026-11-14 (owner, OD-19, option B)** for the merged stern stack
+- **Re-sorted 2026-12-27** for Inara as a merged stack (`avionics/PACE.md`). Before that: re-balanced 2026-11-14 (owner, OD-19, option B) for the merged stern stack
   (`docs/PACE_REBALANCE_BRIEF.md`). Replaced: Watchdog P Shepherd / A Inara / C Simon / E River;
   Comms P Inara / A Shepherd / C River / E Simon; Flight Control P River / A Simon / C Shepherd /
   E Inara; Payload P Simon / A River / C Inara / E Shepherd. The crew narrative below predates the

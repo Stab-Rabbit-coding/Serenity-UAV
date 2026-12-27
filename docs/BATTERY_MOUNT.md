@@ -7,6 +7,33 @@
 
 ---
 
+## Rev U (2026-12-27) — current arrangement
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED** before any of this is used on hardware. A pack that breaks loose in a crash can
+> injure people and can burn.
+
+Everything below this section is history. Owner decision: Brief H5 X1 (`docs/THEME_H_DECISION_BRIEFS.md`).
+
+- **Where:** two 6S 2,200 mAh packs side by side in the head, Y 6.8 to 11.5 in (172 to 292 mm), in a mesh tray bonded
+  under the roof (`airframe/openscad/fuselage/twin_pack_tray.scad`).
+- **Way in:** a roof hatch one pack wide on the port side (`tools/generate_pack_hatch.py`). The belly is not a way in.
+- **Held by:** a fixed plate at each end of the tray, a half ceiling over the starboard pack, and two 3/4 in webbing straps
+  over the port pack. The hatch holds nothing. Factor of safety 3.27 or better at 79.4 g
+  (`tools/twin_pack_tray_strength.py`); strap and buckle parts are not chosen.
+- **Pack change:** no payload or line attached, fans stopped.
+  1. Pull the arming plug.
+  2. Turn the two quarter turns, raise the starboard edge of the hatch and draw it to starboard.
+  3. Unplug the port pack, open both straps and lift it straight out.
+  4. Lay the straps to port, slide the starboard pack across, unplug it and lift it out.
+  5. Refit in reverse: starboard pack, port pack, straps, leads, hatch. The arming plug goes in last.
+- **Open:** lead route and connectors, proven with the fit gauge; the rain seal; the hull opening itself (S48).
+
+> [!WARNING]
+> Keep the arming plug out whenever a pack lead is joined or parted. With it in, the fans can start.
+
+---
+
 ## Rev T5 (2026-09-15) — what changed, and why the rest of this document is history
 
 > ⚠️ **ENGINEERING REVIEW REQUIRED** — see `docs/CARGO_SECTION_LAYOUT.md`.

@@ -46,7 +46,7 @@ per-batch settings — this directory only holds the sliced output.
 **One caveat — see the mesh-integrity note in
 `docs/PROTO_PRINT_DAVINCI_JR.md` §10:**
 
-- `cargo_vera_faraday.stl` (Batch D) **is** in `sdcard/`, but the source STL
+- `cargo_vera_faraday.stl` (Batch D; retired and archived 2026-12-27, do not print) **is** in `sdcard/`, but the source STL
   has its lid body floating ~9 mm above the base with no support underneath —
   reposition the lid in slicer before printing, or expect a failed bridge
   print. See §10.2.

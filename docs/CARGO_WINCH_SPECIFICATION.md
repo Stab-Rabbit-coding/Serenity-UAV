@@ -232,14 +232,14 @@ positive-stop shoulder — no friction-only fits.
 | Part (STL) | Mass | Function |
 |---|---|---|
 | `cargo_winch_pedestal_port.stl` | 0.59 oz (16.8 g) | Port bearing pocket and STS3032 cradle |
-| `cargo_winch_pedestal_stbd.stl` | 0.62 oz (17.6 g) | Starboard bearing pocket; pawl pivot held on both sides; pawl spring pocket; solenoid saddle |
+| `cargo_winch_pedestal_stbd.stl` | 0.70 oz (19.8 g) | Starboard bearing pocket; pawl pivot held on both sides; pawl spring pocket; solenoid saddle; hook pocket in its foot (§3.6.2). Print foot down, with support inside the pocket |
 | `cargo_winch_spool_r2.stl` | 0.21 oz (6.0 g) | Drum; **no anchor slot** |
 | `cargo_winch_ratchet_ring.stl` | 0.07 oz (2.0 g) | 24 teeth and the starboard clutch face; print flat |
 | `cargo_winch_pressure_plate.stl` | 0.03 oz (0.9 g) | Port clutch face; print flat |
 | `cargo_winch_clutch_collar.stl` | 0.06 oz (1.8 g) | Clutch spring seat; print flat |
 | `cargo_winch_pawl.stl` | 0.01 oz (0.4 g) | Locking pawl; print flat |
 | `cargo_winch_dog_coupler.stl` | 0.01 oz (0.3 g) | Lost-motion servo coupler; print on end |
-| `cargo_winch_fairlead.stl` | 0.11 oz (3 g) | Line exit guide, 0.39 in (10 mm) throat radius |
+| `cargo_winch_fairlead.stl` | 0.09 oz (2.6 g) | Line exit and hook socket: a 40° cone, 0.45 in (11.3 mm) mouth radius, into a 0.22 in (5.7 mm) radius bore. Keeps the retracted hook shut; three #4-40 screws |
 
 Material: FDM PA12-CF (OD-26, OD-27).
 
@@ -352,6 +352,99 @@ F_hold ≈ 0.2 N × e^(0.1 × 12.57) = 0.2 × 3.51 ≈ 0.7 N
 its last turns the line **pulls free of the drum entirely** and falls away. The
 `cargo_winch_fairlead.stl` throat keeps the freed end from wedging between
 flange and pedestal on its way out.
+
+#### 3.6.1 The winch is the only load release (owner, 2026-12-27)
+
+The payload-release servo and its gateway are retired (plan 2026-11-15-002 OQ10). To set a load
+down, the winch lowers it until the load cell reads slack, and the ground crew unhooks it. To drop
+a load, the gateway lifts the pawl and the servo pays out until the line runs off the spool. The
+line and hook leave with the load, so the spool needs a new line before the next slung flight.
+
+> **WARNING:** Dropped line and load can injure people below. A commanded release should need two
+> separate operator actions. The area below shall be clear.
+
+> **CAUTION:** Without winch power, the line sheds only above the 1.80 lbf (8.0 N) slip load. An
+> 8 oz (227 g) load weighs 0.50 lbf (2.2 N) and stays attached. The retired servo had the same limit:
+> it also needed power.
+
+The load must overcome the 0.16 lbf (0.7 N) that the last two turns hold (estimate above). An 8 oz
+load does so with a factor of 3.2. A load lighter than about 2.5 oz (71 g) may hang on; measure
+this in the line-shed bench test.
+
+#### 3.6.2 Gravity cargo hook (owner, 2026-12-27)
+
+![Hook in four positions](figures/cargo_hook.png)
+
+A scissor claw hangs on the line. It has no servo and no spring. `tools/cargo_hook_fit.py` holds the
+geometry and is the gate (PASS 2026-12-27); `--figure` draws the figure.
+
+1. **Pick up.** The hook comes down over a knob on the payload. Its own weight drives the claws apart
+   on the knob. The worst opening margin is 2.4 with friction 0.30 [ASSUMED].
+2. **Hold.** Line tension shuts the claws under the knob. A slack line does not open them: with the
+   knob inside, the weight of the claws shuts them.
+3. **Transit.** Pulled home, the linkage elbows seat in a cone in the fairlead. The claws can open
+   only if the elbows move out and up, into the cone. Each tip can move 0.023 in (0.6 mm); it needs
+   0.125 in (3.2 mm) to free the knob.
+4. **Shed.** The cone does not wedge the hook: its half angle is 40°, against a friction angle of
+   16.7°. By that analysis the hook and load drop out when the line runs free. Bench-test this.
+
+| Item | Value |
+|---|---|
+| Payload knob | 1/2 in (12.7 mm) ball on a 1/4 in (6.35 mm) neck, neck about 5/8 in (16 mm) clear |
+| Widest neck the socket locks | 0.63 in (16 mm) |
+| Lead-in | the knob center within about 0.25 in (6 mm) of the hook center |
+| Parts | 4 arms, 3 links, 1 spacer, all 0.060 in 304 stainless; 4 pins, 1/16 in |
+| Mass | 0.56 oz (15.9 g). The weight works the claws and pulls the line out |
+| Strength | factor 18 on yield [REF-MAT-006] at 2.37 lbf (10.55 N), the top of the clutch's shed range |
+| Pulled home, upright | hangs 1.45 in (37 mm) below the belly skin |
+
+Socket asked of the fairlead, from the belly's outside face (drawn 2026-12-27, WBS
+CARGO-HOOK; the envelope passes the duct layout check, provisional): mouth radius 0.446 in (11.32 mm); cone at 40° half angle to 0.264 in (6.70 mm);
+bore radius 0.224 in (5.70 mm) to 0.705 in (17.9 mm); line lip to 0.823 in (20.9 mm). The hook seats and
+locks in Theme H's drawn fairlead mesh (checked 2026-12-27).
+The friction angle needs a test on the printed cone.
+
+> **WARNING:** The simple claw grips again if the line is reeled in with the knob still inside it.
+> After a set-down, the ground crew shall spread the claws and lift the hook clear before hoisting.
+> Keep hands away from the hook while the winch has power. (Owner, 2026-12-27: the crew lifts the hook
+> off; no alternating latch.)
+
+> **CAUTION:** The hook pulled home leaves about 1.7 in (43 mm) under it on the landing gear, and
+> about 0.5 in (12 mm) after a hard landing. Set the load down before landing: a carried load touches first.
+
+**Stowed flat when not in use** (owner, 2026-12-27; `tools/cargo_hook_stow_fit.py` PASS; drawn into
+the starboard winch foot, `generate_cargo_mounts.py`). An empty hook lies in a closed pocket in the belly panel, starboard and aft of the
+fairlead, with nothing below the skin. A slung load still rides upright in the socket, claws locked.
+
+![Hook stowed flat in the belly panel](figures/cargo_hook_stowed.png)
+
+![The pocket is one part with the starboard winch foot](figures/winch_foot_pocket.png)
+
+| Item | Value |
+|---|---|
+| Pocket | 1.22 × 2.46 in (31 × 62.5 mm) outside; top 0.38 in (9.6 mm) above the belly's outside face, 0.54 in (13.6 mm) over the fingertip recess |
+| Forward end | the ring slides under a lip 0.16 in (4 mm) long; line tension pulls it farther in |
+| Claw end | two printed snap fingers. Computed hold 2.0 to 3.7 lbf (8.9 to 16.6 N) for friction 0.10 to 0.40 [ASSUMED] |
+| Socket | the cone keeps its shape. A groove 0.063 in (1.6 mm) wide for the line meets it; the hook is 0.24 in (6.1 mm) thick and cannot enter |
+| Printed part | one part with the starboard winch pedestal (`generate_cargo_mounts.py`). It drops through a cutout in the belly panel, flush outside, and its flange bears on the panel's inside face. The solenoid column stands on the pocket's roof |
+| Screws | four #4-40 flat heads from outside with locknuts: two through the flange, two up the claw-end corners. They replace the foot's two M3 bolts and its backing plate |
+| Strength | 99.5th percentile stress 2,575 psi (17.8 MPa) at the 67.4 lbf (300 N) line break x 1.5, and 1,152 psi (7.9 MPa) at the 79.4 g crash load x 1.5, against 5,802 psi (40 MPa); the solid foot it replaces reads 2,836 and 1,514 psi (`tools/winch_foot_strength.py`, flat panel, screws rigid). One corner brick at the panel cutout reaches 6,100 psi (42 MPa) at line break: round the cutout's corners (S48) |
+| Panel removal | unchanged: 24° tilt, starboard edge down (`tools/belly_panel_fastener_fit.py`) |
+| Added mass | 0.18 oz (5.0 g): 2.6 g printed, 2.4 g fasteners less the plate, ESTIMATE |
+
+To stow: pay out about 6 in (150 mm) of line. Slide the ring under the lip with the claws low, and lay
+the line in its groove. Press the claws up until both fingers snap. Take in the slack. To deploy: hook a
+fingertip over the claws in the recess and pull down, then slide the ring aft.
+
+> **CAUTION:** The winch shall be inhibited while the hook is in the pocket. Paying out piles loose line
+> in the bay, and reeling in pulls the hook against the pocket up to the shed load. Nothing senses this
+> state.
+
+**Winch inhibit, PROVISIONAL** (not yet confirmed by the owner; not yet in firmware). The winch gateway shall
+refuse every winch command unless a cargo flight is set and the crew has confirmed that the hook is out of
+its pocket. The default at power-up shall be off. This adds no parts, but it relies on the crew's check.
+
+If the fingers fail, the hook stays on the line and hangs just below the belly.
 
 ### 3.7 Spool position sensing, and the servo back-drive problem (R7)
 
@@ -598,7 +691,7 @@ asserted here because it is not yet verified in `REFERENCES.md`.
 |---|---|---|---|
 | **FM1** | Shaft slides out of a pedestal | **Friction only** (M3 pinch screw) | *(2026-12-26)* **Cross pins trapped in closed slots** in the ring and collar; both bosses sit between the two bearings, which stop on shoulders in the pedestals. No circlips, no clamp. |
 | **FM2** | Printed drum cracks; spool leaves the axle in pieces | Bearings pressed **into printed plastic** | **Continuous steel tube** through the drum, ring, plate, collar and both bearings. |
-| **FM3** | Pedestal tears out of the hull | M3 heat-set inserts in printed shell | **Through-bolts with an aluminum backing plate** on the far side of the bay floor. Positive, and inspectable without disassembly. |
+| **FM3** | Pedestal tears out of the hull | M3 heat-set inserts in printed shell | **Through-bolts with an aluminum backing plate** on the far side of the bay floor (port). Starboard since 2026-12-27: four through-screws, and a flange inside the panel that line pull seats. Positive, and inspectable without disassembly. |
 | **FM4** | Any single retention omitted at assembly, or a pedestal cracks | *(nothing)* | **Keeper bar** spanning both pedestals over the spool, bolted at both ends. Independent secondary capture — the assembly cannot fall clear even if FM1–FM3 all fail. |
 | **FM5** | Pawl-spring preload adjuster turns or departs | *(2026-12-26, owner Brief S7-FM5 D)* | **No adjuster:** spring in a blind fixed-seat pocket with 0.004 in (0.1 mm) shims at its closed end; nothing threaded can turn. Trim by removing the pawl pivot screw. The clutch springs trim with shims under the collar (§3.8.2). |
 
@@ -1011,7 +1104,7 @@ See §3.3. All are STLs from
 | `SCREW-256-ENC` | #2-56 × 3/16 in brass button-head screw | 2 | Encoder board to its post |
 | `ENC-AK7455-SPOOL` | AKM AK7455 off-axis angle sensor board, `ENC-NACELLE-1` | 1 | [REF-SENSOR-008], fleet-standard; mates the gateway's existing `J_ENC` pigtail — **no new part number, no board change** (§3.7.3) |
 | `KEEPER-WINCH` | Keeper bar, 1 mm Al, pedestal-to-pedestal | 1 | FM4 — independent secondary capture; #2-56 screws and inserts (§3.4) |
-| `PLATE-PEDESTAL` | Aluminium backing plate, pedestal through-bolt | 2 | FM3 — replaces heat-set-insert-only mounting |
+| `PLATE-PEDESTAL` | Aluminium backing plate, port pedestal through-bolt | 1 | FM3 — replaces heat-set-insert-only mounting |
 | `FET-AO3400` | AO3400 N-FET, SOT-23 | 1 | Existing project part |
 | `DIODE-SS34` | SS34 flyback diode | 1 | Across solenoid coil |
 | — | M3 heat-set inserts + M3 × 8 SHCS | 8 + 8 | Pedestals → cargo frame |

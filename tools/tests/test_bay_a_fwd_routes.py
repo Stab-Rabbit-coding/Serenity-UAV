@@ -63,8 +63,8 @@ def test_drop_chain_is_contiguous_to_port_channel():
 
 
 def test_crossover_stays_forward_of_tray_stop():
-    # twin tray stop plate is Y 159..163 (TRAY_Y0 163 - 4 mm); 1 mm gap
-    assert _solids()["trunk: crossover"].bounds[1][1] <= 159.0 - 1.0
+    # twin tray stop plate is Y 168..172 (TRAY_Y0 172 - 4 mm); 1 mm gap
+    assert _solids()["trunk: crossover"].bounds[1][1] <= 168.0 - 1.0
 
 
 def test_stub_status():
@@ -95,12 +95,12 @@ def test_side_mode_refuses_write():
 
 
 def test_published_params_agree():
-    """U1/KTD6: published tray at Y 163; twin tool reads the head's port channel."""
+    """U1/KTD6: published tray at Y 172; twin tool reads the head's port channel."""
     import re
     import twin_head_pack_fit as t
     root = Path(__file__).resolve().parents[2] / "airframe" / "openscad" / "fuselage"
     tp = (root / "twin_pack_tray_params.scad").read_text()
-    assert re.search(r"^TRAY_Y0 = 163\.0000;", tp, re.M), "published tray is not at Y 163"
+    assert re.search(r"^TRAY_Y0 = 172\.0000;", tp, re.M), "published tray is not at Y 172"
     hp = (root / "head_layout_params.scad").read_text()
     for k in ("PORT_CH_X0", "PORT_CH_X1", "PORT_CH_Z0", "PORT_CH_Z1"):
         assert re.search(rf"^{k} = {getattr(h, k):.4f};", hp, re.M), k

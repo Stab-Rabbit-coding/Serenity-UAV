@@ -7,7 +7,7 @@ written in a different file:
 * nose (CN1)        — Bay A pouch in ``head_layout_fit.py``, sized by importing
                        ``cargo_layout_fit`` NODE_L / NODE_H (2026-10-27; the Faraday
                        tray in ``head_shell24.scad`` was retired by Rev H2)
-* cargo chin (CN2/3) — pouches on the chin shelf, ``cargo_layout_fit.py`` (NODE_L)
+* cargo aft nodes (CN3/FC3) and the chin NoNFO board, ``cargo_layout_fit.py`` (NODE_L, NF_L)
                        -> ``cargo_layout_t5_params.scad`` -> ``chin_node_shelf.scad``
 * middle ring (CN4) — Simon saddle slot, ``middle_layout_fit.py``
                        -> ``middle_layout_t6_params.scad`` -> ``simon_node_saddle.scad``
@@ -36,6 +36,7 @@ License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -53,10 +54,15 @@ CARGO_PARAMS = "airframe/openscad/fuselage/cargo/cargo_layout_t5_params.scad"
 MIDDLE_FIT = "tools/middle_layout_fit.py"
 MIDDLE_PARAMS = "airframe/openscad/fuselage/middle_layout_t6_params.scad"
 HEAD_FIT = "tools/head_layout_fit.py"
+NONFO_CONTRACT = "avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json"
 
 # printable STL -> the sources it is built from
 STLS = {
     "airframe/stls/fuselage/cargo/chin_node_shelf.stl": [
+        "airframe/openscad/fuselage/cargo/chin_node_shelf.scad", CARGO_PARAMS],
+    "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl": [
+        "airframe/openscad/fuselage/cargo/chin_node_shelf.scad", CARGO_PARAMS],
+    "airframe/stls/fuselage/cargo/chin_node_toe.stl": [
         "airframe/openscad/fuselage/cargo/chin_node_shelf.scad", CARGO_PARAMS],
     "airframe/stls/fuselage/cargo/void_former_cargo_node_bay.stl": [
         "tools/gen_cargo_void_formers.py", CARGO_FIT],
@@ -94,13 +100,14 @@ def main() -> int:
     bw = num(GEN, r"^BW, BH = ([\d.]+), [\d.]+")
     bh = num(GEN, r"^BW, BH = [\d.]+, ([\d.]+)")
     flt = r"\s*=\s*(-?[\d.]+)"
+    contract = json.loads((REPO / NONFO_CONTRACT).read_text(encoding="utf-8"))
     simon_w = num(MIDDLE_PARAMS, r"SIMON_X1" + flt) - num(MIDDLE_PARAMS, r"SIMON_X0" + flt)
     checks = [
         ("cargo NODE_L (fit tool)", num(CARGO_FIT, r"^NODE_L, NODE_H, NODE_T = ([\d.]+)"),
          bw + POUCH_L),
         ("cargo NODE_L (SCAD params)", num(CARGO_PARAMS, r"^NODE_L" + flt), bw + POUCH_L),
-        ("cargo chin pouch length Y1-Y0", num(CARGO_PARAMS, r"^N_CHIN_Y1" + flt)
-         - num(CARGO_PARAMS, r"^N_CHIN_Y0" + flt), bw + POUCH_L),
+        ("chin NoNFO board length (contract)", num(CARGO_PARAMS, r"^NF_L" + flt),
+         contract["outline"]["w"] + 2.0),
         ("cargo NODE_H (pouch width)", num(CARGO_PARAMS, r"^NODE_H" + flt), bh + POUCH_H),
         ("Simon CN4 slot width", simon_w, bw + POUCH_L),
         # nose Bay A pouch must stay sized FROM the cargo pouch (no restated number)

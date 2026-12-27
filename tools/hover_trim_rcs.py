@@ -102,10 +102,6 @@ class Case:
         return (TAIL_Z - PIVOT_Z) / 1e3
 
 
-def ht_pivot() -> float:
-    return PIVOT_Y
-
-
 def ledger_case() -> Case:
     with open(LEDGER, encoding="utf-8") as fh:
         led = json.load(fh)
@@ -120,24 +116,25 @@ def ledger_case() -> Case:
 # aft; mass 6,572 g -> 6,840 g.  The deltas are TAKEN FROM THAT TABLE, not recomputed.
 # Since 2026-12-15 the ledger itself carries the tail EDF, its speed controller, the RCS servos and
 # gateway (auw_ledger.py, owner direction), so the plan's "adds" are no longer applied on top of
-# it: only the Flight Engineer box move remains a plan delta.  The table values stay for the record.
+# it, and since 2026-12-27 so is the Flight Engineer box move.  The table values stay on record.
 PLAN_TABLE_ADDS_DELTA_MM = 8.4 - 0.8
 PLAN_TABLE_ADDS_G = 6840.0 - 6572.3
 PLAN_ADDS_DELTA_MM = 0.0  # in the ledger now
 # The box itself is lighter since 2026-12-27 (aluminum can and brass plate dropped, owner): the
 # same move shifts the CG less.  Box = Flight Engineer 158 + fuses 16 + shunts 10 g + housing, which
 # went from 66.8 to 24.1 g (auw_ledger.py); aircraft 6,840 -> 6,647 g.
-PLAN_FE_DELTA_MM = (2.3 - 8.4) * (208.1 / 250.8) * (6840.0 / 6647.2)
+PLAN_FE_DELTA_TABLE_MM = (2.3 - 8.4) * (208.1 / 250.8) * (6840.0 / 6647.2)
+PLAN_FE_DELTA_MM = 0.0  # in the ledger since 2026-12-27, at the drawn stations (S9 bay layout)
 PLAN_ADDS_G = 0.0  # in the ledger now
 
 
-def projected_case(fe_fraction: float = 1.0) -> Case:
-    """The corrected ledger with the plan's own deltas applied (fe_fraction of the FE-box move).
+def projected_case() -> Case:
+    """The corrected ledger with the plan's own deltas applied (none remain since 2026-12-27).
     Inertia is the ledger's single value, the moves not priced (flagged, ASSUMED)."""
     base = ledger_case()
-    return replace(base, name=f"ledger + plan deltas (FE box move {fe_fraction:.0%})",
+    return replace(base, name="ledger + plan deltas (all in the ledger)",
                    mass_g=base.mass_g + PLAN_ADDS_G,
-                   cg_y=base.cg_y + PLAN_ADDS_DELTA_MM + PLAN_FE_DELTA_MM * fe_fraction,
+                   cg_y=base.cg_y + PLAN_ADDS_DELTA_MM + PLAN_FE_DELTA_MM,
                    source="ledger with the plan's own CG deltas (table values, not recomputed)")
 
 
@@ -665,12 +662,9 @@ def report(case: Case, su: Setup) -> int:
         print("\nRun --case plan --louvre-k 0 to compare with the plan's trim table.")
     if case.name.startswith("ledger + plan deltas"):
         lo_mm = lo * 1e3
-        base = ledger_case()
-        frac = (base.cg_y - ht_pivot() + PLAN_ADDS_DELTA_MM - lo_mm) / -PLAN_FE_DELTA_MM
         short = lo_mm - case.d * 1e3
-        print(f"  CG shortfall to the window's lower edge: {short:+.1f} mm. Limiting "
-              f"the Flight Engineer box move to about {max(0.0, min(1.0, frac)):.0%} of the plan's "
-              "reaches that edge (linear, ESTIMATE; owner/G1 decision).")
+        print(f"  CG shortfall to the window's lower edge: {short:+.1f} mm. The Flight Engineer "
+              "box move is in the ledger at its drawn stations.")
     print("\nLimits (one list; the exit code uses it):")
     ok_all = True
     for name, val, lim, ok, unit in limits(case, su):

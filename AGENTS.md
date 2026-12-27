@@ -36,13 +36,13 @@ Basis: `airframe/fuselage-mid/WBS.md` §1.1.1.4.0 and
 `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`. Values for calculations come
 from `current-specification/bom_revU.json` and `airframe/README.md`, never from this file.
 
-**Avionics (requirements only).** Seven PocketBeagle2 Industrial (PB2-I) compute nodes:
-Shepherd, Inara and River are full stacks (Pilot cape + PB2-I and TACCO cape + PB2-I); Simon
-is one PB2-I plus a trust-module MCU (`avionics/WBS.md` §1.11, OD-19 option B). Commo
+**Avionics (requirements only).** Six PocketBeagle2 Industrial (PB2-I) compute nodes:
+Shepherd and River are full stacks (Pilot cape + PB2-I and TACCO cape + PB2-I); Inara and Simon
+are each one merged Pilot-NoNFO board on one PB2-I (owner, 2026-12-27; `avionics/WBS.md` §1.11). Commo
 (49 MHz + SiK) is one standalone MCU node at the antennas, reachable by every stack over
 CAN FD / RS-485 / MIL-STD-1553C (no Ethernet). Onboard buses: CAN FD, MIL-STD-1553C, RS-485,
 Ethernet, galvanic isolation at every bus terminal on every PCB (5 kV at PB2-I nodes). External C2, all five usable for command
-and control: Wi-Fi 5 GHz, ZigBee 2.4 GHz and mLRS on every TACCO cape; SiK 915 MHz and AX.25
+and control: Wi-Fi 5 GHz, ZigBee 2.4 GHz and mLRS on every stack; SiK 915 MHz and AX.25
 49 MHz (47 CFR Part 15 §15.235, unlicensed, **not** Part 95 RCRS [REF-FCC-003]) via Commo.
 S-Bus is not a C2 channel. As-built state: `avionics/README.md` and each board's `.md`.
 

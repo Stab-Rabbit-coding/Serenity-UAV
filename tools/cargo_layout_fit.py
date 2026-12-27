@@ -61,6 +61,7 @@ SHELL = os.path.join(
 GAP_MM = 3.0  # repo clearance budget to a moving / adjacent part
 sys.path.insert(0, HERE)
 import hull_datums as hd  # noqa: E402  aircraft datum R2 (2026-10-19)
+import nonfo_simon_fit as nonfo  # noqa: E402  zone contract reader (mesh imports are lazy)
 X_CL = hd.X_CL  # centreline = 0 in the aircraft datum
 
 
@@ -260,7 +261,11 @@ BOARD_L, BOARD_W, BOARD_T = 42.9, 36.5, 7.4  # Y, Z, X
 # outboard face moved to X -113.85 (N_AFT_XC).  Grid-searched 2026-09-16: no
 # position forward of the worm clears the wall at Y < 12 / Z > 108 by 2 mm.
 BOARD_X0 = GEAR_X_OUT + 5.0  # -117.75, the web's outboard face
-BOARD_Y0, BOARD_Z0 = 360.70, 163.0  # R1 (55.0, 83.0)
+# 2026-12-27 (TILT-STATION): the shaft moved 0.50 in (12.7 mm) aft with the wing root, so the old
+# station (Y 360.7, Z 163.0) fouled the worm and two feet.  Grid search with 2.0 mm to the hull,
+# tilt drive, winch, N2 hanger and Flight Engineer: Y 380..384, Z 154..160.  Y 382.5 also keeps the
+# rail stop off the brake guide's screw heads (Y 378).
+BOARD_Y0, BOARD_Z0 = 382.50, 157.0
 # Old NSVMT DS3225 pads, still IN the published shell -- subtracted here so
 # the check reflects the shell AFTER this rev's merge (they are gated off).
 NSVMT_PAD_PORT = (9.85, 75.85, 320.70, 383.70, 164.0, 194.0)  # R1 (-160,-94,15,78,84,114)
@@ -297,9 +302,8 @@ CRADLE_XC = BATT_XC
 # Node = PB2I (56 x 35) + cape (55 x 35) stacked on 0.1" headers, ~20 mm;
 # with the pouch: 58 x 37 x 22 (VERIFY the stack height at first article).
 # Placement (proved below against the shell and every other envelope):
-#   N1 CN2 (Inara)  CHIN FLOOR, port half, lying flat under the battery nose
-#   N3 CN3 (River)  chin floor, stbd half, mirror of N1
-#   N2 FC2 (Inara)  aft strip behind the battery, port half, transverse
+#   N1 (Inara)      chin, one merged NoNFO board on the centreline (2026-12-27; see NF_*)
+#   N2 CN3 (River)  aft strip behind the battery, port half (was FC2; N3 is retired)
 #   N4 FC3 (River)  aft strip, stbd half
 # Each node keeps a 10 mm CABLE ZONE along its connector edge.
 # HISTORY of the chin pair: standing on edge in the chin FLANKS beside the
@@ -318,18 +322,21 @@ CRADLE_XC = BATT_XC
 # inboard lips (1.6 x 4 mm) stand at the cable channel's floor.
 NODE_L, NODE_H, NODE_T = 58.0, 37.0, 22.0  # pouch-inclusive: board length, board height, stack
 NODE_CABLE = 10.0  # connector-edge clearance
-# chin floor nodes: X = board height (37), Y = board length (58), Z = stack (22)
-# 2026-10-31: the pair moves 3.6 mm FORWARD (247.70/305.70 -> 244.10/302.10)
-# so the chin shelf's 1.6 mm aft lip behind it keeps the 2.0 mm static gap to
-# the payload box, whose
-# forward face came forward 4.7 mm to Y 305.7 with the doors (CARGO_BAY_Y_FWD)
-# and the hoist line.  Forward of it, the head/cargo collar ring that used to
-# bound it (Y 244.2..252.2) no longer exists: the sections are fused
-# (tools/merge_head_cargo_shell.py, 2026-10-31).
-N_CHIN_Y0, N_CHIN_Y1 = 244.10, 302.10  # R1 (-58, 0) - 3.6
-N_CHIN_Z1 = BATT_Z0 - 2.0  # 88.0: 2 mm static gap under the battery
-N_CHIN_Z0 = N_CHIN_Z1 - NODE_T  # 66.0
-N_CHIN_X_IN = X_CL + NODE_CABLE / 2  # port node inner face (-164.85); stbd mirrored
+# Chin node (owner 2026-12-27): Inara is one merged Pilot-NoNFO stack on one PB2-I and replaces
+# the CN2/CN3 pouch pair.  River's CN3 moves to the aft-port node seat that FC2 leaves (N2).  The
+# board lies flat, 3.4 in side fore and aft on the centreline, under the twin pack tray, field
+# connectors (board -X edge) forward.  Outline and height come from the zone contract; the fit is
+# proved on the merged hull by tools/nonfo_inara_fit.py, because the board reaches 0.5 in forward
+# of this tool's cargo-section shell.
+_NF = nonfo.load_contract()
+NF_L = _NF["outline"]["w"] + 2 * nonfo.ALLOW  # 88.36 along Y
+NF_W = _NF["outline"]["h"] + 2 * nonfo.ALLOW  # 56.61 across X
+NF_T = nonfo.stack_height(_NF)  # 15.64
+NF_Y0 = 225.0
+NF_Y1 = NF_Y0 + NF_L  # 313.36: 4.6 mm forward of the Flight Engineer power module (Y 318)
+NF_Z0 = 148.7  # lowest part on the carrier's bottom face; top 164.34, twin tray underside 168.1
+NF_Z1 = NF_Z0 + NF_T
+NF_BOARD_Z = NF_Z0 + _NF["stack"]["carrier_bottom_max"]  # underside of the board itself
 # aft strip nodes: X = board length (58), Y = stack (22), Z = board height (37)
 # Rev T5e: the aft pair moved 8.5 mm aft (91 -> 99.5) so the tilt-controller
 # boards (Y 55..97.9, on the brackets' outboard faces) clear them by 1.6 mm
@@ -347,14 +354,14 @@ CHIN_NODES = True
 # forward pair on the chin floor (Z ~60 at Y -49), aft pair on the ramp
 # fairing's inner face (Z ~44 at Y -33).  SHELF_Z0 is the plate's underside.
 SHELF_T = 2.4
-SHELF_Z0 = N_CHIN_Z0 - SHELF_T  # 63.6
-# plate: clear of the head/cargo splice collar ring (Y -61.5..-53.5) and the
-# payload (4.7); the pouches overhang it 6 mm forward
-# 2026-10-31: aft end 307.30 -> 303.70 = N_CHIN_Y1 + the 1.6 mm aft lip, as
-# before (box forward face now Y 305.7: 2.0 mm gap).  Bosses unchanged; the
-# nodes now overhang the plate 9.6 mm forward.
-SHELF_Y0, SHELF_Y1 = 253.70, 303.70  # R1 (-52, 1.6 - 3.6)
-SHELF_SILL_Y1 = 260.70  # R1 -45.0; forward of this the plate lies on the floor
+SHELF_Z0 = 143.6  # unchanged: the four hull bosses stay as published
+# 2026-12-27: the plate follows the NoNFO board: forward edge clears the chin floor (Z 142.9 at
+# Y 240), aft edge clears the Flight Engineer power module.
+SHELF_Y0, SHELF_Y1 = 238.0, 313.5
+# NoNFO board holes in hull (X, Y): board +X runs aft from its -X edge, board +Y runs to port.
+NF_HOLES = tuple(
+    (by - _NF["outline"]["h"] / 2, NF_Y0 + nonfo.ALLOW + bx) for bx, by in _NF["holes"]["xy"]
+)
 SHELF_BOSS = (
     (X_CL - 30.0, 256.70),
     (X_CL + 30.0, 256.70),
@@ -618,48 +625,26 @@ def layout_t5():
         )
     # Rev T5c avionics nodes (static equipment: 2.0 mm skin gap, like the battery)
     if CHIN_NODES:
-        # flat on the chin floor, port half; the 10 mm cable channel between
-        # the pair (X_CL +/- 5) is shared, connector edges inboard
-        n1 = box(N_CHIN_X_IN, N_CHIN_X_IN + NODE_H, N_CHIN_Y0, N_CHIN_Y1, N_CHIN_Z0, N_CHIN_Z1)
-        L["node N1 CN2 (port chin)"] = dict(solid=n1, gap=2.0)
-        L["node N3 CN3 (stbd chin)"] = dict(solid=mirror_x(n1), gap=2.0)
-        L["chin cable channel"] = dict(
-            solid=box(
-                X_CL - NODE_CABLE / 2,
-                X_CL + NODE_CABLE / 2,
-                N_CHIN_Y0,
-                N_CHIN_Y1,
-                N_CHIN_Z0,
-                N_CHIN_Z1,
-            ),
-            gap=2.0,
-            mates=("node N1 CN2 (port chin)", "node N3 CN3 (stbd chin)"),
+        # the merged stack: gated on the merged hull by tools/nonfo_inara_fit.py ("gate")
+        gate = "tools/nonfo_inara_fit.py"
+        L["node N1 Inara NoNFO (chin)"] = dict(
+            solid=box(X_CL - NF_W / 2, X_CL + NF_W / 2, NF_Y0, NF_Y1, NF_Z0, NF_Z1),
+            gap=2.0, gate=gate,
         )
-        # the plate's forward 13 mm is a SILL that lies on the chin floor
-        # (Z 60-62.4 there, rising forward), bolted through the two forward
-        # bosses; aft of Y -45 the floor falls away and the plate is clear
-        sx1 = N_CHIN_X_IN + NODE_H  # port node outboard face (-127.85)
-        sx0 = 2 * X_CL - sx1  # stbd mirror (-211.85)
+        L["node N1 cable zone"] = dict(
+            solid=box(X_CL - 20.0, X_CL + 20.0, NF_Y0 - NODE_CABLE, NF_Y0, NF_Z0, NF_Z1),
+            gap=2.0, gate=gate, mates=("node N1 Inara NoNFO (chin)",),
+        )
         L["chin shelf"] = dict(
-            solid=box(sx0, sx1, SHELF_SILL_Y1, SHELF_Y1, SHELF_Z0, SHELF_Z0 + SHELF_T),
-            gap=2.0,
-            mates=("node N1 CN2 (port chin)", "node N3 CN3 (stbd chin)", "chin cable channel"),
-        )
-        L["chin shelf sill"] = dict(
-            solid=box(sx0, sx1, SHELF_Y0, SHELF_SILL_Y1, SHELF_Z0, SHELF_Z0 + SHELF_T),
-            skin_seat=True,
-            mates=(
-                "node N1 CN2 (port chin)",
-                "node N3 CN3 (stbd chin)",
-                "chin cable channel",
-                "chin shelf",
-            ),
+            solid=box(X_CL - 28.0, X_CL + 28.0, SHELF_Y0, SHELF_Y1, SHELF_Z0, SHELF_Z0 + SHELF_T),
+            gap=0.5, gate=gate,  # stands on the floor bosses, close over the chin floor
+            mates=("node N1 Inara NoNFO (chin)",),
         )
         for i, (bx, by) in enumerate(SHELF_BOSS):
             L[f"shelf boss {i}"] = dict(
                 solid=box(bx - 5.0, bx + 5.0, by - 5.0, by + 5.0, 80.0, SHELF_Z0 + 0.5),  # R1 Z 0
                 skin_seat=True,
-                mates=("chin shelf", "chin shelf sill", "ramp fairing"),
+                mates=("chin shelf", "ramp fairing"),
             )
     if OBSERVER_PLACED:
         L["observer tray"] = dict(
@@ -689,7 +674,7 @@ def layout_t5():
                 mates=("observer tray",) + tuple(f"observer boss {j}" for j in range(4)),
             )
     for tag, xc, outb in (
-        ("N2 FC2 (aft port)", N_AFT_XC[0], +1),
+        ("N2 CN3 (aft port)", N_AFT_XC[0], +1),
         ("N4 FC3 (aft stbd)", N_AFT_XC[1], -1),
     ):
         nb = box(
@@ -985,9 +970,12 @@ def write_scad(path):
         "NODE_H",
         "NODE_T",
         "NODE_CABLE",
-        "N_CHIN_X_IN",
-        "N_CHIN_Y0",
-        "N_CHIN_Z0",
+        "NF_L",
+        "NF_W",
+        "NF_T",
+        "NF_Y0",
+        "NF_Z0",
+        "NF_BOARD_Z",
         "N_AFT_Y0",
         "N_AFT_Z0",
         "HOIST_Y",
@@ -1022,13 +1010,10 @@ def write_scad(path):
         "BOARD_X0",
         "BOARD_Y0",
         "BOARD_Z0",
-        "N_CHIN_Y1",
-        "N_CHIN_Z1",
         "SHELF_T",
         "SHELF_Z0",
         "SHELF_Y0",
         "SHELF_Y1",
-        "SHELF_SILL_Y1",
         "OBSERVER_L",
         "OBSERVER_W",
         "OBSERVER_T",
@@ -1088,6 +1073,9 @@ def write_scad(path):
             "SHELF_BOSS = [" + ", ".join(f"[{x:.2f}, {y:.2f}]" for x, y in SHELF_BOSS) + "];\n"
         )
         fh.write(
+            "NF_HOLES = [" + ", ".join(f"[{x:.3f}, {y:.3f}]" for x, y in NF_HOLES) + "];\n"
+        )
+        fh.write(
             "OBSERVER_BOSS = ["
             + ", ".join(f"[{x:.2f}, {y:.2f}, {h:.2f}]" for x, y, h in OBSERVER_BOSS)
             + "];\n"
@@ -1120,7 +1108,10 @@ def report(L, shell_tm, plot=False):
         gap = e.get("gap", GAP_MM)
         near = (to_man(dilate(tm, gap)) ^ shell).volume()
         note = ""
-        if e.get("skin_seat"):
+        if e.get("gate"):
+            note = f"gated on the merged hull by {e['gate']} (not counted here)"
+            hit_flag, near = False, 0.0
+        elif e.get("skin_seat"):
             note = "seats on skin (hit expected: it is a boss)"
             hit_flag = False
         else:

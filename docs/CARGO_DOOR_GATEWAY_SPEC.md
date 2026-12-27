@@ -1,5 +1,7 @@
 # Cargo-Door Servo Gateway (GW-CARGO-DOOR) — Specification, Rev A (2026-09-21)
 
+> **RETIRED 2026-12-27 (owner).** The payload-release servo, the last item on this gateway, is gone: the winch releases the load (`docs/CARGO_WINCH_SPECIFICATION.md` §3.6.1). `CAN-PERIPH-GW-DOOR` and `SERVO-CARGO` are at quantity 0. §9 (GW-RCS) stays current and has its own board.
+
 > **PARTLY HISTORICAL (2026-12-05 reconciliation, issue #318).** §§1-8, the door servos, `DOOR_COMMAND`, and the door/hinge clamshell geometry describe the retired actuated-door system (superseded 2026-11-16). **§9 (GW-RCS) is current**; it repurposes the same `N_STACKS=1` gateway for the RCS valves. The aircraft has three RCS jets (owner, 2026-11-18, `tools/rcs_jets.py`); §9 now states three valves. Governing decision: `airframe/fuselage-mid/WBS.md` §1.1.1.4.0 and `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md` (KD5, R12).
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP

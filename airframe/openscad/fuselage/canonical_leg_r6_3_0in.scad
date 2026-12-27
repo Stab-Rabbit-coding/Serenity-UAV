@@ -92,7 +92,8 @@
 //   PART = "ductile_wire_nominal"  / "ductile_wire_deformed"
 //   PART = "leg_assembled"  One complete leg + bay + wires, leg-local frame
 //   PART = "leg_deformed"   Same, flexed to full ductile stroke (post-overload)
-//   PART = "hull_legs"      All 4 corners at hull-frame stations, gear only
+//   PART = "hull_legs"      The BAY_STATION pair at hull-frame stations, gear only
+//                           (the export tool joins fore and aft into one STL)
 //   PART = "hull_stance"    Same + ground plane + cargo-belly ghost (review)
 //
 // STL export (from repo root; output names lg_r6_3_0in_<part>.stl):
@@ -1426,8 +1427,13 @@ CORNERS = [
 // All 4 corners, gear only (no ground/ghost slabs) -- consumed by
 // airframe/FreeCAD-scripts/serenity_assembly.py as the landing-gear
 // component until the LG-10 FreeCAD bake finalizes placements.
+//
+// Draws the BAY_STATION pair only (tools/export_landing_gear_stls.py looks for these words,
+// renders both stations and joins them).  Until 2026-12-27 it drew all four corners with
+// whichever station was set, so the published mesh carried the AFT wire rows and backbone on
+// the FORE legs.
 module hull_legs() {
-    for (c = CORNERS)
+    for (c = CORNERS) if ((c == LG_AFT_PORT || c == lg_mirror_row(LG_AFT_PORT)) == (BAY_STATION == "aft"))
         translate([c[0], c[1], c[2]])
             rotate([0, 0, c[3]])
                 mirror([0, c[4] < 0 ? 1 : 0, 0])

@@ -315,7 +315,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     corridor) all scale off 0.217 in (5.5 mm); the checks re-run in seconds if `WIRE_D` changes. Needs the
     owner's caliper reading of the procured wire, or a named product with a manufacturer datasheet.
 
-- [ ] **WIRE-10AWG-MASS — feed-wire mass and terminations (finding 2026-11-12).** The BOM/ledger
+- [x] **WIRE-10AWG-MASS — feed-wire mass and terminations (finding 2026-11-12).** The BOM/ledger
     carry WIRE-10AWG at 80 g, the old short-pair figure: about 3.8 ft (1.15 m) of Daburn 2617/10 at
     69.5 g/m. The feed is four conductors per nacelle, eight in all, from the Flight Engineer through
     the CF spar to the disconnect bay; the pod-side runs are 2.43 / 2.78 in (61.7 / 70.7 mm) and the
@@ -328,7 +328,7 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     inboard mouth, NAC-64-WIRE-TWIST) = 769.6 mm; both nacelles 1.54 m (5.05 ft) = **107 g
     LOWER BOUND** at 69.5 g/m, already above the 80 g row, before the fuselage run. The run from the
     spar mouths to the Flight Engineer is fuselage work: filed as fuselage-mid FEED-10AWG-FUSE
-    (Theme H, S9). Update the BOM/ledger row once that run is drawn (one change, not two).
+    (Theme H, S9). DONE 2026-12-27: run drawn, row now 130 g; lugs stay with NAC-64-FUSE-COORD.
 - [ ] **NAC-64-WIRE-QUAL** — Owner OD-24 item 3 (2026-11-11): the four feed wires run **unbound**.
     Qualify the chosen 10 AWG wire by a cycle test on the real spar length: 140 deg twist per tilt
     cycle **plus the installed 0.65 in (16.5 mm) centreline channel bend**, to the service life. Ask
