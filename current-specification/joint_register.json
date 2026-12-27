@@ -45,7 +45,9 @@
     "SHIM-PAWL": "Preload shims inside the spring pocket; not a joint (same as SPRING-PAWL).",
     "SPRING-WINCH-WAVE": "spring, captured by J-WINCH-AXLE (not a fastener)",
     "SHIM-WINCH-CLUTCH": "shim, captured by J-WINCH-AXLE (not a fastener)",
-    "LINING-WINCH": "friction lining bonded to the drum (not a fastener)"
+    "LINING-WINCH": "friction lining bonded to the drum (not a fastener)",
+    "MAG-RING-WINCH": "magnet bonded in the spool and closed in by the pressure plate (not a fastener)",
+    "SCREW-256-ENC": "holds a 2 g sensor board; carries no winch load"
   },
   "joints": [
     {

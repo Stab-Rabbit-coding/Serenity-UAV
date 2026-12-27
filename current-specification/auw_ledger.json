@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 90669858.270662,
-   "T_W": 1.220751,
+   "I_pitch_gmm2": 90678321.822665,
+   "T_W": 1.22013,
    "cg": [
-    -0.279554,
-    355.775551,
-    153.407199
+    -0.2836,
+    355.772964,
+    153.379171
    ],
-   "k_pitch_mm": 113.898928,
-   "mass_g": 6989.138764
+   "k_pitch_mm": 113.875276,
+   "mass_g": 6992.695048
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 91105974.81671,
-   "T_W": 1.203701,
+   "I_pitch_gmm2": 91114616.317622,
+   "T_W": 1.203097,
    "cg": [
-    -0.275649,
-    355.257717,
-    153.904323
+    -0.279641,
+    355.255426,
+    153.876437
    ],
-   "k_pitch_mm": 113.372396,
-   "mass_g": 7088.138764
+   "k_pitch_mm": 113.349341,
+   "mass_g": 7091.695048
   },
   "hover_4000": {
-   "I_pitch_gmm2": 88561193.198623,
-   "T_W": 1.243489,
+   "I_pitch_gmm2": 88571239.684531,
+   "T_W": 1.242845,
    "cg": [
-    -0.284761,
-    355.78189,
-    157.309108
+    -0.28888,
+    355.779252,
+    157.278537
    ],
-   "k_pitch_mm": 113.610193,
-   "mass_g": 6861.338764
+   "k_pitch_mm": 113.587204,
+   "mass_g": 6864.895048
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 98238678.799523,
-   "T_W": 1.240235,
+   "I_pitch_gmm2": 98248801.464552,
+   "T_W": 1.239595,
    "cg": [
-    -0.284016,
-    346.753861,
-    157.578674
+    -0.288124,
+    346.755894,
+    157.548043
    ],
-   "k_pitch_mm": 119.500001,
-   "mass_g": 6879.338764
+   "k_pitch_mm": 119.47528,
+   "mass_g": 6882.895048
   }
  },
  "cooling_airflow": {
@@ -96,10 +96,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.098239,
-  "I_lbm_in2": 335.698726,
+  "I_kg_m2": 0.098249,
+  "I_lbm_in2": 335.733317,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.704724
+  "k_pitch_in": 4.703751
  },
  "rows_hover": [
   {
@@ -272,12 +272,12 @@
   },
   {
    "cg": [
-    -33.4,
+    -31.1,
     361.2,
-    105.0
+    104.3
    ],
    "kind": "PRINT",
-   "mass_g": 16.82,
+   "mass_g": 18.36,
    "name": "cargo_winch_pedestal_port",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-PORT",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
@@ -285,11 +285,11 @@
   {
    "cg": [
     18.4,
-    368.3,
+    367.9,
     106.6
    ],
    "kind": "PRINT",
-   "mass_g": 17.62,
+   "mass_g": 17.31,
    "name": "cargo_winch_pedestal_stbd",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-STBD",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
@@ -301,7 +301,7 @@
     119.0
    ],
    "kind": "PRINT",
-   "mass_g": 5.98,
+   "mass_g": 5.29,
    "name": "cargo_winch_spool_r2",
    "ref": "PRINT-CARGO-WINCH-SPOOL-R2",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-20: Rev C1 winch part, at the winch station"
@@ -1113,14 +1113,14 @@
   {
    "cg": [
     18.0,
-    393.0,
-    115.4
+    391.2,
+    115.1
    ],
    "kind": "BOM",
    "mass_g": 15.0,
    "name": "SOL-CATCH-5V",
    "ref": "SOL-CATCH-5V",
-   "source": "BOM Unit_Mass_g; winch_packaging_fit catch solenoid box center"
+   "source": "BOM Unit_Mass_g; generate_cargo_mounts solenoid body center"
   },
   {
    "cg": [
@@ -1280,14 +1280,38 @@
   },
   {
    "cg": [
+    -5.9,
+    360.5,
+    103.0
+   ],
+   "kind": "BOM",
+   "mass_g": 2.0,
+   "name": "ENC-AK7455-SPOOL",
+   "ref": "ENC-AK7455-SPOOL",
+   "source": "BOM Unit_Mass_g; generate_cargo_mounts encoder board center"
+  },
+  {
+   "cg": [
+    -5.9,
+    360.5,
+    103.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.4,
+   "name": "SCREW-256-ENC",
+   "ref": "SCREW-256-ENC",
+   "source": "BOM Unit_Mass_g; generate_cargo_mounts encoder board center"
+  },
+  {
+   "cg": [
     0.0,
     356.5,
     119.0
    ],
    "kind": "BOM",
-   "mass_g": 4.0,
-   "name": "ENC-AK7455-SPOOL",
-   "ref": "ENC-AK7455-SPOOL",
+   "mass_g": 4.6,
+   "name": "MAG-RING-WINCH",
+   "ref": "MAG-RING-WINCH",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
   },
   {
@@ -2828,10 +2852,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2545.789714,
+  "BOM": 2548.789714,
   "GAP": 397.8714,
   "NACELLE": 2082.646027,
-  "PRINT": 1835.031623
+  "PRINT": 1835.587907
  },
  "thrust_gf": 8532.0,
  "unclassified": []
