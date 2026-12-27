@@ -205,7 +205,7 @@ def test_every_limit_is_printed_and_enforced(capsys):
 
 def test_the_ledger_with_the_drawn_flight_engineer_lands_just_forward_of_the_window(capsys):
     """Since 2026-12-27 the ledger carries the Flight Engineer at its drawn cargo-bay stations, the
-    roof arming plug and the measured feed run.  The CG lands 0.02 in (0.6 mm) forward of the R23
+    roof arming plug and the measured feed run.  The CG lands 0.02 in (0.4 mm) forward of the R23
     window, and the tool shall report that as a failure (WBS TEDF-14, CG-FWD-S9)."""
     c = ht.projected_case()
     assert c.d == ht.ledger_case().d  # no plan delta is left

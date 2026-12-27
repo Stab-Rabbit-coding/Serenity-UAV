@@ -239,7 +239,7 @@ positive-stop shoulder — no friction-only fits.
 | `cargo_winch_clutch_collar.stl` | 0.06 oz (1.8 g) | Clutch spring seat; print flat |
 | `cargo_winch_pawl.stl` | 0.01 oz (0.4 g) | Locking pawl; print flat |
 | `cargo_winch_dog_coupler.stl` | 0.01 oz (0.3 g) | Lost-motion servo coupler; print on end |
-| `cargo_winch_fairlead.stl` | 0.11 oz (3 g) | Line exit guide, 0.39 in (10 mm) throat radius |
+| `cargo_winch_fairlead.stl` | 0.11 oz (3 g) | Line exit guide, 0.39 in (10 mm) throat radius; to gain the hook socket (§3.6.2) |
 
 Material: FDM PA12-CF (OD-26, OD-27).
 
@@ -352,6 +352,65 @@ F_hold ≈ 0.2 N × e^(0.1 × 12.57) = 0.2 × 3.51 ≈ 0.7 N
 its last turns the line **pulls free of the drum entirely** and falls away. The
 `cargo_winch_fairlead.stl` throat keeps the freed end from wedging between
 flange and pedestal on its way out.
+
+#### 3.6.1 The winch is the only load release (owner, 2026-12-27)
+
+The payload-release servo and its gateway are retired (plan 2026-11-15-002 OQ10). To set a load
+down, the winch lowers it until the load cell reads slack, and the ground crew unhooks it. To drop
+a load, the gateway lifts the pawl and the servo pays out until the line runs off the spool. The
+line and hook leave with the load, so the spool needs a new line before the next slung flight.
+
+> **WARNING:** Dropped line and load can injure people below. A commanded release should need two
+> separate operator actions. The area below shall be clear.
+
+> **CAUTION:** Without winch power, the line sheds only above the 1.80 lbf (8.0 N) slip load. An
+> 8 oz (227 g) load weighs 0.50 lbf (2.2 N) and stays attached. The retired servo had the same limit:
+> it also needed power.
+
+The load must overcome the 0.16 lbf (0.7 N) that the last two turns hold (estimate above). An 8 oz
+load does so with a factor of 3.2. A load lighter than about 2.5 oz (71 g) may hang on; measure
+this in the line-shed bench test.
+
+#### 3.6.2 Gravity cargo hook (owner, 2026-12-27)
+
+![Hook in four positions](figures/cargo_hook.png)
+
+A scissor claw hangs on the line. It has no servo and no spring. `tools/cargo_hook_fit.py` holds the
+geometry and is the gate (PASS 2026-12-27); `--figure` draws the figure.
+
+1. **Pick up.** The hook comes down over a knob on the payload. Its own weight drives the claws apart
+   on the knob. The worst opening margin is 2.4 with friction 0.30 [ASSUMED].
+2. **Hold.** Line tension shuts the claws under the knob. A slack line does not open them: with the
+   knob inside, the weight of the claws shuts them.
+3. **Transit.** Pulled home, the linkage elbows seat in a cone in the fairlead. The claws can open
+   only if the elbows move out and up, into the cone. Each tip can move 0.023 in (0.6 mm); it needs
+   0.125 in (3.2 mm) to free the knob.
+4. **Shed.** The cone does not wedge the hook: its half angle is 40°, against a friction angle of
+   16.7°. By that analysis the hook and load drop out when the line runs free. Bench-test this.
+
+| Item | Value |
+|---|---|
+| Payload knob | 1/2 in (12.7 mm) ball on a 1/4 in (6.35 mm) neck, neck about 5/8 in (16 mm) clear |
+| Widest neck the socket locks | 0.63 in (16 mm) |
+| Lead-in | the knob center within about 0.25 in (6 mm) of the hook center |
+| Parts | 4 arms, 3 links, 1 spacer, all 0.060 in 304 stainless; 4 pins, 1/16 in |
+| Mass | 0.56 oz (15.9 g). The weight works the claws and pulls the line out |
+| Strength | factor 18 on yield [REF-MAT-006] at 2.37 lbf (10.55 N), the top of the clutch's shed range |
+| Stowed | hangs 1.45 in (37 mm) below the belly skin |
+
+Socket asked of the fairlead, from the belly's outside face (not yet drawn, WBS
+CARGO-HOOK; the envelope passes the duct layout check, provisional): mouth radius 0.446 in (11.32 mm); cone at 40° half angle to 0.264 in (6.70 mm);
+bore radius 0.224 in (5.70 mm) to 0.705 in (17.9 mm); line lip to 0.823 in (20.9 mm). The hook seats and
+locks in Theme H's drawn fairlead mesh (checked 2026-12-27; mesh not yet on main).
+The friction angle needs a test on the printed cone.
+
+> **WARNING:** The simple claw grips again if the line is reeled in with the knob still inside it.
+> After a set-down, the ground crew shall spread the claws and lift the hook clear before hoisting.
+> Keep hands away from the hook while the winch has power. (Owner, 2026-12-27: the crew lifts the hook
+> off; no alternating latch.)
+
+> **CAUTION:** The stowed hook leaves about 1.7 in (43 mm) under it on the landing gear, and
+> about 0.5 in (12 mm) after a hard landing. Set the load down before landing: a carried load touches first.
 
 ### 3.7 Spool position sensing, and the servo back-drive problem (R7)
 

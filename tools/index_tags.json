@@ -1285,7 +1285,7 @@
       "archived": false
     },
     "airframe/openscad/fuselage/cargo/chin_node_shelf.scad": {
-      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See AGENTS.md.",
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place; the STL imports",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2721,6 +2721,30 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_hook_arm.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_hook_link.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_node_carrier.stl": {
       "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
@@ -2867,6 +2891,22 @@
     },
     "airframe/stls/fuselage/cargo/chin_node_shelf.stl": {
       "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 chin_node_shelf",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 chin_node_tail_bar",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/chin_node_toe.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 chin_node_toe",
       "tags": [
         "cad-mesh",
         "structural"
@@ -10873,7 +10913,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (278 items)",
+      "description": "Bill of materials, CSV (284 items)",
       "tags": [
         "bom",
         "specification"
@@ -10881,7 +10921,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (272 items)",
+      "description": "Bill of materials, JSON (278 items)",
       "tags": [
         "bom",
         "specification"
@@ -12388,6 +12428,13 @@
       "archived": false
     },
     "docs/figures/brief_s7_pawl_options.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/cargo_hook.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18093,8 +18140,15 @@
       ],
       "archived": false
     },
+    "tools/cargo_hook_fit.py": {
+      "description": "Gravity cargo hook: geometry source, STL generator and gate (owner request, 2026-12-27).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/cargo_layout_fit.py": {
-      "description": "cargo_layout_fit.py -- measure a proposed cargo-section equipment layout",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -19022,6 +19076,14 @@
       ],
       "archived": false
     },
+    "tools/nonfo_inara_fit.py": {
+      "description": "nonfo_inara_fit.py -- fit and shelf strength of Inara's merged Pilot-NoNFO node (hull frame, mm).",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/nonfo_simon_fit.py": {
       "description": "nonfo_simon_fit.py -- S34 gates for the NoNFO-Pilot-PB2 stern stack at Simon's med bay.",
       "tags": [
@@ -19522,6 +19584,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_cargo_hook_fit.py": {
+      "description": "Tests for tools/cargo_hook_fit.py (gravity cargo hook).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_check_agents_size.py": {
       "description": "Tests for tools/check_agents_size.py.",
       "tags": [
@@ -19696,6 +19765,13 @@
       "tags": [
         "build-tooling",
         "propulsion"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_nonfo_inara_fit.py": {
+      "description": "Tests for tools/nonfo_inara_fit.py (Inara node: hull fit and shelf strength).",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -20319,6 +20395,7 @@
       "docs/figures/brief_s7_pawl_checks.png",
       "docs/figures/brief_s7_pawl_layout.png",
       "docs/figures/brief_s7_pawl_options.png",
+      "docs/figures/cargo_hook.png",
       "docs/figures/fuselage_feed_route.png",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
@@ -21168,6 +21245,7 @@
       "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
       "tools/nacelle_tandem_thrust_cfd.py",
+      "tools/nonfo_inara_fit.py",
       "tools/nozzle64_cfd/gci.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
@@ -21680,6 +21758,9 @@
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_arm.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_link.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl",
       "airframe/stls/fuselage/cargo/cargo_node_carrier.stl",
       "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl",
       "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl",
@@ -21699,6 +21780,8 @@
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
+      "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl",
+      "airframe/stls/fuselage/cargo/chin_node_toe.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_stbd.stl",
@@ -22103,6 +22186,9 @@
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_arm.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_link.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl",
       "airframe/stls/fuselage/cargo/cargo_node_carrier.stl",
       "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl",
       "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl",
@@ -22122,6 +22208,8 @@
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
+      "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl",
+      "airframe/stls/fuselage/cargo/chin_node_toe.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_stbd.stl",
@@ -24526,6 +24614,7 @@
       "tools/cargo_bay_mounts_check.py",
       "tools/cargo_bulkhead_context.py",
       "tools/cargo_duct_layout_fit.py",
+      "tools/cargo_hook_fit.py",
       "tools/cargo_layout_fit.py",
       "tools/cargo_observer_sensor_fit.py",
       "tools/cfd_internal_air_domain.py",
@@ -24650,6 +24739,7 @@
       "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/node_thermal_forced_air.py",
+      "tools/nonfo_inara_fit.py",
       "tools/nonfo_simon_fit.py",
       "tools/nozzle64_cfd/beam.py",
       "tools/nozzle64_cfd/gci.py",
@@ -24718,6 +24808,7 @@
       "tools/tests/test_belly_panel_fastener_load.py",
       "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_cargo_duct_layout_fit.py",
+      "tools/tests/test_cargo_hook_fit.py",
       "tools/tests/test_check_agents_size.py",
       "tools/tests/test_check_hull_tarballs.py",
       "tools/tests/test_check_plan_status.py",
@@ -24742,6 +24833,7 @@
       "tools/tests/test_nacelle_64_scale.py",
       "tools/tests/test_nacelle_esc_service.py",
       "tools/tests/test_nacelle_hollow_profile.py",
+      "tools/tests/test_nonfo_inara_fit.py",
       "tools/tests/test_nonfo_simon_fit.py",
       "tools/tests/test_nozzle64_f1_drive.py",
       "tools/tests/test_nozzle_servo_linkage.py",

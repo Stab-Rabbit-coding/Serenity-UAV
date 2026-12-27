@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 88232044.824403,
-   "T_W": 0.90257,
+   "I_pitch_gmm2": 88449877.185017,
+   "T_W": 0.906737,
    "cg": [
-    -0.049948,
-    349.313572,
-    153.893788
+    -0.051574,
+    349.491475,
+    153.887694
    ],
-   "k_pitch_mm": 112.817758,
-   "mass_g": 6932.205251
+   "k_pitch_mm": 113.217376,
+   "mass_g": 6900.34909
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 88622080.558168,
-   "T_W": 0.889862,
+   "I_pitch_gmm2": 88841007.108243,
+   "T_W": 0.893912,
    "cg": [
-    -0.049245,
-    348.88253,
-    154.388086
+    -0.050844,
+    349.055955,
+    154.384329
    ],
-   "k_pitch_mm": 112.268025,
-   "mass_g": 7031.205251
+   "k_pitch_mm": 112.662117,
+   "mass_g": 6999.34909
   },
   "hover_4000": {
-   "I_pitch_gmm2": 86091067.166743,
-   "T_W": 0.919522,
+   "I_pitch_gmm2": 86309014.009947,
+   "T_W": 0.923847,
    "cg": [
-    -0.050886,
-    349.198595,
-    157.837484
+    -0.052547,
+    349.379315,
+    157.849826
    ],
-   "k_pitch_mm": 112.482241,
-   "mass_g": 6804.405251
+   "k_pitch_mm": 112.889096,
+   "mass_g": 6772.54909
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94947119.766855,
-   "T_W": 0.917096,
+   "I_pitch_gmm2": 95184722.823665,
+   "T_W": 0.921398,
    "cg": [
-    -0.050752,
-    340.112595,
-    158.107905
+    -0.052407,
+    340.250211,
+    158.121483
    ],
-   "k_pitch_mm": 117.970153,
-   "mass_g": 6822.405251
+   "k_pitch_mm": 118.394405,
+   "mass_g": 6790.54909
   }
  },
  "cooling_airflow": {
@@ -52,7 +52,7 @@
    140.0,
    116.0
   ],
-  "governing_node": "CN2/CN3 chin (0.31 in / 8 mm spreader room per side)",
+  "governing_node": "CN2/CN3 chin (retired 2026-12-27; recompute for Inara, INARA-THERM)",
   "heat_sources_w": {
    "CN node avg / peak": [
     3.0,
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094947,
-  "I_lbm_in2": 324.450894,
+  "I_kg_m2": 0.095185,
+  "I_lbm_in2": 325.262825,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.644494
+  "k_pitch_in": 4.661197
  },
  "rows_hover": [
   {
@@ -610,13 +610,37 @@
   {
    "cg": [
     0.0,
-    282.0,
-    145.2
+    270.4,
+    147.9
    ],
    "kind": "PRINT",
-   "mass_g": 9.63,
+   "mass_g": 13.54,
    "name": "chin_node_shelf",
    "ref": "PRINT-CHIN-SHELF",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    0.0,
+    306.6,
+    145.6
+   ],
+   "kind": "PRINT",
+   "mass_g": 2.29,
+   "name": "chin_node_tail_bar",
+   "ref": "PRINT-CHIN-TAIL-BAR",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    24.1,
+    240.6,
+    147.7
+   ],
+   "kind": "PRINT",
+   "mass_g": 0.26,
+   "name": "chin_node_toe",
+   "ref": "PRINT-CHIN-TOE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
@@ -801,30 +825,6 @@
   },
   {
    "cg": [
-    0.0,
-    357.7,
-    88.0
-   ],
-   "kind": "BOM",
-   "mass_g": 9.0,
-   "name": "SERVO-CARGO",
-   "ref": "SERVO-CARGO",
-   "source": "BOM Unit_Mass_g; clamshell door aperture (hull_datums.CARGO_BAY_*)"
-  },
-  {
-   "cg": [
-    0.0,
-    305.7,
-    90.0
-   ],
-   "kind": "BOM",
-   "mass_g": 6.0,
-   "name": "CAN-PERIPH-GW-DOOR",
-   "ref": "CAN-PERIPH-GW-DOOR",
-   "source": "BOM Unit_Mass_g; ESTIMATE: fwd belly slab (CARGO_DOOR_GATEWAY_SPEC)"
-  },
-  {
-   "cg": [
     255.9,
     339.4,
     146.9
@@ -886,18 +886,6 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 13.0,
-   "name": "PB2-I-FC (node chin)",
-   "ref": "PB2-I-FC",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
     416.2,
     185.6
    ],
@@ -905,7 +893,7 @@
    "mass_g": 13.0,
    "name": "PB2-I-FC (node aft)",
    "ref": "PB2-I-FC",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
   },
   {
    "cg": [
@@ -922,18 +910,6 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 13.0,
-   "name": "PB2-I-CN (node chin)",
-   "ref": "PB2-I-CN",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
     416.2,
     185.6
    ],
@@ -941,7 +917,7 @@
    "mass_g": 13.0,
    "name": "PB2-I-CN (node aft)",
    "ref": "PB2-I-CN",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
   },
   {
    "cg": [
@@ -958,18 +934,6 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 31.0,
-   "name": "Pilot (node chin)",
-   "ref": "Pilot",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
     416.2,
     185.6
    ],
@@ -977,7 +941,7 @@
    "mass_g": 31.0,
    "name": "Pilot (node aft)",
    "ref": "Pilot",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
   },
   {
    "cg": [
@@ -994,18 +958,6 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
-   ],
-   "kind": "BOM",
-   "mass_g": 40.0,
-   "name": "TACCO (node chin)",
-   "ref": "TACCO",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
-  },
-  {
-   "cg": [
-    0.0,
     416.2,
     185.6
    ],
@@ -1013,7 +965,19 @@
    "mass_g": 40.0,
    "name": "TACCO (node aft)",
    "ref": "TACCO",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+  },
+  {
+   "cg": [
+    0.0,
+    269.2,
+    158.6
+   ],
+   "kind": "BOM",
+   "mass_g": 13.0,
+   "name": "PB2-I-STERN (1)",
+   "ref": "PB2-I-STERN",
+   "source": "BOM Unit_Mass_g; cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"
   },
   {
    "cg": [
@@ -1023,9 +987,21 @@
    ],
    "kind": "BOM",
    "mass_g": 13.0,
-   "name": "PB2-I-STERN",
+   "name": "PB2-I-STERN (2)",
    "ref": "PB2-I-STERN",
    "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
+  },
+  {
+   "cg": [
+    0.0,
+    269.2,
+    158.6
+   ],
+   "kind": "BOM",
+   "mass_g": 73.3,
+   "name": "NoNFO-Pilot-PB2 (1)",
+   "ref": "NoNFO-Pilot-PB2",
+   "source": "BOM Unit_Mass_g; cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"
   },
   {
    "cg": [
@@ -1035,7 +1011,7 @@
    ],
    "kind": "BOM",
    "mass_g": 73.3,
-   "name": "NoNFO-Pilot-PB2",
+   "name": "NoNFO-Pilot-PB2 (2)",
    "ref": "NoNFO-Pilot-PB2",
    "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
   },
@@ -1066,14 +1042,14 @@
   {
    "cg": [
     0.0,
-    273.1,
-    157.0
+    269.2,
+    158.6
    ],
    "kind": "BOM",
    "mass_g": 1.0,
-   "name": "MICROSD-LOG (node chin)",
+   "name": "MICROSD-LOG (node inara)",
    "ref": "MICROSD-LOG",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_CHIN_* (CN2/CN3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"
   },
   {
    "cg": [
@@ -1085,7 +1061,19 @@
    "mass_g": 1.0,
    "name": "MICROSD-LOG (node aft)",
    "ref": "MICROSD-LOG",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (FC2/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+  },
+  {
+   "cg": [
+    0.0,
+    494.7,
+    160.5
+   ],
+   "kind": "BOM",
+   "mass_g": 1.0,
+   "name": "MICROSD-LOG (node simon)",
+   "ref": "MICROSD-LOG",
+   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
   },
   {
    "cg": [
@@ -1134,42 +1122,6 @@
    "name": "Flight Engineer",
    "ref": "Flight Engineer",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer modules, 77/23 by volume"
-  },
-  {
-   "cg": [
-    0.5,
-    346.5,
-    185.5
-   ],
-   "kind": "BOM",
-   "mass_g": 8.0,
-   "name": "FUSE-MAIN-150A",
-   "ref": "FUSE-MAIN-150A",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
-  },
-  {
-   "cg": [
-    0.5,
-    346.5,
-    185.5
-   ],
-   "kind": "BOM",
-   "mass_g": 8.0,
-   "name": "FUSE-ESC-40A",
-   "ref": "FUSE-ESC-40A",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
-  },
-  {
-   "cg": [
-    0.5,
-    346.5,
-    185.5
-   ],
-   "kind": "BOM",
-   "mass_g": 10.0,
-   "name": "SHUNT-1MOHM",
-   "ref": "SHUNT-1MOHM",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
   },
   {
    "cg": [
@@ -1290,6 +1242,54 @@
    "name": "SHIM-WINCH-CLUTCH",
    "ref": "SHIM-WINCH-CLUTCH",
    "source": "BOM Unit_Mass_g; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    70.0
+   ],
+   "kind": "BOM",
+   "mass_g": 13.28,
+   "name": "HOOK-ARM-304",
+   "ref": "HOOK-ARM-304",
+   "source": "BOM Unit_Mass_g; ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    70.0
+   ],
+   "kind": "BOM",
+   "mass_g": 1.98,
+   "name": "HOOK-LINK-304",
+   "ref": "HOOK-LINK-304",
+   "source": "BOM Unit_Mass_g; ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    70.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.23,
+   "name": "HOOK-SPACER-304",
+   "ref": "HOOK-SPACER-304",
+   "source": "BOM Unit_Mass_g; ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    70.0
+   ],
+   "kind": "BOM",
+   "mass_g": 0.4,
+   "name": "PIN-HOOK-0625",
+   "ref": "PIN-HOOK-0625",
+   "source": "BOM Unit_Mass_g; ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)"
   },
   {
    "cg": [
@@ -1506,18 +1506,6 @@
    "name": "WIRE-26AWG-NSV-PWR",
    "ref": "WIRE-26AWG-NSV-PWR",
    "source": "BOM Unit_Mass_g; ESTIMATE: battery (Y 13) -> FE (Y 162) -> nacelles"
-  },
-  {
-   "cg": [
-    0.0,
-    345.7,
-    170.0
-   ],
-   "kind": "BOM",
-   "mass_g": 25.0,
-   "name": "CONDUIT-PTFE",
-   "ref": "CONDUIT-PTFE",
-   "source": "BOM Unit_Mass_g; ESTIMATE: full-hull-length conduit"
   },
   {
    "cg": [
@@ -2685,6 +2673,30 @@
   },
   {
    "cg": [
+    34.8,
+    397.7,
+    225.0
+   ],
+   "kind": "GAP",
+   "mass_g": 10.0,
+   "name": "GPS puck, isolated CAN-FD (port cup)",
+   "ref": "GAP",
+   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"
+  },
+  {
+   "cg": [
+    -35.2,
+    397.7,
+    225.0
+   ],
+   "kind": "GAP",
+   "mass_g": 10.0,
+   "name": "GPS puck, isolated CAN-FD (stbd cup)",
+   "ref": "GAP",
+   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"
+  },
+  {
+   "cg": [
     0.0,
     356.5,
     119.0
@@ -2693,7 +2705,19 @@
    "mass_g": 12.0,
    "name": "CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)",
    "ref": "GAP",
-   "source": "ESTIMATE 6 g each, as CAN-PERIPH-GW-DOOR -- no BOM rows; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+   "source": "ESTIMATE 6 g each, N_STACKS=1 gateway board -- no BOM rows; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    0.0,
+    345.7,
+    170.0
+   ],
+   "kind": "GAP",
+   "mass_g": 1.5,
+   "name": "Harness lacing and adhesive clips (replace the PTFE conduit)",
+   "ref": "GAP",
+   "source": "ASSUMED 1.5 g -- weigh at build; ESTIMATE: full-length signal run"
   },
   {
    "cg": [
@@ -2789,7 +2813,7 @@
    "mass_g": 6.0,
    "name": "RCS servo gateway (CAN edge)",
    "ref": "GAP",
-   "source": "ESTIMATE 6 g, as CAN-PERIPH-GW-DOOR -- no BOM row; cargo_duct_layout_fit RCS gateway box centre"
+   "source": "ESTIMATE 6 g, N_STACKS=1 gateway board -- no BOM row; cargo_duct_layout_fit RCS gateway box centre"
   },
   {
    "cg": [
@@ -2817,10 +2841,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2450.426857,
-  "GAP": 377.1984,
+  "BOM": 2390.616857,
+  "GAP": 398.6984,
   "NACELLE": 2107.888945,
-  "PRINT": 1868.891048
+  "PRINT": 1875.344888
  },
  "thrust_gf": 6256.8,
  "unclassified": []

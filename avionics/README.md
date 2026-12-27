@@ -33,14 +33,14 @@ Per-board detail: `kicad/README.md` and each board's `.md` file. Open work: `TOD
 
 ## Architecture Overview
 
-**8-Node PACE Failover System** (Primary / Alternative / Contingency / Emergency):
+**Four-stack, six-node PACE failover system** (`PACE.md` governs; Primary / Alternative / Contingency / Emergency):
 
 | Stack | Watchdog | Comms | Flight Control | Payload |
 |-------|----------|-------|----------------|---------|
-| Shepherd (Bay A) | P | A | C | E |
-| Inara (Bay B) | A | P | E | C |
-| River (Bay C) | C | E | P | A |
-| Simon (Bay D) | A | C | A | P |
+| Shepherd (Bay A) | C | P | A | E |
+| Inara (Bay B) | A | C | E | P |
+| River (Bay C) | E | A | P | C |
+| Simon (Bay D) | P | E | C | A |
 
 Each node runs a **PocketBeagle2 Industrial (PB2-I) SBC** carrying:
 

@@ -798,7 +798,7 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     load, solenoid hold current, angle calibration (spec §8 item 5); firmware wind-in. Link + AK7455 post DRAWN 2026-12-26.
     Ledger 2026-12-26: servo, solenoid and pedestals now at their drawn centers, not the axle; CG moves 0.006 in (0.14 mm) aft.
     Cargo Observer (20 x 50 x 62 mm) keeps its place, Y 372-422, only with the button-head pivot screw: 0.08 in (2 mm) gap.
-    Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED.
+    Connector candidate: JST SM 4-way latched (SMP-04V-BC + SMR-04V-B), 3 A, UNVERIFIED. **CARGO-HOOK (OPEN):** see `docs/WBS.md`.
     DEFERRED (owner 2026-12-21, after first flight): consider LibreServo-v4 board swap into the STS3032 body
     (revision details UNVERIFIED; not in Rev U scope). Briefs S7-FM5 and S7-BUS are decided (docs/THEME_H_DECISION_BRIEFS.md).
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
@@ -1546,7 +1546,7 @@ forward. Plan: `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`.
       T/W 1.21; with the 8.0 oz payload T/W 1.17, below the WA-R18 1.2 floor
       (`docs/flight_envelope.md` Rev U.3). With the planned Flight Engineer box move
       `hover_trim_rcs.py --case projected` lands the CG +0.06 in (+1.4 mm) aft, inside the R23
-      window by 0.2 mm (PASS, provisional). **CG-FWD-S9 (open, 2026-12-27):** the ledger now holds the Flight Engineer at its drawn cargo-bay stations, the roof plug and the measured feeds: CG 0.03 in (0.7 mm) aft of the pivot, 0.02 in (0.6 mm) short of the window (FAIL). The two packs 0.23 to 0.53 in (6 to 13 mm) farther aft bring it inside; tray station Y 172 (0.35 in (9 mm) aft, used before Bay A moved forward) gives 1.6 mm. Settle with BAYA-FWD before G2. `rear_cone_layout_fit.py` and
+      window by 0.2 mm (PASS, provisional). **CG-FWD-S9 (open, 2026-12-27):** the ledger now holds the Flight Engineer at its drawn cargo-bay stations, the roof plug and the measured feeds: CG 0.04 in (1.0 mm) aft of the pivot, 0.01 in (0.3 mm) short of the window (FAIL). The two packs 0.23 to 0.53 in (6 to 13 mm) farther aft bring it inside; tray station Y 172 (0.35 in (9 mm) aft, used before Bay A moved forward) gives 1.6 mm. Settle with BAYA-FWD before G2. `rear_cone_layout_fit.py` and
       `cargo_duct_layout_fit.py` now take these rows back out of their baseline so they do not
       count them twice. Open under this item: mesh-derived masses, the FE move, the bench
       balance allowance and the G2 decision.

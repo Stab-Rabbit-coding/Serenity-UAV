@@ -624,7 +624,7 @@ def assemble():
     # DOOR-REWORK (2026-10-26): the bell-crank is its own part (it turns on the pivot pin).
     add_mesh(doc, _stl("fuselage/cargo/door_latch_crank_port.stl"), "Door_Latch_Crank_Port")
     add_mesh(doc, _stl("fuselage/cargo/door_latch_crank_stbd.stl"), "Door_Latch_Crank_Stbd")
-    add_mesh(doc, _stl("fuselage/cargo/gateway_door_tray.stl"), "Gateway_Door_Tray")
+    # gateway_door_tray.stl retired 2026-12-27 with the payload-release servo
 
     door_servo = add_mesh(
         doc, _stl("fuselage/cargo/cargo_door_servo_bracket.stl"), "Cargo_Door_Servo_Bracket"
@@ -896,6 +896,8 @@ def assemble():
                  f"Tilt_Brake_Guide_{side}")
     # Battery_Cradle RETIRED 2026-10-31 (twin head pack tray, block above).
     add_mesh(doc, _stl("fuselage/cargo/chin_node_shelf.stl"), "Chin_Node_Shelf")
+    add_mesh(doc, _stl("fuselage/cargo/chin_node_tail_bar.stl"), "Chin_Node_Tail_Bar")
+    add_mesh(doc, _stl("fuselage/cargo/chin_node_toe.stl"), "Chin_Node_Toe_Port")  # starboard: mirror
     add_mesh(doc, _stl("fuselage/cargo/cargo_observer_mount.stl"), "Cargo_Observer_Mount")
     # N2 set in place; the N4 set prints mirrored about X = 0 and is checked by
     # tools/cargo_bay_mounts_check.py (no mirrored STL is published).
