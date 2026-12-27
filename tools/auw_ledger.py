@@ -326,9 +326,6 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "POST-FWD-49": (1, NAV_POST_F),
     "POST-AFT-49": (1, NAV_POST_A),
     "Flight Engineer": (1, FE_ST),
-    "FUSE-MAIN-150A": (1, FE_POWER_ST),
-    "FUSE-ESC-40A": (4, FE_POWER_ST),
-    "SHUNT-1MOHM": (5, FE_POWER_ST),
     "SPT5425LV-WINCH-LS2": (0, WINCH_ST),   # replaced 2026-12-20 by STS3032-WINCH
     "STS3032-WINCH": (1, WINCH_SERVO_ST),
     "SOL-CATCH-5V": (1, WINCH_SOL_ST),
@@ -475,6 +472,10 @@ NACELLE = {
 }
 
 EXCLUDED = {
+    # Counted twice until 2026-12-27: the 158 g row already holds fuses, holders and shunts.
+    "FUSE-MAIN-150A": "inside the Flight Engineer 158 g assembly row",
+    "FUSE-ESC-40A": "inside the Flight Engineer 158 g assembly row",
+    "SHUNT-1MOHM": "inside the Flight Engineer 158 g assembly row",
     "CF-PLATE-2MM": "procurement sheet mass; installed thwarts + ring are GAP-style rows "
                     "(CF_PLATE_PARTS)",
     "BATT-6S-2800": "alternate pack; the configurations pick ONE battery",
@@ -590,6 +591,15 @@ GAPS = [
      ((float(PITOT_TIP_C[0]), float(PITOT_TIP_C[1]), float(PITOT_TIP_C[2])),
       "head_layout_fit PITOT_TUBE_A (the probe is ~10 mm forward)"),
      "ASSUMED 3 g -- the probe is owner-built (head_layout_fit PITOT-01); weigh at build"),
+    # Isolated CAN-FD GPS pucks for the two dorsal cups (owner 2026-10-12, avionics/WBS.md, open
+    # item): neither had a mass row.  No part is selected and no board exists, so 10 g each is
+    # ASSUMED, a placeholder to weigh against.  X, Y are merge_cargo_interior.T5_GPS_STATIONS.
+    ("GPS puck, isolated CAN-FD (port cup)", 10.0,
+     ((34.85, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"),
+     "ASSUMED 10 g -- no part selected; weigh at build"),
+    ("GPS puck, isolated CAN-FD (stbd cup)", 10.0,
+     ((-35.15, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"),
+     "ASSUMED 10 g -- no part selected; weigh at build"),
     ("CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)", 12.0, WINCH_ST,
      "ESTIMATE 6 g each, as CAN-PERIPH-GW-DOOR -- no BOM rows"),
     # Tail EDF printed and fused parts and the RCS gateway (2026-12-15, owner direction).  Masses

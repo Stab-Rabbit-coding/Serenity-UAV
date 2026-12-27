@@ -516,6 +516,13 @@ reopen §1.2a.4.
         puck needs its own 5 V feed from the cargo rail (harness + connector pinout).
     - [ ] Add the puck as a fleet trust-module node (§1.9.2): own MCU + secure element.
     - [ ] Schematic, PCB, enclosure/cup adapter, `tools/cargo_layout_fit.py` envelope + gate.
+- [ ] **AVI-WEIGH-1: weigh the avionics rows the ledger carries as estimates (2026-12-27).** Populated
+    Observer (60 g placeholder predates the 46 x 58 mm outline), NoNFO-Pilot-PB2, Flight Engineer,
+    each GPS puck (10 g ASSUMED), PTFE conduit (8.5 g from its dimensions) and the inter-board
+    harness (no ledger row). Commo is booked as two 20 g modules; Rev T is one node, mass unknown.
+- [ ] [CAUTION] **FE-FUSE-PN: Flight Engineer fuse numbers not found (2026-12-27).** DigiKey and Mouser
+    searches return no Littelfuse 0297040.WXNV or 0297150.ZXNV, and no Wurth 7440640500. Confirm with the
+    makers, or replace them in the Flight Engineer split (plan 2026-11-19-001 OQ2, R9). Do not order.
 - [ ] **Add SBUS/UART DIP switch to Pilot** — add a 2-position DIP (or solder-jumper
     pair) to select SBUS vs. plain UART framing on the existing J_SBUS-equivalent
     pad, matching the J_SBUS line item already in Pilot.md §14's field-connector

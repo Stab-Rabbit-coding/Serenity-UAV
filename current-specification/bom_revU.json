@@ -892,13 +892,13 @@
       "Description": "PTFE conduit 3mm ID — data bus run full hull length",
       "Category": "Wiring",
       "Qty": "1",
-      "Unit_Mass_g": "25",
-      "Total_Mass_g": "25",
+      "Unit_Mass_g": "8.5",
+      "Total_Mass_g": "8.5",
       "Supplier": "Amazon / AliExpress",
       "Supplier_PN_or_Search": "PTFE tube 3mm ID 4mm OD 700mm",
       "Est_Unit_Price_USD": "8.00",
       "Est_Total_Price_USD": "8.00",
-      "Notes": "Houses CAN FD / RS-485 / 1553 / ETH data bus bundle; full hull length"
+      "Notes": "Houses CAN FD / RS-485 / 1553 / ETH data bus bundle; full hull length. Mass 25 -> 8.5 g (2026-12-27): 3 mm ID x 4 mm OD x 700 mm x 2.2 g/cc PTFE (density ASSUMED); weigh at build."
     },
     {
       "Ref": "FIL-PETG",

@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 88232044.824403,
-   "T_W": 0.90257,
+   "I_pitch_gmm2": 88349125.829696,
+   "T_W": 0.905509,
    "cg": [
-    -0.049948,
-    349.313572,
-    153.893788
+    -0.052426,
+    349.472841,
+    153.942214
    ],
-   "k_pitch_mm": 112.817758,
-   "mass_g": 6932.205251
+   "k_pitch_mm": 113.076242,
+   "mass_g": 6909.705251
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 88622080.558168,
-   "T_W": 0.889862,
+   "I_pitch_gmm2": 88739774.475928,
+   "T_W": 0.892718,
    "cg": [
-    -0.049245,
-    348.88253,
-    154.388086
+    -0.051686,
+    349.038166,
+    154.437415
    ],
-   "k_pitch_mm": 112.268025,
-   "mass_g": 7031.205251
+   "k_pitch_mm": 112.52273,
+   "mass_g": 7008.705251
   },
   "hover_4000": {
-   "I_pitch_gmm2": 86091067.166743,
-   "T_W": 0.919522,
+   "I_pitch_gmm2": 86205399.113429,
+   "T_W": 0.922573,
    "cg": [
-    -0.050886,
-    349.198595,
-    157.837484
+    -0.053414,
+    349.360485,
+    157.899906
    ],
-   "k_pitch_mm": 112.482241,
-   "mass_g": 6804.405251
+   "k_pitch_mm": 112.743464,
+   "mass_g": 6781.905251
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94947119.766855,
-   "T_W": 0.917096,
+   "I_pitch_gmm2": 95079374.630305,
+   "T_W": 0.92013,
    "cg": [
-    -0.050752,
-    340.112595,
-    158.107905
+    -0.053273,
+    340.243992,
+    158.171057
    ],
-   "k_pitch_mm": 117.970153,
-   "mass_g": 6822.405251
+   "k_pitch_mm": 118.247435,
+   "mass_g": 6799.905251
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094947,
-  "I_lbm_in2": 324.450894,
+  "I_kg_m2": 0.095079,
+  "I_lbm_in2": 324.902832,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.644494
+  "k_pitch_in": 4.655411
  },
  "rows_hover": [
   {
@@ -1137,42 +1137,6 @@
   },
   {
    "cg": [
-    0.5,
-    346.5,
-    185.5
-   ],
-   "kind": "BOM",
-   "mass_g": 8.0,
-   "name": "FUSE-MAIN-150A",
-   "ref": "FUSE-MAIN-150A",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
-  },
-  {
-   "cg": [
-    0.5,
-    346.5,
-    185.5
-   ],
-   "kind": "BOM",
-   "mass_g": 8.0,
-   "name": "FUSE-ESC-40A",
-   "ref": "FUSE-ESC-40A",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
-  },
-  {
-   "cg": [
-    0.5,
-    346.5,
-    185.5
-   ],
-   "kind": "BOM",
-   "mass_g": 10.0,
-   "name": "SHUNT-1MOHM",
-   "ref": "SHUNT-1MOHM",
-   "source": "BOM Unit_Mass_g; cargo_duct_layout_fit Flight Engineer power module"
-  },
-  {
-   "cg": [
     -40.9,
     364.3,
     119.0
@@ -1514,7 +1478,7 @@
     170.0
    ],
    "kind": "BOM",
-   "mass_g": 25.0,
+   "mass_g": 8.5,
    "name": "CONDUIT-PTFE",
    "ref": "CONDUIT-PTFE",
    "source": "BOM Unit_Mass_g; ESTIMATE: full-hull-length conduit"
@@ -2685,6 +2649,30 @@
   },
   {
    "cg": [
+    34.8,
+    397.7,
+    225.0
+   ],
+   "kind": "GAP",
+   "mass_g": 10.0,
+   "name": "GPS puck, isolated CAN-FD (port cup)",
+   "ref": "GAP",
+   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"
+  },
+  {
+   "cg": [
+    -35.2,
+    397.7,
+    225.0
+   ],
+   "kind": "GAP",
+   "mass_g": 10.0,
+   "name": "GPS puck, isolated CAN-FD (stbd cup)",
+   "ref": "GAP",
+   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"
+  },
+  {
+   "cg": [
     0.0,
     356.5,
     119.0
@@ -2817,8 +2805,8 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2450.426857,
-  "GAP": 377.1984,
+  "BOM": 2407.926857,
+  "GAP": 397.1984,
   "NACELLE": 2107.888945,
   "PRINT": 1868.891048
  },
