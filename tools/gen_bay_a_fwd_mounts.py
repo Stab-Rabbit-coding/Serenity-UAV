@@ -40,9 +40,16 @@ SERVICE PATH (R2):
      opening.
   Reverse to install.  The Observer stays in place throughout.
 
-Boards: bare PB2-I plus cape, 55 x 35 mm, four corner holes 3 mm in (the same
-stack as cargo_node_hanger.scad).  The foil pouches and cam straps went with
-the off-board EMI hardening (owner, 2026-12-27), and with them the PGND lugs.
+Boards: bare PB2-I plus cape, 55 x 35 mm, four cape corner holes 3 mm in (the
+same stack as cargo_node_hanger.scad).  The PB2-I has no mounting holes and
+covers the cape's, so the cape's outer face (F.Cu) goes toward the plate and
+the PB2-I plugs on last, away from it.  Heights follow the owner's caliper
+readings of 2026-12-27.  The 2x18 strips leave 1.64 mm beside each hole, so
+only a #0-80 socket head fits there; the nut sits in the plate.  Windows clear
+TACCO's Ethernet transformer and Pilot's J-PWM.
+Two lacing ties hold the PB2-I to the plate (WBS NODE-PB2-TIE): over the PB2-I,
+down past both long edges, under a lug in the plate edge, and back over.
+The capes need 1.8 mm corner holes (owner, 2026-12-27; WBS NODE-CAPE-HOLES).
 
 Retention load: limit 79.4 g in every direction (the head-cell rail's case,
 docs/BATTERY_MOUNT.md §8), FOS 3.0 -> 3 x 0.058 kg x 79.4 x g0 = 135.5 N per
@@ -105,8 +112,19 @@ CN1_TOP = h.CN1F_Z0 + clf.NODE_T  # 228
 SHELF_Z0 = CN1_TOP + 0.5  # 228.5
 DRAWER_Y1 = h.FC1F_Y0 + clf.NODE_L  # the FC1 shelf's aft end
 STOP_T = 2.0
-BL, BW, HOLE_IN, STACK = 55.0, 35.0, 3.0, 16.0  # board Y, X, hole inset, PB2-I + cape height
-SO, SO_D = 2.0, 6.0  # standoff height, diameter
+BL, BW, HOLE_IN = 55.0, 35.0, 3.0  # board Y, X, hole inset
+PB2_H = 9.0  # PB2-I socket face to USB-C shell, owner's calipers 2026-12-27
+STACK = 1.6 + 2.54 + PB2_H  # cape PCB, strip insulator, PB2-I; above the posts
+SO, SO_FC1 = 5.0, 6.5  # post height at CN1 and FC1
+SO_D, SO_D1 = 6.0, 4.4  # post diameter at the plate and at the cape (nearest pad 2.57 mm off)
+# Tie stations along the board, symmetric; neither cape has a long-edge connector there.  At each,
+# two TIE_W slots at the board edge leave a TIE_W lug between them, grooved below for the tie.
+TIE_X, TIE_W, TIE_GROOVE = (5.3, 49.7), 1.8, 0.6
+PB2_KG = 0.013  # the pins hold it only by friction, so ties around both boards take its load
+# Tall parts on the capes' outer faces: board X range, board Y range (KiCad, from the outline
+# corner), height.  Read from TACCO.kicad_pcb and Pilot.kicad_pcb 2026-12-27.
+XFMR = (41.4, 53.6, 14.9, 26.1, 8.9)  # TACCO T-RMII2 with its leads
+JPWM = (7.6, 28.0, 2.6, 7.7, 8.38)  # Pilot J-PWM, no plug fitted
 CAR_T, CAR_X = 2.0, 19.25  # CN1 carrier thickness, half-width (0.25 mm off each wall)
 CN1_BY0 = 64.0  # CN1 board forward edge, clear of the lip
 FC1_BY0 = h.FC1F_Y0 + 1.5
@@ -122,7 +140,8 @@ FLOOR_WIN = (17.5, 78.0, 114.0)  # floor window: half-width, Y range
 # 2026-12-26 for the winch keeper).  Only the hatch flange uses inserts.  Names kept for callers.
 M25_CLEAR, M25_INSERT, BOSS_D = _fs("2-56").clear, 0.128 * 25.4, 7.0
 NUT_D, NUT_H = _fs("2-56").nut_af / np.cos(np.pi / 6) + 0.3, 1.9
-CSK_D, CSK_H = 0.172 * 25.4, 1.3  # #2 82 deg flat head, ASSUMED: check against the screw
+B_CLEAR = _fs("0-80").clear  # board screws, #0-80 socket head
+B_NUT_D, B_NUT_H = _fs("0-80").nut_af / np.cos(np.pi / 6) + 0.3, 1.6
 
 
 def _mesh(m, min_body_mm3=1.0):
@@ -184,9 +203,9 @@ def skin_clipped_plate(hull, y0, y1, z0, z1, step=2.0, bite=0.0):
     return m
 
 
-def hexagon(x, y, z0, z1):
+def hexagon(x, y, z0, z1, d=NUT_D):
     """Nut pocket with two flats across Y, so a nut slides in along X."""
-    c = trimesh.creation.cylinder(radius=NUT_D / 2, height=z1 - z0, sections=6)
+    c = trimesh.creation.cylinder(radius=d / 2, height=z1 - z0, sections=6)
     c.apply_translation([x, y, 0.5 * (z0 + z1)])
     return to_man(c)
 
@@ -196,14 +215,47 @@ def board_holes(y0):
             for y in (y0 + HOLE_IN, y0 + BL - HOLE_IN)]
 
 
-def with_standoffs(m, y0, z0, t):
-    """Standoffs on a plate z0..z0+t; flat-head screws come up from below, nuts on the boards."""
+def tall_part(part, y0, z_board, forward):
+    """Box of a tall part on a cape that lies outer face down, its face at z_board.
+
+    forward: which end leads, "x0" (board X = 0) or "x55".  Outer face down, board X along +Y
+    puts board Y along -X; turned end for end, board Y runs along +X.
+    """
+    a0, a1, b0, b1, tall = part
+    if forward == "x0":
+        return (BW / 2 - b1, BW / 2 - b0, y0 + a0, y0 + a1, z_board - tall, z_board)
+    return (b0 - BW / 2, b1 - BW / 2, y0 + BL - a1, y0 + BL - a0, z_board - tall, z_board)
+
+
+def with_tie_lugs(m, y0, z0, t):
+    """Slots and lugs for the two PB2-I ties, both long edges of the board."""
+    for c in TIE_X:
+        for s in (1, -1):
+            for yc, xa, xb, za, zb in ((c - TIE_W, 17.7, 19.3, -1.0, t + 1.0),
+                                       (c + TIE_W, 17.7, 19.3, -1.0, t + 1.0),
+                                       (c, 17.4, 18.8, -1.0, TIE_GROOVE)):
+                x0, x1 = sorted((s * xa, s * xb))
+                m = m - to_man(box(x0, x1, y0 + yc - TIE_W / 2 - 0.01, y0 + yc + TIE_W / 2 + 0.01,
+                                   z0 + za, z0 + zb))
+    return m
+
+
+XFMR_BOX = tall_part(XFMR, CN1_BY0, h.CN1F_Z0 + CAR_T + SO, "x55")
+JPWM_BOX = tall_part(JPWM, FC1_BY0, SHELF_Z0 + SHELF_T + SO_FC1, "x0")
+
+
+def with_posts(m, y0, z0, t, so):
+    """Posts on a plate z0..z0+t; #0-80 nuts from below, socket heads on the cape's PB2-I face."""
     for x, y in board_holes(y0):
-        m = m + to_man(cyl("z", x, y, z0, z0 + t + SO, SO_D / 2))
-        m = m - to_man(cyl("z", x, y, z0 - 0.1, z0 + t + SO + 0.1, M25_CLEAR / 2))
-        c = trimesh.creation.cone(radius=CSK_D / 2 + 0.1, height=CSK_D / 2 + 0.1, sections=36)
-        c.apply_translation([x, y, z0 - 0.01])
-        m = m - to_man(c)
+        # a pole of circles: the taper keeps the post off the cape's nearest pads
+        top = z0 + t + so
+        ring = [trimesh.creation.cylinder(radius=r, height=0.02, sections=48,
+                                          transform=trimesh.transformations.translation_matrix(
+                                              [x, y, z])) for r, z in
+                ((SO_D / 2, z0 + t - 0.01), (SO_D1 / 2, top - 0.01))]
+        m = m + to_man(trimesh.util.concatenate(ring).convex_hull)
+        m = m - to_man(cyl("z", x, y, z0 - 0.1, z0 + t + so + 0.1, B_CLEAR / 2))
+        m = m - hexagon(x, y, z0 - 0.1, z0 + B_NUT_H, B_NUT_D)
     return m
 
 
@@ -222,6 +274,9 @@ def cn1_drawer(hull):
     m = m + to_man(box(-WALL_X1, WALL_X1, ny0 - 0.51, LIP_Y1, z, z + LIP_T))
     fx, fy0, fy1 = FLOOR_WIN
     m = m - to_man(box(-fx, fx, fy0, fy1, h.CN1F_Z0 - FLOOR_T - 1, h.CN1F_Z0 + 0.1))
+    # TACCO's transformer hangs into the floor and slides aft through the same window
+    m = m - to_man(box(-10.0, 10.0, XFMR_BOX[2] - 1.0, fy0 + 0.1, h.CN1F_Z0 - FLOOR_T - 1,
+                       h.CN1F_Z0 + 0.1))
     for s in (1, -1):
         # carrier screw: nut pocket open below, filled before the drawer is bonded in
         m = m + to_man(cyl("z", s * TAB_X, TAB_Y, h.CN1F_Z0 - 4.6, h.CN1F_Z0, 4.5))
@@ -236,7 +291,7 @@ def cn1_drawer(hull):
         # wall windows let cooling air across CN1
         x0, x1 = sorted((s * (WALL_X0 - 1), s * (WALL_X1 + 1)))
         for y0, y1 in ((66.0, 84.0), (99.0, 122.0)):
-            m = m - to_man(box(x0, x1, y0, y1, h.CN1F_Z0 + 5.0, SHELF_Z0 - 5.0))
+            m = m - to_man(box(x0, x1, y0, y1, h.CN1F_Z0 + CAR_T + 0.5, SHELF_Z0 - 5.0))
         # shelf screw bosses: outside the wall, nut slid in from the outboard face
         for y in SH_Y:
             x0, x1 = sorted((s * WALL_X0, s * (SH_X + 3.4)))
@@ -258,8 +313,8 @@ def cn1_carrier():
     z0 = h.CN1F_Z0
     y0 = h.CN1F_Y0 - 0.25
     m = to_man(box(-CAR_X, CAR_X, y0, TAB_Y1, z0, z0 + CAR_T))
-    m = m - to_man(box(-10.0, 10.0, CN1_BY0 + 8.0, CN1_BY0 + BL - 8.0, z0 - 1, z0 + CAR_T + 1))
-    m = with_standoffs(m, CN1_BY0, z0, CAR_T)
+    m = m - to_man(box(-10.0, 10.0, XFMR_BOX[2] - 1.0, CN1_BY0 + BL - 8.0, z0 - 1, z0 + CAR_T + 1))
+    m = with_tie_lugs(with_posts(m, CN1_BY0, z0, CAR_T, SO), CN1_BY0, z0, CAR_T)
     for s in (1, -1):
         m = m - to_man(cyl("z", s * TAB_X, TAB_Y, z0 - 1, z0 + CAR_T + 1, M25_CLEAR / 2))
     return _mesh(m)
@@ -270,6 +325,9 @@ def fc1_shelf(hull):
     m = to_man(skin_clipped_plate(hull, y0, y1, SHELF_Z0, SHELF_Z0 + SHELF_T, bite=-2.5))
     m = m ^ to_man(box(-SH_W, SH_W, y0, y1, SHELF_Z0 - 1, SHELF_Z0 + SHELF_T + 1))
     m = m - to_man(box(-9.0, 9.0, y0 + 10.0, y1 - 12.0, SHELF_Z0 - 1, SHELF_Z0 + SHELF_T + 1))
+    x0, x1, ya, yb = JPWM_BOX[:4]
+    m = m - to_man(box(x0 - 0.8, x1 + 0.8, ya - 0.8, yb + 0.8, SHELF_Z0 - 1,
+                       SHELF_Z0 + SHELF_T + 1))
     for s in (1, -1):  # wings only where the screws are
         for ya, yb in ((SH_Y[0] + 5.0, SH_Y[1] - 6.0), (SH_Y[1] + 5.0, y1 + 1.0)):
             x0, x1 = sorted((s * 19.0, s * (SH_W + 1)))
@@ -277,7 +335,8 @@ def fc1_shelf(hull):
         for y in SH_Y:
             m = m - to_man(cyl("z", s * SH_X, y, SHELF_Z0 - 1, SHELF_Z0 + SHELF_T + 1,
                                M25_CLEAR / 2))
-    return _mesh(with_standoffs(m, FC1_BY0, SHELF_Z0, SHELF_T))
+    m = with_posts(m, FC1_BY0, SHELF_Z0, SHELF_T, SO_FC1)
+    return _mesh(with_tie_lugs(m, FC1_BY0, SHELF_Z0, SHELF_T))
 
 
 def hatch_box():
@@ -354,6 +413,10 @@ def statics():
         out = max(out, f / 4 * arm / (12.0 * SHELF_T ** 2 / 6))
     rows += [
         ("FC1 shelf, up: bending, board screw to shelf screw", out, ALLOW_XY),
+        ("FC1 post, side: bending across the layers", f / 4 * SO_FC1
+         / (np.pi * (SO_D ** 4 - B_CLEAR ** 4) / (32 * SO_D)), ALLOW_Z),
+        ("#0-80 nut on its post: bearing", f / 4 / (np.pi / 4 * (
+            _fs("0-80").nut_af ** 2 - B_CLEAR ** 2)), ALLOW_Z),
         ("FC1 shelf screws, side: bearing", f / (4 * M25_CLEAR * SHELF_T), ALLOW_XY),
         ("nut on its 2.5 mm shelf-boss roof: shear across", f / 4
          / (np.pi * _fs("2-56").nut_af * 2.5), ALLOW_Z),
@@ -363,6 +426,13 @@ def statics():
         ok &= s <= a
         print(f"  {'PASS' if s <= a else 'FAIL'}  {name}: {s:.1f} MPa ({s * 145.04:,.0f} psi) of "
               f"{a:.0f} ({a * 145.04:,.0f} psi), {a / s:.1f} x over the FOS {FOS}")
+    tie = FOS * PB2_KG * LIMIT_G * G0
+    print(f"  NOTE  PB2-I pull off its pins: {tie:.0f} N ({tie / 4.448:.1f} lbf), "
+          f"{tie / 8 / 4.448:.2f} lbf in each of the 8 legs of two ties (WBS NODE-PB2-TIE)")
+    lug = tie / 4 * 1.6 / (TIE_W * (SHELF_T - TIE_GROOVE) ** 2 / 6)
+    ok &= lug <= ALLOW_XY
+    print(f"  {'PASS' if lug <= ALLOW_XY else 'FAIL'}  tie lug: bending: {lug:.1f} MPa "
+          f"({lug * 145.04:,.0f} psi) of {ALLOW_XY:.0f}")
     t = max(aft / 2, f / 4)
     ok &= t <= SCREW_N
     print(f"  {'PASS' if t <= SCREW_N else 'FAIL'}  #2-56 screw tension {t:.0f} N ({t / 4.448:.0f} "

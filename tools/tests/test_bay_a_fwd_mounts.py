@@ -73,8 +73,25 @@ def test_cn1_removal_sweep_is_clear_of_the_drawer():
     plate = box(-g.CAR_X, g.CAR_X, h.CN1F_Y0 - 0.25, g.TAB_Y1 + 26.0, z + 0.01, z + g.CAR_T)
     boards = box(-17.5, 17.5, g.CN1_BY0, g.CN1_BY0 + g.BL + 26.0, z + g.CAR_T + 0.1,
                  z + g.CAR_T + g.SO + g.STACK)
-    for m in (plate, boards):
+    x0, x1, y0, y1, z0, z1 = g.XFMR_BOX
+    tall = box(x0, x1, y0, y1 + 26.0, z0, z1)
+    for m in (plate, boards, tall):
         assert (to_man(m) ^ drawer).volume() < 0.5
+
+
+def test_boards_and_tall_parts_clear_their_mounts():
+    """Measured PB2-I stack: nodes and tall parts miss every Bay A part and each other."""
+    parts = [to_man(_load(n)) for n in PARTS[:3]]
+    stack = []
+    for y0, z in ((g.CN1_BY0, h.CN1F_Z0 + g.CAR_T + g.SO),
+                  (g.FC1_BY0, g.SHELF_Z0 + g.SHELF_T + g.SO_FC1)):
+        stack.append(to_man(box(-17.5, 17.5, y0, y0 + g.BL, z + 0.01, z + g.STACK)))
+    stack += [to_man(box(*g.XFMR_BOX)), to_man(box(*g.JPWM_BOX))]
+    for b in stack:
+        assert max((b ^ p).volume() for p in parts) < 0.1
+    assert (stack[0] ^ stack[3]).volume() == 0.0
+    assert h.CN1F_Z0 + g.CAR_T + g.SO + g.STACK + 2.0 <= g.SHELF_Z0
+    assert g.SHELF_Z0 + g.SHELF_T + g.SO_FC1 + g.STACK <= h.FC1F_Z0 + 22.0
 
 
 def test_removable_parts_do_not_cut_into_each_other():
