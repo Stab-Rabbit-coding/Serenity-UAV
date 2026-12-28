@@ -61,7 +61,8 @@ STACK = ((-24, -14.5, 109, 135, 342.5, 370.5), (-14.7, -11, 104, 134, 341.5, 371
          (-24, 25.5, 135, 136, 353, 368.5), (-24.1, -7, 112.3, 134.6, 368.5, 391),
          (-26, -10, 108.9, 121.6, 376.7, 407.5), (25, 56.9, 113, 125, 348.3, 380.3),  # servo
          (-24, 25.5, 89, 109, 331, 391), (-14, 14, 89, 101, 325, 353.5),  # plinth (solid), recess
-         (-5, 15, 94, 155, 372, 421.5), (-11, 21, 94, 96, 386, 421.5),    # Observer and its foot
+         (-5, 15, 94, 155, 372, 422), (-11, 21, 94, 96, 386, 422),    # Observer and foot
+         (-3, 9, 155, 165, 377, 404),    # Rev U4 top tab: OBSERVER_TAB, cargo_duct_layout_fit.py
          (-30.7, -1.1, 89, 91.5, 332.4, 371), (-37.1, -1.1, 89, 91.5, 371, 408),   # hook pocket
          (-30.7, -10, 89, 96.6, 345.6, 371), (-37.1, -6.1, 89, 100.6, 371, 408.1),
          (-37.2, -7.1, 100.6, 104, 399.8, 408.2))                         # and its aft nuts
@@ -119,6 +120,11 @@ def slices(port=PORT_Y, stbd=STBD_Y) -> list[tuple]:
             out.setdefault(key, set()).update(here)
     return [(unary_union([box(x0, z0, x1, z1) for x0, x1, z0, z1 in v] + plate()), *k)
             for k, v in out.items()]
+
+
+def past_the_ends() -> list[tuple]:
+    """Stack boxes that run past the fore or aft edge of the opening: these cannot come out."""
+    return [b for b in STACK if b[4] < OPEN_Y[0] + CLEAR or b[5] > OPEN_Y[1] - CLEAR]
 
 
 def removal(cap: int, layout: list[tuple]) -> list[tuple[int, int, int]] | None:
@@ -203,7 +209,11 @@ def main(argv: list[str] | None = None) -> int:
           f"(Kt {KT}, FOS {FOS} on line break, build-axis strength, ASSUMED)")
     n = len(PORT_Y) + len(STBD_Y) + 2 * PER_END
     print(f"Fasteners: {n}; port side Y {PORT_Y}, starboard side Y {STBD_Y}, {PER_END} each end")
-    if out is None:
+    long = past_the_ends()
+    if long:
+        out = None
+        print(f"Removal with winch and Observer on the panel: FAIL, past the opening: {long}")
+    elif out is None:
         print("Removal with winch and Observer on the panel: FAIL, no path within 60 deg")
     else:
         drop = next(-p[1] for p in out[1] if p[2] > 0)

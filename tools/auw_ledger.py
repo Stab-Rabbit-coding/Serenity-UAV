@@ -491,6 +491,7 @@ NACELLE = {
 }
 
 EXCLUDED = {
+    "ANT-GPS-AP25M": "inside the 10 g GPS puck rows (no maker's mass)",
     # Counted twice until 2026-12-27: the 158 g row already holds fuses, holders and shunts.
     "FUSE-MAIN-150A": "inside the Flight Engineer 158 g assembly row",
     "FUSE-ESC-40A": "inside the Flight Engineer 158 g assembly row",

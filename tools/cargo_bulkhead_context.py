@@ -97,6 +97,7 @@ def _mirrored(port_x):
 
 SPAR_INB = _mirrored(mci.PORT_INB)                # socket floor (R1 -100)
 HARN_INB = _mirrored(mci.WING_HARNESS_INB_PORT)   # harness exits (R1 -125)
+ENC_INB = _mirrored(mci.WING_ENC_INB_PORT)        # blind end; the lead turns down there
 WALL_OUT = _mirrored(90.25)                       # flange outer bbox (R1 -79.6)
 EXIT_STUB = 10.0           # straight run inboard of a bore exit before a turn
 
@@ -226,8 +227,9 @@ def build() -> dict[str, dict]:
         xi = HARN_INB[side]
         add(f"10AWG bundle exit {side}",
             xcyl(SPAR_Y, SPAR_Z, SPAR_INB[side], xi + sgn * EXIT_STUB, BUNDLE_D), side, "harness")
+        # BHD-04 (2026-12-28): the bore is blind and the lead turns down inside the root boss.
         add(f"encoder harness exit {side}",
-            xcyl(ENC_Y, ENC_Z, WALL_OUT[side], xi + sgn * EXIT_STUB, ENC_D), side, "harness")
+            xcyl(ENC_Y, ENC_Z, WALL_OUT[side], ENC_INB[side], ENC_D), side, "harness")
         add(f"nav harness exit {side}",
             xcyl(NAV_Y, NAV_Z, WALL_OUT[side], xi + sgn * EXIT_STUB, NAV_D), side, "harness")
 

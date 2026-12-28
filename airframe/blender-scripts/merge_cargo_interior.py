@@ -564,6 +564,15 @@ WING_HARNESS_INB_PORT = 44.85    # R1 -125.0, past the R1 -115.2 encoder-line wa
 # stations are the port ones mirrored about X_CL, never separately measured.
 WING_HARNESS_INB_STBD = 2.0 * hd.X_CL - WING_HARNESS_INB_PORT  # was -43.15 (R1 -213.0)
 
+# Encoder lead (BHD-04, HARN-CLIP, 2026-12-28).  Carried to WING_HARNESS_INB the bore came out
+# 0.3 in (7 mm) from the tilt wheel's face, inside its rim.  It now stops in the root boss, whose
+# inboard cap stays as a guard, and the lead turns DOWN through a slot in the boss, away from the
+# wheel and from the power feeds.  Checked by tools/fuselage_feed_route.py.
+WING_ENC_INB_PORT = 56.5         # cap left standing X 54.5..56.5, 0.08 in (2 mm)
+WING_ENC_INB_STBD = 2.0 * hd.X_CL - WING_ENC_INB_PORT
+WING_ENC_SLOT_L = 18.0           # along X: room for a 0.47 in (12 mm) bend of the lead
+WING_ENC_SLOT_Z0 = 130.0         # below the boss (its lowest point is Z 135)
+
 # Entry heights — same unscaled camber-midline rule as the spar.
 WING_NAV_Z = WING_CHORD_LINE_Z + WING_NAV_MIDLINE       # = +61.974
 WING_ENC_Z = WING_CHORD_LINE_Z + WING_ENC_MIDLINE       # = +68.689
@@ -1244,6 +1253,13 @@ def t5_ramp_fairing(shell_tm):
     return pos, neg
 
 
+def encoder_slot(end_x, side):
+    """Slot under the encoder bore, from its blind end outboard (side +1 port, -1 starboard)."""
+    x0, x1 = sorted((end_x, end_x + side * WING_ENC_SLOT_L))
+    return box(x0, x1, WING_ENC_Y - WING_ENC_ENTRY_D / 2.0, WING_ENC_Y + WING_ENC_ENTRY_D / 2.0,
+               WING_ENC_SLOT_Z0, WING_ENC_Z)
+
+
 def wing_harness_ports():
     """Wing harness entry bores through each lateral wall.  (label, solid).
 
@@ -1269,8 +1285,9 @@ def wing_harness_ports():
             WING_NAV_Y, WING_NAV_Z, WING_HARNESS_INB_PORT, PORT_OUTB,
             WING_NAV_ENTRY_D / 2.0)),
         ("encoder entry", x_cylinder(
-            WING_ENC_Y, WING_ENC_Z, WING_HARNESS_INB_PORT, PORT_OUTB,
+            WING_ENC_Y, WING_ENC_Z, WING_ENC_INB_PORT, PORT_OUTB,
             WING_ENC_ENTRY_D / 2.0)),
+        ("encoder lead slot", encoder_slot(WING_ENC_INB_PORT, 1.0)),
         ("tilt shaft entry", x_cylinder(
             WING_SHAFT_Y, WING_SHAFT_Z, WING_HARNESS_INB_PORT, PORT_OUTB,
             WING_SHAFT_ENTRY_D / 2.0)),
@@ -1278,8 +1295,9 @@ def wing_harness_ports():
             WING_NAV_Y, WING_NAV_Z, STBD_OUTB, WING_HARNESS_INB_STBD,
             WING_NAV_ENTRY_D / 2.0)),
         ("encoder entry stbd", x_cylinder(
-            WING_ENC_Y, WING_ENC_Z, STBD_OUTB, WING_HARNESS_INB_STBD,
+            WING_ENC_Y, WING_ENC_Z, STBD_OUTB, WING_ENC_INB_STBD,
             WING_ENC_ENTRY_D / 2.0)),
+        ("encoder lead slot stbd", encoder_slot(WING_ENC_INB_STBD, -1.0)),
         ("tilt shaft entry stbd", x_cylinder(
             WING_SHAFT_Y, WING_SHAFT_Z, STBD_OUTB, WING_HARNESS_INB_STBD,
             WING_SHAFT_ENTRY_D / 2.0)),

@@ -14,7 +14,7 @@
 // the connector face is port and the SoM face is starboard.  Station and the 20 x 54 x 62 mm
 // envelope: tools/cargo_duct_layout_fit.py ("observer tray").
 //
-// Frame: foot on the panel, one aft upright, no forward post (harness) and no walls (cooling).
+// Frame: foot on the panel, one upright starboard of the aft edge, no forward post (harness) and no walls (cooling).
 // Three board screws: two at the foot, one at the aft top corner; #2-56 with nuts on the
 // starboard side.  Three #2-56 screws hold the foot to inserts in the panel.
 //
@@ -40,15 +40,15 @@ FOOT = 2.0;                      // foot thickness (0.08 in)
 BZ = Z0 + 3.0;                   // board bottom edge
 XB = 3.0;                        // board starboard face
 LUG = 3.0;                       // board lug thickness, X
-EDGE = 0.5;                      // board edge to the upright
-POST = 3.0;                      // upright thickness, Y (0.12 in)
+GAP = 0.5;                       // upright to the board face, clear of the lugs
+POST = 3.5;                      // upright thickness, Y (0.14 in); module ends 1.5 mm forward of it
 XS = -5.0; XP = 15.0;            // envelope
-YA = Y0 + BL + EDGE + POST;      // aft face, Y 425.5 (Rev U4)
+YA = Y0 + BL;                    // aft face, Y 422: flush with the board, 2 mm inside the panel
+                                 // opening (Y 424) so the panel comes out with the frame on it
 SC = fs_clear(FS_2_56);
 EAR = 7.0;
-// Rev U4: the two aft screws move 4 mm aft with the aft upright (Y 417 -> 421, 413 -> 417);
-// the matching panel pads/inserts in the hull (S48) must move with them.
-PANEL_SCREWS = [[17.5, 390.0], [17.5, 421.0], [-7.5, 417.0]];
+// Aft face and screws shall stay forward of the opening edge (tools/belly_panel_fastener_fit.py).
+PANEL_SCREWS = [[17.5, 390.0], [17.5, 417.0], [-7.5, 413.0]];
 
 module lug(y, z, y0, y1, z0, z1)
     difference() {
@@ -79,8 +79,8 @@ module mount() {
     lug(Y0 + HI, BZ + HI, Y0, Y0 + 7, Z0, BZ + 5.0);
     lug(Y0 + BL - HI, BZ + HI, Y0 + BL - 5.0, YA, Z0, BZ + 5.0);
     lug(Y0 + BL - HI, BZ + BH - HI, Y0 + BL - 5.0, YA, BZ + BH - 5.0, BZ + BH);
-    // aft upright, full depth on the starboard side of the board, clear of its edge
-    translate([XS, YA - POST, Z0]) cube([XB - XS + BT, POST, BZ + BH - Z0]);
+    // aft upright on the starboard side of the board, in the bare strip aft of the SoM
+    translate([XS, YA - POST, Z0]) cube([XB - XS - GAP, POST, BZ + BH - Z0]);
 }
 
 mount();

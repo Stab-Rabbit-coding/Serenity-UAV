@@ -1,7 +1,7 @@
 <!-- SYNC-STAMP
-parent commit: 5a7563e1
-source digest: 600f19ad15dd
-current-specification/auw_ledger.json: e55586b610
+parent commit: 16eb1085
+source digest: eaaa9693ea27
+current-specification/auw_ledger.json: 2f6a2012e3
 current-specification/flight_limits.json: 0bbbaf5fe3
 docs/CARGO_WINCH_SPECIFICATION.md: c585f47a28
 docs/FIRST_FLIGHT_READINESS.md: b24b714027
@@ -9,7 +9,7 @@ docs/POWER_DISTRIBUTION.md: ade4f337a0
 docs/failsafe_thresholds.md: 6af0586b02
 docs/flight_envelope.md: 151ef4947f
 graphical-build-guide/flight-phases/WBS.md: 441e09ce9f
-tools/auw_ledger.py: 467a720c56
+tools/auw_ledger.py: 198c4f3a03
 tools/flight_envelope_endurance.py: 1d5d740fc8
 -->
 <!-- markdownlint-disable MD033 MD036 MD041 -->
@@ -901,7 +901,7 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 | Parameter | Value | Status |
 | --- | --- | --- |
 | AUW, two cells + payload | 15.58 lbm (7,066 g) | Provisional |
-| AUW, two cells, no payload | 15.08 lbm (6,840 g) | Provisional |
+| AUW, two cells, no payload | 15.08 lbm (6,839 g) | Provisional |
 | T/W (payload / no payload) | 0.89 / 0.91 | Computed; includes the 0.66 tandem factor |
 | Hover current, two cells + payload | [none] A planning ([none] A nominal) | Computed |
 | Hover endurance to RTH trigger | [none] s planning ([none] s nominal) with payload; [none] s / [none] s without | Computed |
