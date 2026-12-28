@@ -673,7 +673,7 @@ Two cycles, each by an independent reader with fresh context.
 Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ one_frame+ one_keyed+`, then
 `tools/brief_h5_pack_access.py`, then `tools/brief_h5_fig.py`.
 
-## Brief H6 — Where the antennas go (2026-12-28, rewritten 13:20Z)
+## Brief H6 — Where the antennas go (2026-12-28, revised 14:00Z)
 
 > [!WARNING]
 > **ENGINEERING REVIEW REQUIRED.** This brief is not a substitute for a qualified engineer. A qualified person shall review every result before it is applied to a system that carries risk to life or safety.
@@ -682,85 +682,153 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 
 **Question (BAYA-FWD-11).** Where do the 915 MHz, 2.4 GHz, 5 GHz and 49 MHz antennas go without changing the look of the ship? Until this is settled the coax leads cannot be cut.
 
-**Bottom line.** Every band fits inside, or in line with, a feature the ship already has. The one visible choice is how far the two 915 MHz spines stick out. Recommended: the short spine, 0.7 in (18 mm) past today's tip.
+**Bottom line.** Fit two arrays, each beside its own radio. The forward array (port head spine and the two port nose probes) goes to Shepherd. The aft array (skid crossbar and the two belly pipes) goes to River. The SiK radio moves to the port skid. The second array adds under 1 oz (28 g). The tail ESC is a credible noise source: 49 MHz is most at risk, then 915 MHz.
 
-**Already decided by the owner (2026-12-28).** No dorsal fin. The 915 MHz antennas become spines, level and pointing aft. The 49 MHz wire runs level along the skin. The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
+**Owner direction (2026-12-28 13:51Z):** both arrays, as long as weight allows; forward to Shepherd, aft to River; evaluate the ESC as the likeliest radiator. This replaces the 13:41Z choice of the head spines for SiK, because Shepherd now uses them.
+
+**Already decided by the owner (2026-12-28).** No dorsal fin. The aft skids, the crossbars and the exposed belly piping are the preferred homes, for their view of the ground; the head spines (level, pointing aft) were the earlier choice. The starboard nose probe and dish belong to the pitot tube. The 49 MHz wire runs level along the skin. The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
 
 ![All antenna stations on the hull](figures/brief_h6_overview.png)
 
 ### The plan
 
-| No. | Band | Station (hull frame) | What changes to the eye |
+| No. | Radio | Band | Station (hull frame) | Size | Change to the eye |
+|---|---|---|---|---|---|
+| 1 | Shepherd | 915 MHz mLRS | Fifth head spine, port | 1.6 in (41 mm) | Spine 0.7 in (18 mm) longer |
+| 2 | Shepherd | 2.4 GHz | Lower port nose probe | 1.2 in (31 mm) | None |
+| 3 | Shepherd | 5 GHz | Fork-shaped port nose probe | 0.73 in (18.6 mm), needs tuning | None |
+| 4 | Commo | 915 MHz SiK | Inside the port skid, Y 21.5–26.8 in (545–680 mm) | 5.5 in (140 mm), half wave | None |
+| 5 | River | 915 MHz mLRS | Bore along the crossbar, Y 24.4 in (621 mm) | 3.9 in (100 mm), shortened half wave | None |
+| 6 | River | 2.4 GHz | Port belly pipe, Y 21.6–24.0 in (549–609 mm) | 2.4 in (61 mm), half wave | Pipe becomes antenna |
+| 7 | River | 5 GHz | Starboard belly pipe | 1.1 in (27 mm), half wave | Pipe becomes antenna |
+| 8 | Commo | 49 MHz | Both flanks, Y 5.1–19.7 in (130–500 mm) | 16 in (415 mm) each | A thin wire line |
+
+**Why this order.** Each TACCO has three coax leads, so it gets one antenna a band. The two mLRS antennas are 21 in (530 mm) apart and at right angles, so one always sees what the other misses. SiK cannot share the head with Shepherd: two spines are 3.4 in (85 mm) apart and parallel, which would put about +24 dBm into Shepherd's receiver. In the port skid it is square to River's crossbar.
+
+**Weight (ESTIMATE).** RG-316 coax at 10 lb per 1,000 ft (14.9 g/m) ([Belden 84316](https://www.belden.com/products/cable/coax-triax-cable/50-ohm-coax-cable/84316)); lengths scaled off the hull; 0.035 oz (1 g) per connector ASSUMED.
+
+| Array | Coax | Coax weight | With connectors and wire |
 |---|---|---|---|
-| 1 | 915 MHz, mLRS | Fifth spine, port and starboard: X ±1.68 in (±42.6 mm), Z 9.83 in (249.8 mm). Port for Shepherd, starboard for River | Spine 0.7 in (18 mm) longer (short) or 2.3 in (59 mm) longer (full) |
-| 2 | 49 MHz | Both flanks, Y 5.1–22.8 in (130–580 mm), 21 in (537 mm) of wire each | A thin wire line |
-| 3 | 2.4 GHz, Shepherd | Lower port nose probe | Nothing |
-| 4 | 5 GHz, Shepherd | Fork-shaped port nose probe | Nothing |
-| 5 | 2.4 GHz, River | Inside the port stern skid tip | Nothing |
-| 6 | 5 GHz, River | Inside the starboard stern skid tip | Nothing |
-| Spare | 2.4 or 5 GHz | Spike of the starboard nose dish | Nothing |
+| Forward, Shepherd | 1.2 ft (0.36 m) | 0.2 oz (5 g) | 0.4 oz (10 g) |
+| Aft, River | 3.0 ft (0.91 m) | 0.5 oz (14 g) | 0.6 oz (18 g) |
+| SiK | 1.1 ft (0.33 m) | 0.2 oz (5 g) | 0.2 oz (7 g) |
 
-Shepherd's TACCO sits in the head at Y 2.4–4.7 in (62–120 mm) and River's in the cargo section at Y 15.1–16.5 in (384–419 mm) [`docs/BAY_A_FWD_LAYOUT.md` §2, `docs/CARGO_SECTION_LAYOUT.md`], so each set of antennas is on the same end of the ship as its radio, except River's 915 MHz lead, which runs forward to the head.
+The total is about 1.2 oz (35 g), 0.5% of the 15.04 lbm (6,821 g) hover weight. Aft antennas move the CG about 0.03 in (0.7 mm) aft, the direction that adds hover margin; rerun `hover_trim_rcs.py` once the parts are chosen. Weight is therefore no reason to drop an array. It does add to an aircraft whose ledger thrust-to-weight is already 0.92 against a floor of 1.2, a separate open problem.
 
-**The key change: carbon-free plastic at the antennas.** The probes, the tip of each skid and the spines are printed in plastic with no carbon fiber instead of PA12-CF20. PETG (already in the BOM) suits the probes and spines; the skid tips need a tougher grade. The 2.4 and 5 GHz antennas then do not have to work through the carbon skin, whose loss nobody has measured.
+### The skin: evidence points both ways
 
-### 915 MHz spines
+- **For an insulator:** the SUNLU PA12-CF data sheet gives 1.05 × 10¹² ohm-cm (IEC 60093) [REF-MAT-019]. Onyx, a similar printed chopped-carbon nylon, shields under 10 dB at 0.08 in (2 mm) from 30 MHz to 3 GHz ([PMC10748082](https://pmc.ncbi.nlm.nih.gov/articles/PMC10748082/)).
+- **For a shield:** `docs/SLS_EMI_AND_WINGS_NOTE.md` §1 cites about 50 dB at 1 GHz for a molded carbon-fiber nylon 6,6. A milled-fiber nylon starts to conduct sharply at about 7% fiber by volume ([Korea University](https://pure.korea.ac.kr/en/publications/electrical-properties-and-electromagnetic-shielding-effectiveness/)); 20% by weight is about 12% by volume (computed).
+- **So** the coupon test decides. If the skin shields, stations 2 to 5 need carbon-free plastic, and the crossbar and skid are structural. The belly pipes and the exposed part of the spine do not depend on it.
 
-![Spine lengths](figures/brief_h6_spines.png)
+Solid carbon rods and plates conduct. The skid rod bore ends at Y 21.2 in (538.7 mm), so the port antenna starts just aft of it.
 
-The row on the back of the head has six spines a side. The two pairs nearest the centerline are on the Bay A hatch lid and the third pair is on its flange (flange edge X ±1.30 in (33 mm)), so they are ruled out. The fourth pair is 0.12 in (3 mm) from the flange. The fifth is the first with working room, 0.38 in (9.6 mm).
+### Stern: skid, crossbar and belly pipes
 
-| | Short | Full |
-|---|---|---|
-| Wire length | 1.6 in (41 mm) with a loading coil in the root | 3.2 in (82 mm), a quarter wave |
-| Past today's tip | 0.7 in (18 mm) | 2.3 in (59 mm) |
-| Gap to the roof behind the spine | 0.29 in (7.4 mm) or more | 0.24 in (6.1 mm) or more |
-| Signal cost | 10 dB, ASSUMED, no source found | Reference |
-| Margin at 1 nmi (1.9 km), 19 Hz | 23 dB | 33 dB |
+![Stern belly antennas](figures/brief_h6_stern.png)
 
-Each spine is only half an antenna. The other half, a wire about 3.2 in (82 mm) long, runs forward from the root in the filled skin slot the owner described. It shall be insulated from the carbon skin.
+- **Skid (SiK).** It is hollow from the ring to the tip, about 0.55 × 0.6 in (14 × 15 mm) inside at Y 23.2 in (590 mm). It holds two quarter waves end to end, so the antenna needs no separate counterpoise. The feed is at the middle, next to the crossbar.
+- **Crossbar (River).** It runs athwartships, so it radiates ahead and astern, exactly where the head spine is weak. It also sits near the middle of the skid antenna and square to it, the arrangement in which two dipoles couple least.
+- **Pipes.** The two straight pipes are 0.17 in (4.3 mm) across and stand 0.1–0.2 in (3–6 mm) off the belly.
 
-### 2.4 and 5 GHz, nose
+> [!CAUTION]
+> The skids and crossbar are the tail-strike structure (owner decision 2026-10-31, PA12-CF elastic U-frame) [`docs/SKID_FAILURE_MODE_STUDY.md` §9–10]. A rolled strike on one skid is already predicted to break that skid, and it can take the SiK and River 915 MHz antennas with it. Shepherd's link in the head survives.
+
+**Crossbar: bore it, do not groove it.** The bar is solid, 0.54 × 0.38 in (13.6 × 9.6 mm) [MESH]. A 0.08 in (2 mm) bore printed along its center takes away about 0.1% of its bending stiffness (0.8 of 1,000 mm⁴) and leaves the outside unchanged. A groove would cut the most stressed fibers.
+
+- *Two-skid strike:* the pads at X ±1.6 in (±40 mm) pass the load to the hull at the ends of the bar, so the middle of the bar is lightly loaded. The 549 lbf·in (62 N·m) quoted at 13:35Z belongs to a central strut that was not chosen.
+- *Rolled strike:* the study estimates 629 lbf·in (71 N·m) of torsion, with an ASSUMED lever arm. On this solid bar that is about 36,000 psi (250 MPa) of shear, computed as T / (0.227·a·b²). The material's tensile strength is 84 MPa, so the bar would break with or without an antenna. This adds the crossbar to the parts lost in that case. Tracked as LG-34 (`airframe/landing-gear/WBS.md`).
+- *Skid cavity:* the planned wall growth, up to 2.9 times near Y 24.4 in (620 mm), narrows the cavity from about 0.55 in (14 mm) to about 0.2 in (5 mm). The wire still fits; the coax and feed need checking.
+- *Pad bolts:* the steel M3 pad bolts sit within about 0.2 in (5 mm) of the skid antenna's feed and will shift its tuning.
+
+### Tail fan motor
+
+The tail motor is at Y 21.8–24.1 in (553–611 mm), Z 6.5 in (165 mm), right above these antennas.
+
+| Antenna | Distance to the motor body |
+|---|---|
+| Crossbar | 2.2 in (56 mm) |
+| Belly pipes | 2.3 in (58 mm) |
+| Port skid | 2.5 in (64 mm) |
+| Head spines | 17 in (440 mm) |
+| Nose probes | 20 in (520 mm) |
+
+- The motor's magnetic field turns at most at 57,960 rpm, about 1 kHz times its pole pairs. That is far below 49 MHz and does not bend or detune a 915 MHz signal.
+- The likelier threat is broadband switching noise from the speed controller, next section.
+- The motor's metal body will shift the tuning of antennas this close. Tune them with the motor fitted.
+- So the 49 MHz wire now stops at Y 19.7 in (500 mm), which costs about 2.2 dB.
+
+### The tail ESC as a noise source
+
+**What the existing hardening covers.** The Open-Secure-ESC Faraday tier is a shielding can over the gate drive and switching node, plus isolated communications. It was sized to keep a 500 W/m² field *out* (`builds/6s/50A/CAN_485_faraday/README.md`, "EMI Hardening"). No emission limit or measurement was found. The three motor leads leave the can and carry the switching edges aft, from the ESC at Y 12.1–13.4 in (308–341 mm) to the motor at Y 21.8 in (553 mm), over 8 in (212 mm) of unshielded run that ends above the stern antennas. The off-board cages, ferrites and bond straps were given up on 2026-12-27.
+
+**Estimate.** A 25.2 V square wave with straight edges, 24 kHz switching and 20–50 ns edges (both ASSUMED; the firmware sets them). Harmonic level on the lead = 2·V·f_pwm / (π²·f²·t_edge), summed over the receiver bandwidth:
+
+| Band | Bandwidth | Noise on the motor lead | Receiver's own noise (6 dB noise figure ASSUMED) | Lead is louder by |
+|---|---|---|---|---|
+| 49 MHz | 10 kHz | −50 to −42 dBm | −128 dBm | 78–86 dB |
+| 915 MHz | 500 kHz | −87 to −80 dBm | −111 dBm | 24–31 dB |
+| 2.4 GHz | 2 MHz | −98 to −91 dBm | −105 dBm | 7–14 dB |
+| 5.5 GHz | 20 MHz | −103 to −95 dBm | −95 dBm | 0 dB or less |
+
+The last column is the isolation needed between lead and antenna for the noise to disappear. It is not the noise the radio will see: that isolation is unknown. Ringing at the switching node, and the four nacelle ESCs, are not included and make it worse.
+
+**Reading it**
+
+- **49 MHz is the link at risk**, wherever its wire runs, because all five ESCs and their leads are aboard and its band is where switching noise is strongest.
+- **915 MHz near the stern** is at moderate risk. Shepherd's spine is 17 in (440 mm) from the motor, which is the best argument for two arrays.
+- **2.4 and 5 GHz** are at low risk.
+
+**On-board controls first, no added weight**
+
+1. **Slow the edges.** The gate driver's drive current is set over SPI, 50–1,000 mA. Going from 20 to 50 ns cuts this noise by 8 dB. The ESC notes now advise setting it as *fast* as the voltage overshoot allows (`kicad/README.md`, "Commutation loop inductance"), which works against the radios. The tail ESC needs its own setting, checked for the extra switching heat.
+2. **Keep the three motor leads short and tightly twisted together.**
+3. **Keep the shielding can fitted and grounded on the tail ESC.** Its nacelle-derived board (OSESC-NAC) shall be checked for one.
+4. If the bench test still fails, a clip-on ferrite over the three leads is the next step. That reopens the 2026-12-27 decision and adds weight.
+
+**Test:** log the noise floor with the tail fan off, idling and at full throttle, at two gate-drive settings, before the parts are printed. This belongs with OSESC-TAIL-1, which already calls for a lead EMI check.
+
+### Nose
 
 ![Nose probes](figures/brief_h6_nose.png)
 
-The lower probe is a straight rod 0.04–0.11 in (1.0–2.7 mm) thick from Y 0.2 to 1.6 in (5–40 mm), long enough for a 2.4 GHz quarter wave of 1.2 in (31 mm). The wire has to be thin at the forward end. The fork holds about 0.73 in (18.6 mm) of wire. A 5.5 GHz half wave is 1.07 in (27 mm), so the fork is short and needs tuning on the bench. Its upright bar is the only upright antenna on the ship, which is why it covers dead ahead.
+The nose probes keep Shepherd's 2.4 and 5 GHz links well away from the tail motor and safe in a tail strike. The upright bar of the fork covers dead ahead.
 
-### 2.4 and 5 GHz, stern
+### Shepherd's 915 MHz spine and the SiK power limit
 
-![Stern skid tips](figures/brief_h6_stern.png)
+![Spine lengths](figures/brief_h6_spines.png)
 
-The skid tips are hollow, about 0.47 × 0.55 in (12 × 14 mm) inside at Y 25.4 in (645 mm). A 2.4 GHz dipole (2.4 in (61 mm)) and a 5.5 GHz dipole (1.07 in (27 mm)) both fit inside. They hang low at both stern quarters.
+The SiK modem can transmit up to 30 dBm (RFD900ux data sheet, 1 dB steps). The mLRS receiver chip is rated for at most 0 dBm at its input (`stm32wle5jc.pdf` Table 26).
 
 > [!CAUTION]
-> The skid tips are the first part aft to touch in a tail strike, at 25.6° nose-up, and shall absorb 6.3 ft·lbf (8.5 J) at that angle [`docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md` §0]. That study put a tough nylon without carbon there, so a carbon-free tip fits the intent, but no printed carbon-free grade has been checked against the load. PETG has not been checked either. A hard strike can break the antenna, and any carbon reinforcing rod in the skid shall stop short of it.
+> From the port skid, SiK at full power would put about +8 dBm into Shepherd's spine 21 in (530 mm) away (free space, aligned), and an unknown amount into River's crossbar, which it nearly touches. The right-angle layout cuts that but no figure exists. Cap the SiK power, or add a limiter, and measure the coupling before both radios are powered.
 
-### 49 MHz wire, the belly patch and the rejected fin
+### 49 MHz, belly patch and rejected fin
 
 ![49 MHz wire, belly patch and fin](figures/brief_h6_wire_belly_fin.png)
 
-**49 MHz.** A wavelength is 19.7 ft (6.0 m), so 21 in (537 mm) is about 1/11 of a wave and is a weak antenna. Worse, a wire lying on a conducting surface nearly cancels itself (textbook result, no source verified here). If the carbon skin conducts, a wire flat on it may hardly radiate. The resistance test in the coupon plan answers this first. If it conducts, the wire needs standoffs. 47 CFR §15.203 prohibits a standard antenna connector on this link [REF-FCC-003], so the wire is permanently attached.
-
-**Belly patch (owner's idea).** The fixed belly ring at Y 18.7 in (474 mm) is flat and does not come off with the belly panel. A patch there looks straight down. It works well when the ship is nearly overhead and poorly at range: with the ground station 10° below the ship, no heading is within 10 dB of its best. It is a good addition, not a replacement for the skid tips.
+- **49 MHz.** The wire is about 1/14 of a wavelength, so it is a weak antenna. The belly pipes are no substitute: a 4.9 in (125 mm) run is about 10 dB weaker again. 47 CFR §15.203 prohibits a standard antenna connector on this link [REF-FCC-003].
+- **Belly patch.** Good nearly overhead, poor at range. The pipes do the job better.
 
 ### Which way each antenna can see
 
 ![Coverage by heading](figures/brief_h6_coverage.png)
 
-Share of headings within 10 dB of best, level flight, hull shadow counted as total loss (`tools/brief_h6_coverage.py`):
+Share of headings within 10 dB of best, level flight, landing gear included, shadow counted as total loss (`tools/brief_h6_coverage.py`):
 
 | Ground station below the ship by | 5° | 10° | 20° | 30° | 45° |
 |---|---|---|---|---|---|
-| 915 MHz, one spine | 40% | 40% | 42% | 40% | 35% |
-| 915 MHz, both spines | 69% | 71% | 75% | 71% | 50% |
-| 2.4 GHz, nose probe and skid | 82% | 90% | 100% | 100% | 100% |
-| 5 GHz, fork and skid | 100% | 100% | 100% | 100% | 100% |
-| Belly patch | 0% | 0% | 100% | 100% | 100% |
+| **915 MHz mLRS, Shepherd spine + River crossbar** | 83% | 88% | 97% | 100% | 100% |
+| Shepherd's spine alone | 40% | 40% | 42% | 40% | 35% |
+| River's crossbar alone | 69% | 75% | 94% | 100% | 100% |
+| **915 MHz SiK, port skid** | 74% | 78% | 89% | 97% | 100% |
+| 915 MHz, both spines (earlier plan) | 69% | 71% | 75% | 71% | 50% |
+| **2.4 GHz, nose probe + pipe** | 81% | 86% | 100% | 100% | 100% |
+| **5 GHz, nose fork + pipe** | 92% | 96% | 100% | 100% | 100% |
+| Belly patch | 0% | 0% | 94% | 92% | 100% |
 | Dorsal fin (rejected) | 92% | 81% | 64% | 31% | 0% |
 
-- 915 MHz is weak dead ahead and dead astern, and so is the 49 MHz wire, because both lie fore and aft. The 2.4 and 5 GHz sets cover those headings.
-- The owner's point about the fin holds when the ship is high and close. At shallow angles the fin sees more headings than the spines do.
-- Both spines matter: one alone covers 40%.
+The two mLRS links together beat two spines at every angle, and SiK fills most of what they miss: all three together reach 97% at 5° and 100% from 10° down. There is some shadow: the hull ring and gear legs block narrow sectors forward at shallow angles. Moving River's 2.4 GHz to the thin bar at Y 19.5 in (496 mm) would raise 2.4 GHz to 92% at 10°.
 
 ### Range
 
@@ -768,12 +836,13 @@ Margins use a 10 dB allowance for a poor heading. Free space only, no ground ref
 
 | Link | 0.1 nmi (0.19 km) | 0.25 nmi (0.46 km) | 0.5 nmi (0.93 km) | 1 nmi (1.9 km) | 2 nmi (3.7 km) |
 |---|---|---|---|---|---|
-| 915 MHz, full spine | 53 dB | 45 dB | 39 dB | 33 dB | 27 dB |
-| 915 MHz, short spine | 43 dB | 35 dB | 29 dB | 23 dB | 17 dB |
+| 915 MHz, long antenna (reference) | 53 dB | 45 dB | 39 dB | 33 dB | 27 dB |
+| Shepherd's short spine (10 dB for shortening, ASSUMED) | 43 dB | 35 dB | 29 dB | 23 dB | 17 dB |
+| 915 MHz, crossbar (3 dB for shortening, ASSUMED) | 50 dB | 42 dB | 36 dB | 30 dB | 24 dB |
 | 2.4 GHz ZigBee | 7 dB | −1 dB | −7 dB | −13 dB | −19 dB |
 | 5 GHz Wi-Fi, 6 Mbit/s | 9 dB | 1 dB | −5 dB | −11 dB | −17 dB |
 
-So 2.4 and 5 GHz fill the gaps only within about 0.25 nmi (0.46 km) on a poor heading. On a good heading add 10 dB, which reaches about 0.7 nmi (1.3 km). Beyond that, 915 MHz is alone and the ship should not hold its nose or tail on the ground station.
+So 2.4 and 5 GHz fill the gaps only within about 0.25 nmi (0.46 km) on a poor heading. On a good heading add 10 dB, which reaches about 0.7 nmi (1.3 km). Beyond that, 915 MHz is alone, and the two mLRS links and SiK cover nearly every heading. Motor noise is not in these figures and comes straight off the margin.
 
 Inputs: mLRS 20 dBm ASSUMED (the chip allows up to 22 dBm, `stm32wle5jc.pdf`) and −112 dBm at 19 Hz ([mLRS repository](https://github.com/olliw42/mLRS)); ZigBee 15 dBm and −85 dBm, Wi-Fi 16 dBm and −82 dBm (Murata `TYPE2EL.pdf` §12, guaranteed limits, so typical units do better; the Wi-Fi module is not finally chosen); ground antennas from the BOM: 9 dBi Yagi less 3.5 dB splitter, 3 dBi, 14 dBi panel; 3 dB for the 45° ground mounting.
 
@@ -788,30 +857,31 @@ Inputs: mLRS 20 dBm ASSUMED (the chip allows up to 22 dBm, `stm32wle5jc.pdf`) an
 
 ### Checks
 
-| Check | Short spines (recommended) | Full spines |
+| Check | Two arrays (chosen) | Aft array only |
 |---|---|---|
-| Electrical | 23 dB at 1 nmi with an assumed 10 dB loss | 33 dB at 1 nmi |
-| Function | 71% of headings at 10°, gaps ahead and astern | Same |
-| Structural | Less overhang; root bond not tested | More than three times the overhang past today's tip; root bond not tested |
-| Interactions | Clear of both hatches | Tip 0.25 in (6 mm) short of the pack hatch |
-| Weight and balance | Weights not computed (ESTIMATE: under 0.2 oz (5 g) of 49 MHz wire); coax and plastic change not computed; hover trim to be rerun | Same |
-| Harness and mounting | River's 915 MHz lead crosses the joint near Y 10.2 in (260 mm); the stern leads cross the one at Y 17.1 in (435 mm) | Same |
-| Thermal | Not a driver at these powers (ASSUMED); skid tips are near the tail fan exhaust, not checked | Same |
-| Canonical shape | Best match to "slightly elongate" | Clearly longer than its neighbors |
+| Electrical | mLRS 23 dB forward and 30 dB aft at 1 nmi (1.9 km), before motor noise | 30 dB aft, before motor noise |
+| Function | 88% of headings at 10° on mLRS; either link can fail | 75%; one failure ends mLRS |
+| Structural | Center bore costs the crossbar about 0.1% of stiffness | Same |
+| Interactions | Only River and SiK sit near the tail motor and the tail-strike zone | Everything sits there |
+| Weight and balance | About 1.2 oz (35 g) in all | About 0.9 oz (25 g) in all |
+| Harness and mounting | Each lead stays on its radio's end of the ship | Same |
+| Thermal | Slower ESC edges add switching heat, not computed | Same |
+| Canonical shape | One spine 0.7 in (18 mm) longer | No visible change |
 
 ### Recommendation
 
-Short spines with the rest of the plan as drawn. The 915 MHz link has margin to spare at 1 nmi (1.9 km), so the ship gives up signal it does not need and keeps its look.
+Fit both arrays. The forward one costs about 0.4 oz (10 g) and is the only 915 MHz control link away from the tail motor, its ESC leads and a tail strike.
 
-**Strongest case against.** The 10 dB cost of a short spine is a guess, and the spine sits only 0.29 in (7.4 mm) above a skin that may conduct. If both go badly the margin at long range is gone, and 915 MHz is the only long-range link. A bench test of one short and one full spine on a scrap of hull settles it before anything is glued.
+**Strongest case against.** Shepherd's spine is the weakest antenna in the plan, short and shadowed to starboard, and it covers only 40% of headings alone. If noise blanks River's link, control over the other 60% rests on SiK, which sits just as close to the motor.
 
 ### Still unverified
 
-- Whether the PA12-CF20 skin conducts, and what it does to a wire 0.3 in (8 mm) away (915 MHz) or lying on it (49 MHz).
-- Short-spine loss; fork tuning; every antenna part (none is selected or ordered).
-- Skid tip material against the tail-strike load; root bond and slot filler.
-- Shadow from wings, nacelles and gear; reflections; 49 MHz range.
-- The SiK radio on Commo is also 915 MHz. Its antenna station and its interference with mLRS are not covered here.
+- Noise floor beside the running tail motor and ESC leads; ESC switching rate and edge time.
+- Radio loss through the printed PA12-CF; tuning of every antenna inside plastic and next to metal.
+- Crossbar in a rolled strike (I_roll not in the ledger); coax loss from the head to the stern.
+- Coupling between the SiK skid antenna and River's crossbar; SiK power cap.
+- Every antenna part (none is selected or ordered); shadow from wings and nacelles; 49 MHz range.
+- Commo's own station, which sets the SiK and 49 MHz lead lengths.
 - Fresh-context adversarial review.
 
 ### Corrected from the earlier drafts
@@ -823,6 +893,10 @@ Short spines with the rest of the plan as drawn. The 915 MHz link has margin to 
 
 ### Changelog
 
+- 2026-12-28 14:00Z: two arrays (owner); SiK to the port skid; weight, ESC noise estimate; skin evidence corrected, since the data sheet alone was too hopeful.
+- 2026-12-28 13:45Z: crossbar checked: bore instead of groove; wrong 62 N·m load withdrawn.
+- 2026-12-28 13:41Z: owner chose the head spines for the SiK antenna.
+- 2026-12-28 13:35Z: 915 MHz moved to the port skid and crossbar, 2.4 and 5 GHz to the belly pipes (owner direction); motor distances, SiK coupling and the skin data sheet value added; starboard nose dish released to the pitot.
 - 2026-12-28 13:20Z: rewritten with new measurements, renders and coverage; earlier drafts withdrawn.
 - 2026-12-28: first drafts.
 

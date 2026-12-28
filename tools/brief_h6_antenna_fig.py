@@ -20,7 +20,7 @@ FIG = Path(__file__).resolve().parent.parent / "docs" / "figures"
 SRC = Path(sys.argv[1])
 VIEWS = json.loads((SRC / "views.json").read_text())
 COV = json.loads((SRC / "coverage.json").read_text())
-O, B, P, T, R, G = "#d9480f", "#1c4fd8", "#c2107a", "#00705f", "#b00020", "#2b7a0b"
+O, B, P, T, R = "#d9480f", "#1c4fd8", "#c2107a", "#00705f", "#b00020"
 STAMP = "ENGINEERING REVIEW REQUIRED. Real hull mesh; antenna wires are envelopes, not parts."
 
 
@@ -53,25 +53,22 @@ def save(fig, name, note=STAMP):
 def overview():
     fig, ax = plt.subplots(4, 1, figsize=(11, 14.6))
     panel(ax[0], "ship_port", "Port side", [
-        ("1  915 MHz spine", (42.6, 112, 250), (0.30, 0.07), O),
-        ("3  2.4 GHz lower probe", (26, 20, 196.7), (0.12, 0.62), B),
-        ("4  5 GHz fork probe", (30, 17, 207), (0.10, 0.17), P),
-        ("5  2.4 GHz in port skid tip", (38, 655, 115), (0.80, 0.93), B),
-        ("2  49 MHz wire on the skin", (50, 350, 231), (0.52, 0.07), T)])
+        ("4  SiK 915 in port skid", (44, 625, 107), (0.80, 0.93), O),
+        ("2  2.4 GHz, Shepherd", (26, 20, 196.7), (0.12, 0.62), B),
+        ("3  5 GHz, Shepherd", (30, 17, 207), (0.10, 0.17), P),
+        ("8  49 MHz wire", (50, 350, 231), (0.52, 0.07), T),
+        ("1  915 MHz, Shepherd", (42.6, 112, 250), (0.30, 0.07), O)])
     panel(ax[1], "ship_stbd", "Starboard side", [
-        ("1  915 MHz spine", (-42.6, 112, 250), (0.72, 0.07), O),
-        ("6  5 GHz in starboard skid tip", (-34, 670, 119.7), (0.17, 0.93), P),
-        ("spare: nose dish spike", (-35.7, 14, 213), (0.90, 0.66), G),
-        ("2  49 MHz wire on the skin", (-50, 350, 231), (0.45, 0.07), T)])
+        ("8  49 MHz wire", (-50, 350, 231), (0.45, 0.07), T)])
     panel(ax[2], "ship_top", "From above (nose to the right, port up)", [
-        ("1  915 MHz, port", (42.6, 112, 250), (0.90, 0.07), O),
-        ("1  915 MHz, starboard", (-42.6, 112, 250), (0.90, 0.93), O),
-        ("2  49 MHz, port", (50, 350, 231), (0.50, 0.05), T),
-        ("2  49 MHz, starboard", (-50, 350, 231), (0.50, 0.95), T)])
+        ("8  49 MHz, port", (50, 350, 231), (0.50, 0.05), T),
+        ("8  49 MHz, starboard", (-50, 350, 231), (0.50, 0.95), T)])
     panel(ax[3], "ship_belly", "From below (nose to the right, port down)", [
-        ("5  2.4 GHz", (38, 655, 100), (0.10, 0.93), B),
-        ("6  5 GHz", (-34, 670, 100), (0.10, 0.07), P),
-        ("3 and 4  nose probes", (28, 20, 197), (0.90, 0.93), B)])
+        ("4  SiK 915, port skid", (45, 605, 100), (0.10, 0.94), O),
+        ("5  915 MHz, River", (-30, 621, 95), (0.10, 0.06), O),
+        ("6  2.4 GHz, River", (5.3, 575, 92), (0.30, 0.94), B),
+        ("7  5 GHz, River", (-5.3, 578, 92), (0.30, 0.06), P),
+        ("2 and 3  nose probes", (28, 20, 197), (0.90, 0.93), B)])
     save(fig, "overview", STAMP + " Wires drawn thick. Wings and nacelles not shown.")
 
 
@@ -83,37 +80,37 @@ def spines():
                                 ("full", "Full quarter wave: 3.2 in (82 mm), 2.3 in past"))):
         end = {"now": 105, "half": 123, "full": 164}[k]
         lab = [("fifth spine, port", tip, (0.75, 0.80), "#555")] if k == "now" else [
-            ("915 MHz", (42.6, end - 3, 249.8), (0.80, 0.82), O)]
+            ("Shepherd 915 MHz", (42.6, end - 3, 249.8), (0.80, 0.82), O)]
         panel(ax[i, 0], f"spine_{k}", t, lab)
         panel(ax[i, 1], f"side_{k}", "", [("tip", (42.6, end, 249.8), (0.80, 0.14), O)])
     save(fig, "spines")
 
 
 def nose():
-    fig, ax = plt.subplots(3, 1, figsize=(9.5, 17))
+    fig, ax = plt.subplots(2, 1, figsize=(9.5, 11.5))
     panel(ax[0], "nose_now", "Today: the two port nose probes")
-    panel(ax[1], "nose_new", "Antennas inside the same probe shapes (tan = carbon-free plastic)", [
+    panel(ax[1], "nose_new", "Antennas inside the same probe shapes (probes drawn see-through)", [
         ("5 GHz fork, about 0.73 in (18.6 mm) of wire", (30.4, 19, 206), (0.55, 0.12), P),
         ("2.4 GHz, 1.2 in (31 mm) of wire", (26, 22, 196.7), (0.40, 0.88), B)])
-    panel(ax[2], "dish", "Spare: starboard nose dish and its spike", [
-        ("spike, about 0.55 in (14 mm)", (-35.7, 12, 213.1), (0.68, 0.88), G)])
     save(fig, "nose")
 
 
 def stern():
-    fig, ax = plt.subplots(3, 1, figsize=(9.5, 18.5))
-    panel(ax[0], "stern_now", "Today: the two stern skid tips, seen from aft and below")
-    panel(ax[1], "stern_new", "Antennas inside the hollow tips, shape unchanged", [
-        ("2.4 GHz, port tip", (38, 655, 115.3), (0.20, 0.93), B),
-        ("5 GHz, starboard tip", (-34.3, 670, 119.7), (0.86, 0.30), P)])
-    panel(ax[2], "skid_port", "Port tip close up (tan = carbon-free plastic, drawn see-through)", [
-        ("2.4 GHz dipole, 2.4 in (61 mm)", (40, 645, 112.5), (0.30, 0.93), B)])
+    fig, ax = plt.subplots(3, 1, figsize=(10.5, 17.5))
+    panel(ax[0], "tail_now", "Today: belly of the rear cone, from below (nose to the right)")
+    panel(ax[1], "tail_new", "Antennas in the port skid, the crossbar and the two belly pipes", [
+        ("SiK 915 MHz in port skid, 5.5 in (140 mm)", (44, 625, 107), (0.24, 0.94), O),
+        ("River 915 MHz in crossbar, 3.9 in (100 mm)", (-38, 621, 96), (0.24, 0.06), O),
+        ("2.4 GHz pipe", (5.3, 575, 92), (0.80, 0.70), B),
+        ("5 GHz pipe", (-5.3, 578, 92), (0.80, 0.30), P)])
+    panel(ax[2], "skid_port", "Port skid from the side (skid drawn see-through)", [
+        ("SiK 915 MHz dipole", (45.7, 605, 104), (0.30, 0.90), O)])
     save(fig, "stern")
 
 
 def others():
     fig, ax = plt.subplots(3, 1, figsize=(10.5, 16))
-    panel(ax[0], "wire_port", "49 MHz wire along the skin, 21 in (537 mm) each side", [
+    panel(ax[0], "wire_port", "49 MHz wire along the skin, 16 in (415 mm) each side", [
         ("port wire", (50, 240, 213), (0.25, 0.80), T),
         ("bridges the hull joint", (45, 437, 228), (0.62, 0.10), T)])
     panel(ax[1], "belly_patch", "Alternative: 2.4 GHz patch on the fixed belly ring", [
@@ -126,12 +123,12 @@ def others():
 def coverage():
     az = np.radians(COV["az"] + [360])
     i = COV["el"].index(10)
-    sets = (("915 MHz, both spines", (("915 port spine", O, "-"), ("915 stbd spine", O, "--"))),
-            ("2.4 GHz, nose probe + port skid", (("2.4 port probe", B, "-"),
-                                                 ("2.4 port skid", B, "--"))),
-            ("5 GHz, nose fork + starboard skid", (("5 port fork", P, "-"),
-                                                   ("5 stbd skid", P, "--"))),
-            ("belly patch", (("belly patch", R, "-"),)))
+    sets = (("915 MHz, port spine + crossbar",
+             (("915 port spine", O, "-"), ("915 crossbar", O, "--"))),
+            ("2.4 GHz, nose probe + pipe", (("2.4 port probe", B, "-"),
+                                            ("2.4 belly pipe", B, "--"))),
+            ("5 GHz, nose fork + pipe", (("5 port fork", P, "-"), ("5 belly pipe", P, "--"))),
+            ("915 MHz, one skid", (("915 port skid", O, "-"),)))
     fig, axs = plt.subplots(2, 2, figsize=(11, 11.6), subplot_kw=dict(projection="polar"))
     for ax, (name, members) in zip(axs.flat, sets):
         for m, c, ls in members:
@@ -149,7 +146,7 @@ def coverage():
                      fontsize=11, fontweight="bold")
         ax.legend(fontsize=8, loc="lower left", bbox_to_anchor=(-0.12, -0.12))
     save(fig, "coverage", "ENGINEERING REVIEW REQUIRED. Ground station 10 degrees below the ship, "
-         "level flight. Ray-cast on the hull; no wings, nacelles or reflections. Ideal dipoles.")
+         "level flight. Ray-cast on the hull; gear included; no wings or nacelles. Ideal dipoles.")
 
 
 def ground():
@@ -181,8 +178,8 @@ def ground():
 
 def margins():
     """Margin = tx + 2.15 ship - 10 heading allowance - extra + ground - path - sensitivity."""
-    links = (("915 full spine", 915, 20, 0, 5.5, -112),
-             ("915 short spine", 915, 20, 10, 5.5, -112),
+    links = (("915 skid", 915, 20, 0, 5.5, -112),
+             ("915 crossbar", 915, 20, 3, 5.5, -112),
              ("2.4 ZigBee", 2440, 15, 3, 3, -85), ("5 Wi-Fi 6 Mbps", 5500, 16, 3, 14, -82))
     for name, f, tx, extra, ground_gain, sens in links:
         row = []
