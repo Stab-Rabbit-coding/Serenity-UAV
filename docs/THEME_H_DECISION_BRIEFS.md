@@ -730,11 +730,16 @@ Per the WBS, two flank wires with posts at 4.7 in (120 mm) and 22.8 in (580 mm) 
 - **G — replace one or both port nose probes.** The mesh shows two thin probes on the port side only: upper at Z 8.0 in (203 mm), lower at Z 7.8 in (197 mm), each reaching from the nose to about Y 2.0 in (52 mm) (measured by hull point scan; the starboard side has one short pod). They sit forward of the pack bay, away from the hatch, in clear air. They are thin (not yet measured), so an antenna there must match the probe outline to keep the canonical shape. This is the best canonical fit found so far; the part (a 2.4/5 GHz whip or a 915 MHz loaded whip) is not selected.
 - **E revised — 49 MHz wire run along the skin.** Owner prefers the wire along the skin. A groove or surface-bonded wire on each flank removes the posts and the door-swing rule; it is still short against λ and its range is not computed. Shoulder height and counterpoise remain open.
 
-### Recommendation
+### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
-**A**, with D run in parallel. It keeps the antennas in clear air, uses the fin that already exists, and avoids betting range on an unmeasured skin. The 915 MHz patch makes it A2.
+The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
 
-**Strongest case against.** A2 lengthens a visible outside part, so it touches the canonical shape and adds an unanalyzed cantilever; and B hides everything, if a coupon shows the skin loses 3 dB or less.
+- **G first:** put the 2.4/5 GHz antennas (quarter waves of 1.2 in (31 mm) and 0.5 in (14 mm), computed free space) in the port nose probes. They are canonical, in clear air and forward of the pack bay.
+- **F second:** put the 915 MHz antenna (quarter wave 3.2 in (82 mm), computed; a loaded whip may be shorter) on a socket in the back-of-head spine row, standing taller than the spine it replaces. Taller than 0.16 in (4 mm) is a canonical-shape change that the owner must accept; a short loaded whip keeps it small.
+- **E along the skin** for 49 MHz, as the owner prefers.
+- **D:** print the PA12-CF20 coupon so the unmeasured skin question is closed before the hull is cut.
+
+**Strongest case against.** G's probes are thin, so a real antenna may not fit their outline, and a 915 MHz whip on a spine socket still sticks up. If both fail, B (915 MHz inside the roof) is the fallback, and only a coupon can say how much the skin costs.
 
 ### Still unverified
 

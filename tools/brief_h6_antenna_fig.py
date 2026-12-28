@@ -43,7 +43,7 @@ PATCH_Y = 328.0                    # under the roof between the spine row and th
                                    # the 88 mm side cannot lie along Y: 328 + 88 reaches the cups
 DIPOLE_H = 110.0                   # Taoglas GW.71.5153 standing height, ASSUMED (datasheet not scaled)
 BIG_FIN = (4.0, 90.0, 45.0)        # lengthened fin to carry a flat 88 mm patch on its face
-COLORS = {"E": "#0e8a8a", "A": "#c0392b", "B": "#2471a3", "C": "#1e8449", "S": "#b7950b", "H": "#7d3c98"}
+COLORS = {"F": "#d35400", "G": "#8e44ad", "E": "#0e8a8a", "A": "#c0392b", "B": "#2471a3", "C": "#1e8449", "S": "#b7950b", "H": "#7d3c98"}
 
 
 def shade(points: np.ndarray, normals: np.ndarray, axes: tuple[int, int, int], res: float,
@@ -97,6 +97,17 @@ def main() -> int:
     xs = np.linspace(-45, 45, 11)
     a1.scatter(xs, 300 + 15 * (xs / 45) ** 2, s=22, c=COLORS["S"], marker="^", zorder=5)
     a1.text(50, 306, "S", color=COLORS["S"], fontsize=8, va="center")
+    # F: two socket antennas on the spine row (free-space quarter wave, computed: 915 MHz 82 mm, 2.4 GHz 31 mm, 5.5 GHz 14 mm)
+    for fx in (-30.0, 30.0):
+        fy = 300 + 15 * (fx / 45) ** 2
+        a1.scatter([fx], [fy], s=70, c=COLORS["F"], marker="o", zorder=8)
+    a1.text(-30, 280, "F", color=COLORS["F"], fontsize=9, ha="center")
+    # G: port nose probes (positions read from the hull mesh)
+    for zlo, zhi in ((199, 206), (194, 200)):
+        sel = pts[(pts[:, 0] > 0) & (pts[:, 1] < 56) & (pts[:, 2] > zlo) & (pts[:, 2] < zhi)]
+        if len(sel):
+            a1.plot([np.median(sel[:, 0])] * 2, [sel[:, 1].min(), sel[:, 1].max()], color=COLORS["G"], lw=3, zorder=8)
+    a1.text(30, 30, "G", color=COLORS["G"], fontsize=9)
     # hatch-side spines H (about 14 mm of rise)
     for sx in (-1, 1):
         a1.add_patch(Rectangle((sx * 50 - 8, 84), 16, 26, fill=False, ec=COLORS["H"], lw=1.6))
@@ -140,18 +151,28 @@ def main() -> int:
     a2.plot([120, 435], [217.4, 217.4], color=COLORS["E"], ls="--", lw=1.6)
     a2.scatter([120], [217.4], s=45, c=COLORS["E"], marker="s", zorder=7)
     a2.text(125, 224, "E 49 MHz wire (height ASSUMED: widest point)", color=COLORS["E"], fontsize=8)
+    for L_, lab in ((82, "915"), (31, "2.4"), (14, "5")):
+        pass
+    a2.plot([306, 306], [FIN_BASE_Z, FIN_BASE_Z + 82], color=COLORS["F"], lw=3)
+    a2.plot([309, 309], [FIN_BASE_Z, FIN_BASE_Z + 31], color=COLORS["F"], lw=3)
+    a2.text(280, FIN_BASE_Z + 84, "F 915 MHz 82 mm / 2.4 GHz 31 mm", color=COLORS["F"], fontsize=7)
+    a2.plot([5, 52], [203, 203], color=COLORS["G"], lw=3)
+    a2.plot([5, 52], [197, 197], color=COLORS["G"], lw=3)
+    a2.text(8, 212, "G port probes", color=COLORS["G"], fontsize=8)
     a2.text(FIN_Y - 20, FIN_BASE_Z + 48, "A / A2", color=COLORS["A"], fontsize=8)
     a2.text(PATCH_Y, 205, "B", color=COLORS["B"], fontsize=8)
     a2.set_xlim(0, 445)
-    a2.set_ylim(60, 290)
+    a2.set_ylim(60, 340)
     fig.text(0.01, 0.045, "A existing dorsal fin 0.79 x 0.16 x 1.38 in (20 x 4 x 35 mm), Y 13.0 in.  "
              "A2 lengthened fin, 3.5 in (90 mm) long, to carry the patch.\nB 915 MHz patch inside the roof, "
              "3.5 x 1.6 x 0.24 in (88 x 40 x 6.2 mm), long side across the hull; clearance NOT checked.  C tail-end stations aft of Y 17.2 in "
              "(436 mm).\nE 49 MHz wire runs, port and starboard, post at 4.7 in (120 mm) from the nose, wire aft; shoulder height is not yet set (WBS).\nS canonical spine row, about 0.16 in (4 mm) tall.  H hatch-side spines, about 0.55 in (14 mm).",
              fontsize=8)
+    fig.text(0.01, 0.125, "F socket antennas on the spine row (lengths are free-space quarter waves, computed, not tuned).  "
+             "G the two thin port nose probes, positions read from the hull mesh.", fontsize=8)
     fig.text(0.01, 0.005, "ENGINEERING REVIEW REQUIRED. Envelopes only; the tail-end stations lie aft of this hull. "
              "Fin height above the roof crown 1.38 in (35 mm).", fontsize=7)
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.tight_layout(rect=(0, 0.15, 1, 1))
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=90)
     print("wrote", out)
