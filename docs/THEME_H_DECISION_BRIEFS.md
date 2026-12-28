@@ -441,15 +441,30 @@ The tandem fan thrust brief is parked in Theme N (owner, 2026-12-27): `docs/THEM
   fixed plate at each end of the tray stops the sway instead, and two straps hold the port pack: 3.27 or better against 3.0.
 - **The quarter turns sit on two ears along the starboard edge,** at Y 7.8 and 10.0 in (198 and 254 mm). At the aft edge the tray is
   only 0.04 in (1 mm) under the roof. The hatch tilts up on its port tongues and draws off to starboard.
-- **The frame is two rails,** not a ring. The arming socket's aft wall is the forward sill, the tray's top bar the aft one.
+- **The frame is two rails** that meet on the arming socket's aft wall and on the tray's top bar, and are bonded to both.
 - **The arming plug** went to Y 6.4 in (163 mm), and is slimmer fore and aft to clear the nose wiring.
 
-Bay stress with the drawn parts (same method as check 3, hatch and plug carrying nothing): 2,764 / 3,174 psi (19 / 22 MPa) down and
-side, 9,997 psi (69 MPa) nose-on, each a little below the X1 column. The nose-on case is still over the limit, as it is for the closed hull.
-Mass: rails, straps, fasteners and seal 1.3 oz (38 g), less the retired sleds and gate and a lighter plug. The hover CG takes a
+Bay stress with the drawn parts (same method as check 3, hatch and plug carrying nothing): 2,816 / 3,132 psi (19 / 22 MPa) down and
+side, 9,356 psi (65 MPa) nose-on, each a little below the X1 column. The nose-on case is still over the limit, as it is for the closed hull.
+Mass: rails, straps, fasteners, seal and the hatch's rim 1.6 oz (47 g), less the retired sleds and gate and a lighter plug. The hover CG takes a
 0.14 oz (4 g) tail weight, now in the ledger. The text below is the brief as decided.
 
 ![Pack hatch as drawn](figures/pack_hatch.png)
+
+**OWNER DECISION 2026-12-27: hidden soft gasket** for both roof hatches, instead of tape over the seams or dry weather only.
+Drawn for the pack hatch. The picture above predates it.
+
+- **Gasket:** soft closed-cell silicone strip, 1/16 x 3/32 in (1.6 x 2.4 mm), 13.1 in (333 mm) long [REF-MAT-021], bonded to a
+  ledge on the rails. The ledge now runs all the way round. The quarter turns are outside the seal, and their pads set the squeeze.
+- **Squeeze:** 18 to 31 % with the hatch bowed by its own gasket (`tools/pack_hatch_seal_fe.py`), against 10 to 50 % ASSUMED. The
+  gasket pushes with 11.8 lbf (52 N). A rib 0.3 in (8 mm) wide over the pack holds the aft end down; without it that corner let go.
+- **Roof groove:** the published hull has a groove at Y 10.4 to 10.5 in (264 to 267 mm) that left the hatch 0.004 in (0.1 mm)
+  thick. It is filled in the hatch; the hull itself waits for HULL-JOIN-Y260.
+- **Tongues** reach 0.07 in (1.8 mm) under the port sill, so that the hatch draws off without dragging on the forward ledge.
+- **Open:** a water test (no leak limit is set and none is claimed), the adhesive, the gasket's 29 % compression set, and the
+  arming plug's own seal.
+
+![Pack hatch gasket in section](figures/pack_hatch_seal.png)
 
 **Question.** How do the two packs get into the head, and what does that do to the roof antennas and
 to the belly panel's fasteners?
@@ -649,6 +664,7 @@ Two cycles, each by an independent reader with fresh context.
 ### Changelog
 
 - 2026-12-27: owner chose X1; drawn result and four changes added at the top.
+- 2026-12-27: owner chose a hidden soft gasket; pack hatch, rails and bay stress redone.
 - 2026-12-27: drafted as "H4", renamed H5 (Theme N's motor brief already holds H4); hatch redesigned to one pack wide after the first independent review.
 
 Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ one_frame+ one_keyed+`, then

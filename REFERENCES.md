@@ -2174,7 +2174,8 @@ which prints that caveat on every run.
 | **Values applied** | Compression deflection (ASTM D1056): soft grade 5 to 9 psi, medium grade 6 to 14 psi. Thickness 0.032 to 1.0 in. Compression set 29 %. |
 | **Limitation** | Typical values, not a leak rating. The belly panel's leak limit is still open (WBS HATCH-FAST-1). |
 
-**Used in:** `tools/belly_panel_fastener_fit.py`.
+**Used in:** `tools/belly_panel_fastener_fit.py`, `tools/generate_pack_hatch.py`,
+`tools/pack_hatch_seal_fe.py`, `docs/THEME_H_DECISION_BRIEFS.md` Brief H5.
 
 ---
 
