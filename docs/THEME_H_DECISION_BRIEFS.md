@@ -723,7 +723,7 @@ Solid carbon rods and plates are different: they do conduct. The skid rod bore e
 **Crossbar: bore it, do not groove it.** The bar is solid, 0.54 × 0.38 in (13.6 × 9.6 mm) [MESH]. A 0.08 in (2 mm) bore printed along its center takes away about 0.1% of its bending stiffness (0.8 of 1,000 mm⁴) and leaves the outside unchanged. A groove would cut the most stressed fibers.
 
 - *Two-skid strike:* the pads at X ±1.6 in (±40 mm) pass the load to the hull at the ends of the bar, so the middle of the bar is lightly loaded. The 549 lbf·in (62 N·m) quoted at 13:35Z belongs to a central strut that was not chosen.
-- *Rolled strike:* the study estimates 629 lbf·in (71 N·m) of torsion, with an ASSUMED lever arm. On this solid bar that is about 36,000 psi (250 MPa) of shear, computed as T / (0.227·a·b²). The material's tensile strength is 84 MPa, so the bar would break with or without an antenna. This adds the crossbar to the parts lost in that case.
+- *Rolled strike:* the study estimates 629 lbf·in (71 N·m) of torsion, with an ASSUMED lever arm. On this solid bar that is about 36,000 psi (250 MPa) of shear, computed as T / (0.227·a·b²). The material's tensile strength is 84 MPa, so the bar would break with or without an antenna. This adds the crossbar to the parts lost in that case. Tracked as LG-34 (`airframe/landing-gear/WBS.md`).
 - *Skid cavity:* the planned wall growth, up to 2.9 times near Y 24.4 in (620 mm), narrows the cavity from about 0.55 in (14 mm) to about 0.2 in (5 mm). The wire still fits; the coax and feed need checking.
 - *Pad bolts:* the steel M3 pad bolts sit within about 0.2 in (5 mm) of the skid antenna's feed and will shift its tuning.
 
