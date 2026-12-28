@@ -45,4 +45,16 @@
 - [ ] GPS cross-check — 4 GPS receivers (one per FC node)
 - [ ] Security message signing — every inter-node CAN FD message signed
 
+### 4.5 — Observer (camera, ToF, laser) firmware and drivers
+→ full detail: `WBS.md` §4.5
+
+- [ ] OBS-FW-00 — Confirm the vision SoC and its camera stack
+- [ ] OBS-FW-01 — Sensor-agnostic camera driver layer
+- [ ] OBS-FW-02 — Per-site optics profiles (nose long, cargo fine detail)
+- [ ] OBS-FW-03 — Laser strobe and camera sync (software frame…
+- [ ] OBS-FW-04 — Laser safety interlocks (firmware layer only)
+- [ ] OBS-FW-05 — ToF driver and range fusion — TFmini-S on MSPM0 `UART1`…
+- [ ] OBS-FW-06 — MSPM0-to-SoC control link — UART0 control protocol for…
+- [ ] OBS-FW-07 — Bench and flight verification (P3)
+
 ---
