@@ -430,15 +430,16 @@ def main() -> int:
     v = both(lid, bx(-0.5, 36, 172, 292, 171, 210.25)).volume
     line(v < 1.0, f"hatch clear of the stowed pack: {v:.1f} mm3")
     short, total = seat_gaps(s["gasket"], lid, [opened, *rails, tray])
-    line(not short, f"gasket seat unbroken: {total - len(short)} of {total} stations squeezed as drawn")
+    line(not short, f"gasket seat unbroken: {total - len(short)} of {total} stations squeezed "
+                    "as drawn")
     line(max(hits.values()) < 1.0, "port pack lifts straight out: "
          + ", ".join(f"{n} {v:.0f} mm3" for n, v in hits.items()))
     tilt, rub = lift_off(lid, [opened, *rails, tray])
     line(tilt is not None and rub < 5.0, f"hatch comes off its tongues: way out "
          f"{'found' if tilt is not None else 'NOT found'}, largest overlap {rub:.1f} mm3")
     for sta, room in rec:
-        line(room >= 5.0, f"quarter turn at Y {sta:.0f}: {room:.1f} mm ({room / b.IN:.2f} in) under "
-                          f"the pad; receptacle depth REQUIRES VERIFICATION")
+        line(room >= 5.0, f"quarter turn at Y {sta:.0f}: {room:.1f} mm ({room / b.IN:.2f} in) "
+                          f"under the pad; receptacle depth REQUIRES VERIFICATION")
     print(f"      roof cut away {removed:.1f} g; two receptacles {2 * REC_G:.1f} g; net change "
           f"{(lid.volume + frame.volume) * rho - removed + 2 * REC_G:+.1f} g without studs or seal")
     return 0 if ok else 1
