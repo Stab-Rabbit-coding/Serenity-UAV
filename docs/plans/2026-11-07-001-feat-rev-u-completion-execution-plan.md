@@ -649,6 +649,8 @@ Each item lands with host-side unit tests; bench verification becomes a P item.
 - **S25 — Observer + GCS software.** MSPM0 control drivers, AM62A pipeline config scaffolding,
   `skipper_comms.c`, Skipper host spec, gimbal STL + wind-torque check. Exit: tests pass; gimbal
   STL watertight. −12. Est. 2/2/3.
+  Observer camera/ToF/laser firmware and drivers (OBS-FW-00..07, added 2026-12-28) are planned in
+  `2026-12-28-001-feat-observer-camera-tof-laser-firmware-plan.md`; adds Est. 9/13/17 sessions.
 
 ### Theme D — Docs, BOM, compliance (`docs/WBS.md`, root §0.x)
 

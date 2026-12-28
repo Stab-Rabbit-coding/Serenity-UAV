@@ -162,3 +162,38 @@
     - [ ] Receiver-side verification gate; discard unauthenticated frames before acting.
     - [ ] Bench test: inject unsigned/forged frame on the bus, verify it is discarded and logged.
 
+### 4.5 — Observer (camera, ToF, laser) firmware and drivers
+*(plan: `docs/plans/2026-12-28-001-feat-observer-camera-tof-laser-firmware-plan.md`; Theme F, sprint S25)*
+
+- [ ] **OBS-FW-00 — Confirm the vision SoC and its camera stack** — `Observer.md` says AM62A7; the selected PCM-071 SoM is an AM62x (open, see `theme-a` note). The ISP, CSI-2 RX and DSS-free capture path differ; every OBS-FW item below assumes the answer.
+    - [ ] Read the PHYTEC PCM-071 carrier/BSP documents and record the SoC part number and the BSP's CSI-2 sensor list (cite document and section).
+    - [ ] Record whether an ISP exists; if not, move frame-difference and exposure work to the CPU/GPU path and re-budget.
+- [ ] **OBS-FW-01 — Sensor-agnostic camera driver layer** — one V4L2 sensor-subdev path (1 lane, `J_CAM1` D0 + `J_CAM2` control) with a per-site device-tree overlay (nose, cargo) so the camera choice made by the Cargo Observer camera thread plugs in without touching the pipeline.
+    - [ ] Driver status matrix per candidate: mainline driver (IMX296 `imx296.c`, OV9282 `ov9282.c` found on master; no `imx708.c` found), BSP driver (IMX219 only TI-listed), or port needed. Re-verify on the BSP kernel before any port.
+    - [ ] Port or backport the chosen sensor driver to the BSP kernel; unit-test register tables and mode lists on the host.
+    - [ ] Overlays `observer-nose.dtso` and `observer-cargo.dtso`: lane count 1, clock, reset/power-down GPIO (pads still unassigned in `OBSERVER_SOM_NETMAP.md`), sensor I2C address.
+    - [ ] Bench: stream raw frames at the chosen mode; log dropped-frame and CRC counters.
+- [ ] **OBS-FW-02 — Per-site optics profiles (nose long, cargo fine detail)** — one calibration record per install: focal length in pixels, principal point, distortion, sensor mode, exposure limits.
+    - [ ] Nose profile: target 24-48 px across the 1.0 deg dot-grid field at 50 ft, i.e. f of 1375-2750 px (pinhole arithmetic, `OBSERVER_LASER_ANALYSIS.md` s4.4.3); prefer the narrowest field the sensor and lens allow.
+    - [ ] Cargo profile: at least 33.4 deg HFOV to hold hook and payload at 5 ft, then as many pixels per inch as the sensor mode gives (f_px / 60 px/in).
+    - [ ] Profile loader and checksum; reject a profile that does not match the installed site ID.
+    - [ ] Bench: checkerboard calibration per site; store residuals.
+- [ ] **OBS-FW-03 — Laser strobe and camera sync** — pulse the laser only inside the exposure window so frame differencing isolates the dot grid.
+    - [ ] Pin and timer assignment for the `Q1` gate (owner of the line, MCU vs SoC, unconfirmed in the net map: record it).
+    - [ ] Strobe generator tied to the sensor's exposure/trigger signal; global-shutter sensors need one pulse per frame, rolling-shutter sensors need the pulse to span the full exposure.
+    - [ ] Frame-difference extractor (laser-on minus laser-off) with ambient-light rejection; host-side tests on recorded frames.
+    - [ ] Dot-grid detector and spot-centroid output (dot grid chosen 2026-12-28; `Observer.md` still says crosshair, fix in the same pass).
+- [ ] **OBS-FW-04 — Laser safety interlocks (firmware layer only)** — the Class 2 limit shall be a hardware current limit; firmware is a second layer, never the only one.
+    - [ ] Gate on OBS-HW-LASER-LIMIT (board owner's session adds the hardware cap; the board has none today).
+    - [ ] Firmware limits: maximum duty and pulse width, watchdog that drops the line on a missed heartbeat or a stuck frame, laser off in reset and during boot.
+    - [ ] Fault latch and CAN FD fault report; host tests inject a stuck-high command and check the line drops.
+    - [ ] Record the Class 2 argument and the FDA product-report question (open with the owner) in the laser analysis.
+- [ ] **OBS-FW-05 — ToF driver and range fusion** — TFmini-S on MSPM0 `UART1` (`REF-SENSOR-002`: 115200 baud, 1-100 Hz, 2.3 deg field).
+    - [ ] Frame parser with checksum, signal-strength and error-code handling; host tests with captured byte streams.
+    - [ ] Publish range signed on Ethernet and CAN FD (per `Observer.md`).
+    - [ ] Range-plus-pixel size estimate (size = obj_px / cross_px x 2R tan(theta/2)) with a range-validity gate.
+    - [ ] FLAG: `REF-SENSOR-002` lists 0.1-7 m (23 ft) outdoor range, shorter than the 50 ft nose design range. Resolve with the owner before the nose size estimate relies on it.
+- [ ] **OBS-FW-06 — MSPM0-to-SoC control link** — UART0 control protocol for laser enable, strobe mode, ToF stream, camera reset, with signed messages.
+    - [ ] Message set and CRC; version and site-ID handshake.
+    - [ ] Host tests; fuzz the parser.
+- [ ] **OBS-FW-07 — Bench and flight verification (P3)** — sensor bring-up, strobe/exposure alignment on a scope, dot-grid detection at 5 ft cargo and at nose range, thermal soak in the intake duct, laser power measured at the aperture.
