@@ -117,6 +117,7 @@ itself, the CF spar tube and 4130/17-4 PH/7075 allowables verification remains o
     - [REF-SENSOR-026: Bourns SRF2012A — SMD common-mode choke data sheet](#ref-sensor-026-bourns-srf2012a--smd-common-mode-choke-data-sheet)
     - [REF-SENSOR-027: u-blox MAX-M10S — GNSS module data sheet UBX-20035208](#ref-sensor-027-u-blox-max-m10s--gnss-module-data-sheet-ubx-20035208)
     - [REF-SENSOR-074: Taoglas AP.25M.07.0080A — 25 mm one-stage GPS/Galileo active patch antenna, specification SPE-12-8-001/D/SS](#ref-sensor-074-taoglas-ap25m070080a--25-mm-one-stage-gpsgalileo-active-patch-antenna-specification-spe-12-8-001dss)
+    - [REF-SENSOR-075: Taoglas CGGBP.25.4.A.02 — 25 x 25 x 4 mm passive GNSS patch antenna, specification SPE-14-8-071-G](#ref-sensor-075-taoglas-cggbp254a02--25-x-25-x-4-mm-passive-gnss-patch-antenna-specification-spe-14-8-071-g)
     - [REF-SENSOR-028: Würth Elektronik 749010012A — WE-LAN 10/100BASE-TX SMT transformer, data sheet rev 004.000 (2024-04-11)](#ref-sensor-028-würth-elektronik-749010012a--we-lan-10100base-tx-smt-transformer-data-sheet-rev-004000-2024-04-11)
     - [REF-SENSOR-029: Texas Instruments DP83825I — low-power 10/100 Ethernet PHY data sheet](#ref-sensor-029-texas-instruments-dp83825i--low-power-10100-ethernet-phy-data-sheet)
     - [REF-SENSOR-030: Holt Integrated Circuits HI-1573/HI-1574 — 3.3 V MIL-STD-1553 dual transceiver, DS1573 Rev U](#ref-sensor-030-holt-integrated-circuits-hi-1573hi-1574--33-v-mil-std-1553-dual-transceiver-ds1573-rev-u)
@@ -3594,7 +3595,16 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 | **Official access** | <https://cdn.taoglas.com/datasheets/AP.25M.07.0080A.pdf> |
 | **URL status** | validated 2026-12-28 (downloaded and read) |
 | **Section applied** | §2.1-2.4 (1575.42 MHz, 1.8 to 5.5 V, 4 mA at 3 V, -40 to 85 °C, 80 mm lead); §5 drawing (25.1 ± 0.3 mm square, R3 corners, 6 ± 0.5 mm) |
-| **Cited in** | `current-specification/bom_revU.csv` ANT-GPS-AP25M; `airframe/fuselage-mid/WBS.md` GPS-ANT |
+| **Cited in** | `airframe/fuselage-mid/WBS.md` GPS-ANT (fallback part) |
+
+### REF-SENSOR-075: Taoglas CGGBP.25.4.A.02 — 25 x 25 x 4 mm passive GNSS patch antenna, specification SPE-14-8-071-G
+
+| Field | Value |
+|---|---|
+| **Official access** | <https://cdn.taoglas.com/datasheets/CGGBP.25.4.A.02.pdf> |
+| **URL status** | validated 2026-12-28 (downloaded and read) |
+| **Section applied** | §2 (bands, peak gain 3.68 dBi at 1575.42 MHz, 25 x 25 x 4 mm, -40 to 85 °C); §4 (one feed pin; at least 70 x 70 mm ground plane recommended) |
+| **Cited in** | `current-specification/bom_revU.csv` ANT-GPS-PATCH25; `airframe/fuselage-mid/WBS.md` GPS-ANT |
 
 ### REF-SENSOR-028: Würth Elektronik 749010012A — WE-LAN 10/100BASE-TX SMT transformer, data sheet rev 004.000 (2024-04-11)
 

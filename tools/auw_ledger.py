@@ -305,8 +305,6 @@ PRINTED = [
      ("st", (X_CL, 259.2, 2.0), "foot station Y_FOOT_FORE (landing_gear_r6_sizing)")),
     ("PRINT-LG-FOOT", "fuselage/landing-gear/lg_r6_common_foot.stl", 2,
      ("st", (X_CL, 457.2, 2.0), "foot station Y_FOOT_AFT + 16.5 mm (Brief H7)")),
-    ("PRINT-GPS-RETENTION", "fuselage/cargo/cargo_gps_retention_ring.stl", 1,
-     ("st", (X_CL, 415.7, 225.0), "ESTIMATE: GPS cups Z >= 139 over the aft strip")),
     ("PRINT-FPV-BEZEL", "fuselage/cargo/cargo_fpv_bezel.stl", 1,
      ("st", (X_CL, 245.7, 140.0), "ESTIMATE: forward cargo")),
     ("PRINT-DORSAL-ANTENNA-FIN", "fuselage/dorsal_antenna_fin.stl", 1,
@@ -491,7 +489,7 @@ NACELLE = {
 }
 
 EXCLUDED = {
-    "ANT-GPS-AP25M": "inside the 10 g GPS puck rows (no maker's mass)",
+    "ANT-GPS-PATCH25": "inside the 10 g GPS puck rows (no maker's mass)",
     # Counted twice until 2026-12-27: the 158 g row already holds fuses, holders and shunts.
     "FUSE-MAIN-150A": "inside the Flight Engineer 158 g assembly row",
     "FUSE-ESC-40A": "inside the Flight Engineer 158 g assembly row",
@@ -632,10 +630,10 @@ GAPS = [
     # item): neither had a mass row.  No part is selected and no board exists, so 10 g each is
     # ASSUMED, a placeholder to weigh against.  X, Y are merge_cargo_interior.T5_GPS_STATIONS.
     ("GPS puck, isolated CAN-FD (port cup)", 10.0,
-     ((34.85, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"),
+     ((34.85, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z of the cups"),
      "ASSUMED 10 g -- no part selected; weigh at build"),
     ("GPS puck, isolated CAN-FD (stbd cup)", 10.0,
-     ((-35.15, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"),
+     ((-35.15, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z of the cups"),
      "ASSUMED 10 g -- no part selected; weigh at build"),
     ("CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)", 12.0, WINCH_ST,
      "ESTIMATE 6 g each, N_STACKS=1 gateway board -- no BOM rows"),

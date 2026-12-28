@@ -1025,8 +1025,10 @@ T5_PEDESTAL = 10.0        # winch pedestal boss section (Phase 7 reserve)
 T5_M3_D = _fs("4-40").insert  # #4-40 heat-set insert bore, 0.159 in (SAE fit 2026-12-12; was M3 4.1) ASSUMED
 T5_M25_D = _fs("2-56").insert  # #2-56 heat-set insert bore, 0.126 in, Observer tray bosses (SAE fit 2026-12-12; was M2.5 3.5) ASSUMED
 T5_GPS_STATIONS = ((34.85, 397.70), (-35.15, 397.70))  # R1 ((-135, 92), (-205, 92))   # (X, Y) dorsal, port / stbd
-T5_GPS_CUP_OD, T5_GPS_RECESS_D, T5_GPS_RECESS_H = 40.0, 36.0, 6.0
-T5_GPS_SMA_D, T5_GPS_RING_PCD, T5_GPS_M2_D = 6.5, 44.0, _fs("2-56").tap  # #2-56 self-tap pilot (was M2 1.6)
+# 1 in square antennas, both stations kept (owner 2026-12-28); 25 mm patch
+# [REF-SENSOR-075]; the fallback [REF-SENSOR-074] is 25.1 +-0.3 mm.  The antenna is bonded in, so the ring and its four screws are gone.
+T5_GPS_CUP_OD, T5_GPS_RECESS_SQ, T5_GPS_RECESS_H = 40.0, 25.8, 6.0
+T5_GPS_LEAD_D = 6.5              # the lead and its U.FL plug pass through the cup floor
 T5_WINCH_PEDESTAL_X = (clf.HOIST_XS[0] - clf.DRUM_L / 2 - 5.0,
                        clf.HOIST_XS[1] + clf.DRUM_L / 2 + 5.0)
 
@@ -1132,9 +1134,8 @@ def t5_gw_door_bosses():
 
 
 def t5_gps_cups(shell_tm):
-    """Two dorsal GPS patch-antenna cups (O40 boss, O36 x 6 mm flush recess,
-    O6.5 SMA bore, 4 x M2 ring pilots on O44) in HULL frame -- replaces the
-    never-cut legacy-frame recesses of cargo_sect_shell24.scad."""
+    """Two dorsal GPS antenna cups in HULL frame: O40 boss, 1.02 in (25.8 mm) square x 6 mm flush
+    recess, lead bore.  The node hangers N2/N4 bolt to the cup floors: keep boss and floor."""
     pos, neg = [], []
     for x, y in T5_GPS_STATIONS:
         loc, _, _ = shell_tm.ray.intersects_location(
@@ -1145,14 +1146,9 @@ def t5_gps_cups(shell_tm):
         z_skin = float(loc[0, 2])
         pos.append(z_cylinder(x, y, z_skin - T5_GPS_RECESS_H - 3.0, z_skin + 5.0,
                               T5_GPS_CUP_OD / 2))
-        neg.append(z_cylinder(x, y, z_skin - T5_GPS_RECESS_H, z_skin + 6.0,
-                              T5_GPS_RECESS_D / 2))
-        neg.append(z_cylinder(x, y, z_skin - 30.0, z_skin + 6.0, T5_GPS_SMA_D / 2))
-        for k in range(4):
-            a = np.radians(45 + 90 * k)
-            neg.append(z_cylinder(x + T5_GPS_RING_PCD / 2 * np.cos(a),
-                                  y + T5_GPS_RING_PCD / 2 * np.sin(a),
-                                  z_skin - 4.0, z_skin + 6.0, T5_GPS_M2_D / 2))
+        h = T5_GPS_RECESS_SQ / 2
+        neg.append(box(x - h, x + h, y - h, y + h, z_skin - T5_GPS_RECESS_H, z_skin + 6.0))
+        neg.append(z_cylinder(x, y, z_skin - 30.0, z_skin + 6.0, T5_GPS_LEAD_D / 2))
     return pos, neg
 
 
