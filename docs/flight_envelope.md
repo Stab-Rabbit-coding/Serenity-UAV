@@ -22,7 +22,7 @@ no payload.
 | AUW, two cells + payload (governing) | 15.54 lbm (7,048 g); weight 15.54 lbf (69.1 N) | ledger `hover_twin_2200` 15.04 lbm + 8.0 oz payload (`README.md`) |
 | AUW, two cells, no payload | 15.04 lbm (6,822 g); weight 15.04 lbf (66.9 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
 | AUW, three cells, no payload | 15.57 lbm (7,062 g); weight 15.57 lbf (69.3 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
-| Other ledger configurations | `hover_4000` 15.00 lbm (6,804 g), T/W 0.920; `cargo_2800_payload` 15.28 lbm (6,931 g), T/W 0.903; `heaviest_4000_payload` 15.50 lbm (7,030 g), T/W 0.890 | `auw_ledger.json`; V_min at 0° 103.9–105.7 kt in the tool output |
+| Other ledger configurations | `hover_4000` 15.00 lbm (6,804 g), T/W 0.920; `cargo_2800_payload` 15.28 lbm (6,932 g), T/W 0.903; `heaviest_4000_payload` 15.50 lbm (7,031 g), T/W 0.890 | `auw_ledger.json`; V_min at 0° 103.9–105.7 kt in the tool output |
 | Nacelle count / layout | 2 (port + starboard), each 2× 64 mm QX QF2822-2300KV EDF in tandem, co-rotating | `tools/auw_ledger.py`; `docs/NACELLE_64MM_VERIFICATION.md` |
 | Rated thrust per fan | 5.23 lbf = 83.60 ozf (2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle; 70 A Open-Secure-ESC | [REF-EDF-003] second sheet, QF2822-2300KV; ESC per OD-3 (2026-11-12), which superseded the 80 A of owner 2026-11-02 (`flight_limits.json` `fan.esc_a` = 70 since 2026-12-15) |
 | Total nacelle thrust | 13.79 lbf (6,257 gf, 61.4 N) | 4 × 83.60 ozf × **0.66 tandem factor** (CFD, owner 2026-12-27: the ledger states what is generated; not yet confirmed on a thrust stand; `flight_limits.json` `fan.tandem_factor`, `tools/auw_ledger.py`) |

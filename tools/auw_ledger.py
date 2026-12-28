@@ -195,7 +195,7 @@ TILT_PART_ST = {
     "OSESC-TILT-TC": (_TCB, "cargo_layout_fit tilt controller board centre"),
 }
 SPAR_ST = ((X_CL, hd.SPAR_Y, hd.SPAR_Z), "wing spar station, both sides (sym)")
-HATCH_ST = ((X_CL, 115.0, 250.0), "Bay A hatch flange, 8 screw bosses (gen_bay_a_fwd_mounts.py)")
+HATCH_ST = ((X_CL, 115.0, 250.0), "Bay A hatch frame, 6 screw bosses (gen_bay_a_fwd_mounts.py)")
 DOOR_ST = ((X_CL, (hd.CARGO_BAY_Y_FWD + hd.CARGO_BAY_Y_AFT) / 2, 88.0),
            "clamshell door aperture (hull_datums.CARGO_BAY_*)")
 GW_DOOR_ST = ((X_CL, 305.7, 90.0), "ESTIMATE: fwd belly slab (CARGO_DOOR_GATEWAY_SPEC)")
@@ -384,7 +384,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "LG-HARDWARE-MISC": (1, ((X_CL, 355.7, 110.0), "gear bays, 4 corners (sym)")),
     "LG-SAFETY-CORD": (4, ((X_CL, 355.7, 80.0), "gear, 4 corners (sym)")),
     "BATT-STRAP-CAM": (2, ((X_CL, 273.0, 157.0), "chin node shelf")),
-    "INSERT-M25-BRASS": (8, HATCH_ST),
+    "INSERT-M25-BRASS": (6, HATCH_ST),
     "GASKET-ROOF-HATCH": (0, ((17.0, 233.0, 220.0), "mass in the pack hatch fasteners row")),
     "SCREW-256-BAY-A": (1, ((X_CL, 112.0, 230.0), "ESTIMATE: Bay A boards, shelf and hatch")),
     "BATT-FOAM-SILICONE": (1, BATT_ST),

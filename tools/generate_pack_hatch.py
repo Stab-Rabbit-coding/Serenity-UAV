@@ -15,7 +15,7 @@ Seal:    owner, 2026-12-27: hidden soft gasket.  A strip of soft closed-cell sil
          in [REF-MAT-021], bonded on a ledge that runs unbroken round the opening, inside the ears
          so that the stud holes are outside it.  The hatch edge has a 1.8 mm rim over the ledge;
          rim and ledge follow one smooth surface, the squeezed gasket apart.  The ears seat on the
-         receptacle pads and set the squeeze.  Bow and squeeze: tools/pack_hatch_seal_fe.py.
+         receptacle pads and set the squeeze.  Bow and squeeze: tools/hatch_seal_fe.py.
 Method:  the frame is the space within FRAME_DEEP of the inside skin and FRAME_WIDE of the seam,
          less the packs' way out, the tray, the socket and the avionics trunk, on a 0.5 mm grid,
          then cut to the true hull surface.
@@ -48,6 +48,7 @@ import brief_h5_pack_access as b
 import generate_arming_plug as ap
 from belly_panel_fastener_fit import REC_G, REC_L, REC_W
 from fdm_materials import rho_g_mm3
+from hatch_seal import hslab
 
 OUT = b.ROOT / "airframe/stls/fuselage/head"
 SOCKET = b.ROOT / "airframe/stls/fuselage/arming_plug_socket.stl"
@@ -190,27 +191,8 @@ def cylinder(d, z0, z1):
     return c
 
 
-def hslab(xs, ys, cells, top, bot):
-    """Closed mesh between two height fields given at the grid nodes, over the marked cells."""
-    n = len(ys)
-    i, j = np.nonzero(cells)
-    q = np.stack([i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1, i * n + j + 1], 1)
-    gx, gy = np.meshgrid(xs, ys, indexing="ij")
-    m = gx.size
-    v = np.vstack([np.stack([gx, gy, z], 2).reshape(-1, 3) for z in (top, bot)])
-    t = np.vstack([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
-    e = np.vstack([q[:, [a, (a + 1) % 4]] for a in range(4)])
-    own = {tuple(k) for k in e}
-    e = np.array([k for k in map(tuple, e) if k[::-1] not in own])
-    side = np.vstack([np.stack([e[:, 1], e[:, 0], e[:, 0] + m], 1),
-                      np.stack([e[:, 1], e[:, 0] + m, e[:, 1] + m], 1)])
-    s = trimesh.Trimesh(v, np.vstack([t, t[:, ::-1] + m, side]))
-    s.remove_unreferenced_vertices()
-    return s
-
-
 def gap(x, y):
-    """Squeezed height of the gasket as drawn, before the hatch bows (pack_hatch_seal_fe.py)."""
+    """Squeezed height of the gasket as drawn, before the hatch bows (hatch_seal_fe.py)."""
     f = np.clip((x - SEAM[0]) / (SEAM[1] - SEAM[0]), 0, 1)
     return (GAP_S + (GAP_P - GAP_S) * f + GAP_FWD * f * np.clip((190 - y) / 8, 0, 1)
             - GAP_AFT * (1 - f) * np.clip((y - EAR_Y[1]) / (SEAM[3] - EAR_Y[1]), 0, 1))

@@ -87,8 +87,8 @@ Throughout the mission, the aircraft shall also:
 | Width over the nacelles | 23.9 in (608 mm), measured from the exported assembly 2026-12-15 |
 | Height on the 3.0 in gear | 10.6 in (268 mm), ground plane to head crown, measured from the exported assembly 2026-12-15 |
 | AUW, two cells + 8 oz payload (governing) | 15.54 lbm (7,048 g) = ledger `hover_twin_2200` + 226.8 g payload |
-| AUW, two cells, no payload | 15.04 lbm (6,822 g); CG 0.061 in (1.54 mm) aft of the tilt pivot (ledger `hover_twin_2200`), 0.010 in (0.26 mm) inside the hover trim window (`tools/hover_trim_rcs.py`) |
-| AUW, heaviest ledger case | 15.50 lbm (7,030 g) (ledger `heaviest_4000_payload`) |
+| AUW, two cells, no payload | 15.04 lbm (6,822 g); CG 0.059 in (1.49 mm) aft of the tilt pivot (ledger `hover_twin_2200`), 0.009 in (0.22 mm) inside the hover trim window (`tools/hover_trim_rcs.py`) |
+| AUW, heaviest ledger case | 15.50 lbm (7,031 g) (ledger `heaviest_4000_payload`) |
 | Payload (minimum) | 8.0 oz (226.8 g), 4 in × 3 in × 3 in, on the external sling |
 | Thrust, nacelles | 13.79 lbf (6,257 gf) = 4 × 83.60 ozf (2,370 gf) × 0.66 tandem factor; QX QF2822-2300KV 64 mm EDF at 24 V, 57.0 A [REF-EDF-003]. The factor comes from CFD (`docs/NACELLE_TANDEM_THRUST_CFD.md`); a thrust stand has yet to confirm it (WBS NAC-64-TANDEM-FACTOR) |
 | T/W, nacelles only (hover) | **0.89 with payload, 0.92 without: the aircraft cannot hover** (floor 1.2; `docs/flight_envelope.md`). Thrust fixes are under study |

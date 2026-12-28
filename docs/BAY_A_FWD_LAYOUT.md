@@ -48,8 +48,9 @@ shelf floor.
 | CN1 carrier | removable | nose under the drawer lip, 2 × #2-56 at the aft tab |
 | FC1 shelf | removable | 4 × #2-56 into nuts in the drawer bosses |
 | Boards | removable | 4 × #0-80 socket head per node, nuts in the plate |
-| Hatch flange | bonded | 0.12 in (3 mm) under the skin, sides aft of Y 90 |
-| Hatch cover | removable | 8 × #2-56 into inserts, plus forward tongue |
+| Hatch frame | bonded | on the inner skin all round the opening; carries the gasket ledge |
+| Hatch cover | removable | 6 × #2-56 into inserts in the frame |
+| Hatch gasket | bonded to the frame | soft closed-cell silicone, 1/16 × 3/32 in (1.6 × 2.4 mm) [REF-MAT-021] |
 
 *Changed 2026-12-27.* The boards are bare. The foil pouches, cam straps and
 PGND lugs went with the off-board EMI hardening. The old drawer had insert
@@ -58,7 +59,7 @@ the CN1 snap bar, and two shelf screws sat behind the hatch frame. All three
 are fixed.
 
 **Hatch insert:** McMaster-Carr 94459A240, #2-56 × 0.157 in (4.0 mm), hole
-0.129 in (3.28 mm) maximum, read on the product page 2026-12-26. The flange
+0.129 in (3.28 mm) maximum, read on the product page 2026-12-26. The frame
 hole is 0.128 in (3.25 mm).
 
 **Board stack** *(2026-12-27, the owner's caliper readings and the makers'
@@ -84,7 +85,7 @@ and do not touch the cape's outer face. Their lacing tape is not selected
 
 **Retention design load:** 30.5 lbf (135.5 N) per node in every direction
 (79.4 g limit, FOS 3.0). `gen_bay_a_fwd_mounts.py --statics` checks each
-joint. The lowest margin is the FC1 shelf in bending, 1.3 × on top of the
+joint. The lowest margin is the FC1 shelf in bending, 1.1 × on top of the
 FOS of 3.0. Two values are open: the strength across the print layers is
 ASSUMED at one third of the in-layer value [REF-MAT-019], and the drawer
 edge bond needs 99 psi (0.68 MPa) with no adhesive data sheet held.
@@ -102,8 +103,14 @@ On the merged hull those frames are at Y 60 and Y 137. Sheet Six, scaled
 on the roof crown and chin steps, puts the matching frames within 0.3 in
 (7 mm) of those stations (2026-12-27), the limit of the copy held.
 
-- The cover is the cut skin, spikes included.
-- A forward tongue tucks under the fixed skin at the window frame.
+- The cover is the cut skin, spikes included, with a flat gasket seat below.
+- The hidden soft gasket (owner, 2026-12-27) runs unbroken on a ledge inside the
+  seam. Six screw bosses inside it are hard stops, so they set the squeeze.
+- Beside the Observer's aft corners, Y 64 to 79, the Observer comes within
+  0.03 in (0.7 mm) of the skin. No ledge fits, so the gasket stands on edge in
+  the seam, which is 0.043 in (1.1 mm) wide there.
+- `tools/hatch_seal_fe.py` gives 29 to 31 % squeeze all round against 10 to 50 %
+  ASSUMED, and 2.8 lbf (12 N) on the most loaded screw.
 - The cut hull is
   `airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl`.
   The published merged hull is not modified.
@@ -111,13 +118,17 @@ on the roof crown and chin steps, puts the matching frames within 0.3 in
 **Service path** (stated in the generator header and checked by
 `tools/tests/test_bay_a_fwd_mounts.py`):
 
-1. Remove 8 screws. Lift the cover's aft edge and draw it aft.
-2. Unplug FC1. Remove the 4 shelf screws. Lift the nose and draw the shelf out
-   with its boards. Its aft edge sits 0.35 in (9 mm) under the Y 137 frame.
+1. Remove 6 screws. Lift the cover straight up.
+2. Unplug FC1. Remove the 4 shelf screws. Raise the shelf with its boards about
+   0.4 in (10 mm), tilt its nose up 36°, and draw it up and forward.
 3. Unplug CN1. Remove the 2 carrier screws. Slide the carrier aft 1.02 in
-   (26 mm) to clear the Observer, then tilt it out.
+   (26 mm) to clear the Observer. Tilt its nose up while moving it another
+   0.39 in (10 mm) aft, then lift it out on end.
 
-The Observer stays in place throughout.
+The Observer stays in place throughout. `tools/bay_a_way_out.py` moves both
+nodes along this path on the real parts and finds no contact, but the room at the
+tightest point is only about 0.04 in (1 mm) each way. Unplugged leads are not
+modeled, so try it with a dry fit before bonding the frame.
 
 ## 5. Cable routes
 

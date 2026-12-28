@@ -3237,7 +3237,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz": {
-      "description": "\b\bW",
+      "description": "\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003wTTGPX\u0010-\u07bd",
       "tags": [
         "structural"
       ],
@@ -18299,6 +18299,13 @@
       ],
       "archived": false
     },
+    "tools/bay_a_way_out.py": {
+      "description": "bay_a_way_out.py -- do both Bay A nodes come out through the roof hatch, past the Observer?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/belly_panel_fastener_fit.py": {
       "description": "Belly service panel: does the quarter-turn receptacle fit the frame, does the frame hold it,",
       "tags": [
@@ -18905,6 +18912,20 @@
     },
     "tools/generate_pack_hatch.py": {
       "description": "generate_pack_hatch.py -- roof hatch for the flight packs, and its bonded frame (hull frame, mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hatch_seal.py": {
+      "description": "hatch_seal.py -- shared geometry for the hidden gaskets under the two roof hatches (mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hatch_seal_fe.py": {
+      "description": "hatch_seal_fe.py -- do the two roof hatches stay flat enough to squeeze their gaskets all round?",
       "tags": [
         "build-tooling"
       ],
@@ -19686,13 +19707,6 @@
       "tags": [
         "build-tooling",
         "redundancy-failover"
-      ],
-      "archived": false
-    },
-    "tools/pack_hatch_seal_fe.py": {
-      "description": "pack_hatch_seal_fe.py -- does the pack hatch stay flat enough to squeeze its gasket all round?",
-      "tags": [
-        "build-tooling"
       ],
       "archived": false
     },
@@ -25123,6 +25137,7 @@
       "tools/auw_ledger.py",
       "tools/bake_hull_frame.py",
       "tools/bay_a_thermal_budget.py",
+      "tools/bay_a_way_out.py",
       "tools/belly_panel_fastener_fit.py",
       "tools/belly_panel_fastener_load.py",
       "tools/bhd02_option_study.py",
@@ -25207,6 +25222,8 @@
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
       "tools/generate_pack_hatch.py",
+      "tools/hatch_seal.py",
+      "tools/hatch_seal_fe.py",
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",
@@ -25310,7 +25327,6 @@
       "tools/od3_esc_figures.py",
       "tools/open_mating_faces.py",
       "tools/pace_balance.py",
-      "tools/pack_hatch_seal_fe.py",
       "tools/placement_audit.py",
       "tools/plot_battery_bay.py",
       "tools/precommit_doc_wording.py",

@@ -456,7 +456,7 @@ Drawn for the pack hatch. The picture above predates it.
 
 - **Gasket:** soft closed-cell silicone strip, 1/16 x 3/32 in (1.6 x 2.4 mm), 13.1 in (333 mm) long [REF-MAT-021], bonded to a
   ledge on the rails. The ledge now runs all the way round. The quarter turns are outside the seal, and their pads set the squeeze.
-- **Squeeze:** 18 to 31 % with the hatch bowed by its own gasket (`tools/pack_hatch_seal_fe.py`), against 10 to 50 % ASSUMED. The
+- **Squeeze:** 18 to 31 % with the hatch bowed by its own gasket (`tools/hatch_seal_fe.py`), against 10 to 50 % ASSUMED. The
   gasket pushes with 11.8 lbf (52 N). A rib 0.3 in (8 mm) wide over the pack holds the aft end down; without it that corner let go.
 - **Roof groove:** the published hull has a groove at Y 10.4 to 10.5 in (264 to 267 mm) that left the hatch 0.004 in (0.1 mm)
   thick. It is filled in the hatch; the hull itself waits for HULL-JOIN-Y260.

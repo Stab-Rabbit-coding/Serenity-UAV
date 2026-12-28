@@ -2175,7 +2175,7 @@ which prints that caveat on every run.
 | **Limitation** | Typical values, not a leak rating. The belly panel's leak limit is still open (WBS HATCH-FAST-1). |
 
 **Used in:** `tools/belly_panel_fastener_fit.py`, `tools/generate_pack_hatch.py`,
-`tools/pack_hatch_seal_fe.py`, `docs/THEME_H_DECISION_BRIEFS.md` Brief H5.
+`tools/hatch_seal_fe.py`, `docs/THEME_H_DECISION_BRIEFS.md` Brief H5.
 
 ---
 
