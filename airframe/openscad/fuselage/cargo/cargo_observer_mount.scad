@@ -7,7 +7,9 @@
 //
 // Board: 1.97 x 2.28 in (50 x 58 mm) since Rev U4 (2026-12-27: 4 mm aft extension for routing;
 // was 1.81 x 2.28 in / 46 x 58 mm, OBS-CARGO-RESIZE Option 1); corner holes 2.2 mm in from each
-// edge, 2.7 mm drill (read from the 6-layer trial board, 2026-12-27).  It stands on edge in line
+// edge, 2.7 mm drill (read from the 6-layer trial board, 2026-12-27).
+// Rev U4 top tab (owner, 2026-12-28): the board rises 10 mm above its top edge over Y 377..404
+// (board x 205..232) for routing room; the frame does not touch it (OBSERVER_TAB in the fit tool).  It stands on edge in line
 // with the flow.  The sensor connectors are on the bottom edge, the harness edge faces forward,
 // the connector face is port and the SoM face is starboard.  Station and the 20 x 54 x 62 mm
 // envelope: tools/cargo_duct_layout_fit.py ("observer tray").
