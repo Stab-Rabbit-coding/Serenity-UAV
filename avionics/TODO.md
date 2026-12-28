@@ -87,6 +87,7 @@
 - [ ] Clean up FlightEngineer's dangling no-connect flags
 - [ ] OBS-CARGO-RESIZE — fit the Cargo Observer to the belly panel (Theme…
 - [ ] Close the Observer sch↔pcb parity gap
+- [ ] WING-GW — nacelle angle gateway inside each wing
 - [ ] Place gateway lanes 3 and 4
 
 ## §1.10 — Avionics close-out plan (2026-08-25-001), unit index

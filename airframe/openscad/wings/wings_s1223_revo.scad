@@ -1936,6 +1936,79 @@ module wing_core_holes() {
             cylinder(d = WING_FOAM_HOLE_D, h = WING_SKIN_T + 2.0, $fn = 24);
 }
 
+// =============================================================================
+// ── Nacelle angle gateway pocket — WING-GW (2026-12-28, trial) ───────────────
+// =============================================================================
+// Owner 2026-12-28: the gateway that puts the nacelle encoder on both CAN-FD and
+// RS-485 goes in the wing aft of the spar if it fits.  The board stands on edge
+// between the spar and the tilt shaft, on the encoder cableway, and drops out
+// through a cover in the lower skin.  Off until the narrow board is laid out.
+// Pocket limits measured on the published wing (outer skin less WING_SKIN_T).
+WING_GW_POCKET   = false;             // [bool] true = cut the pocket and cover seat
+RENDER_GW_COVER  = false;             // [bool] true = render the cover alone
+GW_X             = [41.0, 48.5];      // [mm] aft of the leading edge; 2.8 mm to each bore
+GW_Z             = [8.2, 64.1];      // [mm] span, from the root face
+GW_Y             = [6.2, 18.2];      // [mm] pocket floor and roof at GW_Z[0]
+GW_SLOPE         = -0.04;               // [mm/mm] roof and floor fall toward the tip
+GW_LAP           = 1.2;               // [mm] cover seat each side of the pocket
+GW_TAB           = 7.0;               // [mm] cover past each end, for one screw
+GW_FIT           = 0.15;              // [mm] cover clearance all round
+
+module gw_pocket(grow = 0) {
+    hull() for (z = [GW_Z[0] - grow, GW_Z[1] + grow])
+        translate([GW_X[0] - grow, GW_Y[0] - grow + GW_SLOPE * (z - GW_Z[0]), z - 0.005])
+            cube([GW_X[1] - GW_X[0] + 2 * grow, GW_Y[1] - GW_Y[0] + 2 * grow, 0.01]);
+}
+
+// The lower skin, WING_SKIN_T deep, over the cover's outline.
+module gw_cover_plate(gap = 0) {
+    intersection() {
+        difference() {
+            wing_solid();
+            translate([0, WING_SKIN_T, 0]) wing_solid();
+        }
+        translate([GW_X[0] - GW_LAP + gap, -20, GW_Z[0] - GW_TAB + gap])
+            cube([GW_X[1] - GW_X[0] + 2 * (GW_LAP - gap), 30,
+                  GW_Z[1] - GW_Z[0] + 2 * (GW_TAB - gap)]);
+    }
+}
+
+module gw_screws(d) {
+    for (z = [GW_Z[0] - GW_TAB / 2, GW_Z[1] + GW_TAB / 2])
+        translate([(GW_X[0] + GW_X[1]) / 2, -20, z]) rotate([-90, 0, 0])
+            cylinder(d = d, h = 20 + GW_Y[0] - 0.6, $fn = 24);   // stops short of the cableway
+}
+
+module gw_cut() {
+    gw_pocket();
+    hull() {                          // down through the skin, board's way out
+        gw_pocket_floor(0);
+        translate([0, -20, 0]) gw_pocket_floor(0);
+    }
+    gw_cover_plate();
+    gw_screws(0.070 * 25.4);          // #2-56 pilot, 0.070 in (as HALL_PCB_SCR_D)
+}
+
+module gw_pocket_floor(grow) {
+    intersection() {
+        gw_pocket(grow);
+        translate([0, -20, 0]) cube([100, 20 + GW_Y[0] + 1, 100]);
+    }
+}
+
+module gw_cover() {
+    difference() { gw_cover_plate(GW_FIT); gw_screws(0.089 * 25.4); }   // #2-56 close fit
+}
+
+// Solid round the pocket and under the cover seat, kept out of the foam core.
+module gw_walls() {
+    gw_pocket(grow = WING_SKIN_T);
+    // From the spar tube to the shaft tube, so no thin foam slivers are left.
+    translate([SPAR_BORE_STATION + 7, -20, GW_Z[0] - GW_TAB - WING_SKIN_T])
+        cube([SHAFT_BORE_STATION - 1 - SPAR_BORE_STATION - 7, 20 + GW_Y[0] + 5,
+              GW_Z[1] - GW_Z[0] + 2 * (GW_TAB + WING_SKIN_T)]);
+}
+
 // The poured-foam volume: the core loft less a WING_SKIN_T printed tube round
 // every spanwise bore.  Subtracted from the solid to make the shell, and
 // rendered alone (RENDER_FOAM_CORE) for the foam mass and centroid.
@@ -1952,6 +2025,7 @@ module wing_core() {
         nav_bore(grow = WING_SKIN_T);
         tilt_shaft_bore(grow = WING_SKIN_T);
         hall_sensor_cableway(grow = WING_SKIN_T);
+        if (WING_GW_POCKET) gw_walls();
     }
 }
 
@@ -1991,6 +2065,7 @@ module wing_one_side() {
         // ── AK7455 encoder seat + its dedicated shielded cableway ─────────
         wing_tip_hall_sensor_pocket();
         hall_sensor_cableway();
+        if (WING_GW_POCKET) gw_cut();
 
         // ── Wing-root tie-rod couple — SUPERSEDED path only ────────────────
         // Not cut under the Rev T1 default.  Under "two_rod" the forward rod
@@ -2024,11 +2099,11 @@ module wings(render_side = RENDER_SIDE) {
                 [0, 0, 0, 1]];
     if (render_side >= 0) {
         multmatrix(reorient)
-            if (RENDER_FOAM_CORE) wing_core(); else wing_one_side();
+            if (RENDER_GW_COVER) gw_cover(); else if (RENDER_FOAM_CORE) wing_core(); else wing_one_side();
     }
     if (render_side <= 0) {
         multmatrix(reorient) mirror([0, 0, 1])
-            if (RENDER_FOAM_CORE) wing_core(); else wing_one_side();
+            if (RENDER_GW_COVER) gw_cover(); else if (RENDER_FOAM_CORE) wing_core(); else wing_one_side();
     }
 }
 

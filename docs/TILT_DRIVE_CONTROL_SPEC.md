@@ -46,7 +46,7 @@ test that produces the model.
 | Term | Value |
 |---|---|
 | **Controlled variable (CV)** | Nacelle tilt angle `θ_n`, −5° (cruise, 0° = horizontal) … +135° (backing thrust), 140° of sweep |
-| **Manipulated variable (MV)** | Actuator shaft position command, on the RS-485 fleet bus |
+| **Manipulated variable (MV)** | Actuator shaft position command, inside the tilt controller (§2; the angle target and `θ_n` cross the bus, not this) |
 | **Measured variable (MV_meas)** | `θ_n`, absolute, from the AK7455 on the wingtip pad reading the trunnion ring magnet (REF-SENSOR-008) |
 | **Inner measured variable** | Worm-shaft angle, single-turn absolute, from the tilt controller's remote AEAT-8800-Q24 in the brake guide (turns accumulated in firmware; REF-ESC-001) |
 | **Disturbances** | Aero moment about the tilt axis (**unquantified**, `docs/TILT_SPAR_ANALYSIS.md` §2.1.3); gear backlash across two external meshes; shaft wind-up; gravity residual (bounded, ≤ 0.019 kgf·cm — the pivot is at the nacelle CG) |
@@ -125,9 +125,10 @@ limiting error source at any plausible pointing requirement for this axis.
 
 ```mermaid
 graph LR
-  REF["transition schedule<br/>theta_cmd, rate-limited"] --> OUT["OUTER loop (Pilot)<br/>nacelle angle PI"]
-  AK["AK7455 absolute<br/>nacelle angle"] -->|"14-bit, 0.0220 deg"| OUT
-  OUT -->|"shaft position cmd<br/>RS-485"| IN["INNER loop (Open-Secure-ESC tilt build)<br/>worm-shaft position/velocity"]
+  REF["transition schedule (Pilot)<br/>theta_cmd, rate-limited"] -->|"signed angle target"| OUT["OUTER loop (Open-Secure-ESC tilt build)<br/>nacelle angle PI"]
+  AK["AK7455 absolute<br/>nacelle angle"] -->|"nacelle gateway, signed<br/>CAN-FD and RS-485"| OUT
+  AK -->|"same frame"| MON["Pilot: compare port and<br/>starboard, trip (5.4)"]
+  OUT -->|"shaft position cmd<br/>on the board"| IN["INNER loop (Open-Secure-ESC tilt build)<br/>worm-shaft position/velocity"]
   ENC["AEAT-8800-Q24<br/>worm-shaft absolute, remote"] --> IN
   IN --> M["Pololu 20D 25:1 gearmotor + six-start worm"]
   M --> G1["fuselage spur 1:1"] --> SH["drive shaft"] --> G2["tip 14T/50T"] --> NAC["nacelle"]
@@ -138,9 +139,18 @@ graph LR
 motor and gearbox disturbance (cogging, friction, supply sag) before it reaches
 the airframe.
 
-**Outer loop** — nacelle angle, closed by Pilot on the AK7455 at the flight-
-control rate. Absorbs everything the inner loop is blind to: backlash, wind-up,
-mesh eccentricity, and the aero moment.
+**Outer loop** — nacelle angle, closed by the **tilt controller** on the AK7455
+frame that the nacelle gateway signs and sends on both CAN-FD and RS-485.
+Absorbs everything the inner loop is blind to: backlash, wind-up, mesh
+eccentricity, and the aero moment.
+
+**Owner decision, 2026-12-28: "Tilt controller steers, Pilot watches."** Pilot
+sends the rate-limited angle target and reads both nacelle angles for the
+differential-tilt check (§5.4), which stays out of the loop. This replaces the
+earlier text, which had Pilot close this loop and send shaft positions, and it
+matches the controller's firmware requirement 1 (REF-ESC-001). If the target
+frames stop, the controller shall hold the last valid target; the bus-loss
+timeout in the REF-ESC-001 fail-state table then applies.
 
 This is not a stylistic preference. A single loop closed on the actuator cannot
 see backlash at all; a single loop closed on the AK7455 must chase motor-level
@@ -360,8 +370,8 @@ not have (§2.2). Tracked as TILT-CTL-02.
 
 ### 5.5 Security
 
-The actuator is a bus device on the fleet RS-485 segment and the loop's MV
-crosses that bus. Command authenticity is a design input, not an add-on
+The actuator is a bus device on the fleet RS-485 and CAN-FD segments, and the
+loop's angle target and angle measurement both cross a bus. Command authenticity is a design input, not an add-on
 [REF-ISA-001]. The tilt controller is an Open-Secure-ESC build (REF-ESC-001,
 `current-specification/bom_revS.csv` `OSESC-TILT-TC`) carrying an OPTIGA Trust M
 and the MSPM0 AES-CMAC hot path, so it is a **self-signing trunk node**: it
@@ -386,8 +396,9 @@ No gains. No gain or phase margins. No settling time.
 Every one of those is downstream of a plant model, and the plant model does not
 exist yet. Specifically unknown:
 
-* **Dead time** `θ` — RS-485 command latency + inner-loop response + SPI read +
-  Pilot's own loop period. Dead time, not lag, is what bounds achievable
+* **Dead time** `θ` — SPI read and signing in the nacelle gateway + bus latency
+  of the angle frame + the controller's check of it and loop period +
+  inner-loop response. Dead time, not lag, is what bounds achievable
   performance, and `θ/τ` decides whether a single PI is even the right structure
   before any gain is chosen.
 * **Time constant** `τ` and **process gain** `K_p` of the actuator-plus-train.

@@ -127,6 +127,7 @@
 - [ ] BRK-6 — bench: engage into motion at max slew (MCU-reset case); pin and castellation survival
 - [ ] TILT-CTL-07 — owner to confirm the adopted rate ≥ 120 °/s, ≥ 4 Hz at ±5° (Rev T5e delivers 144 °/s no-load, 111 °/s at max efficiency)
 - [x] TILT-CTL-08 — CLOSED 2026-09-17: controller = Open-Secure-ESC build 6s/10A/BRUSHED_CAN_485_isolation (REF-ESC-001); LibreServo CR superseded
+- [x] TILT-CTL-10 — DECIDED 2026-12-28 (owner): the tilt controller closes the nacelle angle loop; Pilot sends the target and runs the differential-tilt check (spec §2)
 - [ ] TILT-CTL-09 — brake-release authorization + asymmetric MAC fail policy (spec §5.5; controller firmware)
 - [ ] TILT-CTL-02a — trip response executor and its independence from the loop MCU (controller `TRIP_IN`)
 - [ ] ENC-DAUGHTER — AEAT-8800-Q24 sensor daughter for the brake-guide pocket + 6-pin lead (spec §4 / §7)
