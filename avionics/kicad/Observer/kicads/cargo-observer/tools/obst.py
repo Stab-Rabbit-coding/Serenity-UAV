@@ -25,7 +25,7 @@ def paint(draw, poly):
         if len(pts) >= 3:
             draw.polygon(pts, fill=1)
 
-_EDGE = {}
+_EDGE: dict = {}  # (board id, edge px) -> off-board mask
 
 
 def edge_mask(b, e_px):
