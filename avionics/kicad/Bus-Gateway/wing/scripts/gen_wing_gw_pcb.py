@@ -7,7 +7,10 @@ Also prints the smallest pad-to-edge gap and the smallest gap across the isolati
 """
 import itertools
 import os
+import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pcbnew
@@ -83,6 +86,22 @@ def local_footprints():
         plugin.FootprintSave(str(LOCAL), fp)
 
 
+def unused_pins():
+    """KiCad's own net names for the unused pins, as {(ref, pin): net}, from the schematic."""
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "wing.net"
+        subprocess.run(["kicad-cli", "sch", "export", "netlist", "-o", str(out),
+                        str(ROOT / "WING-GW-1.kicad_sch")], check=True, capture_output=True)
+        text = out.read_text()
+    names = {}
+    for chunk in text.split("(net (code")[1:]:
+        name = re.search(r'\(name "([^"]*)"\)', chunk)[1]
+        if name.startswith("unconnected-"):
+            for pin in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', chunk):
+                names[pin] = name
+    return names
+
+
 def build():
     """Place every part and return the board."""
     board = pcbnew.BOARD()
@@ -98,7 +117,8 @@ def build():
         s.SetWidth(mm(0.05))
         board.Add(s)
     nets = {}
-    for name in sorted({n for p in PARTS.values() for n in p[3].values()}):
+    unused = unused_pins()
+    for name in sorted({n for p in PARTS.values() for n in p[3].values()} | set(unused.values())):
         nets[name] = pcbnew.NETINFO_ITEM(board, name)
         board.Add(nets[name])
     for ref, (_, value, footprint, pins, (x, y, rot, side), dnp) in PARTS.items():
@@ -121,6 +141,8 @@ def build():
         for p in fp.Pads():
             if p.GetNumber() in pins:
                 p.SetNet(nets[pins[p.GetNumber()]])
+            elif (ref, p.GetNumber()) in unused:
+                p.SetNet(nets[unused[ref, p.GetNumber()]])
     return board
 
 
@@ -141,7 +163,8 @@ def report(board):
     print("pad to edge, smallest (mm):", sorted(edge)[:4])
     gaps = []
     for a, b in itertools.product([q for q in boxes if q[2] in ISO_NETS],
-                                  [q for q in boxes if q[2] and q[2] not in ISO_NETS]):
+                                  [q for q in boxes if q[2] and q[2] not in ISO_NETS
+                                   and not q[2].startswith("unconnected-")]):
         dx = max(a[3][0] - b[3][2], b[3][0] - a[3][2], 0)
         dy = max(a[3][1] - b[3][3], b[3][1] - a[3][3], 0)
         gaps.append((round((dx * dx + dy * dy) ** 0.5, 2), a[0], b[0]))

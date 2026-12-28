@@ -1,0 +1,7 @@
+(version 1)
+
+# The SOT-563 land pattern of the 3.3 V regulator (U5) leaves 0.15 mm between its own pads.
+# The board's 0.2 mm cannot apply inside that one footprint.  Everything else keeps 0.2 mm.
+(rule "u5_land_pattern"
+    (constraint clearance (min 0.14mm))
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U5') && B.memberOfFootprint('U5')"))

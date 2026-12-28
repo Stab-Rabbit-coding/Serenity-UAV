@@ -7306,6 +7306,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_dru": {
+      "description": "KiCad custom design-rules file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pcb": {
       "description": "KiCad PCB layout",
       "tags": [
@@ -24433,6 +24441,7 @@
       "avionics/kicad/Bus-Gateway/scripts/gen_can_periph_gw_sch.py",
       "avionics/kicad/Bus-Gateway/scripts/route_can_periph_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/step/CAN-PERIPH-GW-1.step",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_dru",
       "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pcb",
       "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_prl",
       "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pro",
@@ -24986,6 +24995,7 @@
       "avionics/kicad/Bus-Gateway/scripts/gen_can_periph_gw_sch.py",
       "avionics/kicad/Bus-Gateway/scripts/route_can_periph_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/step/CAN-PERIPH-GW-1.step",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_dru",
       "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pcb",
       "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_prl",
       "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pro",

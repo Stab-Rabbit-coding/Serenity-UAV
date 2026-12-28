@@ -133,8 +133,8 @@ narrow board fits on edge between the spar and the tilt shaft, on the encoder ca
 - Placement trial (`wing/`, WING-GW-1, 40 parts): both transceivers end to end with the
   processor and TPM outboard on the tall face; regulator, capacitors and all wires on the other.
   Schematic ERC: no electrical violation. DRC: no courtyard overlap, pads 0.014 in (0.35 mm)
-  from the edge. Its only error is the 0.006 in (0.15 mm) pad gap inside the TLV62569 land
-  pattern. No tracks yet. Bus-side and logic-side pads are 0.127 in (3.2 mm) apart at least,
+  from the edge. The TLV62569 land pattern has 0.006 in (0.15 mm) between its own pads, which
+  `WING-GW-1.kicad_dru` allows for that part only. No tracks yet. Bus-side and logic-side pads are 0.127 in (3.2 mm) apart at least,
   counting both faces; inner copper shall keep out of that gap.
 - One three-wire drop per bus, so the trunk stays at the root disconnect. TI's 10 nF capacitors
   and ferrite beads are fitted on both isolated supplies.
