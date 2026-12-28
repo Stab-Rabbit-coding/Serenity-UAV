@@ -12560,6 +12560,13 @@
       ],
       "archived": false
     },
+    "docs/conversation histories/20261205-copilot.txt": {
+      "description": "Text file",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/coupon-requests/01_3d-systems_duraform-pa-cf.md": {
       "description": "DuraForm PA CF test request (draft email)",
       "tags": [
@@ -12590,6 +12597,20 @@
     },
     "docs/coupon-requests/README.md": {
       "description": "Coupon request drafts (PA12-CF materials)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/datasheets/EC-TDS-Carbon-Fibre-Woven-Finish-Tube.pdf": {
+      "description": "PDF document",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/datasheets/dpspecroundtube.pdf": {
+      "description": "PDF document",
       "tags": [
         "documentation"
       ],
@@ -13698,6 +13719,20 @@
     },
     "docs/images/EngineerByFF.png": {
       "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/images/autohook-v1.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/images/autohook-v1.xcf": {
+      "description": "gimp xcf v011\u0000\u0000\u0000\u0001\u0000\u0000\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0011\u0000\u0000\u0000\u0001\u0001\u0000\u0000\u0000\u0013\u0000\u0000\u0000\bCC\u0000\u0000\u0000\u0014\u0000\u0000\u0000\u0004\u0000\u0000\u0000O\u0000\u0000\u0000\u0016\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0019\u0000\u0000\u0003&\u0000\u0000\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0003\u0000\u0000\u0000",
       "tags": [
         "documentation"
       ],
@@ -21204,11 +21239,14 @@
       "docs/cfd/wing_section_rans_2026-12-15/tip_a4.json",
       "docs/cfd/wing_section_rans_2026-12-15/tip_a8.json",
       "docs/conversation histories/2026-10-17-103355-this-session-is-being-continued-from-a-previous-c.txt",
+      "docs/conversation histories/20261205-copilot.txt",
       "docs/coupon-requests/01_3d-systems_duraform-pa-cf.md",
       "docs/coupon-requests/02_xometry_nylon-12-cf.md",
       "docs/coupon-requests/03_shapeways_pa12-carbon-reinforced.md",
       "docs/coupon-requests/04_crp-usa_windform-xt-2-0.md",
       "docs/coupon-requests/README.md",
+      "docs/datasheets/EC-TDS-Carbon-Fibre-Woven-Finish-Tube.pdf",
+      "docs/datasheets/dpspecroundtube.pdf",
       "docs/drawings/general-arrangement/SUAV-GA-001.pdf",
       "docs/drawings/general-arrangement/SUAV-GA-001_dimensions.json",
       "docs/drawings/general-arrangement/SUAV-GA-001_sheet1.png",
@@ -21363,6 +21401,8 @@
       "docs/ideation/2026-12-06-cm07-lug-retention-ideation.md",
       "docs/ideation/7-2.webp",
       "docs/images/EngineerByFF.png",
+      "docs/images/autohook-v1.png",
+      "docs/images/autohook-v1.xcf",
       "docs/images/bhd02/A_flange_cut_port.png",
       "docs/images/bhd02/B1_rejected_thigh_strike.png",
       "docs/images/bhd02/B2_aft_port_wing_relief.png",
