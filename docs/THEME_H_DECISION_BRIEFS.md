@@ -761,6 +761,22 @@ Cited ([Wikipedia, Discone antenna](https://en.wikipedia.org/wiki/Discone_antenn
 
 Owner direction: the 49 MHz wire and the 915 MHz spines are both horizontal, so the ground side shall be horizontally polarized for both. This supersedes the circular-polarization suggestion above. Plan: a horizontal half-wave dipole for 49 MHz, about 10 ft (3.06 m) overall (computed), broadside to the flying area; for 915 MHz, a directional or patch-type antenna mounted rotated 90° so its polarization is horizontal, or a horizontal dipole (no part chosen). Aircraft bank costs 20·log(cos θ) by the cited formula: 15° 0.3 dB, 30° 1.3 dB, 45° 3.0 dB, 60° 6.0 dB (computed; pitch and yaw not computed). The aft-pointing spine is weak dead astern and strong abeam (textbook, unverified here), so keep the ground antenna off the aircraft's tail line. Not computed or verified: 49 MHz range, ground reflection over the site, the 915 MHz link margin, and whether the antenna can be mounted with ground-plane effects acceptable.
 
+### 915 MHz link margin and ground antenna size (computed 2026-12-28)
+
+No stated range exists in the repo; the operations rule is unaided visual line of sight [REF-FAA-002 §107.31] (OPERATORS_MANUAL), with no distance given. Margins are therefore shown at several distances. Inputs: receiver sensitivity −112 dBm (19 Hz mode) and −108 dBm (31 Hz) from the [mLRS repository](https://github.com/olliw42/mLRS) mode table; transmit power 20 dBm, the value the mLRS range table assumes (our bare STM32WLE5JC's actual setting is unverified; the Seeed Wio-E5 module is listed at 22 dBm); aircraft antenna 2 dBi, ground antenna 6 dBi (both ASSUMED, not part data); free-space path loss 20·log(d km) + 20·log(915) + 32.44 (computed). "Reduced" case: 3 dB skin/root loss (ASSUMED from the 10 dB upper bound found earlier), 3 dB bank/polarization, and 10 dB for the aft-pointing spine's weak side (ASSUMED).
+
+| Distance | Path loss | Margin, 19 Hz, ideal | 19 Hz, reduced | 31 Hz, reduced |
+|---|---|---|---|---|
+| 0.25 nm (0.46 km) | 85 dB | 55 dB | 39 dB | 35 dB |
+| 0.5 nm (0.93 km) | 91 dB | 49 dB | 33 dB | 29 dB |
+| 1 nm (1.9 km) | 97 dB | 43 dB | 27 dB | 23 dB |
+| 2 nm (3.7 km) | 103 dB | 37 dB | 21 dB | 17 dB |
+| 5 nm (9.3 km) | 111 dB | 29 dB | 13 dB | 9 dB |
+
+Free space only; ground reflection and terrain are not included. The mLRS table's own range figure assumes 12 dB of margin. By this arithmetic the horizontal spines keep more than 12 dB out to 5 nm at 19 Hz even in the reduced case, but the aircraft 2 dBi and skin numbers are unmeasured.
+
+**Ground antenna size.** A half-wave dipole at 915 MHz is about 6.4 in (163 mm) long (computed: λ = 12.9 in (328 mm)). A 6 dBi horizontally polarized patch or small Yagi is on the order of one half wavelength across; no part or gain is verified. Mount it rotated so the polarization is horizontal.
+
 ### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
