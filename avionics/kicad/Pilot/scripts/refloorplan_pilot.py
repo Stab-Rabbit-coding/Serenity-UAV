@@ -42,6 +42,7 @@ License: CERN-OHL-W-2.0 — see LICENSES/CERN-OHL-W 2.0 (SPDX-License-Identifier
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import os
 import re
@@ -183,7 +184,9 @@ FIXED: Dict[str, Tuple[float, float, float, str]] = {
 
 # B.Cu height budget under the PocketBeagle 2 Industrial (gen_pilot_pcb.py PB2_OBSTRUCTIONS)
 X0, Y0 = 121.0, 87.5
-PB2_GAP, H_MARGIN = 3.0 + 2.54, 0.5
+PB2_GAP = json.loads((Path(__file__).resolve().parents[2] / "pb2i_mechanical.json").read_text(
+    encoding="utf-8"))["stacking"]["cape_to_pb2_gap"]
+H_MARGIN = 0.5
 OBSTRUCTIONS = [(4.0, 10.5, 18.0, 24.5, 1.0), (45.0, 12.5, 55.0, 22.5, 2.95)]
 HEIGHT = {"1553-XFM": 4.70, "TVS-1553P": 2.44, "TVS-1553N": 2.44}
 # TC1G00 magnetics (B under J-ETH is over the PB2-I JST-SH) and the cable connector
