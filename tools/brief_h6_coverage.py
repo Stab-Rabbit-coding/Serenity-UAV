@@ -2,8 +2,8 @@
 """brief_h6_coverage.py -- which headings each Brief H6 antenna station can see past the hull.
 
 Casts rays from each station over all headings and depressions against the two published hull
-meshes. Level flight. Heading 0 = ground station dead ahead, 90 = to starboard, 180 = astern. Blocked rays
-count as no signal, which is pessimistic at 915 MHz (12.9 in wave, bends round the hull). Wings,
+meshes. Level flight. Heading 0 = ground station dead ahead, 90 = to starboard, 180 = astern.
+Blocked rays count as no signal, which is pessimistic at 915 MHz (12.9 in wave, bends round the hull). Wings,
 nacelles, gear and payload are NOT modeled. Pattern = short dipole, sin(angle off the wire);
 belly patch = cos(angle off straight down).
 """
