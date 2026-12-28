@@ -673,7 +673,7 @@ Two cycles, each by an independent reader with fresh context.
 Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ one_frame+ one_keyed+`, then
 `tools/brief_h5_pack_access.py`, then `tools/brief_h5_fig.py`.
 
-## Brief H6 — Where the antennas go (2026-12-28, revised 13:45Z)
+## Brief H6 — Where the antennas go (2026-12-28, revised 13:41Z)
 
 > [!WARNING]
 > **ENGINEERING REVIEW REQUIRED.** This brief is not a substitute for a qualified engineer. A qualified person shall review every result before it is applied to a system that carries risk to life or safety.
@@ -682,7 +682,9 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 
 **Question (BAYA-FWD-11).** Where do the 915 MHz, 2.4 GHz, 5 GHz and 49 MHz antennas go without changing the look of the ship? Until this is settled the coax leads cannot be cut.
 
-**Bottom line.** Put the main 915 MHz pair under the stern: one full half-wave antenna inside the port skid and one in the crossbar between the skids. Replace two belly pipes with 2.4 and 5 GHz antennas, keep the two port nose probes for the forward radio, and run 49 MHz along the flanks. The only choice left is where the SiK radio's 915 MHz antenna goes.
+**Bottom line.** Put the main 915 MHz pair under the stern: one full half-wave antenna inside the port skid and one in the crossbar between the skids. Replace two belly pipes with 2.4 and 5 GHz antennas, keep the two port nose probes for the forward radio, and run 49 MHz along the flanks. The SiK radio's 915 MHz antenna goes on the head spines.
+
+**Owner decision (2026-12-28 13:41Z):** SiK antenna on the head spines. The stern stations follow the owner's direction of 13:29Z and stay subject to the motor noise test and the crossbar strength check.
 
 **Already decided by the owner (2026-12-28).** No dorsal fin. The aft skids, the crossbars and the exposed belly piping are the preferred homes, for their view of the ground; the head spines (level, pointing aft) were the earlier choice. The starboard nose probe and dish belong to the pitot tube. The 49 MHz wire runs level along the skin. The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
 
@@ -699,7 +701,7 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 | 5 | 2.4 GHz, Shepherd | Lower port nose probe | 1.2 in (31 mm), quarter wave | None |
 | 6 | 5 GHz, Shepherd | Fork-shaped port nose probe | 0.73 in (18.6 mm), short, needs tuning | None |
 | 7 | 49 MHz, Commo | Both flanks, Y 5.1–19.7 in (130–500 mm) | 16 in (415 mm) each | A thin wire line |
-| 8 | 915 MHz SiK, Commo | Fifth head spine, port and starboard (proposed) | 1.6 in (41 mm) | Spine 0.7 in (18 mm) longer |
+| 8 | 915 MHz SiK, Commo | Fifth head spine, port and starboard (owner, 2026-12-28) | 1.6 in (41 mm) | Spine 0.7 in (18 mm) longer |
 
 ### The skin is an insulator on paper
 
@@ -811,7 +813,7 @@ Inputs: mLRS 20 dBm ASSUMED (the chip allows up to 22 dBm, `stm32wle5jc.pdf`) an
 
 Common to both SiK options except where noted.
 
-| Check | SiK on the head spines (recommended) | SiK in the starboard skid |
+| Check | SiK on the head spines (**chosen**) | SiK in the starboard skid |
 |---|---|---|
 | Electrical | mLRS 30 dB or more at 1 nmi (1.9 km); SiK needs about 8 dB of relief | Same mLRS; SiK needs about 23 dB of relief |
 | Function | SiK covers 71% of headings at 10° with both spines, 40% with one | SiK covers 78% |
@@ -847,7 +849,8 @@ Stations 1 to 8 as listed, with the SiK radio on the head spines. The stern give
 
 ### Changelog
 
-- 2026-12-28 13:45Z: 915 MHz moved to the port skid and crossbar, 2.4 and 5 GHz to the belly pipes (owner direction); motor distances, SiK coupling and the skin data sheet value added; starboard nose dish released to the pitot.
+- 2026-12-28 13:41Z: owner chose the head spines for the SiK antenna.
+- 2026-12-28 13:35Z: 915 MHz moved to the port skid and crossbar, 2.4 and 5 GHz to the belly pipes (owner direction); motor distances, SiK coupling and the skin data sheet value added; starboard nose dish released to the pitot.
 - 2026-12-28 13:20Z: rewritten with new measurements, renders and coverage; earlier drafts withdrawn.
 - 2026-12-28: first drafts.
 
