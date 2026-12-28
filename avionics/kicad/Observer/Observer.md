@@ -4,6 +4,8 @@
 **Callsign:** Observer (Observer's rifle — "she's a good gun.")
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
 **Revision:** S1 (SoM end-state — PCM-071 carrier, real symbols/footprints)
+
+> **SoC decision 2026-12-28 (owner, Skipper):** the Observer stays on the **PHYTEC PCM-071 (TI AM6254, no ISP)** as drawn. Every "AM62A7", "ISP" and "H.264/H.265 hardware encode" statement below is **historical**; it describes the superseded raw-AM62A7 design. The AM62A7 (bare or on the phyCORE-AM62A) remains only a possible later upgrade. Basis and numbers: `docs/OBSERVER_SOM_DECISION_BRIEF.md`.
 **Date:** 2026-10-07 (status re-verified against `avionics/WBS.md`; design content dated 2026-07-13)
 **Status check 2026-10-18 (reconcile of `don't-let-all-the-air-out` into main):** the PCB resync
 the 2026-10-07 note below calls "not started" **was done on that branch (2026-07-27)** and is now
@@ -64,12 +66,12 @@ Ethernet ring in, Ethernet ring out, CAN-FD trunk — plus its own 5V power inpu
 other physical or electrical dependency on any other avionics board.
 
 **Power (added 2026-07-05):** each Observer board draws ≈ **1.2 A typ / ~2.1–2.7 A peak at 5 V**
-(AM62A7 SoC + KSZ9477 switch + camera + ToF + laser; full budget in
+(AM6254 SoM (PCM-071; budgeted at the AM62A7 figure) + KSZ9477 switch + camera + ToF + laser; full budget in
 `docs/POWER_DISTRIBUTION.md §3.2.1`). The two boards (≈ 2.4 A typ / ~4.8 A peak combined) are
 fed from a **dedicated Flight Engineer 5 V payload rail (U_BEC_OBS → J_OBS)** — NOT the shared 5 V
 avionics bus, which is already near its dual-BEC capacity — keeping the switching video-SoC
-load off the avionics rail and preserving its margin. Observer's own TPS65219 PMIC regulates this
-5 V input to the SoC core rails. `J_PWR` is the board-side 5 V/GND entry.
+load off the avionics rail and preserving its margin. The PCM-071's on-module PMIC regulates this
+5 V input to the SoC core rails (the carrier has no PMIC of its own). `J_PWR` is the board-side 5 V/GND entry.
 
 ---
 
@@ -95,7 +97,7 @@ or wrong and were caught before being committed to any citation-tracked file —
 
 ### Vision half
 
-- **U1 — TI AM62A7** (Sitara, in production). MIPI CSI-2 v1.3 camera input (1 of 4 real
+- **U1 — TI AM62A7** (HISTORICAL; superseded 2026-12-28 by the PCM-071 SoM, see the note at the top) (Sitara, in production). MIPI CSI-2 v1.3 camera input (1 of 4 real
   lanes modeled in this schematic pass — see "Known Gaps" below), 7th-gen VPAC/ISP, H.264
   (Level 5.2) / H.265 (Level 5.1 High-tier) hardware encode up to 4K.
 - **U_PMIC — TI TPS65219** PMIC, TI's own purpose-built power solution for AM62x/AM62A
@@ -194,7 +196,7 @@ laser BOM to a single green diode family. Rationale in full: `docs/OBSERVER_LASE
 > firmware-only. A firmware-only limit can be bypassed by a firmware bug or fault, which would
 > let the output rise into IEC 60825-1 Class 3B territory — an eye-injury hazard.
 - **Firmware dependency:** the nose Class 2 margin depends on strobe + frame-difference
-  detection in the AM62A7 ISP (laser-sync GPIO/PWM) — budget it in the Observer firmware WBS
+  detection on the AM6254 (no ISP, so CPU or capture path; laser-sync GPIO/PWM; speed test still open) — budget it in the Observer firmware WBS
   (TODO.md §4.6). 3B would only return if a *human at the 50 ft target* needed to see a *spread
   reticle* in full sun (not Observer's requirement).
 - **Do not source the green diode or either terminal optic** until a real datasheet with a
