@@ -1658,7 +1658,7 @@ sym-lib-table — (sym_lib_table [avionics-hardware, pcb-design]
 
 ```text
 gen_can_periph_gw_pcb.py — gen_can_periph_gw_pcb.py -- generate CAN-PERIPH-GW-1.kicad_pcb. [avionics-hardware, pcb-design, security]
-gen_can_periph_gw_sch.py — gen_can_periph_gw_sch.py -- author CAN-PERIPH-GW-1.kicad_sch. [avionics-hardware, pcb-design, security]
+gen_can_periph_gw_sch.py — SUPERSEDED PART WARNING (2026-08-03) [avionics-hardware, pcb-design, security]
 route_can_periph_gw_pcb.py — route_can_periph_gw_pcb.py -- non-destructive net-sync pass on the user's [avionics-hardware, pcb-design]
 ```
 

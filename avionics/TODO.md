@@ -87,6 +87,7 @@
 - [ ] Clean up FlightEngineer's dangling no-connect flags
 - [ ] OBS-CARGO-RESIZE — fit the Cargo Observer to the belly panel (Theme…
 - [ ] Close the Observer sch↔pcb parity gap
+- [ ] ★ GW-CAN-5V — gateway isolated CAN chip on the wrong supply
 - [ ] WING-GW — nacelle angle gateway inside each wing
 - [ ] Place gateway lanes 3 and 4
 

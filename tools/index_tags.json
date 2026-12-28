@@ -7282,7 +7282,7 @@
       "archived": false
     },
     "avionics/kicad/Bus-Gateway/scripts/gen_can_periph_gw_sch.py": {
-      "description": "gen_can_periph_gw_sch.py -- author CAN-PERIPH-GW-1.kicad_sch.",
+      "description": "SUPERSEDED PART WARNING (2026-08-03)",
       "tags": [
         "avionics-hardware",
         "pcb-design",
