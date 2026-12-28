@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89667596.242505,
-   "T_W": 0.900698,
+   "I_pitch_gmm2": 89660842.989156,
+   "T_W": 0.89992,
    "cg": [
-    -0.032521,
-    349.186733,
-    153.831109
+    -0.032493,
+    349.19244,
+    153.853002
    ],
-   "k_pitch_mm": 113.61382,
-   "mass_g": 6946.614534
+   "k_pitch_mm": 113.56051,
+   "mass_g": 6952.614534
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90057311.646207,
-   "T_W": 0.888042,
+   "I_pitch_gmm2": 90050444.663663,
+   "T_W": 0.887286,
    "cg": [
-    -0.032064,
-    348.758355,
-    154.325278
+    -0.032037,
+    348.764346,
+    154.346443
    ],
-   "k_pitch_mm": 113.057675,
-   "mass_g": 7045.614534
+   "k_pitch_mm": 113.005257,
+   "mass_g": 7051.614534
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87530064.558421,
-   "T_W": 0.917579,
+   "I_pitch_gmm2": 87522216.772846,
+   "T_W": 0.916772,
    "cg": [
-    -0.03313,
-    349.069622,
-    157.765297
+    -0.033101,
+    349.075539,
+    157.784141
    ],
-   "k_pitch_mm": 113.298507,
-   "mass_g": 6818.814534
+   "k_pitch_mm": 113.243616,
+   "mass_g": 6824.814534
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 95066654.654613,
-   "T_W": 0.915163,
+   "I_pitch_gmm2": 95059806.519652,
+   "T_W": 0.914361,
    "cg": [
-    -0.033043,
-    340.848242,
-    158.035339
+    -0.033014,
+    340.861352,
+    158.053896
    ],
-   "k_pitch_mm": 117.919928,
-   "mass_g": 6836.814534
+   "k_pitch_mm": 117.863974,
+   "mass_g": 6842.814534
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.095067,
-  "I_lbm_in2": 324.859366,
+  "I_kg_m2": 0.09506,
+  "I_lbm_in2": 324.835964,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.642517
+  "k_pitch_in": 4.640314
  },
  "rows_hover": [
   {
@@ -2846,10 +2846,34 @@
     119.0
    ],
    "kind": "GAP",
-   "mass_g": 12.0,
-   "name": "CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)",
+   "mass_g": 6.0,
+   "name": "CAN-PERIPH-GW-1 gateway (winch)",
    "ref": "GAP",
-   "source": "ESTIMATE 6 g each, N_STACKS=1 gateway board -- no BOM rows; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+   "source": "ESTIMATE 6 g, N_STACKS=1 gateway board -- no BOM row; cargo_duct_layout_fit winch on the belly panel (H1-B)"
+  },
+  {
+   "cg": [
+    125.0,
+    356.2,
+    149.1
+   ],
+   "kind": "GAP",
+   "mass_g": 6.0,
+   "name": "WING-GW-1 nacelle angle gateway (port wing)",
+   "ref": "GAP",
+   "source": "ESTIMATE 6 g with its wires: 12.5 x 55 mm board, placement trial only -- weigh at build; wings_s1223_revo.scad WING_GW_POCKET center"
+  },
+  {
+   "cg": [
+    -125.0,
+    356.2,
+    149.1
+   ],
+   "kind": "GAP",
+   "mass_g": 6.0,
+   "name": "WING-GW-1 nacelle angle gateway (stbd wing)",
+   "ref": "GAP",
+   "source": "ESTIMATE 6 g with its wires: 12.5 x 55 mm board, placement trial only -- weigh at build; wings_s1223_revo.scad WING_GW_POCKET center"
   },
   {
    "cg": [
@@ -2986,7 +3010,7 @@
  ],
  "subtotals_hover_g": {
   "BOM": 2380.716857,
-  "GAP": 445.6984,
+  "GAP": 451.6984,
   "NACELLE": 2104.088945,
   "PRINT": 1888.310332
  },
