@@ -843,6 +843,7 @@ LG_PLATE_Z0 = 12.0          # plate origin above the hip, leg-local
 BAY_STANDOFF = {"fore": 12.6, "aft": 5.4}   # skin standoff, post-recess
 
 LG_SEAT_D = 8.0             # mm, collar depth inboard of the flange (bolt bite)
+LG_SEAT_EDGE = {"fore": 5.0, "aft": 0.0}   # mm, collar past the flange (LG-H7, fore_gear_mount_fe)
 LG_FIT_CLR = 0.4            # mm, assembly clearance on the rebate and aperture
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
@@ -1621,9 +1622,10 @@ def lg_bay_features(shell_tm, envelope_tm=None):
         # BHD-02 conforming seat: a skin-following layer T..T+LG_SEAT_D deep.
         env_man = to_man(envelope_tm) if (LG_CONFORM and envelope_tm is not None) else None
         if env_man is not None:
+            edge = LG_SEAT_EDGE[station]
             collar_raw = from_man(lg_skin_layer(
-                env_man, org, ex, ey, ez, BAY_PLATE_WB, BAY_PLATE_W,
-                BAY_PLATE_ZB0, zb1, BAY_PLATE_T, BAY_PLATE_T + LG_SEAT_D))
+                env_man, org, ex, ey, ez, BAY_PLATE_WB + 2 * edge, BAY_PLATE_W + 2 * edge,
+                BAY_PLATE_ZB0 - edge, zb1 + edge, BAY_PLATE_T, BAY_PLATE_T + LG_SEAT_D))
         else:
             collar_raw = _plate_trap(org, ex, ey, ez,
                                      BAY_PLATE_WB, BAY_PLATE_W,

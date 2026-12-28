@@ -3319,6 +3319,24 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "landing-gear",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "landing-gear",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-port.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -11490,7 +11508,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (292 items)",
+      "description": "Bill of materials, CSV (293 items)",
       "tags": [
         "bom",
         "specification"
@@ -11498,7 +11516,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (280 items)",
+      "description": "Bill of materials, JSON (281 items)",
       "tags": [
         "bom",
         "specification"
@@ -22713,6 +22731,8 @@
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_stbd.stl",
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_port.stl",
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_port.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-port.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_r6_1_5in_hull_legs.stl",
@@ -23141,6 +23161,8 @@
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_stbd.stl",
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_port.stl",
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_port.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-port.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_r6_1_5in_hull_legs.stl",
@@ -23623,6 +23645,8 @@
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_stbd.stl",
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_port.stl",
       "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_port.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-port.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_r6_1_5in_hull_legs.stl",

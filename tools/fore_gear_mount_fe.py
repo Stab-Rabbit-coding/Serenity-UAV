@@ -7,10 +7,12 @@ stale opening is filled with 2 mm wall and an LG_SEAT_D collar, then recut for
 the bay and the four bolts of lg_bay_corner_params.py. (The published opening
 was cut around the wrong fore legs; it is recut at S48.)
 
-The 4 mm backing plate (owner 2026-10-10) is modeled in PA12-CF, joined to the
-collar over its whole face. Real clamping falls between that and --no-plate.
+The backing plate (4 mm by owner choice 2026-10-10, 5 mm proposed 2026-12-28) is
+modeled in PA12-CF, joined to the collar over its whole face. The old design is
+--edge 0 --plate-t 4. --export writes the plates, trimmed clear of their neighbors. Real clamping falls between that and --no-plate.
 
-Run:  python3 tools/fore_gear_mount_fe.py [--h 2.0] [--collar MM] [--no-plate] [--no-box]
+Run:  python3 tools/fore_gear_mount_fe.py [--h 2.0] [--collar MM] [--edge MM] [--plate-t MM]
+          [--no-plate] [--no-box] [--export]
 
 AI attribution: written by Claude (Claude Opus 5.6, Anthropic) under the
 direction of Stab-Rabbit-coding.
@@ -20,6 +22,7 @@ License: MIT (SPDX-License-Identifier: MIT) -- see tools/LICENSE.
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import sys
 
@@ -36,6 +39,22 @@ LABEL = "fore-port"
 HULL = os.path.join(agj.REPO, "airframe", "stls", "fuselage", "head_cargo_shell24_2mm_merged.stl")
 fe.LO, fe.HI = np.array([0.0, 222.0, 66.0]), np.array([112.0, 352.0, 190.0])
 WALL_T = 2.0             # mm
+PLATE_CLR = 0.5          # mm, plate to its neighbors
+
+
+def export(plate: Manifold) -> int:
+    """Trim the port plate clear of its neighbors and write it and its mirror."""
+    for path in ("chin_node_shelf.stl", "wing_root_flange_port.stl"):
+        hit = glob.glob(os.path.join(agj.REPO, "airframe", "stls", "**", path), recursive=True)
+        if not hit:
+            sys.exit(f"{path} not found")
+        plate -= agj.grow(mci.to_man(trimesh.load(hit[0])), PLATE_CLR)
+    body = max(plate.decompose(), key=lambda m: m.volume())
+    agj.write_pair(agj.tri(body), "fore_gear_backing_plate_port.stl",
+                   "fore_gear_backing_plate_stbd.stl", 0)
+    print(f"backing plate {body.volume() / 1e3:.2f} cm3 each, trimmed "
+          f"{(plate.volume() - body.volume()):.0f} mm3 of loose pieces")
+    return 0
 
 
 def main() -> int:
@@ -43,9 +62,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", maxsplit=1)[0])
     ap.add_argument("--h", type=float, default=2.0, help="voxel edge, mm")
     ap.add_argument("--collar", type=float, default=mci.LG_SEAT_D, help="collar depth, mm")
-    ap.add_argument("--edge", type=float, default=0.0, help="collar edge past the flange, mm")
-    ap.add_argument("--plate-t", type=float, default=4.0, help="backing plate, mm")
+    ap.add_argument("--edge", type=float, default=mci.LG_SEAT_EDGE["fore"],
+                    help="collar and plate edge past the flange, mm")
+    ap.add_argument("--plate-t", type=float, default=5.0, help="backing plate, mm")
     ap.add_argument("--no-plate", action="store_true", help="leave out the backing plate")
+    ap.add_argument("--export", action="store_true", help="write the backing plate STLs")
     ap.add_argument("--no-box", action="store_true", help="shell only, no gear box")
     a = ap.parse_args()
     h, frame = a.h, mci.lg_bay_frame(LABEL)
@@ -75,6 +96,8 @@ def main() -> int:
     seat = layer(a.edge, t0, t0 + a.collar) - hole - bores
     d1 = t0 + a.collar
     plate = Manifold() if a.no_plate else layer(a.edge, d1, d1 + a.plate_t) - hole - bores
+    if a.export:
+        return export(plate)
     cut = layer(clr, -1.0, t0) + hole + bores
     part = (hull + layer(12.0, 0.0, WALL_T)) - cut + seat + plate
     r = fe.solve(part, seat, plate, frame, bolts, h, lambda q: (q[:, 1] < fe.LO[1] + h) | (

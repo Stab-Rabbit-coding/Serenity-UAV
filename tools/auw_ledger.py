@@ -292,6 +292,8 @@ PRINTED = [
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_fore-stbd.stl", 1, "hull"),
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_aft-port.stl", 1, "hull"),
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_aft-stbd.stl", 1, "hull"),
+    ("PRINT-LG-BACKPLATE-FORE", "fuselage/landing-gear/fore_gear_backing_plate_port.stl", 1, "hull"),
+    ("PRINT-LG-BACKPLATE-FORE", "fuselage/landing-gear/fore_gear_backing_plate_stbd.stl", 1, "hull"),
     # Leg frames and feet: part-local; placed midway hip->foot / at the foot.
     ("PRINT-LG-LEG-FRAME-3.0IN", "fuselage/landing-gear/lg_r6_3_0in_leg_frame.stl", 2,
      ("st", (X_CL, 274.7, 80.0), "ESTIMATE: fore legs, midway hip Y -16 -> foot Y -46.5")),
@@ -555,6 +557,9 @@ GAPS = [
     # Brief H7 (owner 2026-12-28): the aft gear moved 0.65 in (16.5 mm) aft.  The 11 mm joint tab is
     # part of the forward hull and replaces the 4 mm aft backing plate and the wall it is cut from.
     # Until the hull meshes are recut at S48 the difference is booked here.
+    ("Fore gear collars, 5 mm wider all round", 17.0,
+     ((X_CL, 283.0, 125.0), "fore bay plate origin"),
+     "ESTIMATE: 7.9 cm3 a side (tools/fore_gear_mount_fe.py, LG-H7) until the S48 recut"),
     ("Aft gear joint tabs, net of wall and backing plate", 10.0,
      ((X_CL, 432.5, 127.0), "tab Y 418-447"), "ESTIMATE: tools/aft_gear_joint.py volumes"),
     # OD-17 wing-tip fairing foam core (owner 2026-11-11: hollow, foam filled): cavity 11,804 mm3 x
@@ -653,9 +658,6 @@ GAPS = [
      "ESTIMATE: envelope x PA CF"),
     ("Tail EDF hub fairing (shell)", 1.81, ((X_CL, 633.0, 165.25), TAIL_SRC),
      "ESTIMATE: envelope x PA CF"),
-    ("Trim weight, bow", 4.0, ((X_CL, 40.0, 200.0), "ESTIMATE: bow ballast pocket (TEDF-07)"),
-     "SIZED 2026-12-28: moved from the tail (Y 640) after the aft gear went aft, else the couple "
-     "trim fails at the end of hover (tools/hover_trim_rcs.py); re-size after every mass change"),
     ("RCS servo gateway (CAN edge)", 6.0, ((-4.25, 346.5, 217.2),
                                            "cargo_duct_layout_fit RCS gateway box centre"),
      "ESTIMATE 6 g, N_STACKS=1 gateway board -- no BOM row"),

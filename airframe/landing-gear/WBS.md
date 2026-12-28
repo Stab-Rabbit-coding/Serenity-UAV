@@ -421,13 +421,15 @@ the lowest.
       `tools/aft_gear_joint_fe.py`, FOS 4.6 with the splice collar fitted (3.1 without it).
     - [ ] Cut the tab, notch and moved gear opening into both hulls (S48); then run
           `tools/lg_collar_integrity.py` on the merged hull.
-    - [ ] Balance: the 4 g trim weight moves from the tail (Y 640) to the bow pocket (TEDF-07); without
-          that `tools/hover_trim_rcs.py` fails at the end of hover. Tail fan then needs 94%.
+    - [x] Balance: the gear move alone fails `tools/hover_trim_rcs.py` at the end of hover. With the
+          stronger fore mounts and no trim weight it passes; the 4 g tail weight is deleted (2026-12-28).
     - [ ] Print direction: the model does not cover pull between print layers. Test one tab.
     - [ ] **Fore mounts are short of FOS 4** (`tools/fore_gear_mount_fe.py`, 2026-12-28; published hull
           with gear box and 4 mm backing plate): collar 3.1, plate 3.0, hull 3.2. Without box and
-          plate 2.0. Proposed: collar and plate 5 mm wider all round, plate 5 mm: 5.0, 4.4 and 3.8,
-          about 1 oz (28 g) more for the ship, ESTIMATE. The hull's 3.8 is a sharp corner of the stale
+          plate 2.0. DRAWN 2026-12-28 (told to the owner, not yet accepted): collar and plate 5 mm wider
+          all round (`LG_SEAT_EDGE`), plate 5 mm (`fore_gear_backing_plate_*.stl`): 5.0, 4.4 and 3.8,
+          about 1 oz (28 g) more than the old design; the ledger rises 1.3 oz (38 g) because the old
+          plate was never booked. The hull's 3.8 is a sharp corner of the stale
           gear opening: radius it at the S48 recut and re-run. The wider pad trims slightly round the
           wing root flange, chin shelf and foam formers.
     - [ ] `tools/generate_lg_bays.py` and `tools/landing_gear_bay_function.py` stop with KeyError

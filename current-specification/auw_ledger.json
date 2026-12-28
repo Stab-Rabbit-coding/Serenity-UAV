@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89882790.310425,
-   "T_W": 0.904789,
+   "I_pitch_gmm2": 89693398.158852,
+   "T_W": 0.900332,
    "cg": [
-    -0.032417,
-    349.395797,
-    154.005102
+    -0.032257,
+    349.213715,
+    153.856638
    ],
-   "k_pitch_mm": 114.008108,
-   "mass_g": 6915.205173
+   "k_pitch_mm": 113.607112,
+   "mass_g": 6949.434086
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90272549.130194,
-   "T_W": 0.892018,
+   "I_pitch_gmm2": 90083100.219228,
+   "T_W": 0.887687,
    "cg": [
-    -0.031959,
-    348.96255,
-    154.499028
+    -0.031804,
+    348.785129,
+    154.35025
    ],
-   "k_pitch_mm": 113.445852,
-   "mass_g": 7014.205173
+   "k_pitch_mm": 113.051243,
+   "mass_g": 7048.434086
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87735589.330231,
-   "T_W": 0.921825,
+   "I_pitch_gmm2": 87554558.510733,
+   "T_W": 0.9172,
    "cg": [
-    -0.033027,
-    349.282081,
-    157.960772
+    -0.032861,
+    349.097158,
+    157.789678
    ],
-   "k_pitch_mm": 113.693598,
-   "mass_g": 6787.405173
+   "k_pitch_mm": 113.290938,
+   "mass_g": 6821.634086
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 95293146.59278,
-   "T_W": 0.919387,
+   "I_pitch_gmm2": 95094336.894983,
+   "T_W": 0.914786,
    "cg": [
-    -0.03294,
-    341.022194,
-    158.231543
+    -0.032775,
+    340.879095,
+    158.059544
    ],
-   "k_pitch_mm": 118.332446,
-   "mass_g": 6805.405173
+   "k_pitch_mm": 117.912784,
+   "mass_g": 6839.634086
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.095293,
-  "I_lbm_in2": 325.633328,
+  "I_kg_m2": 0.095094,
+  "I_lbm_in2": 324.953961,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.658758
+  "k_pitch_in": 4.642236
  },
  "rows_hover": [
   {
@@ -701,6 +701,30 @@
    "mass_g": 16.05,
    "name": "lg_r6_3_0in_bay_aft-stbd",
    "ref": "PRINT-LG-BAY-PLATE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    46.1,
+    284.7,
+    137.3
+   ],
+   "kind": "PRINT",
+   "mass_g": 10.61,
+   "name": "fore_gear_backing_plate_port",
+   "ref": "PRINT-LG-BACKPLATE-FORE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    -46.1,
+    284.7,
+    137.3
+   ],
+   "kind": "PRINT",
+   "mass_g": 10.61,
+   "name": "fore_gear_backing_plate_stbd",
+   "ref": "PRINT-LG-BACKPLATE-FORE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
@@ -2602,6 +2626,18 @@
   {
    "cg": [
     0.0,
+    283.0,
+    125.0
+   ],
+   "kind": "GAP",
+   "mass_g": 17.0,
+   "name": "Fore gear collars, 5 mm wider all round",
+   "ref": "GAP",
+   "source": "ESTIMATE: 7.9 cm3 a side (tools/fore_gear_mount_fe.py, LG-H7) until the S48 recut; fore bay plate origin"
+  },
+  {
+   "cg": [
+    0.0,
     432.5,
     127.0
    ],
@@ -2925,18 +2961,6 @@
   },
   {
    "cg": [
-    0.0,
-    40.0,
-    200.0
-   ],
-   "kind": "GAP",
-   "mass_g": 4.0,
-   "name": "Trim weight, bow",
-   "ref": "GAP",
-   "source": "SIZED 2026-12-28: moved from the tail (Y 640) after the aft gear went aft, else the couple trim fails at the end of hover (tools/hover_trim_rcs.py); re-size after every mass change; ESTIMATE: bow ballast pocket (TEDF-07)"
-  },
-  {
-   "cg": [
     -4.2,
     346.5,
     217.2
@@ -2974,9 +2998,9 @@
  ],
  "subtotals_hover_g": {
   "BOM": 2380.716857,
-  "GAP": 432.6984,
+  "GAP": 445.6984,
   "NACELLE": 2104.088945,
-  "PRINT": 1869.90097
+  "PRINT": 1891.129883
  },
  "thrust_gf": 6256.8,
  "unclassified": []

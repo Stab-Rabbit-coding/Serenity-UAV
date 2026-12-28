@@ -1250,7 +1250,7 @@ in the middle hull. It replaces the separate aft backing plate.
 | Statics | 610 N (137 lbf) per leg; bolt bearing FOS 4.68 against 4.0 |
 | Structure (voxel model, 1.6 mm) | Tab 2,470 psi (17.0 MPa) FOS 4.7; bolt seat FOS 4.6; hull wall FOS 5.1. Peaks at bolt edges reach 27–39 MPa. Without the splice collar: about 3.1 |
 | Interference | None: wheel with a 0.12 in (3 mm) running gap, bracket, swept leg, middle hull, collar, wing, driver paths |
-| Weight and balance | About 0.35 oz (10 g) more, ESTIMATE. The move takes the hover balance 0.02 in (0.5 mm) aft, and then `tools/hover_trim_rcs.py` FAILS: the tail fan cannot hold trim at the end of hover (19.8 V). Moving the 0.14 oz (4 g) trim weight from the tail to the bow ballast pocket fixes it: balance 0.064 in (1.6 mm) aft of the pivot, tail fan at 94% at the end of hover, PASS (91% before the move) |
+| Weight and balance | About 0.35 oz (10 g) more, ESTIMATE. The move takes the hover balance 0.02 in (0.5 mm) aft, and then `tools/hover_trim_rcs.py` FAILS: the tail fan cannot hold trim at the end of hover (19.8 V). The stronger fore mounts below bring it back, and the 0.14 oz (4 g) tail trim weight goes: balance 0.058 in (1.5 mm) aft of the pivot, tail fan at 90% at the end of hover, PASS (91% before the move). The gear move and the fore mount fix depend on each other for balance |
 | Canonical shape | A fairing carries the bay over the joint crease; the middle hull shoulder loses 0.16 in³ (2.56 cm³) of wall |
 
 **Strongest case against.** The gear load now crosses a hull joint, and the margin leans on the splice
