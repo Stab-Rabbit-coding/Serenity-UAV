@@ -117,30 +117,47 @@ were tried and rejected (owner decisions and Claude Opus 5.5 results):
 | Rip 22 ordinary nets, shortest-first reroute | 51 | Rejected |
 | 8 layers | n/a | Not tried; owner: a larger board costs less than 2 extra layers |
 
-**Decision (owner, 2026-12-28):** grow the board with a local top tab.
-The outline need not be rectangular.
+**Decision (owner, 2026-12-28, withdrawn the same day):** grow the board
+with a 0.39 in (10 mm) top tab over board x 205–232, and move U3 and the
+regulator column into it.
 
-- Tab: 0.39 in (10 mm) above the top edge, over board x 205–232
-  (1.06 in, 27 mm). It does not change the forward, aft or bottom edges, the
-  mount upright or the screw holes.
-- The regulator column moves 0.39 in (10 mm) north into the tab: J_CAM_DS,
-  U_REG_2V5, U_REG_3V3 and their passives, TP_485B, TP_1V2, TP_3V3, TP_PG3,
-  SJ_485 and R_PORZ.
-- U3, C_VCORE and R_NRST move only 0.24 in (6 mm). At 10 mm, U3's exposed
-  pad lands on the U_SOM alignment hole (NPTH at board 217.7, 142.1).
-- CMC5, TP_CANH, TP_CANL, J_TOF_DS, TP_PORZ and TP_2V5 stay where they are.
-  Moving them collides with J_CANFD and J_RS485_OUT.
-- Placement DRC on the tabbed outline is clean. All moved nets were ripped,
-  so it leaves 126 opens to reroute.
-- The fit check passes (`RESULT: PASS -- PROVISIONAL`, 2026-12-28).
-- Height limit of parts inside the tab: 0.17 in (4.4 mm) on the port
-  (connector) face and 0.24 in (6 mm) on the starboard (SoM) face. Node N4
-  FC3 (hull X ≥ 11.1 mm) and the Flight Engineer logic module (Z ≥ 169 mm)
-  set these limits, each with the 2 mm design gap.
-- Checked by `tools/cargo_duct_layout_fit.py` (`OBSERVER_TAB`, limit row
-  "Cargo Observer top tab"). A 14 mm tab hits the FE logic module, and a tab
-  at the full envelope thickness (X −5..15) hits node N4.
-- Blind vias are not used. The sequential-lamination fab item is withdrawn.
+**Withdrawn (owner, 2026-12-28):** the tab is dropped. The board stays
+2.0 × 2.3 in (50 × 58 mm) and rectangular. Parts are rearranged inside that
+outline instead. Reasons:
+
+- The 29-open plateau came from a defect in the scripted router
+  (`net_astar.cpp`), not from lack of room. A via or plane drop needed a
+  straight run of 2 grid cells, but runs were capped at `min_run`, so every
+  call with `min_run = 1` (the power-tie pass and the rip-up trials) could
+  never place a via. With the fix, the same rectangular board routes to
+  24 opens.
+- With the same fixed router, the tabbed board reached only 33 opens. Moving
+  U3 and the regulator column broke routing that already worked, and
+  CAM_SDA stayed open on both boards.
+
+| Board, fixed router | Opens | Power | Signal |
+| --- | --- | --- | --- |
+| Rectangular 50 × 58 mm | 24 | 12 | 12 |
+| With top tab | 33 | 16 | 17 |
+
+The `OBSERVER_TAB` box and its limit row are removed from
+`tools/cargo_duct_layout_fit.py`. Nothing may be built to the tab
+dimensions.
+
+**Fab rules (owner, 2026-12-28):** the layout is built to the stricter of
+JLCPCB and PCBWay standard multilayer capability. The capability figures come
+from the agent skill tables and **require verification** against each fab's
+published capability page before ordering.
+
+- Fine-pitch signal (FINE) and low-voltage power (POWER_FINE, ≤ 5 V)
+  clearance 0.004 in (0.10 mm); both fabs list 0.0035 in (0.09 mm).
+- Vias stay 0.020 in (0.5 mm) pad on a 0.008 in (0.2 mm) drill: 8:1 aspect
+  ratio on the 0.063 in (1.6 mm) board, and PCBWay's 0.006 in (0.15 mm)
+  annular ring. A smaller drill would exceed both fabs' standard aspect
+  ratio.
+- No via-in-pad: vias stay off SMD pads, since filled and capped vias are not
+  part of the standard build.
+- Ethernet, power, PGND and isolated-domain classes keep 0.008 in (0.2 mm).
 
 ## Open fabrication items
 
