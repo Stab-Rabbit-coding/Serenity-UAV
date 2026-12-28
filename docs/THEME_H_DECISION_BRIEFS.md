@@ -684,7 +684,7 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 
 **Bottom line.** Put the main 915 MHz pair under the stern: one full half-wave antenna inside the port skid and one in the crossbar between the skids. Replace two belly pipes with 2.4 and 5 GHz antennas, keep the two port nose probes for the forward radio, and run 49 MHz along the flanks. The SiK radio's 915 MHz antenna goes on the head spines.
 
-**Owner decision (2026-12-28 13:41Z):** SiK antenna on the head spines. The stern stations follow the owner's direction of 13:29Z and stay subject to the motor noise test and the crossbar strength check.
+**Owner decision (2026-12-28 13:41Z):** SiK antenna on the head spines. The stern stations follow the owner's direction of 13:29Z and stay subject to the motor noise test.
 
 **Already decided by the owner (2026-12-28).** No dorsal fin. The aft skids, the crossbars and the exposed belly piping are the preferred homes, for their view of the ground; the head spines (level, pointing aft) were the earlier choice. The starboard nose probe and dish belong to the pitot tube. The 49 MHz wire runs level along the skin. The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
 
@@ -695,7 +695,7 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 | No. | Band and radio | Station (hull frame) | Size | Change to the eye |
 |---|---|---|---|---|
 | 1 | 915 MHz mLRS, River | Inside the port skid, Y 21.5–26.8 in (545–680 mm) | 5.5 in (140 mm), half wave | None |
-| 2 | 915 MHz mLRS, Shepherd | Crossbar, Y 24.4 in (621 mm), athwartships | 3.9 in (100 mm), shortened half wave | A groove, filled |
+| 2 | 915 MHz mLRS, Shepherd | Bore along the crossbar, Y 24.4 in (621 mm), athwartships | 3.9 in (100 mm), shortened half wave | None |
 | 3 | 2.4 GHz, River | Port belly pipe, Y 21.6–24.0 in (549–609 mm) | 2.4 in (61 mm), half wave | Pipe becomes antenna |
 | 4 | 5 GHz, River | Starboard belly pipe | 1.1 in (27 mm), half wave | Pipe becomes antenna |
 | 5 | 2.4 GHz, Shepherd | Lower port nose probe | 1.2 in (31 mm), quarter wave | None |
@@ -718,7 +718,14 @@ Solid carbon rods and plates are different: they do conduct. The skid rod bore e
 - **Pipes.** The two straight pipes are 0.17 in (4.3 mm) across and stand 0.1–0.2 in (3–6 mm) off the belly.
 
 > [!CAUTION]
-> The skids and crossbar are the tail-strike structure (owner decision 2026-10-31, PA12-CF elastic U-frame). The crossbar carries 549 lbf·in (62 N·m) each side [`docs/SKID_FAILURE_MODE_STUDY.md` §6]. A groove in it shall be checked for strength before it is cut. A hard strike can break both 915 MHz mLRS antennas at once.
+> The skids and crossbar are the tail-strike structure (owner decision 2026-10-31, PA12-CF elastic U-frame) [`docs/SKID_FAILURE_MODE_STUDY.md` §9–10]. A rolled strike on one skid is already predicted to break that skid, and it can take both 915 MHz mLRS antennas with it.
+
+**Crossbar: bore it, do not groove it.** The bar is solid, 0.54 × 0.38 in (13.6 × 9.6 mm) [MESH]. A 0.08 in (2 mm) bore printed along its center takes away about 0.1% of its bending stiffness (0.8 of 1,000 mm⁴) and leaves the outside unchanged. A groove would cut the most stressed fibers.
+
+- *Two-skid strike:* the pads at X ±1.6 in (±40 mm) pass the load to the hull at the ends of the bar, so the middle of the bar is lightly loaded. The 549 lbf·in (62 N·m) quoted at 13:35Z belongs to a central strut that was not chosen.
+- *Rolled strike:* the study estimates 629 lbf·in (71 N·m) of torsion, with an ASSUMED lever arm. On this solid bar that is about 36,000 psi (250 MPa) of shear, computed as T / (0.227·a·b²). The material's tensile strength is 84 MPa, so the bar would break with or without an antenna. This adds the crossbar to the parts lost in that case.
+- *Skid cavity:* the planned wall growth, up to 2.9 times near Y 24.4 in (620 mm), narrows the cavity from about 0.55 in (14 mm) to about 0.2 in (5 mm). The wire still fits; the coax and feed need checking.
+- *Pad bolts:* the steel M3 pad bolts sit within about 0.2 in (5 mm) of the skid antenna's feed and will shift its tuning.
 
 ### Tail fan motor
 
@@ -736,7 +743,7 @@ The tail motor is at Y 21.8–24.1 in (553–611 mm), Z 6.5 in (165 mm), right a
 - The real threat is broadband noise from the speed controller's switching, carried on the motor leads. It can hide weak signals, 49 MHz more than 915 MHz. No measured data was found for this motor and controller.
 - The motor's metal body will shift the tuning of antennas this close. Tune them with the motor fitted.
 - So the 49 MHz wire now stops at Y 19.7 in (500 mm), which costs about 2.2 dB (length ratio 415 to 537).
-- **Test:** log the 915 MHz, 2.4 GHz and 49 MHz noise floor with the tail fan off, idling and at full throttle, before any groove is cut. If it rises more than about 10 dB, twist and shield the motor leads, then retest.
+- **Test:** log the 915 MHz, 2.4 GHz and 49 MHz noise floor with the tail fan off, idling and at full throttle, before the parts are printed. If it rises more than about 10 dB, twist and shield the motor leads, then retest.
 
 ### Nose
 
@@ -817,7 +824,7 @@ Common to both SiK options except where noted.
 |---|---|---|
 | Electrical | mLRS 30 dB or more at 1 nmi (1.9 km); SiK needs about 8 dB of relief | Same mLRS; SiK needs about 23 dB of relief |
 | Function | SiK covers 71% of headings at 10° with both spines, 40% with one | SiK covers 78% |
-| Structural | Crossbar groove not checked | Same |
+| Structural | Center bore costs the crossbar about 0.1% of stiffness | Same |
 | Interactions | SiK clear of the tail motor and of a tail strike | A tail strike or motor noise can take all three 915 MHz links |
 | Weight and balance | Not computed; coax to the stern moves mass aft, rerun hover trim | Slightly more aft |
 | Harness and mounting | Shepherd's lead runs from the head to the crossbar across both hull joints | SiK lead also runs aft |
@@ -834,7 +841,7 @@ Stations 1 to 8 as listed, with the SiK radio on the head spines. The stern give
 
 - Noise floor beside the running tail motor.
 - Radio loss through the printed PA12-CF; tuning of every antenna inside plastic and next to metal.
-- Crossbar groove strength; coax loss from the head to the stern.
+- Crossbar in a rolled strike (I_roll not in the ledger); coax loss from the head to the stern.
 - Coupling between the skid and crossbar antennas; SiK power cap.
 - Every antenna part (none is selected or ordered); shadow from wings and nacelles; 49 MHz range.
 - Commo's own station, which sets the SiK and 49 MHz lead lengths.
@@ -849,6 +856,7 @@ Stations 1 to 8 as listed, with the SiK radio on the head spines. The stern give
 
 ### Changelog
 
+- 2026-12-28 13:45Z: crossbar checked: bore instead of groove; wrong 62 N·m load withdrawn.
 - 2026-12-28 13:41Z: owner chose the head spines for the SiK antenna.
 - 2026-12-28 13:35Z: 915 MHz moved to the port skid and crossbar, 2.4 and 5 GHz to the belly pipes (owner direction); motor distances, SiK coupling and the skin data sheet value added; starboard nose dish released to the pitot.
 - 2026-12-28 13:20Z: rewritten with new measurements, renders and coverage; earlier drafts withdrawn.
