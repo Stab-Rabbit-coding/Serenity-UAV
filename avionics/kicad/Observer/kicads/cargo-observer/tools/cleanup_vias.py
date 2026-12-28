@@ -8,6 +8,14 @@ Reads the DRC JSON given as argv[2].  Text-level.  usage: BOARD DRC_JSON
 Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 import sys, re, json
+
+
+def _m(pat, txt):
+    """re.search that fails loudly instead of returning None (mypy union-attr)."""
+    m = re.search(pat, txt)
+    if m is None:
+        raise ValueError(f'pattern {pat!r} not found')
+    return m
 B, D = sys.argv[1], sys.argv[2]
 s = open(B).read(); d = json.load(open(D))
 f = lambda v: f'{v:.6g}'
@@ -19,7 +27,7 @@ drop, seen, moves = set(), set(), []
 # 1. exact duplicates
 for i, (a, b_, k, body) in enumerate(blocks):
     if k != 'via': continue
-    key = (pos(body, 'at')[0], re.search(r'\(net (\d+)', body).group(1))
+    key = (pos(body, 'at')[0], _m(r'\(net (\d+)', body).group(1))
     kk = (round(key[0][0], 3), round(key[0][1], 3), key[1])
     if kk in seen: drop.add(i)
     seen.add(kk)
@@ -52,10 +60,10 @@ for i, (a, b_, k, body) in enumerate(blocks):
         out.append(s[last:a]); last = b_; continue
     if k == 'segment':
         for dp_, kp in moves:
-            for key in ('start', 'end'):
-                for q in pos(body, key):
+            for end in ('start', 'end'):
+                for q in pos(body, end):
                     if near(q, dp_, 0.01):
-                        seg_txt = re.sub(r'\(' + key + r' [\d.\-]+ [\d.\-]+\)', f'({key} {f(kp[0])} {f(kp[1])})', seg_txt, count=1)
+                        seg_txt = re.sub(r'\(' + end + r' [\d.\-]+ [\d.\-]+\)', f'({end} {f(kp[0])} {f(kp[1])})', seg_txt, count=1)
         out.append(s[last:a] + seg_txt); last = b_
 out.append(s[last:])
 s = ''.join(out)

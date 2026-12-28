@@ -14,6 +14,14 @@ import subprocess
 import sys
 import uuid
 
+
+def _m(pat, txt):
+    """re.search that fails loudly instead of returning None (mypy union-attr)."""
+    m = re.search(pat, txt)
+    if m is None:
+        raise ValueError(f'pattern {pat!r} not found')
+    return m
+
 old, board, nets = sys.argv[1], sys.argv[2], set(sys.argv[3].split(','))
 COPPER = ('clearance', 'shorting_items', 'tracks_crossing', 'hole_clearance', 'hole_to_hole',
           'copper_edge_clearance', 'annular_width', 'items_not_allowed', 'solder_mask_bridge')
@@ -26,7 +34,7 @@ def netmap(txt):
 
 def key(kind, body):
     pts = tuple(re.findall(r'\((?:start|end|at) ([\d.\-]+) ([\d.\-]+)\)', body))
-    lay = re.search(r'\(layers? ([^)]*)\)', body).group(1)
+    lay = _m(r'\(layers? ([^)]*)\)', body).group(1)
     return (kind, pts, lay)
 
 
@@ -36,7 +44,7 @@ rev = {v: k for k, v in nb.items()}
 have = {key(m[1], m[2]) for m in ITEM.finditer(sb)}
 add = []
 for m in ITEM.finditer(so):
-    nid = re.search(r'\(net (\d+)\)', m[2]).group(1)
+    nid = _m(r'\(net (\d+)\)', m[2]).group(1)
     if no[nid] not in nets or key(m[1], m[2]) in have:
         continue
     body = re.sub(r'\(net \d+\)', f'(net {rev[no[nid]]})', m[2])

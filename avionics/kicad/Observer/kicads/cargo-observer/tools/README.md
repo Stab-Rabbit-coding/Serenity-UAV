@@ -36,7 +36,8 @@ output; see `docs/attribution_and_licensing.md`.
 | `s2k_echelon.py`, `s2k_c_ctl.py` | RGMII S2K fan-out: A-side vias + B.Cu stubs; C/CTL pin vias inside U2's pin ring |
 | `rg_search.py` | Seeded order search over the RGMII nets (keeps the best board) |
 | `cleanup_vias.py` | Removes stacked / near-duplicate same-net vias and dangling stubs (drill-file hygiene) |
-| `rip_n.py`, `dbg_start.py`, `dbg_near.py` | Rip nets; debug a blocked pair start; list copper near a point |
+| `ripup.py` | Rip-up and reroute: soft-route a blocked net, rip the ordinary signal nets it crosses, reroute all, keep only if DRC improves |
+| `move_fp.py` | Rev U4d: move named footprints by (dx, dy) and rip the copper they strand (U3 0.6 mm north, 2026-12-28) |
 
 See `../trial_cargo_6layer_x2_revU2.md` for the KiCad 9.0.2 SWIG workarounds
 these scripts need.

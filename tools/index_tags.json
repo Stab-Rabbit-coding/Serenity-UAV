@@ -8502,22 +8502,6 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_near.py": {
-      "description": "Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing. MIT license.",
-      "tags": [
-        "avionics-hardware",
-        "pcb-design"
-      ],
-      "archived": false
-    },
-    "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_start.py": {
-      "description": "Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing. MIT license.",
-      "tags": [
-        "avionics-hardware",
-        "pcb-design"
-      ],
-      "archived": false
-    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py": {
       "description": "Python script",
       "tags": [
@@ -8569,6 +8553,14 @@
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py": {
       "description": "Rev U4c K2S RGMII echelon fan-out (2026-12-27).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/move_fp.py": {
+      "description": "move_fp.py BOARD DX DY REF [REF ...] -- move footprints and rip the copper they strand.",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8699,7 +8691,8 @@
       "description": "Seeded order search for the 12 RGMII nets: restore the ripped base, route in a",
       "tags": [
         "avionics-hardware",
-        "pcb-design"
+        "pcb-design",
+        "security"
       ],
       "archived": false
     },
@@ -8711,16 +8704,16 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_n.py": {
-      "description": "Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing. MIT license.",
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_nets.py": {
+      "description": "rip_nets.py BOARD NET [NET...] - remove all tracks/vias of the named nets.",
       "tags": [
         "avionics-hardware",
         "pcb-design"
       ],
       "archived": false
     },
-    "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_nets.py": {
-      "description": "rip_nets.py BOARD NET [NET...] - remove all tracks/vias of the named nets.",
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/ripup.py": {
+      "description": "ripup.py NET [NET ...] -- rip-up and reroute for signal opens the plain router",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -21851,6 +21844,7 @@
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.md",
@@ -24222,8 +24216,6 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/cleanup_vias.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/crtyd.py",
-      "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_near.py",
-      "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_start.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair2.py",
@@ -24231,6 +24223,7 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_fp.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_back.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_c.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/move_via.py",
@@ -24248,8 +24241,8 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/restore_removed.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_conflicts.py",
-      "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_n.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_nets.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/ripup.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side_in3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_c_ctl.py",
@@ -24763,8 +24756,6 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/cleanup_vias.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/crtyd.py",
-      "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_near.py",
-      "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_start.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair2.py",
@@ -24772,6 +24763,7 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_fp.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_back.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_c.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/move_via.py",
@@ -24789,8 +24781,8 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/restore_removed.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_conflicts.py",
-      "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_n.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_nets.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/ripup.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side_in3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_c_ctl.py",

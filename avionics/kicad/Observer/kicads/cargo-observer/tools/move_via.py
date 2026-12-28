@@ -12,6 +12,14 @@ import re
 import sys
 import uuid
 
+
+def _m(pat, txt):
+    """re.search that fails loudly instead of returning None (mypy union-attr)."""
+    m = re.search(pat, txt)
+    if m is None:
+        raise ValueError(f'pattern {pat!r} not found')
+    return m
+
 board, x, y, nx, ny = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
 s = open(board).read()
 pat = re.compile(r'(\(via\s*\(at )' + re.escape(x) + ' ' + re.escape(y) + r'(\))')
@@ -19,7 +27,9 @@ hits = pat.findall(s)
 if len(hits) != 1:
     sys.exit(f'expected exactly one via at {x} {y}, found {len(hits)}')
 m = pat.search(s)
-net = re.search(r'\(net (\d+)\)', s[m.end():m.end() + 300]).group(1)
+if m is None:
+    sys.exit('via pattern vanished')
+net = _m(r'\(net (\d+)\)', s[m.end():m.end() + 300]).group(1)
 s = s[:m.start()] + m.group(1) + f'{nx} {ny}' + m.group(2) + s[m.end():]
 if len(sys.argv) > 6:
     layer, fx, fy, w = sys.argv[6], sys.argv[7], sys.argv[8], sys.argv[9]

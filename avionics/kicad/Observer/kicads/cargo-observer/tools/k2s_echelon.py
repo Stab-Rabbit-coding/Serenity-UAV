@@ -12,12 +12,20 @@ Text-level writes (KiCad 9.0.2 PCB_VIA.SetWidth is a no-op).  usage: BOARD
 Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 import sys, re, uuid
+
+
+def _m(pat, txt):
+    """re.search that fails loudly instead of returning None (mypy union-attr)."""
+    m = re.search(pat, txt)
+    if m is None:
+        raise ValueError(f'pattern {pat!r} not found')
+    return m
 B = sys.argv[1]; s = open(B).read()
 nid = {m.group(2): m.group(1) for m in re.finditer(r'\(net (\d+) "([^"]*)"\)', s)}
 # rip ISO copper in the window
 out, last, n = [], 0, 0
 for m in re.finditer(r'\n\t\((segment|via)\n(.*?)\n\t\)', s, re.S):
-    body = m.group(2); nn = re.search(r'\(net (\d+)', body).group(1)
+    body = m.group(2); nn = _m(r'\(net (\d+)', body).group(1)
     pts = [(float(a), float(b)) for a, b in re.findall(r'\((?:start|end|at) ([\d.]+) ([\d.]+)', body)]
     if nn in (nid['ISO_GND_485'], nid['ISO_3V3_485']) and any(232.5 <= x <= 236.8 and 163.3 <= y <= 167.0 for x, y in pts):
         out.append(s[last:m.start() + 1]); last = m.end(); n += 1
@@ -45,9 +53,9 @@ def via(p, n):
             f'\t\t(net {n})\n\t\t(uuid "{uuid.uuid4()}")\n\t)\n')
 add = ''
 for net, (px, (vx, vy), L, ax) in JOBS.items():
-    n = nid[net]
+    net_id = nid[net]
     knee = (px, 162.7)
-    add += seg((px, Y0), knee, 'F.Cu', n) + seg(knee, (vx, vy), 'F.Cu', n) + via((vx, vy), n)
+    add += seg((px, Y0), knee, 'F.Cu', net_id) + seg(knee, (vx, vy), 'F.Cu', net_id) + via((vx, vy), net_id)
     pl = PATHS.get(net, [(vx, vy), (ax, vy)])
     for a, b_ in zip(pl, pl[1:]):
         add += seg(a, b_, L, n)
