@@ -1,4 +1,4 @@
-# trial_cargo_6layer_x2_eth_rev2: Ethernet chain re-placement and CSI reroute (2026-12-27)
+# trial_cargo_6layer_x2_revU2: Ethernet chain re-placement and CSI reroute (2026-12-27)
 
 This board is derived from `trial_cargo_6layer_x2_routed.kicad_pcb`. The parent
 files are unchanged. Placement, rip-up and routing were done by Claude Opus 5.5
@@ -12,7 +12,7 @@ decisions:
 Revision history of this file:
 
 - Rev 2a (commit 4b30ef000): placement, OUT chip-side pairs, single-ended line side.
-- Rev 2b (this text): CSI lanes rerouted off U2's west edge, IN chip-side pairs
+- Rev U2b (this text): CSI lanes rerouted off U2's west edge, IN chip-side pairs
   routed and tuned, U_SOM A37 GND fan-out shortened. Rev 2a's "IN pairs open"
   blocker section is withdrawn.
 
@@ -125,15 +125,15 @@ existing via at (242.745, 155.595). This freed a CSI exit.
   inner pads removed returns an empty shape on In2/In3, but DRC still sees the
   barrel.
 - `emit_pair.py`:
-  - the leg between two via pairs now reads the previous pair;
-  - added the horizontal (W) transformer split;
-  - added the GEN fan-stub approach;
-  - added the via-size patch with zone refill.
+    - the leg between two via pairs now reads the previous pair;
+    - added the horizontal (W) transformer split;
+    - added the GEN fan-stub approach;
+    - added the via-size patch with zone refill.
 - `pair_astar.cpp`:
-  - via pairs exit only straight on or straight back, because a 45° exit made
-    P and N cross at the vias;
-  - new optional `start_run` parameter (the run credit at the start). ETH uses
-    min_run; GEN starts use 0, which stops the miter folding back at the pad.
+    - via pairs exit only straight on or straight back, because a 45° exit made
+      P and N cross at the vias;
+    - new optional `start_run` parameter (the run credit at the start). ETH uses
+      min_run; GEN starts use 0, which stops the miter folding back at the pad.
 - `do_pair2.py`: paints the pair's own transformer pads as obstacles. Without
   this, IN_RX placed its N via on its own P pad.
 - `do_pair_gen.py` (new): generic pad-to-pad pair router with T-branches.
