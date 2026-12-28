@@ -724,6 +724,12 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 
 Per the WBS, two flank wires with posts at 4.7 in (120 mm) and 22.8 in (580 mm) from the nose. The shoulder height is still unset (`rcrs49_wire_post.scad` header), so E is drawn at the widest point, Z 8.6 in (217 mm), as an ASSUMPTION. The WBS recommends Z of at least 2.6 in (65 mm) in the door span; that door is retired, so the rule needs recheck. A 455–620 mm bar or wire is about λ/10 at 49 MHz (λ = 20.1 ft (6.12 m)); the antenna is electrically short and its range is not computed here. Counterpoise (copper wire versus carbon keel) is still the open WBS Step 4 decision.
 
+### Added 2026-12-28 (owner suggestions, not yet drawn on the figure)
+
+- **F — socket antennas in place of spines.** Two spines become short antennas on sockets. Which spines is open: the back-of-head row S (about 0.16 in (4 mm) tall, Y 11.6–12.4 in (295–315 mm)) or the longer port-side spines at Y 3.1–4.4 in (78–112 mm), Z 9.4–10.2 in (240–258 mm), which are beside the pack hatch (measured by hull point scan). The second set sits next to a roof hatch, so it breaks the no-antenna-near-the-hatch rule unless the owner waives it.
+- **G — replace one or both port nose probes.** The mesh shows two thin probes on the port side only: upper at Z 8.0 in (203 mm), lower at Z 7.8 in (197 mm), each reaching from the nose to about Y 2.0 in (52 mm) (measured by hull point scan; the starboard side has one short pod). They sit forward of the pack bay, away from the hatch, in clear air. They are thin (not yet measured), so an antenna there must match the probe outline to keep the canonical shape. This is the best canonical fit found so far; the part (a 2.4/5 GHz whip or a 915 MHz loaded whip) is not selected.
+- **E revised — 49 MHz wire run along the skin.** Owner prefers the wire along the skin. A groove or surface-bonded wire on each flank removes the posts and the door-swing rule; it is still short against λ and its range is not computed. Shoulder height and counterpoise remain open.
+
 ### Recommendation
 
 **A**, with D run in parallel. It keeps the antennas in clear air, uses the fin that already exists, and avoids betting range on an unmeasured skin. The 915 MHz patch makes it A2.
