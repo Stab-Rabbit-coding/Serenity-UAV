@@ -81,6 +81,7 @@ that review.
 - Mass: 15.09 lbm (6,843 g) in hover, 15.55 lbm (7,052 g) heaviest. This close-out adds none.
 - Clearances: no new clearance or keep-out was set. Standoff audit: nothing to list.
 - Losses: not changed.
+- Burndown: subsystem files 722 open before this close-out, 709 after; root 665 before, 638 after.
 
 ## Close-out steps
 
