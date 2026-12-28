@@ -673,6 +673,83 @@ Two cycles, each by an independent reader with fresh context.
 Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ one_frame+ one_keyed+`, then
 `tools/brief_h5_pack_access.py`, then `tools/brief_h5_fig.py`.
 
+## Brief H6 — Where the TACCO and 49 MHz antennas go (2026-12-28)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED.** This brief is not a substitute for a qualified engineer. A qualified person shall review every result before it is applied to a system that carries risk to life or safety.
+
+**Status: DRAFT — UNDER REVIEW.** The fresh-context adversarial review has not run (no reviewer was authorized in this thread). Treat every recommendation below as unreviewed.
+
+**Question (BAYA-FWD-11).** Where do the 915 MHz (mLRS), 2.4 GHz (ZigBee) and 5 GHz (Wi-Fi) TACCO antennas go, and where does the 49 MHz wire run? No airborne antenna part is in `current-specification/bom_revU.csv`. If nothing is decided, the three MMCX leads cannot be cut to length and the hull cannot be closed.
+
+**Already in force.** No antenna on either roof hatch (Reep). Skin stays 0.079 in (2.0 mm) interim (2026-12-27). Brief H5 rule: place any fin aft of Y 12.6 in (320 mm). Look for canonical spots first (Reep 2026-12-28 11:57Z). 49 MHz wire runs on the flanks (WBS 2026-06-22).
+
+![Antenna stations rendered on the forward hull](figures/brief_h6_antennas.png)
+
+*Figure: top and port views of `head_cargo_shell24_2mm_merged_hatch.stl`. Regenerate with `python3 tools/brief_h6_antenna_fig.py` (needs the hull tarballs unpacked). Envelopes only.*
+
+### Canonical spots examined
+
+| Spot | Where (measured on the hull mesh) | Verdict |
+|---|---|---|
+| S, spine row on the back of the head | Y 11.6–12.4 in (295–315 mm), arc over X ±1.8 in (±45 mm), about 0.16 in (4 mm) tall (height-scan heuristic, unverified) | Too small to carry an antenna; keep as the canonical landmark and place the fin aft of it |
+| H, spines beside the pack hatch | Y 3.3–4.3 in (84–110 mm), about 0.55 in (14 mm) rise | Beside the hatch and a short ground plane; not used |
+| Existing dorsal fin A | 0.79 × 0.16 × 1.38 in (20 × 4 × 35 mm), Y about 13.0 in (330 mm) | Unplaced until now; aft of the spines and past the Brief H5 limit |
+
+### Options
+
+- **A — all three outside on the dorsal fin.** 2.4/5 GHz on the fin as it is. 915 MHz needs a longer fin (A2, 3.5 in (90 mm) long, 0.16 in thick) to carry a flat patch; the Ezurio FlexPIFA EFB9020A3S-15MHF1 is 3.5 × 1.6 × 0.24 in (88 × 40 × 6.2 mm).
+- **B — 915 MHz inside the roof, 2.4/5 GHz on the fin.** Patch under the roof at Y about 12.9 in (328 mm). Clearance against the N2/N4 hangers and feeds is NOT checked.
+- **C — 915 MHz at a tail-end station** aft of Y 17.2 in (436 mm), 2.4/5 GHz on the fin. Adds a long coax run past the GNSS cups.
+- **D — measure a PA12-CF20 coupon first**, then choose A, B or C. Delays the hull close until the coupon is printed and measured.
+
+### Checks (avionics set plus canonical shape)
+
+| Check | A | B | C | D |
+|---|---|---|---|---|
+| Electrical (RF) | Clear air path; no skin loss | Skin loss unquantified (see below) | Clear air path; longer coax, loss not computed | Closes the unknown |
+| Function | 88 mm patch does not fit the 20 mm fin, so A2 is required | Patch fits under the roof by envelope | Fits by envelope | As chosen |
+| Structural | Longer fin is a new bonded cantilever; not analyzed | None added | New station mount; not analyzed | None until chosen |
+| Interactions | Fin sits aft of S and forward of the GNSS cups (Y 393–431 mm) | Hangers/feeds unchecked | Near tail SMA stations | n/a |
+| Weight and balance | Not computed | Not computed | Not computed | Not computed |
+| Harness/mounting fit | Three MMCX jacks, short leads | Short lead for 915 | Longest lead | n/a |
+| Thermal | No effect expected (ASSUMED) | Patch in the closed roof; not assessed | No effect expected (ASSUMED) | n/a |
+| Canonical shape | A: none. A2: changes the fin outline | None outside | Adds an external station | n/a |
+
+**RF through the skin (cited).** The only source found is Polymers 2023 (PMC10748082): a 2 mm printed Markforged Onyx (chopped carbon nylon) sample, 0.03–3 GHz, with no continuous fiber. It reports loss "below 10 dB" over the full range and gives no figure at 915 MHz or 2.4 GHz and nothing at 5 GHz. PA12-CF20 was not measured. Range scales as 10^(loss/20): 3 dB leaves 0.71 of range, 6 dB leaves 0.50, 10 dB leaves 0.32. The 10 dB figure is an upper bound, not a measurement of our skin.
+
+**Verified part data.** Ezurio FlexPIFA: 902–928 MHz, peak gain −0.1 dBi, efficiency better than −3.6 dB, characterized on 1.5 mm polycarbonate. Abracon ACAR0301-SW2: chip antenna, 2.4/5 GHz, needs a matched PCB. Taoglas GW.71.5153: external hinged dipole, 2.4 GHz efficiency 72.7–77.6 %, 5 GHz up to 82.3 %. Shortlist: `/mnt/project-files/theme-h/antennas/BAYA-FWD-11-antenna-shortlist.md`. Nothing is ordered.
+
+### 49 MHz wire (shown as E, not part of the choice)
+
+Per the WBS, two flank wires with posts at 4.7 in (120 mm) and 22.8 in (580 mm) from the nose. The shoulder height is still unset (`rcrs49_wire_post.scad` header), so E is drawn at the widest point, Z 8.6 in (217 mm), as an ASSUMPTION. The WBS recommends Z of at least 2.6 in (65 mm) in the door span; that door is retired, so the rule needs recheck. A 455–620 mm bar or wire is about λ/10 at 49 MHz (λ = 20.1 ft (6.12 m)); the antenna is electrically short and its range is not computed here. Counterpoise (copper wire versus carbon keel) is still the open WBS Step 4 decision.
+
+### Recommendation
+
+**A**, with D run in parallel. It keeps the antennas in clear air, uses the fin that already exists, and avoids betting range on an unmeasured skin. The 915 MHz patch makes it A2.
+
+**Strongest case against.** A2 lengthens a visible outside part, so it touches the canonical shape and adds an unanalyzed cantilever; and B hides everything, if a coupon shows the skin loses 3 dB or less.
+
+### Still unverified
+
+- PA12-CF20 loss at 915 MHz, 2.4 GHz and 5 GHz (coupon).
+- Molex 206764-0050 datasheet (download failed); jack and lead data unread.
+- Inside-roof clearance for B against N2/N4 hangers and feeds.
+- Spine heights (heuristic scan); fin cantilever strength; weight and CG effect of A2.
+- 49 MHz shoulder height, counterpoise, and range.
+- Adversarial review (pending).
+
+### Changelog
+
+- 2026-12-28: drafted; adversarial review pending.
+
+### What each option commits us to
+
+- **A:** draw A2 (or an alternate 915 part), a fin joint, coax leads to the fin.
+- **B:** a clearance check inside the roof, plus the skin coupon.
+- **C:** a tail station mount and the longest lead.
+- **D:** print and measure a coupon, then choose.
+
 ## Brief S7-FM5 — Capture the pawl-spring preload adjuster (2026-12-20)
 
 > **WARNING — ENGINEERING REVIEW REQUIRED.** This brief recommends; it does not decide. Every
