@@ -90,18 +90,19 @@ LIMIT_FACTOR = 4.0                  # 3 g gust + 1 g maneuver
 ULTIMATE_FACTOR = 1.5
 
 # --- spar section ----------------------------------------------------------
-# REV T1 (2026-08-29, plan 003 KTD1/KTD4): the spar is a FIXED 20 x 16.3 mm
-# roll-wrapped CARBON FIBRE tube, not the Rev R2 8 x 1.5 rotating 4130 shaft.
+# REV T1 (2026-08-29, plan 003 KTD1/KTD4): the spar is a FIXED 20 x 18 mm
+# roll-wrapped CARBON FIBRE tube (bore 16.3 until 2026-12-28; REF-MAT-022),
+# not the Rev R2 8 x 1.5 rotating 4130 shaft.
 # Three things change together and they are not independent:
 #
-#   * SECTION.  Z goes 42.6 -> 438.9 mm^3, a 10.3x increase, because the tube
+#   * SECTION.  Z goes 42.6 -> 270.1 mm^3, a 6.3x increase, because the tube
 #     is now sized by the WIRE BUNDLE it carries (tools/spar_bundle_fit.py),
 #     not by the torque it transmits.  It transmits none: the nacelle pivots
 #     on its own trunnion ring, so the spar carries bending only.
 #   * MATERIAL.  CF was rejected in TILT_SPAR_ANALYSIS.md SS3.5 on a FUNCTIONAL
 #     gate -- "delaminates at a keyway" -- not on strength.  A fixed spar has
 #     no keyway and no bearing journal, so that gate does not apply and CF's
-#     mass advantage becomes available: 67.5 g/pair against 96.2 g for the
+#     mass advantage becomes available: 30.0 g/pair against 96.2 g for the
 #     steel it replaces, i.e. the bigger spar is also the LIGHTER one.
 #   * LOAD PATH.  See report_spar_carrythrough_joint().
 #
@@ -110,11 +111,11 @@ ULTIMATE_FACTOR = 1.5
 # the repo still has no ASTM D3039/D695 certificate for any CF stock (plan 003
 # DEP-1; REFERENCES.md "requires verification").  Do not quote the FOS below
 # as qualified.
-SPAR_OD, SPAR_ID = 20.0, 16.3
+SPAR_OD, SPAR_ID = 20.0, 18.0
 SPAR_I = math.pi * (SPAR_OD ** 4 - SPAR_ID ** 4) / 64.0    # mm^4
 SPAR_Z = SPAR_I / (SPAR_OD / 2.0)                          # mm^3
 SPAR_ALLOW = 300.0                  # MPa -- REQUIRES VERIFICATION (DEP-1)
-SPAR_RHO = 1.60e-3                  # g/mm^3, roll-wrapped CF
+SPAR_RHO = 1.45e-3                  # g/mm^3, 86.5 g/m over 59.7 mm^2 [REF-MAT-022]
 
 # Superseded Rev R2 section, retained so the comparison in the report is
 # against a real previous figure rather than a remembered one.

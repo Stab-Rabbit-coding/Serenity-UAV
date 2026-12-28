@@ -59,7 +59,7 @@ TILT_MIN, TILT_MAX = -5.0, 135.0                 # deg, 0 = duct axis horizontal
 # 4 x 10 AWG circumscribed (WING_ATTACH_INTERFACE 2.3)
 BUNDLE_D = 13.28
 CLEARANCE = 1.5                                  # radial, so the bundle can twist
-SPAR_OD, SPAR_ID = 20.0, 16.3
+SPAR_OD, SPAR_ID = 20.0, 18.0
 BRG_OD, BRG_ID, BRG_W = 32.0, 20.0, 14.0         # 2 x 6804-ZZ [REF-BRG-002], one envelope
 HULL_SHELLS = ("fuselage/head_shell24_2mm_repaired.stl",   # published in the hull frame
                "fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",

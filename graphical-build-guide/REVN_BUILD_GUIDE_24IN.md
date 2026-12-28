@@ -210,7 +210,7 @@ wherever one exists; it is the same part in its leg-local frame.
 | Part | Material | Dimension | Notes |
 |------|----------|-----------|-------|
 | Keel | CF flat bar 6×3 mm, 2 lap-spliced segments | See Phase 1 step 1 | Bar oriented 3 mm lateral (X) × 6 mm vertical (Z) |
-| Wing spars | Roll-wrapped CF tube 20 mm OD × 16.3 mm ID (`SPAR-CF-20X16`) | 2. The stub shall stand **0.81 in (20.5 mm)** proud of the wing-tip face (`SPAR_TIP_PROTRUSION_64N`, `wings_s1223_revo.scad`). Overall cut length: **UNVERIFIED** (the OD-17 joint shift lengthened it; derive it from the baked assembly, WBS NAC-64-SPAR-LEN) | **Fixed, bonded wing member**, not a rotating shaft (Rev T1) |
+| Wing spars | Roll-wrapped CF tube 20 mm OD × 18 mm ID, Easy Composites CFT-WF-20-18-1 (`SPAR-CF-20X16`) | 2. The stub shall stand **0.81 in (20.5 mm)** proud of the wing-tip face (`SPAR_TIP_PROTRUSION_64N`, `wings_s1223_revo.scad`). Overall cut length: **UNVERIFIED** (the OD-17 joint shift lengthened it; derive it from the baked assembly, WBS NAC-64-SPAR-LEN) | **Fixed, bonded wing member**, not a rotating shaft (Rev T1) |
 | Tilt drive shafts | Steel tube 4 mm OD × 0.5 mm wall (`SHAFT-TILT-4MM`) | 2 × ~250 mm (9.8 in) | Fuselage worm wheel to the trunnion pinion; runs in bronze bushings (`BUSH-TILT-4MM`) |
 | Tilt pinions, 14T | **Brass or steel, machined, NOT printed** (`airframe/openscad/wings/wing_tilt_pinion.scad`; geometry in `wings/wing_tilt_pinion_{port,stbd}.stl`) | 1 per side | A printed pinion falls short of the ≥ 76 MPa allowable (`docs/NACELLE_64MM_VERIFICATION.md` §5c). `PINION-TILT-14T`. Cross-drill for its retaining spring pin (Phase 3). |
 | A1b backbone cheeks | CF quasi-isotropic plate 1/8 in (3.2 mm) (`LG-A1B-CF-CHEEK`) | 8, waterjet | 2 per leg |
@@ -496,6 +496,8 @@ Printed parts are listed in the Phase 0 Print Schedule. Per aircraft:
 | #2-56 brass heat-set insert, ESC cover bosses | 44 | `INSERT-256-BRASS-ESC` | Into the 0.276 in (7.0 mm) bosses |
 | FOD screen, no-see-um mesh | 4 | `MESH-FOD-NOSEEUM` | 1 per power-bay cooling inlet (A power and B power, 2 per nacelle), bonded at the rim only; inlet location on the H1 housings UNVERIFIED |
 | 10 AWG feed wire, Daburn 2617/10 | 4 conductors per side | `WIRE-10AWG` | 0.207 in (5.30 mm) OD |
+| Copper foil tape, 3M 1125, 2 in wide | 7 in (178 mm) | `TAPE-CU-1125` | Noise foil on the feeds, step 2A-5a |
+| Polyimide tape, 1/2 in wide | 1 roll | `TAPE-PI-05` | Under and over the foil, step 2A-5a |
 | West System 105/206 epoxy | — | — | Trunnion flange bond and ring magnet |
 | Wire sleeve 8 mm | ~500 mm | — | Bundle ESC + motor leads |
 
@@ -585,7 +587,7 @@ nacelle carries **4 conductors** (2 ESCs × + and −) of `WIRE-10AWG`.
 | Leg | Path | Status |
 | --- | --- | --- |
 | 1 | PDB `J_ESCn` in the fuselage → wing root → spar mouth | **OPEN: wing-side route not yet drawn** (WBS WA-R10 wing side) |
-| 2 | Through the bore of the **fixed** 20 mm CF spar. The 16.3 mm ID bore lets the 4-wire bundle (0.52 in (13.28 mm) circumscribed) twist through the tilt sweep instead of flexing across an arc | `airframe/wings-nacelles/WBS.md` SPAR-20-1/-2 |
+| 2 | Through the bore of the **fixed** 20 mm CF spar. The 18 mm ID bore lets the 4-wire bundle (0.52 in (13.28 mm) circumscribed) twist through the tilt sweep instead of flexing across an arc | `airframe/wings-nacelles/WBS.md` SPAR-20-1/-2 |
 | 3 | Spar tip → the trunnion's bend chamber → the nacelle **10 AWG disconnect bay** (pod Z 57.6 mm) through the four drawn pod wire channels | Drawn, WA-R10 closed 2026-11-11 |
 | 4 | Disconnect bay → each ESC bay, strain-relieved | Pod channels drawn; lengths per build |
 
@@ -595,6 +597,35 @@ ring terminal under a brass nut (torque UNVERIFIED: contact resistance sets the 
 > **CAUTION:** Leg 1 has no drawn route. Before you cut leads, measure the actual run from the PDB
 > through the spar to each ESC and confirm it is within the 300 mm (11.8 in) branch limit, and that
 > nothing chafes at the trunnion through the full −5° to 135° commanded travel.
+
+**2A-5a. Wrap the feeds in foil (DRAFT, not bench-verified; owner 2026-12-28).** The foil cuts the
+speed controller noise that reaches the 49 MHz antenna wires (Brief H6,
+`docs/THEME_H_DECISION_BRIEFS.md`). Wrap each side's bundle before it goes into the spar. The foil
+covers about 3.5 in (89 mm): from the power module end, through the spar's inboard mouth, to the wing
+root.
+
+1. Bundle the four feeds. Keep the signal leads (nav light, servo) outside the foil.
+2. Mark the wing root on the bundle. Wrap the bundle in polyimide tape, half lapped, from the power
+   module end to 1/4 in (6 mm) past the mark.
+3. Cut a strip of copper foil tape 1.9 in (48 mm) wide and 3.5 in (89 mm) long. Fold 1/8 in (3 mm) of
+   one long edge under, so that copper touches copper at the seam. The tape's adhesive does not
+   conduct.
+4. Wrap the foil once around the bundle, with the seam running lengthwise. Stop it at the wing root
+   mark. The feeds twist outboard of there as the nacelle tilts, and foil would crack.
+5. Solder a short ground lead to the foil at the power module end, on the strip before you wrap it.
+   Connect it to power ground there. Leave the wing end unconnected.
+6. Cover the foil with polyimide tape, half lapped, 1/4 in (6 mm) past both ends. No copper shall
+   show: the carbon spar conducts.
+7. Check the size: no more than 0.55 in (14.0 mm) across. The spar bore is 0.709 in (18 mm).
+8. Slide the bundle in from the inboard mouth. Lay the signal leads on its flats. Do not put foil or
+   tape on the outside of the spar, where it is bonded and clamped.
+
+- [ ] A meter shows no connection between the foil and the spar, or between the foil and any feed's
+  positive conductor, and shows a connection from the foil to power ground.
+- [ ] The nacelle turns through its full tilt with no tape or foil moving at the wing root.
+
+> **CAUTION:** Bare foil that touches a damaged positive feed shorts the battery. If the outer tape or
+> a wire jacket is cut, strip the wrap and start again.
 
 **2A-6. Install the ESCs and close the bays.** Each pod has four bays: ESC A power, ESC A logic,
 ESC B power and ESC B logic, each closed by its own printed cover (all four are H1 canonical-styled
@@ -1109,7 +1140,7 @@ Ref: `docs/CARGO_WINCH_SPECIFICATION.md`.
 
 | Component | Spec | Analysis |
 |-----------|------|----------|
-| Wing spar | Fixed, bonded CF tube 20 mm OD × 16.3 mm ID (`SPAR-CF-20X16`, Rev T1) | `docs/TILT_SPAR_ANALYSIS.md` §3.6; root joint splits shear (socket) and moment (bonded root flange), `docs/structural_analysis.md` §7.3 |
+| Wing spar | Fixed, bonded CF tube 20 mm OD × 18 mm ID (`SPAR-CF-20X16`, Rev T1) | `docs/TILT_SPAR_ANALYSIS.md` §3.6; root joint splits shear (socket) and moment (bonded root flange), `docs/structural_analysis.md` §7.3 |
 | Keel | CF flat bar 6×3mm | Carries fuselage bending; adequate for 24-inch hull at <5g maneuver |
 | Tilt bearings | 2 × 6804ZZ per trunnion (20 × 32 × 7 mm, C0r 2.45 kN [REF-BRG-002]), concentric with the spar | The load per bearing in `docs/NACELLE_64MM_VERIFICATION.md` §5b was computed for the retired 6704ZZ pair; re-run it for the 6804ZZ stack (WBS NAC-64-TRUN-C0) |
 | Foam fill | 2 lb/ft³ closed-cell PU | Provides hull rigidity, crash absorption; adds ~0.397 lbm (~180 g) to total AUW |

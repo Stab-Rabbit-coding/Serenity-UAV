@@ -4,7 +4,8 @@
 Casts rays from each station over all headings and depressions against the published hull and
 landing gear meshes. Level flight. Heading 0 = ground station dead ahead, 90 = to starboard, 180
 = astern. Blocked rays count as no signal, which is pessimistic at 915 MHz (12.9 in wave, bends
-round the hull). Wings, nacelles and payload are NOT modeled; the landing gear is. Pattern =
+round the hull). Landing gear, wings and nacelles (cruise, or hover with --hover) are modeled; the
+payload is not. Pattern =
 short dipole, sin(angle off the wire); belly patch = cos(angle off straight down).
 """
 import json
@@ -46,6 +47,7 @@ SETS = {
     "915 MHz, both skids + crossbar": ["915 port skid", "915 stbd skid", "915 crossbar"],
     "915 MHz, port spine + crossbar": ["915 port spine", "915 crossbar"],
     "2.4 GHz, belly pipe": ["2.4 belly pipe"],
+    "5 GHz, belly pipe": ["5 belly pipe"],
     "2.4 GHz, forward bar": ["2.4 forward bar"],
     "2.4 GHz, pipe + forward bar": ["2.4 belly pipe", "2.4 forward bar"],
     "2.4 GHz, nose probe + pipe": ["2.4 port probe", "2.4 belly pipe"],
@@ -75,6 +77,25 @@ def own_feature(name, p, c):
     return False
 
 
+def wings_and_nacelles(hover):
+    """Wings and nacelles; hover swings the nacelle 90 deg about the spar (Y 339.4, Z 146.85)."""
+    tris = []
+    for side in ("port", "stbd"):
+        for f, tilts in ((f"wings/wing_{side}_s1223_revo.stl", False),
+                         (f"nacelles/nacelle_{side}_64mm.stl", True),
+                         (f"nacelles/nozzles/nacelle_nozzle_assembly_64mm_{side}_preview.stl",
+                          True)):
+            v = np.fromfile(STL.parent / f, offset=84, dtype=np.dtype(
+                [("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]))["v"].copy()
+            if hover and tilts:
+                dy, dz = v[..., 1] - 339.4, v[..., 2] - 146.85
+                v[..., 1], v[..., 2] = 339.4 + dz, 146.85 - dy
+            tris.append(v)
+    raw = np.concatenate(tris)
+    return BVHTree.FromPolygons(raw.reshape(-1, 3).tolist(), np.arange(
+        3 * len(raw)).reshape(-1, 3).tolist(), all_triangles=True)
+
+
 def main():
     trees = []
     for f in ("head_cargo_shell24_2mm_merged.stl", "middle_rear_shell24_2mm_merged.stl",
@@ -83,6 +104,7 @@ def main():
             [("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]))["v"]
         trees.append(BVHTree.FromPolygons(raw.reshape(-1, 3).tolist(), np.arange(
             3 * len(raw)).reshape(-1, 3).tolist(), all_triangles=True))
+    trees.append(wings_and_nacelles("--hover" in sys.argv))
     gain = {}
     for name, (c, axis) in STATIONS.items():
         rows = []

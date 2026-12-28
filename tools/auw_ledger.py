@@ -366,6 +366,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "WIRE-6AWG": (1, WIRE_ST),
     "WIRE-10AWG": (1, ((X_CL, 338.0, 148.0),
                        "MEASURED run: spar axis and tools/fuselage_feed_route.py")),
+    "TAPE-CU-1125": (1, ((X_CL, 339.4, 146.8), "spar axis at the wing roots (Brief H6 foil)")),
+    "TAPE-PI-05": (1, ((X_CL, 339.4, 146.8), "spar axis at the wing roots (Brief H6 foil)")),
     "WIRE-28AWG-STP": (1, ((X_CL, 345.7, 170.0), "ESTIMATE: full-length signal run")),
     "WIRE-26AWG-NSV-PWR": (2, WIRE_ST),                # nozzle-servo power pair, per nacelle
     "CONDUIT-PTFE": (0, ((X_CL, 345.7, 170.0), "retired 2026-12-27: laced bundle")),
@@ -763,10 +765,10 @@ def nacelle_items() -> list[Item]:
     # moved joint's collar boss, so the 20.8 g "render delta" is measured in the roll-up above and
     # is retired here.  The 0.91 in (23 mm) of extra CF spar is NOT in the BOM yet (SPAR-CF-20X16
     # is priced at ~173 mm installed, before the shift): it stays as an ESTIMATE until S6 updates
-    # that row (29.1 g / 173 mm x 23 mm = 3.9 g per side).
+    # that row (86.5 g/m [REF-MAT-022] x 23 mm = 2.0 g per side).
     for side, p in PIVOT.items():
         items.append(Item(f"OD-17 spar extension {side} (23 mm CF)", "NACELLE",
-                          3.9, p, None,
+                          2.0, p, None,
                           "ESTIMATE pending the S6 SPAR-CF-20X16 length update", "NACELLE"))
     return items
 

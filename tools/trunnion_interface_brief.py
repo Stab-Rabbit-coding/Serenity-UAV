@@ -56,7 +56,7 @@ PAD_U = 18.5                                      # wing tip pad face, part u
 TIP_FACE_U = PAD_U + 2.0                          # wing tip face (TIP_PAD_PROUD 2.0)
 BOLT_D_NOW, BOLTS_NOW = 45.5, (175.0, 255.0, 335.0)
 SHAFT_R = math.hypot(25.6, 2.2391)
-SPAR_OD, SPAR_ID = 20.0, 16.3
+SPAR_OD, SPAR_ID = 20.0, 18.0
 # #4-40 / #2-56 (airframe/openscad/fasteners_sae.scad; insert bores ASSUMED there)
 F440 = dict(major=0.112 * IN, clear=0.1285 * IN, insert=0.159 * IN, insert_l=0.135 * IN,
             head_d=0.183 * IN, head_h=0.112 * IN)

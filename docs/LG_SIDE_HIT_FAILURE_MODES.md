@@ -38,6 +38,9 @@ Mass: heaviest ledger case 6.253 kg (13.79 lbm), CG (0.6, 353.9, 157.3).
 | 90° (hover) | 23.8° | nozzle region, (275.9, 318.2) | 46 / 202 |
 | 135° | 27.6° | (269.1, 300.4) | 34 / 187 |
 
+> [!CAUTION]
+> **Correction, 2026-12-28.** This table used `nacelle_port_64mm.stl` alone, without the nozzle. With the built nozzle (`nacelle_nozzle_assembly_64mm_port_preview.stl`) the nozzle tip touches first in a pure roll about the aft foot center: at **12.3°** with the nacelle vertical (tip Z 1.2 in (29.9 mm), X 11.25 in (285.8 mm)) and about 20° at 45° of tilt. At 0° the shell still leads. The nozzle, not the shell, takes the side hit in hover. The Case B loads and the arms above shall be rerun with the nozzle fitted (LG-29).
+
 At every co-strike bank the hull, gear box and wing stay **75–84 mm clear**: the nacelle and the feet are the only contacts.  The side tip-over angle is 37.4°, so a 0° co-strike happens only just short of tip-over.
 
 ## 3. Results

@@ -21,7 +21,7 @@ blocked on hollowing the pod; see §4.4 and §6 OI-8.
 
 Rev S1e changes what the spar *is*. Through Rev R2 the tilt spar was a rotating
 drive shaft that happened to pass through the wing on two bearings; the wing was
-a fairing threaded onto it. Under Rev S1e the spar is a **fixed 20 × 16.3 mm
+a fairing threaded onto it. Under Rev S1e the spar is a **fixed 20 × 18 mm
 carbon-fibre tube bonded into the wing over its full span**, and it is the
 wing's primary bending member.
 
@@ -70,13 +70,16 @@ sUAS under Part 107, which imposes no structural certification basis), AUW
 
 ### 2.2 Spar section
 
-20 mm OD × 16.3 mm ID roll-wrapped carbon fibre:
-`I = 4,389 mm⁴`, `Z = 438.9 mm³`, `A = 105.5 mm²`, 14.5 g (0.032 lbm) over the
-85.7 mm wing span, 29.1 g (0.064 lbm) over the full 173 mm installed run.
+20 mm OD × 18 mm ID roll-wrapped carbon fiber, Easy Composites CFT-WF-20-18-1
+(owner 2026-12-28) [REF-MAT-022]:
+`I = 2,701 mm⁴`, `Z = 270.1 mm³`, `A = 59.7 mm²`, 7.4 g (0.016 lbm) over the
+85.7 mm wing span, 15.0 g (0.033 lbm) over the full 173 mm installed run.
 
 Bending at the ultimate root moment, **cantilever bound** (the whole moment
 taken by the spar alone, not shared with the skin):
-`σ = 33.28 MPa`, **FOS 9.0** against the 300 MPa cross-ply stand-in.
+`σ = 54.1 MPa`, **FOS 5.5** against the 300 MPa cross-ply stand-in. With the load at the tip bearing,
+88.0 mm out, the moment is 17.84 N·m: `σ = 66.0 MPa`, **FOS 4.5**
+(`tools/wing_spar_carrythrough.py`). Use the lower figure.
 
 > **The allowable is not verified.** 300 MPa is the same conservative stand-in
 > `tools/wing_spar_carrythrough.py` uses for the CF thwart plate, carried over
@@ -89,7 +92,8 @@ The bore is sized by **wire volume, not torque**. Four 10 AWG conductors at
 Ø5.5 mm circumscribe a **13.28 mm** circle — the exact 4-circle packing ratio
 `1 + √2` [REF-MATH-001], computed in `tools/spar_bundle_fit.py`. With 1.5 mm
 radial clearance so the bundle can twist through the tilt sweep, the minimum
-bore is **16.28 mm**, hence 20 × 16.3.
+bore is **16.28 mm**. The chosen tube has 18 mm, which leaves more room. The
+Ø16.3 wire hole in the hull at the inboard mouth is unchanged: break its edge.
 
 > **The 5.5 mm wire OD is an assumption**, not a measurement:
 > `current-specification/bom_revS.csv` records no OD for `WIRE-10AWG`
@@ -111,7 +115,7 @@ the cargo bay bounds the socket depth, and a socket's capacity goes as 1/L².
 ```mermaid
 graph LR
   N["nacelle<br/>115.1 N ultimate"] --> T["wingtip trunnion<br/>on the nacelle"]
-  T --> S["fixed 20 x 16.3 CF spar<br/>bonded through the wing"]
+  T --> S["fixed 20 x 18 CF spar<br/>bonded through the wing"]
   S --> SK["fuselage socket 18.5 mm<br/>SHEAR only, FOS 16"]
   S --> FL["bonded root flange 80 x 60<br/>MOMENT, FOS 29.2"]
   FL --> TH["CF thwarts Y -40 / +118<br/>close the couple in the hull"]
