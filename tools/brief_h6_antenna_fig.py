@@ -99,7 +99,8 @@ def main() -> int:
     a1.text(50, 306, "S", color=COLORS["S"], fontsize=8, va="center")
     # F: two socket antennas on the spine row (free-space quarter wave, computed: 915 MHz 82 mm, 2.4 GHz 31 mm, 5.5 GHz 14 mm)
     for fx, fy in ((-50.0, 97.0), (50.0, 97.0)):
-        a1.scatter([fx], [fy], s=70, c=COLORS["F"], marker="o", zorder=8)
+        a1.scatter([fx], [fy], s=40, c=COLORS["F"], marker="o", zorder=8)
+        a1.plot([fx, fx], [fy, fy + 82], color=COLORS["F"], lw=4, zorder=8)
     a1.text(-62, 97, "F", color=COLORS["F"], fontsize=9, ha="center")
     # G: port nose probes (positions read from the hull mesh)
     for zlo, zhi in ((199, 206), (194, 200)):
@@ -152,9 +153,8 @@ def main() -> int:
     a2.text(125, 224, "E 49 MHz wire (height ASSUMED: widest point)", color=COLORS["E"], fontsize=8)
     for L_, lab in ((82, "915"), (31, "2.4"), (14, "5")):
         pass
-    a2.plot([97, 97], [250, 250 + 82], color=COLORS["F"], lw=3)
-    a2.plot([102, 102], [250, 250 + 31], color=COLORS["F"], lw=3)
-    a2.text(60, 336, "F 915 MHz 82 mm / 2.4 GHz 31 mm", color=COLORS["F"], fontsize=7)
+    a2.plot([97, 97 + 82], [252, 252], color=COLORS["F"], lw=3)
+    a2.text(60, 272, "F 915 MHz spine, 82 mm, horizontal aft", color=COLORS["F"], fontsize=7)
     a2.plot([5, 52], [203, 203], color=COLORS["G"], lw=3)
     a2.plot([5, 52], [197, 197], color=COLORS["G"], lw=3)
     a2.text(8, 212, "G port probes", color=COLORS["G"], fontsize=8)

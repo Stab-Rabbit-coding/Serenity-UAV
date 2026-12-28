@@ -740,7 +740,7 @@ Per the WBS, two flank wires with posts at 4.7 in (120 mm) and 22.8 in (580 mm) 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
 
 - **G first:** put the 2.4/5 GHz antennas (quarter waves of 1.2 in (31 mm) and 0.5 in (14 mm), computed free space) in the port nose probes. They are canonical, in clear air and forward of the pack bay.
-- **F second:** put the 915 MHz antenna (quarter wave 3.2 in (82 mm), computed; a loaded whip may be shorter) on a socket in a port or starboard spine beside the pack hatch (X ±2.0 in (±50 mm), Y 3.8 in (97 mm), outboard of the lid at X ±27 mm), standing taller than the spine it replaces. Using both sides cuts hull shadow toward the ground station; the spine location comes from a height scan and the lid-frame clearance is unmeasured. Taller than 0.16 in (4 mm) is a canonical-shape change that the owner must accept; a short loaded whip keeps it small.
+- **F second (owner direction 12:46Z):** the 915 MHz antennas become the port and starboard spines beside the pack hatch (X ±2.0 in (±50 mm), Y 3.8 in (97 mm), outboard of the lid at X ±27 mm), horizontal and pointing aft, so no new vertical part. Length 3.2 in (82 mm) free-space quarter wave, computed; a shorter loaded element is possible with an unquantified efficiency cost. The mesh spine is shorter and swept; its true length, whether it can be replaced, and clearance to the roof strakes (X ±63, Y 165–230) are unmeasured. Both sides cut hull shadow.
 - **E along the skin** for 49 MHz, as the owner prefers.
 - **D:** print the PA12-CF20 coupon so the unmeasured skin question is closed before the hull is cut.
 
