@@ -416,6 +416,18 @@ the lowest.
       hardware then overlaps the wing root by 697 mm³.
     - The plan's Theme H open item has the full measurements. Published bays unchanged; their
       3.4 mm holes pass the SAE #4-40 bolt.
+- [ ] **LG-H7 — aft gear 0.65 in (16.5 mm) aft (owner 2026-12-28; Brief H7).** Hip Y 422.16. New bays,
+      hull tab and middle-hull notch: `tools/aft_gear_joint.py` (PASS). Bolt bearing FOS 4.68. Stress:
+      `tools/aft_gear_joint_fe.py`, FOS 4.6 with the splice collar fitted (3.1 without it).
+    - [ ] Cut the tab, notch and moved gear opening into both hulls (S48); then run
+          `tools/lg_collar_integrity.py` on the merged hull.
+    - [ ] Balance: the 4 g trim weight moves from the tail (Y 640) to the bow pocket (TEDF-07); without
+          that `tools/hover_trim_rcs.py` fails at the end of hover. Tail fan then needs 94%.
+    - [ ] Print direction: the model does not cover pull between print layers. Test one tab.
+    - [ ] The OLD aft mount reads FOS 1.5 in the same model (backing plate, gear box and bay
+          stiffness left out). Check the FORE mounts, which still use that design.
+    - [ ] `tools/generate_lg_bays.py` and `tools/landing_gear_bay_function.py` stop with KeyError
+          'payload' in `cargo_bulkhead_context.build()` (on main before this change).
 - [ ] **LG-02 Bay mounting integration** — 4 bay plates (2 fore + 2 aft,
     mirrored cant) onto the cargo-shell flanks: 4× M3 through-bolts + printed
     internal backing plates on the 2 mm wall, flank-conforming spacer or
@@ -770,8 +782,11 @@ Derivation: `docs/LANDING_GEAR_ANALYSIS.md` §4.8. Gate:
     the vertical CG *and* the skid backstop both rise 41.9 mm, and the CG already
     sits only 23.5 mm forward of the aft foot line (86% of wheelbase). The
     published "≈12° to skid contact" was computed at the shorter leg.
-    **BLOCKED on an input that does not exist: the aircraft's vertical CG station
-    in hull frame.** Record it first, then re-derive. **BLOCKS first flight.**
+    **RE-DERIVED 2026-12-28 with the aft gear moved** (`tools/gear_tip_over.py`, CG from the
+    ledger, level ground, static, worst loaded case): nose 38.0°, tail 35.0° (was 30.8°), side 36.2°
+    (was 36.6°); skid tips touch at 27.4° nose-up (was 25.8°), before the tail tip-over. A nozzle
+    touches at 12.3° of roll with the nacelles upright. Open: owner acceptance, slope and touchdown
+    speed limits. **BLOCKS first flight.**
 
 - [ ] **LG-30 Ground effect and FOD at the as-flown hover height.** At the
     3.0 in gear with 30 mm flaps the nozzle exit sits ≈42 mm above the deck —

@@ -865,7 +865,7 @@ LG_PANEL_N = {"port": np.array([0.901, 0.015, -0.433]),
 LG_CORNERS = [
     # R2; R1 hips (-114.90/-224.90, -16.00, 38) and (-92.24/-247.56, 99.96, 38)
     ("fore-port", 54.95, 289.70, 118.0, -65.0, "fore"),   # 2026-11-01 was -22.4 (fore feet toward the bow)
-    ("aft-port", 77.61, 405.66, 118.0, 28.0, "aft"),
+    ("aft-port", 77.61, 422.16, 118.0, 28.0, "aft"),
 ]
 # 2026-11-01: starboard rows DERIVED as the exact mirror of port about X_CL
 # (x -> 2 X_CL - x, az -> 180 - az).  They were typed -55.05 / -77.71: the R1

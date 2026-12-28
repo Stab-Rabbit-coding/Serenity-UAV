@@ -296,11 +296,11 @@ PRINTED = [
     ("PRINT-LG-LEG-FRAME-3.0IN", "fuselage/landing-gear/lg_r6_3_0in_leg_frame.stl", 2,
      ("st", (X_CL, 274.7, 80.0), "ESTIMATE: fore legs, midway hip Y -16 -> foot Y -46.5")),
     ("PRINT-LG-LEG-FRAME-3.0IN", "fuselage/landing-gear/lg_r6_3_0in_leg_frame.stl", 2,
-     ("st", (X_CL, 422.7, 80.0), "ESTIMATE: aft legs, midway hip Y 100 -> foot Y 135")),
+     ("st", (X_CL, 439.2, 80.0), "ESTIMATE: aft legs, hip Y 422.2 -> foot Y 459.7")),
     ("PRINT-LG-FOOT", "fuselage/landing-gear/lg_r6_common_foot.stl", 2,
      ("st", (X_CL, 259.2, 2.0), "foot station Y_FOOT_FORE (landing_gear_r6_sizing)")),
     ("PRINT-LG-FOOT", "fuselage/landing-gear/lg_r6_common_foot.stl", 2,
-     ("st", (X_CL, 440.7, 2.0), "foot station Y_FOOT_AFT (landing_gear_r6_sizing)")),
+     ("st", (X_CL, 457.2, 2.0), "foot station Y_FOOT_AFT + 16.5 mm (Brief H7)")),
     ("PRINT-GPS-RETENTION", "fuselage/cargo/cargo_gps_retention_ring.stl", 1,
      ("st", (X_CL, 415.7, 225.0), "ESTIMATE: GPS cups Z >= 139 over the aft strip")),
     ("PRINT-FPV-BEZEL", "fuselage/cargo/cargo_fpv_bezel.stl", 1,
@@ -552,6 +552,11 @@ TAIL_SRC = "tail axis, rear-cone layout"  # station source of the tail EDF gap r
 
 # Coverage gaps: installed items with no BOM row.  Stated estimates.
 GAPS = [
+    # Brief H7 (owner 2026-12-28): the aft gear moved 0.65 in (16.5 mm) aft.  The 11 mm joint tab is
+    # part of the forward hull and replaces the 4 mm aft backing plate and the wall it is cut from.
+    # Until the hull meshes are recut at S48 the difference is booked here.
+    ("Aft gear joint tabs, net of wall and backing plate", 10.0,
+     ((X_CL, 432.5, 127.0), "tab Y 418-447"), "ESTIMATE: tools/aft_gear_joint.py volumes"),
     # OD-17 wing-tip fairing foam core (owner 2026-11-11: hollow, foam filled): cavity 11,804 mm3 x
     # 2 lb/ft3 (32.04 kg/m3) = 0.38 g per side, centroid from tools/nacelle64_wing_fairing.py
     # (--skin 2.0).  Poured from the FOAM-PU-2LB kit.
@@ -648,9 +653,9 @@ GAPS = [
      "ESTIMATE: envelope x PA CF"),
     ("Tail EDF hub fairing (shell)", 1.81, ((X_CL, 633.0, 165.25), TAIL_SRC),
      "ESTIMATE: envelope x PA CF"),
-    ("Tail trim weight", 4.0, ((X_CL, 640.0, 165.25), "rear-cone ballast provision (R34)"),
-     "SIZED: brings the hover CG 0.008 in (0.2 mm) inside the window with the pack hatch booked "
-     "(tools/hover_trim_rcs.py); re-size after every mass change"),
+    ("Trim weight, bow", 4.0, ((X_CL, 40.0, 200.0), "ESTIMATE: bow ballast pocket (TEDF-07)"),
+     "SIZED 2026-12-28: moved from the tail (Y 640) after the aft gear went aft, else the couple "
+     "trim fails at the end of hover (tools/hover_trim_rcs.py); re-size after every mass change"),
     ("RCS servo gateway (CAN edge)", 6.0, ((-4.25, 346.5, 217.2),
                                            "cargo_duct_layout_fit RCS gateway box centre"),
      "ESTIMATE 6 g, N_STACKS=1 gateway board -- no BOM row"),

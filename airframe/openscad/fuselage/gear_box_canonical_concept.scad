@@ -41,7 +41,7 @@ include <../hull_datums.scad>   // X_CL etc. (GENERATED from tools/hull_datums.p
 
 // [hip_x, hip_y, hip_z, swing_azimuth_deg] -- port rows, R2
 FORE = [54.95, 289.70, 118.0, -65.0];   // 2026-11-01, was -22.4
-AFT  = [77.61, 405.66, 118.0,  28.0];
+AFT  = [77.61, 422.16, 118.0,  28.0];
 
 KNEE_L   = [59, 0, -66];  // leg-local knee centre (canonical_leg_r6_3_0in KNEE)
 FLEX_MAX = 26;            // deg, gear stroke swept by the bay check

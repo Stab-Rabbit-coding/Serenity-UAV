@@ -1392,7 +1392,7 @@ include <../hull_datums.scad>   // X_CL etc. -- never re-typed
 // 31.0 -> 41.0 deg, tail-back 29.6 (limiting, unchanged).  See plan
 // docs/plans/2026-11-01-001-feat-canonical-gear-box-plan.md.
 LG_FORE_PORT = [ 54.95, 289.70, 118, -65.0, 1 ];   // fore-port (R2)
-LG_AFT_PORT  = [ 77.61, 405.66, 118,  28.0, 1 ];   // aft-port  (R2)
+LG_AFT_PORT  = [ 77.61, 422.16, 118,  28.0, 1 ];   // aft-port  (R2); was Y 405.66, 0.65 in aft for the tilt wheel (owner 2026-12-28)
 function lg_mirror_row(c) = [2 * X_CL - c[0], c[1], c[2], 180 - c[3], -c[4]];
 CORNERS = [
     // [hip_x, hip_y, hip_z, swing_azimuth_deg, hand] -- hand +1 = port part,

@@ -19,6 +19,10 @@ Labels: **[MESH]** measured. **[SRC]** datasheet or cited source. **[REPO]** rep
 
 ## 0. Headline
 
+> **Note:** The aft gear moved 0.65 in (16.5 mm) aft on 2026-12-28 (Brief H7). The skid tips now touch
+> at **27.4°** instead of 25.6° (`tools/gear_tip_over.py`). The energy figures below use the old
+> station and have not been re-run.
+
 1. **The skid tips are the first aft contact, but only just.** *(Corrected 2026-10-31:
    an earlier version said the tail cone strikes first. That vertex, at X ±37 mm, is a
    skid tip, not the tail cone.)*

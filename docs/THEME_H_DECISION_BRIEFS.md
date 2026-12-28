@@ -1213,3 +1213,52 @@ doubled the FM5 drift numbers, regraded aircraft loss to WARNING, moved FM5 from
 undrawn), and found the keeper bar floating above the pedestals. Round 2 found no flip; it fixed the
 1 Mbps default, removed the 5 V pullup option, and added the series resistor. Strongest case against
 D: each trim step needs the seat removed, and seat access is not yet designed.
+
+---
+
+## Brief H7: aft landing gear station (TILT-GEAR, LG-H7)
+
+> [!WARNING]
+> **ENGINEERING REVIEW REQUIRED.** A qualified engineer shall review and accept every result here before
+> it is used on a system that carries risk to life or safety. No fresh-context review has been run.
+
+**Decided (owner, 2026-12-28 14:05Z): move the aft gear aft. The 40-tooth tilt wheel stays.** The wheel
+overlapped the drawn gear by 0.031 in³ (503 mm³). The owner requires room for maintenance and access.
+
+**As drawn:** 0.65 in (16.5 mm) aft, hip Y 16.62 in (422.16 mm).
+
+![Tip-over before and after](figures/brief_h7_tip_over.png)
+
+| Static tip angle, worst loaded case | Before | Moved |
+|---|---|---|
+| Over the nose | 38.0° | 38.0° |
+| Over the tail | 30.8° | 35.0° |
+| Skid tips touch (nose-up) | 25.8° | 27.4° |
+| Over either side | 36.6° | 36.2° |
+| Nozzle touches in roll, nacelles upright | 12.3° | 12.3° |
+
+Source: `tools/gear_tip_over.py`; the nozzle figure is measured on the meshes.
+
+**Joint.** The aft bay bolts now fall past the end of the forward hull (Y 434.7). Each side of the
+forward hull gets a tab, 0.43 in (11 mm) thick and in one piece with it, that reaches Y 447 into a notch
+in the middle hull. It replaces the separate aft backing plate.
+
+![Joint](figures/brief_h7_joint.png)
+
+| Check | Result |
+|---|---|
+| Statics | 610 N (137 lbf) per leg; bolt bearing FOS 4.68 against 4.0 |
+| Structure (voxel model, 1.6 mm) | Tab 2,470 psi (17.0 MPa) FOS 4.7; bolt seat FOS 4.6; hull wall FOS 5.1. Peaks at bolt edges reach 27–39 MPa. Without the splice collar: about 3.1 |
+| Interference | None: wheel with a 0.12 in (3 mm) running gap, bracket, swept leg, middle hull, collar, wing, driver paths |
+| Weight and balance | About 0.35 oz (10 g) more, ESTIMATE. The move takes the hover balance 0.02 in (0.5 mm) aft, and then `tools/hover_trim_rcs.py` FAILS: the tail fan cannot hold trim at the end of hover (19.8 V). Moving the 0.14 oz (4 g) trim weight from the tail to the bow ballast pocket fixes it: balance 0.064 in (1.6 mm) aft of the pivot, tail fan at 94% at the end of hover, PASS (91% before the move) |
+| Canonical shape | A fairing carries the bay over the joint crease; the middle hull shoulder loses 0.16 in³ (2.56 cm³) of wall |
+
+**Strongest case against.** The gear load now crosses a hull joint, and the margin leans on the splice
+collar being fitted. The model does not cover pull between print layers.
+
+**Finding.** The old aft mount (8 mm collar) reads FOS 1.5 in the same model. That model leaves out the
+backing plate, the gear box skin and the bay's stiffness, so it is a warning, not a failure. The fore
+mounts still use that design (LG-H7).
+
+**Unverified.** Layer strength; the collar fit; the fore mounts; dynamic touchdown; the hull recut
+(S48).
