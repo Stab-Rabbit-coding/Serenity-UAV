@@ -444,6 +444,10 @@ def hatch_parts(hull):
         z = float(under[np.abs(lx - x).argmin(), np.abs(ly - y).argmin()])
         frame = frame - to_man(cyl("z", x, y, z - 5.5, z + 2.0, M25_INSERT / 2))
         cover = cover - to_man(cyl("z", x, y, z - 2.0, z + 8.0, M25_CLEAR / 2))
+    # the roof folds back under itself at Y 95 to 104: take away what could not rise into place
+    near_cut = hull_cut ^ to_man(box(-x1 - o - 1, x1 + o + 1, ya - o - 1, yb + o + 1, 225.0, 300.0))
+    for up in np.arange(0.5, 26.0, 0.5):
+        frame = frame - near_cut.translate([0, 0, up])
     frame = max(frame.decompose(), key=lambda q: q.volume())
     return _mesh(cover), _mesh(frame), _mesh(hull_cut), _mesh(gasket)
 

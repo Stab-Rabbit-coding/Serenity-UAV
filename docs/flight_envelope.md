@@ -19,7 +19,7 @@ no payload.
 
 | Quantity | Value | Source |
 | --- | --- | --- |
-| AUW, two cells + payload (governing) | 15.54 lbm (7,048 g); weight 15.54 lbf (69.1 N) | ledger `hover_twin_2200` 15.04 lbm + 8.0 oz payload (`README.md`) |
+| AUW, two cells + payload (governing) | 15.54 lbm (7,049 g); weight 15.54 lbf (69.1 N) | ledger `hover_twin_2200` 15.04 lbm + 8.0 oz payload (`README.md`) |
 | AUW, two cells, no payload | 15.04 lbm (6,822 g); weight 15.04 lbf (66.9 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
 | AUW, three cells, no payload | 15.57 lbm (7,062 g); weight 15.57 lbf (69.3 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
 | Other ledger configurations | `hover_4000` 15.00 lbm (6,804 g), T/W 0.920; `cargo_2800_payload` 15.28 lbm (6,932 g), T/W 0.903; `heaviest_4000_payload` 15.50 lbm (7,031 g), T/W 0.890 | `auw_ledger.json`; V_min at 0° 103.9–105.7 kt in the tool output |

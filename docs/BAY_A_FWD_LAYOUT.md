@@ -125,6 +125,11 @@ on the roof crown and chin steps, puts the matching frames within 0.3 in
    (26 mm) to clear the Observer. Tilt its nose up while moving it another
    0.39 in (10 mm) aft, then lift it out on end.
 
+**Build order.** The drawer goes in through the opening first and is parked
+3.5 in (90 mm) aft. The hatch frame goes in next and is bonded. Then the drawer
+slides forward and is bonded. A path search found no way in for either part with
+the other already in its seat (build guide step 5a).
+
 The Observer stays in place throughout. `tools/bay_a_way_out.py` moves both
 nodes along this path on the real parts and finds no contact, but the room at the
 tightest point is only about 0.04 in (1 mm) each way. Unplugged leads are not
