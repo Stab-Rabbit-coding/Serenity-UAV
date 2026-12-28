@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89420141.272669,
-   "T_W": 0.902634,
+   "I_pitch_gmm2": 89409732.937111,
+   "T_W": 0.902724,
    "cg": [
-    -0.030323,
-    349.255787,
-    154.006175
+    -0.032343,
+    349.265639,
+    154.000554
    ],
-   "k_pitch_mm": 113.578836,
-   "mass_g": 6931.712288
+   "k_pitch_mm": 113.577864,
+   "mass_g": 6931.024018
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 89809062.81845,
-   "T_W": 0.889924,
+   "I_pitch_gmm2": 89798751.369378,
+   "T_W": 0.890011,
    "cg": [
-    -0.029896,
-    348.825529,
-    154.498926
+    -0.031887,
+    348.8352,
+    154.493432
    ],
-   "k_pitch_mm": 113.021331,
-   "mass_g": 7030.712288
+   "k_pitch_mm": 113.020375,
+   "mass_g": 7030.024018
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87272916.736098,
-   "T_W": 0.919589,
+   "I_pitch_gmm2": 87262821.047644,
+   "T_W": 0.919682,
    "cg": [
-    -0.030893,
-    349.139717,
-    157.952268
+    -0.03295,
+    349.149743,
+    157.94694
    ],
-   "k_pitch_mm": 113.255784,
-   "mass_g": 6803.912288
+   "k_pitch_mm": 113.254962,
+   "mass_g": 6803.224018
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94815667.433475,
-   "T_W": 0.917162,
+   "I_pitch_gmm2": 94806668.619973,
+   "T_W": 0.917255,
    "cg": [
-    -0.030811,
-    340.900192,
-    158.222406
+    -0.032863,
+    340.90936,
+    158.217119
    ],
-   "k_pitch_mm": 117.89272,
-   "mass_g": 6821.912288
+   "k_pitch_mm": 117.893073,
+   "mass_g": 6821.224018
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094816,
-  "I_lbm_in2": 324.001699,
+  "I_kg_m2": 0.094807,
+  "I_lbm_in2": 323.970948,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.641446
+  "k_pitch_in": 4.64146
  },
  "rows_hover": [
   {
@@ -130,36 +130,48 @@
   {
    "cg": [
     -3.4,
-    232.6,
-    187.8
+    232.5,
+    187.7
    ],
    "kind": "PRINT",
-   "mass_g": 69.77,
+   "mass_g": 69.58,
    "name": "twin_pack_tray",
    "ref": "PRINT-TWIN-PACK-TRAY",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
-    -9.0,
-    232.1,
-    227.8
+    -10.7,
+    223.3,
+    230.2
    ],
    "kind": "PRINT",
-   "mass_g": 12.81,
+   "mass_g": 11.27,
    "name": "pack_hatch_rail_stbd",
    "ref": "PRINT-PACK-HATCH-RAILS",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
-    37.8,
-    234.9,
-    214.2
+    39.3,
+    224.9,
+    215.2
    ],
    "kind": "PRINT",
-   "mass_g": 8.75,
+   "mass_g": 7.26,
    "name": "pack_hatch_rail_port",
+   "ref": "PRINT-PACK-HATCH-RAILS",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    16.1,
+    299.9,
+    209.5
+   ],
+   "kind": "PRINT",
+   "mass_g": 2.53,
+   "name": "pack_hatch_bar_aft",
    "ref": "PRINT-PACK-HATCH-RAILS",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
@@ -2928,7 +2940,7 @@
   "BOM": 2403.316857,
   "GAP": 422.6984,
   "NACELLE": 2107.888945,
-  "PRINT": 1870.008086
+  "PRINT": 1869.319815
  },
  "thrust_gf": 6256.8,
  "unclassified": []

@@ -7,10 +7,12 @@ side.  The hatch is cut from the canonical roof itself, so the outer surface doe
 Hatch:   the roof skin inside the seam, two ears to starboard for the quarter turns, and three
          tongues under the port sill.  Off: turn both studs, raise the starboard edge, pull it to
          starboard.  It carries no pack load and no hull load; nothing mounts on it.
-Frame:   two rails, starboard and port, printed on their own and bonded under the roof along the
-         opening; the starboard one has two pads for Camloc 5R2 receptacles [REF-STD-BOLT-003].
-         They meet on the arming socket's aft wall (tools/generate_arming_plug.py) and on the top
-         bar of the battery tray, and are bonded to both.
+Frame:   two rails, starboard and port, and an aft bar, printed on their own and bonded under the
+         roof along the opening; the starboard rail has two pads for Camloc 5R2 receptacles
+         [REF-STD-BOLT-003].  The rails meet on the arming socket's aft wall and are bonded to it
+         (tools/generate_arming_plug.py).  Rails first, then the battery tray, then the aft bar:
+         no other order goes together (tools/pack_bay_way_in.py).  The aft ledge is thin where it
+         crosses the tray: it is bonded down to it, TRAY_GAP being the bond line.
 Seal:    owner, 2026-12-27: hidden soft gasket.  A strip of soft closed-cell silicone, 1/16 x 3/32
          in [REF-MAT-021], bonded on a ledge that runs unbroken round the opening, inside the ears
          so that the stud holes are outside it.  The hatch edge has a 1.8 mm rim over the ledge;
@@ -35,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import heapq
+import math
 import sys
 
 import manifold3d
@@ -69,7 +72,12 @@ GASKET_T, GASKET_W = 25.4 / 16, 25.4 * 3 / 32          # strip of soft closed-ce
 GAP_S, GAP_P = 1.1, 0.8                 # squeezed height at the studs / at the tongues, which give
 GAP_FWD = 0.1                           # more at the steep forward port corner, for the way off
 GAP_AFT = 0.3                           # less at the aft starboard corner, 40 mm from the last stud
-SPLIT_X = 17.0                          # butt joint of the two rails, fore and aft
+SPLIT_X = 17.0                          # butt joint of the two rails, forward end
+SPLIT_Y = 296.2                         # and of both to the aft bar, just behind the tray
+TRAY_IN = [(0, 0, 0), (0, -1.0, -1.0), (2, -1.6, -1.6), (8, -2.0, -1.9), (15, -2.6, -2.3),
+           (36, -2.6, -2.3), (46, -2.6, -3.6), (60, -3.4, -8.7)]  # tray, out: aft, up mm, nose down
+TRAY_PIVOT = (0.0, 232.0, 191.0)
+TRAY_GAP = 0.3                          # room left round it (tools/pack_bay_way_in.py)
 LEDGE_T = 3.0                           # ledge under the gasket (thinner where it lies on the tray)
 FRAME_DEEP, FRAME_WIDE = 6.0, 9.0
 EAR_Y, EAR_X, EAR_W = (198.0, 254.0), -10.5, 15.0      # quarter turn stations
@@ -252,6 +260,28 @@ def seal(hull):
     return part
 
 
+def stations(path, step):
+    """The stations of a path, no more than `step` (mm or degrees) apart."""
+    for a, b2 in zip(path, path[1:]):
+        a3, b3 = np.array(a, float), np.array(b2, float)
+        yield from np.linspace(a3, b3, int(np.ceil(abs(b3 - a3).max() / step)), endpoint=False)
+    yield np.array(path[-1], float)
+
+
+def tray_swept(tray):
+    """The tray over the last 2.4 in (60 mm) of its way in, grown by TRAY_GAP: rails go first."""
+    out = []
+    for aft, up, deg in stations(TRAY_IN, 1.0):
+        at = trimesh.transformations.rotation_matrix(math.radians(deg), [1, 0, 0], TRAY_PIVOT)
+        at[:3, 3] += [0, aft, up]
+        for d in ((0, 0, 0), *(np.eye(3)[[0, 0, 2, 2]] * [[1], [-1], [1], [-1]])):
+            m = tray.copy()
+            m.apply_translation(np.array(d) * TRAY_GAP)
+            m.apply_transform(at)
+            out.append(m)
+    return union(out)
+
+
 def build(hull, socket, tray):
     mat, ins = grids(hull)
     gx, gy, gz = np.meshgrid(GX, GY, GZ, indexing="ij", sparse=True)
@@ -263,7 +293,7 @@ def build(hull, socket, tray):
     lx0, lx1, ly0, ly1 = LIFT
     g = 0.5                                                     # to tray and trunk
     keep = (((gx > lx0) & (gx < lx1) & (gy > ly0) & (gy < ly1))
-            | ((abs(gx) < 36.75 + g) & (gy > 168 - g) & (gy < 296 + g) & (gz < 213.5 + g))
+            | ((abs(gx) < 37.15 + g) & (gy > 168 - g) & (gy < 296 + g) & (gz < 213.9 + g))
             | ((gx > 38) & (gx < 49) & (gz > 192.5) & (gz < 201.5)))
     room = (ins | mat) & ~keep & (gz > 200) & (gy < 305) & (gy > ap.YC + ap.HY + ap.WALL + FIT)
     f = np.minimum.reduce([FRAME_DEEP - d_skin, FRAME_WIDE - d_seam, dist(room)])
@@ -293,9 +323,12 @@ def build(hull, socket, tray):
     s = seal(hull)
     frame = cut(union([cut(union([ring] + pads), [s["above"]]), s["ledge"]]),
                 [hull, tray, socket, slot] + holes)
-    # two rails, so that they go in through the opening; butt joints on the socket wall and the tray
-    frame = [biggest(both(frame, bx(*a, 100, 320, 100, 300)))
-             for a in ((-80, SPLIT_X), (SPLIT_X, 80))]
+    # Two rails go in through the opening before the tray, and the aft bar after it: with the tray
+    # in, neither rail can pass between it and the roof.  Butt joints on the socket and the bar.
+    swept = tray_swept(tray)
+    frame = [biggest(cut(both(frame, bx(*a, 100, SPLIT_Y - 0.1, 100, 300)), [swept]))
+             for a in ((-80, SPLIT_X), (SPLIT_X, 80))] + [
+        biggest(both(frame, bx(-80, 80, SPLIT_Y, 320, 100, 300)))]
     lid_skin = biggest(cut(both(hull, seam_prism(-SEAM_GAP / 2)), [s["below"]]))
     # outside the seam the tongue stays under the sill; inside it runs into the hatch skin
     tongue = cut(tongue, [both(hull, bx(x1 - SEAM_GAP, 80, 140, 310, 190, 280)), s["below"]])
@@ -386,10 +419,10 @@ def main() -> int:
     rho = rho_g_mm3()
     opened = cut(roof, [cutter(s), bx(-ap.HX, ap.HX, ap.YC - ap.HY, ap.YC + ap.HY, 212, 280)])
     removed = (roof.volume - cut(roof, [cutter(s)]).volume) * rho
-    line(len(rails) == 2, f"{len(rails)} frame rails")
+    line(len(rails) == 3, f"{len(rails)} frame parts")
     frame = trimesh.util.concatenate(rails)
     for n, m in (("pack_hatch", lid), ("pack_hatch_rail_stbd", rails[0]),
-                 ("pack_hatch_rail_port", rails[-1])):
+                 ("pack_hatch_rail_port", rails[1]), ("pack_hatch_bar_aft", rails[2])):
         line(m.is_volume and m.body_count == 1,
              f"{n}: one closed body, {m.volume * rho:.1f} g, CG Y {m.center_mass[1]:.0f}")
         if not args.check:
