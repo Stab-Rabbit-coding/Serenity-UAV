@@ -1,0 +1,98 @@
+(footprint "WirePads_1x04_P1.5mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "4 soldered wire pads, 1.0 x 1.9 mm, 30-26 AWG")
+	(property "Reference" ""
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "87242898-64e8-4afa-a955-341956c7124e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "0c6bbfa8-c13c-4aaa-b599-ac7abdcd6a6d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "610da9c4-e132-46f4-aad4-540ef5295f32")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3092d2b6-c96a-4b03-8e00-0a48017cd043")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -3 -1.2)
+		(end 3 1.2)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "49add5a0-32b6-4eaa-bef0-e967adc56483")
+	)
+	(pad "1" smd roundrect
+		(at -2.25 0)
+		(size 1 1.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(thermal_bridge_angle 45)
+		(uuid "3919da45-e146-433c-8df1-0bc414ad173a")
+	)
+	(pad "2" smd roundrect
+		(at -0.75 0)
+		(size 1 1.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(thermal_bridge_angle 45)
+		(uuid "0ffa1a11-6504-4ccd-a80f-372feac576fd")
+	)
+	(pad "3" smd roundrect
+		(at 0.75 0)
+		(size 1 1.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(thermal_bridge_angle 45)
+		(uuid "5aacd458-b9f7-4d98-a9a2-457be7b06b75")
+	)
+	(pad "4" smd roundrect
+		(at 2.25 0)
+		(size 1 1.9)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(thermal_bridge_angle 45)
+		(uuid "41300a4a-91df-4489-83f4-6467b5950c22")
+	)
+	(embedded_fonts no)
+)

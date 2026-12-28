@@ -124,9 +124,18 @@ TODO.md; not edited here since it is Pilot's own file, out of this board's scope
 cargo bay, and aft of the tilt shaft the wing leaves it only 0.06 in (1.6 mm) of depth. A
 narrow board fits on edge between the spar and the tilt shaft, on the encoder cableway:
 
-- Board at most 0.45 x 2.17 in (11.4 x 55 mm), 0.031 in (0.8 mm) thick. Both bus
-  transceivers go end to end on one face (3.55 mm tall at most, 10.3 mm across the pins,
-  1.0 in (26 mm) of the length); processor, TPM and regulator go on the other. Wires solder on.
+- Board 0.49 x 2.17 in (12.5 x 55 mm), 0.031 in (0.8 mm) thick, stepped down to 0.45 in
+  (11.4 mm) from 1.10 in (28 mm) outboard, where the wing thins. The earlier 11.4 mm limit was
+  too low for the bus chips: TI's land pattern is 11.8 mm across (`isow1044.pdf` p. 46). In the
+  published wing the lower edge at 4.2 mm local Y leaves 0.3 mm below and 0.36 mm above.
+- Placement trial (`wing/`, WING-GW-1, 40 parts): both transceivers end to end with the
+  processor and TPM outboard on the tall face; regulator, capacitors and all wires on the other.
+  Schematic ERC: no electrical violation. DRC: no courtyard overlap, pads 0.014 in (0.35 mm)
+  from the edge. Its only error is the 0.006 in (0.15 mm) pad gap inside the TLV62569 land
+  pattern. No tracks yet. Bus-side and logic-side pads are 0.127 in (3.2 mm) apart at least,
+  counting both faces; inner copper shall keep out of that gap.
+- One three-wire drop per bus, so the trunk stays at the root disconnect. TI's 10 nF capacitors
+  and ferrite beads are fitted on both isolated supplies.
 - Pocket 0.30 x 0.47 x 2.20 in (7.5 x 12.0 x 55.9 mm), 0.11 in (2.8 mm) from the spar and
   shaft bores, with a cover in the lower skin on two #2-56 screws. Drawn in
   `wings_s1223_revo.scad`, `WING_GW_POCKET` (off until the board is laid out).
