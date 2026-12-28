@@ -1,5 +1,5 @@
-"""place_rev4.py BOARD -- cargo Observer rev4 floorplan (owner request 2026-12-27: combine
-options 1-3 of trial_cargo_6layer_x2_rev3.md, with a slight board-shape change).
+"""place_revU4.py BOARD -- cargo Observer Rev U4 floorplan (owner request 2026-12-27: combine
+options 1-3 of trial_cargo_6layer_x2_revU3.md, with a slight board-shape change).
 
 1. Board 4.0 mm longer aft: the east edge x 246 -> 250 (46 x 58 -> 50 x 58 mm,
    1.97 x 2.28 in).  tools/cargo_duct_layout_fit.py with OBSERVER_EDGE (20, 54, 62)

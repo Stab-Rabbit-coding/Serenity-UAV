@@ -1,4 +1,4 @@
-"""rev4c K2S RGMII echelon fan-out (2026-12-27).
+"""Rev U4c K2S RGMII echelon fan-out (2026-12-27).
 
 U2 (KSZ9477, F.Cu) south pins 48-54 sit over U_SOM's A column (B.Cu, 0.5 mm pitch).
 Each K2S net gets: F.Cu stub from its U2 pad down to a via placed ON its own A-pad
@@ -9,7 +9,7 @@ D0 and the six S2K nets are left to the router.  ISO_GND_485 / ISO_3V3_485 F.Cu
 copper in the stub window is ripped first and re-routed afterwards.
 Text-level writes (KiCad 9.0.2 PCB_VIA.SetWidth is a no-op).  usage: BOARD
 
-Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license.
+Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 import sys, re, uuid
 B = sys.argv[1]; s = open(B).read()

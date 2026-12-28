@@ -1,9 +1,9 @@
-"""rev4b (2026-12-27, owner decision): move the U2 group back 1.5 mm WEST so the
+"""Rev U4b (2026-12-27, owner decision): move the U2 group back 1.5 mm WEST so the
 U_SOM A-column RGMII via escape (x 242-244) reopens; the In4 +1V2 island follows.
-Derived from place_rev4.py with the board-edge, regulator and MH moves zeroed.
+Derived from place_revU4.py with the board-edge, regulator and MH moves zeroed.
 usage: move_u2_back.py BOARD
 
-Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license.
+Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 
 import re
@@ -18,7 +18,7 @@ REG_GROUP = ('U_REG_1V2', 'U_REG_1V2_CI', 'U_REG_1V2_CO', 'U_REG_1V2_L',
              'R_FB1T', 'R_FB1B', 'R_PG1')
 REG_LOCAL = ()
 POWER = ('GND', '+1V2', '+2V5', '+3V3', '+5V')
-U2_OLD = (227.0, 145.1, 245.4, 163.5)        # rev4 U2 courtyard + 0.75 mm
+U2_OLD = (227.0, 145.1, 245.4, 163.5)        # Rev U4 U2 courtyard + 0.75 mm
 U2_NEW = (225.5, 145.1, 243.9, 163.5)
 REG_OLD = (0, 0, -1, -1)
 REG_NEW = (0, 0, -1, -1)

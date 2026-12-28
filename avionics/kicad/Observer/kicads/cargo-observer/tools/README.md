@@ -1,7 +1,7 @@
 # cargo-observer routing scripts
 
 These scripts were used to route `trial_cargo_6layer_x2_routed`,
-`trial_cargo_6layer_x2_eth_rev2`, `_rev3` and `_rev4` (2026-12-27). They were written by Claude
+`trial_cargo_6layer_x2_eth_rev2`, `_revU3` and `_revU4` (2026-12-27). They were written by Claude
 Opus 5.5 (AI) at the owner's direction.
 
 License: MIT (`LICENSES/MIT`, [REF-LIC-003]). The repository licenses code by
@@ -29,8 +29,8 @@ output; see `docs/attribution_and_licensing.md`.
 | `pipe_csi.py` with `do_pair_gen.py` | CSI camera lanes (coupled trunks plus single-ended branches) |
 | `tune_pair.py` | Rectangular-bump intra-pair length tuning |
 | `hand.py` | Hand-placed jobs, kept only if DRC passes |
-| `place_rev4.py` | rev4 floorplan: board +4 mm aft, U2 group +3 mm, U_REG_1V2 group +5 mm, MH2/MH3 +4 mm; rips the affected copper |
-| `move_u2_back.py`, `move_u2_c.py` | rev4b/rev4c: U2 group back 1.5 mm, then 0.75 mm west (owner decisions); the In4 +1V2 island follows |
+| `place_revU4.py` | Rev U4 floorplan: board +4 mm aft, U2 group +3 mm, U_REG_1V2 group +5 mm, MH2/MH3 +4 mm; rips the affected copper |
+| `move_u2_back.py`, `move_u2_c.py` | Rev U4b/Rev U4c: U2 group back 1.5 mm, then 0.75 mm west (owner decisions); the In4 +1V2 island follows |
 | `restore_removed.py` | Re-inserts ripped copper of chosen nets, then deletes what fails DRC |
 | `pre_odd.py`, `k2s_echelon.py` | RGMII K2S fan-out: staggered A-side vias on U_SOM's A column, one via per 0.5 mm pad row |
 | `s2k_echelon.py`, `s2k_c_ctl.py` | RGMII S2K fan-out: A-side vias + B.Cu stubs; C/CTL pin vias inside U2's pin ring |

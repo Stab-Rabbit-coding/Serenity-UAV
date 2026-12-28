@@ -1,4 +1,4 @@
-"""rev4c: hand fan-out for RGMII_S2K_C and RGMII_S2K_CTL inside U2's pin ring
+"""Rev U4c: hand fan-out for RGMII_S2K_C and RGMII_S2K_CTL inside U2's pin ring
 (2026-12-27).  The router placed the other S2K pin vias at x 237.6..238.0 west of
 U_SOM's B column; CTL never found room, so C's via moves 0.6 mm west to make it.
   C:   F stub pin 57 -> via (237.0, 160.95); In2 45-deg to its A row y 161.605 -> A via (242.6, 161.605)
@@ -6,7 +6,7 @@ U_SOM's B column; CTL never found room, so C's via moves 0.6 mm west to make it.
 C's diagonal clears the CTL via by 0.495 - 0.25 - 0.075 = 0.17 mm.  CTL's A-side via and B.Cu
 stub already exist (s2k_echelon.py, A_ONLY); C's are re-written here.  usage: BOARD
 
-Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license.
+Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 import sys, re, uuid
 B = sys.argv[1]; s = open(B).read()

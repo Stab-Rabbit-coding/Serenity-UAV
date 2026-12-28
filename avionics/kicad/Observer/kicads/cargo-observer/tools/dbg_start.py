@@ -1,4 +1,4 @@
-"""Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license."""
+"""Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license."""
 import sys; sys.path.insert(0,'tools')
 import pcbnew, obst, do_pair as dp
 b=pcbnew.LoadBoard(sys.argv[1])

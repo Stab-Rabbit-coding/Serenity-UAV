@@ -1,4 +1,4 @@
-"""Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license."""
+"""Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license."""
 import sys; sys.path.insert(0,'tools'); import pcbnew
 b=pcbnew.LoadBoard(sys.argv[1]); X0,X1,Y0,Y1=map(float,sys.argv[2:6])
 for t in b.GetTracks():

@@ -1,4 +1,4 @@
-"""rev4c S2K RGMII fan-out (2026-12-27).
+"""Rev U4c S2K RGMII fan-out (2026-12-27).
 
 The six S2K pads on U_SOM's A column (B.Cu, x 241.088, rows 158.605..161.605) lie
 UNDER U2 (KSZ9477, F.Cu).  South of U2's pin row the K2S In3 rows (k2s_echelon.py)
@@ -11,7 +11,7 @@ row pitch, so every run clears every other via by 0.5 - 0.25 - 0.075 = 0.175 mm
 (FINE 0.15).  S2K_D0 is U2 pin 65 on the east column: F.Cu stub straight to its
 A-side via.  Text-level writes (PCB_VIA.SetWidth is a no-op in 9.0.2).  usage: BOARD
 
-Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license.
+Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 import sys, re, uuid
 B = sys.argv[1]; s = open(B).read()

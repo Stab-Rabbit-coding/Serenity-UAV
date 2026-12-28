@@ -1,11 +1,11 @@
-"""rev4c fab clean-up (2026-12-27): DRC warnings that would reach the drill file.
+"""Rev U4c fab clean-up (2026-12-27): DRC warnings that would reach the drill file.
 1. holes_co_located: exact same-net duplicate vias -> keep one.
 2. hole_to_hole between two vias of ONE net: drop the router's via, re-end its tracks
    on the kept via (offsets <= 0.35 mm), so no copper is lost.
 3. dangling vias / stub tracks reported by DRC -> delete.
 Reads the DRC JSON given as argv[2].  Text-level.  usage: BOARD DRC_JSON
 
-Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license.
+Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 import sys, re, json
 B, D = sys.argv[1], sys.argv[2]

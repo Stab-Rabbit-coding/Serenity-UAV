@@ -5,7 +5,7 @@
 // Replaces cargo_vera_faraday.scad (retired 2026-12-27: owner dropped EMI hardening off the PCBs;
 // that part was a shield can for the old 2.75 x 2.28 in board).
 //
-// Board: 1.97 x 2.28 in (50 x 58 mm) since rev4 (2026-12-27: 4 mm aft extension for routing;
+// Board: 1.97 x 2.28 in (50 x 58 mm) since Rev U4 (2026-12-27: 4 mm aft extension for routing;
 // was 1.81 x 2.28 in / 46 x 58 mm, OBS-CARGO-RESIZE Option 1); corner holes 2.2 mm in from each
 // edge, 2.7 mm drill (read from the 6-layer trial board, 2026-12-27).  It stands on edge in line
 // with the flow.  The sensor connectors are on the bottom edge, the harness edge faces forward,
@@ -41,10 +41,10 @@ LUG = 3.0;                       // board lug thickness, X
 EDGE = 0.5;                      // board edge to the upright
 POST = 3.0;                      // upright thickness, Y (0.12 in)
 XS = -5.0; XP = 15.0;            // envelope
-YA = Y0 + BL + EDGE + POST;      // aft face, Y 425.5 (rev4)
+YA = Y0 + BL + EDGE + POST;      // aft face, Y 425.5 (Rev U4)
 SC = fs_clear(FS_2_56);
 EAR = 7.0;
-// rev4: the two aft screws move 4 mm aft with the aft upright (Y 417 -> 421, 413 -> 417);
+// Rev U4: the two aft screws move 4 mm aft with the aft upright (Y 417 -> 421, 413 -> 417);
 // the matching panel pads/inserts in the hull (S48) must move with them.
 PANEL_SCREWS = [[17.5, 390.0], [17.5, 421.0], [-7.5, 417.0]];
 

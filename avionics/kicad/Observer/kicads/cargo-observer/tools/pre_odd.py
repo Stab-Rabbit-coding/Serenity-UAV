@@ -1,10 +1,10 @@
-"""rev4c: pre-place the staggered B.Cu fan-out for the odd U_SOM A-column K2S pads
+"""Rev U4c: pre-place the staggered B.Cu fan-out for the odd U_SOM A-column K2S pads
 (A22 D1 y163.1, A20 D3 y164.1, A18 C y165.1): 0.15 mm stub east from the pad to a
 via at x 243.3, one column outboard of the even pads' x 242.0 vias, so the router
 cannot seal the odd rows.  Text-level (PCB_VIA.SetWidth is a no-op in 9.0.2).
 usage: pre_odd.py BOARD
 
-Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license.
+Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 import sys, re, uuid
 B = sys.argv[1]; s = open(B).read()

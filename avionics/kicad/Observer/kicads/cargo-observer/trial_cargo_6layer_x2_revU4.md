@@ -1,15 +1,15 @@
-# trial_cargo_6layer_x2_rev4: longer board, U2/regulator floorplan, full RGMII (2026-12-27)
+# trial_cargo_6layer_x2_revU4: longer board, U2/regulator floorplan, full RGMII (2026-12-27)
 
-This board is derived from `trial_cargo_6layer_x2_rev3.kicad_pcb`. The parent
+This board is derived from `trial_cargo_6layer_x2_revU3.kicad_pcb`. The parent
 files are unchanged. The edits were made by Claude Opus 5.5 (AI) with the
 scripts in `tools/`, at the owner's request (Steve Griffing, GitHub
 `Stab-Rabbit-coding`). The owner chose the U2 position (see Floorplan). Every
 copper edit was gated by `kicad-cli pcb drc` using the project rules
-(`trial_cargo_6layer_x2_rev4.kicad_pro` / `.kicad_dru`, copied unchanged from rev3).
+(`trial_cargo_6layer_x2_revU4.kicad_pro` / `.kicad_dru`, copied unchanged from Rev U3).
 
 ## Result
 
-| Metric | rev3 | rev4 |
+| Metric | Rev U3 | Rev U4 |
 | --- | --- | --- |
 | Board outline | 1.81 × 2.28 in (46 × 58 mm) | 1.97 × 2.28 in (50 × 58 mm) |
 | Copper layers | 6 | 6 |
@@ -30,9 +30,9 @@ and U_REG_1V2. Most of the new opens are U2 power-pin ties (below).
 | --- | --- | --- |
 | Board outline | Aft (+x) edge 0.16 in (4 mm) longer: x 200–250 | Routing room east of U_SOM's A column. Checked against the mount and duct (Mechanical). |
 | MH2, MH3 | +4 mm with the edge | Keep the corner-hole inset at 2.2 mm. |
-| U2 group (U2, Y1, R_ISET, R_REXT) | Net +0.75 mm east of rev3. rev4 moved it +3 mm; owner then chose −1.5 mm and a further −0.75 mm. | At +3 mm U2's south-east pins sat over U_SOM's A column and closed the RGMII via escape. |
+| U2 group (U2, Y1, R_ISET, R_REXT) | Net +0.75 mm east of Rev U3. Rev U4 moved it +3 mm; owner then chose −1.5 mm and a further −0.75 mm. | At +3 mm U2's south-east pins sat over U_SOM's A column and closed the RGMII via escape. |
 | In4 +1V2 island | Follows U2 (+0.75 mm net) | Stays under U2's core-supply pins. |
-| U_REG_1V2 group | +5 mm east | Off the U_SOM connector footprint (rev3 blocker). |
+| U_REG_1V2 group | +5 mm east | Off the U_SOM connector footprint (Rev U3 blocker). |
 | R_FB1B, R_FB1T | +0.25 mm east each | Makes room for the RGMII_K2S_C A-side via. Both remain at the regulator's FB pin. |
 | Edge keep-outs and planes | Strips and the In1 GND / In4 +3V3 planes extended to the new edge | — |
 
@@ -70,7 +70,7 @@ and U_REG_1V2. Most of the new opens are U2 power-pin ties (below).
 ## Placement score (passive-to-pin distance)
 
 `scripts/placement_score.py` measures the board as it stands: per-part excess
-over the tolerances in `placement_by_function.py`. rev3 scores 164.85 and rev4
+over the tolerances in `placement_by_function.py`. Rev U3 scores 164.85 and Rev U4
 scores 166.83, a change of +2.0. The 1.2 V regulator move did not push
 U_REG_1V2's own passives out of tolerance. The 30.82 baseline in the PR 368
 thread comes from `placement_by_function.py`. That script re-places the
@@ -82,7 +82,7 @@ measure of the routed board.
 | Group | Opens | Notes |
 | --- | --- | --- |
 | U2 power-pin ties (+1V2, +2V5, +3V3, GND on U2's pins, R_ISET and U_SOM A29) | 25 | Pin-to-pin and pin-to-plane escapes inside U2's ring, closed by the floorplan rip. Most need a short via to the In4 +1V2 island or the In1 GND plane. |
-| U3 (MCU) east and south pins: UART_TOF_RX/TX, UART_M2A, RS485_TX/RX/FLT_N, MCU_SWDIO, SW_SPI_SCK, SW_RESET_N, TPM_SPI_MOSI | 12 | The same U3 fan-out congestion reported in rev3. |
+| U3 (MCU) east and south pins: UART_TOF_RX/TX, UART_M2A, RS485_TX/RX/FLT_N, MCU_SWDIO, SW_SPI_SCK, SW_RESET_N, TPM_SPI_MOSI | 12 | The same U3 fan-out congestion reported in Rev U3. |
 | CAM_SDA (J_CAM_DS and J_CAM2 legs) | 2 | — |
 | U_REG_1V2 +5V (pin 5) and GND (pin 2) | 2 | — |
 
@@ -107,7 +107,7 @@ fan-out is reworked.
 
 - The 41 opens above.
 - RGMII skew check (NOTE above).
-- The rev3 +2V5 inner-layer feed allowance (IR drop and thermal) is still not
+- The Rev U3 +2V5 inner-layer feed allowance (IR drop and thermal) is still not
   calculated.
 - 5 dangling-copper DRC warnings, including two +5V stubs that carry a real
-  connection. Silkscreen warnings are unchanged from rev3.
+  connection. Silkscreen warnings are unchanged from Rev U3.

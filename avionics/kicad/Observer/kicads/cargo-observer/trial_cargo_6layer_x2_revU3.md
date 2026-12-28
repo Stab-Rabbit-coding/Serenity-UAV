@@ -1,13 +1,13 @@
-# trial_cargo_6layer_x2_rev3: open-net pass and fabrication blockers (2026-12-27)
+# trial_cargo_6layer_x2_revU3: open-net pass and fabrication blockers (2026-12-27)
 
-This board is derived from `trial_cargo_6layer_x2_eth_rev2.kicad_pcb` (rev 2b,
+This board is derived from `trial_cargo_6layer_x2_eth_rev2.kicad_pcb` (Rev U2b,
 merged in PR #368). The parent files are unchanged. The edits were made by
 Claude Opus 5.5 (AI) with the scripts in `tools/`, at the owner's request.
 Every edit was gated by `kicad-cli pcb drc` using the project rules.
 
 ## Result
 
-| Metric | rev 2b | rev3 |
+| Metric | Rev U2b | Rev U3 |
 | --- | --- | --- |
 | Copper DRC errors | 0 | 0 |
 | Unconnected items | 25 | 21 |
@@ -35,7 +35,7 @@ problems. More router passes will not close them.
 | +3V3 U2 pins 68, 61 | Pin 68 is fenced on F.Cu by the +1V2 trace from pin 66 (x 242.4–243.2) and by two U_SOM GND fan-out vias. U2 also sits inside the In4 +1V2 island (x 223.22–243.17, y 144.33–164.28), so a +3V3 plane via has to land outside the island. |
 | U_REG_1V2 +5V (pin 3 to pin 5) and GND (pin 2 to U_SOM B13) | U_REG_1V2 sits directly over the U_SOM connector on B.Cu. Every via escape lands on a U_SOM pad, and on F.Cu pins 5 and 2 are fenced by the +1V2 and +5V traces. |
 | RGMII_S2K_D1/D2/D3 (U2 pins 62–64 to U_SOM A28/A30/A31) | U_SOM fan-out congestion at U2's south edge. |
-| MCU_SWCLK, MCU_SWDIO, SW_SPI_MISO/MOSI/SCK, UART_M2A, UART_TOF_TX, RS485_FLT_N, LASER_EN, TPM_SPI_MOSI, SOC_PORZ (2) | U3's east pins (x 220.91) are fenced on every layer by the ETH_IN chip-side pairs and their via pairs (x 222–224). The rev 2b ETH_IN routing, made possible by the CSI reroute, uses this corridor. |
+| MCU_SWCLK, MCU_SWDIO, SW_SPI_MISO/MOSI/SCK, UART_M2A, UART_TOF_TX, RS485_FLT_N, LASER_EN, TPM_SPI_MOSI, SOC_PORZ (2) | U3's east pins (x 220.91) are fenced on every layer by the ETH_IN chip-side pairs and their via pairs (x 222–224). The Rev U2b ETH_IN routing, made possible by the CSI reroute, uses this corridor. |
 | TERM485_MID | A path was found, but its via clipped ETH_IN_KSZ_RXP on In2, so the DRC gate rolled it back. |
 
 ## Options (owner decisions)

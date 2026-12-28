@@ -118,7 +118,7 @@ def _build_branch(b, board, job, out_json, keepout, window_pad, min_run):
         dp.KEEPOUT_ALL, dp.KEEPOUT_B = saved
     infl = dp.W + dp.G / 2 + dp.C + 0.04
     _paint_lines(free, lines, infl + 0.225, [(cx, cy)], 0.9)
-    # no new via pair next to the trunk's own (hole_to_hole 2026-12-27 rev4): the
+    # no new via pair next to the trunk's own (hole_to_hole 2026-12-27 Rev U4): the
     # branch must leave on its start layer, so ban vias within 1.2 mm of the node
     import numpy as _np
     _rr, _cc = _np.ogrid[:vf.shape[0], :vf.shape[1]]

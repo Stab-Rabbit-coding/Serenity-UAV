@@ -1,7 +1,7 @@
 """Seeded order search for the 12 RGMII nets: restore the ripped base, route in a
 shuffled order with step3, two passes, keep the board with the fewest opens.
 
-Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing.  MIT license.
+Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer Rev U4 routing.  MIT license.
 """
 import random, subprocess, shutil
 N = ['RGMII_K2S_C','RGMII_K2S_CTL','RGMII_K2S_D0','RGMII_K2S_D1','RGMII_K2S_D2','RGMII_K2S_D3',
