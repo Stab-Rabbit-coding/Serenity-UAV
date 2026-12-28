@@ -53,22 +53,22 @@ def save(fig, name, note=STAMP):
 def overview():
     fig, ax = plt.subplots(4, 1, figsize=(11, 14.6))
     panel(ax[0], "ship_port", "Port side", [
-        ("1  915 MHz in port skid", (44, 625, 107), (0.80, 0.93), O),
-        ("5  2.4 GHz lower probe", (26, 20, 196.7), (0.12, 0.62), B),
-        ("6  5 GHz fork probe", (30, 17, 207), (0.10, 0.17), P),
-        ("7  49 MHz wire", (50, 350, 231), (0.52, 0.07), T),
-        ("8  SiK 915 MHz spine", (42.6, 112, 250), (0.30, 0.07), O)])
+        ("4  SiK 915 in port skid", (44, 625, 107), (0.80, 0.93), O),
+        ("2  2.4 GHz, Shepherd", (26, 20, 196.7), (0.12, 0.62), B),
+        ("3  5 GHz, Shepherd", (30, 17, 207), (0.10, 0.17), P),
+        ("8  49 MHz wire", (50, 350, 231), (0.52, 0.07), T),
+        ("1  915 MHz, Shepherd", (42.6, 112, 250), (0.30, 0.07), O)])
     panel(ax[1], "ship_stbd", "Starboard side", [
-        ("7  49 MHz wire", (-50, 350, 231), (0.45, 0.07), T)])
+        ("8  49 MHz wire", (-50, 350, 231), (0.45, 0.07), T)])
     panel(ax[2], "ship_top", "From above (nose to the right, port up)", [
-        ("7  49 MHz, port", (50, 350, 231), (0.50, 0.05), T),
-        ("7  49 MHz, starboard", (-50, 350, 231), (0.50, 0.95), T)])
+        ("8  49 MHz, port", (50, 350, 231), (0.50, 0.05), T),
+        ("8  49 MHz, starboard", (-50, 350, 231), (0.50, 0.95), T)])
     panel(ax[3], "ship_belly", "From below (nose to the right, port down)", [
-        ("1  915 MHz, port skid", (45, 605, 100), (0.10, 0.94), O),
-        ("2  915 MHz, crossbar", (-30, 621, 95), (0.10, 0.06), O),
-        ("3  2.4 GHz pipe", (5.3, 575, 92), (0.30, 0.94), B),
-        ("4  5 GHz pipe", (-5.3, 578, 92), (0.30, 0.06), P),
-        ("5 and 6  nose probes", (28, 20, 197), (0.90, 0.93), B)])
+        ("4  SiK 915, port skid", (45, 605, 100), (0.10, 0.94), O),
+        ("5  915 MHz, River", (-30, 621, 95), (0.10, 0.06), O),
+        ("6  2.4 GHz, River", (5.3, 575, 92), (0.30, 0.94), B),
+        ("7  5 GHz, River", (-5.3, 578, 92), (0.30, 0.06), P),
+        ("2 and 3  nose probes", (28, 20, 197), (0.90, 0.93), B)])
     save(fig, "overview", STAMP + " Wires drawn thick. Wings and nacelles not shown.")
 
 
@@ -80,7 +80,7 @@ def spines():
                                 ("full", "Full quarter wave: 3.2 in (82 mm), 2.3 in past"))):
         end = {"now": 105, "half": 123, "full": 164}[k]
         lab = [("fifth spine, port", tip, (0.75, 0.80), "#555")] if k == "now" else [
-            ("SiK 915 MHz", (42.6, end - 3, 249.8), (0.80, 0.82), O)]
+            ("Shepherd 915 MHz", (42.6, end - 3, 249.8), (0.80, 0.82), O)]
         panel(ax[i, 0], f"spine_{k}", t, lab)
         panel(ax[i, 1], f"side_{k}", "", [("tip", (42.6, end, 249.8), (0.80, 0.14), O)])
     save(fig, "spines")
@@ -99,12 +99,12 @@ def stern():
     fig, ax = plt.subplots(3, 1, figsize=(10.5, 17.5))
     panel(ax[0], "tail_now", "Today: belly of the rear cone, from below (nose to the right)")
     panel(ax[1], "tail_new", "Antennas in the port skid, the crossbar and the two belly pipes", [
-        ("915 MHz in port skid, 5.5 in (140 mm)", (44, 625, 107), (0.24, 0.94), O),
-        ("915 MHz in crossbar, 3.9 in (100 mm)", (-38, 621, 96), (0.24, 0.06), O),
+        ("SiK 915 MHz in port skid, 5.5 in (140 mm)", (44, 625, 107), (0.24, 0.94), O),
+        ("River 915 MHz in crossbar, 3.9 in (100 mm)", (-38, 621, 96), (0.24, 0.06), O),
         ("2.4 GHz pipe", (5.3, 575, 92), (0.80, 0.70), B),
         ("5 GHz pipe", (-5.3, 578, 92), (0.80, 0.30), P)])
     panel(ax[2], "skid_port", "Port skid from the side (skid drawn see-through)", [
-        ("915 MHz dipole", (45.7, 605, 104), (0.30, 0.90), O)])
+        ("SiK 915 MHz dipole", (45.7, 605, 104), (0.30, 0.90), O)])
     save(fig, "stern")
 
 
@@ -123,12 +123,12 @@ def others():
 def coverage():
     az = np.radians(COV["az"] + [360])
     i = COV["el"].index(10)
-    sets = (("915 MHz, port skid + crossbar", (("915 port skid", O, "-"),
-                                               ("915 crossbar", O, "--"))),
+    sets = (("915 MHz, port spine + crossbar",
+             (("915 port spine", O, "-"), ("915 crossbar", O, "--"))),
             ("2.4 GHz, nose probe + pipe", (("2.4 port probe", B, "-"),
                                             ("2.4 belly pipe", B, "--"))),
             ("5 GHz, nose fork + pipe", (("5 port fork", P, "-"), ("5 belly pipe", P, "--"))),
-            ("915 MHz, one spine", (("915 port spine", O, "-"),)))
+            ("915 MHz, one skid", (("915 port skid", O, "-"),)))
     fig, axs = plt.subplots(2, 2, figsize=(11, 11.6), subplot_kw=dict(projection="polar"))
     for ax, (name, members) in zip(axs.flat, sets):
         for m, c, ls in members:

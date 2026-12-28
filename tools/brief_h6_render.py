@@ -146,8 +146,9 @@ def main():
         x = s * SPINE_X
         for tag, length in (("half", 41.0), ("full", 82.0)):
             line = [(x, 93, SPINE_Z), (x, ROOT_Y + length, SPINE_Z)]   # buried ahead of Y 93
-            tube(line, 1.25, mats["o"], tag)
-            tube(line, 2.6, mats["o"], tag + "_fat")
+            if s > 0:                          # Shepherd uses the port spine only
+                tube(line, 1.25, mats["o"], tag)
+                tube(line, 2.6, mats["o"], tag + "_fat")
         wire = []
         for y in list(range(130, 427, 3)) + list(range(448, 501, 3)):   # bridge the hull joint
             z = float(np.interp(y, [k[0] for k in KNOTS], [k[1] for k in KNOTS]))
