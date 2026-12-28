@@ -416,10 +416,38 @@ the lowest.
       hardware then overlaps the wing root by 697 mm³.
     - The plan's Theme H open item has the full measurements. Published bays unchanged; their
       3.4 mm holes pass the SAE #4-40 bolt.
+- [ ] **LG-THEME-G — gear on hold until Theme G (owner, 2026-12-28).** Theme G waits until Themes H, A and C
+      are complete, "so there's a reasonable weight to design to". Change no gear part before then. Theme G
+      starts from these findings (4 ft drop; calculated, not reviewed):
+    - [ ] **Too weak at today's 15.55 lbm.** The LG-H7 checks used loads that were too light: 610 N per leg for
+          the bolts (`M_HIP`, `F_LEG` in `tools/bhd02_option_study.py`) and 675 N per bolt in the two stress
+          models. The gear tool gives 1,148 N and 91.9 N·m per leg at 13.0 lbm; multiply by 1.196 for 15.55 lbm.
+
+          | Factor of safety, target 4.0 | At 13.0 lbm | At 15.55 lbm |
+          |---|---|---|
+          | Bay bolt bearing, aft / fore (PA12-CF bearing strength ASSUMED) | 3.8 / 3.3 | 3.2 / 2.8 |
+          | Aft tab, seat (splice collar fitted) | 3.7 | 3.1 |
+          | Fore collar and backing plate | 3.5 | 3.0 |
+          | Fore hull at the sharp corner of the old opening | 2.6 | 2.2 |
+
+    - [ ] **The published leg has the original bored thigh**, not the 17/22 thigh chosen in LG-REMASS-b
+          (`THIGH_VARIANT` is still "baseline"). At 15.55 lbm it is at 0.74 of allowable on half the
+          tensile strength, and about 1.1 on half the lowest flexural strength [REF-MAT-019]. A bend
+          test of one printed leg would settle which applies.
+    - [ ] **Choose one (owner, in Theme G):** (1) about 20 % more fuse travel (hip swing 26.3° instead of 22°, strut
+          61.6 mm instead of 55) with the same 4.60 mm fuse, and the thigh bores filled: about 0.7 oz (20 g)
+          ESTIMATE, keeps 4 ft and the loads of the 13.0 lbm column. It fits aft; the fore hull needs about
+          0.016 in³ (260 mm³) more relief a side. (2) Accept a drop of about 3.3 ft with the fuse as drawn:
+          no weight. (3) The 17/22 thigh: about 1.9 oz (55 g), no help to the mounts.
+    - [ ] **Do not print `fore_gear_backing_plate_{port,stbd}.stl`.** They lie in the path of the gear struts and
+          the CF backbone (0.050 in³, 815 mm³ a side). Cut a relief, then re-run `tools/fore_gear_mount_fe.py`.
+    - [ ] Correct the loads in `tools/bhd02_option_study.py`, `tools/aft_gear_joint.py` and
+          `tools/fore_gear_mount_fe.py`, and the 440.7 mm aft foot station in `tools/landing_gear_r6_sizing.py`
+          (the foot is now about 16.5 mm further aft).
 - [ ] **LG-H7 — aft gear 0.65 in (16.5 mm) aft (owner 2026-12-28; Brief H7).** Hip Y 422.16. New bays,
-      hull tab and middle-hull notch: `tools/aft_gear_joint.py` (PASS). Bolt bearing FOS 4.68. Stress:
-      `tools/aft_gear_joint_fe.py`, FOS 4.6 with the splice collar fitted (3.1 without it).
-    - [ ] Cut the tab, notch and moved gear opening into both hulls (S48); then run
+      hull tab and middle-hull notch: `tools/aft_gear_joint.py`, `tools/aft_gear_joint_fe.py`. **The factors of safety in this
+      item used loads that were too light; LG-THEME-G has the corrected ones.**
+    - [ ] Cut the tab, notch and moved gear opening into both hulls (S12, Theme G; was S48); then run
           `tools/lg_collar_integrity.py` on the merged hull.
     - [x] Balance: the gear move alone fails `tools/hover_trim_rcs.py` at the end of hover. With the
           stronger fore mounts and no trim weight it passes; the 4 g tail weight is deleted (2026-12-28).
@@ -430,7 +458,7 @@ the lowest.
           all round (`LG_SEAT_EDGE`), plate 5 mm (`fore_gear_backing_plate_*.stl`): 5.0, 4.4 and 3.8,
           about 1 oz (28 g) more than the old design; the ledger rises 1.3 oz (38 g) because the old
           plate was never booked. The hull's 3.8 is a sharp corner of the stale
-          gear opening: radius it at the S48 recut and re-run. The wider pad trims slightly round the
+          gear opening: radius it at the Theme G recut (was S48) and re-run. The wider pad trims slightly round the
           wing root flange, chin shelf and foam formers.
     - [ ] `tools/generate_lg_bays.py` and `tools/landing_gear_bay_function.py` stop with KeyError
           'payload' in `cargo_bulkhead_context.build()` (on main before this change).

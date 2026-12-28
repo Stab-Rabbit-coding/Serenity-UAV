@@ -1225,6 +1225,12 @@ D: each trim step needs the seat removed, and seat access is not yet designed.
 > **ENGINEERING REVIEW REQUIRED.** A qualified engineer shall review and accept every result here before
 > it is used on a system that carries risk to life or safety. No fresh-context review has been run.
 
+> [!CAUTION]
+> **Corrected 2026-12-28: the strength figures below are too high.** They used loads that were too light. At
+> 15.55 lbm and a 4 ft drop the factors of safety are: aft bolts 3.2, aft tab seat 3.1, fore bolts 2.8, fore
+> collar and plate 3.0, fore hull corner 2.2, against 4.0. Do not print the fore backing plates: they foul
+> the gear struts. The gear is on hold until Theme G (owner); see WBS LG-THEME-G.
+
 **Decided (owner, 2026-12-28 14:05Z): move the aft gear aft. The 40-tooth tilt wheel stays.** The wheel
 overlapped the drawn gear by 0.031 in³ (503 mm³). The owner requires room for maintenance and access.
 

@@ -99,8 +99,8 @@ sprints. P items are grouped into build blocks (§7), and each block has an agen
 | **Now** | S0 Record + plan | Findings recorded, plan and burndown in place | **Done** this session |
 | **Now** | N — Nacelle mechanical close | Assembly clashes 0, cable route found, pivot converged, pods re-baked | Unblocked: OD-1 (2026-11-07), OD-3 (2026-11-12, 70 A) and OD-4 (2026-11-12) decided |
 | **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | Blocked on OD-2 |
-| **Next** | G — Landing gear close | LG design items closed, gear re-massed for the measured aircraft | OD-5, OD-7 |
 | **Next** | A — Avionics fab-ready | Pilot, TACCO, Commo, FE, gateway, Observer: DRC 0, ERC 0, Gerbers | OD-6, OD-11, OD-12 |
+| **Later** | G — Landing gear close | LG design items closed, gear re-massed for the measured aircraft | **On hold (owner, 2026-12-28)** until Themes H, A and C are complete; then OD-5, OD-7 |
 | **Later** | F — Firmware | Phase-5 firmware set, then security buses, then autonomy | depends on A |
 | **Later** | D — Docs, BOM, compliance | Every row priced, standards verified, Operator's Manual v1.0 | OD-13, OD-14 |
 | **Later** | B — Build guide | Rev U build guide and SVG cards regenerated, stale Phase 0–4 steps reconciled | depends on N, H, G |
@@ -484,7 +484,7 @@ GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from 
      (0.112 in).
   Tracked with LG-AFT-BOLT-01 below and WBS LG-02.
 **S10 — Middle/rear bays.** *Changed 2026-11-16 (Theme C): COOL-01 is superseded by S42–S54; the Flight Engineer box moves forward into the cargo duct (S44), so its room mount is re-scoped there.* FE room PDB mount, Simon bay, CF skid channels, COOL-01, HULL-FUSE-02,
-LG-AFT-BOLT-01, light mounts, `flight_engineer_{battery,pdb}_tray.scad`, battery boss pattern +
+light mounts, `flight_engineer_{battery,pdb}_tray.scad`, battery boss pattern +
 swap hatch (emi-hardening items), retire or regenerate the legacy `head_shell24`/`cargo_sect_shell24`
 STL items now that the one-piece hulls supersede them (close with a reason).
 - Exit: middle/rear hull merged with the new features, watertight, mass within the plan G1–G3 gates
@@ -508,10 +508,25 @@ Part of the mass reduction plan (payload T/W at the 1.2 floor). WBS HULL-FDM-SKI
 
 ### Theme G — Landing gear (`airframe/landing-gear/WBS.md`)
 
-**S12 — Gear design close.** Needs OD-5, OD-7.
-- LG-02, LG-13, LG-27, LG-29, LG-30, LG-REMASS, LG-18, LG-19, PROTO-LG-1, remaining-parts list,
+**On hold (owner, 2026-12-28).** Theme G starts after Themes H, A and C are complete, "so there's a
+reasonable weight to design to". Until then no gear part is changed. The findings it starts from are in
+`airframe/landing-gear/WBS.md` LG-THEME-G.
+
+**What moves (change management, §9).**
+- **S12** runs after S11, S21, S41 and S54, no longer beside Themes H and A.
+- **Hull cuts for the gear** leave Theme C: the aft gear tab, notch and moved opening, the wider fore
+  collars and the corner radius were due in the S47 and S48 hull recuts. S12 now makes them, with a
+  second export of the hulls. S47 and S48 keep the rest of their scope.
+- **LG-AFT-BOLT-01** moves from S10 to S12; LG-BAYGEN-01 and LG-02 also stay in S12.
+- **S50 to S53** (airflow, coupled analysis, mass, control) run with the gear as drawn today. S12 re-runs the
+  weight, balance and hover trim checks after the gear changes.
+- **S27** (prices) and **S28 to S33** cannot finish until S12 closes, because they need the final gear parts.
+  Block P1 shall not buy gear wire (LG-15) before then.
+
+**S12 — Gear design close.** Needs Themes H, A and C complete, then OD-5, OD-7.
+- LG-THEME-G, LG-H7, LG-AFT-BOLT-01, LG-BAYGEN-01, LG-02, LG-13, LG-27, LG-29, LG-30, LG-REMASS, LG-18, LG-19, PROTO-LG-1, remaining-parts list,
   assembly + exploded views; fix `test_gear_tool_regression_at_13_lbm`.
-- Exit: gear tools PASS at the S3 ledger AUW; pytest failures → 0. −12.
+- Exit: gear tools PASS at the ledger AUW when Themes H, A and C close; pytest failures → 0. −12.
 - Est. 1 / 2 / 3.
 
 ### Theme A — Avionics fab-ready (`avionics/*`, `avionics/kicad/Observer/observer`)
