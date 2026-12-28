@@ -796,6 +796,16 @@ Margins (computed): transmit 20 dBm, aircraft 2 dBi, ground 5 dBi, matched polar
 
 So under these assumptions the 5 GHz link closes only to about 0.1 nm (a very short gap filler) and 2.4 GHz holds 9 dB or more to 0.5 nm; 915 MHz carries the long range. Free space only.
 
+### Canonical spots for 2.4 and 5 GHz (owner, 13:01Z) — supersedes the provisional vertical stubs
+
+Compared the Henning model photos (internal reference only, not embedded) with the hull meshes.
+
+- **Stern lower blades (new canonical spot).** The rear shell has two blade-like features, one each side, low and aft: Y 23.6–27.2 in (600–690 mm), outboard edge at X ±2.2 in (±56 mm) at the front tapering to ±1.5 in (±39 mm) at the tip, Z 3.7–5.9 in (93–150 mm) at the root and 4.6–5.3 in (116–135 mm) at the tip (measured by point scan of `rear_shell24_2mm_repaired.stl`; thickness unmeasured). They are canonical, on both sides, low (clear view of the ground station when it is below or beside), and aft, so they fill the astern gap left by the aft-pointing spines. A 2.4 GHz quarter wave is 1.2 in (31 mm) and a 5 GHz one 0.5 in (14 mm), so each blade can hold both inside its outline (fit not checked).
+- **Belly patch (owner suggestion).** A flat patch on the belly has a good view below and adds no outside part. Open: the belly panel carries the winch, the Cargo Observer, the gasket and the 5R2 fasteners and comes off with a connector, so a patch on it needs a lead that unplugs with the panel; a patch inside the skin sees the unmeasured skin loss again; a patch outside is flush but near the winch servo and the ground. No size is given: a 2.4 GHz patch needs a ground plane about half a wavelength across, about 2.4 in (61 mm) (computed, free-space λ 4.8 in).
+- **Probes:** stay a fallback for 2.4/5 GHz along the probe (inside their outline, no change to the canon).
+
+**Provisional plan change:** put 2.4 and 5 GHz in the stern lower blades (both sides), with the belly patch as the alternative; drop the vertical probe stubs. Polarization of an element in a blade is set by its orientation there and is not yet chosen; the ground side must match it. Margins computed earlier for 2.4/5 GHz still apply as free-space estimates only.
+
 ### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
