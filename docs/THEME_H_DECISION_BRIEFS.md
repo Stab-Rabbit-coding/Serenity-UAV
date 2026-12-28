@@ -741,6 +741,10 @@ Per the WBS, two flank wires with posts at 4.7 in (120 mm) and 22.8 in (580 mm) 
 
 **Polarization.** A horizontal element is horizontally polarized. Against a vertical ground antenna the two are cross-polarized. Cited: loss follows 20·log(cos θ), 45° off costs up to 3 dB, near 90° costs more than 20 dB ([Interference Technology, antenna polarization measurements](https://interferencetechnology.com/antenna-polarization-measurements/)); the loss factor is |ê₁·ê₂|² ([University of Toronto ECE422 notes](https://www.waves.utoronto.ca/prof/svhum/ece422/notes/12-friiseffects.pdf)). A dipole-type element also has a null along its own axis (textbook result; no source verified here), so an aft-pointing spine is weak dead astern and strong abeam. Simplest fixes: tilt the ground antenna 45° (up to 3 dB against either polarization, per the first source) or use a circularly polarized ground antenna (about 3 dB against a linear one, per a patent description, not a standard; verify). Aircraft bank also changes θ in flight; not computed. The 915 MHz link margin with the ground antenna is not computed here.
 
+### Antenna root mounting (owner direction 12:48Z)
+
+The root of each antenna may sit partly in a slot cut into the skin, covered by an epoxy. The skin is 0.079 in (2.0 mm), so the slot leaves less than that under the root; slot depth, remaining wall, bond strength and the epoxy are not yet chosen or tested. Open items: an epoxy near the feed point shifts the tuning (dielectric loading, not computed); a rigid whip in a shallow slot is a peel and bending load on a printed skin; and the spine socket idea (removable) differs from a bonded root (not removable). Needs a bond coupon, like the open 99 psi bay-A bond item, before it is accepted.
+
 ### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
