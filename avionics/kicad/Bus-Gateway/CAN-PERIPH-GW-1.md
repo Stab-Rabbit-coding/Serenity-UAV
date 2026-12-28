@@ -120,6 +120,22 @@ CAN-FD/RS-485 like every other piece of telemetry on the airframe. `Pilot.md` §
 still needs a documentation pass to drop the stale `J_ENC` I²C line (flagged in
 TODO.md; not edited here since it is Pilot's own file, out of this board's scope).
 
+**Station (trial, 2026-12-28, WING-GW).** The 49.0 × 25.5 mm board has no place in the
+cargo bay, and aft of the tilt shaft the wing leaves it only 0.06 in (1.6 mm) of depth. A
+narrow board fits on edge between the spar and the tilt shaft, on the encoder cableway:
+
+- Board at most 0.45 x 2.17 in (11.4 x 55 mm), 0.031 in (0.8 mm) thick. Both bus
+  transceivers go end to end on one face (3.55 mm tall at most, 10.3 mm across the pins,
+  1.0 in (26 mm) of the length); processor, TPM and regulator go on the other. Wires solder on.
+- Pocket 0.30 x 0.47 x 2.20 in (7.5 x 12.0 x 55.9 mm), 0.11 in (2.8 mm) from the spar and
+  shaft bores, with a cover in the lower skin on two #2-56 screws. Drawn in
+  `wings_s1223_revo.scad`, `WING_GW_POCKET` (off until the board is laid out).
+- Weight: wing +0.040 oz (1.1 g), cover 0.038 oz (1.1 g), each side, plus the board.
+- Strength (computed): the cover is not counted. The spar takes the bending and the
+  0.41 N·m ultimate pitching moment (`docs/WING_ATTACH_INTERFACE.md` §3.5).
+- Heat: the two transceivers' data-sheet maximums add up to 2.2 W, which is a limit at full
+  load, not an expected figure. Measure the temperature in a closed pocket.
+
 ### 2. Per-EDF ESC gateway (ESC-{PORT,STBD}-{FWD,AFT}, 4×)
 
 Bridges a **VimDrones ESC S50** (<https://dev.vimdrones.com/products/vimdrones_esc_s50/>,
