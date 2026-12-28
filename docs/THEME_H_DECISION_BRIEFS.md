@@ -781,6 +781,21 @@ Free space only; ground reflection and terrain are not included. The mLRS table'
 
 The 2.4 GHz (ZigBee) and 5 GHz (Wi-Fi) links in the port nose probes can cover what the 915 MHz spines miss, but only if their pattern differs. The probes run fore-aft, so a probe-mounted element lying along Y has its null along Y too, the same dead-astern direction as the aft-pointing spines (textbook null, unverified here); and the probes are on the port side only, so the starboard side of the airframe shadows them to starboard. To cover the gaps, orient the 2.4/5 GHz elements across Y (short stubs at the probe tip, 1.2 in (31 mm) and 0.5 in (14 mm) quarter waves, computed) or vertical, and accept that a different polarization costs the matching loss on the ground side (use a ground antenna for those bands with a polarization that fits). Link margins for 2.4 and 5 GHz are not computed (higher path loss than 915 MHz: 8.5 dB and 15.6 dB more at the same distance by 20·log(f), computed). Port-side-only probes leave the starboard shadow open unless the second nose probe or a starboard spine is used.
 
+### Provisional 2.4/5 GHz choice and margins (coordinator call, owner may change)
+
+**PROVISIONAL:** vertical stubs at the tips of the port nose probes (2.4 GHz: 1.2 in (31 mm); 5 GHz: 0.5 in (14 mm), free-space quarter waves, computed), so these bands radiate best astern and abeam where the horizontal 915 MHz spines are weak. A vertical stub stands outside the probe outline by those lengths, a small canonical-shape departure that the owner must accept; the ground antennas for these two bands are then ordinary vertical ones. The starboard side stays shadowed.
+
+Margins (computed): transmit 20 dBm, aircraft 2 dBi, ground 5 dBi, matched polarization, 3 dB skin and 10 dB off-axis (both ASSUMED). Receiver sensitivities −95 dBm at 2.4 GHz and −80 dBm at 5 GHz are ASSUMED typical values, not verified for our radios.
+
+| Distance | 2.4 GHz path loss | 2.4 GHz margin | 5.5 GHz path loss | 5 GHz margin |
+|---|---|---|---|---|
+| 0.1 nm (0.19 km) | 86 dB | 23 dB | 93 dB | 1 dB |
+| 0.25 nm (0.46 km) | 93 dB | 16 dB | 101 dB | −7 dB |
+| 0.5 nm (0.93 km) | 100 dB | 9 dB | 107 dB | −13 dB |
+| 1 nm (1.9 km) | 106 dB | 3 dB | 113 dB | −19 dB |
+
+So under these assumptions the 5 GHz link closes only to about 0.1 nm (a very short gap filler) and 2.4 GHz holds 9 dB or more to 0.5 nm; 915 MHz carries the long range. Free space only.
+
 ### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
