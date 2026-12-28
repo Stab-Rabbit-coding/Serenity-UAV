@@ -745,6 +745,12 @@ Per the WBS, two flank wires with posts at 4.7 in (120 mm) and 22.8 in (580 mm) 
 
 The root of each antenna may sit partly in a slot cut into the skin, covered by an epoxy. The skin is 0.079 in (2.0 mm), so the slot leaves less than that under the root; slot depth, remaining wall, bond strength and the epoxy are not yet chosen or tested. Open items: an epoxy near the feed point shifts the tuning (dielectric loading, not computed); a rigid whip in a shallow slot is a peel and bending load on a printed skin; and the spine socket idea (removable) differs from a bonded root (not removable). Needs a bond coupon, like the open 99 psi bay-A bond item, before it is accepted.
 
+### Solid clearance check and ground reference (2026-12-28, measured on the hatch hull)
+
+**Clearance (measured).** A 0.12 in (3 mm) rod (diameter ASSUMED), 3.2 in (82 mm) long, flat and pointing aft from a root at X ±2.0 in (±50 mm), Y 3.8 in (97 mm), one radius above the roof surface there, against 4 million surface samples of `head_cargo_shell24_2mm_merged_hatch.stl`: port clearance 0.03 in (0.8 mm) at the root, 0.3–0.5 in (7.5–11.6 mm) along the rest, and 0.5 in (11.6 mm) at the tip (Y 169). Starboard clearance is 0.01 in (0.3 mm) at the root and 0.06 in (1.5 mm) at Y 109, then 0.4–0.8 in (11–20 mm). The roof falls away aft, so the rod does not meet the roof strakes (X ±63, Y 165–230) at X ±50. Starboard's higher spine (roof Z 10.1 in (256 mm) to Y 108) crowds the first 0.5 in (12 mm). The sample method resolves about 0.04 in (1 mm), so the root contact is within its noise. The hatch edge is 0.9 in (23 mm) inboard.
+
+**Ground reference and isolation.** The skin is chopped carbon fiber in nylon, so it may conduct (resistivity unmeasured; no source verified). A quarter-wave element needs a defined ground reference. Do not use the skin as one without measuring it: it may be a lossy, uncontrolled ground. Safer to treat the spine as a dipole, or as a monopole over its own ground, fed by coax that ends at the root. The slot lining shall isolate the root and its coax shield from the skin, with the ground defined by the feed and not by contact with the skin. The 3 mm rod, the dipole option and the lining material are open, and none is verified.
+
 ### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
