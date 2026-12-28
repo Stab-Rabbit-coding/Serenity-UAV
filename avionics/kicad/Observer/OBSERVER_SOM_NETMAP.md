@@ -1,5 +1,7 @@
 # Observer ↔ phyCORE-AM62A SoM — Pad-Level Net Map
 
+> **SUPERSEDED 2026-12-28 (owner, Skipper):** the Observer uses the **PHYTEC PCM-071 (AM6254)** on two Samtec BTH-060 connectors, not this 270-pad phyCORE-AM62A. The pad numbers below do not apply to the drawn board; use `Observer_som_pinmap.csv` and `scripts/gen_observer_som_pcm071.py`. Kept as history for a possible later AM62A upgrade. See `docs/OBSERVER_SOM_DECISION_BRIEF.md`.
+
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 **AI-assist:** Claude Opus 4.8 (Anthropic) — net map from the verified symbol, 2026-07-11
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
