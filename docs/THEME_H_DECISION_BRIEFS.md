@@ -686,7 +686,7 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 
 **Owner direction (2026-12-28 13:51Z):** both arrays, as long as weight allows; forward to Shepherd, aft to River; evaluate the ESC as the likeliest radiator. This replaces the 13:41Z choice of the head spines for SiK, because Shepherd now uses them.
 
-**Already decided by the owner (2026-12-28).** No dorsal fin. The aft skids, the crossbars and the exposed belly piping are the preferred homes, for their view of the ground; the head spines (level, pointing aft) were the earlier choice. The starboard nose probe and dish belong to the pitot tube. The 49 MHz wire runs level along the skin. The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
+**Already decided by the owner (2026-12-28).** No dorsal fin. The aft skids, the crossbars and the exposed belly piping are the preferred homes, for their view of the ground; the head spines (level, pointing aft) were the earlier choice. The starboard nose probe and dish belong to the pitot tube. The 49 MHz wire runs level along the skin, just below the shuttle pods and above the wings (14:00Z). The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
 
 ![All antenna stations on the hull](figures/brief_h6_overview.png)
 
@@ -701,7 +701,7 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 | 5 | River | 915 MHz mLRS | Bore along the crossbar, Y 24.4 in (621 mm) | 3.9 in (100 mm), shortened half wave | None |
 | 6 | River | 2.4 GHz | Port belly pipe, Y 21.6–24.0 in (549–609 mm) | 2.4 in (61 mm), half wave | Pipe becomes antenna |
 | 7 | River | 5 GHz | Starboard belly pipe | 1.1 in (27 mm), half wave | Pipe becomes antenna |
-| 8 | Commo | 49 MHz | Both flanks, Y 5.1–19.7 in (130–500 mm) | 16 in (415 mm) each | A thin wire line |
+| 8 | Commo | 49 MHz | Both flanks below the shuttle pods, Y 5.1–19.1 in (130–485 mm), Z 6.7–7.5 in (169–190 mm) | 18 in (448 mm) each along the skin | A thin wire line |
 
 **Why this order.** Each TACCO has three coax leads, so it gets one antenna a band. The two mLRS antennas are 21 in (530 mm) apart and at right angles, so one always sees what the other misses. SiK cannot share the head with Shepherd: two spines are 3.4 in (85 mm) apart and parallel, which would put about +24 dBm into Shepherd's receiver. In the port skid it is square to River's crossbar.
 
@@ -756,7 +756,7 @@ The tail motor is at Y 21.8–24.1 in (553–611 mm), Z 6.5 in (165 mm), right a
 - The motor's magnetic field turns at most at 57,960 rpm, about 1 kHz times its pole pairs. That is far below 49 MHz and does not bend or detune a 915 MHz signal.
 - The likelier threat is broadband switching noise from the speed controller, next section.
 - The motor's metal body will shift the tuning of antennas this close. Tune them with the motor fitted.
-- So the 49 MHz wire now stops at Y 19.7 in (500 mm), which costs about 2.2 dB.
+- So the 49 MHz wire stops at Y 19.1 in (485 mm), ahead of the tail fan.
 
 ### The tail ESC as a noise source
 
@@ -803,30 +803,45 @@ The SiK modem can transmit up to 30 dBm (RFD900ux data sheet, 1 dB steps). The m
 > [!CAUTION]
 > From the port skid, SiK at full power would put about +8 dBm into Shepherd's spine 21 in (530 mm) away (free space, aligned), and an unknown amount into River's crossbar, which it nearly touches. The right-angle layout cuts that but no figure exists. Cap the SiK power, or add a limiter, and measure the coupling before both radios are powered.
 
-### 49 MHz, belly patch and rejected fin
+### 49 MHz
 
-![49 MHz wire, belly patch and fin](figures/brief_h6_wire_belly_fin.png)
+![49 MHz wire route](figures/brief_h6_wire_route.png)
 
-- **49 MHz.** The wire is about 1/14 of a wavelength, so it is a weak antenna. The belly pipes are no substitute: a 4.9 in (125 mm) run is about 10 dB weaker again. 47 CFR §15.203 prohibits a standard antenna connector on this link [REF-FCC-003].
-- **Belly patch.** Good nearly overhead, poor at range. The pipes do the job better.
+**Route (owner, 2026-12-28 14:00Z).** Along both flanks just below the shuttle pods and above the wing roots. At the wing it lies about 0.4 in (10 mm) above the wing root, and it bridges the hull joint at Y 17.1 in (435 mm).
+
+| Share of the port wire with a clear line to a ground station below by | 5° | 10° | 20° | 30° | 45° |
+|---|---|---|---|---|---|
+| New route, below the pods | 29% | 27% | 30% | 33% | 35% |
+| Old route, above the pods | 34% | 22% | 12% | 12% | 11% |
+
+The table averages all headings in hover, with gear, wings and nacelles in place. Sight lines matter less at 49 MHz than at the higher bands, because the wave is 20 ft (6.1 m) long and bends round the hull. The two wires now sit about 5.7 in (146 mm) apart on average, against 3.5 in (88 mm).
+
+**Cost of the route.** The wire crosses 0.9 in (22 mm) above the wing spar axis, which carries the nacelle power feeds; the old route was 3.3 in (84 mm) away. The crossing is at a right angle, which is the best case for pickup. No figure exists, and 49 MHz is already the band most at risk, so add this crossing to the noise test.
+
+**Limits.** The wire is about 1/14 of a wavelength, so it is a weak antenna. The belly pipes are no substitute: a 4.9 in (125 mm) run is about 10 dB weaker again. 47 CFR §15.203 prohibits a standard antenna connector on this link [REF-FCC-003].
 
 ### Which way each antenna can see
 
 ![Coverage by heading](figures/brief_h6_coverage.png)
 
-Share of headings within 10 dB of best, level flight, landing gear included, shadow counted as total loss (`tools/brief_h6_coverage.py`):
+Share of headings within 10 dB of best, level flight, landing gear, wings and nacelles included, shadow counted as total loss (`tools/brief_h6_coverage.py`):
 
 | Ground station below the ship by | 5° | 10° | 20° | 30° | 45° |
 |---|---|---|---|---|---|
 | **915 MHz mLRS, Shepherd spine + River crossbar** | 83% | 88% | 97% | 100% | 100% |
-| Shepherd's spine alone | 40% | 40% | 42% | 40% | 35% |
+| Shepherd's spine alone | 40% | 36% | 28% | 38% | 35% |
 | River's crossbar alone | 69% | 75% | 94% | 100% | 100% |
 | **915 MHz SiK, port skid** | 74% | 78% | 89% | 97% | 100% |
-| 915 MHz, both spines (earlier plan) | 69% | 71% | 75% | 71% | 50% |
+| 915 MHz, both spines (earlier plan) | 69% | 62% | 47% | 65% | 50% |
 | **2.4 GHz, nose probe + pipe** | 81% | 86% | 100% | 100% | 100% |
 | **5 GHz, nose fork + pipe** | 92% | 96% | 100% | 100% | 100% |
 | Belly patch | 0% | 0% | 94% | 92% | 100% |
-| Dorsal fin (rejected) | 92% | 81% | 64% | 31% | 0% |
+
+**The aft array alone**, at three look-down angles:
+
+![Aft antennas alone](figures/brief_h6_aft_coverage.png)
+
+With the nacelles upright for hover the aft figures at 10° drop slightly: crossbar 72%, pipes 76%, port skid 75%.
 
 The two mLRS links together beat two spines at every angle, and SiK fills most of what they miss: all three together reach 97% at 5° and 100% from 10° down. There is some shadow: the hull ring and gear legs block narrow sectors forward at shallow angles. Moving River's 2.4 GHz to the thin bar at Y 19.5 in (496 mm) would raise 2.4 GHz to 92% at 10°.
 
@@ -872,7 +887,7 @@ Inputs: mLRS 20 dBm ASSUMED (the chip allows up to 22 dBm, `stm32wle5jc.pdf`) an
 
 Fit both arrays. The forward one costs about 0.4 oz (10 g) and is the only 915 MHz control link away from the tail motor, its ESC leads and a tail strike.
 
-**Strongest case against.** Shepherd's spine is the weakest antenna in the plan, short and shadowed to starboard, and it covers only 40% of headings alone. If noise blanks River's link, control over the other 60% rests on SiK, which sits just as close to the motor.
+**Strongest case against.** Shepherd's spine is the weakest antenna in the plan, short and shadowed to starboard, and it covers only 36% of headings alone at 10°. If noise blanks River's link, control over the other 64% rests on SiK, which sits just as close to the motor.
 
 ### Still unverified
 
@@ -880,7 +895,7 @@ Fit both arrays. The forward one costs about 0.4 oz (10 g) and is the only 915 M
 - Radio loss through the printed PA12-CF; tuning of every antenna inside plastic and next to metal.
 - Crossbar in a rolled strike (I_roll not in the ledger); coax loss from the head to the stern.
 - Coupling between the SiK skid antenna and River's crossbar; SiK power cap.
-- Every antenna part (none is selected or ordered); shadow from wings and nacelles; 49 MHz range.
+- Every antenna part (none is selected or ordered); 49 MHz range and its pickup where the wire crosses the wing spar.
 - Commo's own station, which sets the SiK and 49 MHz lead lengths.
 - Fresh-context adversarial review.
 

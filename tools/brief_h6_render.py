@@ -37,7 +37,8 @@ PIPE = [(5.3, 549, 94.0), (5.3, 577, 93.9), (5.3, 590, 97.7), (5.3, 603, 101.9),
         (5.3, 609, 103.8)]                          # port belly pipe centers (measured)
 BAR = [(-50, 621, 98.0), (-36, 621, 95.6), (0, 621, 94.6), (36, 621, 95.6), (50, 621, 98.0)]
 FORK = [(29.9, 13, 202), (30.4, 19, 202.6), (30.4, 19, 209.2), (30.6, 13, 209.6)]
-KNOTS = ((130, 222), (150, 216), (270, 212), (300, 231), (425, 231), (445, 226), (500, 223))
+# 49 MHz wire height: below the shuttle pods, above the wing roots (owner 2026-12-28)
+KNOTS = ((130, 190), (200, 182), (262, 171), (300, 169), (485, 169))
 
 
 def read_stl(name):
@@ -150,13 +151,16 @@ def main():
                 tube(line, 1.25, mats["o"], tag)
                 tube(line, 2.6, mats["o"], tag + "_fat")
         wire = []
-        for y in list(range(130, 427, 3)) + list(range(448, 501, 3)):   # bridge the hull joint
+        for y in list(range(130, 427, 3)) + list(range(448, 486, 3)):   # bridge the hull joint
             z = float(np.interp(y, [k[0] for k in KNOTS], [k[1] for k in KNOTS]))
             h = cast((s * 200, y, z), (-s, 0, 0))
             if h and 25 < abs(h.x) < 95:
                 wire.append((h.x + s * 1.2, y, z))
         tube(wire, 1.0, mats["t"], "wire")
         print("49 MHz path, mm:", round(sum(math.dist(a, b) for a, b in zip(wire, wire[1:]))))
+    for side in ("port", "stbd"):
+        tri_object(side, read_stl(f"../wings/wing_{side}_s1223_revo.stl"),
+                   material(side, (0.45, 0.55, 0.68)), "wing")
     five = [(-x, y, z) for x, y, z in ((5.3, 565, 93.9), (5.3, 577, 93.9), (5.3, 592, 98.4))]
     for r, t in ((1.6, "el"), (3.0, "fat")):
         tube(SKID, r, mats["o"], t)
@@ -166,7 +170,6 @@ def main():
         tube([(25.5, 8, 196.7), (26.9, 39, 196.6)], r * 0.5, mats["b"], t)
         tube(FORK, r * 0.5, mats["p"], t)
     box((0, 474, 90.6), (28, 26, 1.6), mats["r"], "patch")
-    box((0, 330, 256), (20, 4, 35), mats["r"], "fin")
 
     wd = bpy.data.worlds.new("w")
     sc.world = wd
@@ -212,8 +215,12 @@ def main():
         "skid_port": ((44, 610, 108), (1, 0.1, -0.1), up, 180, (1200, 480), ["win", "el"]),
         "belly_patch": ((0, 490, 95), (0.3, 0.45, -1), fwd_up, 230, (900, 700),
                         ["nowin", "patch"]),
-        "wire_port": ((0, 355, 195), (1, 0.25, 0.35), up, 520, (1400, 560), ["nowin", "wire"]),
-        "fin": ((0, 250, 220), (1, 0, 0), up, 520, (1400, 420), ["nowin", "fin"]),
+        "wire_side": ((0, 320, 185), (1, 0, 0), up, 480, (1400, 460),
+                      ["nowin", "wire", "wing"]),
+        "wire_front": ((0, 300, 165), (0.35, -1, -0.35), up, 330, (1400, 640),
+                       ["nowin", "wire", "wing"]),
+        "wire_port": ((0, 355, 195), (1, 0.25, 0.35), up, 520, (1400, 560),
+                      ["nowin", "wire", "wing"]),
     }
     info = {}
     for name, (at, frm, upv, width, px, tags) in views.items():

@@ -56,13 +56,13 @@ def overview():
         ("4  SiK 915 in port skid", (44, 625, 107), (0.80, 0.93), O),
         ("2  2.4 GHz, Shepherd", (26, 20, 196.7), (0.12, 0.62), B),
         ("3  5 GHz, Shepherd", (30, 17, 207), (0.10, 0.17), P),
-        ("8  49 MHz wire", (50, 350, 231), (0.52, 0.07), T),
+        ("8  49 MHz wire", (88, 390, 169), (0.62, 0.07), T),
         ("1  915 MHz, Shepherd", (42.6, 112, 250), (0.30, 0.07), O)])
     panel(ax[1], "ship_stbd", "Starboard side", [
-        ("8  49 MHz wire", (-50, 350, 231), (0.45, 0.07), T)])
+        ("8  49 MHz wire", (-88, 390, 169), (0.38, 0.07), T)])
     panel(ax[2], "ship_top", "From above (nose to the right, port up)", [
-        ("8  49 MHz, port", (50, 350, 231), (0.50, 0.05), T),
-        ("8  49 MHz, starboard", (-50, 350, 231), (0.50, 0.95), T)])
+        ("8  49 MHz, port", (88, 390, 169), (0.50, 0.05), T),
+        ("8  49 MHz, starboard", (-88, 390, 169), (0.50, 0.95), T)])
     panel(ax[3], "ship_belly", "From below (nose to the right, port down)", [
         ("4  SiK 915, port skid", (45, 605, 100), (0.10, 0.94), O),
         ("5  915 MHz, River", (-30, 621, 95), (0.10, 0.06), O),
@@ -109,15 +109,46 @@ def stern():
 
 
 def others():
-    fig, ax = plt.subplots(3, 1, figsize=(10.5, 16))
-    panel(ax[0], "wire_port", "49 MHz wire along the skin, 16 in (415 mm) each side", [
-        ("port wire", (50, 240, 213), (0.25, 0.80), T),
-        ("bridges the hull joint", (45, 437, 228), (0.62, 0.10), T)])
-    panel(ax[1], "belly_patch", "Alternative: 2.4 GHz patch on the fixed belly ring", [
-        ("1.1 x 1.0 in (28 x 26 mm)", (0, 474, 89.8), (0.18, 0.50), R)])
-    panel(ax[2], "fin", "Rejected: the dorsal fin", [
-        ("breaks the roof line", (0, 330, 265), (0.80, 0.12), R)])
-    save(fig, "wire_belly_fin")
+    fig, ax = plt.subplots(3, 1, figsize=(10.5, 13.5))
+    panel(ax[0], "wire_side", "49 MHz wire below the shuttle pods, above the wings (port side)", [
+        ("port wire", (62, 215, 180), (0.22, 0.12), T),
+        ("shuttle pod", (95, 380, 190), (0.70, 0.12), "#555"),
+        ("wing root", (100, 370, 145), (0.70, 0.90), "#555")])
+    panel(ax[1], "wire_port", "Same wire from above and astern", [
+        ("bridges the hull joint", (88, 440, 169), (0.80, 0.88), T)])
+    panel(ax[2], "wire_front", "Same wires from the ground, ahead of the port wing", [
+        ("port wire", (88, 310, 169), (0.62, 0.10), T)])
+    save(fig, "wire_route")
+
+
+def aft_coverage():
+    """Aft antennas alone at three look-down angles, wings and nacelles included."""
+    az = np.radians(COV["az"] + [360])
+    fig, axs = plt.subplots(2, 2, figsize=(11, 12.2), subplot_kw=dict(projection="polar"))
+    for ax, (m, title, c) in zip(axs.flat, (
+            ("915 crossbar", "River 915 MHz, skid crossbar", O),
+            ("2.4 belly pipe", "River 2.4 GHz, port belly pipe", B),
+            ("5 belly pipe", "River 5 GHz, starboard belly pipe", P),
+            ("915 port skid", "SiK 915 MHz, port skid", O))):
+        share = []
+        for dep, ls, lw in ((30, ":", 1.6), (10, "-", 2.4), (5, "--", 1.6)):
+            g = [(-99 if v is None else v) for v in COV["gain"][m][COV["el"].index(dep)]]
+            share.append((dep, round(100 * sum(v > -10 for v in g) / len(g))))
+            r = np.clip(np.array(g + g[:1]), -30, 0) + 30
+            if dep == 10:
+                ax.fill(az, r, color=c, alpha=0.18)
+            ax.plot(az, r, color=c, ls=ls, lw=lw, label=f"{dep} deg below")
+        ax.set_theta_zero_location("N")
+        ax.set_theta_direction(-1)
+        ax.set_xticks(np.radians([0, 90, 180, 270]), ["ahead", "stbd", "astern", "port"])
+        ax.set_ylim(0, 30)
+        ax.set_yticks([10, 20, 30], ["-20", "-10", "0 dB"], fontsize=8)
+        ax.set_title(f"{title}\nwithin 10 dB of best: " + ", ".join(
+            f"{s}% at {d}\u00b0" for d, s in reversed(share)), fontsize=10.5, fontweight="bold")
+        ax.legend(fontsize=8, loc="lower left", bbox_to_anchor=(-0.12, -0.12))
+    save(fig, "aft_coverage", "ENGINEERING REVIEW REQUIRED. Aft antennas alone. Ground station 5, "
+         "10 or 30 degrees below, level cruise. Hull, gear, wings, nacelles; no payload. "
+         "Ideal dipoles.")
 
 
 def coverage():
@@ -146,7 +177,7 @@ def coverage():
                      fontsize=11, fontweight="bold")
         ax.legend(fontsize=8, loc="lower left", bbox_to_anchor=(-0.12, -0.12))
     save(fig, "coverage", "ENGINEERING REVIEW REQUIRED. Ground station 10 degrees below the ship, "
-         "level flight. Ray-cast on the hull; gear included; no wings or nacelles. Ideal dipoles.")
+         "level flight. Ray-cast on the hull; gear, wings, nacelles included. Ideal dipoles.")
 
 
 def ground():
@@ -189,5 +220,5 @@ def margins():
         print(f"{name:16s} margin dB at 0.1/0.25/0.5/1/2 nm:", row)
 
 
-for draw in (overview, spines, nose, stern, others, coverage, ground, margins):
+for draw in (overview, spines, nose, stern, others, aft_coverage, coverage, ground, margins):
     draw()
