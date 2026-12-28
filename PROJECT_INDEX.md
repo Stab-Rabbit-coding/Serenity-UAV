@@ -2613,6 +2613,7 @@ tip_a8.json — JSON data (5 top-level keys) [documentation]
 
 ```text
 2026-10-17-103355-this-session-is-being-continued-from-a-previous-c.txt — Text file [documentation]
+20261205-copilot.txt — Text file [documentation]
 ```
 
 ## docs/coupon-requests/
@@ -2623,6 +2624,13 @@ tip_a8.json — JSON data (5 top-level keys) [documentation]
 03_shapeways_pa12-carbon-reinforced.md — Shapeways -- SLS Nylon PA12 Carbon-Reinforced (ALM PA 640-GSL) test request (draft email) [documentation]
 04_crp-usa_windform-xt-2-0.md — CRP USA -- Windform XT 2.0 (SLS carbon-fibre polyamide) test request (draft email) [documentation]
 README.md — Coupon request drafts (PA12-CF materials) [documentation]
+```
+
+## docs/datasheets/
+
+```text
+dpspecroundtube.pdf — PDF document [documentation]
+EC-TDS-Carbon-Fibre-Woven-Finish-Tube.pdf — PDF document [documentation]
 ```
 
 ## docs/drawings/general-arrangement/
@@ -2826,6 +2834,8 @@ tip220_131000.txt — Text file [documentation]
 ## docs/images/
 
 ```text
+autohook-v1.png — Rendered image / reference photo [documentation]
+autohook-v1.xcf — gimp xcf v011                        CC         O              &              [documentation]
 cargo_bulkhead_context_aft_door_swing.png — Rendered image / reference photo [documentation]
 cargo_bulkhead_context_iso_aft.png — Rendered image / reference photo [documentation]
 cargo_bulkhead_context_port_inboard.png — Rendered image / reference photo [documentation]

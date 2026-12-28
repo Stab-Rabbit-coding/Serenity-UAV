@@ -1,6 +1,8 @@
 # CRP USA -- Windform XT 2.0 (SLS carbon-fibre polyamide) test request (draft email)
 
-Status: DRAFT, not sent (2026-12-06; flap fatigue series added 2026-12-13, owner). Part of the coupon-request set in `docs/coupon-requests/`
+Status: Reviewed by CRP-USA., sent (2026-12-14) flap fatigue series added 2026-12-13, owner). Part of the coupon-request set in `docs/coupon-requests/`
+Cost prohibitive.  Call with CRP USA on 2026-12-17 confirmed that the estimated cost to run the qualification tests is $100,000+, cost to print Serenity is estimated at $7000-$15000.  They recommended that I first build in FDM (Fused Deposition Modeling) or similar lower-cost prototyping methods to validate the design geometry before committing to the high-cost SLS process with advanced materials.  CRP-USA provided links to their technical data sheets showing XY, XZ, and YZ measurements on their XT, RS, and other materials. https://www.windform.com/technical-data-quality/
+
 (see `README.md`). Test scope is the same as `01_3d-systems_duraform-pa-cf.md`, which holds the basis
 (MATSPEC §4 / §8, Brief L). Source facts: `docs/procurement/pa12cf_us_sources_research.md`, round 3.
 Fill the bracketed fields before sending.
