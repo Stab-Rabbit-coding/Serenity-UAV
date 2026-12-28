@@ -165,9 +165,11 @@
 ### 4.5 — Observer (camera, ToF, laser) firmware and drivers
 *(plan: `docs/plans/2026-12-28-001-feat-observer-camera-tof-laser-firmware-plan.md`; Theme F, sprint S25)*
 
-- [ ] **OBS-FW-00 — Confirm the vision SoC and its camera stack** — `Observer.md` says AM62A7; the selected PCM-071 SoM is an AM62x (open, see `theme-a` note). The ISP, CSI-2 RX and DSS-free capture path differ; every OBS-FW item below assumes the answer.
+- [ ] **OBS-FW-00 — Confirm the vision SoC and its camera stack** — `Observer.md` says AM62A7, but the board drawings and data sheet are for the PCM-071 (AM62x), confirmed from the manual by the camera thread. The AM62x has no image signal processor. The owner has not yet said which chip is intended: plan for the AM62x as drawn and keep the AM62A7 as an open alternative (not decided).
     - [ ] Read the PHYTEC PCM-071 carrier/BSP documents and record the SoC part number and the BSP's CSI-2 sensor list (cite document and section).
-    - [ ] Record whether an ISP exists; if not, move frame-difference and exposure work to the CPU/GPU path and re-budget.
+    - [ ] Baseline: AM62x, no ISP. Run frame-difference, exposure control and dot detection on the CPU, GPU or capture path, and record which; do not assume an ISP.
+    - [ ] Load check on the AM62x: CPU and memory-bandwidth use of the pipeline at the chosen mode and frame rate, with thermal soak (intake-duct air); record the margin.
+    - [ ] Keep an AM62A7 variant of the pipeline as an alternative, only if the owner picks that chip.
 - [ ] **OBS-FW-01 — Sensor-agnostic camera driver layer** — one V4L2 sensor-subdev path (1 lane, `J_CAM1` D0 + `J_CAM2` control) with a per-site device-tree overlay (nose, cargo) so the camera choice made by the Cargo Observer camera thread plugs in without touching the pipeline.
     - [ ] Driver status matrix per candidate: mainline driver (IMX296 `imx296.c`, OV9282 `ov9282.c` found on master; no `imx708.c` found), BSP driver (IMX219 only TI-listed), or port needed. Re-verify on the BSP kernel before any port.
     - [ ] Port or backport the chosen sensor driver to the BSP kernel; unit-test register tables and mode lists on the host.
@@ -178,7 +180,7 @@
     - [ ] Cargo profile: at least 33.4 deg HFOV to hold hook and payload at 5 ft, then as many pixels per inch as the sensor mode gives (f_px / 60 px/in).
     - [ ] Profile loader and checksum; reject a profile that does not match the installed site ID.
     - [ ] Bench: checkerboard calibration per site; store residuals.
-- [ ] **OBS-FW-03 — Laser strobe and camera sync** — pulse the laser only inside the exposure window so frame differencing isolates the dot grid.
+- [ ] **OBS-FW-03 — Laser strobe and camera sync** (software frame differencing on the AM62x; `Observer.md` text that places it in the AM62A7 ISP is superseded for the board as drawn) — pulse the laser only inside the exposure window so frame differencing isolates the dot grid.
     - [ ] Pin and timer assignment for the `Q1` gate (owner of the line, MCU vs SoC, unconfirmed in the net map: record it).
     - [ ] Strobe generator tied to the sensor's exposure/trigger signal; global-shutter sensors need one pulse per frame, rolling-shutter sensors need the pulse to span the full exposure.
     - [ ] Frame-difference extractor (laser-on minus laser-off) with ambient-light rejection; host-side tests on recorded frames.

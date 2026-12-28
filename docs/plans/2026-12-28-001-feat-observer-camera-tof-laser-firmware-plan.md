@@ -25,7 +25,7 @@ Cargo therefore favors more pixels at a moderate FOV; the nose favors a long len
 
 ## Facts relied on (sources in `/mnt/project-files/observer-camera-laser/research.md`, passes 1-5)
 - Mainline Linux has `imx296.c` (binding says 1 lane) and `ov9282.c`; `imx708.c` was not found on master. TI lists only IMX219 for SK-AM62A-LP. Support on the actual BSP is unverified.
-- `Observer.md` says AM62A7 but PCM-071 is an AM62x (unresolved), so OBS-FW-00 runs first.
+- `Observer.md` says AM62A7, but the board as drawn uses the PCM-071 (AM62x), confirmed from the manual by the camera thread. The AM62x has no ISP, so frame differencing runs on the CPU, GPU or capture path with a load check (OBS-FW-00/03). The AM62A7 stays an open alternative; the owner has not decided. The camera thread leans to a mono IMX296 at both sites, also unconfirmed.
 - The OV9281/OV9282 sensor maker is expected to fail `SOURCING_POLICY.md` (unverified); do not design it in.
 - The board has no hardware laser current limit. Class 2 shall be hardware-enforced; firmware is the second layer (OBS-FW-04). The board change belongs to the Observer board session, not this plan.
 - TFmini-S outdoor range is 0.1-7 m (23 ft) per `REF-SENSOR-002`, shorter than the 50 ft nose design range: flagged in OBS-FW-05.
@@ -38,6 +38,6 @@ OBS-FW-00 1/1/1; 01 2/3/4; 02 1/2/2; 03 2/3/4; 04 1/2/2; 05 1/1/2; 06 1/1/2. Tot
 
 ## Open items for the owner
 1. Camera and lens pair per site (camera thread).
-2. SoC identity (00).
+2. SoC identity: AM62x as drawn, or AM62A7 (00).
 3. TFmini-S range at the nose.
 4. Whether a one-off airframe laser needs an FDA product report (research Pass 2, §C).
