@@ -777,6 +777,10 @@ Free space only; ground reflection and terrain are not included. The mLRS table'
 
 **Ground antenna size.** A half-wave dipole at 915 MHz is about 6.4 in (163 mm) long (computed: λ = 12.9 in (328 mm)). A 6 dBi horizontally polarized patch or small Yagi is on the order of one half wavelength across; no part or gain is verified. Mount it rotated so the polarization is horizontal.
 
+### 2.4 and 5 GHz links covering the gaps (owner, 12:59Z)
+
+The 2.4 GHz (ZigBee) and 5 GHz (Wi-Fi) links in the port nose probes can cover what the 915 MHz spines miss, but only if their pattern differs. The probes run fore-aft, so a probe-mounted element lying along Y has its null along Y too, the same dead-astern direction as the aft-pointing spines (textbook null, unverified here); and the probes are on the port side only, so the starboard side of the airframe shadows them to starboard. To cover the gaps, orient the 2.4/5 GHz elements across Y (short stubs at the probe tip, 1.2 in (31 mm) and 0.5 in (14 mm) quarter waves, computed) or vertical, and accept that a different polarization costs the matching loss on the ground side (use a ground antenna for those bands with a polarization that fits). Link margins for 2.4 and 5 GHz are not computed (higher path loss than 915 MHz: 8.4 dB and 15.6 dB more at the same distance by 20·log(f), computed). Port-side-only probes leave the starboard shadow open unless the second nose probe or a starboard spine is used.
+
 ### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
