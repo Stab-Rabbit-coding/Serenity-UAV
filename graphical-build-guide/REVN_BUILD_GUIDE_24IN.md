@@ -179,7 +179,7 @@ wherever one exists; it is the same part in its leg-local frame.
 |-------|------------------------------|-----|---------|
 | Hull | `fuselage/head_cargo_shell24_2mm_merged.stl` (forward), `fuselage/middle_rear_shell24_2mm_merged.stl` (aft) | 1 each | `PRINT-HEAD-CARGO-ONEPIECE`, `PRINT-MIDDLE-REAR-ONEPIECE` |
 | Splice collar | `fuselage/cargo_middle_splice_collar.stl` | 1 | `PRINT-CARGO-MIDDLE-COLLAR` |
-| Main battery | `fuselage/head/twin_pack_tray.stl`, `twin_pack_sled.stl` ×2, `twin_pack_gate.stl` | as listed | `PRINT-TWIN-PACK-TRAY`, `-SLED`, `-GATE` |
+| Main battery | `fuselage/head/twin_pack_tray.stl`, `pack_hatch.stl`, `pack_hatch_rail_{stbd,port}.stl`, `pack_hatch_bar_aft.stl` (sleds and gate retired) | 1 each | `PRINT-TWIN-PACK-TRAY`, `PRINT-PACK-HATCH`, `PRINT-PACK-HATCH-RAILS` |
 | Wing | `wings/wing_port_s1223_revo.stl`, `wings/wing_stbd_s1223_revo.stl` | 1 each | `PRINT-WINGS-S1223` |
 | Wing root | `fuselage/wing_root_flange_port.stl`, `fuselage/wing_root_flange_stbd.stl` (PA CF, essentially solid at 5 mm) | 1 each | `PRINT-WING-ROOT-FLANGE` |
 | Nacelle | `nacelles/nacelle_port_64mm.stl`, `nacelles/nacelle_stbd_64mm.stl` (master-assembly pods; see the 64 mm note in the configuration table) | 1 each | `PRINT-NAC64-POD` |
@@ -281,17 +281,17 @@ pre-Rev N ring-plate layout). Cure 2 h minimum.
 
 | Panel | Station | Bay | Closure |
 |-------|---------|-----|---------|
-| A — Nose | 0–3.58 in (0–91 mm) | CN1+FC1 | Bayonet PETG frame |
+| A — Nose | retired | CN1+FC1 | Superseded by the Bay A roof hatch, [step 5a](#bay-a-steps) |
 | B — Dorsal Fwd | 3.58–6.50 in (91–165 mm) | CN2+FC2 | 4× M2.5 screws |
 | C — Cargo Belly | 6.30–9.88 in (160–251 mm) | Cargo | Hinge + latch |
 | D — Dorsal Aft | 9.88–12.60 in (251–320 mm) | CN3+FC3 | 4× N42 magnets |
 | E — Aft Service | 12.60–15.28 in (320–388 mm) | CN4+FC4 | 4× M2.5 screws |
 | F — Rear | 15.28–23.98 in (388–609 mm) | EDF access | Bayonet PETG frame |
 
-**4. Install M2.5 nylon standoffs in bays A, B, D, E.**
+**4. Install M2.5 nylon standoffs in bays A, B, D, E.** *(Superseded for Bay A by [step 5a](#bay-a-steps).)*
 - Floor standoffs (6mm): TACCO (55×35mm) hole pattern
 - Inter-cape standoffs (20mm): Pilot (55×35mm) hole pattern above TACCO
-- Verify 44mm total stack height clears bay void former
+- **Note:** the 44 mm total and these standoffs predate the measured stacks. Each node is one PB2-I on one cape: TACCO 0.829 in (21.05 mm), Pilot 0.947 in (24.06 mm), bare (`tools/pb2i_stack.py`). Use the Theme H node mounts.
 
 **5. Wing root, spar clamp inserts, and the wing + spar sub-assembly.** **DRAFT — not bench-verified.**
 
@@ -313,6 +313,73 @@ pre-Rev N ring-plate layout). Cure 2 h minimum.
    the tip face.
 
 The wing is fitted to the hull in Phase 3 step 1, after the foam pour region is sealed.
+
+<a id="bay-a-steps"></a>
+
+**5a. Bay A mounts and roof hatch frame (CN1 + FC1).** **DRAFT — not bench-verified.**
+
+> **WARNING:** ENGINEERING REVIEW REQUIRED before flight use. A node that breaks loose in flight can
+> take the flight controls with it. The drawer bond needs 99 psi (0.68 MPa) and no adhesive data
+> sheet for PA12-CF is held. Do not bond flight parts until a bond coupon passes.
+
+- **Hull:** use `head_cargo_shell24_2mm_merged_hatch.stl`, which has the hatch opening cut.
+- **Parts** (`airframe/stls/fuselage/head/`): `bay_a_cn1_drawer`, `bay_a_hatch_flange` (the frame),
+  `bay_a_hatch_cover`. Do not use prints made before 2026-12-28.
+- **Hardware:** 6 × `INSERT-M25-BRASS`, 6 × #2-56 hex nut, `GASKET-ROOF-HATCH` strip.
+- **Order matters.** With the drawer in place there is no known way in for the frame, or the other
+  way round. The battery tray goes in after both.
+
+1. **Prepare the frame.** Heat-set the six #2-56 inserts into its bosses, holes 0.128 in (3.25 mm).
+2. **Prepare the drawer.** Press two nuts into the pockets under the floor. Slide four nuts into the
+   shelf-screw bosses from outboard. Start a screw in each. The floor nuts cannot be reached once the
+   drawer is bonded.
+3. **Dry-fit in this order, without adhesive:** roll the drawer on edge, lower it through the roof
+   opening, and level it. Slide it aft 3.5 in (90 mm), resting on the hull. Tilt the frame, lower it
+   through the opening, level it, and raise it straight up against the skin. Slide the drawer
+   forward to its seat, lifting it about 0.1 in (2 to 4 mm) over the last 0.8 in (20 mm).
+4. **Check the way out** before any bonding. Fit the Observer. Put both nodes in and take them out as
+   in [step 5A](#bay-a-nodes), with their leads. The room is about 0.04 in (1 mm) at the tightest
+   point and the leads are not in the model.
+5. **Bond the frame** to the skin all round with the drawer parked aft. Use the cover and its six
+   screws to hold it level while the bond cures. Keep adhesive off the gasket ledge and the cover.
+6. **Bond the drawer** floor edges to the chin skin.
+7. **Bond the gasket** to the ledge in one unbroken ring, 10.2 in (260 mm). From 2.5 to 3.1 in (64 to
+   79 mm) aft of the nose there is no ledge: stand the strip on edge against the cut face of the
+   hull there, lapped to the flat strip at both ends. The adhesive is not selected (WBS BAYA-FWD-10).
+
+*Check:* all six cover screws seat the cover hard on the bosses, the cover sits flush with the roof,
+and a strip of paper is gripped at every point round the edge. A water test is still to be written.
+
+*Common mistake:* bonding the drawer first. The frame then does not go in.
+
+**5b. Battery tray and flight pack roof hatch.** **HOLD. Do not cut the hull.** The hull is cut at S48, after three
+checks pass: the printed fit gauge with real packs and leads, the battery tray check, and the bay
+load test (`docs/THEME_H_DECISION_BRIEFS.md` Brief H5). The steps after the cut are below.
+
+- **When:** after [step 5a](#bay-a-steps), before anything else goes into the cargo bay, and before the
+  forward hull is joined to the aft hull. The tray only goes in through the open aft end.
+- **Order matters.** With the tray in, neither rail goes in. With the aft bar in, the tray does not.
+- **Parts** (`airframe/stls/fuselage/head/`): `pack_hatch_rail_port`, `pack_hatch_rail_stbd`,
+  `twin_pack_tray`, `pack_hatch_bar_aft`, `pack_hatch`; `arming_plug_socket` one folder up. Do not use
+  tray or rail prints made before 2026-12-28.
+
+1. **Dry-fit all five without adhesive,** in the order of steps 2 to 5, and take them out again. The way in
+   was found on the model (`tools/pack_bay_way_in.py`), which has no hands, clamps or wires in it.
+2. **Arming plug socket:** in through the aft end, turned on its side, and up into its opening. Bond it.
+3. **Rails:** port first, then starboard, each on end down through the hatch opening. Bond them to the
+   skin and to the socket's aft wall.
+4. **Battery tray:** in through the aft end, front end first and about level, 0.24 in (6 mm) below
+   its seat. For the last 2.4 in (60 mm) raise the nose about 9 degrees to pass under the rails, and
+   level it as it comes forward. It rises about 0.06 in (1.6 mm) into place over the last 0.08 in (2 mm). Bond the side walls
+   to the skin. The room is about 0.012 in (0.3 mm) at the rails. **Bond the aft gasket ledge down to
+   the tray as well:** spread adhesive on the tray's aft top edge before the last lift, so that the same
+   0.012 in is filled. The ledge is thin there and bends under the gasket if it hangs free.
+5. **Aft bar:** in through the aft end, up behind the tray. Bond it to the skin and to both rail ends.
+   Keep adhesive off the gasket ledge.
+6. Fit the two Camloc 5R2 receptacles [REF-STD-BOLT-003] to the starboard pads and the studs to the
+   ears of `pack_hatch`. Receptacle depth and stud grip **require verification**.
+7. Bond the gasket to the ledge in one unbroken ring, 13.1 in (333 mm), inside the stud holes.
+8. Hook the three port tongues under the sill, lower the starboard edge, and lock both studs.
 
 **6. Tilt drive in the cargo bay.** **DRAFT — not bench-verified.**
 
@@ -879,9 +946,35 @@ After cure:
 
 ### Node Install Order
 
-Install **CN1 + FC1** in Shepherd's room / Bay A (nose), **CN2 + FC2** in Inara's shuttle / Bay B (dorsal fwd).
+Install **CN1 + FC1** in Bay A (nose) through its roof hatch, **CN2 + FC2** in Inara's shuttle / Bay B (dorsal fwd).
 
-**For each bay:**
+<a id="bay-a-nodes"></a>
+
+**5A — Bay A (CN1 + FC1).** **DRAFT — not bench-verified.** Each node is one PocketBeagle 2
+Industrial on one cape. The capes need 0.071 in (1.8 mm) corner holes.
+
+1. **Build each node on the bench.** Lay the cape on the plate posts, outer face down: TACCO on
+   `bay_a_cn1_carrier`, Pilot on `bay_a_fc1_shelf`. Put four #0-80 nuts in the plate and fit four
+   #0-80 × 5/16 in socket head screws.
+2. **Plug on the PB2-I,** then tie it down with two lacing ties, each around both boards and under its
+   lugs in the plate edge. The tie tape is not selected (WBS NODE-PB2-TIE).
+3. **CN1 first.** Hold it nose up, on end, over the hatch opening. Lower it, level it as it comes
+   down 1.4 in (36 mm) aft of its seat, then slide it forward under the drawer lip. Fit two #2-56
+   screws at the aft tab.
+4. **FC1 second.** Lower it tail first with the nose about 39° up. Level it as it settles on the four
+   bosses, then fit four #2-56 screws.
+5. **Connect the leads** and check that nothing lies on the gasket.
+6. **Close the hatch:** set the cover straight down and fit six #2-56 screws.
+
+*To remove:* the same steps in reverse, with the leads unplugged. FC1 always comes out before CN1.
+The Observer stays in place. `tools/bay_a_way_out.py` holds both paths.
+
+*Check:* neither node moves when pushed by hand, and no lead is pinched by FC1's shelf.
+
+> **CAUTION:** Plug the PB2-I on after the four board screws are in, and fit its two ties. Pin
+> friction alone may let it leave the cape, which can damage both boards.
+
+**For the other bays** (pre-shift steps, not yet re-audited; use the Theme H node hangers):
 1. Seat TACCO (CN node) on floor standoffs (M2.5 × 6mm). 4 screws.
 2. Seat Pilot (FC node) on 20mm inter-cape standoffs above TACCO. 4 screws.
 3. Plug 72-pin expansion connector between PB2-I and Cape.

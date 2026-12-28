@@ -19,8 +19,10 @@ Everything below this section is history. Owner decision: Brief H5 X1 (`docs/THE
   under the roof (`airframe/openscad/fuselage/twin_pack_tray.scad`).
 - **Way in:** a roof hatch one pack wide on the port side (`tools/generate_pack_hatch.py`). The belly is not a way in.
 - **Held by:** a fixed plate at each end of the tray, a half ceiling over the starboard pack, and two 3/4 in webbing straps
-  over the port pack. The hatch holds nothing. Factor of safety 3.27 or better at 79.4 g
+  over the port pack. The hatch holds nothing. Factor of safety 3.23 or better at 79.4 g
   (`tools/twin_pack_tray_strength.py`); strap and buckle parts are not chosen.
+- **Building it in:** the tray goes in through the open aft end of the forward hull, after the hatch rails and before the hatch
+  frame's aft bar (`tools/pack_bay_way_in.py`; build guide step 5b).
 - **Pack change:** no payload or line attached, fans stopped.
   1. Pull the arming plug.
   2. Turn the two quarter turns, raise the starboard edge of the hatch and draw it to starboard.

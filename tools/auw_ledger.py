@@ -195,7 +195,7 @@ TILT_PART_ST = {
     "OSESC-TILT-TC": (_TCB, "cargo_layout_fit tilt controller board centre"),
 }
 SPAR_ST = ((X_CL, hd.SPAR_Y, hd.SPAR_Z), "wing spar station, both sides (sym)")
-HATCH_ST = ((X_CL, 115.0, 250.0), "Bay A hatch flange, 8 screw bosses (gen_bay_a_fwd_mounts.py)")
+HATCH_ST = ((X_CL, 115.0, 250.0), "Bay A hatch frame, 6 screw bosses (gen_bay_a_fwd_mounts.py)")
 DOOR_ST = ((X_CL, (hd.CARGO_BAY_Y_FWD + hd.CARGO_BAY_Y_AFT) / 2, 88.0),
            "clamshell door aperture (hull_datums.CARGO_BAY_*)")
 GW_DOOR_ST = ((X_CL, 305.7, 90.0), "ESTIMATE: fwd belly slab (CARGO_DOOR_GATEWAY_SPEC)")
@@ -221,6 +221,7 @@ PRINTED = [
     # the published hull's roof, whose mass already carries it.
     ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_rail_stbd.stl", 1, "hull"),
     ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_rail_port.stl", 1, "hull"),
+    ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_bar_aft.stl", 1, "hull"),
     # Bay A forward node mounts (tools/gen_bay_a_fwd_mounts.py), published in the hull frame.
     # TEDF-01 (2026-11-17): they were in the head layout gate but not in this ledger.  The hatch
     # cover is NOT listed: it is the roof panel of the published merged hull (section check
@@ -384,7 +385,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "LG-HARDWARE-MISC": (1, ((X_CL, 355.7, 110.0), "gear bays, 4 corners (sym)")),
     "LG-SAFETY-CORD": (4, ((X_CL, 355.7, 80.0), "gear, 4 corners (sym)")),
     "BATT-STRAP-CAM": (2, ((X_CL, 273.0, 157.0), "chin node shelf")),
-    "INSERT-M25-BRASS": (8, HATCH_ST),
+    "INSERT-M25-BRASS": (6, HATCH_ST),
+    "GASKET-ROOF-HATCH": (0, ((17.0, 233.0, 220.0), "mass in the pack hatch fasteners row")),
     "SCREW-256-BAY-A": (1, ((X_CL, 112.0, 230.0), "ESTIMATE: Bay A boards, shelf and hatch")),
     "BATT-FOAM-SILICONE": (1, BATT_ST),
     "MESH-VENT-SS": (1, BATT_ST),
@@ -574,9 +576,10 @@ GAPS = [
     ("FE insulating cover (0.5 mm sheet) + hardware",
      mlf.guard_mass() + mlf.M_FE_HW, FE_POWER_ST,
      "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet"),
-    ("Pack hatch fasteners and seal", 8.0,
+    ("Pack hatch fasteners, seal, rim and rib", 13.0,
      ((-6.0, 226.0, 232.0), "tools/generate_pack_hatch.py quarter turn stations"),
-     "ESTIMATE: two 5R2 receptacles 1.9 g [REF-STD-BOLT-003], two studs 4 g and seal 2 g ASSUMED"),
+     "ESTIMATE: two 5R2 receptacles 1.9 g [REF-STD-BOLT-003], two studs 4 g and seal 2 g ASSUMED; "
+     "5.0 g the hatch weighs over the roof it replaces (generate_pack_hatch.py: 19.5 less 14.5)"),
     ("Pack straps and pads", 12.0, ((9.0, 232.0, 195.0), "twin_pack_tray.scad STRAP_Y"),
      "ESTIMATE: two 3/4 in webbing straps with buckles 5 g each, pads 2 g; no part chosen"),
     ("Roof arming plug: four 5.7 mm contacts, copper bridges and bars", 61.0,

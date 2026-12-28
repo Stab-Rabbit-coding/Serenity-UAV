@@ -158,7 +158,7 @@ FP_SOT143 = "Package_TO_SOT_SMD:SOT-143"
 FP_X1553 = "Serenity-Custom:Xfmr_1553_SMD_0.40in_8pin"
 FP_GH4 = "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
 FP_GH3 = "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-FP_HOLE = "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring"
+FP_HOLE = "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring"
 FP_USMD = "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
 FP_SMA_EDGE = "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
 FP_MMCX = "Connector_Coaxial:MMCX_Molex_73415-1471_Vertical"
@@ -1175,7 +1175,7 @@ SIMPLE: List[Any] = [
 ]
 # Mounting holes on chassis ground (matches Pilot's convention).
 SIMPLE += [
-    (f"H{i}", "M2.5 PGND", FP_HOLE, "", "chassis bond via mounting hardware", [("1", "PGND", "PGND")])
+    (f"H{i}", "#0-80 PGND", FP_HOLE, "", "chassis bond via mounting hardware", [("1", "PGND", "PGND")])
     for i in range(1, 5)
 ]
 

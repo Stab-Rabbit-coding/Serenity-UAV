@@ -19,26 +19,30 @@ Every station comes from tools/head_layout_fit.py (single source).  Parts:
                          (Z 228.5..230.5, Y 88..146), 4 x #2-56 into nuts in
                          the drawer bosses.  It lifts out with the boards on it.
   bay_a_hatch_cover.stl  REMOVABLE.  The canonical bridge-roof panel cut from
-                         the merged hull (spikes and all), 8 x #2-56
-                         clearance holes.
-  bay_a_hatch_flange.stl BONDED.  6 mm landing flange under the cut's sides
-                         (aft of Y 90, clear of the Observer) and aft edge,
-                         3 mm under the skin, with 8 insert bosses.  The
-                         cover's forward edge is a 6 mm tongue that tucks
-                         under the fixed skin at the Y 60 window frame.
+                         the merged hull (spikes and all), 6 x #2-56
+                         clearance holes, with a flat seat for the gasket.
+  bay_a_hatch_flange.stl BONDED.  Frame under the edge of the cut, all the
+                         way round: outside the cut it bonds to the skin,
+                         inside it is a ledge for the soft gasket.  Six insert
+                         bosses inside the gasket are hard stops for the
+                         cover, so they set the squeeze.  Beside the
+                         Observer's aft corners there is no room for a ledge:
+                         there the gasket stands on edge in the seam.
   head_cargo_shell24_2mm_merged_hatch.stl  the merged hull with the hatch
                          opening cut (the published merged hull is NOT
                          modified in place; owner rule: rebuild from source).
 
 SERVICE PATH (R2):
-  1. Remove the 8 hatch screws, lift the cover's aft edge and draw it aft
-     to free the forward tongue (opening Y 60..137, X +-27).
-  2. FC1: unplug, remove the 4 shelf screws, lift the nose and draw the
-     FC1 shelf out with its boards (its aft 9 mm sits under the Y 137 frame).
+  1. Remove the 6 hatch screws and lift the cover straight up (opening
+     Y 60..137, X +-27).
+  2. FC1: unplug, remove the 4 shelf screws, raise the FC1 shelf with its
+     boards about 0.4 in, tilt its nose up 36 degrees, and draw it up and
+     forward.
   3. CN1: unplug, remove the 2 carrier screws, slide the carrier aft 26 mm
-     (clear of the Observer, which ends at Y 86) and tilt it out through the
-     opening.
+     (clear of the Observer, which ends at Y 86), tilt its nose up while
+     moving it 10 mm further aft, and lift it out on end.
   Reverse to install.  The Observer stays in place throughout.
+  tools/bay_a_way_out.py checks both motions on the real parts.
 
 Boards: bare PB2-I plus cape, 55 x 35 mm, four cape corner holes 3 mm in (the
 same stack as cargo_node_hanger.scad).  The PB2-I has no mounting holes and
@@ -77,6 +81,7 @@ import sys
 
 import numpy as np
 import trimesh
+from scipy import ndimage as nd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -84,20 +89,23 @@ import head_layout_fit as h  # noqa: E402  single source of stations
 import cargo_layout_fit as clf  # noqa: E402  pouch size
 from cargo_layout_fit import box, cyl, to_man  # noqa: E402
 from fasteners_sae import fs as _fs  # noqa: E402
+import hatch_seal  # noqa: E402
 
 REPO = h.REPO
 OUT_DIR = os.path.join(REPO, "airframe", "stls", "fuselage", "head")
 HULL_OUT = os.path.join(REPO, "airframe", "stls", "fuselage",
                         "head_cargo_shell24_2mm_merged_hatch.stl")
 SERVICE_PATH = """SERVICE PATH (R2):
-  1. Remove the 8 hatch screws, lift the cover's aft edge and draw it aft
-     to free the forward tongue (opening Y 60..137, X +-27).
-  2. FC1: unplug, remove the 4 shelf screws, lift the nose and draw the
-     FC1 shelf out with its boards (its aft 9 mm sits under the Y 137 frame).
+  1. Remove the 6 hatch screws and lift the cover straight up (opening
+     Y 60..137, X +-27).
+  2. FC1: unplug, remove the 4 shelf screws, raise the FC1 shelf with its
+     boards about 0.4 in, tilt its nose up 36 degrees, and draw it up and
+     forward.
   3. CN1: unplug, remove the 2 carrier screws, slide the carrier aft 26 mm
-     (clear of the Observer, which ends at Y 86) and tilt it out through the
-     opening.
-  Reverse to install.  The Observer stays in place throughout."""
+     (clear of the Observer, which ends at Y 86), tilt its nose up while
+     moving it 10 mm further aft, and lift it out on end.
+  Reverse to install.  The Observer stays in place throughout.
+  tools/bay_a_way_out.py checks both motions on the real parts."""
 # (also quoted in the module docstring; this constant is the source)
 
 G0 = 9.80665
@@ -106,7 +114,6 @@ NODE_KG = 0.058  # PB2-I 13 g + cape (TACCO 40 / Pilot 31) + 5 g for screws, hea
 
 # Drawer / shelf geometry (mm)
 FLOOR_T, SHELF_T = 3.0, 2.0
-FLANGE_SHIFT = 3.0  # hatch flange depth under the skin (not 2.0: see hatch_parts)
 WALL_X0, WALL_X1 = 19.5, 21.9  # 1 mm off the pouch side (X 18.5), 2.4 mm wall
 CN1_TOP = h.CN1F_Z0 + clf.NODE_T  # 228
 SHELF_Z0 = CN1_TOP + 0.5  # 228.5
@@ -135,13 +142,14 @@ FC1_BY0 = h.FC1F_Y0 + 1.5
 LIP_Y1, LIP_T, LIP_SLIP = 63.7, 1.5, 0.25  # drawer lip over the carrier's nose
 TAB_Y1, TAB_X, TAB_Y = 127.0, 14.0, 123.5  # carrier aft tab end; its screws
 FLOOR_Y1 = 128.0
-SH_X, SH_Y = 24.6, (h.FC1F_Y0 + 4.0, 131.0)  # shelf screws, all inside the hatch opening
-SH_W = 28.5  # shelf half-width
+SH_X, SH_Y = 21.5, (h.FC1F_Y0 + 4.0, 125.0)  # shelf screws, clear of the hatch frame above
+SH_W = 23.8  # shelf half-width: 0.4 mm inside the frame, so that the shelf lifts out
+BOSS_X0 = 18.6  # inner face of the shelf-screw bosses, 1.1 mm off CN1's boards
 WALL_Y1 = SH_Y[1] + 5.0  # drawer walls end behind the aft shelf screws
 FLOOR_WIN = (17.5, 78.0, 114.0)  # floor window: half-width, Y range
 # SAE fit 2026-12-12 (owner): #2-56 replaces M2.5 (clearance 0.096 in, insert bore
 # 0.128 in: McMaster 94459A240, 0.157 in long, hole 0.129 in max, read on the product page
-# 2026-12-26 for the winch keeper).  Only the hatch flange uses inserts.  Names kept for callers.
+# 2026-12-26 for the winch keeper).  Only the hatch frame uses inserts.  Names kept for callers.
 M25_CLEAR, M25_INSERT, BOSS_D = _fs("2-56").clear, 0.128 * 25.4, 7.0
 NUT_D, NUT_H = _fs("2-56").nut_af / np.cos(np.pi / 6) + 0.3, 1.9
 B_CLEAR = _fs("0-80").clear  # board screws, #0-80 socket head
@@ -297,7 +305,7 @@ def cn1_drawer(hull):
             m = m - to_man(box(x0, x1, y0, y1, h.CN1F_Z0 + CAR_T + 0.5, SHELF_Z0 - 5.0))
         # shelf screw bosses: outside the wall, nut slid in from the outboard face
         for y in SH_Y:
-            x0, x1 = sorted((s * WALL_X0, s * (SH_X + 3.4)))
+            x0, x1 = sorted((s * BOSS_X0, s * (SH_X + 3.4)))
             m = m + to_man(box(x0, x1, y - 4.0, y + 4.0, SHELF_Z0 - 7.0, SHELF_Z0))
             gus = trimesh.Trimesh(vertices=[[s * WALL_X0, y + d, zz] for d in (-4.0, 4.0)
                                             for zz in (SHELF_Z0 - 15.0, SHELF_Z0 - 6.9)]
@@ -346,48 +354,114 @@ def hatch_box():
     return box(-h.HATCH_X, h.HATCH_X, h.HATCH_Y0, h.HATCH_Y1, h.HATCH_CUT_Z0, 400.0)
 
 
-FLANGE_Y0 = 90.0  # flange sides start aft of the Observer (its aft end rises to the roof)
-TONGUE_D = 6.0  # cover tongue tucked under the fixed skin at the Y 60 window frame
+SEAM = 0.4  # cover edge to the cut, all round
+LEDGE_X, LEDGE_Y = 24.2, (62.8, 134.0)  # clear opening of the frame
+FRAME_OUT = 6.0  # frame bonded under the fixed skin, beyond the cut
+PAD_T, GAP = 0.3, 1.1  # skim under the cover edge that evens out the skin; squeezed gasket
+FRAME_T, FRAME_MIN = 3.0, 1.0  # frame thickness; the least of it over the Observer
+OBS_CLR = 0.5
+COVER_SCREWS = ((21.0, 66.2), (21.0, 84.0), (21.0, 130.8))  # each side, inside the gasket
+HBOSS_R, HBOSS_H = 3.1, 6.5
+EDGE_Y, EDGE_GAP = (64.0, 79.0), 1.1  # here the gasket stands on edge in a wider seam
+WEB_W = 3.1  # half-width of the web from boss to ledge
 
 
 def hatch_fastener_xy():
-    """8 points on the flange centreline: 3 per side (Y >= FLANGE_Y0) + 2 aft."""
-    o = h.HATCH_FLANGE_W / 2
-    xs, y1 = h.HATCH_X - o, h.HATCH_Y1 - o
-    ys = (FLANGE_Y0 + 6.0, 0.5 * (FLANGE_Y0 + y1), y1 - 6.0)
-    return [(sx * xs, y) for sx in (1, -1) for y in ys] + [(sx * 12.0, y1) for sx in (1, -1)]
+    """The six cover screws, starboard and port."""
+    return [(sx * x, y) for sx in (1, -1) for x, y in COVER_SCREWS]
 
 
 def hatch_parts(hull):
+    """Cover, bonded frame, cut hull and squeezed gasket.
+
+    The frame touches the fixed skin outside the cut.  Inside it steps down to a ledge that runs
+    unbroken round the opening; the gasket lies on the ledge and the cover squeezes it.  The six
+    screw bosses stand inside the gasket and touch the cover, which sets the squeeze."""
     hm = to_man(hull)
     cut = to_man(hatch_box())
-    cover = hm ^ cut
+    x1, ya, yb = h.HATCH_X, h.HATCH_Y0, h.HATCH_Y1
+    xe, (n0, n1) = x1 - EDGE_GAP, EDGE_Y
+    notch = [to_man(box(*sorted((sx * xe, sx * 40.0)), n0, n1, h.HATCH_CUT_Z0 - 9.0, 401.0))
+             for sx in (1, -1)]
+    cover = hm ^ to_man(box(-x1 + SEAM, x1 - SEAM, ya + SEAM, yb - SEAM, h.HATCH_CUT_Z0, 400.0))
     hull_cut = hm - cut
-    # flange: ring footprint under the skin -- the hull shifted down 3 mm,
-    # inside the ring, minus the hull itself -> a 3 mm layer bonded to the
-    # inner skin.  (A 2 mm shift equals the wall thickness and leaves
-    # coplanar faces: non-manifold, 2026-11-01.)
-    w = h.HATCH_FLANGE_W
-    ring = (to_man(box(-h.HATCH_X - w, h.HATCH_X + w, FLANGE_Y0, h.HATCH_Y1 + w,
-                       h.HATCH_CUT_Z0 - 20.0, 400.0))
-            - to_man(box(-h.HATCH_X + w, h.HATCH_X - w, h.HATCH_Y0 + w, h.HATCH_Y1 - w,
-                         h.HATCH_CUT_Z0 - 21.0, 401.0)))
-    down = hull.copy()
-    down.apply_translation([0.0, 0.0, -FLANGE_SHIFT])
-    flange = (ring ^ to_man(down)) - hm
-    # forward edge: a tongue on the COVER tucks under the fixed skin forward
-    # of the cut (the Observer leaves no room for a bonded flange there)
-    tongue = (to_man(box(-h.HATCH_X + 1.0, h.HATCH_X - 1.0, h.HATCH_Y0 - TONGUE_D,
-                         h.HATCH_Y0 + 0.01, h.HATCH_CUT_Z0 - 20.0, 400.0))
-              ^ to_man(down)) - hm
-    cover = cover + tongue
+    o = FRAME_OUT
+    lx = np.unique(np.round(np.r_[np.arange(-x1 - o, x1 + o + 0.1, 0.5),
+                                  [s * v for s in (1, -1) for v in (LEDGE_X, x1 - SEAM, xe)]], 3))
+    ly = np.unique(np.round(np.r_[np.arange(ya - o, yb + o + 0.1, 0.5), LEDGE_Y, ya + SEAM,
+                                  yb - SEAM], 3))
+    outer, under = hatch_seal.roof_faces(hull, lx, ly)
+    gx, gy = np.meshgrid(lx, ly, indexing="ij")
+    cx, cy = np.meshgrid((lx[1:] + lx[:-1]) / 2, (ly[1:] + ly[:-1]) / 2, indexing="ij")
+
+    def inside(x, y0, y1):
+        return (abs(cx) < x) & (cy > y0) & (cy < y1)
+
+    def slab(cells, top, bot):
+        return to_man(hatch_seal.hslab(lx, ly, cells, top, bot))
+
+    def low(z):  # least of a field over each cell's corners
+        return np.minimum.reduce([z[1:, 1:], z[1:, :-1], z[:-1, 1:], z[:-1, :-1]])
+    # the roof steps 12 mm at Y 103 to 109: the seat runs down it on a 45 degree ramp
+    pad = hatch_seal.ramp(np.minimum(nd.gaussian_filter(under, 1.5), under) - PAD_T, lx, ly,
+                          (1.5, 1.0))
+    dx, dy = np.gradient(pad, lx, ly)
+    slope = np.minimum(np.sqrt(1 + dx ** 2 + dy ** 2), 1.75)  # gaps are square to the seat
+    ledge = pad - GAP * slope
+    obs = observer_top(gx, gy) + OBS_CLR
+    floor = np.maximum(ledge - FRAME_T * slope, obs)
+    # thinner at the middle of the aft ledge, where FC1's boards swing past on the way out
+    floor = np.where((abs(gx) < 18.6) & (gy > LEDGE_Y[1] - 1.0) & (gy < LEDGE_Y[1] + 1.1),
+                     np.maximum(floor, ledge - 1.8), floor)
+    opening = inside(x1, ya, yb)
+    seat = opening & ~inside(LEDGE_X, *LEDGE_Y)
+    band = seat & inside(x1 - SEAM, ya + SEAM, yb - SEAM)
+    firm = seat & (low(ledge - floor) >= FRAME_MIN)
+    near = inside(x1 + 1.5, ya - 1.5, yb + 1.5)
+    floor_out = np.where(np.pad(near, ((0, 1), (0, 1)), mode="edge"), floor,
+                         np.maximum(floor, under - 0.1 - FRAME_T))
+    skin = ~opening & (low(under - 0.1 - floor_out) >= FRAME_MIN)
+    frame = slab(firm, ledge, np.minimum(floor, ledge - 0.5)) + slab(
+        skin, under - 0.1, np.minimum(floor_out, under - 0.6))
     for x, y in hatch_fastener_xy():
-        loc, _, _ = hull.ray.intersects_location([[x, y, 400.0]], [[0.0, 0.0, -1.0]])
-        z_out = float(loc[:, 2].max())
-        boss = to_man(cyl("z", x, y, z_out - 2.0 - 7.0, z_out - 2.0, BOSS_D / 2)) - hm
-        flange = flange + boss - to_man(cyl("z", x, y, z_out - 8.0, z_out - 1.9, M25_INSERT / 2))
-        cover = cover - to_man(cyl("z", x, y, z_out - 3.0, z_out + 1.0, M25_CLEAR / 2))
-    return _mesh(cover), _mesh(flange), _mesh(hull_cut)
+        disc = (np.hypot(cx - x, cy - y) < HBOSS_R) & (abs(cx) < LEDGE_X)
+        web = (abs(cy - y) < WEB_W) & (cx * np.sign(x) > abs(x)) & (abs(cx) < x1)
+        if y < LEDGE_Y[0] + 5.0:  # the forward pair also reach to the forward ledge
+            web |= (abs(cx - x) < WEB_W) & (cy < y) & (cy > ya)
+        web &= low(ledge - obs) >= FRAME_MIN
+        frame = frame + slab(disc, under - 0.02, np.maximum(under - HBOSS_H, obs)) + slab(
+            web, ledge, np.maximum(np.minimum(under - HBOSS_H + 1.0, ledge - 0.5), obs))
+    frame = frame - hm - slab(seat, ledge + 20.0, ledge)
+    cover = cover + slab(band, np.maximum(under, pad) + 0.6, pad) - slab(band, pad, pad - 20.0)
+    gasket = slab(band & firm, pad, ledge)
+    for q in notch:
+        cover = cover - q
+    # beside the Observer's aft corners there is no room for a ledge: the strip stands on edge in
+    # the seam, on the cut face of the hull
+    edge = (cy > n0) & (cy < n1) & (abs(cx) > xe) & (abs(cx) < x1)
+    gasket = gasket - slab(edge, outer + 5.0, pad - 0.01) + slab(edge, outer - 0.3, under - 0.2)
+    for x, y in hatch_fastener_xy():
+        z = float(under[np.abs(lx - x).argmin(), np.abs(ly - y).argmin()])
+        frame = frame - to_man(cyl("z", x, y, z - 5.5, z + 2.0, M25_INSERT / 2))
+        cover = cover - to_man(cyl("z", x, y, z - 2.0, z + 8.0, M25_CLEAR / 2))
+    # the roof folds back under itself at Y 95 to 104: take away what could not rise into place
+    near_cut = hull_cut ^ to_man(box(-x1 - o - 1, x1 + o + 1, ya - o - 1, yb + o + 1, 225.0, 300.0))
+    for up in np.arange(0.5, 26.0, 0.5):
+        frame = frame - near_cut.translate([0, 0, up])
+    frame = max(frame.decompose(), key=lambda q: q.volume())
+    return _mesh(cover), _mesh(frame), _mesh(hull_cut), _mesh(gasket)
+
+
+def observer_top(gx, gy):
+    """Top of the Observer envelope within OBS_CLR sideways of each grid node; else far below."""
+    top, body = np.full(gx.size, -1e9), h.observer_board()
+    d = OBS_CLR + 0.25  # half a grid cell more: a face slopes between two nodes
+    for sx in (-d, 0.0, d):
+        for sy in (-d, 0.0, d):
+            o = np.stack([gx.ravel() + sx, gy.ravel() + sy, np.full(gx.size, 400.0)], 1)
+            loc, ray, _ = body.ray.intersects_location(o, np.tile([0, 0, -1.0], (gx.size, 1)))
+            np.maximum.at(top, ray, loc[:, 2])
+    return top.reshape(gx.shape)
 
 
 ALLOW_XY = 86.0 - 6.0  # MPa, in the layers [REF-MAT-019]
@@ -463,7 +537,7 @@ def main():
     if a.statics:
         return 0
     hull = trimesh.load(h.MERGED)
-    cover, flange, hull_cut = hatch_parts(hull)
+    cover, flange, hull_cut, _ = hatch_parts(hull)
     parts = [
         (cn1_drawer(hull), os.path.join(OUT_DIR, "bay_a_cn1_drawer.stl")),
         (cn1_carrier(), os.path.join(OUT_DIR, "bay_a_cn1_carrier.stl")),

@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import trimesh  # noqa: E402
 
+import bay_a_way_out as way  # noqa: E402
 import gen_bay_a_fwd_mounts as g  # noqa: E402
 import head_layout_fit as h  # noqa: E402
 from cargo_layout_fit import box, to_man  # noqa: E402
@@ -53,12 +54,60 @@ def test_service_path_is_stated_in_order():
     assert "Observer stays in place" in sp
 
 
-def test_hatch_screws_clear_of_observer():
-    pts = g.hatch_fastener_xy()
-    assert len(pts) == 8
-    for x, y in pts:
-        assert y >= g.FLANGE_Y0, (x, y)
-        assert abs(x) <= h.HATCH_X and y <= h.HATCH_Y1, (x, y)
+def test_hatch_frame_leaves_the_shelf_screws_clear():
+    """WBS BAYA-FRAME-FOUL: the old frame lay over all four FC1 shelf screws."""
+    frame = to_man(_load("bay_a_hatch_flange"))
+    for s in (1, -1):
+        for x, y in [(s * g.SH_X, y) for y in g.SH_Y] + [(s * g.TAB_X, g.TAB_Y)]:
+            driver = g.cyl("z", x, y, g.SHELF_Z0, 280.0, 2.1)
+            assert (to_man(driver) ^ frame).volume() < 0.05, (x, y)
+
+
+def test_hatch_frame_and_cover_clear_the_observer():
+    obs = h.observer_board()
+    d = g.OBS_CLR - 0.05
+    for name in ("bay_a_hatch_flange", "bay_a_hatch_cover"):
+        part = to_man(_load(name))
+        for move in ((d, 0, 0), (-d, 0, 0), (0, d, 0), (0, -d, 0), (0, 0, d)):
+            assert (part ^ to_man(obs).translate(move)).volume() < 0.05, (name, move)
+
+
+def test_hatch_gasket_runs_all_the_way_round():
+    """No gap in the strip, and it touches neither printed part more than a skin."""
+    parts = g.hatch_parts(trimesh.load(h.MERGED))
+    gasket = to_man(parts[3])
+    strip = 0.6 * g.GAP * 2.4  # least cross-section accepted, mm2
+
+    def area(*b):
+        return (gasket ^ to_man(box(*b, 200.0, 300.0))).volume()
+    for y in range(62, 135):
+        for x0, x1 in ((-27.5, -20.0), (20.0, 27.5)):
+            assert area(x0, x1, y, y + 1.0) > strip, (x0, y)
+    for x in range(-25, 25):
+        for y0, y1 in ((59.0, 66.0), (133.0, 138.0)):
+            assert area(x, x + 1.0, y0, y1) > strip, (x, y0)
+
+
+def test_hatch_frame_rises_straight_into_place():
+    """The roof folds back under itself near Y 100; the bonded frame must still go up past it."""
+    hull = to_man(trimesh.load(g.HULL_OUT)) ^ to_man(box(-60, 60, 40, 160, 215, 300))
+    frame = to_man(_load("bay_a_hatch_flange"))
+    for down in (0.7, 2.0, 5.0, 9.0, 14.0):
+        assert (frame.translate([0, 0, -down]) ^ hull).volume() < 0.1, down
+
+
+def test_drawer_slides_aft_to_let_the_hatch_frame_in():
+    """Build order: drawer in and parked 3.5 in aft, frame bonded, drawer forward again."""
+    hull = to_man(trimesh.load(g.HULL_OUT)) ^ to_man(box(-90, 90, 40, 330, 150, 300))
+    fixed = hull + to_man(_load("bay_a_hatch_flange"))
+    drawer = to_man(_load("bay_a_cn1_drawer"))
+    for aft, up in ((0, 4.0), (10, 4.0), (20, 2.0), (30, 0.3), (50, 0.3), (70, 0.3), (90, 0.3)):
+        assert (drawer.translate([0, aft, up]) ^ fixed).volume() < 0.1, aft
+
+
+def test_both_nodes_come_out_through_the_hatch():
+    for name, v, at in way.check():
+        assert v < way.TOUCH, (name, v, at)
 
 
 def test_hatch_is_on_the_canonical_panel():

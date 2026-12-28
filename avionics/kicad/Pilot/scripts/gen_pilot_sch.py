@@ -169,7 +169,7 @@ FP_XTAL3225 = "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"   # ECS ECX-32: pads 1/3
 FP_L2016 = "Inductor_SMD:L_Murata_DFE201610P"
 FP_DQA10 = "Serenity-Custom:TI_DQA0010A_USON-10_2.5x1.0mm_P0.5mm"
 FP_F0805 = "Fuse:Fuse_0805_2012Metric"
-FP_HOLE = "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring"
+FP_HOLE = "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring"
 # project-custom lands (avionics/kicad/Serenity-Custom.pretty)
 FP_SAM = "Serenity-Custom:uBlox_SAM-M10Q-00B"
 FP_WELAN = "Serenity-Custom:Wurth_749010012A_WE-LAN"   # retired 2026-10-19 (TC1G00 chips)
@@ -932,7 +932,7 @@ SIMPLE += [
 ]
 # Mounting holes on chassis ground (Pilot.md §7).
 SIMPLE += [
-    (f"H{i}", "M2.5 PGND", FP_HOLE, "", "Pilot.md §7 chassis bond via mounting hardware", [("1", "PGND", "PGND")])
+    (f"H{i}", "#0-80 PGND", FP_HOLE, "", "Pilot.md §7 chassis bond via mounting hardware", [("1", "PGND", "PGND")])
     for i in range(1, 5)
 ]
 
@@ -1327,7 +1327,7 @@ for _entry in SIMPLE:
         "dnp": bool(_flags.get("dnp")),
         "mfr": _flags.get("mfr", ""),
         # mounting holes are mechanical, not purchased parts
-        "in_bom": not _val.startswith("M2.5 PGND"),
+        "in_bom": not _val.startswith("#0-80 PGND"),
         "pins": [(pn, fn, net, "L" if i < _half else "R") for i, (pn, fn, net) in enumerate(_pins)],
     })
 
