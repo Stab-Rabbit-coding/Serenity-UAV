@@ -24,16 +24,20 @@ ARGS = sys.argv[sys.argv.index("--") + 1:]
 OUT = Path(ARGS[0])
 ONLY = ARGS[1:]                      # optional view names; default all
 
-ORANGE, BLUE, PINK, TEAL, RED, GREEN = (
+ORANGE, BLUE, PINK, TEAL, RED = (
     (0.95, 0.30, 0.02), (0.02, 0.18, 0.85), (0.80, 0.02, 0.45),
-    (0.0, 0.42, 0.36), (0.75, 0.02, 0.02), (0.10, 0.50, 0.05))
+    (0.0, 0.42, 0.36), (0.75, 0.02, 0.02))
 
 SPINE_X, SPINE_Z = 42.6, 249.8      # fifth spine pair, section centers (measured)
 ROOT_Y, TIP_Y = 82.0, 105.0         # bulb start and canonical tip (measured)
-SKID = [(32.4, 686, 126.0), (31.9, 680, 123.8), (34.3, 670, 119.7), (37.2, 660, 116.4),
-        (40.2, 645, 112.3), (43.0, 630, 109.1)]    # port skid tube centers (measured)
+SKID = [(49.0, 545, 97.9), (46.9, 560, 98.8), (46.8, 575, 99.9), (46.3, 590, 101.5),
+        (45.7, 605, 103.9), (44.9, 620, 106.9), (42.2, 635, 109.9), (39.3, 650, 113.5),
+        (36.3, 665, 117.8), (31.7, 680, 123.5)]    # port skid cavity centers (measured)
+PIPE = [(5.3, 549, 94.0), (5.3, 577, 93.9), (5.3, 590, 97.7), (5.3, 603, 101.9),
+        (5.3, 609, 103.8)]                          # port belly pipe centers (measured)
+BAR = [(-50, 621, 98.0), (-36, 621, 95.6), (0, 621, 94.6), (36, 621, 95.6), (50, 621, 98.0)]
 FORK = [(29.9, 13, 202), (30.4, 19, 202.6), (30.4, 19, 209.2), (30.6, 13, 209.6)]
-KNOTS = ((130, 222), (150, 216), (270, 212), (300, 231), (425, 231), (445, 226), (580, 215))
+KNOTS = ((130, 222), (150, 216), (270, 212), (300, 231), (425, 231), (445, 226), (500, 223))
 
 
 def read_stl(name):
@@ -104,13 +108,11 @@ def near(c, points, radius):
 
 
 def windows(c):
-    """Triangles (by centroid) of the features that change to carbon-free plastic."""
+    """Triangles (by centroid) of the features drawn see-through (an antenna is inside)."""
     out = np.zeros(len(c), bool)
-    k = c[:, 1] > 620
+    k = (c[:, 1] > 540) & (c[:, 0] > 20) & (c[:, 2] < 140)
     if k.any():
-        for s in (1, -1):
-            line = [(s * x, y, z) for x, y, z in [(30.5, 692, 128)] + SKID + [(45, 620, 107.2)]]
-            out[k] |= near(c[k], line, 14.0)
+        out[k] = near(c[k], [(49.0, 538, 97.5)] + SKID + [(29.0, 692, 126.5)], 15.0)
     k = (c[:, 1] < 45) & (c[:, 0] > 20) & (c[:, 2] < 215)
     if k.any():
         out[k] |= near(c[k], [(25.3, 3, 196.8), (27.1, 41, 196.6)], 2.6)
@@ -124,8 +126,7 @@ def main():
     sc = bpy.context.scene
     grey = material("hull", (0.55, 0.56, 0.58))
     tan = material("window", (0.93, 0.70, 0.25), 0.22)
-    mats = {k: material(k, c) for k, c in dict(o=ORANGE, b=BLUE, p=PINK, t=TEAL, r=RED,
-                                               g=GREEN).items()}
+    mats = {k: material(k, c) for k, c in dict(o=ORANGE, b=BLUE, p=PINK, t=TEAL, r=RED).items()}
     trees = []
     for name in ("head_cargo_shell24_2mm_merged.stl", "middle_rear_shell24_2mm_merged.stl"):
         tri = read_stl(name)
@@ -148,22 +149,21 @@ def main():
             tube(line, 1.25, mats["o"], tag)
             tube(line, 2.6, mats["o"], tag + "_fat")
         wire = []
-        for y in list(range(130, 427, 3)) + list(range(448, 581, 3)):   # bridge the hull joint
+        for y in list(range(130, 427, 3)) + list(range(448, 501, 3)):   # bridge the hull joint
             z = float(np.interp(y, [k[0] for k in KNOTS], [k[1] for k in KNOTS]))
             h = cast((s * 200, y, z), (-s, 0, 0))
             if h and 25 < abs(h.x) < 95:
                 wire.append((h.x + s * 1.2, y, z))
         tube(wire, 1.0, mats["t"], "wire")
         print("49 MHz path, mm:", round(sum(math.dist(a, b) for a, b in zip(wire, wire[1:]))))
-    skid_p = [p for p in SKID if p[1] <= 684]
-    skid_s = [(-34.3, 670, 119.7), (-31.9, 680, 123.8), (-37.2, 660, 116.4)]
-    skid_s = sorted(skid_s, key=lambda p: -p[1]) + [(-37.9, 656, 115.3)]
+    five = [(-x, y, z) for x, y, z in ((5.3, 565, 93.9), (5.3, 577, 93.9), (5.3, 592, 98.4))]
     for r, t in ((1.6, "el"), (3.0, "fat")):
-        tube(skid_p, r, mats["b"], t)
-        tube(skid_s, r, mats["p"], t)
+        tube(SKID, r, mats["o"], t)
+        tube(BAR, r, mats["o"], t)
+        tube(PIPE, 2.6 if t == "el" else 3.0, mats["b"], t)
+        tube(five, 2.6 if t == "el" else 3.0, mats["p"], t)
         tube([(25.5, 8, 196.7), (26.9, 39, 196.6)], r * 0.5, mats["b"], t)
         tube(FORK, r * 0.5, mats["p"], t)
-    tube([(-35.7, 9, 213.1), (-35.7, 23, 213.1)], 1.7, mats["g"], "dish")
     box((0, 474, 90.6), (28, 26, 1.6), mats["r"], "patch")
     box((0, 330, 256), (20, 4, 35), mats["r"], "fin")
 
@@ -194,7 +194,7 @@ def main():
     views = {
         "ship_port": ((0, 345, 172), (1, 0, 0), up, 720, (1500, 500), fat),
         "ship_top": ((0, 345, 172), (0, 0, 1), (1, 0, 0), 720, (1500, 460), fat),
-        "ship_stbd": ((0, 345, 172), (-1, 0, 0), up, 720, (1500, 500), fat + ["dish"]),
+        "ship_stbd": ((0, 345, 172), (-1, 0, 0), up, 720, (1500, 500), fat),
         "ship_belly": ((0, 345, 100), (0, 0, -1), (-1, 0, 0), 720, (1500, 460), fat),
         "spine_now": ((22, 118, 255), (0.8, 0.75, 0.5), up, 150, (900, 640), ["nowin"]),
         "spine_half": ((22, 118, 255), (0.8, 0.75, 0.5), up, 150, (900, 640), ["win", "half"]),
@@ -204,10 +204,11 @@ def main():
         "side_full": ((0, 100, 235), (1, 0, 0), up, 210, (900, 480), ["win", "full"]),
         "nose_now": ((26, 28, 204), (1, -0.55, 0.12), up, 85, (900, 560), ["nowin"]),
         "nose_new": ((26, 28, 204), (1, -0.55, 0.12), up, 85, (900, 560), ["win", "el"]),
-        "dish": ((-34, 30, 213), (-1, -0.9, 0.3), up, 85, (900, 560), ["nowin", "dish"]),
         "stern_now": ((0, 630, 140), (0.75, 1, -0.25), up, 210, (900, 640), ["nowin"]),
         "stern_new": ((0, 630, 140), (0.75, 1, -0.25), up, 210, (900, 640), ["win", "el"]),
-        "skid_port": ((38, 655, 118), (1, 0.15, 0.1), up, 95, (900, 480), ["win", "el"]),
+        "tail_now": ((0, 590, 100), (0, 0, -1), (-1, 0, 0), 215, (1200, 720), ["nowin"]),
+        "tail_new": ((0, 590, 100), (0, 0, -1), (-1, 0, 0), 215, (1200, 720), ["win", "el"]),
+        "skid_port": ((44, 610, 108), (1, 0.1, -0.1), up, 180, (1200, 480), ["win", "el"]),
         "belly_patch": ((0, 490, 95), (0.3, 0.45, -1), fwd_up, 230, (900, 700),
                         ["nowin", "patch"]),
         "wire_port": ((0, 355, 195), (1, 0.25, 0.35), up, 520, (1400, 560), ["nowin", "wire"]),

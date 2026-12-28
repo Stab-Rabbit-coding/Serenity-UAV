@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """brief_h6_coverage.py -- which headings each Brief H6 antenna station can see past the hull.
 
-Casts rays from each station over all headings and depressions against the two published hull
-meshes. Level flight. Heading 0 = ground station dead ahead, 90 = to starboard, 180 = astern.
-Blocked rays count as no signal, which is pessimistic at 915 MHz (12.9 in wave, bends round the
-hull). Wings, nacelles, gear and payload are NOT modeled. Pattern = short dipole, sin(angle off
-the wire); belly patch = cos(angle off straight down).
+Casts rays from each station over all headings and depressions against the published hull and
+landing gear meshes. Level flight. Heading 0 = ground station dead ahead, 90 = to starboard, 180
+= astern. Blocked rays count as no signal, which is pessimistic at 915 MHz (12.9 in wave, bends
+round the hull). Wings, nacelles and payload are NOT modeled; the landing gear is. Pattern =
+short dipole, sin(angle off the wire); belly patch = cos(angle off straight down).
 """
 import json
 import math
@@ -26,14 +26,33 @@ STATIONS = {
     "2.4 port skid": ((37.5, 657, 115.7), (-0.20, 0.93, 0.30)),
     "5 port fork": ((30.4, 17, 206), (0, 0, 1)),
     "5 stbd skid": ((-34.5, 670, 119.7), (0.24, 0.92, 0.34)),
+    # under-skid and crossbar stations: wire in a slot on the underside, so nothing is excluded
+    "915 port skid": ((46.2, 580, 89.0), (-0.05, 1, 0.09)),
+    "915 stbd skid": ((-46.2, 580, 89.0), (0.05, 1, 0.09)),
+    "915 crossbar": ((0, 621, 93.4), (1, 0, 0)),
+    "2.4 belly pipe": ((5.3, 578, 90.0), (0, 1, 0.1)),
+    "5 belly pipe": ((-5.3, 578, 90.0), (0, 1, 0.1)),
+    "2.4 forward bar": ((0, 496, 82.4), (1, 0, 0)),
     "belly patch": ((0, 474, 89.7), None),
     "dorsal fin": ((0, 330, 262), (0, 0, 1)),
 }
 SETS = {
     "915 MHz, one spine": ["915 port spine"],
     "915 MHz, both spines": ["915 port spine", "915 stbd spine"],
+    "915 MHz, one skid": ["915 port skid"],
+    "915 MHz, both skids": ["915 port skid", "915 stbd skid"],
+    "915 MHz, crossbar": ["915 crossbar"],
+    "915 MHz, port skid + crossbar": ["915 port skid", "915 crossbar"],
+    "915 MHz, both skids + crossbar": ["915 port skid", "915 stbd skid", "915 crossbar"],
+    "915 MHz, port spine + crossbar": ["915 port spine", "915 crossbar"],
+    "2.4 GHz, belly pipe": ["2.4 belly pipe"],
+    "2.4 GHz, forward bar": ["2.4 forward bar"],
+    "2.4 GHz, pipe + forward bar": ["2.4 belly pipe", "2.4 forward bar"],
+    "2.4 GHz, nose probe + pipe": ["2.4 port probe", "2.4 belly pipe"],
     "2.4 GHz, nose probe": ["2.4 port probe"],
     "2.4 GHz, nose probe + port skid": ["2.4 port probe", "2.4 port skid"],
+    "2.4 GHz, nose probe + forward bar": ["2.4 port probe", "2.4 forward bar"],
+    "5 GHz, nose fork + pipe": ["5 port fork", "5 belly pipe"],
     "5 GHz, nose fork": ["5 port fork"],
     "5 GHz, nose fork + starboard skid": ["5 port fork", "5 stbd skid"],
     "belly patch": ["belly patch"],
@@ -45,7 +64,7 @@ EL = [5, 10, 20, 30, 45, 60]
 
 def own_feature(name, p, c):
     """The antenna's own carbon-free housing does not block it."""
-    if "skid" in name:
+    if "skid" in name and "915" not in name:
         return p.y > 620 and p.z < 142 and p.x * c[0] > 0 and abs(p.x) > 22
     if "probe" in name:
         return abs(p.x - 26.4) < 3 and abs(p.z - 196.7) < 2.6 and p.y < 41
@@ -58,7 +77,8 @@ def own_feature(name, p, c):
 
 def main():
     trees = []
-    for f in ("head_cargo_shell24_2mm_merged.stl", "middle_rear_shell24_2mm_merged.stl"):
+    for f in ("head_cargo_shell24_2mm_merged.stl", "middle_rear_shell24_2mm_merged.stl",
+              "landing-gear/lg_r6_3_0in_hull_legs.stl"):
         raw = np.fromfile(STL / f, offset=84, dtype=np.dtype(
             [("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]))["v"]
         trees.append(BVHTree.FromPolygons(raw.reshape(-1, 3).tolist(), np.arange(
