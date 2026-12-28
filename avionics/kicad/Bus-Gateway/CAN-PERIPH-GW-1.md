@@ -126,8 +126,10 @@ narrow board fits on edge between the spar and the tilt shaft, on the encoder ca
 
 - Board 0.49 x 2.17 in (12.5 x 55 mm), 0.031 in (0.8 mm) thick, stepped down to 0.45 in
   (11.4 mm) from 1.10 in (28 mm) outboard, where the wing thins. The earlier 11.4 mm limit was
-  too low for the bus chips: TI's land pattern is 11.8 mm across (`isow1044.pdf` p. 46). In the
-  published wing the lower edge at 4.2 mm local Y leaves 0.3 mm below and 0.36 mm above.
+  too low for the bus chips: TI's land pattern is 11.8 mm across (`isow1044.pdf` p. 46). The
+  board's lower edge drops 0.08 in (2 mm) below the pocket floor, into the opening down to the
+  cover. Checked on the trial wing and cover meshes with a 5.8 mm deep envelope: no overlap,
+  0.014 in (0.36 mm) to the wing and 0.020 in (0.5 mm) to the cover at least.
 - Placement trial (`wing/`, WING-GW-1, 40 parts): both transceivers end to end with the
   processor and TPM outboard on the tall face; regulator, capacitors and all wires on the other.
   Schematic ERC: no electrical violation. DRC: no courtyard overlap, pads 0.014 in (0.35 mm)
@@ -136,8 +138,10 @@ narrow board fits on edge between the spar and the tilt shaft, on the encoder ca
   counting both faces; inner copper shall keep out of that gap.
 - One three-wire drop per bus, so the trunk stays at the root disconnect. TI's 10 nF capacitors
   and ferrite beads are fitted on both isolated supplies.
-- Pocket 0.30 x 0.47 x 2.20 in (7.5 x 12.0 x 55.9 mm), 0.11 in (2.8 mm) from the spar and
-  shaft bores, with a cover in the lower skin on two #2-56 screws. Drawn in
+- Pocket 0.30 x 0.47 x 2.20 in (7.5 x 12.0 x 55.9 mm) above the cover opening; from the
+  opening's lower end at the cover to the roof is 0.47 to 0.59 in (12.0 to 14.9 mm). Skin left
+  over the roof 0.065 in (1.65 mm) or more; 0.11 in (2.8 mm) to the spar and shaft bores. A cover
+  sits in the lower skin on two #2-56 screws. Drawn in
   `wings_s1223_revo.scad`, `WING_GW_POCKET` (off until the board is laid out).
 - Weight: wing +0.040 oz (1.1 g), cover 0.038 oz (1.1 g), each side, plus the board.
 - Strength (computed): the cover is not counted. The spar takes the bending and the
