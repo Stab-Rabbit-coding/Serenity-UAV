@@ -1266,7 +1266,7 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
       Hover CG with the twin tray: 0.03 in (0.8 mm) aft of the pivot. The retired single
       cargo pack (`hover_4000`) read 0.40 in (10.2 mm) aft.
     - Drawer, carrier, shelf, flange and screws booked 2026-12-27 (screws ESTIMATE). Still open: nose pods and
-      pitot masses (0.58 oz (16.4 g) ASSUMED, five rows; 2026-12-28: with the moved aft gear the hover balance takes only about 0.17 oz (5 g) more or 0.26 oz (7.5 g) less at the nose, so weigh them); a BOM row for the 6S 2200 cells; owner decision to make
+      pitot masses (0.58 oz (16.4 g) ASSUMED, five rows; 2026-12-28: with the moved aft gear the hover balance takes only about 0.17 oz (5 g) more or 0.26 oz (7.5 g) less at the nose, so weigh them). No figure can replace the assumed ones yet: the nose camera and ToF are not selected and the pitot parts are not built. Until then the nose camera, lens and adapter together should not exceed 0.35 oz (10 g). 2026-12-28: the second gateway is now booked in the wings, two at 6 g (ESTIMATE), hover balance still PASS; a BOM row for the 6S 2200 cells; owner decision to make
       `hover_twin_2200` the headline configuration for the tools that read `hover_4000`.
 - [ ] **BAYA-FWD-09** — Assembly/build guide: use `head_cargo_shell24_2mm_merged_hatch.stl`
     and the new parts; retire the single-cell rail/sled/catch from the assembly.

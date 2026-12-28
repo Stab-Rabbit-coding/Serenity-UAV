@@ -7306,6 +7306,119 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_dru": {
+      "description": "KiCad custom design-rules file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pcb": {
+      "description": "KiCad PCB layout",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_prl": {
+      "description": "KiCad project-local settings",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pro": {
+      "description": "KiCad project file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_sch": {
+      "description": "KiCad schematic",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/SOIC-20W_TI_DFM0020A.kicad_mod": {
+      "description": "KiCad footprint",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x02_P1.5mm.kicad_mod": {
+      "description": "KiCad footprint",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x03_P1.5mm.kicad_mod": {
+      "description": "KiCad footprint",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x04_P1.5mm.kicad_mod": {
+      "description": "KiCad footprint",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x07_P1.5mm.kicad_mod": {
+      "description": "KiCad footprint",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/fp-lib-table": {
+      "description": "(fp_lib_table",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py": {
+      "description": "Placement trial of WING-GW-1: footprints, nets and outline, no tracks.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_sch.py": {
+      "description": "Write WING-GW-1.kicad_sch from wing_gw_parts.py.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py": {
+      "description": "Parts, nets and trial placement of WING-GW-1, the narrow nacelle angle gateway.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design",
+        "security"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Commo/COMMO_REVT_PHASE1_PARTS.md": {
       "description": "Commo Rev T \u2014 Phase 1 Part Selection, Power Budget, and RF-Chain Audit",
       "tags": [
@@ -22071,6 +22184,7 @@
       "avionics/kicad/Bus-Gateway/CAN-PERIPH-GW-1.md",
       "avionics/kicad/Bus-Gateway/scripts/gen_can_periph_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/scripts/gen_can_periph_gw_sch.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py",
       "avionics/kicad/Commo/COMMO_REVT_PHASE1_PARTS.md",
       "avionics/kicad/Commo/Commo.md",
       "avionics/kicad/Commo/reports/HDD.md",
@@ -24327,6 +24441,20 @@
       "avionics/kicad/Bus-Gateway/scripts/gen_can_periph_gw_sch.py",
       "avionics/kicad/Bus-Gateway/scripts/route_can_periph_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/step/CAN-PERIPH-GW-1.step",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_dru",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pcb",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_prl",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pro",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_sch",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/SOIC-20W_TI_DFM0020A.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x02_P1.5mm.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x03_P1.5mm.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x04_P1.5mm.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x07_P1.5mm.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/fp-lib-table",
+      "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_sch.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py",
       "avionics/kicad/Commo/COMMO_REVT_PHASE1_PARTS.md",
       "avionics/kicad/Commo/COMMO_REVT_RF_DESIGN.md",
       "avionics/kicad/Commo/Commo.md",
@@ -24867,6 +24995,20 @@
       "avionics/kicad/Bus-Gateway/scripts/gen_can_periph_gw_sch.py",
       "avionics/kicad/Bus-Gateway/scripts/route_can_periph_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/step/CAN-PERIPH-GW-1.step",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_dru",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pcb",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_prl",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_pro",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW-1.kicad_sch",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/SOIC-20W_TI_DFM0020A.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x02_P1.5mm.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x03_P1.5mm.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x04_P1.5mm.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/WING-GW.pretty/WirePads_1x07_P1.5mm.kicad_mod",
+      "avionics/kicad/Bus-Gateway/wing/fp-lib-table",
+      "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_sch.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py",
       "avionics/kicad/Commo/COMMO_REVT_PHASE1_PARTS.md",
       "avionics/kicad/Commo/COMMO_REVT_RF_DESIGN.md",
       "avionics/kicad/Commo/Commo.md",

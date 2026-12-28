@@ -214,6 +214,9 @@ true at close-out. **−n** = minimum number of items closed in the sprint (`clo
 stator and nozzle work reopens this theme. It is held here and is not part of Theme H. Item NAC-64-TANDEM-FACTOR
 (`tilt-spar/WBS.md`); brief and owner limits: `docs/THEME_N_DECISION_BRIEFS.md` Brief H3.
 
+**Added 2026-12-28 (owner): WING-GW-POCKET**, the encoder gateway's place and pocket in each wing
+(`airframe/wings-nacelles/WBS.md`). The board is Theme A, S18.
+
 **S1 — Clear the assembly clashes.** Goal: the 64 mm nacelle assembles and tilts with zero interference on
 both pod renders. Scope after the 2026-11-07 corrections: NAC-64-ASM-01 (spigot/cartridge, **done**, OD-1);
 NAC-64-ASM-02 (pinion sweep, **retracted**: a sign error in the first check, the pod relief is sufficient);
@@ -529,6 +532,8 @@ Measured by `tools/validate_kicad.py` counts per board.
   parts, PA0/PA1 pull-up, PA18 pull-down, thermal vias, lanes 3–4, gateway re-route, GW-DOOR-1, -2 and -6
   (now the GW-RCS board; GW-DOOR-3, -5 and -7 superseded 2026-11-16), SLB9672 ERC/DRC re-run. Exit: DRC 0, ERC 0 on
   the gateway; −13. Est. 2/2/3.
+  - *Added 2026-12-28 (owner):* WING-GW, relayout of the nacelle angle gateway as a narrow board for the
+    wing (`avionics/WBS.md`). Do not order the old gateway gerbers (GW-CAN-5V).
 - **S19 — Observer PCB + mechanical.** sch↔pcb parity, 305 unrouted, Gerbers, mechanical integration
   items against the one-piece hulls, power-feed and laser unification docs. Exit: DRC 0, ERC 0, parity
   0, Gerbers. −15. Est. 2/3/4.

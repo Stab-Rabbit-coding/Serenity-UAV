@@ -137,6 +137,13 @@ _OBS_NOSE_C = (float(_OBS_M[0]), float(_OBS_M[1]), float(_OBS_M[2]))
 PITOT_TIP_C = hlf.PITOT_TUBE_A
 
 
+# Wing gateway pocket center (wings_s1223_revo.scad GW_X, GW_Y, GW_Z), moved to the hull frame
+# with the wing's root face at 88.85 mm outboard, leading edge at Y 311.4, chord line at Z 138.
+WING_GW_X = 88.85 + 36.15
+WING_GW_YZ = (311.4 + 44.75, 138.0 + 11.1)
+WING_GW_SRC = "wings_s1223_revo.scad WING_GW_POCKET center"
+
+
 def _pod_station(name: str) -> tuple[tuple[float, float, float], str]:
     """Centroid of a published nose-bay keep-out envelope (head_layout_fit.layout())."""
     c = _HEAD[name]["solid"].centroid
@@ -635,8 +642,15 @@ GAPS = [
     ("GPS puck, isolated CAN-FD (stbd cup)", 10.0,
      ((-35.15, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z of the cups"),
      "ASSUMED 10 g -- no part selected; weigh at build"),
-    ("CAN-PERIPH-GW-1 gateways x2 (winch, tilt encoders)", 12.0, WINCH_ST,
-     "ESTIMATE 6 g each, N_STACKS=1 gateway board -- no BOM rows"),
+    ("CAN-PERIPH-GW-1 gateway (winch)", 6.0, WINCH_ST,
+     "ESTIMATE 6 g, N_STACKS=1 gateway board -- no BOM row"),
+    # Nacelle angle gateways, one in each wing (owner 2026-12-28, avionics/WBS.md WING-GW).
+    ("WING-GW-1 nacelle angle gateway (port wing)", 6.0,
+     ((X_CL + WING_GW_X, *WING_GW_YZ), WING_GW_SRC),
+     "ESTIMATE 6 g with its wires: 12.5 x 55 mm board, placement trial only -- weigh at build"),
+    ("WING-GW-1 nacelle angle gateway (stbd wing)", 6.0,
+     ((X_CL - WING_GW_X, *WING_GW_YZ), WING_GW_SRC),
+     "ESTIMATE 6 g with its wires: 12.5 x 55 mm board, placement trial only -- weigh at build"),
     ("Harness lacing and adhesive clips (replace the PTFE conduit)", 1.5,
      ((X_CL, 345.7, 170.0), "ESTIMATE: full-length signal run"),
      "ASSUMED 1.5 g -- weigh at build"),
