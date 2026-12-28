@@ -98,10 +98,9 @@ def main() -> int:
     a1.scatter(xs, 300 + 15 * (xs / 45) ** 2, s=22, c=COLORS["S"], marker="^", zorder=5)
     a1.text(50, 306, "S", color=COLORS["S"], fontsize=8, va="center")
     # F: two socket antennas on the spine row (free-space quarter wave, computed: 915 MHz 82 mm, 2.4 GHz 31 mm, 5.5 GHz 14 mm)
-    for fx in (-30.0, 30.0):
-        fy = 300 + 15 * (fx / 45) ** 2
+    for fx, fy in ((-50.0, 97.0), (50.0, 97.0)):
         a1.scatter([fx], [fy], s=70, c=COLORS["F"], marker="o", zorder=8)
-    a1.text(-30, 280, "F", color=COLORS["F"], fontsize=9, ha="center")
+    a1.text(-62, 97, "F", color=COLORS["F"], fontsize=9, ha="center")
     # G: port nose probes (positions read from the hull mesh)
     for zlo, zhi in ((199, 206), (194, 200)):
         sel = pts[(pts[:, 0] > 0) & (pts[:, 1] < 56) & (pts[:, 2] > zlo) & (pts[:, 2] < zhi)]
@@ -153,9 +152,9 @@ def main() -> int:
     a2.text(125, 224, "E 49 MHz wire (height ASSUMED: widest point)", color=COLORS["E"], fontsize=8)
     for L_, lab in ((82, "915"), (31, "2.4"), (14, "5")):
         pass
-    a2.plot([306, 306], [FIN_BASE_Z, FIN_BASE_Z + 82], color=COLORS["F"], lw=3)
-    a2.plot([309, 309], [FIN_BASE_Z, FIN_BASE_Z + 31], color=COLORS["F"], lw=3)
-    a2.text(280, FIN_BASE_Z + 84, "F 915 MHz 82 mm / 2.4 GHz 31 mm", color=COLORS["F"], fontsize=7)
+    a2.plot([97, 97], [250, 250 + 82], color=COLORS["F"], lw=3)
+    a2.plot([102, 102], [250, 250 + 31], color=COLORS["F"], lw=3)
+    a2.text(60, 336, "F 915 MHz 82 mm / 2.4 GHz 31 mm", color=COLORS["F"], fontsize=7)
     a2.plot([5, 52], [203, 203], color=COLORS["G"], lw=3)
     a2.plot([5, 52], [197, 197], color=COLORS["G"], lw=3)
     a2.text(8, 212, "G port probes", color=COLORS["G"], fontsize=8)
@@ -168,7 +167,7 @@ def main() -> int:
              "3.5 x 1.6 x 0.24 in (88 x 40 x 6.2 mm), long side across the hull; clearance NOT checked.  C tail-end stations aft of Y 17.2 in "
              "(436 mm).\nE 49 MHz wire runs, port and starboard, post at 4.7 in (120 mm) from the nose, wire aft; shoulder height is not yet set (WBS).\nS canonical spine row, about 0.16 in (4 mm) tall.  H hatch-side spines, about 0.55 in (14 mm).",
              fontsize=8)
-    fig.text(0.01, 0.125, "F socket antennas on the spine row (lengths are free-space quarter waves, computed, not tuned).  "
+    fig.text(0.01, 0.125, "F socket antennas on the port and starboard spines beside the hatch (X +-2.0 in, Y 3.8 in, from a height scan).\n (lengths are free-space quarter waves, computed, not tuned).  "
              "G the two thin port nose probes, positions read from the hull mesh.", fontsize=8)
     fig.text(0.01, 0.005, "ENGINEERING REVIEW REQUIRED. Envelopes only; the tail-end stations lie aft of this hull. "
              "Fin height above the roof crown 1.38 in (35 mm).", fontsize=7)
