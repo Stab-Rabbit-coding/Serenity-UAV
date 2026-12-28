@@ -730,6 +730,11 @@ Per the WBS, two flank wires with posts at 4.7 in (120 mm) and 22.8 in (580 mm) 
 - **G — replace one or both port nose probes.** The mesh shows two thin probes on the port side only: upper at Z 8.0 in (203 mm), lower at Z 7.8 in (197 mm), each reaching from the nose to about Y 2.0 in (52 mm) (measured by hull point scan; the starboard side has one short pod). They sit forward of the pack bay, away from the hatch, in clear air. They are thin (not yet measured), so an antenna there must match the probe outline to keep the canonical shape. This is the best canonical fit found so far; the part (a 2.4/5 GHz whip or a 915 MHz loaded whip) is not selected.
 - **E revised — 49 MHz wire run along the skin.** Owner prefers the wire along the skin. A groove or surface-bonded wire on each flank removes the posts and the door-swing rule; it is still short against λ and its range is not computed. Shoulder height and counterpoise remain open.
 
+### Owner placements 2026-12-28 12:39Z, checked against the hull mesh
+
+- **Probes (G):** confirmed. Mesh points at X 0.6–1.4 in (15–35 mm), Y 0.2–2.4 in (5–60 mm), Z 7.6–8.3 in (192–212 mm). The owner also notes they have a clear view from below; the dorsal fin is shadowed by the hull from the ground station, so the fin stays withdrawn.
+- **Center spines near X 0, Y 110, Z 260 (F):** not found at that point. On the published hull with the hatch (`head_cargo_shell24_2mm_merged_hatch.stl`) the roof at X 0, Y 110 is the open pack-hatch cut (top at Z 7.4 in (187 mm)). On the hull without the hatch the roof there is Z 11.0 in (280 mm), not 260. X 0, Y 110 also lies inside the pack hatch (Y 60–137, X ±27), which the "no antenna on a hatch" rule excludes. Whether the spines are on the hatch lid, and whether the rule is waived, is open.
+
 ### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
