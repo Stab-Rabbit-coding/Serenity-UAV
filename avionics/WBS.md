@@ -934,7 +934,11 @@ Applied 2026-08-03 by `avionics/kicad/retarget_mspm0g351x_slb9672.py` (schematic
       CANFD_H, 2 pads missing +3V3, 11 pads with no matching schematic pin); the 9 `copper_edge_clearance` hits are `OBSERVER-EDGE-DRC`.
       Both clear before `KiCad Validation` can pass on this board.
 - [ ] ★ **GW-CAN-5V — gateway isolated CAN chip on the wrong supply.** Found 2026-12-28 from the `CAN-PERIPH-GW-1` netlist: ISOW1044 VDD (U3_1..U3_4, pin 9) was on +3V3, but TI specifies 4.5–5.5 V (`avionics/datasheets/ti/isow1044.pdf` p. 5). Move VDD to the board's +5V input; VIO stays on +3V3. Pilot, TACCO, FlightEngineer and Observer already have VDD on +5V. ISOW1412 is specified from 3 V, so it is not affected. Schematic and generator corrected 2026-12-28. Open: the PCB and gerbers still have the fault; do not order them. Carry the fix into the narrow WING-GW layout.
-- [ ] **WING-GW — nacelle angle gateway inside each wing.** Owner 2026-12-28: the encoder output goes on both CAN-FD and RS-485; mount in the wing aft of the spar if it fits. Details: `avionics/kicad/Bus-Gateway/CAN-PERIPH-GW-1.md` Deployment §1. One-channel schematic and placement trial 2026-12-28 (`avionics/kicad/Bus-Gateway/wing/`): every part fits on 12.5 x 55 mm. Open: tracks, capacitor and inductor part numbers, root disconnect part, closed-pocket temperature test.
+- [ ] **WING-GW — relayout of the nacelle angle gateway as a narrow board (Theme A, owner 2026-12-28).** One board in each wing puts the encoder output on both CAN-FD and RS-485. Details: `avionics/kicad/Bus-Gateway/CAN-PERIPH-GW-1.md` Deployment §1. Wing pocket, cover, root disconnect, heat and fit check: WING-GW-POCKET (`airframe/wings-nacelles/WBS.md`, Theme N). Done 2026-12-28 (`avionics/kicad/Bus-Gateway/wing/`): one-channel schematic with the CAN supply fix (GW-CAN-5V), and a placement trial with every part on 0.49 x 2.17 in (12.5 x 55 mm). Still open:
+    - [ ] Route the board: no tracks yet; inner copper keeps out of the isolation gap. DRC 0.
+    - [ ] Part numbers for the capacitors and the inductor, with the origin check (`docs/SOURCING_POLICY.md`).
+    - [ ] New gerbers, only after the printed fit check in WING-GW-POCKET.
+    - [ ] **Hold:** do not order the old `CAN-PERIPH-GW-1` PCB or gerbers. They still carry the CAN supply fault (GW-CAN-5V).
 - [ ] **Place gateway lanes 3 and 4.** `U1_3`/`U1_4` and `U2_3`/`U2_4` exist in the
       schematic but are not on the PCB, so only two of the four tiled lanes were retargeted
       on the board.
