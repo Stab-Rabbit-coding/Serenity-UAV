@@ -342,6 +342,12 @@ the schematic generator so the two can never drift out of sync.
 > assignment instead — a real design decision, not just a part-number
 > change. Tracked in `avionics/WBS.md` §1.9.2. **Until this is resolved, U2
 > is an SLB9672 in every design artifact on this board.**
+- **CAN supply, corrected 2026-12-28 (GW-CAN-5V):** U3 VDD (pin 9) is on `+5V`; it was on
+  `+3V3`, below TI's 4.5–5.5 V range (`isow1044.pdf` p. 5). VIO stays on `+3V3`. `C_ISO3`
+  (10 µF) is new on VDD and `C_ISO2` on VISOOUT goes from 1 to 10 µF (`isow1044.pdf`
+  §11.2.1). **The PCB and gerbers in this folder still have the fault. Do not order them.**
+  The schematic was edited in place: the generator holds the same change but no longer
+  reproduces the committed sheet.
 - **D — Isolated CAN-FD (U3, TI ISOW1044BDFMR):** `Observer_ISOW1044BDFMR`
   clean-room symbol reused verbatim. STB tied to GND (normal mode); EN/FLT
   routed to a spare MCU GPIO (`CANFD_FLT_N`) for fault visibility rather than

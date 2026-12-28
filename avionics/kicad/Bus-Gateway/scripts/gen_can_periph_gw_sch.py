@@ -656,7 +656,7 @@ def gen_stack(idx, mcu_pins, tpm_pins, iso_pins):
     # -- Isolated CAN-FD (own integrated isolated DC-DC -> per-stack ISO_5V_CAN{s}) --
     iso_netmap = {
         "1": "+3V3", "3": f"CANFD_TX{s}", "4": "GND", "5": f"CANFD_RX{s}", "6": "GND",
-        "8": f"CANFD_FLT_N{s}", "9": "+3V3", "10": "GND",
+        "8": f"CANFD_FLT_N{s}", "9": "+5V", "10": "GND",  # VDD: 4.5-5.5 V only (isow1044.pdf p. 5)
         "11": "ISO_GND_CAN", "12": f"ISO_5V_CAN{s}", "13": f"ISO_5V_CAN{s}",
         "15": "ISO_GND_CAN", "16": "ISO_GND_CAN", "17": "ISO_GND_CAN",
         "18": "CAN_L", "19": "CAN_H", "20": f"ISO_5V_CAN{s}",
@@ -667,9 +667,12 @@ def gen_stack(idx, mcu_pins, tpm_pins, iso_pins):
     body.append(sym_inst("C_Generic", f"C_ISO1{s}", "100nF", 145 + off, 310, footprint="Capacitor_SMD:C_0402_1005Metric"))
     body.append(glabel("+3V3", 141.19 + off, 310, rot=180))
     body.append(glabel("GND", 148.81 + off, 310, rot=0))
-    body.append(sym_inst("C_Generic", f"C_ISO2{s}", "1uF", 145 + off, 316, footprint="Capacitor_SMD:C_0402_1005Metric"))
+    body.append(sym_inst("C_Generic", f"C_ISO2{s}", "10uF", 145 + off, 316, footprint="Capacitor_SMD:C_0805_2012Metric"))
     body.append(glabel(f"ISO_5V_CAN{s}", 141.19 + off, 316, rot=180))
     body.append(glabel("ISO_GND_CAN", 148.81 + off, 316, rot=0))
+    body.append(sym_inst("C_Generic", f"C_ISO3{s}", "10uF", 145 + off, 322, footprint="Capacitor_SMD:C_0805_2012Metric"))
+    body.append(glabel("+5V", 141.19 + off, 322, rot=180))
+    body.append(glabel("GND", 148.81 + off, 322, rot=0))
     # NOTE: no PWR_FLAG needed on ISO_5V_CAN{s} -- pin 12 VISOOUT is itself a
     # real "power_out" pin (this chip's own internal isolated DC-DC output).
     # GND2/GISOIN (power_in / reference pins, not outputs) go straight onto

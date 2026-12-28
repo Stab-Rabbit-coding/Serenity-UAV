@@ -933,6 +933,7 @@ Applied 2026-08-03 by `avionics/kicad/retarget_mspm0g351x_slb9672.py` (schematic
       25 `net_conflict` parity findings (pads missing a net, or on the wrong net: T2_D2 pads on GND vs ETH_* nets, PGND vs
       CANFD_H, 2 pads missing +3V3, 11 pads with no matching schematic pin); the 9 `copper_edge_clearance` hits are `OBSERVER-EDGE-DRC`.
       Both clear before `KiCad Validation` can pass on this board.
+- [ ] ★ **GW-CAN-5V — gateway isolated CAN chip on the wrong supply.** Found 2026-12-28 from the `CAN-PERIPH-GW-1` netlist: ISOW1044 VDD (U3_1..U3_4, pin 9) was on +3V3, but TI specifies 4.5–5.5 V (`avionics/datasheets/ti/isow1044.pdf` p. 5). Move VDD to the board's +5V input; VIO stays on +3V3. Pilot, TACCO, FlightEngineer and Observer already have VDD on +5V. ISOW1412 is specified from 3 V, so it is not affected. Schematic and generator corrected 2026-12-28. Open: the PCB and gerbers still have the fault; do not order them. Carry the fix into the narrow WING-GW layout.
 - [ ] **WING-GW — nacelle angle gateway inside each wing.** Owner 2026-12-28: the encoder output goes on both CAN-FD and RS-485; mount in the wing aft of the spar if it fits. Details: `avionics/kicad/Bus-Gateway/CAN-PERIPH-GW-1.md` Deployment §1. Open: narrow board layout, root disconnect part, closed-pocket temperature test, ledger row for the second board.
 - [ ] **Place gateway lanes 3 and 4.** `U1_3`/`U1_4` and `U2_3`/`U2_4` exist in the
       schematic but are not on the PCB, so only two of the four tiled lanes were retargeted
