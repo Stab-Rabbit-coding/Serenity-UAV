@@ -2426,8 +2426,8 @@ WBS.md — Serenity UAV — Avionics Rev S1 Redesign (Commo / XO / Flight Engine
 AGENTS.md — Current Specification — Agent Instructions [documentation, specification]
 allowables.json — JSON data (4 top-level keys) [specification]
 auw_ledger.json — JSON data (8 top-level keys) [specification]
-bom_revU.csv — Bill of materials, CSV (290 items) [bom, specification]
-bom_revU.json — Bill of materials, JSON (278 items) [bom, specification]
+bom_revU.csv — Bill of materials, CSV (292 items) [bom, specification]
+bom_revU.json — Bill of materials, JSON (280 items) [bom, specification]
 flight_limits.json — JSON data (6 top-level keys) [specification]
 joint_register.json — JSON data (4 top-level keys) [specification]
 LICENSE — SERENITY UAV — SPECIFICATION & BOM LICENSING [licensing, specification]
@@ -3931,7 +3931,7 @@ wing_internal_clearance.py — Check every internal bore in the wing against its
 wing_polar_compare.py — wing_polar_compare.py -- 2-D polars for the AS-BUILT wing sections vs the true [build-tooling]
 wing_root_deconflict.py — Python script [build-tooling]
 wing_section_figure.py — Draw the wing's root and tip sections with every internal bore, to scale. [build-tooling]
-wing_spar_carrythrough.py — Python script [build-tooling]
+wing_spar_carrythrough.py — Does the rotating wing spar have to span the fuselage? First-principles check. [build-tooling]
 wing_spar_station_fit.py — Size the wing spar's chordwise station against the S1223 section it lives in. [build-tooling]
 ```
 

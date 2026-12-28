@@ -2179,6 +2179,20 @@ which prints that caveat on every run.
 
 ---
 
+### REF-MAT-022: Easy Composites — Woven Finish Roll Wrapped Carbon Fibre Tube (CFT-WF) technical data sheet
+
+| Field | Value |
+| --- | --- |
+| **Issuing body** | Easy Composites Ltd (UK), data sheet version 1.0, revised 04/09/2024 as printed. |
+| **Source** | <https://media.easycomposites.eu/datasheets/EC-TDS-Carbon-Fibre-Woven-Finish-Tube.pdf> (owner-supplied 2026-12-28; the maker's copy is byte-identical). Not committed (copyrighted). Product page: <https://www.easycomposites.co.uk/20mm-woven-finish-carbon-fibre-tube> (PN CFT-WF-20-18-1, 86.5 g/m). |
+| **Verified** | 2026-12-28: both read. |
+| **Values applied** | 20 mm OD × 18 mm ID, each ±0.2 mm (±0.008 in). Lengthwise tensile strength 650 MPa (94 ksi), lengthwise tensile modulus 64 GPa (9.3 Msi), maximum service temperature 120 °C (248 °F). |
+| **Limitation** | Values are "representative of a typical tube" and "not to be used for specifications". No bending, compression or hoop strength is given. Buyers are told to run their own tests. |
+
+**Used in:** `SPAR-CF-20X16` (BOM), `airframe/wings-nacelles/tilt-spar/WBS.md` SPAR-20-ALLOW.
+
+---
+
 ### REF-MFG-001: 3D Systems — SLS Design Guide: Application and Design Tips (June 2019)
 
 | Field | Value |

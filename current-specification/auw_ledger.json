@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89409732.937111,
-   "T_W": 0.902724,
+   "I_pitch_gmm2": 89473572.708869,
+   "T_W": 0.906099,
    "cg": [
-    -0.032343,
-    349.265639,
-    154.000554
+    -0.032464,
+    349.382456,
+    154.024081
    ],
-   "k_pitch_mm": 113.577864,
-   "mass_g": 6931.024018
+   "k_pitch_mm": 113.830619,
+   "mass_g": 6905.205173
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 89798751.369378,
-   "T_W": 0.890011,
+   "I_pitch_gmm2": 89863117.67739,
+   "T_W": 0.893292,
    "cg": [
-    -0.031887,
-    348.8352,
-    154.493432
+    -0.032005,
+    348.948779,
+    154.518443
    ],
-   "k_pitch_mm": 113.020375,
-   "mass_g": 7030.024018
+   "k_pitch_mm": 113.269064,
+   "mass_g": 7004.205173
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87262821.047644,
-   "T_W": 0.919682,
+   "I_pitch_gmm2": 87325155.523704,
+   "T_W": 0.923185,
    "cg": [
-    -0.03295,
-    349.149743,
-    157.94694
+    -0.033076,
+    349.268321,
+    157.985945
    ],
-   "k_pitch_mm": 113.254962,
-   "mass_g": 6803.224018
+   "k_pitch_mm": 113.511002,
+   "mass_g": 6777.405173
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94806668.619973,
-   "T_W": 0.917255,
+   "I_pitch_gmm2": 94880393.388971,
+   "T_W": 0.92074,
    "cg": [
-    -0.032863,
-    340.90936,
-    158.217119
+    -0.032988,
+    340.996315,
+    158.257048
    ],
-   "k_pitch_mm": 117.893073,
-   "mass_g": 6821.224018
+   "k_pitch_mm": 118.162742,
+   "mass_g": 6795.405173
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094807,
-  "I_lbm_in2": 323.970948,
+  "I_kg_m2": 0.09488,
+  "I_lbm_in2": 324.222878,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.64146
+  "k_pitch_in": 4.652076
  },
  "rows_hover": [
   {
@@ -681,24 +681,24 @@
   },
   {
    "cg": [
-    73.5,
-    403.9,
-    128.2
+    71.9,
+    419.9,
+    127.8
    ],
    "kind": "PRINT",
-   "mass_g": 15.76,
+   "mass_g": 16.05,
    "name": "lg_r6_3_0in_bay_aft-port",
    "ref": "PRINT-LG-BAY-PLATE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
-    -73.5,
-    403.9,
-    128.2
+    -71.9,
+    419.9,
+    127.8
    ],
    "kind": "PRINT",
-   "mass_g": 15.76,
+   "mass_g": 16.05,
    "name": "lg_r6_3_0in_bay_aft-stbd",
    "ref": "PRINT-LG-BAY-PLATE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -818,7 +818,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 3.9,
+   "mass_g": 2.0,
    "name": "OD-17 spar extension port (23 mm CF)",
    "ref": "NACELLE",
    "source": "ESTIMATE pending the S6 SPAR-CF-20X16 length update"
@@ -830,7 +830,7 @@
     146.9
    ],
    "kind": "NACELLE",
-   "mass_g": 3.9,
+   "mass_g": 2.0,
    "name": "OD-17 spar extension stbd (23 mm CF)",
    "ref": "NACELLE",
    "source": "ESTIMATE pending the S6 SPAR-CF-20X16 length update"
@@ -1510,6 +1510,30 @@
   {
    "cg": [
     0.0,
+    339.4,
+    146.8
+   ],
+   "kind": "BOM",
+   "mass_g": 3.5,
+   "name": "TAPE-CU-1125",
+   "ref": "TAPE-CU-1125",
+   "source": "BOM Unit_Mass_g; spar axis at the wing roots (Brief H6 foil)"
+  },
+  {
+   "cg": [
+    0.0,
+    339.4,
+    146.8
+   ],
+   "kind": "BOM",
+   "mass_g": 2.1,
+   "name": "TAPE-PI-05",
+   "ref": "TAPE-PI-05",
+   "source": "BOM Unit_Mass_g; spar axis at the wing roots (Brief H6 foil)"
+  },
+  {
+   "cg": [
+    0.0,
     345.7,
     170.0
    ],
@@ -1958,7 +1982,7 @@
     146.9
    ],
    "kind": "BOM",
-   "mass_g": 58.2,
+   "mass_g": 30.0,
    "name": "SPAR-CF-20X16",
    "ref": "SPAR-CF-20X16",
    "source": "BOM Unit_Mass_g; wing spar station, both sides (sym)"
@@ -2937,10 +2961,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2403.316857,
+  "BOM": 2380.716857,
   "GAP": 422.6984,
-  "NACELLE": 2107.888945,
-  "PRINT": 1869.319815
+  "NACELLE": 2104.088945,
+  "PRINT": 1869.90097
  },
  "thrust_gf": 6256.8,
  "unclassified": []

@@ -826,7 +826,7 @@ The table averages all headings in hover, with gear, wings and nacelles in place
 3. Run the foil from the power module into the spar and stop it at the wing root, because the feeds twist outboard of there as the nacelle tilts.
 4. Ground it at the power module end only.
 
-The current at 49 MHz stays in the outer 0.0004 in (9 µm) of copper, so 1 oz (35 µm) foil is thick enough. ESTIMATE: 0.06 oz (2 g) for both sides, less tape and lead. The gain is not known. The foil does not stop noise that travels along the feeds and leaves by the motor leads, so the noise test shall run with and without it. This reopens the 2026-12-27 choice to drop shielding off the boards, for this one item.
+The current at 49 MHz stays in the outer 0.0004 in (9 µm) of copper, so 1 oz (35 µm) foil is thick enough. Parts: `TAPE-CU-1125` and `TAPE-PI-05` in the BOM; steps: build guide 2A-5a. ESTIMATE: 0.2 oz (6 g) for both sides with tape and ground leads. The wrap grips the feeds as far as the wing root, so their free twist length in the spar falls from 4.97 in to 3.14 in (126 to 80 mm) and the strand strain rises from 0.25% to 0.39% per tilt stroke (`tools/nacelle64_wire_twist.py --length 79.7`). That is still under the 0.44% the wire cycle test is planned at (NAC-64-WIRE-QUAL). The gain is not known. The foil does not stop noise that travels along the feeds and leaves by the motor leads, so the noise test shall run with and without it. This reopens the 2026-12-27 choice to drop shielding off the boards, for this one item.
 
 **Limits.** The wire is about 1/14 of a wavelength, so it is a weak antenna. The belly pipes are no substitute: a 4.9 in (125 mm) run is about 10 dB weaker again. 47 CFR §15.203 prohibits a standard antenna connector on this link [REF-FCC-003].
 

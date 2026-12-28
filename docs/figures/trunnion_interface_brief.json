@@ -1,9 +1,9 @@
 {
   "install": {
-    "pod_register_r": 19.03,
+    "pod_register_r": 21.18,
     "pod_cavity_r": 21.28,
     "gear_tip_r": 20.8,
-    "interference_r": 1.77,
+    "interference_r": -0.38,
     "flange_r": 27.0,
     "verdict": "cannot be installed in either direction"
   },
@@ -17,7 +17,7 @@
     ],
     "head_overlaps_carrier_mm": 2.71
   },
-  "fairing_bore_r": 27.99,
+  "fairing_bore_r": 29.0,
   "collar_relief": {
     "I-A #4-40": {
       "radius": 25.71,

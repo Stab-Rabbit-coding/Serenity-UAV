@@ -274,7 +274,7 @@ CARDS = [
             margin=1.1,
         ),
         parts=[
-            ("2", "CF tube 20 mm OD x 16.3 mm ID", "SPAR-CF-20X16"),
+            ("2", "CF tube 20 mm OD x 18 mm ID", "SPAR-CF-20X16"),
             ("2", "Steel tube 4 mm OD x 0.5 mm wall, ~9.8 in (250 mm)", "SHAFT-TILT-4MM"),
             ("2", "14T tilt pinion, BRASS or STEEL, machined", "PINION-TILT-14T"),
             ("8", "CF 1/8 in (3.2 mm) quasi-iso cheeks, waterjet", "LG-A1B-CF-CHEEK"),

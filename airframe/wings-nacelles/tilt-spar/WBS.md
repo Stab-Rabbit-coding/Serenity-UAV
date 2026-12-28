@@ -300,7 +300,14 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     downstream gate.
 - [ ] **SPAR-20-ALLOW** — No verified CF tube flexural allowable exists in
     **2026-12-14 (owner, Brief O, O-2):** buy a named tube whose maker publishes flexural data and add a
-    REF-MAT entry; then an ASTM D7264 bend coupon on the procured lot before flight. Waiting on procurement.
+    REF-MAT entry; then an ASTM D7264 bend coupon on the procured lot before flight.
+    **TUBE CHOSEN 2026-12-28 (owner):** Easy Composites CFT-WF-20-18-1, 0.787 x 0.709 in (20 x 18 mm), woven
+    finish [REF-MAT-022]. The maker gives tension (650 MPa typical) but NO bending strength, so Brief O's
+    published-data wish is not met and the coupon is the only bending figure. Ultimate root moment
+    17.84 N.m gives 66 MPa, FOS 4.5 on the stand-in (was 7.4 with the 16.3 mm bore; the 9.0 in
+    WING_ATTACH_INTERFACE uses the older 14.60 N.m, now 5.5). STILL OPEN, on the received tube:
+    (1) bend coupon; (2) clamp squeeze on a 2 in (51 mm) offcut, ESTIMATE 114 MPa hoop, no allowable;
+    (3) feed heating, tube below 248 F (120 C), feeds are rated 302 F (150 C).
     `REFERENCES.md`. The FOS 9.1 quoted in the plan uses a 300 MPa cross-ply
     stand-in; obtain a real coupon/mill figure before release (TODO §0.8).
 - [x] **SPAR-20-WIREOD** — **CLOSED 2026-11-12 (owner): the feed wire is Daburn 2617/10**, 0.207 in
@@ -539,6 +546,9 @@ and the shaft/gear centre distance moves with it. Settle OQ5 before U2.
           1.3 lbf*in (0.15 N*m), helix slack 0.014 in (0.36 mm) per wire. Still above the 0.10 %
           target (needs 12.2 in (310 mm), more than the spar holds), so the WIRE-QUAL bench stays the
           gate. Bind the wires to the wing only at the inboard mouth, never along the bore.
+          CHANGED 2026-12-28 (owner, Brief H6 noise foil): the foil wrap runs to the wing root, about
+          1.8 in (46 mm) past the mouth. Free twist length 3.14 in (80 mm), strand shear 0.39 %, bundle
+          torque 2.1 lbf*in (0.24 N*m). Under the 0.44 % bench level; run WIRE-QUAL with the foil on.
           PROVISIONAL on the SPAR-LEN socket datum (Theme H).
 - [x] **OD17-JUNC-RETEST — End plate vs glove on as-built (2026-11-16).** DONE 2026-11-29: as-built glove
     1.145 N (0.257 lbf) vs as-built end plate 0.806 N (0.181 lbf), +42 %; the glove does not win, OD-17

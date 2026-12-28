@@ -90,11 +90,11 @@ CASES = {
 CELL_G_PER_AH = 321.0 / 2.2   # Tattu 6S 2200 95C, 321 g (BATTERY_SPLIT_OPTIONS S3)
 TW_CONTROL_FLOOR = 1.2        # WA-R18 hover floor
 
-# ---- Wing spar (README "Rev S1g": bonded 20 x 16.3 mm CF spar; read as a tube
-# OD 20.0 mm, ID 16.3 mm -- ASSUMED tube reading).  sigma_u and FOS from
-# docs/structural_analysis.md S3.
-SPAR_OD, SPAR_ID = 20.0, 16.3
-SIGMA_U, SPAR_FOS = 1500.0, 4.0
+# ---- Wing spar (README "Rev S1g": bonded CF spar tube
+# 20 x 18 mm [REF-MAT-022]).  300 MPa is the unverified bending stand-in of
+# tools/wing_spar_carrythrough.py; the maker gives no bending strength.
+SPAR_OD, SPAR_ID = 20.0, 18.0
+SIGMA_U, SPAR_FOS = 300.0, 4.0
 SEMI_SPAN_MM = 85.7
 
 

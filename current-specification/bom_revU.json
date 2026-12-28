@@ -901,6 +901,32 @@
       "Notes": "Rev U 2026-11-12 (owner, SPAR-20-WIREOD closed): Daburn 2617/10 [REF-PWR-016]: 105/30 tinned Cu, 0.207 in (5.30 mm) nominal OD, inside the 0.217 in (5.5 mm) envelope the OD-17 route and channels are built to; 46.69 lbm/1000 ft (69.5 g/m); 1.08 ohm/1000 ft. Ampacity: about 33-48 A in the spar bundle per FAA AC 43.13-1B (the old '55A rated free air' note was not supported), qualify by NAC-64-FEED-THERM; torsion and bend by NAC-64-WIRE-QUAL. Do not solder-tin crimped ends (NASA-STD-8739.4A 7.2.26). Mass 80 g is the OLD short-pair figure (about 3.8 ft of this wire): re-derive once the wing-side run is drawn (WBS WIRE-10AWG-MASS). Terminations: the WA-R10 route ends at M3 stud ring terminals in the nacelle disconnect bay; the XT30 named in earlier revisions is below the 44 A design current (WBS WIRE-10AWG-MASS). NOT for main battery bus (use WIRE-4AWG)"
     },
     {
+      "Ref": "TAPE-CU-1125",
+      "Description": "Copper foil tape, 3M 1125, 2 in x 18 ft: 1.4 mil (0.036 mm) copper, non-conductive acrylic adhesive — noise foil on the nacelle feeds",
+      "Category": "Wiring",
+      "Qty": "1",
+      "Unit_Mass_g": "3.5",
+      "Total_Mass_g": "3.5",
+      "Supplier": "DigiKey",
+      "Supplier_PN_or_Search": "3M 1125-2-6",
+      "Est_Unit_Price_USD": "51.54",
+      "Est_Total_Price_USD": "51.54",
+      "Notes": "OWNER 2026-12-28: foil round the four 10 AWG feeds to cut noise at the 49 MHz wires (Brief H6; build guide 2A-5a). One roll does the ship: 3.5 in (89 mm) per side, power module to wing root. DigiKey price and 332 in stock on 2026-12-28. Thickness per the 3M data sheet (June 2021), which gives NO temperature limit: check it in the feed heating test. Mass ESTIMATE: 3.0 g of tape for both sides (1.9 in (47.5 mm) strip) plus 0.5 g for two short ground leads. The noise gain is not measured; test with and without."
+    },
+    {
+      "Ref": "TAPE-PI-05",
+      "Description": "Polyimide tape, 1/2 in x 36 yd, 2.5 mil (0.064 mm), silicone adhesive — under and over the noise foil",
+      "Category": "Wiring",
+      "Qty": "1",
+      "Unit_Mass_g": "2.1",
+      "Total_Mass_g": "2.1",
+      "Supplier": "DigiKey",
+      "Supplier_PN_or_Search": "Bertech PPT-1/2",
+      "Est_Unit_Price_USD": "14.59",
+      "Est_Total_Price_USD": "14.59",
+      "Notes": "OWNER 2026-12-28 (Brief H6; build guide 2A-5a). Two layers, half lapped: the inner one protects the wire jacket, the outer one keeps the copper off the carbon spar. Maker data sheet: -100 to 500 F (-73 to 260 C), 6,500 V dielectric. DigiKey price and 705 in stock on 2026-12-28. Mass ESTIMATE for both sides, both layers."
+    },
+    {
       "Ref": "WIRE-16AWG",
       "Description": "16AWG silicone wire — ESC to EDF motor phase leads",
       "Category": "Wiring",
@@ -2787,16 +2813,16 @@
     },
     {
       "Ref": "SPAR-CF-20X16",
-      "Description": "20mm OD x 16.3mm ID roll-wrapped CF tube — FIXED wing spar and nacelle tilt axis",
+      "Description": "20mm OD x 18mm ID woven-finish roll-wrapped CF tube — FIXED wing spar and nacelle tilt axis",
       "Category": "Structural Hardware",
       "Qty": "2",
-      "Unit_Mass_g": "29.1",
-      "Total_Mass_g": "58.2",
-      "Supplier": "Rock West Composites / DragonPlate / Aircraft Spruce",
-      "Supplier_PN_or_Search": "roll-wrapped carbon fibre tube 20mm OD 16.3mm ID",
+      "Unit_Mass_g": "15.0",
+      "Total_Mass_g": "30.0",
+      "Supplier": "Easy Composites",
+      "Supplier_PN_or_Search": "CFT-WF-20-18-1",
       "Est_Unit_Price_USD": "22.00",
       "Est_Total_Price_USD": "44.00",
-      "Notes": "Rev T1 (2026-08-29). Supersedes SPAR-TILT-4130 (8mm rotating steel) and CF-TUBE-12MM. One per side, ~173 mm installed (85.7 mm bonded through the wing + 15.0 mm stub proud of the tip face + the fuselage socket). SECTION I=4,389 mm^4, Z=438.9 mm^3, A=105.5 mm^2; 14.5 g over the wing span, 29.1 g over the full installed run (docs/WING_ATTACH_INTERFACE.md SS2.2). BENDING at the 14.60 N.m ultimate root moment, cantilever bound: sigma=33.28 MPa, FOS 9.0. ** THE ALLOWABLE IS NOT VERIFIED ** -- 300 MPa is the same conservative cross-ply stand-in tools/wing_spar_carrythrough.py uses for the CF thwart plate, carried over because this repo holds NO ASTM D3039/D695 certificate for any CF stock (plan 003 DEP-1, OI-2). Obtain supplier certificates before fabrication. BORE IS SIZED BY WIRE VOLUME, NOT TORQUE: four 10 AWG conductors at Ø5.5 circumscribe 13.28 mm (the exact 1+sqrt(2) four-circle packing ratio, REF-MATH-001, tools/spar_bundle_fit.py) and 1.5 mm of radial clearance lets the bundle twist through the tilt sweep, giving a 16.28 mm minimum bore. ** THE 5.5 mm WIRE OD IS AN ASSUMPTION ** -- WIRE-10AWG records no OD (OI-1). MEASURE THE PROCURED WIRE BEFORE CUTTING CF: a larger real OD scales the whole bore chain and re-opens the airfoil trade. Bonded into the wing with West System 105/206 (0.2 mm/side gap); CLAMPED, not bonded, at the fuselage so wing+spar come off as one assembly (WA-R3)."
+      "Notes": "OWNER DECISION 2026-12-28 (SPAR-20-ALLOW): Easy Composites woven finish roll-wrapped tube, 20 mm OD x 18 mm ID (0.787 x 0.709 in), PN CFT-WF-20-18-1 [REF-MAT-022]. The Ref keeps its old name so that links hold. One 1 m length makes both spars and the test pieces. Maker price GBP 20.40 per m ex VAT and 44 in stock on 2026-12-28; the USD price here is the old estimate. Mass 86.5 g/m x 173 mm = 15.0 g each. I=2,701 mm^4, Z=270.1 mm^3; 17.84 N.m ultimate (tools/wing_spar_carrythrough.py, load at the tip bearing) gives 66 MPa, FOS 4.5 on the 300 MPa stand-in. The maker publishes NO bending strength. HOLD before bonding: ASTM D7264 bend coupon on the lot, clamp squeeze test, feed heating test (tube limit 120 C). Earlier 16.3 mm bore record: Rev T1 (2026-08-29). Supersedes SPAR-TILT-4130 (8mm rotating steel) and CF-TUBE-12MM. One per side, ~173 mm installed (85.7 mm bonded through the wing + 15.0 mm stub proud of the tip face + the fuselage socket). SECTION I=4,389 mm^4, Z=438.9 mm^3, A=105.5 mm^2; 14.5 g over the wing span, 29.1 g over the full installed run (docs/WING_ATTACH_INTERFACE.md SS2.2). BENDING at the 14.60 N.m ultimate root moment, cantilever bound: sigma=33.28 MPa, FOS 9.0. ** THE ALLOWABLE IS NOT VERIFIED ** -- 300 MPa is the same conservative cross-ply stand-in tools/wing_spar_carrythrough.py uses for the CF thwart plate, carried over because this repo holds NO ASTM D3039/D695 certificate for any CF stock (plan 003 DEP-1, OI-2). Obtain supplier certificates before fabrication. BORE IS SIZED BY WIRE VOLUME, NOT TORQUE: four 10 AWG conductors at Ø5.5 circumscribe 13.28 mm (the exact 1+sqrt(2) four-circle packing ratio, REF-MATH-001, tools/spar_bundle_fit.py) and 1.5 mm of radial clearance lets the bundle twist through the tilt sweep, giving a 16.28 mm minimum bore. ** THE 5.5 mm WIRE OD IS AN ASSUMPTION ** -- WIRE-10AWG records no OD (OI-1). MEASURE THE PROCURED WIRE BEFORE CUTTING CF: a larger real OD scales the whole bore chain and re-opens the airfoil trade. Bonded into the wing with West System 105/206 (0.2 mm/side gap); CLAMPED, not bonded, at the fuselage so wing+spar come off as one assembly (WA-R3)."
     },
     {
       "Ref": "SHAFT-TILT-4MM",
