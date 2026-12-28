@@ -292,8 +292,10 @@ PRINTED = [
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_fore-stbd.stl", 1, "hull"),
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_aft-port.stl", 1, "hull"),
     ("PRINT-LG-BAY-PLATE", "fuselage/landing-gear/lg_r6_3_0in_bay_aft-stbd.stl", 1, "hull"),
-    ("PRINT-LG-BACKPLATE-FORE", "fuselage/landing-gear/fore_gear_backing_plate_port.stl", 1, "hull"),
-    ("PRINT-LG-BACKPLATE-FORE", "fuselage/landing-gear/fore_gear_backing_plate_stbd.stl", 1, "hull"),
+    ("PRINT-LG-BACKPLATE-FORE", "fuselage/landing-gear/fore_gear_backing_plate_port.stl",
+     1, "hull"),
+    ("PRINT-LG-BACKPLATE-FORE", "fuselage/landing-gear/fore_gear_backing_plate_stbd.stl",
+     1, "hull"),
     # Leg frames and feet: part-local; placed midway hip->foot / at the foot.
     ("PRINT-LG-LEG-FRAME-3.0IN", "fuselage/landing-gear/lg_r6_3_0in_leg_frame.stl", 2,
      ("st", (X_CL, 274.7, 80.0), "ESTIMATE: fore legs, midway hip Y -16 -> foot Y -46.5")),

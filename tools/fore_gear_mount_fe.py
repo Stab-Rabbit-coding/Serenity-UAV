@@ -9,7 +9,8 @@ was cut around the wrong fore legs; it is recut at S48.)
 
 The backing plate (4 mm by owner choice 2026-10-10, 5 mm proposed 2026-12-28) is
 modeled in PA12-CF, joined to the collar over its whole face. The old design is
---edge 0 --plate-t 4. --export writes the plates, trimmed clear of their neighbors. Real clamping falls between that and --no-plate.
+--edge 0 --plate-t 4. --export writes the plates, trimmed clear of their neighbors. Real clamping
+falls between that and --no-plate.
 
 Run:  python3 tools/fore_gear_mount_fe.py [--h 2.0] [--collar MM] [--edge MM] [--plate-t MM]
           [--no-plate] [--no-box] [--export]
