@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# flake8: noqa: E501,E114,E116
 """brief_h6_antenna_fig.py -- the candidate TACCO antenna stations drawn on the forward hull.
 
 Draws the published forward hull (head_cargo_shell24_2mm_merged_hatch.stl, unpack the tarball first)
