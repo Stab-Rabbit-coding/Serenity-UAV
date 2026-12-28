@@ -686,7 +686,7 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 
 **Owner direction (2026-12-28 13:51Z):** both arrays, as long as weight allows; forward to Shepherd, aft to River; evaluate the ESC as the likeliest radiator. This replaces the 13:41Z choice of the head spines for SiK, because Shepherd now uses them.
 
-**Already decided by the owner (2026-12-28).** No dorsal fin. The aft skids, the crossbars and the exposed belly piping are the preferred homes, for their view of the ground; the head spines (level, pointing aft) were the earlier choice. The starboard nose probe and dish belong to the pitot tube. The 49 MHz wire runs level along the skin, just below the shuttle pods and above the wings (14:00Z). The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
+**Already decided by the owner (2026-12-28).** No dorsal fin. The aft skids, the crossbars and the exposed belly piping are the preferred homes, for their view of the ground; the head spines (level, pointing aft) were the earlier choice. The starboard nose probe and dish belong to the pitot tube. The 49 MHz wire runs along the skin below the wings, for its view of the ground (14:22Z; this replaces the 14:00Z route above the wings). The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
 
 ![All antenna stations on the hull](figures/brief_h6_overview.png)
 
@@ -701,7 +701,7 @@ Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ o
 | 5 | River | 915 MHz mLRS | Bore along the crossbar, Y 24.4 in (621 mm) | 3.9 in (100 mm), shortened half wave | None |
 | 6 | River | 2.4 GHz | Port belly pipe, Y 21.6–24.0 in (549–609 mm) | 2.4 in (61 mm), half wave | Pipe becomes antenna |
 | 7 | River | 5 GHz | Starboard belly pipe | 1.1 in (27 mm), half wave | Pipe becomes antenna |
-| 8 | Commo | 49 MHz | Both flanks below the shuttle pods, Y 5.1–19.1 in (130–485 mm), Z 6.7–7.5 in (169–190 mm) | 18 in (448 mm) each along the skin | A thin wire line |
+| 8 | Commo | 49 MHz | Both flanks below the wings, Y 5.1–19.1 in (130–485 mm), Z 4.3–7.3 in (108–186 mm) | 17.4 in (442 mm) each along the skin | A thin wire line |
 
 **Why this order.** Each TACCO has three coax leads, so it gets one antenna a band. The two mLRS antennas are 21 in (530 mm) apart and at right angles, so one always sees what the other misses. SiK cannot share the head with Shepherd: two spines are 3.4 in (85 mm) apart and parallel, which would put about +24 dBm into Shepherd's receiver. In the port skid it is square to River's crossbar.
 
@@ -807,16 +807,26 @@ The SiK modem can transmit up to 30 dBm (RFD900ux data sheet, 1 dB steps). The m
 
 ![49 MHz wire route](figures/brief_h6_wire_route.png)
 
-**Route (owner, 2026-12-28 14:00Z).** Along both flanks just below the shuttle pods and above the wing roots. At the wing it lies about 0.4 in (10 mm) above the wing root, and it bridges the hull joint at Y 17.1 in (435 mm).
+**Route (owner, 2026-12-28 14:22Z).** Along both flanks below the wings: down over the front of the gear box, along its flat side at Z 4.3 in (108 mm), up onto the hood over the aft leg at Z 5.4 in (137 mm), and across the hull joint at Y 17.1 in (435 mm). The aft leg swings no higher than about Z 5.4 in (136 mm) there, and the hood stands between it and the wire. The picture shows the published hull, whose aft gear opening has not been recut for the moved leg.
 
 | Share of the port wire with a clear line to a ground station below by | 5° | 10° | 20° | 30° | 45° |
 |---|---|---|---|---|---|
-| New route, below the pods | 29% | 27% | 30% | 33% | 35% |
-| Old route, above the pods | 34% | 22% | 12% | 12% | 11% |
+| Below the wings (chosen) | 37% | 41% | 47% | 48% | 53% |
+| Above the wings, below the pods | 29% | 27% | 30% | 33% | 35% |
+| Above the pods | 34% | 22% | 12% | 12% | 11% |
 
-The table averages all headings in hover, with gear, wings and nacelles in place. Sight lines matter less at 49 MHz than at the higher bands, because the wave is 20 ft (6.1 m) long and bends round the hull. The two wires now sit about 5.7 in (146 mm) apart on average, against 3.5 in (88 mm).
+The table averages all headings in hover, with gear, wings and nacelles in place. Sight lines matter less at 49 MHz than at the higher bands, because the wave is 20 ft (6.1 m) long and bends round the hull. The two wires sit about 5.7 in (146 mm) apart on average.
 
-**Cost of the route.** The wire crosses 0.9 in (22 mm) above the wing spar axis, which carries the nacelle power feeds; the old route was 3.3 in (84 mm) away. The crossing is at a right angle, which is the best case for pickup. No figure exists, and 49 MHz is already the band most at risk, so add this crossing to the noise test.
+**Power feeds.** The wire passes 1.5 in (39 mm) from the wing spar axis, which carries the nacelle feeds; above the wings it was 0.9 in (22 mm). It crosses at a right angle, the best case for pickup.
+
+**Foil on the feeds (owner accepts a wrap that stays off the spar's bond and clamp, 14:22Z).** The four feeds are wrapped before they go into the spar, and the foil stays inside it. The hull end of the spar is all clamp, socket and bond, so nothing goes on its outside.
+
+1. Bundle the four feeds; keep the signal leads outside the foil.
+2. Wrap with polyimide tape, thin copper foil with a lengthwise overlapped seam, then polyimide tape. The outer tape shall keep the foil off the carbon tube. Copper, not aluminum: aluminum corrodes against carbon fiber.
+3. Run the foil from the power module into the spar and stop it at the wing root, because the feeds twist outboard of there as the nacelle tilts.
+4. Ground it at the power module end only.
+
+The current at 49 MHz stays in the outer 0.0004 in (9 µm) of copper, so 1 oz (35 µm) foil is thick enough. ESTIMATE: 0.06 oz (2 g) for both sides, less tape and lead. The gain is not known. The foil does not stop noise that travels along the feeds and leaves by the motor leads, so the noise test shall run with and without it. This reopens the 2026-12-27 choice to drop shielding off the boards, for this one item.
 
 **Limits.** The wire is about 1/14 of a wavelength, so it is a weak antenna. The belly pipes are no substitute: a 4.9 in (125 mm) run is about 10 dB weaker again. 47 CFR §15.203 prohibits a standard antenna connector on this link [REF-FCC-003].
 
@@ -895,7 +905,7 @@ Fit both arrays. The forward one costs about 0.4 oz (10 g) and is the only 915 M
 - Radio loss through the printed PA12-CF; tuning of every antenna inside plastic and next to metal.
 - Crossbar in a rolled strike (I_roll not in the ledger); coax loss from the head to the stern.
 - Coupling between the SiK skid antenna and River's crossbar; SiK power cap.
-- Every antenna part (none is selected or ordered); 49 MHz range and its pickup where the wire crosses the wing spar.
+- Every antenna part (none is selected or ordered); 49 MHz range and its pickup from the feeds in the wing spar, with and without the foil.
 - Commo's own station, which sets the SiK and 49 MHz lead lengths.
 - Fresh-context adversarial review.
 

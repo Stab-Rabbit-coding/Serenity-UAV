@@ -56,10 +56,10 @@ def overview():
         ("4  SiK 915 in port skid", (44, 625, 107), (0.80, 0.93), O),
         ("2  2.4 GHz, Shepherd", (26, 20, 196.7), (0.12, 0.62), B),
         ("3  5 GHz, Shepherd", (30, 17, 207), (0.10, 0.17), P),
-        ("8  49 MHz wire", (88, 390, 169), (0.62, 0.07), T),
+        ("8  49 MHz wire", (96, 340, 108), (0.45, 0.93), T),
         ("1  915 MHz, Shepherd", (42.6, 112, 250), (0.30, 0.07), O)])
     panel(ax[1], "ship_stbd", "Starboard side", [
-        ("8  49 MHz wire", (-88, 390, 169), (0.38, 0.07), T)])
+        ("8  49 MHz wire", (-96, 340, 108), (0.55, 0.93), T)])
     panel(ax[2], "ship_top", "From above (nose to the right, port up)", [
         ("8  49 MHz, port", (88, 390, 169), (0.50, 0.05), T),
         ("8  49 MHz, starboard", (-88, 390, 169), (0.50, 0.95), T)])
@@ -110,14 +110,14 @@ def stern():
 
 def others():
     fig, ax = plt.subplots(3, 1, figsize=(10.5, 13.5))
-    panel(ax[0], "wire_side", "49 MHz wire below the shuttle pods, above the wings (port side)", [
-        ("port wire", (62, 215, 180), (0.22, 0.12), T),
-        ("shuttle pod", (95, 380, 190), (0.70, 0.12), "#555"),
-        ("wing root", (100, 370, 145), (0.70, 0.90), "#555")])
-    panel(ax[1], "wire_port", "Same wire from above and astern", [
-        ("bridges the hull joint", (88, 440, 169), (0.80, 0.88), T)])
-    panel(ax[2], "wire_front", "Same wires from the ground, ahead of the port wing", [
-        ("port wire", (88, 310, 169), (0.62, 0.10), T)])
+    panel(ax[0], "wire_side", "49 MHz wire below the wings (port side)", [
+        ("port wire", (75, 215, 165), (0.22, 0.12), T),
+        ("shuttle pod", (95, 380, 190), (0.70, 0.08), "#555"),
+        ("wing root", (100, 340, 147), (0.45, 0.12), "#555")])
+    panel(ax[1], "wire_port", "Same wire from below and astern", [
+        ("over the aft leg and the hull joint", (90, 430, 137), (0.84, 0.10), T)])
+    panel(ax[2], "wire_front", "Same wire from the ground, ahead of the port wing", [
+        ("port wire", (96, 340, 108), (0.62, 0.90), T)])
     save(fig, "wire_route")
 
 
