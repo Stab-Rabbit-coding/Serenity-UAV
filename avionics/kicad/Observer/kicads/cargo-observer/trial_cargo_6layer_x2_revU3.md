@@ -1,6 +1,6 @@
 # trial_cargo_6layer_x2_revU3: open-net pass and fabrication blockers (2026-12-27)
 
-This board is derived from `trial_cargo_6layer_x2_eth_rev2.kicad_pcb` (Rev U2b,
+This board is derived from `trial_cargo_6layer_x2_revU2.kicad_pcb` (Rev U2b,
 merged in PR #368). The parent files are unchanged. The edits were made by
 Claude Opus 5.5 (AI) with the scripts in `tools/`, at the owner's request.
 Every edit was gated by `kicad-cli pcb drc` using the project rules.
@@ -58,7 +58,7 @@ problems. More router passes will not close them.
   geometry (0.20/0.25 mm) is not yet backed by a fab stackup. Get the
   dielectric data from the fab (Sunstone) and re-derive the geometry.
 - The Ethernet line side is single-ended and not length-matched (see
-  `trial_cargo_6layer_x2_eth_rev2.md`).
+  `trial_cargo_6layer_x2_revU2.md`).
 - The CSI trunk skews, +0.62 mm and −0.73 mm, are untuned. The single-ended
   stubs to J_CAM_DS are unterminated, so it needs an owner decision whether
   J_CAM1 and J_CAM_DS are ever populated together.

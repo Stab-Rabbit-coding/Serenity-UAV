@@ -1,7 +1,7 @@
 # cargo-observer routing scripts
 
 These scripts were used to route `trial_cargo_6layer_x2_routed`,
-`trial_cargo_6layer_x2_eth_rev2`, `_revU3` and `_revU4` (2026-12-27). They were written by Claude
+`trial_cargo_6layer_x2_revU2`, `_revU3` and `_revU4` (2026-12-27). They were written by Claude
 Opus 5.5 (AI) at the owner's direction.
 
 License: MIT (`LICENSES/MIT`, [REF-LIC-003]). The repository licenses code by
@@ -38,5 +38,5 @@ output; see `docs/attribution_and_licensing.md`.
 | `cleanup_vias.py` | Removes stacked / near-duplicate same-net vias and dangling stubs (drill-file hygiene) |
 | `rip_n.py`, `dbg_start.py`, `dbg_near.py` | Rip nets; debug a blocked pair start; list copper near a point |
 
-See `../trial_cargo_6layer_x2_eth_rev2.md` for the KiCad 9.0.2 SWIG workarounds
+See `../trial_cargo_6layer_x2_revU2.md` for the KiCad 9.0.2 SWIG workarounds
 these scripts need.
