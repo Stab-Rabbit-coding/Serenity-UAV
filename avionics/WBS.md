@@ -503,8 +503,8 @@ reopen §1.2a.4.
         routing or a regional strip-and-reroute of the PHY corridor (owner decision).
     - [ ] Pilot.md, PROJECT_INDEX, memory updated; device tree drops the GPS UART.
 - [ ] **Isolated CAN-FD GPS pucks for the two dorsal GPS cups (owner 2026-10-12).** Replaces the
-    on-cape MAX-M10S (previous item). Each puck: patch antenna in the existing O36 x 6 mm flush
-    recess; electronics board under the cup floor through the O6.5 mm SMA bore. Envelope check
+    on-cape MAX-M10S (previous item). Each puck: a 1 in square antenna (owner 2026-12-28, WBS GPS-ANT) in the flush
+    cup recess; electronics board under the cup floor through the O6.5 mm SMA bore. Envelope check
     2026-10-12 (scratch run of `tools/cargo_layout_fit.py` geometry, Claude Opus 5.5): **O28 mm x
     8 mm** fits under each cup centred 4 mm aft of the station (X -135 / -205, Y 96), 1 mm to the
     skin, 2 mm to the battery-cradle aft hanger and the aft-node cable zone; O30 does not fit.

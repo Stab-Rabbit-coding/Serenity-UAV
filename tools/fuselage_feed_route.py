@@ -9,6 +9,10 @@ Feeds:     four 10 AWG wires, OD 0.207 in (5.30 mm) [REF-PWR-016], two over two,
 Nav lead:  3-core, OD 2.2 mm maximum, in the valley on top of the feeds, then over them and aft
            beside the power module to the aft node on the same side.  ASSUMED: no board is named
            yet for the nav lights (Theme A).
+Encoder:   lead from the wing tip angle sensor, taken as the full 0.26 in (6.5 mm) wing conduit,
+           each cable in it 0.16 in (4 mm) at most (ASSUMED, none chosen).  Its bore stops blind in
+           the wing root boss; the lead turns down through a slot to a tie below the boss (BHD-04).
+           The board it goes to has no place in the hull yet (avionics/WBS.md, gateway rows).
 Bend:      radius at least 3 x OD on each wire's centreline [REF-NASA-001 Table 7-1].
 Mouth:     |X| 62.8 = wing root skin 81.3 less the 18.5 socket (WBS NAC-64-SPAR-LEN, not confirmed).
 NOT done:  lugs at the module (NAC-64-FUSE-COORD), the twist inside the spar, wire flexing tests.
@@ -29,7 +33,9 @@ import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, os.pardir, "airframe", "blender-scripts"))
 import cargo_bay_mounts_check as cb  # noqa: E402
+import merge_cargo_interior as mci  # noqa: E402
 import winch_packaging_fit as wp  # noqa: E402
 
 FEED_OD, NAV_OD = 5.30, 2.2
@@ -38,6 +44,8 @@ MOUTH = (62.8, 339.4, 146.85)      # spar axis at the socket's inboard end
 JOG_Y, JOG_R = 4.4, 18.6           # forward jog, and the bundle radius that keeps 3 x OD inside
 RISE = 6.0                         # upper wires end 0.2 in (5 mm) under the module (Z 163)
 IN = 25.4
+ENC_OD, ENC_CABLE_OD, ENC_R = 6.5, 4.0, 12.5
+ENC_TIE_Z = 125.0                  # the lead is tied here, under the root boss
 GAP = 1.0                          # least clearance to anything, per wire
 
 
@@ -114,6 +122,12 @@ def nav(pts):
         6.7))
 
 
+def encoder():
+    """Along the wing conduit, a quarter turn down inside the slot, then to the tie."""
+    x, y, z = mci.WING_ENC_INB_PORT + ENC_OD / 2 + 0.25, mci.WING_ENC_Y, mci.WING_ENC_Z
+    return resample(round_corners([[mci.PORT_OUTB, y, z], [x, y, z], [x, y, ENC_TIE_Z]], ENC_R))
+
+
 def main() -> int:
     ok = True
 
@@ -166,6 +180,22 @@ def main() -> int:
     gap = min(float(np.linalg.norm(lead[:, None] - p[None], axis=2).min())
               for p in four) - (FEED_OD + NAV_OD) / 2
     line(gap >= -0.05, f"nav lead against the feeds: least gap {gap:.2f} mm (0 = lying on them)")
+    enc, length = encoder()
+    r = min_radius(enc)
+    line(r >= 3 * ENC_CABLE_OD - 0.05,
+         f"encoder lead: bend radius {r:.1f} mm ({r / IN:.2f} in), least allowed "
+         f"{3 * ENC_CABLE_OD:.1f}; skin to tie {length:.0f} mm ({length / IN:.2f} in)")
+    # The published hull still has the old through bore: cut it with the new slot (S48 recut).
+    solid["hull"] = trimesh.boolean.difference(
+        [wp.load_hull(), mci.encoder_slot(mci.WING_ENC_INB_PORT, 1.0)], check_volume=False)
+    solid["tilt wheel"] = solid.pop("tilt_actuator_wheel")
+    for k in ("hull", "tilt wheel", "tilt_actuator_bracket_port", "lg_r6_3_0in_bay_fore-port"):
+        inside = enc[enc[:, 0] < 80.0]
+        d = float(trimesh.proximity.closest_point(solid[k], inside)[1].min()) - ENC_OD / 2
+        line(d >= (0.0 if k == "hull" else GAP),
+             f"encoder lead: {k} at {d:.1f} mm ({d / IN:.2f} in)")
+    d = min(float(np.linalg.norm(enc[:, None] - p[None], axis=2).min()) for p in four)
+    print(f"      Encoder lead to the nearest feed, center to center: {d:.0f} mm ({d / IN:.2f} in)")
     both = 2 * total
     print(f"      Eight feeds, spar mouth to module: {both / 1e3:.2f} m ({both / 304.8:.2f} ft), "
           f"{both / 1e3 * FEED_G_M:.0f} g ({both / 1e3 * FEED_G_M / 28.35:.1f} oz), "

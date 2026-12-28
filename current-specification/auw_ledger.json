@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89693398.158852,
-   "T_W": 0.900332,
+   "I_pitch_gmm2": 89667596.242505,
+   "T_W": 0.900698,
    "cg": [
-    -0.032257,
-    349.213715,
-    153.856638
+    -0.032521,
+    349.186733,
+    153.831109
    ],
-   "k_pitch_mm": 113.607112,
-   "mass_g": 6949.434086
+   "k_pitch_mm": 113.61382,
+   "mass_g": 6946.614534
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90083100.219228,
-   "T_W": 0.887687,
+   "I_pitch_gmm2": 90057311.646207,
+   "T_W": 0.888042,
    "cg": [
-    -0.031804,
-    348.785129,
-    154.35025
+    -0.032064,
+    348.758355,
+    154.325278
    ],
-   "k_pitch_mm": 113.051243,
-   "mass_g": 7048.434086
+   "k_pitch_mm": 113.057675,
+   "mass_g": 7045.614534
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87554558.510733,
-   "T_W": 0.9172,
+   "I_pitch_gmm2": 87530064.558421,
+   "T_W": 0.917579,
    "cg": [
-    -0.032861,
-    349.097158,
-    157.789678
+    -0.03313,
+    349.069622,
+    157.765297
    ],
-   "k_pitch_mm": 113.290938,
-   "mass_g": 6821.634086
+   "k_pitch_mm": 113.298507,
+   "mass_g": 6818.814534
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 95094336.894983,
-   "T_W": 0.914786,
+   "I_pitch_gmm2": 95066654.654613,
+   "T_W": 0.915163,
    "cg": [
-    -0.032775,
-    340.879095,
-    158.059544
+    -0.033043,
+    340.848242,
+    158.035339
    ],
-   "k_pitch_mm": 117.912784,
-   "mass_g": 6839.634086
+   "k_pitch_mm": 117.919928,
+   "mass_g": 6836.814534
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.095094,
-  "I_lbm_in2": 324.953961,
+  "I_kg_m2": 0.095067,
+  "I_lbm_in2": 324.859366,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.642236
+  "k_pitch_in": 4.642517
  },
  "rows_hover": [
   {
@@ -465,12 +465,12 @@
   },
   {
    "cg": [
-    2.3,
-    408.1,
-    110.2
+    2.0,
+    407.6,
+    109.1
    ],
    "kind": "PRINT",
-   "mass_g": 4.02,
+   "mass_g": 3.78,
    "name": "cargo_observer_mount",
    "ref": "PRINT-CARGO-OBSERVER-MOUNT",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -774,18 +774,6 @@
    "name": "lg_r6_common_foot",
    "ref": "PRINT-LG-FOOT",
    "source": "MEASURED mesh x DuraForm PA11 Black 1.03 g/cc; station foot station Y_FOOT_AFT + 16.5 mm (Brief H7)"
-  },
-  {
-   "cg": [
-    0.0,
-    415.7,
-    225.0
-   ],
-   "kind": "PRINT",
-   "mass_g": 2.58,
-   "name": "cargo_gps_retention_ring",
-   "ref": "PRINT-GPS-RETENTION",
-   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: GPS cups Z >= 139 over the aft strip"
   },
   {
    "cg": [
@@ -2837,7 +2825,7 @@
    "mass_g": 10.0,
    "name": "GPS puck, isolated CAN-FD (port cup)",
    "ref": "GAP",
-   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"
+   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z of the cups"
   },
   {
    "cg": [
@@ -2849,7 +2837,7 @@
    "mass_g": 10.0,
    "name": "GPS puck, isolated CAN-FD (stbd cup)",
    "ref": "GAP",
-   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z as the retention ring"
+   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z of the cups"
   },
   {
    "cg": [
@@ -3000,7 +2988,7 @@
   "BOM": 2380.716857,
   "GAP": 445.6984,
   "NACELLE": 2104.088945,
-  "PRINT": 1891.129883
+  "PRINT": 1888.310332
  },
  "thrust_gf": 6256.8,
  "unclassified": []

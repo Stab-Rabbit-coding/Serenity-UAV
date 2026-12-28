@@ -2770,7 +2770,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/cargo_observer_mount.stl": {
-      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -11508,7 +11508,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (293 items)",
+      "description": "Bill of materials, CSV (294 items)",
       "tags": [
         "bom",
         "specification"
