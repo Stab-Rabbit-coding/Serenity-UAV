@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -3237,7 +3237,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz": {
-      "description": "\b\bW",
+      "description": "\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003wTTGPX\u0010-\u07bd",
       "tags": [
         "structural"
       ],
@@ -11257,7 +11257,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (289 items)",
+      "description": "Bill of materials, CSV (290 items)",
       "tags": [
         "bom",
         "specification"
@@ -13130,6 +13130,13 @@
       "archived": false
     },
     "docs/figures/pack_hatch.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/pack_hatch_seal.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18300,6 +18307,13 @@
       ],
       "archived": false
     },
+    "tools/bay_a_way_out.py": {
+      "description": "bay_a_way_out.py -- do both Bay A nodes come out through the roof hatch, past the Observer?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/belly_panel_fastener_fit.py": {
       "description": "Belly service panel: does the quarter-turn receptacle fit the frame, does the frame hold it,",
       "tags": [
@@ -18906,6 +18920,20 @@
     },
     "tools/generate_pack_hatch.py": {
       "description": "generate_pack_hatch.py -- roof hatch for the flight packs, and its bonded frame (hull frame, mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hatch_seal.py": {
+      "description": "hatch_seal.py -- shared geometry for the hidden gaskets under the two roof hatches (mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hatch_seal_fe.py": {
+      "description": "hatch_seal_fe.py -- do the two roof hatches stay flat enough to squeeze their gaskets all round?",
       "tags": [
         "build-tooling"
       ],
@@ -20898,6 +20926,7 @@
       "docs/figures/odb_theme_n_e.png",
       "docs/figures/odb_theme_n_f.png",
       "docs/figures/pack_hatch.png",
+      "docs/figures/pack_hatch_seal.png",
       "docs/figures/trunnion_interface_angular.png",
       "docs/figures/trunnion_interface_brief.json",
       "docs/figures/trunnion_interface_current.png",
@@ -25132,6 +25161,7 @@
       "tools/auw_ledger.py",
       "tools/bake_hull_frame.py",
       "tools/bay_a_thermal_budget.py",
+      "tools/bay_a_way_out.py",
       "tools/belly_panel_fastener_fit.py",
       "tools/belly_panel_fastener_load.py",
       "tools/bhd02_option_study.py",
@@ -25216,6 +25246,8 @@
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
       "tools/generate_pack_hatch.py",
+      "tools/hatch_seal.py",
+      "tools/hatch_seal_fe.py",
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",

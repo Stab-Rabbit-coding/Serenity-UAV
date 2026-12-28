@@ -1273,7 +1273,7 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
     - 2026-12-01: `serenity_assembly.py` now imports the hatch-integrated hull; the assembly
       Makefile extracts the published middle/rear hull archive. Build-guide updates and the
       retired single-cell equipment audit remain open.
-- [ ] **BAYA-FWD-10** — Seal for both roof hatches (Bay A and pack hatch; one design, rain/dust). The cover-to-PGND bond is dropped with the off-board EMI hardening (owner, 2026-12-27).
+- [ ] **BAYA-FWD-10** — Seal for both roof hatches. **Owner 2026-12-27: hidden soft gasket.** Both drawn (`tools/hatch_seal_fe.py`: pack hatch 18 to 31 % squeeze, Bay A 29 to 31 %). **BAYA-FRAME-FOUL closed 2026-12-28:** the Bay A frame is redrawn clear of every shelf and carrier screw, the FC1 shelf is 1.87 in (47.6 mm) wide with its aft screws at Y 125, and `tools/bay_a_way_out.py` shows both nodes coming out past the Observer. Open: water test, adhesive, compression set, arming plug seal, and a dry fit of the way out with leads (about 0.04 in of room). The cover-to-PGND bond is dropped with the off-board EMI hardening (owner, 2026-12-27).
 - [ ] **BAYA-FWD-11** — Place the TACCO antennas (none on either hatch) and cut the 3 MMCX coax leads to length
     (plan 003 deferred antenna placement).
 - [x] **HULL-LEAK-01** — Spar bore + mortise were stale at Y 326.7 after the 0.5 in aft
