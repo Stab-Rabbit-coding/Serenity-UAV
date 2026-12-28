@@ -88,6 +88,23 @@ def test_hatch_gasket_runs_all_the_way_round():
             assert area(x, x + 1.0, y0, y1) > strip, (x, y0)
 
 
+def test_hatch_frame_rises_straight_into_place():
+    """The roof folds back under itself near Y 100; the bonded frame must still go up past it."""
+    hull = to_man(trimesh.load(g.HULL_OUT)) ^ to_man(box(-60, 60, 40, 160, 215, 300))
+    frame = to_man(_load("bay_a_hatch_flange"))
+    for down in (0.7, 2.0, 5.0, 9.0, 14.0):
+        assert (frame.translate([0, 0, -down]) ^ hull).volume() < 0.1, down
+
+
+def test_drawer_slides_aft_to_let_the_hatch_frame_in():
+    """Build order: drawer in and parked 3.5 in aft, frame bonded, drawer forward again."""
+    hull = to_man(trimesh.load(g.HULL_OUT)) ^ to_man(box(-90, 90, 40, 330, 150, 300))
+    fixed = hull + to_man(_load("bay_a_hatch_flange"))
+    drawer = to_man(_load("bay_a_cn1_drawer"))
+    for aft, up in ((0, 4.0), (10, 4.0), (20, 2.0), (30, 0.3), (50, 0.3), (70, 0.3), (90, 0.3)):
+        assert (drawer.translate([0, aft, up]) ^ fixed).volume() < 0.1, aft
+
+
 def test_both_nodes_come_out_through_the_hatch():
     for name, v, at in way.check():
         assert v < way.TOUCH, (name, v, at)
