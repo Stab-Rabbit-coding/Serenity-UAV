@@ -12225,6 +12225,13 @@
       ],
       "archived": false
     },
+    "docs/OBSERVER_SOM_DECISION_BRIEF.md": {
+      "description": "Owner Decision Brief: AM62A7 or PCM-071 for the Observer (nose and cargo boards)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/OPERATORS_MANUAL.md": {
       "description": "SERENITY UAV",
       "tags": [
@@ -13592,6 +13599,20 @@
       "archived": false
     },
     "docs/figures/pack_hatch_seal.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/som_fit.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/som_numbers.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -19021,6 +19042,13 @@
       ],
       "archived": false
     },
+    "tools/brief_som_fig.py": {
+      "description": "Figures for the AM62A7 vs PCM-071 Observer brief. Inputs are in the brief's fact table.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/build_head_shell.py": {
       "description": "build_head_shell.py \u2014 apply head-shell features (bosses + aperture cuts) to",
       "tags": [
@@ -21302,6 +21330,7 @@
       "docs/OBSERVER_LASER_ANALYSIS.md",
       "docs/OBSERVER_MANUFACTURING_READINESS.md",
       "docs/OBSERVER_RESIZE_DECISION_BRIEF.md",
+      "docs/OBSERVER_SOM_DECISION_BRIEF.md",
       "docs/OPERATORS_MANUAL.md",
       "docs/OSHW_CERTIFICATION.md",
       "docs/PACE_REBALANCE_BRIEF.md",
@@ -21490,6 +21519,8 @@
       "docs/figures/odb_theme_n_f.png",
       "docs/figures/pack_hatch.png",
       "docs/figures/pack_hatch_seal.png",
+      "docs/figures/som_fit.png",
+      "docs/figures/som_numbers.png",
       "docs/figures/trunnion_interface_angular.png",
       "docs/figures/trunnion_interface_brief.json",
       "docs/figures/trunnion_interface_current.png",
@@ -25860,6 +25891,7 @@
       "tools/brief_od17_breach_fig.py",
       "tools/brief_q_esc_feed_fig.py",
       "tools/brief_s7_fm5_fig.py",
+      "tools/brief_som_fig.py",
       "tools/build_head_shell.py",
       "tools/build_landing_gear_views.py",
       "tools/build_pm_data.py",

@@ -165,11 +165,11 @@
 ### 4.5 — Observer (camera, ToF, laser) firmware and drivers
 *(plan: `docs/plans/2026-12-28-001-feat-observer-camera-tof-laser-firmware-plan.md`; Theme F, sprint S25)*
 
-- [ ] **OBS-FW-00 — Confirm the vision SoC and its camera stack** — `Observer.md` says AM62A7, but the board drawings and data sheet are for the PCM-071 (AM62x), confirmed from the manual by the camera thread. The AM62x has no image signal processor. The owner has not yet said which chip is intended: plan for the AM62x as drawn and keep the AM62A7 as an open alternative (not decided).
+- [ ] **OBS-FW-00 — Confirm the vision SoC and its camera stack** — `Observer.md` says AM62A7, but the board drawings and data sheet are for the PCM-071 (AM62x), confirmed from the manual by the camera thread. The AM62x has no image signal processor. **Decided 2026-12-28 (owner, Skipper): stay on the PCM-071 (AM62x).** The AM62A7 is only a possible later upgrade (`docs/OBSERVER_SOM_DECISION_BRIEF.md`).
     - [ ] Read the PHYTEC PCM-071 carrier/BSP documents and record the SoC part number and the BSP's CSI-2 sensor list (cite document and section).
     - [ ] Baseline: AM62x, no ISP. Run frame-difference, exposure control and dot detection on the CPU, GPU or capture path, and record which; do not assume an ISP.
     - [ ] Load check on the AM62x: CPU and memory-bandwidth use of the pipeline at the chosen mode and frame rate, with thermal soak (intake-duct air); record the margin.
-    - [ ] Keep an AM62A7 variant of the pipeline as an alternative, only if the owner picks that chip.
+    - [ ] No AM62A7 variant for now. Revisit only if the owner reopens the chip choice (for example a 5 MP, 60 fps sensor, on-board detection, or H.264 downlink).
 - [ ] **OBS-FW-01 — Sensor-agnostic camera driver layer** — one V4L2 sensor-subdev path (1 lane, `J_CAM1` D0 + `J_CAM2` control) with a per-site device-tree overlay (nose, cargo) so the camera choice made by the Cargo Observer camera thread plugs in without touching the pipeline.
     - [ ] Driver status matrix per candidate: mainline driver (IMX296 `imx296.c`, OV9282 `ov9282.c` found on master; no `imx708.c` found), BSP driver (IMX219 only TI-listed), or port needed. Re-verify on the BSP kernel before any port.
     - [ ] Port or backport the chosen sensor driver to the BSP kernel; unit-test register tables and mode lists on the host.
