@@ -7395,7 +7395,7 @@
       "archived": false
     },
     "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py": {
-      "description": "Placement trial of WING-GW-1: footprints, nets and outline, no tracks.",
+      "description": "Place WING-GW-1: footprints, nets and outline, no tracks (route_wing_gw.py adds those).",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -7410,8 +7410,24 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Bus-Gateway/wing/scripts/route_wing_gw.py": {
+      "description": "Route WING-GW-1: planes, vias at the supply pads, tracks and ground fill.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/scripts/router.cpp": {
+      "description": "include <algorithm>",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py": {
-      "description": "Parts, nets and trial placement of WING-GW-1, the narrow nacelle angle gateway.",
+      "description": "Parts, nets and placement of WING-GW-1, the narrow nacelle angle gateway.",
       "tags": [
         "avionics-hardware",
         "pcb-design",
@@ -24454,6 +24470,8 @@
       "avionics/kicad/Bus-Gateway/wing/fp-lib-table",
       "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_sch.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/route_wing_gw.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/router.cpp",
       "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py",
       "avionics/kicad/Commo/COMMO_REVT_PHASE1_PARTS.md",
       "avionics/kicad/Commo/COMMO_REVT_RF_DESIGN.md",
@@ -25008,6 +25026,8 @@
       "avionics/kicad/Bus-Gateway/wing/fp-lib-table",
       "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_sch.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/route_wing_gw.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/router.cpp",
       "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py",
       "avionics/kicad/Commo/COMMO_REVT_PHASE1_PARTS.md",
       "avionics/kicad/Commo/COMMO_REVT_RF_DESIGN.md",

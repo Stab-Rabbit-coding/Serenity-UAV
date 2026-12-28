@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Placement trial of WING-GW-1: footprints, nets and outline, no tracks.
+"""Place WING-GW-1: footprints, nets and outline, no tracks (route_wing_gw.py adds those).
 
-Run with KiCad's own Python:  kicad-python3 scripts/gen_wing_gw_pcb.py
+Run with KiCad's own Python:  kicad-python3 scripts/gen_wing_gw_pcb.py [board.kicad_pcb]
 Then:  kicad-cli pcb drc --severity-all WING-GW-1.kicad_pcb
 Also prints the smallest pad-to-edge gap and the smallest gap across the isolation.
 """
@@ -172,7 +172,8 @@ def report(board):
 
 
 if __name__ == "__main__":
-    local_footprints()
+    if len(sys.argv) == 1:
+        local_footprints()
     trial = build()
-    pcbnew.SaveBoard(str(OUT), trial)
+    pcbnew.SaveBoard(sys.argv[1] if len(sys.argv) > 1 else str(OUT), trial)
     report(trial)

@@ -130,12 +130,23 @@ narrow board fits on edge between the spar and the tilt shaft, on the encoder ca
   board's lower edge drops 0.08 in (2 mm) below the pocket floor, into the opening down to the
   cover. Checked on the trial wing and cover meshes with a 5.8 mm deep envelope: no overlap,
   0.014 in (0.36 mm) to the wing and 0.020 in (0.5 mm) to the cover at least.
-- Placement trial (`wing/`, WING-GW-1, 40 parts): both transceivers end to end with the
+- Placement (`wing/`, WING-GW-1, 40 parts): both transceivers end to end with the
   processor and TPM outboard on the tall face; regulator, capacitors and all wires on the other.
   Schematic ERC: no electrical violation. DRC: no courtyard overlap, pads 0.014 in (0.35 mm)
   from the edge. The TLV62569 land pattern has 0.006 in (0.15 mm) between its own pads, which
-  `WING-GW-1.kicad_dru` allows for that part only. No tracks yet. Bus-side and logic-side pads are 0.127 in (3.2 mm) apart at least,
-  counting both faces; inner copper shall keep out of that gap.
+  `WING-GW-1.kicad_dru` allows for that part only.
+- Routed 2026-12-28 by `wing/scripts/route_wing_gw.py` (four layers; the same seed gives the
+  same board). DRC: 0 violations, 0 unconnected, schematic parity clean. The old placement was
+  changed for it: processor turned 90 degrees and TPM 180 degrees, and several small parts moved.
+  **Not reviewed; do not order.** Edit the scripts, not the `.kicad_pcb`.
+- Isolation on the board: bus-side and logic-side copper keep 0.126 in (3.2 mm) apart on all four
+  layers, and the two buses keep 0.028 in (0.7 mm) from each other. `WING-GW-1.kicad_dru` checks
+  both. The first was tested with a ground via put under U3, which was reported. The gap is a project
+  choice, set by the 0.49 in (12.5 mm) board height; it is smaller than the bus chips' own package
+  distance, and no isolation voltage is claimed for the board.
+- Supply copper (computed with the method of Open-Secure-ESC `copper_rating.py`, 1 oz): 5 V drops 6 mV at an assumed 0.50 A, and the most in one via
+  is 0.19 A. The bus chips draw 211 mA (`isow1044.pdf` §8.10) and 158 mA (`isow1412.pdf` §8.9)
+  at most; the rest is an estimate.
 - One three-wire drop per bus, so the trunk stays at the root disconnect. TI's 10 nF capacitors
   and ferrite beads are fitted on both isolated supplies.
 - Pocket 0.30 x 0.47 x 2.20 in (7.5 x 12.0 x 55.9 mm) above the cover opening; from the
