@@ -467,6 +467,12 @@ GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from 
   COVERED −1 (node saddle). −12.
 - Est. 1 / 2 / 2.
 
+- **Open item 2026-12-28 (OBS-CARGO, Cargo Observer board):** Rev U4 routes to 20 unconnected
+  items, 0 copper DRC errors, on the rectangular 50 × 58 mm (1.97 × 2.28 in) outline. The top tab
+  approved the same day was withdrawn (PR #387); the plateau behind it was a router defect, see
+  `docs/solutions/logic-errors/router-plateau-was-a-via-gate-defect-not-board-area.md`. S9's exit
+  gate is not met by this work. Handoff: `docs/handoffs/2026-12-28-S9-cargo-observer-routing.md`.
+
 - **Open item 2026-12-12 (owner: hull and cargo theme; get it right with rigor, and watch mass
   creep). The landing-gear bay generator (`tools/generate_lg_bays.py`) fails at HEAD and at the
   session-start commit `70354e9`, so this predates the Theme N work.** Measured findings:

@@ -20,14 +20,14 @@ for u in [u['items'] for u in d['unconnected_items']]:
                       goals=[(u[1]['pos']['x'], u[1]['pos']['y'], lay(u[1]['description']))]))
     ok = False
     for kw in tries:
-        for w, c in ((0.25, 0.2), (0.15, 0.15), (0.12, 0.15), (0.10, 0.12)):  # rev4: fine-pitch U2 pin ties
+        for w, c in ((0.25, 0.2), (0.15, 0.10), (0.12, 0.10), (0.10, 0.10)):  # rev4: fine-pitch U2 pin ties
             shutil.copy(BOARD, BOARD + '.bak')
             info = do_net.connect(BOARD, net, width=w, clear=c, layers=L, via_cost=10.0, min_run=1, **kw)
             if not info: continue
             bad, unc, _ = drc('p4_job')
             if len(bad) > len(bad0) or unc >= unc0:
                 shutil.copy(BOARD + '.bak', BOARD); continue
-            print(f"[{net}] ok {'plane ' + str(kw.get('plane_layer', '')) if kw.get('plane_layer') else 'pad-pad'} len {info['length']} vias {info['vias']} w {w}  unc {unc0}->{unc}")
+            print(f"[{net}] ok {'plane ' + kw.get('plane_layer', '') if kw.get('plane_layer') else 'pad-pad'} len {info['length']} vias {info['vias']} w {w}  unc {unc0}->{unc}")
             bad0, unc0 = bad, unc; ok = True; break
         if ok: break
     if not ok: print(f'[{net}] not resolved', [(i['description'][:45], i['pos']['x'], i['pos']['y']) for i in u])

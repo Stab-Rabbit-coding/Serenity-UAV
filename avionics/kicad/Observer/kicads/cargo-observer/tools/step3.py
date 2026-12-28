@@ -19,7 +19,7 @@ for net in NETS:
     s = [(a['pos']['x'], a['pos']['y'], lay(a['description']))]
     g = [(b_['pos']['x'], b_['pos']['y'], lay(b_['description']))]
     shutil.copy(BOARD, BOARD + '.bak')
-    for w, c, vc in ((0.15, 0.15, 30.0), (0.12, 0.15, 15.0), (0.10, 0.15, 8.0)):  # Rev U4: 0.10 mm last resort
+    for w, c, vc in ((0.15, 0.10, 30.0), (0.12, 0.10, 15.0), (0.10, 0.10, 8.0)):
         info = do_net.connect(BOARD, net, s, goals=g, width=w, clear=c, layers=LAYERS, via_cost=vc, min_run=2)
         if info: break
     if info is None: print(f'[{net}] NO PATH'); continue

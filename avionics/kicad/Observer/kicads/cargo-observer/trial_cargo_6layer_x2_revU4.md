@@ -5,7 +5,8 @@ files are unchanged. The edits were made by Claude Opus 5.5 (AI) with the
 scripts in `tools/`, at the owner's request (Steve Griffing, GitHub
 `Stab-Rabbit-coding`). The owner chose the U2 position (see Floorplan). Every
 copper edit was gated by `kicad-cli pcb drc` using the project rules
-(`trial_cargo_6layer_x2_revU4.kicad_pro` / `.kicad_dru`, copied unchanged from Rev U3).
+(`trial_cargo_6layer_x2_revU4.kicad_pro` / `.kicad_dru`, copied from Rev U3; the FINE and
+POWER_FINE clearances were lowered to 0.10 mm on 2026-12-28, see Decision log).
 
 ## Result
 
@@ -15,7 +16,7 @@ copper edit was gated by `kicad-cli pcb drc` using the project rules
 | Copper layers | 6 | 6 |
 | Test points | 22 | 22 |
 | Copper DRC errors | 0 | 0 |
-| Unconnected items | 21 | 41 (see Remaining opens) |
+| Unconnected items | 21 | 20 (see Remaining opens; 41 before the 2026-12-28 router fix) |
 | RGMII nets routed | 9 of 12 | **12 of 12** |
 | Ethernet chip-side pairs | 4 coupled | 4 coupled, re-routed |
 | CSI trunks and J_CAM_DS branches | routed | re-routed |
@@ -77,14 +78,19 @@ thread comes from `placement_by_function.py`. That script re-places the
 passives itself and scores its own placement, so it is not comparable with a
 measure of the routed board.
 
-## Remaining opens (41)
+## Remaining opens (20, 2026-12-28)
+
+Routed with the fixed router (`tools/net_astar.cpp`, see Decision log). U2's
+three top-row GND pins (107, 109, 123) now tie inward to its exposed pad on
+F.Cu; SW_SPI_MISO and SW_INT_N, which ran under U2's body between the pin
+row and the exposed pad, were rerouted outside it.
 
 | Group | Opens | Notes |
 | --- | --- | --- |
-| U2 power-pin ties (+1V2, +2V5, +3V3, GND on U2's pins, R_ISET and U_SOM A29) | 25 | Pin-to-pin and pin-to-plane escapes inside U2's ring, closed by the floorplan rip. Most need a short via to the In4 +1V2 island or the In1 GND plane. |
-| U3 (MCU) east and south pins: UART_TOF_RX/TX, UART_M2A, RS485_TX/RX/FLT_N, MCU_SWDIO, SW_SPI_SCK, SW_RESET_N, TPM_SPI_MOSI | 12 | The same U3 fan-out congestion reported in Rev U3. |
-| CAM_SDA (J_CAM_DS and J_CAM2 legs) | 2 | — |
-| U_REG_1V2 +5V (pin 5) and GND (pin 2) | 2 | — |
+| U2 power-pin ties (+1V2, +2V5, +3V3, GND) | 6 | 0.4 mm pitch pins; need a short fan-out stub to a via outside the pin row. |
+| U3 (MCU) south and east pins: UART_TOF_RX/TX, UART_M2A, RS485_FLT_N, MCU_SWDIO, SW_SPI_SCK, SW_SPI_CS, SW_RESET_N, TPM_SPI_MOSI | 11 | U3 fan-out congestion against U_SOM's D column; placement rework next. |
+| CAM_SDA (J_CAM_DS and J_CAM2 legs) | 2 | Pad C33 under U3's south pin row. |
+| U_REG_1V2 +5V (pin 5) | 1 | — |
 
 **NOTE:** LASER_EN routed at 3.2 in (80.6 mm) with 8 vias. It is a static
 enable, so that is acceptable electrically, but it should be shortened when U3's

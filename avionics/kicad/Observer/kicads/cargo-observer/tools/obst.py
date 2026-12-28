@@ -10,7 +10,8 @@ resolves it (we use a conservative constant). Zones on plane layers are skipped
 import pcbnew, numpy as np
 from PIL import Image, ImageDraw
 RES = 0.025  # mm per pixel
-X0, Y0, W, H = 199.95, 129.95, 50.1, 58.1  # Rev U4: board 50 mm along x (was 46)
+# Grid covers the Rev U4 tabbed outline: x 200-250, y 120-188 (tab y 120-130).
+X0, Y0, W, H = 199.95, 129.95, 50.1, 58.1
 NX, NY = int(W/RES)+1, int(H/RES)+1
 SIG = {'F.Cu': pcbnew.F_Cu, 'In2.Cu': pcbnew.In2_Cu, 'In3.Cu': pcbnew.In3_Cu, 'B.Cu': pcbnew.B_Cu}
 
@@ -24,11 +25,40 @@ def paint(draw, poly):
         if len(pts) >= 3:
             draw.polygon(pts, fill=1)
 
+_EDGE = {}
+
+
+def edge_mask(b, e_px):
+    """True outside the real Edge.Cuts outline, grown inward by e_px pixels.
+
+    The board is no longer rectangular (Rev U4 top tab), so a frame-border band
+    is not enough: the off-board corners beside the tab must be blocked too.
+    Outside = complement of the filled outline; the inward band is drawn as
+    thick lines along every outline edge (width 2*e_px), which matches a
+    morphological erosion to within one pixel at the corners."""
+    key = (id(b), e_px)
+    if key in _EDGE:
+        return _EDGE[key]
+    ps = pcbnew.SHAPE_POLY_SET()
+    b.GetBoardPolygonOutlines(ps)
+    img = Image.new('1', (NX, NY), 1); d = ImageDraw.Draw(img)
+    for i in range(ps.OutlineCount()):
+        o = ps.Outline(i)
+        pts = [px(pcbnew.ToMM(o.CPoint(j).x), pcbnew.ToMM(o.CPoint(j).y)) for j in range(o.PointCount())]
+        d.polygon(pts, fill=0)
+        for j in range(len(pts)):
+            d.line([pts[j], pts[(j + 1) % len(pts)]], fill=1, width=2 * e_px + 1)
+    m = np.array(img, dtype=bool)
+    m[:e_px, :] = m[-e_px:, :] = True; m[:, :e_px] = m[:, -e_px:] = True
+    _EDGE[key] = m
+    return m
+
+
 def build(b, exclude_nets, inflate_mm, layers=SIG, edge_mm=0.5, track_ok=None, pads=True, edge=True):
     """exclude_nets: names whose copper is NOT an obstacle (the nets being routed).
     track_ok(net)->bool: when given, only tracks/vias with track_ok(net) True are painted.
     pads=False skips pads (used to paint soft, rippable copper alone)."""
-    out: dict[str, np.ndarray] = {}
+    out = {}
     infl = pcbnew.FromMM(inflate_mm)
     err = pcbnew.FromMM(0.005)
     for lname, lid in layers.items():
@@ -59,6 +89,6 @@ def build(b, exclude_nets, inflate_mm, layers=SIG, edge_mm=0.5, track_ok=None, p
         e = int(np.ceil((edge_mm + inflate_mm - 0.2) / RES))  # inflate already holds clearance
         e = max(e, int(np.ceil((edge_mm + inflate_mm)/RES)))
         if edge:
-            a[:e, :] = a[-e:, :] = True; a[:, :e] = a[:, -e:] = True
+            a |= edge_mask(b, e)
         out[lname] = a
     return out

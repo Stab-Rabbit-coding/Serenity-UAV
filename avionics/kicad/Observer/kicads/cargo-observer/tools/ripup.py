@@ -23,7 +23,7 @@ from step2 import drc, BOARD
 LAYERS = ['F.Cu', 'In2.Cu', 'In3.Cu', 'B.Cu']
 # Power-tie tracks (+1V2, +2V5 ...) may be ripped and rerouted; plane fills are zones, not tracks.
 PROTECT_PREFIX = ('ETH_', 'RGMII_', 'CSI_', 'GND', 'ISO_GND', 'RS485_A', 'RS485_B')
-WIDTHS = ((0.15, 0.15, 30.0), (0.12, 0.15, 15.0), (0.10, 0.15, 8.0))
+WIDTHS = ((0.15, 0.10, 30.0), (0.12, 0.10, 15.0), (0.10, 0.10, 8.0))
 
 
 def lay(desc):
