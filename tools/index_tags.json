@@ -2770,7 +2770,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/cargo_observer_mount.stl": {
-      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "structural"

@@ -52,7 +52,7 @@ XFMR = (-31.25, -25.6, 392.9, 404.1, 205.9, 218.1)   # N2, TACCO T-RMII2
 JPWM = (25.6, 35.25, 411.3, 416.4, 191.5, 211.9)    # N4, Pilot J-PWM, no plug
 PWR = {"N2 power connector": (-32.24, -25.6, 405.7, 411.7, 190.7, 201.9),
        "N4 power connector": (25.6, 32.24, 396.6, 407.8, 212.9, 218.9)}
-OBS_BOARD = (3.0, 4.6, 372.0, 418.0, 97.0, 155.0)
+OBS_BOARD = (3.0, 4.6, 372.0, 422.0, 97.0, 155.0)
 LEGS = 12                                           # lg_r6_3_0in_hull_legs in wall_meshes()
 LOAD = 135.5                                        # N per node, FOS 3.0 included
 SCREW_Z = (167.5, 216.5)
