@@ -8478,8 +8478,32 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/cleanup_vias.py": {
+      "description": "rev4c fab clean-up (2026-12-27): DRC warnings that would reach the drill file.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/crtyd.py": {
       "description": "Courtyard boxes (board coords) parsed from the .kicad_pcb text.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_near.py": {
+      "description": "Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing. MIT license.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_start.py": {
+      "description": "Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing. MIT license.",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8529,6 +8553,30 @@
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py": {
       "description": "Place hand-designed tracks/vias, keep them only if DRC adds no copper errors.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py": {
+      "description": "rev4c K2S RGMII echelon fan-out (2026-12-27).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_back.py": {
+      "description": "rev4b (2026-12-27, owner decision): move the U2 group back 1.5 mm WEST so the",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_c.py": {
+      "description": "rev4b (2026-12-27, owner decision): move the U2 group a further 0.75 mm WEST (rev4c, 2.25 mm west of rev4) so\u2026",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8599,6 +8647,22 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/place_rev4.py": {
+      "description": "place_rev4.py BOARD -- cargo Observer rev4 floorplan (owner request 2026-12-27: combine",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/pre_odd.py": {
+      "description": "rev4c: pre-place the staggered B.Cu fan-out for the odd U_SOM A-column K2S pads",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/prune_dangling.py": {
       "description": "Delete DRC-reported dangling tracks/vias (one pass per process: KiCad 9.0.2",
       "tags": [
@@ -8615,8 +8679,32 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/restore_removed.py": {
+      "description": "restore_removed.py OLD_BOARD BOARD NET[,NET...]",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py": {
+      "description": "Seeded order search for the 12 RGMII nets: restore the ripped base, route in a",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_conflicts.py": {
       "description": "Rip copper that conflicts with the re-placed Ethernet parts.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_n.py": {
+      "description": "Written by Claude Opus 5.5 (AI), 2026-12-27, for the cargo Observer rev4 routing. MIT license.",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8641,6 +8729,22 @@
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side_in3.py": {
       "description": "Route the Ethernet LINE side (transformer line pins -> CMC -> jack pins / ESD)",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_c_ctl.py": {
+      "description": "rev4c: hand fan-out for RGMII_S2K_C and RGMII_S2K_CTL inside U2's pin ring",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_echelon.py": {
+      "description": "rev4c S2K RGMII fan-out (2026-12-27).",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8789,6 +8893,40 @@
     },
     "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.md": {
       "description": "trial_cargo_6layer_x2_rev3: open-net pass and fabrication blockers (2026-12-27)",
+      "tags": [
+        "avionics-hardware",
+        "documentation",
+        "pcb-design",
+        "security"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_dru": {
+      "description": "KiCad custom design-rules file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_pcb": {
+      "description": "KiCad PCB layout",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_pro": {
+      "description": "KiCad project file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.md": {
+      "description": "trial_cargo_6layer_x2_rev4: longer board, U2/regulator floorplan, full RGMII (2026-12-27)",
       "tags": [
         "avionics-hardware",
         "documentation",
@@ -9103,6 +9241,14 @@
     },
     "avionics/kicad/Observer/scripts/placement_plan.py": {
       "description": "Zone-level placement plan for the resized Cargo Observer (OBS-CARGO-RESIZE).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/placement_score.py": {
+      "description": "Score an Observer board's support-part placement AS PLACED (moves nothing).",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -20679,6 +20825,7 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.md",
       "avionics/kicad/Observer/observer/TODO.md",
       "avionics/kicad/Observer/observer/WBS.md",
@@ -21634,6 +21781,7 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.md",
       "avionics/kicad/Observer/observer/TODO.md",
       "avionics/kicad/Observer/observer/WBS.md",
@@ -23997,13 +24145,19 @@
       "avionics/kicad/Observer/kicads/Observer.kicad_sch",
       "avionics/kicad/Observer/kicads/Observer.net",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/cleanup_vias.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/crtyd.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_near.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_start.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair2.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair_gen.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_back.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_c.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/move_via.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/net_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/obst.py",
@@ -24012,12 +24166,19 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/place_eth.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/place_rev4.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pre_odd.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/prune_dangling.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/refill.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/restore_removed.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_conflicts.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_n.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_nets.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side_in3.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_c_ctl.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_echelon.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/sexp_tracks.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step2.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
@@ -24036,6 +24197,10 @@
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.kicad_pcb",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.kicad_pro",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_dru",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_pcb",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_pro",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_dru",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_pcb",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_pro",
@@ -24073,6 +24238,7 @@
       "avionics/kicad/Observer/scripts/observer_relink_pins.json",
       "avionics/kicad/Observer/scripts/placement_by_function.py",
       "avionics/kicad/Observer/scripts/placement_plan.py",
+      "avionics/kicad/Observer/scripts/placement_score.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
       "avionics/kicad/Observer/scripts/step_heights.py",
       "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py",
@@ -24519,13 +24685,19 @@
       "avionics/kicad/Observer/kicads/Observer.kicad_sch",
       "avionics/kicad/Observer/kicads/Observer.net",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/cleanup_vias.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/crtyd.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_near.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/dbg_start.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair2.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair_gen.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_back.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_c.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/move_via.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/net_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/obst.py",
@@ -24534,12 +24706,19 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/place_eth.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/place_rev4.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pre_odd.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/prune_dangling.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/refill.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/restore_removed.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_conflicts.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_n.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_nets.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side_in3.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_c_ctl.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_echelon.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/sexp_tracks.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step2.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
@@ -24558,6 +24737,10 @@
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.kicad_pcb",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.kicad_pro",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev3.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_dru",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_pcb",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.kicad_pro",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_rev4.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_dru",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_pcb",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_pro",
@@ -24595,6 +24778,7 @@
       "avionics/kicad/Observer/scripts/observer_relink_pins.json",
       "avionics/kicad/Observer/scripts/placement_by_function.py",
       "avionics/kicad/Observer/scripts/placement_plan.py",
+      "avionics/kicad/Observer/scripts/placement_score.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
       "avionics/kicad/Observer/scripts/step_heights.py",
       "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py",

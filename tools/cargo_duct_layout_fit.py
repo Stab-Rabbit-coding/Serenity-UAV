@@ -99,7 +99,7 @@ AFT_HANGER = ((36.2, 41.3, 417.0, 424.0, 161.4, 173.0),   # lock screw block
               (36.2, 45.5, 379.0, 384.1, 195.0, 225.9),   # forward hanger
               (36.2, 45.5, 418.9, 424.0, 192.0, 225.9),   # aft hanger
               (36.2, 45.5, 379.0, 424.0, 221.9, 225.9))   # feet under the antenna cup
-OBSERVER_EDGE = (20.0, 50.0, 62.0)  # 46 x 58 board plus its open mount frame, 2026-12-27
+OBSERVER_EDGE = (20.0, 54.0, 62.0)  # 50 x 58 board (rev4, was 46 x 58) plus its open mount frame, 2026-12-27
 #                                    (OQ6; ASSUMED)
 RELAID = ("node N2", "node N4", "observer")
 # The Cargo Observer looks down through its belly orifices (R25), so it sits on the floor: on

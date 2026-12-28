@@ -67,7 +67,8 @@ B_COST = 1.0          # extra per-step cost on B.Cu (references In4 +3V3, keep t
 #    In4 split (kicad-highspeed pack section 2).
 KEEPOUT_ALL = [(202.3, 162.755, 212.0, 170.955),   # T1 inter-row gap
                (202.3, 148.255, 212.0, 156.455)]   # T2 inter-row gap
-KEEPOUT_B = [(223.22 - 0.6, 144.33 - 0.6, 243.17 + 0.6, 164.28 + 0.6)]   # +1V2 island (In4) + margin
+# rev4c: the In4 +1V2 island follows U2 (net -0.75 mm vs rev3: +3, -1.5, -0.75 mm)
+KEEPOUT_B = [(223.97 - 0.6, 144.33 - 0.6, 243.92 + 0.6, 164.28 + 0.6)]   # +1V2 island (In4) + margin
 
 
 def apply_keepouts(free, vf):

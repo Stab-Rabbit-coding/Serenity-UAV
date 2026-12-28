@@ -5,10 +5,11 @@
 // Replaces cargo_vera_faraday.scad (retired 2026-12-27: owner dropped EMI hardening off the PCBs;
 // that part was a shield can for the old 2.75 x 2.28 in board).
 //
-// Board: 1.81 x 2.28 in (46 x 58 mm), OBS-CARGO-RESIZE Option 1; corner holes 2.2 mm in from each
+// Board: 1.97 x 2.28 in (50 x 58 mm) since rev4 (2026-12-27: 4 mm aft extension for routing;
+// was 1.81 x 2.28 in / 46 x 58 mm, OBS-CARGO-RESIZE Option 1); corner holes 2.2 mm in from each
 // edge, 2.7 mm drill (read from the 6-layer trial board, 2026-12-27).  It stands on edge in line
 // with the flow.  The sensor connectors are on the bottom edge, the harness edge faces forward,
-// the connector face is port and the SoM face is starboard.  Station and the 20 x 50 x 62 mm
+// the connector face is port and the SoM face is starboard.  Station and the 20 x 54 x 62 mm
 // envelope: tools/cargo_duct_layout_fit.py ("observer tray").
 //
 // Frame: foot on the panel, one aft upright, no forward post (harness) and no walls (cooling).
@@ -29,7 +30,7 @@ include <../../fasteners_sae.scad>
 $fn = 40;
 SHOW_BOARD = false;              // preview only, never export
 
-BL = 46.0; BH = 58.0; BT = 1.6;  // board: along Y, along Z, thickness
+BL = 50.0; BH = 58.0; BT = 1.6;  // board: along Y, along Z, thickness
 HI = 2.2;                        // hole inset
 Y0 = 372.0;                      // board forward edge
 Z0 = 94.0;                       // panel inner face
@@ -40,10 +41,12 @@ LUG = 3.0;                       // board lug thickness, X
 EDGE = 0.5;                      // board edge to the upright
 POST = 3.0;                      // upright thickness, Y (0.12 in)
 XS = -5.0; XP = 15.0;            // envelope
-YA = Y0 + BL + EDGE + POST;      // aft face, Y 421.5
+YA = Y0 + BL + EDGE + POST;      // aft face, Y 425.5 (rev4)
 SC = fs_clear(FS_2_56);
 EAR = 7.0;
-PANEL_SCREWS = [[17.5, 390.0], [17.5, 417.0], [-7.5, 413.0]];
+// rev4: the two aft screws move 4 mm aft with the aft upright (Y 417 -> 421, 413 -> 417);
+// the matching panel pads/inserts in the hull (S48) must move with them.
+PANEL_SCREWS = [[17.5, 390.0], [17.5, 421.0], [-7.5, 417.0]];
 
 module lug(y, z, y0, y1, z0, z1)
     difference() {

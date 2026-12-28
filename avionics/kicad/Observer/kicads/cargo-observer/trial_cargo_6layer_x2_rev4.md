@@ -1,0 +1,113 @@
+# trial_cargo_6layer_x2_rev4: longer board, U2/regulator floorplan, full RGMII (2026-12-27)
+
+This board is derived from `trial_cargo_6layer_x2_rev3.kicad_pcb`. The parent
+files are unchanged. The edits were made by Claude Opus 5.5 (AI) with the
+scripts in `tools/`, at the owner's request (Steve Griffing, GitHub
+`Stab-Rabbit-coding`). The owner chose the U2 position (see Floorplan). Every
+copper edit was gated by `kicad-cli pcb drc` using the project rules
+(`trial_cargo_6layer_x2_rev4.kicad_pro` / `.kicad_dru`, copied unchanged from rev3).
+
+## Result
+
+| Metric | rev3 | rev4 |
+| --- | --- | --- |
+| Board outline | 1.81 × 2.28 in (46 × 58 mm) | 1.97 × 2.28 in (50 × 58 mm) |
+| Copper layers | 6 | 6 |
+| Test points | 22 | 22 |
+| Copper DRC errors | 0 | 0 |
+| Unconnected items | 21 | 41 (see Remaining opens) |
+| RGMII nets routed | 9 of 12 | **12 of 12** |
+| Ethernet chip-side pairs | 4 coupled | 4 coupled, re-routed |
+| CSI trunks and J_CAM_DS branches | routed | re-routed |
+| Stacked / near-duplicate vias | – | 0 (`cleanup_vias.py`) |
+
+The open count went up because the floorplan move ripped all copper around U2
+and U_REG_1V2. Most of the new opens are U2 power-pin ties (below).
+
+## Floorplan
+
+| Item | Change | Why |
+| --- | --- | --- |
+| Board outline | Aft (+x) edge 0.16 in (4 mm) longer: x 200–250 | Routing room east of U_SOM's A column. Checked against the mount and duct (Mechanical). |
+| MH2, MH3 | +4 mm with the edge | Keep the corner-hole inset at 2.2 mm. |
+| U2 group (U2, Y1, R_ISET, R_REXT) | Net +0.75 mm east of rev3. rev4 moved it +3 mm; owner then chose −1.5 mm and a further −0.75 mm. | At +3 mm U2's south-east pins sat over U_SOM's A column and closed the RGMII via escape. |
+| In4 +1V2 island | Follows U2 (+0.75 mm net) | Stays under U2's core-supply pins. |
+| U_REG_1V2 group | +5 mm east | Off the U_SOM connector footprint (rev3 blocker). |
+| R_FB1B, R_FB1T | +0.25 mm east each | Makes room for the RGMII_K2S_C A-side via. Both remain at the regulator's FB pin. |
+| Edge keep-outs and planes | Strips and the In1 GND / In4 +3V3 planes extended to the new edge | — |
+
+## Routing
+
+- **Ethernet (100BASE-TX, 100 Ω differential):** all four chip-side pairs
+  re-routed as coupled pairs with `pipe_pair.py`. Intra-pair skew: IN_RX
+  0.12 mm, IN_TX 0.17 mm, OUT_TX 0.00 mm, OUT_RX 0.29 mm. All are under the
+  0.5 mm (0.020 in) target of the kicad-highspeed pack (§1). The worst case,
+  0.29 mm, is about 2 ps, against an 8 ns bit time.
+- **RGMII:** a sequential router cannot fan out U2's south row onto U_SOM's A
+  column (0.5 mm pitch, B.Cu, directly under U2). Even with 40+ seeded orders
+  it left three nets open. The fan-out is now fixed geometry:
+    - **K2S** (`pre_odd.py`, `k2s_echelon.py`): A-side vias on two staggered
+      columns (x 242.0 and 243.3, with C at 242.65). Five nets drop through a pin
+      via on their own A-pad row and run straight east on In3 (CTL on In2).
+      Because each row has one via at 0.5 mm pitch, every run clears the other
+      vias by 0.5 − 0.25 − 0.075 = 0.175 mm. That is above the FINE clearance of
+      0.15 mm. K2S_D0 is router-placed.
+    - **S2K** (`s2k_echelon.py` A-side half, `s2k_c_ctl.py`): A-side vias are
+      staggered at x 242.6 and 243.3 with B.Cu stubs. The pin-side vias sit inside
+      U2's pin ring, west of U_SOM's B column: the B/A inter-column channel is
+      0.6 mm, too narrow for a via. S2K_D0 (U2 pin 65, east column) has a direct
+      F.Cu stub.
+    - The RGMII nets are routed but not length-matched as a bus. **NOTE:** check
+      the RGMII skew budget against the KSZ9477 and AM62A timing (with internal
+      delay mode) before fab.
+- **CSI:** trunks and J_CAM_DS branches re-routed with `pipe_csi.py`. A no-via
+  box keeps trunk via pairs out from under U2's body, so each branch can leave
+  on a free layer. A branch may not add a via within 1.2 mm of its trunk via pair
+  (`do_pair_gen.py`). CLK trunk skew is 0.73 mm; D0 is 0.60 mm.
+- **Signals and power:** `step3.py` (track-width ladder 0.15 / 0.12 / 0.10 mm)
+  and `step4_power.py`.
+
+## Placement score (passive-to-pin distance)
+
+`scripts/placement_score.py` measures the board as it stands: per-part excess
+over the tolerances in `placement_by_function.py`. rev3 scores 164.85 and rev4
+scores 166.83, a change of +2.0. The 1.2 V regulator move did not push
+U_REG_1V2's own passives out of tolerance. The 30.82 baseline in the PR 368
+thread comes from `placement_by_function.py`. That script re-places the
+passives itself and scores its own placement, so it is not comparable with a
+measure of the routed board.
+
+## Remaining opens (41)
+
+| Group | Opens | Notes |
+| --- | --- | --- |
+| U2 power-pin ties (+1V2, +2V5, +3V3, GND on U2's pins, R_ISET and U_SOM A29) | 25 | Pin-to-pin and pin-to-plane escapes inside U2's ring, closed by the floorplan rip. Most need a short via to the In4 +1V2 island or the In1 GND plane. |
+| U3 (MCU) east and south pins: UART_TOF_RX/TX, UART_M2A, RS485_TX/RX/FLT_N, MCU_SWDIO, SW_SPI_SCK, SW_RESET_N, TPM_SPI_MOSI | 12 | The same U3 fan-out congestion reported in rev3. |
+| CAM_SDA (J_CAM_DS and J_CAM2 legs) | 2 | — |
+| U_REG_1V2 +5V (pin 5) and GND (pin 2) | 2 | — |
+
+**NOTE:** LASER_EN routed at 3.2 in (80.6 mm) with 8 vias. It is a static
+enable, so that is acceptable electrically, but it should be shortened when U3's
+fan-out is reworked.
+
+## Mechanical changes (same branch)
+
+- `airframe/openscad/fuselage/cargo/cargo_observer_mount.scad`: `BL` changes
+  from 46 to 50 mm. The two aft panel screws move 4 mm aft, from Y 417 to 421
+  and from 413 to 417.
+- `tools/cargo_duct_layout_fit.py`: `OBSERVER_EDGE` changes to (20, 54, 62).
+  All 37 duct-fit checks still pass. Least stream area is 8.22 × 10³ mm²
+  (≥ 8,000 required). Belly-panel reach is 0.778 (≥ 0.5). The board still lies
+  in line with the flow.
+- `docs/CARGO_SECTION_LAYOUT.md`: the Observer row is updated.
+- **CAUTION:** the matching hull panel pads and #2-56 inserts (S48) have not
+  been moved yet. The frame will not mount until they follow the two aft screws.
+
+## Open fabrication items
+
+- The 41 opens above.
+- RGMII skew check (NOTE above).
+- The rev3 +2V5 inner-layer feed allowance (IR drop and thermal) is still not
+  calculated.
+- 5 dangling-copper DRC warnings, including two +5V stubs that carry a real
+  connection. Silkscreen warnings are unchanged from rev3.
