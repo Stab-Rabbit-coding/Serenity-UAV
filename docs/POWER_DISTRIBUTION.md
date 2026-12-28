@@ -116,8 +116,8 @@ shared avionics bus.
 
 ### 3.2.1 Observer Vision-Board Loads (dedicated 5 V payload rail)
 
-Two Observer boards are installed (bow sensor pod + cargo-bay nadir mount). Each carries a TI
-AM62A7 vision SoC (via TPS65219 PMIC), a KSZ9477 Ethernet switch, an MSPM0G3507 MCU, an
+Two Observer boards are installed (bow sensor pod + cargo-bay nadir mount). Each carries a PHYTEC
+PCM-071 SoM (TI AM6254, on-module PMIC; owner decision 2026-12-28, `docs/OBSERVER_SOM_DECISION_BRIEF.md`), a KSZ9477 Ethernet switch, an MSPM0G3507 MCU, an
 SLB9672 TPM, an ISOW1044 isolated CAN-FD, plus the camera module, TFmini-S ToF, and a laser.
 Figures are **datasheet-typical** at the 5 V board input (PMIC/buck-fed items divided by
 0.88 efficiency); refine when the placeholder SoC/switch footprints are replaced with sourced
@@ -125,7 +125,7 @@ silicon (Observer.md "Verified vs. Placeholder").
 
 | Load (per board) | Typ (A @5 V) | Peak (A @5 V) | Notes |
 |---|---|---|---|
-| AM62A7 SoC (quad-A53 + VPAC/ISP + H.264/H.265 encode) | 0.57 | 1.02 | via TPS65219 PMIC |
+| PCM-071 SoM (AM6254, quad-A53, no ISP). Row kept at the earlier AM62A7 budget (ceiling); PHYTEC measures 0.324 A idle and 0.651 A loaded at 5 V (L-1038e.A5 Table 4) | 0.57 | 1.02 | on-module PMIC |
 | KSZ9477 7-port Ethernet switch (3 ports active) | 0.27 | 0.46 | |
 | MSPM0G3507 MCU + SLB9672 TPM | 0.02 | 0.03 | |
 | ISOW1044 isolated CAN-FD (integrated iso DC-DC) | 0.05 | 0.10 | |
