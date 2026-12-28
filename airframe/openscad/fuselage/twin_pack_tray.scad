@@ -52,6 +52,17 @@ PAD_L      = 44.0;             // [mm] solid pad at each strap, along Y
 SLOT_L     = 20.0;             // [mm] strap slot
 SLOT_W     =  2.4;
 STRAP_Y    = [204.0, 260.0];
+// The head narrows forward: the four outer front corners are beveled so that the tray clears the skin
+// when seated and on its way in, nose up (tools/pack_bay_way_in.py).
+// [sideways, up, full to this far aft of the front, faded out by] mm.  A fillet inside puts back the
+// thickness the bevel takes at each closed corner, clear of the packs.
+BEVEL_LOW  = [1.4, 4.3, 19.0, 27.0]; // [mm] 0.055 x 0.169 in, full to 0.75 in, gone at 1.06 in
+BEVEL_TOP  = [1.0, 3.0, 19.0, 27.0]; // [mm] 0.039 x 0.118 in, within the ceiling thickness
+FILLET     =  1.6;             // [mm] 0.063 in leg, inside, over the front FILLET_L
+FILLET_L   = 30.0;             // [mm] 1.18 in
+WALL_PAD   = [0.3, 3.0];       // [mm] 0.012 in thicker inside to 0.12 in up; the pack has 0.75 mm
+// The hatch ledge crosses the tray's top at the aft end.  This step gives the ledge 0.04 in (1 mm).
+LEDGE_STEP = [1.0, 5.5, 272.0]; // [mm] depth, inboard edge of the ceiling, from this Y aft
 N_MESH     = floor((TRAY_Y1 - 6 - TRAY_Y0 - 2 * MESH_BAR) / MESH_PITCH);
 
 // n windows across a span centered on 0, for one row
@@ -94,6 +105,32 @@ module mesh_windows() {
     }
 }
 
+// bevel for one long outer corner at the front: s = side (-1, 1), v = 1 up from z, -1 down
+module corner_bevel(b, s, z, v) {
+    x = HW + RAIL_T;
+    y = TRAY_Y0 - STOP_T;
+    e = 0.05;
+    module section(at)
+        translate([s * x, at, z]) rotate([90, 0, 0]) linear_extrude(e)
+            polygon([[s, -v], [-s * b[0], -v], [-s * b[0], 0], [0, v * b[1]], [s, v * b[1]]]);
+    hull() { section(y); section(y + b[2]); }
+    hull() { section(y + b[2]); translate([s * (x + 1), y + b[3], z]) cube(e, center = true); }
+}
+
+module corner_fillet(s, z, v)
+    translate([s * HW, TRAY_Y0 + FILLET_L, z]) rotate([90, 0, 0]) linear_extrude(FILLET_L)
+        polygon([[s, -v], [-s * FILLET, -v], [-s * FILLET, 0],
+                 [-s * WALL_PAD[0], v * (FILLET - WALL_PAD[0])], [-s * WALL_PAD[0], v * WALL_PAD[1]],
+                 [0, v * (WALL_PAD[1] + 4 * WALL_PAD[0])], [s, v * (WALL_PAD[1] + 4 * WALL_PAD[0])]]);
+
+// everything above the ceiling's top, and above its slope aft of Y 281, less a step d, from Y y0 aft
+module roof_slope(x0, x1, d, y0) {
+    y1 = TRAY_Y1 + STOP_T + 1;
+    translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0)
+        polygon([[y0, Z1 + RAIL_T + 0.05 - d], [281, Z1 + RAIL_T + 0.05 - d],
+                 [y1, Z1 + 0.8 - d], [y1, Z1 + 6], [y0, Z1 + 6]]);
+}
+
 module tray() {
     len = TRAY_Y1 - TRAY_Y0;
     difference() {
@@ -108,13 +145,18 @@ module tray() {
             for (y = [TRAY_Y0 - STOP_T, TRAY_Y1])
                 translate([-HW - RAIL_T, y, Z0 - RAIL_T])
                     cube([TRAY_W + 2 * RAIL_T, STOP_T, TRAY_H + RAIL_T]);
+            for (s = [-1, 1]) corner_fillet(s, Z0, 1);
+            corner_fillet(-1, Z1, -1);
         }
         mesh_windows();
+        for (s = [-1, 1]) {
+            corner_bevel(BEVEL_LOW, s, Z0 - RAIL_T, 1);
+            corner_bevel(BEVEL_TOP, s, s < 0 ? Z1 + RAIL_T : Z1, -1);
+        }
         // the roof comes down aft of Y 282: slope the top 0.06 in (1.5 mm) to follow it
-        translate([-HW - RAIL_T - 1, 0, 0]) rotate([90, 0, 90])
-            linear_extrude(TRAY_W + 2 * RAIL_T + 2)
-                polygon([[281, Z1 + RAIL_T + 0.05], [TRAY_Y1 + STOP_T + 1, Z1 + 0.8],
-                         [TRAY_Y1 + STOP_T + 1, Z1 + 6], [281, Z1 + 6]]);
+        roof_slope(-HW - RAIL_T - 1, HW + RAIL_T + 1, 0, 281);
+        roof_slope(-LEDGE_STEP[1], 0, LEDGE_STEP[0], LEDGE_STEP[2]);
+        translate([HW - 1, LEDGE_STEP[2], Z1 - LEDGE_STEP[0]]) cube([RAIL_T + 2, 40, 5]);
     }
 }
 

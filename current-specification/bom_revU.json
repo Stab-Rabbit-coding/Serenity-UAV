@@ -1087,13 +1087,13 @@
       "Description": "twin_pack_tray.stl — Twin flat battery tray (SLS), ceiling-mounted in the forward hull",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "69.8",
-      "Total_Mass_g": "69.8",
+      "Unit_Mass_g": "69.6",
+      "Total_Mass_g": "69.6",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-03) NEW. Twin flat battery pack parts for the one-piece forward hull (docs/BATTERY_TRIM_ENDURANCE_OPTIONS.md section 6). PRINT FROM airframe/stls/fuselage/head/twin_pack_tray.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]). Replaces the retired battery cradle, head-cell rail, sled and catch. OPEN: gate latch and catch statics on PA CF for 2 x 321 g at 79.4 g; the AUW ledger battery model still uses the pre-twin-pack pack position. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 66 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-03) NEW. Twin flat battery pack parts for the one-piece forward hull (docs/BATTERY_TRIM_ENDURANCE_OPTIONS.md section 6). PRINT FROM airframe/stls/fuselage/head/twin_pack_tray.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]). Replaces the retired battery cradle, head-cell rail, sled and catch. OPEN: gate latch and catch statics on PA CF for 2 x 321 g at 79.4 g; the AUW ledger battery model still uses the pre-twin-pack pack position. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 69.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TWIN-PACK-SLED",

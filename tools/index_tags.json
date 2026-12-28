@@ -3189,6 +3189,14 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/head/pack_hatch_bar_aft.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/head/pack_hatch_rail_port.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -3222,7 +3230,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/head/twin_pack_tray.stl": {
-      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "structural"
@@ -19718,6 +19726,13 @@
       ],
       "archived": false
     },
+    "tools/pack_bay_way_in.py": {
+      "description": "pack_bay_way_in.py -- can the bonded parts of the battery bay be fitted, and in what order?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/pb2i_stack.py": {
       "description": "PocketBeagle 2 Industrial stack heights from the one measured source.",
       "tags": [
@@ -20259,6 +20274,13 @@
       "tags": [
         "build-tooling",
         "redundancy-failover"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_pack_bay_way_in.py": {
+      "description": "test_pack_bay_way_in.py -- the battery tray and the pack hatch frame can be fitted, in order.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -22309,6 +22331,7 @@
       "airframe/stls/fuselage/head/head_cell_rail.stl",
       "airframe/stls/fuselage/head/head_cell_sled.stl",
       "airframe/stls/fuselage/head/pack_hatch.stl",
+      "airframe/stls/fuselage/head/pack_hatch_bar_aft.stl",
       "airframe/stls/fuselage/head/pack_hatch_rail_port.stl",
       "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl",
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
@@ -22734,6 +22757,7 @@
       "airframe/stls/fuselage/head/head_cell_rail.stl",
       "airframe/stls/fuselage/head/head_cell_sled.stl",
       "airframe/stls/fuselage/head/pack_hatch.stl",
+      "airframe/stls/fuselage/head/pack_hatch_bar_aft.stl",
       "airframe/stls/fuselage/head/pack_hatch_rail_port.stl",
       "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl",
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
@@ -25351,6 +25375,7 @@
       "tools/od3_esc_figures.py",
       "tools/open_mating_faces.py",
       "tools/pace_balance.py",
+      "tools/pack_bay_way_in.py",
       "tools/pb2i_stack.py",
       "tools/placement_audit.py",
       "tools/plot_battery_bay.py",
@@ -25425,6 +25450,7 @@
       "tools/tests/test_nozzle64_f1_drive.py",
       "tools/tests/test_nozzle_servo_linkage.py",
       "tools/tests/test_pace_balance.py",
+      "tools/tests/test_pack_bay_way_in.py",
       "tools/tests/test_pb2i_stack.py",
       "tools/tests/test_rear_cone_layout_fit.py",
       "tools/tests/test_sync_operators_manual.py",

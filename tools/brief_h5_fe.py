@@ -96,7 +96,8 @@ def configure(v0: np.ndarray, name: str) -> tuple[np.ndarray, float]:
                                             [ap.HX, ap.YC + ap.HY, 280.0]])
         hatch = bricks(gh.cutter(gh.seal(trimesh.load(b.HULL))))
         v = v0 & ~hatch & ~bricks(plug)
-        add = [trimesh.load(gh.OUT / f"pack_hatch_rail_{s}.stl") for s in ("stbd", "port")]
+        add = [trimesh.load(gh.OUT / f"pack_hatch_{s}.stl")
+               for s in ("rail_stbd", "rail_port", "bar_aft")]
         new = np.logical_or.reduce([bricks(m) for m in add + [trimesh.load(gh.SOCKET)]])
         # the bond line is thinner than a brick: rails touch the skin above them
         out = nd.binary_closing(np.pad(v | new, 2), np.ones((3, 1, 3), bool))[2:-2, 2:-2, 2:-2]

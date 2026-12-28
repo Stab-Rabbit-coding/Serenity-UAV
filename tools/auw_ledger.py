@@ -221,6 +221,7 @@ PRINTED = [
     # the published hull's roof, whose mass already carries it.
     ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_rail_stbd.stl", 1, "hull"),
     ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_rail_port.stl", 1, "hull"),
+    ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_bar_aft.stl", 1, "hull"),
     # Bay A forward node mounts (tools/gen_bay_a_fwd_mounts.py), published in the hull frame.
     # TEDF-01 (2026-11-17): they were in the head layout gate but not in this ledger.  The hatch
     # cover is NOT listed: it is the roof panel of the published merged hull (section check

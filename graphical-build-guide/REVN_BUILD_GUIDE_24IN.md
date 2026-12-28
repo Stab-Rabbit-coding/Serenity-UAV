@@ -179,7 +179,7 @@ wherever one exists; it is the same part in its leg-local frame.
 |-------|------------------------------|-----|---------|
 | Hull | `fuselage/head_cargo_shell24_2mm_merged.stl` (forward), `fuselage/middle_rear_shell24_2mm_merged.stl` (aft) | 1 each | `PRINT-HEAD-CARGO-ONEPIECE`, `PRINT-MIDDLE-REAR-ONEPIECE` |
 | Splice collar | `fuselage/cargo_middle_splice_collar.stl` | 1 | `PRINT-CARGO-MIDDLE-COLLAR` |
-| Main battery | `fuselage/head/twin_pack_tray.stl`, `twin_pack_sled.stl` ×2, `twin_pack_gate.stl` | as listed | `PRINT-TWIN-PACK-TRAY`, `-SLED`, `-GATE` |
+| Main battery | `fuselage/head/twin_pack_tray.stl`, `pack_hatch.stl`, `pack_hatch_rail_{stbd,port}.stl`, `pack_hatch_bar_aft.stl` (sleds and gate retired) | 1 each | `PRINT-TWIN-PACK-TRAY`, `PRINT-PACK-HATCH`, `PRINT-PACK-HATCH-RAILS` |
 | Wing | `wings/wing_port_s1223_revo.stl`, `wings/wing_stbd_s1223_revo.stl` | 1 each | `PRINT-WINGS-S1223` |
 | Wing root | `fuselage/wing_root_flange_port.stl`, `fuselage/wing_root_flange_stbd.stl` (PA CF, essentially solid at 5 mm) | 1 each | `PRINT-WING-ROOT-FLANGE` |
 | Nacelle | `nacelles/nacelle_port_64mm.stl`, `nacelles/nacelle_stbd_64mm.stl` (master-assembly pods; see the 64 mm note in the configuration table) | 1 each | `PRINT-NAC64-POD` |
@@ -352,16 +352,34 @@ and a strip of paper is gripped at every point round the edge. A water test is s
 
 *Common mistake:* bonding the drawer first. The frame then does not go in.
 
-**5b. Flight pack roof hatch.** **HOLD. Do not cut the hull.** The hull is cut at S48, after three
+**5b. Battery tray and flight pack roof hatch.** **HOLD. Do not cut the hull.** The hull is cut at S48, after three
 checks pass: the printed fit gauge with real packs and leads, the battery tray check, and the bay
-load test (`docs/THEME_H_DECISION_BRIEFS.md` Brief H5). The steps after the cut:
+load test (`docs/THEME_H_DECISION_BRIEFS.md` Brief H5). The steps after the cut are below.
 
-1. Bond the rails `pack_hatch_rail_stbd` and `pack_hatch_rail_port` under the roof, to the arming
-   plug socket's aft wall and to the top bar of the battery tray.
-2. Fit the two Camloc 5R2 receptacles [REF-STD-BOLT-003] to the starboard pads and the studs to the
+- **When:** after [step 5a](#bay-a-steps), before anything else goes into the cargo bay, and before the
+  forward hull is joined to the aft hull. The tray only goes in through the open aft end.
+- **Order matters.** With the tray in, neither rail goes in. With the aft bar in, the tray does not.
+- **Parts** (`airframe/stls/fuselage/head/`): `pack_hatch_rail_port`, `pack_hatch_rail_stbd`,
+  `twin_pack_tray`, `pack_hatch_bar_aft`, `pack_hatch`; `arming_plug_socket` one folder up. Do not use
+  tray or rail prints made before 2026-12-28.
+
+1. **Dry-fit all five without adhesive,** in the order of steps 2 to 5, and take them out again. The way in
+   was found on the model (`tools/pack_bay_way_in.py`), which has no hands, clamps or wires in it.
+2. **Arming plug socket:** in through the aft end, turned on its side, and up into its opening. Bond it.
+3. **Rails:** port first, then starboard, each on end down through the hatch opening. Bond them to the
+   skin and to the socket's aft wall.
+4. **Battery tray:** in through the aft end, front end first and about level, 0.24 in (6 mm) below
+   its seat. For the last 2.4 in (60 mm) raise the nose about 9 degrees to pass under the rails, and
+   level it as it comes forward. It rises about 0.06 in (1.6 mm) into place over the last 0.08 in (2 mm). Bond the side walls
+   to the skin. The room is about 0.012 in (0.3 mm) at the rails. **Bond the aft gasket ledge down to
+   the tray as well:** spread adhesive on the tray's aft top edge before the last lift, so that the same
+   0.012 in is filled. The ledge is thin there and bends under the gasket if it hangs free.
+5. **Aft bar:** in through the aft end, up behind the tray. Bond it to the skin and to both rail ends.
+   Keep adhesive off the gasket ledge.
+6. Fit the two Camloc 5R2 receptacles [REF-STD-BOLT-003] to the starboard pads and the studs to the
    ears of `pack_hatch`. Receptacle depth and stud grip **require verification**.
-3. Bond the gasket to the ledge in one unbroken ring, 13.1 in (333 mm), inside the stud holes.
-4. Hook the three port tongues under the sill, lower the starboard edge, and lock both studs.
+7. Bond the gasket to the ledge in one unbroken ring, 13.1 in (333 mm), inside the stud holes.
+8. Hook the three port tongues under the sill, lower the starboard edge, and lock both studs.
 
 **6. Tilt drive in the cargo bay.** **DRAFT — not bench-verified.**
 

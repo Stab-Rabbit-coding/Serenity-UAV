@@ -441,11 +441,14 @@ The tandem fan thrust brief is parked in Theme N (owner, 2026-12-27): `docs/THEM
   fixed plate at each end of the tray stops the sway instead, and two straps hold the port pack: 3.27 or better against 3.0.
 - **The quarter turns sit on two ears along the starboard edge,** at Y 7.8 and 10.0 in (198 and 254 mm). At the aft edge the tray is
   only 0.04 in (1 mm) under the roof. The hatch tilts up on its port tongues and draws off to starboard.
-- **The frame is two rails** that meet on the arming socket's aft wall and on the tray's top bar, and are bonded to both.
+- **The frame is two rails and an aft bar.** It was two rails until 2026-12-28, when a check of the way in
+  (`tools/pack_bay_way_in.py`) found that they could not go in with the tray, in either order. The rails go in first and meet on
+  the arming socket's aft wall; the tray slides in from the open aft end; the aft bar closes the frame behind it. The tray's front
+  corners also touched the hull skin by up to 0.05 in (1.3 mm) and are now beveled: 3.23 or better against 3.0.
 - **The arming plug** went to Y 6.4 in (163 mm), and is slimmer fore and aft to clear the nose wiring.
 
-Bay stress with the drawn parts (same method as check 3, hatch and plug carrying nothing): 2,816 / 3,132 psi (19 / 22 MPa) down and
-side, 9,356 psi (65 MPa) nose-on, each a little below the X1 column. The nose-on case is still over the limit, as it is for the closed hull.
+Bay stress with the drawn parts (same method as check 3, hatch and plug carrying nothing): 2,845 / 3,168 psi (20 / 22 MPa) down and
+side, 9,373 psi (65 MPa) nose-on, each a little below the X1 column. The nose-on case is still over the limit, as it is for the closed hull.
 Mass: rails, straps, fasteners, seal and the hatch's rim 1.6 oz (47 g), less the retired sleds and gate and a lighter plug. The hover CG takes a
 0.14 oz (4 g) tail weight, now in the ledger. The text below is the brief as decided.
 

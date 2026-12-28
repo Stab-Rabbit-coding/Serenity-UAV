@@ -53,7 +53,8 @@ def figure() -> None:
              ("arming plug socket", "#7a5a9a", trimesh.load(g.SOCKET)),
              ("battery tray", "#c9b037", trimesh.load(g.TRAY)),
              ("rails", "#c0392b", trimesh.util.concatenate(
-                 [trimesh.load(g.OUT / f"pack_hatch_rail_{q}.stl") for q in ("stbd", "port")])),
+                 [trimesh.load(g.OUT / f"pack_hatch_{q}.stl")
+                  for q in ("rail_stbd", "rail_port", "bar_aft")])),
              ("hatch", "#3b7dc4", trimesh.load(g.OUT / "pack_hatch.stl")),
              ("gasket seat", "#1e8449", s["gasket"]))
     fig, axs = plt.subplots(3, 1, figsize=(9, 12), constrained_layout=True)

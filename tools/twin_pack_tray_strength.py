@@ -17,6 +17,8 @@ corner.  The end plates are strips spanning from the floor to a top bar, M = q h
 bar spans the open port half, from the starboard ceiling's edge to the port wall.  With the end
 plates in, the frame's two lower corners cannot move sideways:
 the floor is a beam 120 mm long and 74 mm deep.
+The bevels on the four front corners are taken as if they ran the whole length (conservative: the
+end plate beside them carries part of that load).
 Allowable: flexural strength X-Y less its scatter, 160 - 30 = 130 MPa [REF-MAT-019].  That holds
 only when the tray is printed standing on the stop plate, so the hoops lie in the layers.
 Not covered: the skin bond, strap and buckle (no part chosen), the packs' own cases, fatigue.
@@ -32,6 +34,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import shapely
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fdm_materials import PA12_CF  # noqa: E402
@@ -51,6 +54,26 @@ def scad(name: str) -> float:
         if m:
             return float(m.group(1))
     raise KeyError(name)
+
+
+def scad_list(name: str) -> list[float]:
+    """One list parameter from the tray SCAD."""
+    m = re.search(rf"^{name}\s*=\s*\[([^\]]*)\]", (SCAD / "twin_pack_tray.scad").read_text(
+        encoding="utf-8"), re.M)
+    if not m:
+        raise KeyError(name)
+    return [float(v) for v in m.group(1).split(",")]
+
+
+def beveled(t: float, name: str) -> float:
+    """Stress at a front corner over that at a plain one: least thickness left between the bevel
+    outside and the fillet inside, squared."""
+    out, up = scad_list(name)[:2]
+    fil, (pad, high) = scad("FILLET"), scad_list("WALL_PAD")
+    inner = shapely.LineString([(-60, 0), (-fil, 0), (-pad, fil - pad), (-pad, high),
+                                (0, high + 4 * pad), (0, 60)])
+    outer = shapely.LineString([(-60, -t), (t - out, -t), (t, up - t), (t, 60)])
+    return max(1.0, (t / inner.distance(outer)) ** 2)
 
 
 def frame(b: float, h: float, t: float, side: int, force: tuple[float, float],
@@ -113,6 +136,9 @@ def main() -> int:
     port_open = range(2 * N_EL, 2 * N_EL + N_EL // 2)
     ok = True
 
+    low_c, top_c = beveled(t, "BEVEL_LOW"), beveled(t, "BEVEL_TOP")
+    print(f"front corner bevels: stress x {low_c:.2f} at the floor, x {top_c:.2f} at the ceiling")
+
     def report(name: str, s: np.ndarray, frac: float = solid) -> None:
         nonlocal ok
         corner = mesh = 0.0
@@ -124,7 +150,8 @@ def main() -> int:
             if min(x, span - x) > edge + t / 2:
                 mesh = max(mesh, v / frac)
             else:
-                corner = max(corner, v)
+                at_floor = i < N_EL or (x < span / 2) == (i // N_EL == 1)
+                corner = max(corner, v * (low_c if at_floor else top_c))
         low = ALLOW / max(corner, mesh)
         ok &= low >= FOS
         print(f"  {name:22s} solid corner {corner:5.1f} MPa, mesh {mesh:5.1f} MPa, FOS {low:.2f}")
@@ -147,7 +174,8 @@ def main() -> int:
           f"{s_pad.max() / net:5.1f} MPa, FOS {ALLOW * net / s_pad.max():.2f}")
     t_s, top = scad("STOP_T"), scad("TOP_BAR")
     s_stop = 0.75 * total / (w * h) * h ** 2 / t_s ** 2 / (4 * bar / h)
-    s_top = (total / 2 / w) * (w / 2) ** 2 / 8 / (top * t_s ** 2 / 6)     # port half span
+    bay = w / 2 + scad_list("LEDGE_STEP")[1]                    # open port half + ledge step
+    s_top = (total / 2 / w) * bay ** 2 / 8 / (top * t_s ** 2 / 6)
     ok &= ALLOW / max(s_stop, s_top) >= FOS
     print(f"  forward and aft        end plate {s_stop:5.1f} MPa, top bar {s_top:5.1f} MPa, "
           f"FOS {ALLOW / max(s_stop, s_top):.2f}")
