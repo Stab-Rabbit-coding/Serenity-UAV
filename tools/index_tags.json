@@ -13802,6 +13802,13 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-12-28-S9-theme-h-close-out.md": {
+      "description": "Result by sprint",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -17036,6 +17043,13 @@
     },
     "docs/solutions/runtime-errors/pcbnew-flip-segfault-before-board-add.md": {
       "description": "pcbnew: FOOTPRINT.Flip()/SetLayerAndFlip() segfaults if called before board.Add()",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/workflow-issues/a-moved-part-leaves-its-old-seat-in-other-tools.md": {
+      "description": "A moved part leaves its old seat in other tools",
       "tags": [
         "documentation"
       ],
@@ -21532,6 +21546,7 @@
       "docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md",
       "docs/handoffs/2026-12-14-S6-sweep-close.md",
       "docs/handoffs/2026-12-15-S7-wing-section-rans.md",
+      "docs/handoffs/2026-12-28-S9-theme-h-close-out.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -21944,6 +21959,7 @@
       "docs/solutions/runtime-errors/gmsh-boundary-layer-thickness-ignores-nblayers.md",
       "docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md",
       "docs/solutions/runtime-errors/pcbnew-flip-segfault-before-board-add.md",
+      "docs/solutions/workflow-issues/a-moved-part-leaves-its-old-seat-in-other-tools.md",
       "docs/solutions/workflow-issues/a-recorded-route-or-clearance-goes-stale-when-its-part-changes.md",
       "docs/solutions/workflow-issues/a-sprint-is-not-a-session-hand-over-through-one-status-block.md",
       "docs/solutions/workflow-issues/cloud-container-pauses-background-runs-when-idle.md",

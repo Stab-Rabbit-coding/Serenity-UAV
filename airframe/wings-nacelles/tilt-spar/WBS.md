@@ -308,7 +308,9 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     WING_ATTACH_INTERFACE uses the older 14.60 N.m, now 5.5). STILL OPEN, on the received tube:
     (1) bend coupon; (2) clamp squeeze on a 2 in (51 mm) offcut, ESTIMATE 114 MPa hoop, no allowable;
     (3) feed heating, tube below 248 F (120 C), feeds are rated 302 F (150 C).
-    `REFERENCES.md`. The FOS 9.1 quoted in the plan uses a 300 MPa cross-ply
+    **S6 close-out check 2026-12-28:** the selection is closed; no test result is in the repo, so this item stays
+    open. It closes when all three tests are recorded and pass, or when the owner moves them to a later theme.
+    `REFERENCES.md`. The FOS 9.1 quoted in the plan was for the 16.3 mm bore and uses a 300 MPa cross-ply
     stand-in; obtain a real coupon/mill figure before release (TODO §0.8).
 - [x] **SPAR-20-WIREOD** — **CLOSED 2026-11-12 (owner): the feed wire is Daburn 2617/10**, 0.207 in
     (5.30 mm) nominal OD per its spec sheet [REF-PWR-016], UL 3212, 150 °C, 600 V, 105/30 tinned. It sits

@@ -123,13 +123,13 @@ record in [`WBS.md`](WBS.md).
 **Burndown at `4981bbd`:** 754 work items closed and 702 open across the subsystem `WBS.md`
 files, against a 2026-11-07 baseline of 556 closed and 712 open (`tools/wbs_burndown.py`).
 
-| Theme | State (plan §6 and WBS, 2026-12-15) |
+| Theme | State (plan §6 and WBS, 2026-12-15; themes N, H, G and A 2026-12-28) |
 |-------|------|
-| N: Nacelles | S1 and S5 (servo nozzle drive) complete. Assembly clash-free over a 29-angle tilt sweep; 4 × 10 AWG route proven; pivot residual +0.027 mm; 0.115 in flaps and a C51000 bronze cam-slot wear plate built. **S6 (wings and spar) still open** on a CF spar allowable (SPAR-20-ALLOW, procurement) and section aero data (SPAR-20-AERO): XFOIL polars and a 2-D RANS sweep (`docs/WING_SECTION_RANS_2026-12-15.md`) exist but are UNVERIFIED |
-| H: Hull and cargo | Two-part SLS hull and splice collar published; S9 (Bay A and cargo-duct furniture) and S10 (middle and rear bays) in work. Winch (S7) waits on OD-2 and OD-15 |
+| N: Nacelles | S1 and S5 (servo nozzle drive) complete. Assembly clash-free over a 29-angle tilt sweep; 4 × 10 AWG route proven; pivot residual +0.027 mm; 0.115 in flaps and a C51000 bronze cam-slot wear plate built. **S6 (wings and spar) still open** on tests only: the carbon spar tube is chosen (20 × 18 mm, 2026-12-28), and its bend, clamp and heating tests (SPAR-20-ALLOW) remain. The section aero data was accepted by the owner 2026-12-19 |
+| H: Hull and cargo | Two-part SLS hull and splice collar published; Winch (S7) drawn on the belly panel, open on one layout check and a clutch bench test before slung flight; cargo doors (S8) closed, retired; S9 (Bay A and cargo-duct furniture) open; S10 (middle and rear bays) in work |
 | C: Tail EDF cooling and RCS | S42–S43 items closed and S44 layout gates in work; S47–S49 (hull provisions, separate parts, tail ESC) wait on gate G1 (OD-22) |
-| G: Landing gear | 3.0 in canonical leg is the flight article; gear design close (S12) in work; OD-5 and OD-7 open |
-| A: Avionics | Stern stack (S34–S37) done. Pilot and TACCO placed (ERC 0, DRC 0 before routing); no board is routed to Gerbers. Fab-ready sprints S13–S21 not started; S16, S18, and S21 wait on owner decisions |
+| G: Landing gear | 3.0 in canonical leg is the flight article; gear design close (S12) on hold (owner, 2026-12-28) until Themes H, A and C are complete; OD-5 and OD-7 open |
+| A: Avionics | Stern stack (S34–S37) done. Pilot and TACCO placed (ERC 0, DRC 0 before routing); no board is routed to Gerbers. The nacelle tilt controller and the wing gateway are routed but not reviewed (S18). Fab-ready sprints S13–S21 not started; S16, S18, and S21 wait on owner decisions |
 | F: Firmware | `serenity-cn` Phase 6 done and `serenity-fc` a Phase 6 stub (`avionics/README.md`, 2026-10-07); S22–S25 not started |
 | D: Docs, BOM, compliance | `bom_revU` (2026-11-03) has 259 rows; pricing waits on the SLS vendor quote (OD-13); Operator's Manual v0.1 waits on PE review (OD-14) |
 | B: Build guide | Rev U card regeneration (S29–S32) not started; the 17 stills below were re-rendered 2026-12-15 |

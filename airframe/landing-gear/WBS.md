@@ -417,7 +417,8 @@ the lowest.
     - The plan's Theme H open item has the full measurements. Published bays unchanged; their
       3.4 mm holes pass the SAE #4-40 bolt.
 - [ ] **LG-THEME-G — gear on hold until Theme G (owner, 2026-12-28).** Theme G waits until Themes H, A and C
-      are complete, "so there's a reasonable weight to design to". Change no gear part before then. Theme G
+      are complete, "so there's a reasonable weight to design to". Change no gear part before then. Theme A's share now
+      includes finishing the tilt controller and wing gateway boards (owner, 2026-12-28; plan S18). Theme G
       starts from these findings (4 ft drop; calculated, not reviewed):
     - [ ] **Too weak at today's 15.55 lbm.** The LG-H7 checks used loads that were too light: 610 N per leg for
           the bolts (`M_HIP`, `F_LEG` in `tools/bhd02_option_study.py`) and 675 N per bolt in the two stress

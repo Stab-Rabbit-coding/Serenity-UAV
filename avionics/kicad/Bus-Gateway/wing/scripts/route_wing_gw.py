@@ -407,8 +407,11 @@ def main():
     (work / "problem.txt").write_text(problem(pads, vias, stubs, done))
     subprocess.run(["g++", "-O3", "-o", str(work / "router"), str(HERE / "router.cpp")],
                    check=True, stderr=subprocess.DEVNULL)
-    subprocess.run([str(work / "router"), str(work / "problem.txt"), str(work / "routes.txt"),
-                    str(a.passes), str(a.seed)], check=False)
+    routed = subprocess.run([str(work / "router"), str(work / "problem.txt"),
+                             str(work / "routes.txt"), str(a.passes), str(a.seed)], check=False)
+    if routed.returncode:  # never write a part-routed board over the good one
+        print(f"NOT ROUTED: {a.out} is unchanged; the attempt is in {work}", file=sys.stderr)
+        return 1
     subprocess.run(["kicad-python3", me, "--stage", "import", "--work", str(work),
                     "--out", str(a.out.resolve())], check=True)
     return 0
