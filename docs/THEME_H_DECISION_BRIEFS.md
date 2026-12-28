@@ -751,6 +751,12 @@ The root of each antenna may sit partly in a slot cut into the skin, covered by 
 
 **Ground reference and isolation.** The skin is chopped carbon fiber in nylon, so it may conduct (resistivity unmeasured; no source verified). A quarter-wave element needs a defined ground reference. Do not use the skin as one without measuring it: it may be a lossy, uncontrolled ground. Safer to treat the spine as a dipole, or as a monopole over its own ground, fed by coax that ends at the root. The slot lining shall isolate the root and its coax shield from the skin, with the ground defined by the feed and not by contact with the skin. The 3 mm rod, the dipole option and the lining material are open, and none is verified.
 
+### Ground station discone idea (owner, 12:52Z)
+
+Cited ([Wikipedia, Discone antenna](https://en.wikipedia.org/wiki/Discone_antenna); [MathWorks discone](https://www.mathworks.com/help/antenna/ref/discone.html)): a discone is omnidirectional and vertically polarized, usable over a range up to about 10:1, with cone length a quarter wave at the lowest frequency and a disc about 0.7 of a quarter wave across. Sources disagree on its transmit efficiency against a narrow-band antenna.
+
+**Clash (computed).** 49 to 915 MHz is a ratio of 18.7:1, beyond the cited 10:1, so one discone for both bands is not supported by these sources. For 49 MHz alone, λ is 20.1 ft (6.12 m), the cone would be about 5.0 ft (1.53 m) long and the disc about 3.5 ft (1.07 m) across (computed from the rules above). A discone is vertical; the horizontal 915 MHz spines and a fuselage-run 49 MHz wire are horizontal, so each is cross-polarized to it (loss per the polarization note above, up to more than 20 dB near 90°). Simplest fix: keep the aircraft elements oriented vertically where possible, or use a circularly polarized ground antenna for 915 MHz and a separate vertical whip for 49 MHz. Open: whether a discone suits the ground station at all, and the epoxy-versus-other root filler (not yet researched; needs low dielectric loss and bond strength).
+
 ### Recommendation (revised 2026-12-28, after the owner rejected the fin)
 
 The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
