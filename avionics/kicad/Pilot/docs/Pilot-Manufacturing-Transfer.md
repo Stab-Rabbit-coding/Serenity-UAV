@@ -98,7 +98,7 @@ The position file and BOM are specified in sections 6 and 7. Run the gates first
    on layers and widths per the fabricator's stackup proposal; supply a coupon.
 6. Solder mask: satin [green], both sides, LPI. Silkscreen: white, both sides.
 7. Surface finish: [owner to select; flat finish recommended].
-8. Mounting holes: 4 x 0.106 in (2.7 mm) M2.5 clearance, **plated**, 0.142 in (3.6 mm) pad ring bonded to PGND (footprint `MountingHole_2.7mm_M2.5_PGND_Ring`).
+8. Mounting holes: 4 x 0.071 in (1.8 mm) #0-80 clearance, **plated**, 0.142 in (3.6 mm) pad ring bonded to PGND (footprint `MountingHole_1.8mm_No0-80_PGND_Ring`).
 9. No blind, buried or backdrilled holes. No slots. No castellations.
 10. Mark with fabricator logo, UL flammability, date code on the back, outside the copper areas.
 11. Netlist test required (100 %); report with the shipment.

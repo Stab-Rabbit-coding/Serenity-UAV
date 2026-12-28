@@ -9535,7 +9535,7 @@
       "archived": false
     },
     "avionics/kicad/Pilot/scripts/gen_pilot_pcb.py": {
-      "description": "Python script",
+      "description": "gen_pilot_pcb.py \u2014 Build the Pilot (CAPE-A-2) PCB from the schematic netlist.",
       "tags": [
         "avionics-hardware",
         "pcb-design",
@@ -9862,7 +9862,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod": {
+    "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod": {
       "description": "KiCad footprint",
       "tags": [
         "avionics-hardware",
@@ -9870,7 +9870,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod": {
+    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod": {
       "description": "KiCad footprint",
       "tags": [
         "avionics-hardware",
@@ -10955,6 +10955,14 @@
     },
     "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer.drl/FlightEngineer.drl": {
       "description": "Drill file (NC drill data)",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/pb2i_mechanical.json": {
+      "description": "JSON data (5 top-level keys)",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -19682,6 +19690,13 @@
       ],
       "archived": false
     },
+    "tools/pb2i_stack.py": {
+      "description": "PocketBeagle 2 Industrial stack heights from the one measured source.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/placement_audit.py": {
       "description": "Serenity UAV -- verify every placed part sits where it belongs in the hull frame.",
       "tags": [
@@ -20216,6 +20231,13 @@
       "tags": [
         "build-tooling",
         "redundancy-failover"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_pb2i_stack.py": {
+      "description": "PB2-I stack heights follow the measured source, and the gate catches a drifted layout.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -24111,8 +24133,8 @@
       "avionics/kicad/Serenity-Custom.pretty/M3_Chassis_Lug_PGND.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MAXI_Blade_Fuseholder_2P.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod",
+      "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod",
-      "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Murata_Type2EL_LGA107.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/PGND_ViaPad_1p2mm.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Pigtail_7W_DirectSolder.kicad_mod",
@@ -24247,6 +24269,7 @@
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-Margin.gbr",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-job.gbrjob",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer.drl/FlightEngineer.drl",
+      "avionics/kicad/pb2i_mechanical.json",
       "avionics/kicad/replace_footprints.py",
       "avionics/kicad/retarget_mspm0g351x_slb9672.py",
       "avionics/kicad/retarget_pcb_footprints.py",
@@ -24627,8 +24650,8 @@
       "avionics/kicad/Serenity-Custom.pretty/M3_Chassis_Lug_PGND.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MAXI_Blade_Fuseholder_2P.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod",
+      "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod",
-      "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Murata_Type2EL_LGA107.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/PGND_ViaPad_1p2mm.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Pigtail_7W_DirectSolder.kicad_mod",
@@ -24763,6 +24786,7 @@
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-Margin.gbr",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-job.gbrjob",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer.drl/FlightEngineer.drl",
+      "avionics/kicad/pb2i_mechanical.json",
       "avionics/kicad/replace_footprints.py",
       "avionics/kicad/retarget_mspm0g351x_slb9672.py",
       "avionics/kicad/retarget_pcb_footprints.py",
@@ -25295,6 +25319,7 @@
       "tools/od3_esc_figures.py",
       "tools/open_mating_faces.py",
       "tools/pace_balance.py",
+      "tools/pb2i_stack.py",
       "tools/placement_audit.py",
       "tools/plot_battery_bay.py",
       "tools/precommit_doc_wording.py",
@@ -25368,6 +25393,7 @@
       "tools/tests/test_nozzle64_f1_drive.py",
       "tools/tests/test_nozzle_servo_linkage.py",
       "tools/tests/test_pace_balance.py",
+      "tools/tests/test_pb2i_stack.py",
       "tools/tests/test_rear_cone_layout_fit.py",
       "tools/tests/test_sync_operators_manual.py",
       "tools/tests/test_tail_edf_flow.py",
