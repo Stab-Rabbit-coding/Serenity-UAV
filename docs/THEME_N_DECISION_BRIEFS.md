@@ -2562,6 +2562,10 @@ raise it. Voltage and motor power change thrust; they hardly change how well two
 
 ## Brief H4 — HET 2W-30 against the QX QF2822, on 6S and on 8S (2026-12-27)
 
+**Decided (owner, 2026-12-28): stay with the QX QF2822 motors on 6S.** No HET motors and no 8S. The
+2026-10-05 HET rejection (REF-EDF-004) stands. The stand test (`docs/TANDEM_FAN_STAND_TEST.md`, test 0 first) and
+the mass program are the way to the T/W 1.20 floor. A higher-KV QX winding on 6S stays an open option, not chosen.
+
 > [!WARNING]
 > **ENGINEERING REVIEW REQUIRED — this output is not a substitute for a qualified engineer.** Every
 > result, calculation, and recommendation produced with this skill **must be independently reviewed
@@ -2728,6 +2732,7 @@ paid for. The recommendation already sends the owner to the stand test first, an
 
 - 2026-12-27: drafted; one fresh-context review changed the bottom line (8S hover depends on fan efficiency),
   corrected the hover currents and added the higher-KV QX option.
+- 2026-12-28: owner decided to stay with the QX QF2822 on 6S; HET and 8S dropped.
 
 Regenerate: `python3 tools/brief_het_vs_qx.py --fig docs/figures/brief_h4_het_vs_qx.png`.
 
