@@ -45,7 +45,7 @@ def main() -> int:
     f, r = foot(fore), foot(aft)
     print(f"Feet: fore X {f[0]:.1f} Y {f[1]:.1f}, aft X {r[0]:.1f} Y {r[1]:.1f} mm "
           f"(wheelbase {(r[1] - f[1]) / 25.4:.2f} in, aft track {2 * r[0] / 25.4:.2f} in)")
-    worst = {}
+    worst: dict[str, tuple[float, str]] = {}
     ex, ey = r[0] - f[0], r[1] - f[1]
     for name, c in json.loads(LEDGER.read_text(encoding="utf-8"))["configs"].items():
         if "cg" not in c or c.get("mass_g", 0.0) < MIN_MASS_G:
