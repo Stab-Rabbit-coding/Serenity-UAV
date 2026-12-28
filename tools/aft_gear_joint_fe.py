@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Callable
 
 import numpy as np
 import scipy.sparse as sp
@@ -97,6 +98,61 @@ def brick(h: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return ke, bmat(np.zeros(3)), d
 
 
+def solve(part: Manifold, seat: Manifold, ring_m: Manifold, frame: tuple,
+          bolts: list[tuple[float, float]], h: float, hold: Callable,
+          e_ring: float = E_AL) -> dict:
+    """Load the seat of one leg corner and return von Mises stress per brick."""
+    solid = raster(part, h)
+    lab, nl = ndimage.label(solid)
+    size = ndimage.sum(solid, lab, range(1, nl + 1))
+    solid = lab == 1 + int(np.argmax(size))
+    ijk = np.argwhere(solid)
+    n1 = np.array(solid.shape) + 1
+    off = np.array([[i, j, k] for i in (0, 1) for j in (0, 1) for k in (0, 1)])
+    nid = np.ravel_multi_index((ijk[:, None, :] + off[None]).reshape(-1, 3).T, n1)
+    used, inv = np.unique(nid, return_inverse=True)
+    conn = inv.reshape(-1, 8)
+    xyz = LO + np.array(np.unravel_index(used, n1)).T * h
+    dof = (conn[:, :, None] * 3 + np.arange(3)).reshape(len(conn), 24)
+    inseat = raster(seat, h)[tuple(ijk.T)]
+    inring = np.zeros(len(ijk), bool) if ring_m.is_empty() else raster(ring_m, h)[tuple(ijk.T)]
+    inseat &= ~inring
+    stiff = np.where(inring, e_ring / E_MOD, 1.0)
+    ke, b0, d = brick(h)
+    nd = 3 * len(used)
+    k = sp.csr_matrix(((stiff[:, None] * ke.ravel()[None]).ravel(),
+                       (np.repeat(dof, 24, 1).ravel(), np.tile(dof, (1, 24)).ravel())),
+                      shape=(nd, nd))
+    f = np.zeros((len(used), 3))
+    org, ex, ey, ez = frame
+    rel = xyz - org
+    uu, vv, ww = rel @ ey, rel @ ez, rel @ ex
+    on = np.unique(conn[inseat | inring])
+    is_seat = np.zeros(len(used), bool)
+    is_seat[on] = True
+    for (u, v), up in zip(bolts, [v > 0 for _u, v in bolts]):
+        r = np.hypot(uu - u, vv - v)
+        ring = is_seat & (r < 4.2 + h / 2)
+        ring &= ww < ww[ring].min() + 0.35 * np.ptp(ww[ring])   # inboard, washer side
+        f[ring] += (agj.BOLT_SHEAR * ez + (agj.BOLT_PULL * ex if up else 0)) / ring.sum()
+    lower = is_seat & (vv < mci.BAY_PLATE_ZB0 + 12.0)
+    lower &= ww > np.median(ww[lower])
+    f[lower] -= 2 * agj.BOLT_PULL * ex / lower.sum()
+    held = hold(xyz)
+    free = np.flatnonzero(np.repeat(~held, 3))
+    kf, ff = k[free][:, free], f.ravel()[free]
+    pre = sp.diags(1.0 / kf.diagonal())
+    sol, info = spl.cg(kf, ff, rtol=1e-5, maxiter=6000, M=pre)
+    disp = np.zeros(nd)
+    disp[free] = sol
+    s = (d @ b0 @ disp[dof].T).T * stiff[:, None]
+    vm = np.sqrt(0.5 * ((s[:, 0] - s[:, 1])**2 + (s[:, 1] - s[:, 2])**2
+                        + (s[:, 2] - s[:, 0])**2) + 3 * (s[:, 3:]**2).sum(1))
+    cen = LO + (ijk + 0.5) * h
+    return {"vm": vm, "cen": cen, "seat": inseat, "ring": inring, "disp": disp, "info": info,
+            "n": len(ijk)}
+
+
 def main() -> int:
     """Build the voxels, solve, report the tab's stress."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n", maxsplit=1)[0])
@@ -140,54 +196,12 @@ def main() -> int:
         sheath = mci.to_man(trimesh.load(agj.SPLICE)) + \
             (agj.middle_wall() ^ agj.slab(430.0, 480.0))
         part += (sheath ^ agj.slab(420.0, 480.0)) - cut - aft - pad
-    solid = raster(part, h)
-    lab, nl = ndimage.label(solid)
-    size = ndimage.sum(solid, lab, range(1, nl + 1))
-    solid = lab == 1 + int(np.argmax(size))
-    ijk = np.argwhere(solid)
-    n1 = np.array(solid.shape) + 1
-    off = np.array([[i, j, k] for i in (0, 1) for j in (0, 1) for k in (0, 1)])
-    nid = np.ravel_multi_index((ijk[:, None, :] + off[None]).reshape(-1, 3).T, n1)
-    used, inv = np.unique(nid, return_inverse=True)
-    conn = inv.reshape(-1, 8)
-    xyz = LO + np.array(np.unravel_index(used, n1)).T * h
-    dof = (conn[:, :, None] * 3 + np.arange(3)).reshape(len(conn), 24)
-    inseat = raster(seat, h)[tuple(ijk.T)]
-    inring = raster(ring_m, h)[tuple(ijk.T)] if a.ring else np.zeros(len(ijk), bool)
-    inseat &= ~inring
-    stiff = np.where(inring, E_AL / E_MOD, 1.0)
-    ke, b0, d = brick(h)
-    nd = 3 * len(used)
-    k = sp.csr_matrix(((stiff[:, None] * ke.ravel()[None]).ravel(),
-                       (np.repeat(dof, 24, 1).ravel(), np.tile(dof, (1, 24)).ravel())),
-                      shape=(nd, nd))
-    f = np.zeros((len(used), 3))
-    rel = xyz - org
-    uu, vv, ww = rel @ ey, rel @ ez, rel @ ex
-    on = np.unique(conn[inseat | inring])
-    is_seat = np.zeros(len(used), bool)
-    is_seat[on] = True
-    for (u, v), up in zip(bolts, [v > 0 for _u, v in bolts]):
-        r = np.hypot(uu - u, vv - v)
-        ring = is_seat & (r < 4.2 + h / 2)
-        ring &= ww < ww[ring].min() + 0.35 * np.ptp(ww[ring])   # inboard, washer side
-        f[ring] += (agj.BOLT_SHEAR * ez + (agj.BOLT_PULL * ex if up else 0)) / ring.sum()
-    lower = is_seat & (vv < mci.BAY_PLATE_ZB0 + 12.0)
-    lower &= ww > np.median(ww[lower])
-    f[lower] -= 2 * agj.BOLT_PULL * ex / lower.sum()
-    held = (xyz[:, 1] < HOLD_Y) | (xyz[:, 1] > HI[1] - h / 2) | (
-        xyz[:, 0] < LO[0] + h) | (xyz[:, 2] > HI[2] - h)
-    free = np.flatnonzero(np.repeat(~held, 3))
-    kf, ff = k[free][:, free], f.ravel()[free]
-    pre = sp.diags(1.0 / kf.diagonal())
-    sol, info = spl.cg(kf, ff, rtol=1e-5, maxiter=6000, M=pre)
-    disp = np.zeros(nd)
-    disp[free] = sol
-    s = (d @ b0 @ disp[dof].T).T * stiff[:, None]
-    vm = np.sqrt(0.5 * ((s[:, 0] - s[:, 1])**2 + (s[:, 1] - s[:, 2])**2
-                        + (s[:, 2] - s[:, 0])**2) + 3 * (s[:, 3:]**2).sum(1))
-    cen = LO + (ijk + 0.5) * h
-    print(f"voxel {h} mm, {len(ijk)} bricks, solver {'ok' if info == 0 else info}, "
+    r = solve(part, seat, ring_m, (org, ex, ey, ez), bolts, h, lambda q: (
+        q[:, 1] < HOLD_Y) | (q[:, 1] > HI[1] - h / 2) | (
+        q[:, 0] < LO[0] + h) | (q[:, 2] > HI[2] - h))
+    vm, cen, inseat, inring, disp, info = (r[q] for q in (
+        "vm", "cen", "seat", "ring", "disp", "info"))
+    print(f"voxel {h} mm, {r['n']} bricks, solver {'ok' if info == 0 else info}, "
           f"tab {a.tab_t} mm, edge {a.edge} mm, pad {seat.volume() / 1e3:.1f} cm3")
     ok = info == 0
     for name, sel in (("tab, joint aft (Y > 433)", inseat & (cen[:, 1] > 433.0)),

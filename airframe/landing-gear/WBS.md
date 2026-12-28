@@ -424,8 +424,12 @@ the lowest.
     - [ ] Balance: the 4 g trim weight moves from the tail (Y 640) to the bow pocket (TEDF-07); without
           that `tools/hover_trim_rcs.py` fails at the end of hover. Tail fan then needs 94%.
     - [ ] Print direction: the model does not cover pull between print layers. Test one tab.
-    - [ ] The OLD aft mount reads FOS 1.5 in the same model (backing plate, gear box and bay
-          stiffness left out). Check the FORE mounts, which still use that design.
+    - [ ] **Fore mounts are short of FOS 4** (`tools/fore_gear_mount_fe.py`, 2026-12-28; published hull
+          with gear box and 4 mm backing plate): collar 3.1, plate 3.0, hull 3.2. Without box and
+          plate 2.0. Proposed: collar and plate 5 mm wider all round, plate 5 mm: 5.0, 4.4 and 3.8,
+          about 1 oz (28 g) more for the ship, ESTIMATE. The hull's 3.8 is a sharp corner of the stale
+          gear opening: radius it at the S48 recut and re-run. The wider pad trims slightly round the
+          wing root flange, chin shelf and foam formers.
     - [ ] `tools/generate_lg_bays.py` and `tools/landing_gear_bay_function.py` stop with KeyError
           'payload' in `cargo_bulkhead_context.build()` (on main before this change).
 - [ ] **LG-02 Bay mounting integration** — 4 bay plates (2 fore + 2 aft,

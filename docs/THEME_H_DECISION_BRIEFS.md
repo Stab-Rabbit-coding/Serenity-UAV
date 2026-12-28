@@ -1258,7 +1258,10 @@ collar being fitted. The model does not cover pull between print layers.
 
 **Finding.** The old aft mount (8 mm collar) reads FOS 1.5 in the same model. That model leaves out the
 backing plate, the gear box skin and the bay's stiffness, so it is a warning, not a failure. The fore
-mounts still use that design (LG-H7).
+mounts still use that design, so they were checked with the gear box and backing plate included
+(`tools/fore_gear_mount_fe.py`): FOS 3.0 against 4.0. A collar and plate 0.2 in (5 mm) wider all round,
+with the plate 0.2 in (5 mm) thick, give 4.4 or better there and 3.8 in the hull at a sharp corner of
+the old opening (LG-H7).
 
-**Unverified.** Layer strength; the collar fit; the fore mounts; dynamic touchdown; the hull recut
+**Unverified.** Layer strength; the collar fit; the fore mount fix; dynamic touchdown; the hull recut
 (S48).
