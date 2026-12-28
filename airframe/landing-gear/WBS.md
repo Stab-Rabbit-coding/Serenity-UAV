@@ -416,6 +416,24 @@ the lowest.
       hardware then overlaps the wing root by 697 mm³.
     - The plan's Theme H open item has the full measurements. Published bays unchanged; their
       3.4 mm holes pass the SAE #4-40 bolt.
+- [ ] **LG-H7 — aft gear 0.65 in (16.5 mm) aft (owner 2026-12-28; Brief H7).** Hip Y 422.16. New bays,
+      hull tab and middle-hull notch: `tools/aft_gear_joint.py` (PASS). Bolt bearing FOS 4.68. Stress:
+      `tools/aft_gear_joint_fe.py`, FOS 4.6 with the splice collar fitted (3.1 without it).
+    - [ ] Cut the tab, notch and moved gear opening into both hulls (S48); then run
+          `tools/lg_collar_integrity.py` on the merged hull.
+    - [x] Balance: the gear move alone fails `tools/hover_trim_rcs.py` at the end of hover. With the
+          stronger fore mounts and no trim weight it passes; the 4 g tail weight is deleted (2026-12-28).
+    - [ ] Print direction: the model does not cover pull between print layers. Test one tab.
+    - [ ] **Fore mounts are short of FOS 4** (`tools/fore_gear_mount_fe.py`, 2026-12-28; published hull
+          with gear box and 4 mm backing plate): collar 3.1, plate 3.0, hull 3.2. Without box and
+          plate 2.0. DRAWN 2026-12-28 (told to the owner, not yet accepted): collar and plate 5 mm wider
+          all round (`LG_SEAT_EDGE`), plate 5 mm (`fore_gear_backing_plate_*.stl`): 5.0, 4.4 and 3.8,
+          about 1 oz (28 g) more than the old design; the ledger rises 1.3 oz (38 g) because the old
+          plate was never booked. The hull's 3.8 is a sharp corner of the stale
+          gear opening: radius it at the S48 recut and re-run. The wider pad trims slightly round the
+          wing root flange, chin shelf and foam formers.
+    - [ ] `tools/generate_lg_bays.py` and `tools/landing_gear_bay_function.py` stop with KeyError
+          'payload' in `cargo_bulkhead_context.build()` (on main before this change).
 - [ ] **LG-02 Bay mounting integration** — 4 bay plates (2 fore + 2 aft,
     mirrored cant) onto the cargo-shell flanks: 4× M3 through-bolts + printed
     internal backing plates on the 2 mm wall, flank-conforming spacer or
@@ -770,8 +788,11 @@ Derivation: `docs/LANDING_GEAR_ANALYSIS.md` §4.8. Gate:
     the vertical CG *and* the skid backstop both rise 41.9 mm, and the CG already
     sits only 23.5 mm forward of the aft foot line (86% of wheelbase). The
     published "≈12° to skid contact" was computed at the shorter leg.
-    **BLOCKED on an input that does not exist: the aircraft's vertical CG station
-    in hull frame.** Record it first, then re-derive. **BLOCKS first flight.**
+    **RE-DERIVED 2026-12-28 with the aft gear moved** (`tools/gear_tip_over.py`, CG from the
+    ledger, level ground, static, worst loaded case): nose 38.0°, tail 35.0° (was 30.8°), side 36.2°
+    (was 36.6°); skid tips touch at 27.4° nose-up (was 25.8°), before the tail tip-over. A nozzle
+    touches at 12.3° of roll with the nacelles upright. Open: owner acceptance, slope and touchdown
+    speed limits. **BLOCKS first flight.**
 
 - [ ] **LG-30 Ground effect and FOD at the as-flown hover height.** At the
     3.0 in gear with 30 mm flaps the nozzle exit sits ≈42 mm above the deck —

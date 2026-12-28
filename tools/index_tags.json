@@ -3283,6 +3283,60 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "landing-gear",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "landing-gear",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "landing-gear",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "landing-gear",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "landing-gear",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "landing-gear",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-port.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -11454,7 +11508,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (292 items)",
+      "description": "Bill of materials, CSV (293 items)",
       "tags": [
         "bom",
         "specification"
@@ -11462,7 +11516,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (280 items)",
+      "description": "Bill of materials, JSON (281 items)",
       "tags": [
         "bom",
         "specification"
@@ -12799,6 +12853,20 @@
       "archived": false
     },
     "docs/figures/brief_h6_wire_route.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h7_joint.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h7_tip_over.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18539,6 +18607,27 @@
       ],
       "archived": false
     },
+    "tools/aft_gear_joint.py": {
+      "description": "Aft landing-gear mount across the forward / middle hull joint (TILT-GEAR).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/aft_gear_joint_fe.py": {
+      "description": "Voxel stress check of the aft gear joint tab (TILT-GEAR, port side).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/aft_gear_joint_render.py": {
+      "description": "Pictures of the moved aft landing gear and its hull joint (TILT-GEAR).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/aft_section_mass_audit.py": {
       "description": "aft_section_mass_audit.py -- measured geometry and mass baseline of the middle",
       "tags": [
@@ -18858,7 +18947,7 @@
       "archived": false
     },
     "tools/cargo_duct_layout_fit.py": {
-      "description": "Python script",
+      "description": "cargo_duct_layout_fit.py -- the sealed cargo bay as the tail EDF's air duct, with its",
       "tags": [
         "build-tooling"
       ],
@@ -19125,6 +19214,13 @@
       ],
       "archived": false
     },
+    "tools/fore_gear_mount_fe.py": {
+      "description": "Voxel stress check of the fore landing-gear mount (LG-H7, port side).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/frame_inventory.py": {
       "description": "Inventory every airframe file that carries hull-frame coordinates (datum migration U2).",
       "tags": [
@@ -19148,6 +19244,13 @@
     },
     "tools/gear_box_hull_merge.py": {
       "description": "Fuse the canonical landing-gear box into the one-piece forward hull as SKIN.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/gear_tip_over.py": {
+      "description": "gear_tip_over.py -- static tip-over angles of the parked aircraft on the 3.0 in gear (LG-29).",
       "tags": [
         "build-tooling"
       ],
@@ -21178,6 +21281,8 @@
       "docs/figures/brief_h6_spines.png",
       "docs/figures/brief_h6_stern.png",
       "docs/figures/brief_h6_wire_route.png",
+      "docs/figures/brief_h7_joint.png",
+      "docs/figures/brief_h7_tip_over.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -22662,6 +22767,12 @@
       "airframe/stls/fuselage/head_shell24.stl",
       "airframe/stls/fuselage/head_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/inara_access_cover.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_port.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_port.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_port.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-port.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_r6_1_5in_hull_legs.stl",
@@ -23086,6 +23197,12 @@
       "airframe/stls/fuselage/head_shell24.stl",
       "airframe/stls/fuselage/head_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/inara_access_cover.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_port.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_port.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_port.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-port.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_r6_1_5in_hull_legs.stl",
@@ -23564,6 +23681,12 @@
       "airframe/landing-gear/HANDOFF.md",
       "airframe/landing-gear/TODO.md",
       "airframe/landing-gear/WBS.md",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_port.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_notch_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_port.stl",
+      "airframe/stls/fuselage/landing-gear/aft_gear_joint_tab_stbd.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_port.stl",
+      "airframe/stls/fuselage/landing-gear/fore_gear_backing_plate_stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-port.stl",
       "airframe/stls/fuselage/landing-gear/lg_a1b_housing_fore-stbd.stl",
       "airframe/stls/fuselage/landing-gear/lg_r6_1_5in_hull_legs.stl",
@@ -25542,6 +25665,9 @@
       "tools/_clf_shift.py",
       "tools/add_board_notices.py",
       "tools/add_landing_gear_bosses.py",
+      "tools/aft_gear_joint.py",
+      "tools/aft_gear_joint_fe.py",
+      "tools/aft_gear_joint_render.py",
       "tools/aft_section_mass_audit.py",
       "tools/aft_skin_thinning_study.py",
       "tools/airframe_interface_census.py",
@@ -25623,10 +25749,12 @@
       "tools/fdm_materials.py",
       "tools/fdm_whatif.py",
       "tools/flight_envelope_endurance.py",
+      "tools/fore_gear_mount_fe.py",
       "tools/frame_inventory.py",
       "tools/fuselage_feed_route.py",
       "tools/gear_box_concept_fit.py",
       "tools/gear_box_hull_merge.py",
+      "tools/gear_tip_over.py",
       "tools/gen_bay_a_fwd_mounts.py",
       "tools/gen_build_guide_cards.py",
       "tools/gen_cargo_void_formers.py",

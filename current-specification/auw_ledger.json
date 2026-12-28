@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89405803.067123,
-   "T_W": 0.906175,
+   "I_pitch_gmm2": 89693398.158852,
+   "T_W": 0.900332,
    "cg": [
-    -0.032466,
-    349.303361,
-    154.027849
+    -0.032257,
+    349.213715,
+    153.856638
    ],
-   "k_pitch_mm": 113.79229,
-   "mass_g": 6904.624018
+   "k_pitch_mm": 113.607112,
+   "mass_g": 6949.434086
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 89794848.948687,
-   "T_W": 0.893366,
+   "I_pitch_gmm2": 90083100.219228,
+   "T_W": 0.887687,
    "cg": [
-    -0.032008,
-    348.870766,
-    154.522199
+    -0.031804,
+    348.785129,
+    154.35025
    ],
-   "k_pitch_mm": 113.230728,
-   "mass_g": 7003.624018
+   "k_pitch_mm": 113.051243,
+   "mass_g": 7048.434086
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87257045.104136,
-   "T_W": 0.923264,
+   "I_pitch_gmm2": 87554558.510733,
+   "T_W": 0.9172,
    "cg": [
-    -0.033079,
-    349.187724,
-    157.990123
+    -0.032861,
+    349.097158,
+    157.789678
    ],
-   "k_pitch_mm": 113.471592,
-   "mass_g": 6776.824018
+   "k_pitch_mm": 113.290938,
+   "mass_g": 6821.634086
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94803190.942694,
-   "T_W": 0.920819,
+   "I_pitch_gmm2": 95094336.894983,
+   "T_W": 0.914786,
    "cg": [
-    -0.032991,
-    340.915224,
-    158.261238
+    -0.032775,
+    340.879095,
+    158.059544
    ],
-   "k_pitch_mm": 118.11971,
-   "mass_g": 6794.824018
+   "k_pitch_mm": 117.912784,
+   "mass_g": 6839.634086
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094803,
-  "I_lbm_in2": 323.959064,
+  "I_kg_m2": 0.095094,
+  "I_lbm_in2": 324.953961,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.650382
+  "k_pitch_in": 4.642236
  },
  "rows_hover": [
   {
@@ -681,26 +681,50 @@
   },
   {
    "cg": [
-    73.5,
-    403.9,
-    128.2
+    71.9,
+    419.9,
+    127.8
    ],
    "kind": "PRINT",
-   "mass_g": 15.76,
+   "mass_g": 16.05,
    "name": "lg_r6_3_0in_bay_aft-port",
    "ref": "PRINT-LG-BAY-PLATE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
    "cg": [
-    -73.5,
-    403.9,
-    128.2
+    -71.9,
+    419.9,
+    127.8
    ],
    "kind": "PRINT",
-   "mass_g": 15.76,
+   "mass_g": 16.05,
    "name": "lg_r6_3_0in_bay_aft-stbd",
    "ref": "PRINT-LG-BAY-PLATE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    46.1,
+    284.7,
+    137.3
+   ],
+   "kind": "PRINT",
+   "mass_g": 10.61,
+   "name": "fore_gear_backing_plate_port",
+   "ref": "PRINT-LG-BACKPLATE-FORE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    -46.1,
+    284.7,
+    137.3
+   ],
+   "kind": "PRINT",
+   "mass_g": 10.61,
+   "name": "fore_gear_backing_plate_stbd",
+   "ref": "PRINT-LG-BACKPLATE-FORE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
@@ -718,14 +742,14 @@
   {
    "cg": [
     0.0,
-    422.7,
+    439.2,
     80.0
    ],
    "kind": "PRINT",
    "mass_g": 85.75,
    "name": "lg_r6_3_0in_leg_frame",
    "ref": "PRINT-LG-LEG-FRAME-3.0IN",
-   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: aft legs, midway hip Y 100 -> foot Y 135"
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station ESTIMATE: aft legs, hip Y 422.2 -> foot Y 459.7"
   },
   {
    "cg": [
@@ -742,14 +766,14 @@
   {
    "cg": [
     0.0,
-    440.7,
+    457.2,
     2.0
    ],
    "kind": "PRINT",
    "mass_g": 14.93,
    "name": "lg_r6_common_foot",
    "ref": "PRINT-LG-FOOT",
-   "source": "MEASURED mesh x DuraForm PA11 Black 1.03 g/cc; station foot station Y_FOOT_AFT (landing_gear_r6_sizing)"
+   "source": "MEASURED mesh x DuraForm PA11 Black 1.03 g/cc; station foot station Y_FOOT_AFT + 16.5 mm (Brief H7)"
   },
   {
    "cg": [
@@ -2601,6 +2625,30 @@
   },
   {
    "cg": [
+    0.0,
+    283.0,
+    125.0
+   ],
+   "kind": "GAP",
+   "mass_g": 17.0,
+   "name": "Fore gear collars, 5 mm wider all round",
+   "ref": "GAP",
+   "source": "ESTIMATE: 7.9 cm3 a side (tools/fore_gear_mount_fe.py, LG-H7) until the S48 recut; fore bay plate origin"
+  },
+  {
+   "cg": [
+    0.0,
+    432.5,
+    127.0
+   ],
+   "kind": "GAP",
+   "mass_g": 10.0,
+   "name": "Aft gear joint tabs, net of wall and backing plate",
+   "ref": "GAP",
+   "source": "ESTIMATE: tools/aft_gear_joint.py volumes; tab Y 418-447"
+  },
+  {
+   "cg": [
     188.7,
     376.9,
     146.5
@@ -2913,18 +2961,6 @@
   },
   {
    "cg": [
-    0.0,
-    640.0,
-    165.2
-   ],
-   "kind": "GAP",
-   "mass_g": 4.0,
-   "name": "Tail trim weight",
-   "ref": "GAP",
-   "source": "SIZED: brings the hover CG 0.008 in (0.2 mm) inside the window with the pack hatch booked (tools/hover_trim_rcs.py); re-size after every mass change; rear-cone ballast provision (R34)"
-  },
-  {
-   "cg": [
     -4.2,
     346.5,
     217.2
@@ -2962,9 +2998,9 @@
  ],
  "subtotals_hover_g": {
   "BOM": 2380.716857,
-  "GAP": 422.6984,
+  "GAP": 445.6984,
   "NACELLE": 2104.088945,
-  "PRINT": 1869.319815
+  "PRINT": 1891.129883
  },
  "thrust_gf": 6256.8,
  "unclassified": []

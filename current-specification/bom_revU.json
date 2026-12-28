@@ -1503,13 +1503,26 @@
       "Description": "lg_r6_common_bay.stl — Landing gear bay mounting plate (shared 1.5in/3.0in variants)",
       "Category": "Printed Part",
       "Qty": "4",
-      "Unit_Mass_g": "15.8",
-      "Total_Mass_g": "63.2",
+      "Unit_Mass_g": "16",
+      "Total_Mass_g": "64",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5g. One per corner, 4 corners; mounts on the sponson 25° panel per LG sponson-wells finding, not the cargo flank. Mass from docs/LANDING_GEAR_ANALYSIS.md section 11.4 (line 780). Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 16.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev T5g. One per corner, 4 corners; mounts on the sponson 25° panel per LG sponson-wells finding, not the cargo flank. Mass from docs/LANDING_GEAR_ANALYSIS.md section 11.4 (line 780). Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 15.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+    },
+    {
+      "Ref": "PRINT-LG-BACKPLATE-FORE",
+      "Description": "fore_gear_backing_plate_{port,stbd}.stl — fore gear mount backing plate, inside the hull, 0.2 in (5 mm)",
+      "Category": "Printed Part",
+      "Qty": "2",
+      "Unit_Mass_g": "10.6",
+      "Total_Mass_g": "21.2",
+      "Supplier": "In-house 3D print",
+      "Supplier_PN_or_Search": "PA12-CF20",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "LG-H7 (2026-12-28): under the fore gear bay nuts, one per side. 0.2 in (5 mm) wider all round than the bay flange. The earlier 4 mm plate (owner 2026-10-10) had no BOM row or mesh. Stress: tools/fore_gear_mount_fe.py."
     },
     {
       "Ref": "PRINT-LG-FOOT",

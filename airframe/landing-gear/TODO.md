@@ -24,6 +24,7 @@
 → full detail: `WBS.md` §1.1.4.3
 
 - [ ] LG-BAYGEN-01 (open 2026-12-12, Theme H; owner
+- [ ] LG-H7 — aft gear 0.65 in (16.5 mm) aft (owner 2026-12-28; Brief H7)
 - [ ] LG-02 Bay mounting integration — 4 bay plates (2 fore + 2 aft…
 
 ##### 1.1.4.4 *Canonical Foot*

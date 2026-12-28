@@ -72,6 +72,9 @@ X0, X1, Z0, Z1 = -100.0, 100.0, 70.0, 290.0
 BAY_Y0, BAY_Y1 = 288.0, 432.0  # the bay stations gated for free area (aft of the ramp fairing)
 STATION_STEP = 4.0
 MAX_CLOSE = 4  # mm: seams narrower than about twice this are closed when finding the cavity
+# The aft gear moved 0.65 in aft on 2026-12-28; the published hull keeps its old gear opening,
+# uncovered in this Y band, until the S48 recut.  Bridge it there only.  Delete at S48.
+OLD_GEAR_OPENING, OLD_GEAR_CLOSE = (381.0, 393.0), 8
 SEED_XZ = (0.0, 150.0)  # inside the bay at every station
 
 # --- fixed by the owner, the plan or a cited document -----------------------------------------
@@ -279,7 +282,8 @@ def cavity(y: float):
     spar_plug(w, y)
     w1 = ndimage.binary_dilation(w, iterations=1)
     seed = _ij(*SEED_XZ)
-    for it in range(1, MAX_CLOSE + 1):
+    old_opening = OLD_GEAR_OPENING[0] <= y <= OLD_GEAR_OPENING[1]
+    for it in range(1, (OLD_GEAR_CLOSE if old_opening else MAX_CLOSE) + 1):
         wd = ndimage.binary_dilation(w, iterations=it)
         inside = ndimage.binary_fill_holes(wd) & ~wd
         lab, _ = ndimage.label(inside)

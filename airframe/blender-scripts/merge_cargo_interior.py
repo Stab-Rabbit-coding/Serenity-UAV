@@ -843,6 +843,7 @@ LG_PLATE_Z0 = 12.0          # plate origin above the hip, leg-local
 BAY_STANDOFF = {"fore": 12.6, "aft": 5.4}   # skin standoff, post-recess
 
 LG_SEAT_D = 8.0             # mm, collar depth inboard of the flange (bolt bite)
+LG_SEAT_EDGE = {"fore": 5.0, "aft": 0.0}   # mm, collar past the flange (LG-H7, fore_gear_mount_fe)
 LG_FIT_CLR = 0.4            # mm, assembly clearance on the rebate and aperture
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
@@ -865,7 +866,7 @@ LG_PANEL_N = {"port": np.array([0.901, 0.015, -0.433]),
 LG_CORNERS = [
     # R2; R1 hips (-114.90/-224.90, -16.00, 38) and (-92.24/-247.56, 99.96, 38)
     ("fore-port", 54.95, 289.70, 118.0, -65.0, "fore"),   # 2026-11-01 was -22.4 (fore feet toward the bow)
-    ("aft-port", 77.61, 405.66, 118.0, 28.0, "aft"),
+    ("aft-port", 77.61, 422.16, 118.0, 28.0, "aft"),
 ]
 # 2026-11-01: starboard rows DERIVED as the exact mirror of port about X_CL
 # (x -> 2 X_CL - x, az -> 180 - az).  They were typed -55.05 / -77.71: the R1
@@ -1621,9 +1622,10 @@ def lg_bay_features(shell_tm, envelope_tm=None):
         # BHD-02 conforming seat: a skin-following layer T..T+LG_SEAT_D deep.
         env_man = to_man(envelope_tm) if (LG_CONFORM and envelope_tm is not None) else None
         if env_man is not None:
+            edge = LG_SEAT_EDGE[station]
             collar_raw = from_man(lg_skin_layer(
-                env_man, org, ex, ey, ez, BAY_PLATE_WB, BAY_PLATE_W,
-                BAY_PLATE_ZB0, zb1, BAY_PLATE_T, BAY_PLATE_T + LG_SEAT_D))
+                env_man, org, ex, ey, ez, BAY_PLATE_WB + 2 * edge, BAY_PLATE_W + 2 * edge,
+                BAY_PLATE_ZB0 - edge, zb1 + edge, BAY_PLATE_T, BAY_PLATE_T + LG_SEAT_D))
         else:
             collar_raw = _plate_trap(org, ex, ey, ez,
                                      BAY_PLATE_WB, BAY_PLATE_W,
