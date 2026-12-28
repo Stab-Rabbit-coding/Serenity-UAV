@@ -12728,7 +12728,49 @@
       ],
       "archived": false
     },
-    "docs/figures/brief_h6_antennas.png": {
+    "docs/figures/brief_h6_coverage.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_ground.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_nose.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_overview.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_spines.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_stern.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_wire_belly_fin.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18606,7 +18648,21 @@
       "archived": false
     },
     "tools/brief_h6_antenna_fig.py": {
-      "description": "brief_h6_antenna_fig.py -- the candidate TACCO antenna stations drawn on the forward hull.",
+      "description": "brief_h6_antenna_fig.py -- label the Brief H6 renders and draw coverage, link and ground figures.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h6_coverage.py": {
+      "description": "brief_h6_coverage.py -- which headings each Brief H6 antenna station can see past the hull.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h6_render.py": {
+      "description": "brief_h6_render.py -- render the Brief H6 antenna stations on the real hull meshes.",
       "tags": [
         "build-tooling"
       ],
@@ -21069,7 +21125,13 @@
       "docs/figures/brief_h5.json",
       "docs/figures/brief_h5_fe.json",
       "docs/figures/brief_h5_six_checks.png",
-      "docs/figures/brief_h6_antennas.png",
+      "docs/figures/brief_h6_coverage.png",
+      "docs/figures/brief_h6_ground.png",
+      "docs/figures/brief_h6_nose.png",
+      "docs/figures/brief_h6_overview.png",
+      "docs/figures/brief_h6_spines.png",
+      "docs/figures/brief_h6_stern.png",
+      "docs/figures/brief_h6_wire_belly_fin.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -25454,6 +25516,8 @@
       "tools/brief_h5_fig.py",
       "tools/brief_h5_pack_access.py",
       "tools/brief_h6_antenna_fig.py",
+      "tools/brief_h6_coverage.py",
+      "tools/brief_h6_render.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_het_vs_qx.py",
       "tools/brief_j_aft_lug_fig.py",

@@ -673,169 +673,161 @@ Two cycles, each by an independent reader with fresh context.
 Regenerate: `tools/brief_h5_fe.py closed closed+ full+ full_frame+ full_keyed+ one_frame+ one_keyed+`, then
 `tools/brief_h5_pack_access.py`, then `tools/brief_h5_fig.py`.
 
-## Brief H6 — Where the TACCO and 49 MHz antennas go (2026-12-28)
+## Brief H6 — Where the antennas go (2026-12-28, rewritten 13:20Z)
 
 > [!WARNING]
 > **ENGINEERING REVIEW REQUIRED.** This brief is not a substitute for a qualified engineer. A qualified person shall review every result before it is applied to a system that carries risk to life or safety.
 
-**Status: DRAFT — UNDER REVIEW.** The fresh-context adversarial review has not run (no reviewer was authorized in this thread). Treat every recommendation below as unreviewed.
+**Status: DRAFT — UNDER REVIEW.** The fresh-context adversarial review has not run. This text replaces the earlier H6 drafts, which had errors listed at the end.
 
-**Question (BAYA-FWD-11).** Where do the 915 MHz (mLRS), 2.4 GHz (ZigBee) and 5 GHz (Wi-Fi) TACCO antennas go, and where does the 49 MHz wire run? No airborne antenna part is in `current-specification/bom_revU.csv`. If nothing is decided, the three MMCX leads cannot be cut to length and the hull cannot be closed.
+**Question (BAYA-FWD-11).** Where do the 915 MHz, 2.4 GHz, 5 GHz and 49 MHz antennas go without changing the look of the ship? Until this is settled the coax leads cannot be cut.
 
-**Already in force.** No antenna on either roof hatch (Reep). Skin stays 0.079 in (2.0 mm) interim (2026-12-27). Brief H5 rule: place any fin aft of Y 12.6 in (320 mm). Look for canonical spots first (Reep 2026-12-28 11:57Z). 49 MHz wire runs on the flanks (WBS 2026-06-22).
+**Bottom line.** Every band fits inside, or in line with, a feature the ship already has. The one visible choice is how far the two 915 MHz spines stick out. Recommended: the short spine, 0.7 in (18 mm) past today's tip.
 
-![Antenna stations rendered on the forward hull](figures/brief_h6_antennas.png)
+**Already decided by the owner (2026-12-28).** No dorsal fin. The 915 MHz antennas become spines, level and pointing aft. The 49 MHz wire runs level along the skin. The ground side turns to match. The 2.4 and 5 GHz spots shall not break canon. Earlier rule: no antenna on either roof hatch.
 
-*Figure: top and port views of `head_cargo_shell24_2mm_merged_hatch.stl`. Regenerate with `python3 tools/brief_h6_antenna_fig.py` (needs the hull tarballs unpacked). Envelopes only.*
+![All antenna stations on the hull](figures/brief_h6_overview.png)
 
-### Canonical spots examined
+### The plan
 
-| Spot | Where (measured on the hull mesh) | Verdict |
+| No. | Band | Station (hull frame) | What changes to the eye |
+|---|---|---|---|
+| 1 | 915 MHz, mLRS | Fifth spine, port and starboard: X ±1.68 in (±42.6 mm), Z 9.83 in (249.8 mm). Port for Shepherd, starboard for River | Spine 0.7 in (18 mm) longer (short) or 2.3 in (59 mm) longer (full) |
+| 2 | 49 MHz | Both flanks, Y 5.1–22.8 in (130–580 mm), 21 in (537 mm) of wire each | A thin wire line |
+| 3 | 2.4 GHz, Shepherd | Lower port nose probe | Nothing |
+| 4 | 5 GHz, Shepherd | Fork-shaped port nose probe | Nothing |
+| 5 | 2.4 GHz, River | Inside the port stern skid tip | Nothing |
+| 6 | 5 GHz, River | Inside the starboard stern skid tip | Nothing |
+| Spare | 2.4 or 5 GHz | Spike of the starboard nose dish | Nothing |
+
+Shepherd's TACCO sits in the head at Y 2.4–4.7 in (62–120 mm) and River's in the cargo section at Y 15.1–16.5 in (384–419 mm) [`docs/BAY_A_FWD_LAYOUT.md` §2, `docs/CARGO_SECTION_LAYOUT.md`], so each set of antennas is on the same end of the ship as its radio, except River's 915 MHz lead, which runs forward to the head.
+
+**The key change: carbon-free plastic at the antennas.** The probes, the tip of each skid and the spines are printed in plastic with no carbon fiber instead of PA12-CF20. PETG (already in the BOM) suits the probes and spines; the skid tips need a tougher grade. The 2.4 and 5 GHz antennas then do not have to work through the carbon skin, whose loss nobody has measured.
+
+### 915 MHz spines
+
+![Spine lengths](figures/brief_h6_spines.png)
+
+The row on the back of the head has six spines a side. The two pairs nearest the centerline are on the Bay A hatch lid and the third pair is on its flange (flange edge X ±1.30 in (33 mm)), so they are ruled out. The fourth pair is 0.12 in (3 mm) from the flange. The fifth is the first with working room, 0.38 in (9.6 mm).
+
+| | Short | Full |
 |---|---|---|
-| S, spine row on the back of the head | Y 11.6–12.4 in (295–315 mm), arc over X ±1.8 in (±45 mm), about 0.16 in (4 mm) tall (height-scan heuristic, unverified) | Too small to carry an antenna; keep as the canonical landmark and place the fin aft of it |
-| H, spines beside the pack hatch | Y 3.3–4.3 in (84–110 mm), about 0.55 in (14 mm) rise | Beside the hatch and a short ground plane; not used |
-| Existing dorsal fin A | 0.79 × 0.16 × 1.38 in (20 × 4 × 35 mm), Y about 13.0 in (330 mm) | Unplaced until now; aft of the spines and past the Brief H5 limit |
+| Wire length | 1.6 in (41 mm) with a loading coil in the root | 3.2 in (82 mm), a quarter wave |
+| Past today's tip | 0.7 in (18 mm) | 2.3 in (59 mm) |
+| Gap to the roof behind the spine | 0.29 in (7.4 mm) or more | 0.24 in (6.1 mm) or more |
+| Signal cost | 10 dB, ASSUMED, no source found | Reference |
+| Margin at 1 nmi (1.9 km), 19 Hz | 23 dB | 33 dB |
 
-### Options
+Each spine is only half an antenna. The other half, a wire about 3.2 in (82 mm) long, runs forward from the root in the filled skin slot the owner described. It shall be insulated from the carbon skin.
 
-- **A — all three outside on the dorsal fin.** 2.4/5 GHz on the fin as it is. 915 MHz needs a longer fin (A2, 3.5 in (90 mm) long, 0.16 in thick) to carry a flat patch; the Ezurio FlexPIFA EFB9020A3S-15MHF1 is 3.5 × 1.6 × 0.24 in (88 × 40 × 6.2 mm).
-- **B — 915 MHz inside the roof, 2.4/5 GHz on the fin.** Patch under the roof at Y about 12.9 in (328 mm). Clearance against the N2/N4 hangers and feeds is NOT checked.
-- **C — 915 MHz at a tail-end station** aft of Y 17.2 in (436 mm), 2.4/5 GHz on the fin. Adds a long coax run past the GNSS cups.
-- **D — measure a PA12-CF20 coupon first**, then choose A, B or C. Delays the hull close until the coupon is printed and measured.
+### 2.4 and 5 GHz, nose
 
-### Checks (avionics set plus canonical shape)
+![Nose probes](figures/brief_h6_nose.png)
 
-| Check | A | B | C | D |
-|---|---|---|---|---|
-| Electrical (RF) | Clear air path; no skin loss | Skin loss unquantified (see below) | Clear air path; longer coax, loss not computed | Closes the unknown |
-| Function | 88 mm patch does not fit the 20 mm fin, so A2 is required | Patch fits under the roof by envelope | Fits by envelope | As chosen |
-| Structural | Longer fin is a new bonded cantilever; not analyzed | None added | New station mount; not analyzed | None until chosen |
-| Interactions | Fin sits aft of S and forward of the GNSS cups (Y 393–431 mm) | Hangers/feeds unchecked | Near tail SMA stations | n/a |
-| Weight and balance | Not computed | Not computed | Not computed | Not computed |
-| Harness/mounting fit | Three MMCX jacks, short leads | Short lead for 915 | Longest lead | n/a |
-| Thermal | No effect expected (ASSUMED) | Patch in the closed roof; not assessed | No effect expected (ASSUMED) | n/a |
-| Canonical shape | A: none. A2: changes the fin outline | None outside | Adds an external station | n/a |
+The lower probe is a straight rod 0.04–0.11 in (1.0–2.7 mm) thick from Y 0.2 to 1.6 in (5–40 mm), long enough for a 2.4 GHz quarter wave of 1.2 in (31 mm). The wire has to be thin at the forward end. The fork holds about 0.73 in (18.6 mm) of wire. A 5.5 GHz half wave is 1.07 in (27 mm), so the fork is short and needs tuning on the bench. Its upright bar is the only upright antenna on the ship, which is why it covers dead ahead.
 
-**RF through the skin (cited).** The only source found is Polymers 2023 (PMC10748082): a 2 mm printed Markforged Onyx (chopped carbon nylon) sample, 0.03–3 GHz, with no continuous fiber. It reports loss "below 10 dB" over the full range and gives no figure at 915 MHz or 2.4 GHz and nothing at 5 GHz. PA12-CF20 was not measured. Range scales as 10^(loss/20): 3 dB leaves 0.71 of range, 6 dB leaves 0.50, 10 dB leaves 0.32. The 10 dB figure is an upper bound, not a measurement of our skin.
+### 2.4 and 5 GHz, stern
 
-**Verified part data.** Ezurio FlexPIFA: 902–928 MHz, peak gain −0.1 dBi, efficiency better than −3.6 dB, characterized on 1.5 mm polycarbonate. Abracon ACAR0301-SW2: chip antenna, 2.4/5 GHz, needs a matched PCB. Taoglas GW.71.5153: external hinged dipole, 2.4 GHz efficiency 72.7–77.6 %, 5 GHz up to 82.3 %. Shortlist: `/mnt/project-files/theme-h/antennas/BAYA-FWD-11-antenna-shortlist.md`. Nothing is ordered.
+![Stern skid tips](figures/brief_h6_stern.png)
 
-### 49 MHz wire (shown as E, not part of the choice)
+The skid tips are hollow, about 0.47 × 0.55 in (12 × 14 mm) inside at Y 25.4 in (645 mm). A 2.4 GHz dipole (2.4 in (61 mm)) and a 5.5 GHz dipole (1.07 in (27 mm)) both fit inside. They hang low at both stern quarters.
 
-Per the WBS, two flank wires with posts at 4.7 in (120 mm) and 22.8 in (580 mm) from the nose. The shoulder height is still unset (`rcrs49_wire_post.scad` header), so E is drawn at the widest point, Z 8.6 in (217 mm), as an ASSUMPTION. The WBS recommends Z of at least 2.6 in (65 mm) in the door span; that door is retired, so the rule needs recheck. A 455–620 mm bar or wire is about λ/10 at 49 MHz (λ = 20.1 ft (6.12 m)); the antenna is electrically short and its range is not computed here. Counterpoise (copper wire versus carbon keel) is still the open WBS Step 4 decision.
+> [!CAUTION]
+> The skid tips are the first part aft to touch in a tail strike, at 25.6° nose-up, and shall absorb 6.3 ft·lbf (8.5 J) at that angle [`docs/TAIL_STRIKE_AND_LG_SLS_MATERIALS.md` §0]. That study put a tough nylon without carbon there, so a carbon-free tip fits the intent, but no printed carbon-free grade has been checked against the load. PETG has not been checked either. A hard strike can break the antenna, and any carbon reinforcing rod in the skid shall stop short of it.
 
-### Added 2026-12-28 (owner suggestions, not yet drawn on the figure)
+### 49 MHz wire, the belly patch and the rejected fin
 
-- **F — socket antennas in place of spines.** Two spines become short antennas on sockets. Which spines is open: the back-of-head row S (about 0.16 in (4 mm) tall, Y 11.6–12.4 in (295–315 mm)) or the longer port-side spines at Y 3.1–4.4 in (78–112 mm), Z 9.4–10.2 in (240–258 mm), which are beside the pack hatch (measured by hull point scan). The second set sits next to a roof hatch, so it breaks the no-antenna-near-the-hatch rule unless the owner waives it.
-- **G — replace one or both port nose probes.** The mesh shows two thin probes on the port side only: upper at Z 8.0 in (203 mm), lower at Z 7.8 in (197 mm), each reaching from the nose to about Y 2.0 in (52 mm) (measured by hull point scan; the starboard side has one short pod). They sit forward of the pack bay, away from the hatch, in clear air. They are thin (not yet measured), so an antenna there must match the probe outline to keep the canonical shape. This is the best canonical fit found so far; the part (a 2.4/5 GHz whip or a 915 MHz loaded whip) is not selected.
-- **E revised — 49 MHz wire run along the skin.** Owner prefers the wire along the skin. A groove or surface-bonded wire on each flank removes the posts and the door-swing rule; it is still short against λ and its range is not computed. Shoulder height and counterpoise remain open.
+![49 MHz wire, belly patch and fin](figures/brief_h6_wire_belly_fin.png)
 
-### Owner placements 2026-12-28 12:39Z, checked against the hull mesh
+**49 MHz.** A wavelength is 19.7 ft (6.0 m), so 21 in (537 mm) is about 1/11 of a wave and is a weak antenna. Worse, a wire lying on a conducting surface nearly cancels itself (textbook result, no source verified here). If the carbon skin conducts, a wire flat on it may hardly radiate. The resistance test in the coupon plan answers this first. If it conducts, the wire needs standoffs. 47 CFR §15.203 prohibits a standard antenna connector on this link [REF-FCC-003], so the wire is permanently attached.
 
-- **Probes (G):** confirmed. Mesh points at X 0.6–1.4 in (15–35 mm), Y 0.2–2.4 in (5–60 mm), Z 7.6–8.3 in (192–212 mm). The owner also notes they have a clear view from below; the dorsal fin is shadowed by the hull from the ground station, so the fin stays withdrawn.
-- **Center spines near X 0, Y 110, Z 260 (F):** not found at that point. On the published hull with the hatch (`head_cargo_shell24_2mm_merged_hatch.stl`) the roof at X 0, Y 110 is the open pack-hatch cut (top at Z 7.4 in (187 mm)). On the hull without the hatch the roof there is Z 11.0 in (280 mm), not 260. X 0, Y 110 also lies inside the pack hatch (Y 60–137, X ±27), which the "no antenna on a hatch" rule excludes. Whether the spines are on the hatch lid, and whether the rule is waived, is open.
+**Belly patch (owner's idea).** The fixed belly ring at Y 18.7 in (474 mm) is flat and does not come off with the belly panel. A patch there looks straight down. It works well when the ship is nearly overhead and poorly at range: with the ground station 10° below the ship, no heading is within 10 dB of its best. It is a good addition, not a replacement for the skid tips.
 
-### Spine clearance and polarization of the horizontal 915 MHz spines (2026-12-28)
+### Which way each antenna can see
 
-**Clearance (height scan of the hatch hull only, not a solid-model check).** Roof heights beside the hatch at Y 3.3–4.1 in (84–105 mm): port |X| 1.4 in (36 mm) reaches Z 10.2 in (259 mm), and |X| 1.9 in (48 mm) reaches Z 9.6 in (243 mm). The starboard side has a feature at |X| 1.9–2.1 in (48–54 mm) reaching Z 10.1 in (256 mm) that the port side lacks, so the spines are not mirror images. The scan cannot give each spine's true length or tip. A horizontal 3.2 in (82 mm) element starting at Y 3.8 in (97 mm) ends near Y 7.0 in (179 mm), inside the roof strakes' Y span (165–230 mm) and 0.5 in (13 mm) inboard of their X ±63 mm. Strake and hatch-frame clearance stay unmeasured.
+![Coverage by heading](figures/brief_h6_coverage.png)
 
-**Polarization.** A horizontal element is horizontally polarized. Against a vertical ground antenna the two are cross-polarized. Cited: loss follows 20·log(cos θ), 45° off costs up to 3 dB, near 90° costs more than 20 dB ([Interference Technology, antenna polarization measurements](https://interferencetechnology.com/antenna-polarization-measurements/)); the loss factor is |ê₁·ê₂|² ([University of Toronto ECE422 notes](https://www.waves.utoronto.ca/prof/svhum/ece422/notes/12-friiseffects.pdf)). A dipole-type element also has a null along its own axis (textbook result; no source verified here), so an aft-pointing spine is weak dead astern and strong abeam. Simplest fixes: tilt the ground antenna 45° (up to 3 dB against either polarization, per the first source) or use a circularly polarized ground antenna (about 3 dB against a linear one, per a patent description, not a standard; verify). Aircraft bank also changes θ in flight; not computed. The 915 MHz link margin with the ground antenna is not computed here.
+Share of headings within 10 dB of best, level flight, hull shadow counted as total loss (`tools/brief_h6_coverage.py`):
 
-### Antenna root mounting (owner direction 12:48Z)
+| Ground station below the ship by | 5° | 10° | 20° | 30° | 45° |
+|---|---|---|---|---|---|
+| 915 MHz, one spine | 40% | 40% | 42% | 40% | 35% |
+| 915 MHz, both spines | 69% | 71% | 75% | 71% | 50% |
+| 2.4 GHz, nose probe and skid | 82% | 90% | 100% | 100% | 100% |
+| 5 GHz, fork and skid | 100% | 100% | 100% | 100% | 100% |
+| Belly patch | 0% | 0% | 100% | 100% | 100% |
+| Dorsal fin (rejected) | 92% | 81% | 64% | 31% | 0% |
 
-The root of each antenna may sit partly in a slot cut into the skin, covered by an epoxy. The skin is 0.079 in (2.0 mm), so the slot leaves less than that under the root; slot depth, remaining wall, bond strength and the epoxy are not yet chosen or tested. Open items: an epoxy near the feed point shifts the tuning (dielectric loading, not computed); a rigid whip in a shallow slot is a peel and bending load on a printed skin; and the spine socket idea (removable) differs from a bonded root (not removable). Needs a bond coupon, like the open 99 psi bay-A bond item, before it is accepted.
+- 915 MHz is weak dead ahead and dead astern, and so is the 49 MHz wire, because both lie fore and aft. The 2.4 and 5 GHz sets cover those headings.
+- The owner's point about the fin holds when the ship is high and close. At shallow angles the fin sees more headings than the spines do.
+- Both spines matter: one alone covers 40%.
 
-### Solid clearance check and ground reference (2026-12-28, measured on the hatch hull)
+### Range
 
-**Clearance (measured).** A 0.12 in (3 mm) rod (diameter ASSUMED), 3.2 in (82 mm) long, flat and pointing aft from a root at X ±2.0 in (±50 mm), Y 3.8 in (97 mm), one radius above the roof surface there, against 4 million surface samples of `head_cargo_shell24_2mm_merged_hatch.stl`: port clearance 0.03 in (0.8 mm) at the root, 0.3–0.5 in (7.5–11.6 mm) along the rest, and 0.5 in (11.6 mm) at the tip (Y 169). Starboard clearance is 0.01 in (0.3 mm) at the root and 0.06 in (1.5 mm) at Y 109, then 0.4–0.8 in (11–20 mm). The roof falls away aft, so the rod does not meet the roof strakes (X ±63, Y 165–230) at X ±50. Starboard's higher spine (roof Z 10.1 in (256 mm) to Y 108) crowds the first 0.5 in (12 mm). The sample method resolves about 0.04 in (1 mm), so the root contact is within its noise. The hatch edge is 0.9 in (23 mm) inboard.
+Margins use a 10 dB allowance for a poor heading. Free space only, no ground reflection. Ship antennas are taken as ideal dipoles (2.15 dBi, ASSUMED).
 
-**Ground reference and isolation.** The skin is chopped carbon fiber in nylon, so it may conduct (resistivity unmeasured; no source verified). A quarter-wave element needs a defined ground reference. Do not use the skin as one without measuring it: it may be a lossy, uncontrolled ground. Safer to treat the spine as a dipole, or as a monopole over its own ground, fed by coax that ends at the root. The slot lining shall isolate the root and its coax shield from the skin, with the ground defined by the feed and not by contact with the skin. The 3 mm rod, the dipole option and the lining material are open, and none is verified.
+| Link | 0.1 nmi (0.19 km) | 0.25 nmi (0.46 km) | 0.5 nmi (0.93 km) | 1 nmi (1.9 km) | 2 nmi (3.7 km) |
+|---|---|---|---|---|---|
+| 915 MHz, full spine | 53 dB | 45 dB | 39 dB | 33 dB | 27 dB |
+| 915 MHz, short spine | 43 dB | 35 dB | 29 dB | 23 dB | 17 dB |
+| 2.4 GHz ZigBee | 7 dB | −1 dB | −7 dB | −13 dB | −19 dB |
+| 5 GHz Wi-Fi, 6 Mbit/s | 9 dB | 1 dB | −5 dB | −11 dB | −17 dB |
 
-### Ground station discone idea (owner, 12:52Z)
+So 2.4 and 5 GHz fill the gaps only within about 0.25 nmi (0.46 km) on a poor heading. On a good heading add 10 dB, which reaches about 0.7 nmi (1.3 km). Beyond that, 915 MHz is alone and the ship should not hold its nose or tail on the ground station.
 
-Cited ([Wikipedia, Discone antenna](https://en.wikipedia.org/wiki/Discone_antenna); [MathWorks discone](https://www.mathworks.com/help/antenna/ref/discone.html)): a discone is omnidirectional and vertically polarized, usable over a range up to about 10:1, with cone length a quarter wave at the lowest frequency and a disc about 0.7 of a quarter wave across. Sources disagree on its transmit efficiency against a narrow-band antenna.
+Inputs: mLRS 20 dBm ASSUMED (the chip allows up to 22 dBm, `stm32wle5jc.pdf`) and −112 dBm at 19 Hz ([mLRS repository](https://github.com/olliw42/mLRS)); ZigBee 15 dBm and −85 dBm, Wi-Fi 16 dBm and −82 dBm (Murata `TYPE2EL.pdf` §12, guaranteed limits, so typical units do better; the Wi-Fi module is not finally chosen); ground antennas from the BOM: 9 dBi Yagi less 3.5 dB splitter, 3 dBi, 14 dBi panel; 3 dB for the 45° ground mounting.
 
-**Clash (computed).** 49 to 915 MHz is a ratio of 18.7:1, beyond the cited 10:1, so one discone for both bands is not supported by these sources. For 49 MHz alone, λ is 20.1 ft (6.12 m), the cone would be about 5.0 ft (1.53 m) long and the disc about 3.5 ft (1.07 m) across (computed from the rules above). A discone is vertical; the horizontal 915 MHz spines and a fuselage-run 49 MHz wire are horizontal, so each is cross-polarized to it (loss per the polarization note above, up to more than 20 dB near 90°). Correction: a vertical 49 MHz ground whip is also cross-polarized to a horizontal skin-run wire, so the earlier split did not fix it. **Recommended ground-station plan:** a circularly polarized antenna for 915 MHz (about 3 dB against linear, per a patent description, not a standard; verify), which also tolerates aircraft bank; and a horizontal 49 MHz dipole, about 10 ft (3.06 m) overall (half wave, computed), matching the horizontal wire, set broadside to the flying area because a dipole has a null along its axis (textbook result, no source verified here). Not computed: 49 MHz range, ground reflection effects, and link margin. Open: whether a discone suits the ground station at all, and the root filler. Sources found are weak (vendor listings and patents, no side-by-side RF test): absorbed water (dielectric constant about 81) detunes an antenna; silicone potting can have very small water uptake and polyurethane takes up more ([US 9,660,325](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9660325)); polyurethane potting listings show dielectric constants of 4.1–4.3, one 6.63, and an epoxy listing 4.7 at 10 kHz (not an RF figure). A forum report recommends a low-dielectric RF-rated potting ([Low Power Lab forum](https://lowpowerlab.com/forum/rf-range-antennas-rfm69-library/915mhz-lora-moteino-and-potting/)). Candidate: a silicone filler for tuning stability, with epoxy only as the structural bond away from the feed. Silicone's bond to the skin is unknown. No ranking is verified: bench-test the real root with each filler.
+### Ground side
 
-### Ground station matched to horizontal aircraft elements (owner, 12:56Z)
+![Ground side](figures/brief_h6_ground.png)
 
-Owner direction: the 49 MHz wire and the 915 MHz spines are both horizontal, so the ground side shall be horizontally polarized for both. This supersedes the circular-polarization suggestion above. Plan: a horizontal half-wave dipole for 49 MHz, about 10 ft (3.06 m) overall (computed), broadside to the flying area; for 915 MHz, a directional or patch-type antenna mounted rotated 90° so its polarization is horizontal, or a horizontal dipole (no part chosen). Aircraft bank costs 20·log(cos θ) by the cited formula: 15° 0.3 dB, 30° 1.3 dB, 45° 3.0 dB, 60° 6.0 dB (computed; pitch and yaw not computed). The aft-pointing spine is weak dead astern and strong abeam (textbook, unverified here), so keep the ground antenna off the aircraft's tail line. Not computed or verified: 49 MHz range, ground reflection over the site, the 915 MHz link margin, and whether the antenna can be mounted with ground-plane effects acceptable.
+- **915 MHz:** roll the Yagi already in the BOM (`SKIPPER-ANT-915-YAGI`) 90° so its rods lie level. Nothing to buy.
+- **49 MHz:** a level wire dipole about 9.4 ft (2.9 m) long replaces the upright whip (`SKIPPER-ANT-49MHZ`). That BOM row also cites an FCC Part 95 limit, which `AGENTS.md` says does not apply; it needs correcting.
+- **2.4 and 5 GHz:** mount at 45°, because the fork is upright and the rest are level. This costs 3 dB ([20·log cos 45°](https://interferencetechnology.com/antenna-polarization-measurements/)) and avoids a full mismatch.
+- A single discone does not suit: it is [vertically polarized and good for about 10:1 in frequency](https://en.wikipedia.org/wiki/Discone_antenna); 49 to 915 MHz is 18:1.
 
-### 915 MHz link margin and ground antenna size (computed 2026-12-28)
+### Checks
 
-No stated range exists in the repo; the operations rule is unaided visual line of sight [REF-FAA-002 §107.31] (OPERATORS_MANUAL), with no distance given. Margins are therefore shown at several distances. Inputs: receiver sensitivity −112 dBm (19 Hz mode) and −108 dBm (31 Hz) from the [mLRS repository](https://github.com/olliw42/mLRS) mode table; transmit power 20 dBm, the value the mLRS range table assumes (our bare STM32WLE5JC's actual setting is unverified; the Seeed Wio-E5 module is listed at 22 dBm); aircraft antenna 2 dBi, ground antenna 6 dBi (both ASSUMED, not part data); free-space path loss 20·log(d km) + 20·log(915) + 32.44 (computed). "Reduced" case: 3 dB skin/root loss (ASSUMED from the 10 dB upper bound found earlier), 3 dB bank/polarization, and 10 dB for the aft-pointing spine's weak side (ASSUMED).
+| Check | Short spines (recommended) | Full spines |
+|---|---|---|
+| Electrical | 23 dB at 1 nmi with an assumed 10 dB loss | 33 dB at 1 nmi |
+| Function | 71% of headings at 10°, gaps ahead and astern | Same |
+| Structural | Less overhang; root bond not tested | More than three times the overhang past today's tip; root bond not tested |
+| Interactions | Clear of both hatches | Tip 0.25 in (6 mm) short of the pack hatch |
+| Weight and balance | Weights not computed (ESTIMATE: under 0.2 oz (5 g) of 49 MHz wire); coax and plastic change not computed; hover trim to be rerun | Same |
+| Harness and mounting | River's 915 MHz lead crosses the joint near Y 10.2 in (260 mm); the stern leads cross the one at Y 17.1 in (435 mm) | Same |
+| Thermal | Not a driver at these powers (ASSUMED); skid tips are near the tail fan exhaust, not checked | Same |
+| Canonical shape | Best match to "slightly elongate" | Clearly longer than its neighbors |
 
-| Distance | Path loss | Margin, 19 Hz, ideal | 19 Hz, reduced | 31 Hz, reduced |
-|---|---|---|---|---|
-| 0.25 nm (0.46 km) | 85 dB | 55 dB | 39 dB | 35 dB |
-| 0.5 nm (0.93 km) | 91 dB | 49 dB | 33 dB | 29 dB |
-| 1 nm (1.9 km) | 97 dB | 43 dB | 27 dB | 23 dB |
-| 2 nm (3.7 km) | 103 dB | 37 dB | 21 dB | 17 dB |
-| 5 nm (9.3 km) | 111 dB | 29 dB | 13 dB | 9 dB |
+### Recommendation
 
-Free space only; ground reflection and terrain are not included. The mLRS table's own range figure assumes 12 dB of margin. By this arithmetic the horizontal spines keep more than 12 dB out to 5 nm at 19 Hz even in the reduced case, but the aircraft 2 dBi and skin numbers are unmeasured.
+Short spines with the rest of the plan as drawn. The 915 MHz link has margin to spare at 1 nmi (1.9 km), so the ship gives up signal it does not need and keeps its look.
 
-**Ground antenna size.** A half-wave dipole at 915 MHz is about 6.4 in (163 mm) long (computed: λ = 12.9 in (328 mm)). A 6 dBi horizontally polarized patch or small Yagi is on the order of one half wavelength across; no part or gain is verified. Mount it rotated so the polarization is horizontal.
-
-### 2.4 and 5 GHz links covering the gaps (owner, 12:59Z)
-
-The 2.4 GHz (ZigBee) and 5 GHz (Wi-Fi) links in the port nose probes can cover what the 915 MHz spines miss, but only if their pattern differs. The probes run fore-aft, so a probe-mounted element lying along Y has its null along Y too, the same dead-astern direction as the aft-pointing spines (textbook null, unverified here); and the probes are on the port side only, so the starboard side of the airframe shadows them to starboard. To cover the gaps, orient the 2.4/5 GHz elements across Y (short stubs at the probe tip, 1.2 in (31 mm) and 0.5 in (14 mm) quarter waves, computed) or vertical, and accept that a different polarization costs the matching loss on the ground side (use a ground antenna for those bands with a polarization that fits). Link margins for 2.4 and 5 GHz are not computed (higher path loss than 915 MHz: 8.5 dB and 15.6 dB more at the same distance by 20·log(f), computed). Port-side-only probes leave the starboard shadow open unless the second nose probe or a starboard spine is used.
-
-### Provisional 2.4/5 GHz choice and margins (coordinator call, owner may change)
-
-**PROVISIONAL:** vertical stubs at the tips of the port nose probes (2.4 GHz: 1.2 in (31 mm); 5 GHz: 0.5 in (14 mm), free-space quarter waves, computed), so these bands radiate best astern and abeam where the horizontal 915 MHz spines are weak. A vertical stub stands outside the probe outline by those lengths, a small canonical-shape departure that the owner must accept; the ground antennas for these two bands are then ordinary vertical ones. The starboard side stays shadowed.
-
-Margins (computed): transmit 20 dBm, aircraft 2 dBi, ground 5 dBi, matched polarization, 3 dB skin and 10 dB off-axis (both ASSUMED). Receiver sensitivities −95 dBm at 2.4 GHz and −80 dBm at 5 GHz are ASSUMED typical values, not verified for our radios.
-
-| Distance | 2.4 GHz path loss | 2.4 GHz margin | 5.5 GHz path loss | 5 GHz margin |
-|---|---|---|---|---|
-| 0.1 nm (0.19 km) | 86 dB | 23 dB | 93 dB | 1 dB |
-| 0.25 nm (0.46 km) | 93 dB | 16 dB | 101 dB | −7 dB |
-| 0.5 nm (0.93 km) | 100 dB | 9 dB | 107 dB | −13 dB |
-| 1 nm (1.9 km) | 106 dB | 3 dB | 113 dB | −19 dB |
-
-So under these assumptions the 5 GHz link closes only to about 0.1 nm (a very short gap filler) and 2.4 GHz holds 9 dB or more to 0.5 nm; 915 MHz carries the long range. Free space only.
-
-### Canonical spots for 2.4 and 5 GHz (owner, 13:01Z) — supersedes the provisional vertical stubs
-
-Compared the Henning model photos (internal reference only, not embedded) with the hull meshes.
-
-- **Stern lower blades (new canonical spot).** The rear shell has two blade-like features, one each side, low and aft: Y 23.6–27.2 in (600–690 mm), outboard edge at X ±2.2 in (±56 mm) at the front tapering to ±1.5 in (±39 mm) at the tip, Z 3.7–5.9 in (93–150 mm) at the root and 4.6–5.3 in (116–135 mm) at the tip (measured by point scan of `rear_shell24_2mm_repaired.stl`; thickness unmeasured). They are canonical, on both sides, low (clear view of the ground station when it is below or beside), and aft, so they fill the astern gap left by the aft-pointing spines. A 2.4 GHz quarter wave is 1.2 in (31 mm) and a 5 GHz one 0.5 in (14 mm), so each blade can hold both inside its outline (fit not checked).
-- **Belly patch (owner suggestion).** A flat patch on the belly has a good view below and adds no outside part. Open: the belly panel carries the winch, the Cargo Observer, the gasket and the 5R2 fasteners and comes off with a connector, so a patch on it needs a lead that unplugs with the panel; a patch inside the skin sees the unmeasured skin loss again; a patch outside is flush but near the winch servo and the ground. No size is given: a 2.4 GHz patch needs a ground plane about half a wavelength across, about 2.4 in (61 mm) (computed, free-space λ 4.8 in).
-- **Probes:** stay a fallback for 2.4/5 GHz along the probe (inside their outline, no change to the canon).
-
-**Provisional plan change:** put 2.4 and 5 GHz in the stern lower blades (both sides), with the belly patch as the alternative; drop the vertical probe stubs. Polarization of an element in a blade is set by its orientation there and is not yet chosen; the ground side must match it. Margins computed earlier for 2.4/5 GHz still apply as free-space estimates only.
-
-### Recommendation (revised 2026-12-28, after the owner rejected the fin)
-
-The owner does not want the dorsal fin: it breaks the canonical lines. A and A2 are withdrawn and kept only as the rejected baseline. Recommended: **G and F together, E along the skin, D in parallel.**
-
-- **G first:** put the 2.4/5 GHz antennas (quarter waves of 1.2 in (31 mm) and 0.5 in (14 mm), computed free space) in the port nose probes. They are canonical, in clear air and forward of the pack bay.
-- **F second (owner direction 12:46Z):** the 915 MHz antennas become the port and starboard spines beside the pack hatch (X ±2.0 in (±50 mm), Y 3.8 in (97 mm), outboard of the lid at X ±27 mm), horizontal and pointing aft, so no new vertical part. Length 3.2 in (82 mm) free-space quarter wave, computed; a shorter loaded element is possible with an unquantified efficiency cost. The mesh spine is shorter and swept; its true length, whether it can be replaced, and clearance to the roof strakes (X ±63, Y 165–230) are unmeasured. Both sides cut hull shadow.
-- **E along the skin** for 49 MHz, as the owner prefers.
-- **D:** print the PA12-CF20 coupon so the unmeasured skin question is closed before the hull is cut.
-
-**Strongest case against.** G's probes are thin, so a real antenna may not fit their outline, and a 915 MHz whip on a spine socket still sticks up. If both fail, B (915 MHz inside the roof) is the fallback, and only a coupon can say how much the skin costs.
+**Strongest case against.** The 10 dB cost of a short spine is a guess, and the spine sits only 0.29 in (7.4 mm) above a skin that may conduct. If both go badly the margin at long range is gone, and 915 MHz is the only long-range link. A bench test of one short and one full spine on a scrap of hull settles it before anything is glued.
 
 ### Still unverified
 
-- PA12-CF20 loss at 915 MHz, 2.4 GHz and 5 GHz (coupon).
-- Molex 206764-0050 datasheet (download failed); jack and lead data unread.
-- Inside-roof clearance for B against N2/N4 hangers and feeds.
-- Spine heights (heuristic scan); fin cantilever strength; weight and CG effect of A2.
-- 49 MHz shoulder height, counterpoise, and range.
-- Adversarial review (pending).
+- Whether the PA12-CF20 skin conducts, and what it does to a wire 0.3 in (8 mm) away (915 MHz) or lying on it (49 MHz).
+- Short-spine loss; fork tuning; every antenna part (none is selected or ordered).
+- Skid tip material against the tail-strike load; root bond and slot filler.
+- Shadow from wings, nacelles and gear; reflections; 49 MHz range.
+- The SiK radio on Commo is also 915 MHz. Its antenna station and its interference with mLRS are not covered here.
+- Fresh-context adversarial review.
+
+### Corrected from the earlier drafts
+
+- The spine row was placed at Y 11.6–12.4 in (295–315 mm). That is a different row. The head spines are at Y 3.0–5.4 in (77–137 mm), where the owner said.
+- The hatch over the spines is the Bay A hatch, not the pack hatch.
+- The "stern blades" are hollow skid tips.
+- The 2.4 GHz margin was given as 9 dB at 0.5 nmi, from an assumed sensitivity. With the module's datasheet it is −7 dB.
 
 ### Changelog
 
-- 2026-12-28: drafted; adversarial review pending.
+- 2026-12-28 13:20Z: rewritten with new measurements, renders and coverage; earlier drafts withdrawn.
+- 2026-12-28: first drafts.
 
-### What each option commits us to
-
-- **A:** draw A2 (or an alternate 915 part), a fin joint, coax leads to the fin.
-- **B:** a clearance check inside the roof, plus the skin coupon.
-- **C:** a tail station mount and the longest lead.
-- **D:** print and measure a coupon, then choose.
+Regenerate (hull tarballs unpacked): `blender -b -noaudio -P tools/brief_h6_render.py -- OUT`,
+`blender -b -noaudio -P tools/brief_h6_coverage.py -- OUT`, then `python3 tools/brief_h6_antenna_fig.py OUT`.
 
 ## Brief S7-FM5 — Capture the pawl-spring preload adjuster (2026-12-20)
 
