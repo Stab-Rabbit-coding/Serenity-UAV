@@ -905,6 +905,9 @@ Fit both arrays. The forward one costs about 0.4 oz (10 g) and is the only 915 M
 - Radio loss through the printed PA12-CF; tuning of every antenna inside plastic and next to metal.
 - Crossbar in a rolled strike (I_roll not in the ledger); coax loss from the head to the stern.
 - Coupling between the SiK skid antenna and River's crossbar; SiK power cap.
+- The rear cone in the figures is the published mesh, without the tail nozzle or the RCS ports (TEDF-09, S47).
+  By station, the planned ventral jet (Y 635–649 mm, canted aft) starts behind the crossbar antenna (Y 621) and
+  the belly pipes (Y 549–609). Check the aft array again on the new rear cone.
 - Every antenna part (none is selected or ordered); 49 MHz range and its pickup from the feeds in the wing spar, with and without the foil.
 - Commo's own station, which sets the SiK and 49 MHz lead lengths.
 - Fresh-context adversarial review.
@@ -1263,5 +1266,6 @@ mounts still use that design, so they were checked with the gear box and backing
 with the plate 0.2 in (5 mm) thick, give 4.4 or better there and 3.8 in the hull at a sharp corner of
 the old opening (LG-H7).
 
-**Unverified.** Layer strength; the collar fit; the fore mount fix; dynamic touchdown; the hull recut
+**Unverified.** The rear cone shown is the published mesh, without the tail nozzle or RCS ports (TEDF-09,
+S47); their weight is in the ledger. Re-check skid-first contact on the new cone. Layer strength; the collar fit; the fore mount fix; dynamic touchdown; the hull recut
 (S48).
