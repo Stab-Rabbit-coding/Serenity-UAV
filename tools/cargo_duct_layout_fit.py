@@ -101,6 +101,12 @@ AFT_HANGER = ((36.2, 41.3, 417.0, 424.0, 161.4, 173.0),   # lock screw block
               (36.2, 45.5, 379.0, 424.0, 221.9, 225.9))   # feet under the antenna cup
 # 50 x 58 board (Rev U4, 2026-12-27; was 46 x 58) plus its open mount frame
 OBSERVER_EDGE = (20.0, 54.0, 62.0)
+# Rev U4 top tab (owner decision 2026-12-28): the board grows 10 mm (0.39 in) above its top edge
+# over board x 205..232, i.e. 5..32 mm aft of its forward edge, for routing room round U3.
+# Hull X span of what may stand in the tab: board X 3.0..4.6 plus <= 6 mm SoM-side parts and
+# <= 4.4 mm port-side parts.  Node N4 FC3 (X >= 11.1) and the FE logic module (Z >= 169) set
+# these limits, each with the 2 mm GAP.  (x0, x1, dy0, dy1, height), mm.
+OBSERVER_TAB = (-3.0, 9.0, 5.0, 32.0, 10.0)
 #                                    (OQ6; ASSUMED)
 RELAID = ("node N2", "node N4", "observer")
 # The Cargo Observer looks down through its belly orifices (R25), so it sits on the floor: on
@@ -816,6 +822,14 @@ def evaluate() -> dict[str, Any]:
          "aft": aft_allowance(placed, cg), "corridor_hits": corridor_hits,
          "lead": motor_lead(placed) if any(b.name == "tail speed controller" and
                                            b.kind != "unplaced" for b in moved) else None}
+    obs = next((b for b in placed if b.name == "observer tray"), None)
+    r["observer_tab"] = None
+    if obs is not None:
+        tx0, tx1, dy0, dy1, th = OBSERVER_TAB
+        tab = replace(obs, name="observer tab", x0=tx0, x1=tx1, y0=obs.y0 + dy0, y1=obs.y0 + dy1,
+                      z0=obs.z1, z1=obs.z1 + th)
+        others = [b for b in placed if b is not obs]
+        r["observer_tab"] = clears(tab, others) and stream_ok(tab, placed)
     r["limits"] = limits(r)
     return r
 
@@ -848,6 +862,9 @@ def limits(r) -> list[tuple[str, float, str, float, str]]:
         if is_pcb(b.name) and not b.name.endswith("cable zone") and b.kind != "unplaced":
             out.append((f"PCB in line with the airflow, not an air dam: {b.name}",
                         1.0 if in_line(b) else 0.0, ">=", 1.0, ""))
+    if r.get("observer_tab") is not None:
+        out.append(("Cargo Observer top tab (Rev U4) clear of the hull, its neighbours and the "
+                    "stream", 1.0 if r["observer_tab"] else 0.0, ">=", 1.0, ""))
     pinch = [y for y in r["stations"] if BAY_Y0 <= y <= BAY_Y1
              and r["baseline"][y] < A_STREAM_MIN]
     out.append(("U6 adds no blockage where the kept equipment already pinches the stream",

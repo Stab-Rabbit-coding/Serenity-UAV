@@ -103,6 +103,45 @@ fan-out is reworked.
 - **CAUTION:** the matching hull panel pads and #2-56 inserts (S48) have not
   been moved yet. The frame will not mount until they follow the two aft screws.
 
+## Decision log (2026-12-28)
+
+Routing was stuck at 29 opens on the 50 × 58 mm outline. These attempts
+were tried and rejected (owner decisions and Claude Opus 5.5 results):
+
+| Attempt | Opens | Result |
+| --- | --- | --- |
+| Rev U4 plus power-tie pass (baseline) | 29 | Kept as the reference |
+| U3 0.6 mm north (Rev U4d) | 38 | Rejected; frees CAM_SDA pad C33 only |
+| U3 rotated 90 / 180 / 270° | n/a | Rejected; airwire length +5 % or more, crossings same or worse |
+| Blind vias F.Cu–In2.Cu, B.Cu–In3.Cu | 29 | Rejected; In2/In3 are full, so vias had nowhere to land |
+| Rip 22 ordinary nets, shortest-first reroute | 51 | Rejected |
+| 8 layers | n/a | Not tried; owner: a larger board costs less than 2 extra layers |
+
+**Decision (owner, 2026-12-28):** grow the board with a local top tab.
+The outline need not be rectangular.
+
+- Tab: 0.39 in (10 mm) above the top edge, over board x 205–232
+  (1.06 in, 27 mm). It does not change the forward, aft or bottom edges, the
+  mount upright or the screw holes.
+- The regulator column moves 0.39 in (10 mm) north into the tab: J_CAM_DS,
+  U_REG_2V5, U_REG_3V3 and their passives, TP_485B, TP_1V2, TP_3V3, TP_PG3,
+  SJ_485 and R_PORZ.
+- U3, C_VCORE and R_NRST move only 0.24 in (6 mm). At 10 mm, U3's exposed
+  pad lands on the U_SOM alignment hole (NPTH at board 217.7, 142.1).
+- CMC5, TP_CANH, TP_CANL, J_TOF_DS, TP_PORZ and TP_2V5 stay where they are.
+  Moving them collides with J_CANFD and J_RS485_OUT.
+- Placement DRC on the tabbed outline is clean. All moved nets were ripped,
+  so it leaves 126 opens to reroute.
+- The fit check passes (`RESULT: PASS -- PROVISIONAL`, 2026-12-28).
+- Height limit of parts inside the tab: 0.17 in (4.4 mm) on the port
+  (connector) face and 0.24 in (6 mm) on the starboard (SoM) face. Node N4
+  FC3 (hull X ≥ 11.1 mm) and the Flight Engineer logic module (Z ≥ 169 mm)
+  set these limits, each with the 2 mm design gap.
+- Checked by `tools/cargo_duct_layout_fit.py` (`OBSERVER_TAB`, limit row
+  "Cargo Observer top tab"). A 14 mm tab hits the FE logic module, and a tab
+  at the full envelope thickness (X −5..15) hits node N4.
+- Blind vias are not used. The sequential-lamination fab item is withdrawn.
+
 ## Open fabrication items
 
 - The 41 opens above.
