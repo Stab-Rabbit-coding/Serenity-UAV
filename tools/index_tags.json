@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -11249,7 +11249,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (289 items)",
+      "description": "Bill of materials, CSV (290 items)",
       "tags": [
         "bom",
         "specification"
@@ -13122,6 +13122,13 @@
       "archived": false
     },
     "docs/figures/pack_hatch.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/pack_hatch_seal.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -19682,6 +19689,13 @@
       ],
       "archived": false
     },
+    "tools/pack_hatch_seal_fe.py": {
+      "description": "pack_hatch_seal_fe.py -- does the pack hatch stay flat enough to squeeze its gasket all round?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/placement_audit.py": {
       "description": "Serenity UAV -- verify every placed part sits where it belongs in the hull frame.",
       "tags": [
@@ -20876,6 +20890,7 @@
       "docs/figures/odb_theme_n_e.png",
       "docs/figures/odb_theme_n_f.png",
       "docs/figures/pack_hatch.png",
+      "docs/figures/pack_hatch_seal.png",
       "docs/figures/trunnion_interface_angular.png",
       "docs/figures/trunnion_interface_brief.json",
       "docs/figures/trunnion_interface_current.png",
@@ -25295,6 +25310,7 @@
       "tools/od3_esc_figures.py",
       "tools/open_mating_faces.py",
       "tools/pace_balance.py",
+      "tools/pack_hatch_seal_fe.py",
       "tools/placement_audit.py",
       "tools/plot_battery_bay.py",
       "tools/precommit_doc_wording.py",
