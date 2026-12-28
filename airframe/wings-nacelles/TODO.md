@@ -16,6 +16,7 @@
 ## §1.1.2 — Wings
 → full detail: `WBS.md` §1.1.2
 
+- [ ] WING-GW-POCKET — encoder gateway pocket in each wing (Theme N, owner…
 - [ ] ASTM D3039/D695 coupon test for the CF-PLATE-2MM bending allowable…
 
 ---

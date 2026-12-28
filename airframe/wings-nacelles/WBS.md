@@ -33,6 +33,21 @@ the ID in `airframe/wings-nacelles/` to find it.
 ## §1.1.2 — Wings
 *(root `WBS.md` §1.1.2)*
 
+- [ ] **WING-GW-POCKET — encoder gateway pocket in each wing (Theme N, owner 2026-12-28).** The nacelle
+    angle gateway stands on edge inside the wing, between the spar and the tilt shaft, 0.32 to 2.52 in (8.2 to
+    64.1 mm) outboard of the wing root. Drawn as a trial in `wings_s1223_revo.scad` (`WING_GW_POCKET`, off).
+    Sizes, clearances and checks: `avionics/kicad/Bus-Gateway/CAN-PERIPH-GW-1.md` Deployment §1. The board itself
+    is the Theme A item WING-GW (`avionics/WBS.md`). Checked on the meshes: no overlap, at least 0.014 in
+    (0.36 mm) to the wing, 0.065 in (1.65 mm) of skin over the pocket. Still open:
+    - [ ] Wing strength at the pocket and the opening in the lower skin. The spar takes the wing bending; the
+      skin round the opening has not been analyzed.
+    - [ ] Cover: fit, #2-56 screws in the printed wing, and keeping water out.
+    - [ ] Wing root disconnect for 5 V, CAN-FD and RS-485: choose the part and draw its place.
+    - [ ] Heat: measure the temperature in the closed pocket with both buses loaded. The two bus chips'
+      data-sheet maximums add up to 2.2 W.
+    - [ ] Printed fit check with a dummy board, before any board is ordered.
+    - [ ] Then turn `WING_GW_POCKET` on, export both wings and the cover, and book their weight
+      (about 0.08 oz (2.2 g) a side, computed; not in the ledger yet).
 - [x] **WING-FDM-SKIN — wings re-shelled to the FDM skin rule (owner 2026-12-19).** Owner: "Apply the
     0.060\" skin + foam rule to the nacelles and wings" (rule: root `AGENTS.md` §7; root `WBS.md` §0.16
     FDM-U2a; plan `docs/plans/2026-12-19-001-feat-fdm-reversion-plan.md` FDM-U2). Design shift recorded

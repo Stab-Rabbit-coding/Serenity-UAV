@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "WING-GW")(type "KiCad")(uri "${KIPRJMOD}/WING-GW.pretty")(options "")(descr "TI land pattern and wire pads for the wing gateway"))
+)
