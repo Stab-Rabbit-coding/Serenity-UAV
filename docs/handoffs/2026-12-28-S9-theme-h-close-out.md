@@ -62,7 +62,9 @@ The landing gear is on hold until Theme G, and Theme G waits for Themes H, A and
 5. **Tests:** WINCH-CLUTCH-TEST before slung flight; 20D shaft thrust rating; hatch seals; antenna noise and coupons.
 6. **Thrust:** the ledger gives T/W 0.91 in hover and 0.89 at the heaviest load against the 1.2 floor. Theme N owns it.
 7. **`cargo_bulkhead_context.py`** stops with KeyError 'payload' (known before this sprint).
-8. Briefs H6 and H7 have not had their fresh-context review.
+8. **One test fails, on main as well:** `test_gear_tool_regression_at_13_lbm` expects a 0.157 in (4.00 mm) spring wire and
+   the gear tool gives 0.166 in (4.22 mm). The other 382 tests in `tools/tests` pass. Logged in LG-THEME-G.
+9. Briefs H6 and H7 have not had their fresh-context review.
 
 ## Theme A hand-over: two boards
 

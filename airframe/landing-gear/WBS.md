@@ -420,6 +420,9 @@ the lowest.
       are complete, "so there's a reasonable weight to design to". Change no gear part before then. Theme A's share now
       includes finishing the tilt controller and wing gateway boards (owner, 2026-12-28; plan S18). Theme G
       starts from these findings (4 ft drop; calculated, not reviewed):
+    - [ ] **One gear test fails on main (found 2026-12-28).** `test_gear_tool_regression_at_13_lbm` in
+          `tools/tests/test_tail_strike_requirement.py` expects a 4.00 mm spring wire at 13.0 lbm; the gear tool now
+          gives 4.22 mm. Find out which one is right before sizing the gear.
     - [ ] **Too weak at today's 15.55 lbm.** The LG-H7 checks used loads that were too light: 610 N per leg for
           the bolts (`M_HIP`, `F_LEG` in `tools/bhd02_option_study.py`) and 675 N per bolt in the two stress
           models. The gear tool gives 1,148 N and 91.9 N·m per leg at 13.0 lbm; multiply by 1.196 for 15.55 lbm.
