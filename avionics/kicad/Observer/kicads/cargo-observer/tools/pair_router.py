@@ -157,7 +157,7 @@ def plen(pts):
 
 def route_cpp(free, viafree, soft, start, goals, res, x0, y0, layers, *,
               start_layer, start_dir, start_side, via_half=0.4, via_cost=60.0,
-              turn_cost=3.0, min_run=6, window=None, max_expand=400_000_000,
+              turn_cost=3.0, min_run=6, window=None, max_expand=400_000_000, start_run=0,
               viasoft=None, viasoft_cost=400.0, tag='pa'):
     """Same contract as route(), executed by tools/pair_astar (C++)."""
     import os, subprocess, tempfile
@@ -192,7 +192,7 @@ def route_cpp(free, viafree, soft, start, goals, res, x0, y0, layers, *,
     for gx, gy, gl, gd, gs in goals:
         gr, gc = cell(gx, gy)
         lines.append(f'{gr} {gc} {-1 if gl is None else layers.index(gl)} {gd} {gs}')
-    lines.append(f'{rmin} {cmin} {rmax} {cmax}'); lines.append(str(max_expand))
+    lines.append(f'{rmin} {cmin} {rmax} {cmax}'); lines.append(str(max_expand)); lines.append(str(start_run))
     pfile = os.path.join(tmp, 'params.txt'); open(pfile, 'w').write('\n'.join(lines) + '\n')
     ofile = os.path.join(tmp, 'path.txt')
     subprocess.run(['tools/pair_astar', pfile, ofile], check=False)

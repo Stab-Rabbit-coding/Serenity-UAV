@@ -338,7 +338,7 @@ GND2_CANB to GND) break the 5 kV galvanic isolation requirement. They must be fi
       any accepted residuals with rule and reason. *(Met 2026-10-26 on `TACCO.kicad_pcb`; the
       5 soft findings remain accepted-class under the validator's severity policy.)*
 
-##### 1.2a.5 *Pilot DRC backlog — 250 hard violations (measured 2026-10-26)*
+##### 1.2a.5 *Pilot DRC backlog — 250 hard violations (measured 2026-10-26, cleared 2026-12-27)*
 
 **Measurement.** `tools/validate_kicad.py --changed-since origin/main --verbose` (KiCad 9.0.9
 `kicad-cli pcb drc --severity-error`) on `avionics/kicad/Pilot/kicads/Pilot.kicad_pcb` at branch
@@ -357,15 +357,14 @@ measured 79 hard on 2026-10-18, so the count grew during the Pilot re-route. The
 Pilot routing is open (§1.2a "Finish Pilot PCB"), so the unconnected nets remain part of this
 backlog.
 
-- [ ] Clear the 109 `clearance` findings. Re-route or move the offending tracks, pads, or vias.
-      Do not widen the netclass to pass the check.
-- [ ] Clear the 96 `hole_clearance` findings. Move the vias or pads, or resize the drill where the
-      design permits.
-- [ ] Clear the 44 `track_width` findings by widening the affected tracks to the netclass minimum.
-- [ ] Clear the `items_not_allowed` keepout intrusion.
-- [ ] Route the 212 unconnected items and record any that stay open as accepted, with reason.
-- [ ] Re-run `tools/validate_kicad.py` until `Pilot.kicad_pcb` reports 0 hard. Document any
-      accepted residuals with rule and reason.
+**Cleared 2026-12-27: 0 hard** (`tools/validate_kicad.py`; 878 tracks and vias kept, no part moved).
+
+- [x] Clear the 109 `clearance` and 96 `hole_clearance` findings. Every one was a via against a copper pour
+      that had not been refilled after routing. Refilled all zones.
+- [x] Clear the 44 `track_width` findings: widened from 0.0952 mm to the 0.127 mm board minimum.
+- [x] Clear the `items_not_allowed` finding: removed one 1.33 mm GND2_CAN track on B.Cu, outside the isolation
+      band, that joined X2Y-CAN pads 3 and 4. That link is open again in `docs/Pilot-Routing-Worklist.md`.
+- [ ] Route the 212 unconnected items by hand and record any that stay open as accepted, with reason.
 
 ##### 1.2a.6 *TACCO-2 hand-edited board — 93 hard violations (measured 2026-10-26); owner decision required*
 
@@ -516,6 +515,13 @@ reopen §1.2a.4.
         puck needs its own 5 V feed from the cargo rail (harness + connector pinout).
     - [ ] Add the puck as a fleet trust-module node (§1.9.2): own MCU + secure element.
     - [ ] Schematic, PCB, enclosure/cup adapter, `tools/cargo_layout_fit.py` envelope + gate.
+- [ ] **AVI-WEIGH-1: weigh the avionics rows the ledger carries as estimates (2026-12-27).** Populated
+    Observer (60 g placeholder predates the 46 x 58 mm outline), NoNFO-Pilot-PB2, Flight Engineer,
+    each GPS puck (10 g ASSUMED), harness lacing (1.5 g ASSUMED) and the inter-board
+    harness (no ledger row). Commo is booked as two 20 g modules; Rev T is one node, mass unknown.
+- [ ] [CAUTION] **FE-FUSE-PN: Flight Engineer fuse numbers not found (2026-12-27).** DigiKey and Mouser
+    searches return no Littelfuse 0297040.WXNV or 0297150.ZXNV, and no Wurth 7440640500. Confirm with the
+    makers, or replace them in the Flight Engineer split (plan 2026-11-19-001 OQ2, R9). Do not order.
 - [ ] **Add SBUS/UART DIP switch to Pilot** — add a 2-position DIP (or solder-jumper
     pair) to select SBUS vs. plain UART framing on the existing J_SBUS-equivalent
     pad, matching the J_SBUS line item already in Pilot.md §14's field-connector
@@ -1149,7 +1155,17 @@ customer. Plan and sprints S34–S41:
     box. New tool `tools/nonfo_simon_fit.py`. A fail goes to the owner as a brief.
     **DONE 2026-11-14 (S34):** `tools/nonfo_simon_fit.py` PASS standing portrait (3.40 in
     vertical), 1 mm to starboard, harness zone to port; landscape fails. Margin 1 mm: re-run on
-    the placed board's STEP in S38. Stack 0.777 in (19.74 mm) tall.
+    the placed board's STEP in S38. Stack 0.666 in (16.91 mm) tall (PB2-I measured 2026-12-27).
+- [ ] **PB2-STACK** — Apply the measured PB2-I (`avionics/kicad/pb2i_mechanical.json`, `tools/pb2i_stack.py`) to every
+    node. Bare stacks: TACCO 0.829 in (21.05 mm), Pilot 0.947 in
+    (24.06 mm); corrected 2026-12-27 from the Samtec, Wurth and Molex drawings. The header insulator sits flush on the sockets (owner, 2026-12-27).
+    Pilot and TACCO corner holes: 0.106 in (2.7 mm) to 0.071 in (1.8 mm) for #0-80, done 2026-12-27 (owner); pads, parts and routing unchanged.
+    The owner keeps both stacks as they are, J-PWM fitted (2026-12-27). The Theme H node mounts (PR 369) fit them:
+    `NODE_T` 22.0 mm in `tools/cargo_layout_fit.py` is the clear height above the plate, and tall parts pass through
+    plate windows. FC1's J-PWM has no cable room, so it shall stay unplugged there.
+    Lacing ties hold each PB2-I to its node plate (Theme H, NODE-PB2-TIE), at board X 0.209 in (5.3 mm) and 1.957 in
+    (49.7 mm). On Pilot and TACCO, no connector shall be added on or moved further into the long edges at X 2.6 to 8.0 mm
+    and 47.0 to 52.4 mm. Accepted as placed: TACCO J-ETH (to X 47.5), Pilot J-PWM (from X 7.1), both clear of the ties.
 - [x] **NFP-MASS** — Stern stack mass gate: ≤ 0.108 lbm (49 g) holds the credit (S34).
     Baseline is the pouched pair, 0.236 lbm (107 g) (`tools/middle_layout_fit.py` CN4 58 g +
     FC4 49 g). The −58 g credit assumed a merged board as light as Pilot (31 g). First
@@ -1222,6 +1238,22 @@ customer. Plan and sprints S34–S41:
     owner "7 pb2-i instead of 8": 7 PB2-I; stern stack 0.190 lbm (86.3 g) without the pouch. The
     saving is 0.024 lbm (10.7 g), not the −58 g planned in October: the merged board is heavier
     than Pilot (NFP-MASS).)*
+- [x] **INARA-NONFO** — Second merged stack, Inara (owner 2026-12-27; replaces "Inara stays a full
+    stack" above). Six PB2-I. Inara over Shepherd: every stack keeps its PACE Primary, Bay A keeps
+    its two mounts and bus-start terminations, and the CG stays near the window. River's CN3 moves
+    to the aft-port hanger. Board in the chin on a new shelf; fit and strength PASS in
+    `tools/nonfo_inara_fit.py`.
+- [ ] **INARA-THERM** — [CAUTION] Cooling of Inara's board, 15.6 W peak in the chin [ASSUMED lines in
+    the zone contract]; `tools/node_thermal_forced_air.py` still models the eight-pouch layout. Do it
+    with NFP-THERM, before fabrication.
+- [ ] **INARA-ACCESS** — Holder redrawn 2026-12-27 for the one-pack roof hatch (owner chose X1): the board
+    slides 0.08 in (2 mm) aft off two tongues once two belly-side screws are out, tips aft end down and
+    leaves through the belly with the power module in place (`tools/nonfo_inara_fit.py` PASS). The path is
+    tight against the module. [CAUTION] Dry-fit a printed set before relying on it. Open: cable
+    service loops of about 3.5 in (90 mm), since the forward connectors are out of reach; harness and
+    hand room are not modelled; fastener recount in the BOM; harness lengths for River's CN3.
+- [ ] **HARN-LACE** — Pick lacing tape and adhesive clips to replace the PTFE conduit (owner
+    2026-12-27); check chafe at bulkheads and moving parts. 1.5 g is ASSUMED.
 - [ ] **NFP-SADDLE** — Couple the Simon saddle to the new outline in CI (S41).
 - [x] **NFP-POLICY** — Update root `AGENTS.md` §1 and §9 to seven nodes (S41). *(done 2026-11-17:
     root §1 roster, §9 Commo row, `avionics/AGENTS.md`, `avionics/PACE.md`, `CONCEPTS.md` "Node".)*
@@ -1278,15 +1310,15 @@ customer. Plan and sprints S34–S41:
 
 - UAV Tasks with PACE prioritization and failover per stack (primary, alternative, contingency, emergency)
 
--- Watchdog: P - Simon; A - Shepherd; C - Inara; E - River
+-- Watchdog: P - Simon; A - Inara; C - Shepherd; E - River
 
--- Comms: P - Shepherd; A - River; C - Simon; E - Inara
+-- Comms: P - Shepherd; A - River; C - Inara; E - Simon
 
--- Flight Control: P - River; A - Inara; C - Shepherd; E - Simon
+-- Flight Control: P - River; A - Shepherd; C - Simon; E - Inara
 
 -- Payload Control: P - Inara; A - Simon; C - River; E - Shepherd
 
-- **Re-balanced 2026-11-14 (owner, OD-19, option B)** for the merged stern stack
+- **Re-sorted 2026-12-27** for Inara as a merged stack (`avionics/PACE.md`). Before that: re-balanced 2026-11-14 (owner, OD-19, option B) for the merged stern stack
   (`docs/PACE_REBALANCE_BRIEF.md`). Replaced: Watchdog P Shepherd / A Inara / C Simon / E River;
   Comms P Inara / A Shepherd / C River / E Simon; Flight Control P River / A Simon / C Shepherd /
   E Inara; Payload P Simon / A River / C Inara / E Shepherd. The crew narrative below predates the
@@ -1769,7 +1801,7 @@ REFERENCES.md Removed/Superseded Citations).
         `PocketBeagle2_2x18_P{1,2}_Socket` footprints. Pilot needs the male Samtec
         TSM-118-04-L-DV-LC strips, the same as TACCO (`Serenity-Custom:PocketBeagle2_2x18_P{1,2}_TSM-DV-LC`),
         because the PB2-I carries female receptacles.
-      - Height: apply the same bottom-face height budget (~5.54 mm stack gap; PB2-I microSD and
+      - Height: apply the same bottom-face height budget (6.81 mm stack gap; PB2-I microSD and
         JST-SH obstructions).
       - Then re-floor-plan the rail-dependent geometry, regenerate, and re-gate (ERC 0, DRC 0
         errors, parity 0).
@@ -1809,11 +1841,11 @@ REFERENCES.md Removed/Superseded Citations).
       capes move to Samtec **TSM-118-04-L-DV-LC** SMT male strips (`samtec_tsm-dv-footprint.pdf`
       Rev F Fig. 1: 1.27 x 3.68 mm pads, centres +/-2.475 mm; -LC holes 1.19 mm NPTH at
       +/-20.32 mm). Lead style -04 is the shortest post (3.05 mm, for low-profile sockets), so the
-      cape-to-PB2 gap is the minimum the strip allows: 3.0 + 2.54 = ~5.54 mm. Owner rule: keep the
+      cape-to-PB2 gap is the minimum the strip allows: 3.0 + 3.81 = 6.81 mm (corrected 2026-12-27). Owner rule: keep the
       stack as low as possible while clearing every obstacle; plan heights from the cape's needs.
       Bottom-face budget 5.0 mm (0.5 mm margin), less over the PB2-I microSD (12 x 7 x 1 mm, pin-1/2
       end) and JST-SH UART (pin-35/36 end; height and both positions to be confirmed by
-      measurement). T-ETH (~8.9 mm) is top-face only; J-SD (1.42 mm) moves to the bottom face.
+      measurement). T-ETH (5.65 mm max) is top-face only; J-SD (1.42 mm) moves to the bottom face.
       **Placement closed 2026-10-05:** J-SD becomes the Molex 105162-0001 1.45 mm microSD header
       (owner; land per SD-105162-001 sheet 2, cross-checked against the Molex/Ultra Librarian
       model; -40 to +85 C), and the +1V8_RF buck (TPS62933 + 3015 inductor + 5 passives) becomes

@@ -893,6 +893,21 @@ Derivation: `docs/LANDING_GEAR_ANALYSIS.md` §4.8. Gate:
     107.5 and the measured 107.45 (`tools/nacelle_mass_cg.py`). Not edited from
     the landing-gear side — the file's nacelle rows are owned elsewhere.
     Documentation-integrity item, no geometry change expected.
+- [ ] **LG-34 — [ADV] Skid crossbar likely breaks in a one-skid (rolled) landing (found
+    2026-12-28 while checking the bar for an antenna, Brief H6).**
+    - **Estimate:** 629 lbf·in (71 N·m) of torsion (`docs/SKID_FAILURE_MODE_STUDY.md` §10.2) on
+      the solid ventral crossbar at Y 621, 0.54 x 0.38 in (13.6 x 9.6 mm) [MESH], gives about
+      36,000 psi (250 MPa) of shear, T / (0.227 a b^2). Shear strength taken as 0.577 x the 84 MPa
+      tensile strength, about 7,000 psi (48 MPa) ASSUMED: over by about 5 times.
+    - **Assumptions:** 45 mm torsion lever; pitch-only strike with no roll relief (I_roll is not in
+      the ledger); the bar takes all the torsion and the hull pads at X +-1.6 in (+-40 mm) take
+      none; DuraForm PA CF strength, not the FDM PA12-CF20 now planned, which may be weaker.
+    - **Already known:** the same strike is predicted to break the skid itself (1.27 x ultimate).
+      The two-skid strike loads the bar lightly between the pads.
+    - **Proposed:** (1) add I_roll to `tools/auw_ledger.py` (root WBS §0.12) and rerun; (2) model
+      the U-frame with the pads carrying their share; (3) if it still fails, the owner chooses a
+      roll limit at touchdown, or a bar that breaks but stays captive; (4) twist one printed bar to
+      failure on the bench. No carbon tube inside: the bar carries a 915 MHz antenna (Brief H6).
 - [ ] **LG-RETIRE-1P5-REFS — retire the 1.5 in gear from live tools (2026-11-22, owner direction:
     cite the current 3.0 in configuration only).** Done: `tools/nacelle_mass_cg.py`
     GROUND_PLANES carries only the 3.0 in flight gear (`GEAR_3IN`); `nacelle_mass_cg_64.py`,

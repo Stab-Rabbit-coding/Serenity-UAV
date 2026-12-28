@@ -211,7 +211,7 @@ beyond the fleet default has been established for this cape.
 | D-ANT-WIOE5, D-ANT-RADIO                               | RCLAMP0502B       | RCLAMP0502B_SOD882                                  | RCLAMP0502BTCL       |   2 |
 | ETH-PHY                                                | DP83825IRHBR      | Texas_RMQ0024A_WQFN-24-1EP_3x3mm_P0.4mm_EP1.9x1.9mm | DP83825IRHBR         |   1 |
 | FB1, FB-WIOE5-1, FB-WIOE5-2, FB-SDIO1, FB-SDIO2 +4     | 742792510         | L_1812_4532Metric                                   | 742792510            |   9 |
-| H1, H2, H3, H4                                         | M2.5 PGND         | MountingHole_2.7mm_M2.5_PGND_Ring                   |                      |   4 |
+| H1, H2, H3, H4                                         | #0-80 PGND         | MountingHole_1.8mm_No0-80_PGND_Ring                   |                      |   4 |
 | J-ANT-WIOE5, J-ANT-RADIO                               | MMCX vertical     | MMCX_Molex_73415-1471_Vertical                      | 73415-1471           |   2 |
 | J-CAN, J-485, J-FAN                                    | SM03B-GHS-TB      | JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal     | SM03B-GHS-TB(LF)(SN) |   3 |
 | J-ETH, J-1553, J-WIOE5-SWD                             | SM04B-GHS-TB      | JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal     | SM04B-GHS-TB(LF)(SN) |   3 |

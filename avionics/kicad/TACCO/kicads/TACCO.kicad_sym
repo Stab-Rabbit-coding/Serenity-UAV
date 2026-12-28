@@ -2532,8 +2532,8 @@
     )
     (symbol "S_H1" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
       (property "Reference" "U" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "M2.5 PGND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Value" "#0-80 PGND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (property "Datasheet" "chassis bond via mounting hardware" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (symbol "S_H1_0_1"
         (rectangle (start -7.62 2.54) (end 7.62 -2.54) (stroke (width 0.2540) (type default)) (fill (type background)))
@@ -2544,8 +2544,8 @@
     )
     (symbol "S_H2" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
       (property "Reference" "U" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "M2.5 PGND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Value" "#0-80 PGND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (property "Datasheet" "chassis bond via mounting hardware" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (symbol "S_H2_0_1"
         (rectangle (start -7.62 2.54) (end 7.62 -2.54) (stroke (width 0.2540) (type default)) (fill (type background)))
@@ -2556,8 +2556,8 @@
     )
     (symbol "S_H3" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
       (property "Reference" "U" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "M2.5 PGND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Value" "#0-80 PGND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (property "Datasheet" "chassis bond via mounting hardware" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (symbol "S_H3_0_1"
         (rectangle (start -7.62 2.54) (end 7.62 -2.54) (stroke (width 0.2540) (type default)) (fill (type background)))
@@ -2568,8 +2568,8 @@
     )
     (symbol "S_H4" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
       (property "Reference" "U" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "M2.5 PGND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
-      (property "Footprint" "Serenity-Custom:MountingHole_2.7mm_M2.5_PGND_Ring" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Value" "#0-80 PGND" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
+      (property "Footprint" "Serenity-Custom:MountingHole_1.8mm_No0-80_PGND_Ring" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (property "Datasheet" "chassis bond via mounting hardware" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
       (symbol "S_H4_0_1"
         (rectangle (start -7.62 2.54) (end 7.62 -2.54) (stroke (width 0.2540) (type default)) (fill (type background)))

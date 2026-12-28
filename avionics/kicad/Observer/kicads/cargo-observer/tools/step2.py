@@ -32,7 +32,7 @@ JOBS = [
 if __name__ == '__main__':
     base_bad, base_unc, _ = drc('s2_base')
     print('baseline copper errors', len(base_bad), 'unconnected', base_unc)
-    log = []
+    log: list[tuple] = []
     only = sys.argv[1:] if len(sys.argv) > 1 else None
     for name, kw in JOBS:
         if only and not any(o in name for o in only):

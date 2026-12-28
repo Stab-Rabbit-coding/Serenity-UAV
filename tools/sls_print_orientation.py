@@ -251,13 +251,6 @@ ORIENT = {
     ),
     "fuselage/cargo/cargo_fpv_bezel.stl": ("Z", "PA CF", "cosmetic / light", "R-PLATE", "M"),
     "fuselage/cargo/cargo_gps_retention_ring.stl": ("Z", "PA CF", "ring hoop", "R-RING", "M"),
-    "fuselage/cargo/cargo_vera_faraday.stl": (
-        "Z",
-        "PA CF",
-        "enclosure, light",
-        "R-PLATE: base flat",
-        "M",
-    ),
     "fuselage/cargo/cargo_winch_motor_mount.stl": (
         "Z",
         "PA CF",

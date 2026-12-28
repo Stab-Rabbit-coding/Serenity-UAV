@@ -18,6 +18,7 @@ Generate STL files for all Serenity UAV cargo handling equipment mounts.
 Components generated (all to thingverse-serenity/files-hollowed-18in/):
     cargo_winch_pedestal_port.stl   -- Port bearing pocket + STS3032 cradle (PA12-CF, 1)
     cargo_winch_pedestal_stbd.stl   -- Stbd bearing pocket + pawl pivot, spring seat, solenoid
+                                       and the hook pocket (tools/cargo_hook_stow_fit.py)
                                         saddle (PA12-CF, 1)
     cargo_winch_spool_r2.stl        -- Drum, free on the steel tube, held by the clutch (PA12-CF, 1)
     cargo_winch_ratchet_ring.stl    -- 24-tooth ring, pinned to the tube (PA12-CF, 1)
@@ -25,7 +26,7 @@ Components generated (all to thingverse-serenity/files-hollowed-18in/):
     cargo_winch_clutch_collar.stl   -- Spring collar, pinned to the tube (PA12-CF, 1)
     cargo_winch_pawl.stl            -- Ratchet pawl, locks only (PA12-CF, print 1)
     cargo_winch_dog_coupler.stl     -- Lost-motion servo-to-tube dog (PA12-CF, print 1)
-    cargo_winch_fairlead.stl        -- Line exit fairlead (PETG, print 1)
+    cargo_winch_fairlead.stl        -- Fairlead and hook socket (PA12-CF20, print 1)
     cargo_door_servo_bracket.stl    -- SG90 bracket, clamshell door actuator (CF-PETG, print 1)
     cargo_release_servo_bracket.stl -- SG90 bracket, payload release (CF-PETG, print 1)
     cargo_drv8833_tray.stl          -- DRV8833 H-bridge PCB tray (PETG, print 1)
@@ -79,6 +80,7 @@ Verify Z-range and dimensions in console output before committing STLs.
 import math
 import os
 import sys
+from functools import lru_cache
 
 import numpy as np
 import trimesh
@@ -320,9 +322,17 @@ SPLINE_BORE_D = 4.95                                # REF-SENSOR-071 6-9: 25T, O
 SPLINE_X = (25.0, 28.4)                             # REF-SENSOR-071 9: 3.4 mm spline
 DOG_EAR_W, DOG_SLOT_W = 2.4, 2.9                    # coupler ears in the tube's end slots
 HORN_SCREW_R = 1.25                                 # M2.3 x 5 horn screw, 6-13
-FAIRLEAD_THROAT_D, FAIRLEAD_LIP_R = 3.0, 10.0       # spec 3.3 "10 mm throat radius"
-FAIRLEAD_BOSS_R, FAIRLEAD_H = 8.0, 10.0             # cargo_duct_layout_fit FAIRLEAD_R/H
-FAIRLEAD_FLANGE_R, FAIRLEAD_FLANGE_T = 14.0, 2.0    # ASSUMED bolt flange on the panel
+# Fairlead = socket that keeps the retracted cargo hook shut (owner 2026-12-27).  Heights are above
+# the belly skin's OUTSIDE face; profile agreed with tools/cargo_hook_fit.py.
+SOCK_MOUTH_R, SOCK_BORE_R = 11.32, 5.70
+SOCK_CONE_DEG, SOCK_CONE_H, SOCK_BORE_H = 40.0, 6.70, 17.9
+SOCK_WALL, SOCK_LIP_R = 1.6, 3.0                    # lip for the line, above the straight bore
+SOCK_TAB_T, SOCK_TAB_R = 2.0, 4.5                   # tabs lie on the panel's inside face
+SOCK_SKIN_T = 2.0                                   # belly panel skin
+SOCK_SCREWS = ((-13.0, -10.9), (13.0, -10.9), (-5.0, 16.4))     # #4-40, clear of the winch feet
+NO4_CLR = 3.264                                     # #4 close clearance, 0.1285 in
+FAIRLEAD_DY = 17.1                                  # drum axle Y 356.5 aft of the pivot, Y 339.4
+SOCK_FOOT_CLR = 1.0                                 # gap to the starboard winch foot
 
 
 def disc_x(r, x0, x1, bore=0.0):
@@ -490,30 +500,119 @@ def make_winch_pedestal_port():
     return bsub(bunion(ped, shell, column, bsub(post, *holes)), pocket, hollow)
 
 
+# Starboard foot with the hook pocket (owner, 2026-12-27: "Create a pocket in the bottom panel to
+# hold the hook flat against the bottom of the aircraft when not in use").  The pocket's shape
+# belongs to tools/cargo_hook_stow_fit.py.  The foot drops through a cutout in the belly panel,
+# flush outside; its flange lies on the panel's inside face, so line pull seats it on the panel.
+STOW_SCREWS = ((-23.0, -19.5), (-7.5, 10.0), (-33.5, 47.0), (-10.8, 48.0))   # #4-40, axle X, Y
+STOW_FLANGE_T, STOW_FLANGE_W = 2.5, 5.0
+STOW_PAD_R, STOW_POST_R = 4.6, 3.4                   # nut land; screw post at the claw end
+STOW_CUT_GAP = 0.3                                   # panel cutout around the pocket, for sealant
+PANEL_IN_X, PANEL_AFT_Y = -37.1, 408.0               # panel removal path; aft frame land
+LAND_WIDE_X = -30.7                                  # 1 mm off the wide land, starboard screws
+LAND_WIDE_Y = ((297.0, 329.0), (340.0, 372.0))
+AXLE_Y, AXLE_Z = 356.5, 119.0                        # axle frame origin, hull frame
+
+
+def _plan(x0, x1, y0, y1):
+    import shapely.geometry as sg
+    return sg.box(x0, y0, x1, y1)
+
+
+def _prism(plan, z0, z1):
+    parts = [p for p in getattr(plan, "geoms", [plan]) if p.area > 0.05]
+    out = []
+    for p in parts:
+        m = trimesh.creation.extrude_polygon(p, z1 - z0)
+        out.append(moved(m, _T(0, 0, z0)))
+    return bunion(*out)
+
+
+@lru_cache(maxsize=1)
+def stow_pocket():
+    """(tub, cutter, outside plan of the tub) in the axle frame."""
+    sys.path.insert(0, os.path.join(PROJECT_ROOT, "..", "..", "tools"))
+    import cargo_hook_stow_fit as stow
+    from shapely.affinity import translate
+    solid = stow.solids()
+    place = _T(0, -AXLE_Y, stow.BELLY_Z - AXLE_Z)
+    return (moved(solid["tub"], place), moved(solid["cutter"], place),
+            translate(stow.footprint(), 0, -AXLE_Y))
+
+
+def stow_flange_plan():
+    """Flange on the panel's inside face, clear of the fairlead, the frame land, the port foot."""
+    from shapely.geometry import LineString, Point
+    from shapely.ops import unary_union
+    _, _, foot = stow_pocket()
+    line = (0.0, -FAIRLEAD_DY)
+    keep_out = unary_union(
+        [Point(line).buffer(_socket_outer(SOCK_SKIN_T) + SOCK_FOOT_CLR)]
+        + [LineString([line, (x, line[1] + y)]).buffer(SOCK_TAB_R + 0.5) for x, y in SOCK_SCREWS]
+        + [_plan(-60, LAND_WIDE_X, a - AXLE_Y, b - AXLE_Y) for a, b in LAND_WIDE_Y]
+        + [_plan(12.7, 40, -20.3, 20.3), _plan(0.7, 16.3, -2.6, 12.2)])       # port foot, encoder
+    plan = unary_union([foot.buffer(STOW_FLANGE_W)]
+                       + [Point(p).buffer(STOW_PAD_R) for p in STOW_SCREWS]).buffer(3).buffer(-3)
+    plan = plan.intersection(_plan(PANEL_IN_X, 12, -40, PANEL_AFT_Y - AXLE_Y)).difference(keep_out)
+    return max(getattr(plan, "geoms", [plan]), key=lambda q: q.area)
+
+
+def stow_panel_cutter():
+    """What the belly panel loses to the foot: tub outline plus sealant gap, and the screw holes.
+    Hull frame; the countersinks are cut from outside."""
+    _, _, foot = stow_pocket()
+    z0 = AXLE_Z - WINCH_AXLE_H - SOCK_SKIN_T
+    holes = [moved(cyl(NO4_CLR / 2, 20.0), _T(x, y + AXLE_Y, z0)) for x, y in STOW_SCREWS]
+    from shapely.affinity import translate
+    import cargo_hook_stow_fit as stow
+    plan = translate(foot, 0, AXLE_Y).union(stow.groove().buffer(stow.WALL))
+    return bunion(_prism(plan.buffer(STOW_CUT_GAP), z0 - 5, z0 + 5), *holes)
+
+
 def make_winch_pedestal_stbd():
     """Starboard pedestal: bearing pocket; a web aft to the pawl pivot, held on both sides (boss and
-    cheek); the blind spring pocket with shims at its closed end (FM5); the solenoid saddle."""
+    cheek); the blind spring pocket with shims at its closed end (FM5); the solenoid saddle; and the
+    hook pocket as its foot.  Four #4-40 through-screws: two in the flange, two up the corners of
+    the pocket's claw end, nuts on top."""
+    from shapely.geometry import Point
+    from shapely.ops import unary_union
+    tub, cutter, _ = stow_pocket()
+    top = float(tub.bounds[1][2])
+    face = -WINCH_AXLE_H
     py, pz = PAWL_PIVOT
     seat0 = _arm_back() + SPRING_LEN                   # closed end of the spring pocket
     front = seat0 - SPRING_POCKET_L
+    posts = []
+    for x, y in STOW_SCREWS[2:]:
+        inward = x + (2.5 if x < -21.6 else -2.5)
+        posts.append(_prism(unary_union([Point(x, y).buffer(STOW_POST_R), Point(inward, y).buffer(
+            STOW_POST_R)]).convex_hull, face, top))
     body = bunion(
-        _pedestal_block(PED_T_STBD, -24.0 + PED_T_STBD / 2),
-        block(-19.0, -15.0, 8.0, seat0 + 3.0, -29.0, 11.0),                      # web
+        intersect(_pedestal_block(PED_T_STBD, -24.0 + PED_T_STBD / 2),
+                  block(-24.0, -24.0 + PED_T_STBD, -PED_Y / 2, PED_Y / 2, face, 40.0)),
+        block(-19.0, -15.0, 8.0, seat0 + 3.0, face + 1.0, 11.0),                 # web
         moved(cyl_x(3.4, 6.0), _T(-17.5, py, pz)),                               # pivot boss
         block(-19.0, -15.0, 10.0, py + 2.0, 6.0, pz),
         block(-19.0, -8.2, front, seat0 + 3.0, SPRING_Z - 3.9, pz + 3.4),        # spring seat
         block(-10.7, -8.2, py, seat0 + 1.0, pz - 3.0, pz + 3.4),                 # cheek
         moved(cyl_x(3.4, 2.5), _T(-9.45, py, pz)),
-        block(SOL_X - 8, SOL_X + 8, SOL_FACE_Y, SOL_FACE_Y + 20, -WINCH_AXLE_H, SOL_Z + 1.0))
+        block(SOL_X - 8, SOL_X + 8, SOL_FACE_Y, SOL_FACE_Y + 20, face, SOL_Z + 1.0),
+        _prism(stow_flange_plan(), face, face + STOW_FLANGE_T), tub, *posts)
+    # the fairlead's cone passes the foot inside the panel's thickness
+    cone = moved(cyl(_socket_outer(0.0) + 0.4, 4.0),
+                 _T(0, -FAIRLEAD_DY, face - SOCK_SKIN_T))
     return bsub(
-        body,
+        body, cutter, cone,
+        moved(cyl(_socket_outer(SOCK_SKIN_T) + SOCK_FOOT_CLR, 20.0),             # hook socket
+              _T(0, -FAIRLEAD_DY, face)),
         moved(cyl_y(SPRING_POCKET_D / 2, 10.0), _T(-12.5, seat0 - 5.0, SPRING_Z)),
         moved(cyl_x(PIVOT_CLR_R, 20.0), _T(-14.35, py, pz)),
         block(SOL_X - SOL_W / 2 - 0.15, SOL_X + SOL_W / 2 + 0.15, SOL_FACE_Y - 0.1, SOL_FACE_Y + 26,
               SOL_Z - SOL_W / 2 - 0.15, SPRING_Z - 3.9),
-        block(SOL_X - 6, SOL_X + 6, SOL_FACE_Y + 2, SOL_FACE_Y + 18, -WINCH_AXLE_H - 1,
+        block(SOL_X - 6, SOL_X + 6, SOL_FACE_Y + 2, SOL_FACE_Y + 30, top,         # open aft
               SOL_Z - 8.0),
-        block(-21, -14, 13.0, SOL_FACE_Y + 1, SOL_Z - 3.2, SOL_Z + 3.4))         # plunger path
+        block(-21, -14, 13.0, SOL_FACE_Y + 1, SOL_Z - 3.2, SOL_Z + 3.4),         # plunger path
+        *[moved(cyl(NO4_CLR / 2, 60.0), _T(x, y, face)) for x, y in STOW_SCREWS])
 
 
 def make_winch_pawl():
@@ -588,29 +687,41 @@ def winch_hardware():
 LINE_X = 0.0                                         # winch_packaging_fit.WINCH_X
 
 
-def _fairlead_boss():
-    r0 = FAIRLEAD_THROAT_D / 2
-    h = FAIRLEAD_H
-    n = 12
-    inner = []                       # inner wall: arc of radius FAIRLEAD_LIP_R, top to bottom
-    for i in range(n + 1):
-        z = h - h * i / n
-        dz = z - h / 2
-        inner.append((r0 + FAIRLEAD_LIP_R - math.sqrt(max(FAIRLEAD_LIP_R ** 2 - dz ** 2, 0.0)), z))
-    # closed, counter-clockwise in (r, z) so the revolved solid has outward normals
-    prof = [(FAIRLEAD_BOSS_R, h)] + inner + [(FAIRLEAD_BOSS_R, 0.0), (FAIRLEAD_BOSS_R, h)]
-    return trimesh.creation.revolve(np.array(prof), sections=64)
+def _socket_outer(z):
+    """Outside radius of the socket cone at height z (wall SOCK_WALL square to the cone)."""
+    a = math.radians(SOCK_CONE_DEG)
+    return max(SOCK_MOUTH_R - z * math.tan(a) + SOCK_WALL / math.cos(a), SOCK_BORE_R + SOCK_WALL)
 
 
 def make_winch_fairlead():
-    """Fairlead boss through the belly panel under the tilt pivot on the centreline: throat 3 mm
-    with a 10 mm lip radius flaring to both faces (spec 3.3), bolt flange on the panel (FM3)."""
-    t = FAIRLEAD_FLANGE_T
-    flange = moved(cyl(FAIRLEAD_FLANGE_R, t), _T(0, 0, t / 2))
-    hole = cyl(FAIRLEAD_THROAT_D / 2 + 1.4, t * 3)
-    bolts = [moved(cyl(M3_CLR / 2, t * 3), _T(11.0 * math.cos(a), 11.0 * math.sin(a), 0))
-             for a in (0.0, 2 * math.pi / 3, 4 * math.pi / 3)]
-    return bunion(_fairlead_boss(), bsub(flange, hole, *bolts))   # part frame; sits at LINE_X
+    """Fairlead and hook socket through the belly panel under the tilt pivot.  A smooth cone meets
+    the bore with no step; at full retraction it blocks the hook's linkage elbows from swinging
+    out.  It holds nothing: with the line free, hook and load fall out.  Three tabs on the panel's
+    inside face, #4-40 screws from outside.  Part frame: X, Y about the line, Z 0 = outside face."""
+    r_b, r_o, lip = SOCK_BORE_R, SOCK_BORE_R + SOCK_WALL, SOCK_LIP_R
+    top = SOCK_BORE_H + lip
+    arc = [(r_b + lip * (1 - math.cos(t)), SOCK_BORE_H + lip * math.sin(t))
+           for t in np.linspace(0.0, math.pi / 2, 9)]
+    z_o = (_socket_outer(0.0) - r_o) / math.tan(math.radians(SOCK_CONE_DEG))
+    prof = ([(SOCK_MOUTH_R, 0.0), (_socket_outer(0.0), 0.0), (r_o, z_o), (r_o, SOCK_BORE_H - 1.0),
+             (r_b + lip, top - 1.2)] + arc[::-1] + [(r_b, SOCK_CONE_H), (SOCK_MOUTH_R, 0.0)])
+    body = trimesh.creation.revolve(np.array(prof), sections=128)
+    z0, t = SOCK_SKIN_T, SOCK_TAB_T
+    tabs = []
+    for x, y in SOCK_SCREWS:
+        d = math.hypot(x, y)
+        arm = moved(box(d, 2 * SOCK_TAB_R, t), _T(d / 2, 0, z0 + t / 2), _Rz(
+            math.degrees(math.atan2(y, x))))
+        tabs += [arm, moved(cyl(SOCK_TAB_R, t), _T(x, y, z0 + t / 2))]
+    core = moved(cyl(_socket_outer(z0 + t) - 0.5, 3 * t), _T(0, 0, z0 + t / 2))
+    holes = [moved(cyl(NO4_CLR / 2, 4 * t), _T(x, y, z0 + t / 2)) for x, y in SOCK_SCREWS]
+    # line groove to the hook pocket, through the rim only: the elbows seat to port and starboard
+    # above it and are far wider than the groove
+    stow_pocket()
+    import cargo_hook_stow_fit as stow
+    from shapely.affinity import translate
+    groove = _prism(translate(stow.groove(), -stow.LINE[0], -stow.LINE[1]), -1.0, stow.GROOVE_H)
+    return bsub(bunion(body, bsub(bunion(*tabs), core, *holes)), groove)
 
 
 WINCH_REV_S_PARTS = (

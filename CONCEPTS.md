@@ -63,7 +63,7 @@ The per-side bus device that closes the tilt actuator's inner loop: it drives th
 
 ## Node
 
-One compute unit on the aircraft's wired buses: a PocketBeagle 2 Industrial (PB2-I) single-board computer, or a standalone microcontroller board such as Commo. The aircraft has seven PB2-I nodes. Each PB2-I carries exactly one cape stacked on its two 0.1 in rails — Pilot (flight control) or TACCO (comms, formerly called XO) — and a point of presence on every wired bus (MIL-STD-1553C, CAN-FD, RS-485, Ethernet), so any node can take over a role its PACE level assigns. Nodes sit in a different orientation at each station, so a cape's outline is bounded by the node envelope at every station it occupies; a cape's board size is never changed without re-proving every station that carries it.
+One compute unit on the aircraft's wired buses: a PocketBeagle 2 Industrial (PB2-I) single-board computer, or a standalone microcontroller board such as Commo. The aircraft has six PB2-I nodes. Each PB2-I carries exactly one cape stacked on its two 0.1 in rails — Pilot (flight control) or TACCO (comms, formerly called XO) — or rides on one merged Pilot-NoNFO board that does both jobs, and has a point of presence on every wired bus (MIL-STD-1553C, CAN-FD, RS-485, Ethernet), so any node can take over a role its PACE level assigns. Nodes sit in a different orientation at each station, so a cape's outline is bounded by the node envelope at every station it occupies; a cape's board size is never changed without re-proving every station that carries it.
 *Avoid: control node (for every node), board (for a node)*
 
 ## Cape
@@ -72,7 +72,7 @@ A PCB that mounts on a PB2-I's stacking rails and is powered and hosted by it: P
 
 ## Stack
 
-The nodes that serve one avionics bay as a unit. Shepherd, Inara and River are full stacks (a Pilot node and a TACCO node); Simon is one PB2-I plus a trust-module MCU. PACE levels are assigned per stack (`avionics/PACE.md`).
+The nodes that serve one avionics bay as a unit. Shepherd and River are full stacks (a Pilot node and a TACCO node); Inara and Simon are each one merged Pilot-NoNFO board on one PB2-I, with a trust-module MCU. PACE levels are assigned per stack (`avionics/PACE.md`).
 
 ## Avionics Bay
 

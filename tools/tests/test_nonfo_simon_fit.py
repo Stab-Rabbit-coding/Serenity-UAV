@@ -25,7 +25,7 @@ def test_pb2_shadow_sits_inside_the_outline():
 
 def test_stack_height_sums_the_contract_and_meets_target():
     h = nf.stack_height(C)
-    assert abs(h - 19.74) < 1e-6
+    assert abs(h - 16.91) < 1e-6
     assert h <= C["limits"]["stack_height_target"]
 
 

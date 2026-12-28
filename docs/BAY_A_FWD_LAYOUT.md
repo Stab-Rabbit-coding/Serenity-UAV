@@ -34,7 +34,7 @@ pouch is 1.46 × 2.28 × 0.87 in (37 × 58 × 22 mm).
 | --- | --- | --- | --- |
 | CN1 (TACCO + PB2-I) | 62–120 | 206–228 | 0.94 in (24 mm) under the Observer |
 | FC1 (Pilot + PB2-I) | 88–146 | 230.5–252.5 | over CN1's aft end |
-| Twin pack tray | 163–283 | 170.5–211.5 | stop plate Y 159–163 |
+| Twin pack tray | 172–292 | 170.5–211.5 | stop plate Y 168–172; moved 0.35 in (9 mm) aft 2026-12-27 for balance |
 
 FC1 sits 0.47 in (12 mm) forward of and 0.06 in (1.5 mm) above the station
 first tested. This puts it under the access hatch and makes room for the FC1
@@ -44,20 +44,54 @@ shelf floor.
 
 | Part | Kind | Fixing |
 | --- | --- | --- |
-| CN1 drawer | bonded | floor seats on the chin skin, Y 60–120 |
-| CN1 gate | removable | snap bar across CN1's aft end, Z 206–209 |
-| FC1 shelf | removable | 4 × M2.5 into the drawer wall tops |
-| FC1 retention | removable | 2 cam straps (BATT-STRAP-CAM) |
-| Hatch flange | bonded | 3 mm under the skin, sides aft of Y 90 |
-| Hatch cover | removable | 8 × M2.5 inserts + forward tongue |
-| PGND lugs | — | 2 × M2.5 on the drawer floor, Y 110 |
+| CN1 drawer | bonded | floor edges on the chin skin, Y 60–128 |
+| CN1 carrier | removable | nose under the drawer lip, 2 × #2-56 at the aft tab |
+| FC1 shelf | removable | 4 × #2-56 into nuts in the drawer bosses |
+| Boards | removable | 4 × #0-80 socket head per node, nuts in the plate |
+| Hatch frame | bonded | on the inner skin all round the opening; carries the gasket ledge |
+| Hatch cover | removable | 6 × #2-56 into inserts in the frame |
+| Hatch gasket | bonded to the frame | soft closed-cell silicone, 1/16 × 3/32 in (1.6 × 2.4 mm) [REF-MAT-021] |
 
-The FC1 cam straps pass through slot pairs at X ±(22–28), starting at
-Y 96 and Y 122.
+*Changed 2026-12-27.* The boards are bare. The foil pouches, cam straps and
+PGND lugs went with the off-board EMI hardening. The old drawer had insert
+holes 0.126 in (3.2 mm) wide in walls 0.094 in (2.4 mm) thick, nothing held
+the CN1 snap bar, and two shelf screws sat behind the hatch frame. All three
+are fixed.
+
+**Hatch insert:** McMaster-Carr 94459A240, #2-56 × 0.157 in (4.0 mm), hole
+0.129 in (3.28 mm) maximum, read on the product page 2026-12-26. The frame
+hole is 0.128 in (3.25 mm).
+
+**Board stack** *(2026-12-27, the owner's caliper readings and the makers'
+drawings).* The PB2-I measures 0.354 in (9.0 mm) from its sockets to the USB-C
+shell. On its header strip it stands 0.504 in (12.81 mm) above the cape. With
+the tallest part on the other face, the bare TACCO stack is 0.829 in (21.05 mm)
+and the bare Pilot stack 0.947 in (24.06 mm). The PB2-I covers the cape's
+corner holes, so each cape goes outer face to the plate, on posts 0.197 in
+(5.0 mm) tall under CN1 and 0.295 in (7.5 mm) under FC1. Windows take the TACCO
+transformer and power connector and Pilot's J-PWM. CN1 tops out 0.043 in
+(1.09 mm) under the FC1 shelf, so no cable can plug into J-PWM at FC1. That
+header is a portability port and carries nothing on this aircraft.
+
+> **CAUTION:** Plug the PB2-I on after the four board screws are in, and fit
+> its two lacing ties. Pin friction alone may let it leave the cape, which
+> can damage both boards.
+
+The cape corner holes are 0.071 in (1.8 mm) (owner, 2026-12-27). Each tie goes
+over the PB2-I, down past both long edges of the boards, under a lug in the
+plate edge, and back over. The ties sit 0.21 in (5.3 mm) from each board end
+and do not touch the cape's outer face. Their lacing tape is not selected
+(WBS NODE-PB2-TIE).
 
 **Retention design load:** 30.5 lbf (135.5 N) per node in every direction
-(79.4 g limit, FOS 3.0). The strap, snap, insert, and bond allowables are
-not cited yet, so the statics are PROVISIONAL (WBS open item).
+(79.4 g limit, FOS 3.0). `gen_bay_a_fwd_mounts.py --statics` checks each
+joint. The lowest margin is the FC1 shelf in bending, 1.1 × on top of the
+FOS of 3.0. Two values are open: the strength across the print layers is
+ASSUMED at one third of the in-layer value [REF-MAT-019], and the drawer
+edge bond needs 99 psi (0.68 MPa) with no adhesive data sheet held.
+
+> **WARNING:** ENGINEERING REVIEW REQUIRED before flight use. A node that
+> breaks loose in flight can take the flight controls with it.
 
 ## 4. Access hatch (canonical)
 
@@ -65,11 +99,18 @@ The hatch is the bridge-roof panel at Y 60–137, X ±27. QMx Sheet Six
 [REF-CAD-003] places the avionics bay forward of the pilot's station and an
 escape hatch in the bridge roof. Henning's renders [REF-CAD-002] show that
 roof as a riveted panel between the window-aft frame and a transverse frame.
-On the merged hull those frames are at Y 60 and Y 137. The seam stations
-require verification against a full-resolution Sheet Six.
+On the merged hull those frames are at Y 60 and Y 137. Sheet Six, scaled
+on the roof crown and chin steps, puts the matching frames within 0.3 in
+(7 mm) of those stations (2026-12-27), the limit of the copy held.
 
-- The cover is the cut skin, spikes included.
-- A forward tongue tucks under the fixed skin at the window frame.
+- The cover is the cut skin, spikes included, with a flat gasket seat below.
+- The hidden soft gasket (owner, 2026-12-27) runs unbroken on a ledge inside the
+  seam. Six screw bosses inside it are hard stops, so they set the squeeze.
+- Beside the Observer's aft corners, Y 64 to 79, the Observer comes within
+  0.03 in (0.7 mm) of the skin. No ledge fits, so the gasket stands on edge in
+  the seam, which is 0.043 in (1.1 mm) wide there.
+- `tools/hatch_seal_fe.py` gives 29 to 31 % squeeze all round against 10 to 50 %
+  ASSUMED, and 2.8 lbf (12 N) on the most loaded screw.
 - The cut hull is
   `airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl`.
   The published merged hull is not modified.
@@ -77,14 +118,22 @@ require verification against a full-resolution Sheet Six.
 **Service path** (stated in the generator header and checked by
 `tools/tests/test_bay_a_fwd_mounts.py`):
 
-1. Remove 8 screws. Lift the cover's aft edge and draw it aft.
-2. Release the FC1 straps. Tilt FC1 out about its aft edge, which sits
-   0.35 in (9 mm) under the Y 137 frame.
-3. Remove the FC1 shelf (4 screws).
-4. Unsnap the CN1 gate. Slide CN1 aft 1.02 in (26 mm) to clear the
-   Observer, then tilt it out.
+1. Remove 6 screws. Lift the cover straight up.
+2. Unplug FC1. Remove the 4 shelf screws. Raise the shelf with its boards about
+   0.4 in (10 mm), tilt its nose up 36°, and draw it up and forward.
+3. Unplug CN1. Remove the 2 carrier screws. Slide the carrier aft 1.02 in
+   (26 mm) to clear the Observer. Tilt its nose up while moving it another
+   0.39 in (10 mm) aft, then lift it out on end.
 
-The Observer stays in place throughout.
+**Build order.** The drawer goes in through the opening first and is parked
+3.5 in (90 mm) aft. The hatch frame goes in next and is bonded. Then the drawer
+slides forward and is bonded. A path search found no way in for either part with
+the other already in its seat (build guide step 5a).
+
+The Observer stays in place throughout. `tools/bay_a_way_out.py` moves both
+nodes along this path on the real parts and finds no contact, but the room at the
+tightest point is only about 0.04 in (1 mm) each way. Unplugged leads are not
+modeled, so try it with a dry fit before bonding the frame.
 
 ## 5. Cable routes
 
@@ -117,7 +166,7 @@ Lengths are conservative envelope lengths from `head_layout_fit.py`.
 See `docs/BAY_A_FWD_THERMAL.md` §2 for the heat paths and §1 for the open
 BLOCKER on the sustained transmit peak.
 
-## 7. Gates (2026-11-01)
+## 7. Gates (2026-12-27)
 
 | Gate | Result |
 | --- | --- |
@@ -126,7 +175,7 @@ BLOCKER on the sustained transmit peak.
 | `twin_head_pack_fit.py` (fwd) | PASS |
 | `twin_head_pack_fit.py --bay-a side` | PASS, read-only |
 | `tests/test_bay_a_fwd_routes.py` | 7/7 |
-| `tests/test_bay_a_fwd_mounts.py` | 7/7 |
+| `tests/test_bay_a_fwd_mounts.py` | 9/9 |
 | `tests/test_bay_a_thermal_budget.py` | 8/8 |
 | `bay_a_thermal_budget.py` | FAIL (blocker) |
 

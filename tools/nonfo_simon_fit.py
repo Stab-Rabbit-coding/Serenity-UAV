@@ -40,7 +40,7 @@ def load_contract(path=CONTRACT):
 
 def stack_height(c):
     s = c["stack"]
-    return (s["carrier_bottom_max"] + s["carrier_t"] + s["rail_insulator"]
+    return (s["carrier_bottom_max"] + s["carrier_t"] + s["rail_seat_h"]
             + s["pb2_max_height"] + s["hold_down_bridge"])
 
 

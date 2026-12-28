@@ -209,6 +209,9 @@ def build() -> dict[str, dict]:
         dx = STBD_DX if mir else 0.0
         wheel = clf.cyl("x", SHAFT_Y, SHAFT_Z, clf.GEAR_X_OUT - clf.WHEEL_FACE + dx,
                         clf.GEAR_X_OUT + dx, clf.WHEEL_PD / 2 + clf.GEAR_MODULE)
+        if mir:                       # the starboard wheel is turned about Z (2026-12-27)
+            wheel = clf.cyl("x", SHAFT_Y, SHAFT_Z, -clf.GEAR_X_OUT,
+                            clf.WHEEL_FACE - clf.GEAR_X_OUT, clf.WHEEL_PD / 2 + clf.GEAR_MODULE)
         add(f"wheel swept {side}", wheel, side, "swept")
         worm = clf.cyl("y", clf.WORM_X + dx, clf.WORM_Z, clf.WORM_YC - clf.WORM_LEN / 2,
                        clf.WORM_YC + clf.WORM_LEN / 2 + clf.WORM_HUB_L,
@@ -243,11 +246,10 @@ def build() -> dict[str, dict]:
         add(f"{label} stbd", s, "stbd", "procured")
     for k, label, side in (
             ("battery", "battery", "cl"), ("payload", "payload keep-out", "cl"),
-            ("node N1 CN2 (port chin)", "TACCO CN2 port", "port"),
-            ("node N3 CN3 (stbd chin)", "TACCO CN3 stbd", "stbd"),
-            ("node N2 FC2 (aft port)", "Pilot FC2 port", "port"),
+            ("node N1 Inara NoNFO (chin)", "NoNFO Inara", "cl"),
+            ("node N2 CN3 (aft port)", "TACCO CN3 port", "port"),
             ("node N4 FC3 (aft stbd)", "Pilot FC3 stbd", "stbd"),
-            ("node N2 FC2 (aft port) cable zone", "Pilot FC2 cable zone", "port"),
+            ("node N2 CN3 (aft port) cable zone", "TACCO CN3 cable zone", "port"),
             ("node N4 FC3 (aft stbd) cable zone", "Pilot FC3 cable zone", "stbd"),
             ("observer tray", "cargo Observer", "cl"),
             ("door gateway board+parts", "door gateway PCB", "cl"),

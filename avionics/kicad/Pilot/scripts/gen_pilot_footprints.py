@@ -328,15 +328,15 @@ def pb2_socket(name: str) -> None:
 
 
 def pgnd_hole() -> None:
-    """M2.5 mounting hole (2.7 mm) with a 3.6 mm PGND ring: the cape's chassis bond
+    """#0-80 mounting hole (1.8 mm) with a 3.6 mm PGND ring: the cape's chassis bond
     through the stack hardware (Pilot.md §7).  A 3.6 mm ring (not KiCad's 5.0 mm
     _Pad variant) keeps 0.26 mm to the PB2 rail's corner pins with the hole on
     the R3 corner centre (u,v = 3.0 / 52.0)."""
-    name = "MountingHole_2.7mm_M2.5_PGND_Ring"
-    b = hdr(name, "M2.5 mounting hole, 2.7 mm drill, 3.6 mm annular PGND ring for the cape chassis bond", smd=False,
+    name = "MountingHole_1.8mm_No0-80_PGND_Ring"
+    b = hdr(name, "#0-80 mounting hole, 1.8 mm drill, 3.6 mm annular PGND ring for the cape chassis bond", smd=False,
            no_bom=True)
     b.append(circ("F.CrtYd", 0, 0, 2.05, 0.05))
-    b.append(tht_pad("1", 0, 0, 3.6, 2.7))
+    b.append(tht_pad("1", 0, 0, 3.6, 1.8))
     write(name, b)
 
 

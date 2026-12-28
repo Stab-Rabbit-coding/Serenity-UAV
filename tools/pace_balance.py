@@ -29,9 +29,10 @@ LEVELS = "PACE"
 WEIGHT = {"Watchdog": 1.0, "Comms": 3.0, "Flight Control": 4.0, "Payload": 2.0}
 # [ASSUMED] share of the Primary load a holder carries at each level (hot, warm, cold, cold).
 DUTY = {"P": 1.0, "A": 0.5, "C": 0.2, "E": 0.1}
-# Compute capacity in PB2-I units: full stacks carry two (FC + CN node); the merged stern
-# stack carries one PB2-I plus a trust-module MCU (owner decision OD-18, B+, 2026-11-14).
-CAPACITY = {"Shepherd": 2.0, "Inara": 2.0, "River": 2.0, "Simon": 1.0}
+# Compute capacity in PB2-I units: full stacks carry two (FC + CN node); a merged Pilot-NoNFO stack
+# carries one PB2-I plus a trust-module MCU (Simon: OD-18, 2026-11-14; Inara: owner, 2026-12-27).
+CAPACITY = {"Shepherd": 2.0, "Inara": 1.0, "River": 2.0, "Simon": 1.0}
+CURRENT = {"Shepherd": "CPAE", "Inara": "ACEP", "River": "EAPC", "Simon": "PECA"}
 # Physical affinities on record (root AGENTS.md §9 tasking; avionics/WBS.md §1.9).
 FIXED = {("River", "Flight Control"): "P"}
 
@@ -83,19 +84,13 @@ def main() -> int:
     if args.show:
         print("weights", WEIGHT, "\nduties", DUTY, "\ncapacity", CAPACITY, "\nfixed", FIXED)
     squares = [q for q in latin_squares() if all(q[k] == v for k, v in FIXED.items())]
-    current = {("Shepherd", "Watchdog"): "P", ("Inara", "Watchdog"): "A",
-               ("Simon", "Watchdog"): "C", ("River", "Watchdog"): "E",
-               ("Inara", "Comms"): "P", ("Shepherd", "Comms"): "A",
-               ("River", "Comms"): "C", ("Simon", "Comms"): "E",
-               ("River", "Flight Control"): "P", ("Simon", "Flight Control"): "A",
-               ("Shepherd", "Flight Control"): "C", ("Inara", "Flight Control"): "E",
-               ("Simon", "Payload"): "P", ("River", "Payload"): "A",
-               ("Inara", "Payload"): "C", ("Shepherd", "Payload"): "E"}
+    # avionics/PACE.md, one string per stack in ROLES order
+    current = {(s, r): lv for s, row in CURRENT.items() for r, lv in zip(ROLES, row)}
     # Ties on load break toward the fewest changed cells from the current assignment.
     best = min(squares, key=lambda q: (score(q), sum(q[k] != current[k] for k in q)))
     changed = sum(best[k] != current[k] for k in best)
     print(f"{len(squares)} candidate assignments with {FIXED}\n")
-    print("Current (avionics/WBS.md §1.9), worst %.2f, normal %.2f" % score(current))
+    print("Current (avionics/PACE.md), worst %.2f, normal %.2f" % score(current))
     print(table(current), "\n")
     print("Best, worst %.2f, normal %.2f, %d of 16 cells changed" % (*score(best), changed))
     print(table(best))

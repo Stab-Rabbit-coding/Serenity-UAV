@@ -10,7 +10,7 @@ Script by Claude Opus 5.5, 2026-10-17.
 
 Method:
 1. Candidate via sites every ``--pitch`` mm on a path ``--inset`` mm inside the board
-   edge (the R3 corners are where the M2.5 PGND-ring holes H1-H4 sit, so the four
+   edge (the R3 corners are where the #0-80 PGND-ring holes H1-H4 sit, so the four
    straight runs end at those rings).
 2. Each candidate via, and each F.Cu / B.Cu segment between neighbouring vias, is
    checked on the rasterised copper of ``grid_route_pilot.Board``: 0.127 mm to other

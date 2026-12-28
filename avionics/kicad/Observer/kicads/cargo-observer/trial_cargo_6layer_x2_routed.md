@@ -23,6 +23,10 @@ Check the intra-pair skew against CSI_D0_P before fab.
 
 ## Blockers (need placement / owner decisions)
 
+**NOTE:** blocker 1 (Ethernet) and the CSI notes in this file are superseded by
+`trial_cargo_6layer_x2_revU2.md`, where all four chip-side pairs are routed
+and the CSI lanes are rerouted as coupled pairs.
+
 1. **Ethernet chain (all 8 KSZ pairs + line side).** T2 sits north of T1, and both
    have their line side facing north, so T1's line side faces T2's chip side across
    a 4.5 mm strip. T1_CMC2/T2_CMC2 sit 20 to 25 mm from their transformers. No

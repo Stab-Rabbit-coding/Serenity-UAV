@@ -31,15 +31,15 @@ PITCH = 5.4;
 X_LEFT = -37.0;                  // starboard end of every line
 Y_TOP = 300.0;                   // tops of the first line
 FONT = "Liberation Sans:style=Bold";
-// Line 1 is PROVISIONAL.  The packs are only reachable through this panel, so "unplug the battery"
-// cannot come first (owner, 2026-12-27).  It names the outside power cutoff that the owner is
-// choosing (WBS HATCH-FAST-1); do not engrave it until that part exists.
-LINES = ["POWER OFF: PULL PLUG",
-         "1 TURN 10 STUDS 1/4 TURN",
+// Line 1: power is cut at the arming plug in the roof (owner, 2026-12-27).  Screws, not quarter
+// turns, since the packs load through the roof hatch (Brief H5 X1; WBS HATCH-FAST-1).
+LINES = ["PULL ROOF ARMING PLUG",
+         "1 REMOVE 10 SCREWS",
          "2 LOWER LEVEL 0.9 IN",
          "3 TIP STBD EDGE DOWN",
          "4 DRAW OUT, UNPLUG LEADS"];
-ARROW = [-32.0, 344.0];          // tail end, starboard side, clear of the fairlead flange
+ARROW = [-34.0, 333.0];          // tail end, starboard side, forward of the hook pocket (Y 343) and
+                                 // clear of its forward screw at (-23, 337)
 
 // text drawn for a reader below: +x stays +X (port), text "up" is -Y (forward)
 module mark_2d() {

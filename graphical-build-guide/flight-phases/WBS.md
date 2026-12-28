@@ -373,7 +373,7 @@ Array A (hosted by FC3, River's room / Bay C):
 
 - [x] (superseded 2026-11-16 by TEDF-10: the belly service panel with captive fasteners replaces the doors, plan 002) Install SG90 door-actuator servo (spring-assist open, servo pull-close via bell-crank).
 
-- [ ] Install SG90 payload-release servo, driven by the cargo gateway (the DRV8833 is retired). *(2026-11-16: whether the release servo survives the fused doors is G1 question OQ10 of plan 002; the DRV8833 breakout row was removed from the BOM.)*
+- [x] (superseded 2026-12-27 (owner): no release servo; the winch pays its line off the spool to release the load; bench-test the release per `docs/CARGO_WINCH_SPECIFICATION.md` §3.6.1) Install SG90 payload-release servo, driven by the cargo gateway (the DRV8833 is retired). *(2026-11-16: whether the release servo survives the fused doors is G1 question OQ10 of plan 002; the DRV8833 breakout row was removed from the BOM.)*
 
 - [ ] Route control leads through PWR conduit belly tap to CN master (CN1 or CN2 — winner of CN master election).
 

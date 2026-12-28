@@ -6,7 +6,7 @@ communications stack.
 
 ## Architecture (routing)
 
-Root `AGENTS.md` §1 owns the node roster (seven PB2-I compute nodes), buses, and external C2
+Root `AGENTS.md` §1 owns the node roster (six PB2-I compute nodes), buses, and external C2
 channels; `avionics/PACE.md` owns the PACE matrix and per-stack tasking (root §9 gates changes).
 Terms (node, cape, stack, bay): `CONCEPTS.md`.
 

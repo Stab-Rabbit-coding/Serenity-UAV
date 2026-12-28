@@ -708,6 +708,46 @@
       "notes": "2026-12-26, Brief S7-PAWL C. Replaces the fixed axle, sleeve and circlips."
     },
     {
+      "id": "J-CARGO-HOOK",
+      "name": "Cargo hook plates and pins",
+      "subsystem": "cargo",
+      "bom_refs": [
+        "HOOK-ARM-304",
+        "HOOK-LINK-304",
+        "HOOK-SPACER-304",
+        "PIN-HOOK-0625"
+      ],
+      "joint_class": "pinned",
+      "fasteners": [
+        {
+          "type": "cross pin",
+          "size": "1/16 x 1/4 in",
+          "count": 4,
+          "material": "stainless"
+        }
+      ],
+      "members": [
+        {
+          "part": "center plates",
+          "material": "304 stainless",
+          "process": "laser cut",
+          "orientation": "n/a"
+        },
+        {
+          "part": "side plates",
+          "material": "304 stainless",
+          "process": "laser cut",
+          "orientation": "n/a"
+        }
+      ],
+      "retention": "press fit in the side plates",
+      "load_case": "2.37 lbf (10.55 N), top of the clutch shed range (tools/cargo_hook_fit.py)",
+      "unknown_fields": [
+        "press-fit tolerance"
+      ],
+      "notes": "Owner 2026-12-27, gravity claw. Every pin is in double shear."
+    },
+    {
       "id": "J-LG-A1B-PINS",
       "name": "Landing-gear A1B pins and retaining clips",
       "subsystem": "landing-gear",

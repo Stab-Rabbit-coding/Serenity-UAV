@@ -1248,6 +1248,23 @@
       ],
       "archived": false
     },
+    "airframe/openscad/fuselage/cargo/cargo_node_hanger.scad": {
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place.",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/openscad/fuselage/cargo/cargo_observer_mount.scad": {
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place.",
+      "tags": [
+        "cad-mesh",
+        "emi-hardening",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/fuselage/cargo/cargo_sect_shell24.scad": {
       "description": "cargo_sect_shell24.scad",
       "tags": [
@@ -1267,17 +1284,8 @@
       ],
       "archived": false
     },
-    "airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad": {
-      "description": "cargo_vera_faraday.scad -- Rev S1 (2026-07-12)",
-      "tags": [
-        "cad-mesh",
-        "emi-hardening",
-        "structural"
-      ],
-      "archived": false
-    },
     "airframe/openscad/fuselage/cargo/chin_node_shelf.scad": {
-      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See AGENTS.md.",
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place; the STL imports",
       "tags": [
         "cad-mesh",
         "structural"
@@ -1416,7 +1424,7 @@
       "archived": false
     },
     "airframe/openscad/fuselage/twin_pack_tray.scad": {
-      "description": "twin_pack_tray.scad -- twin flat battery tray, sleds and aft gate for two",
+      "description": "twin_pack_tray.scad -- twin flat battery tray for two Tattu R-Line 6S 2200 packs forward of the",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2591,6 +2599,22 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/arming_plug_cap.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/arming_plug_socket.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/battery_tray.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -2697,6 +2721,62 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_hook_arm.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_hook_link.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_node_carrier.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/cargo_observer_mount.stl": {
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -2715,14 +2795,6 @@
     },
     "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl": {
       "description": "STL mesh (binary)",
-      "tags": [
-        "cad-mesh",
-        "structural"
-      ],
-      "archived": false
-    },
-    "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2825,6 +2897,22 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 chin_node_tail_bar",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/chin_node_toe.stl": {
+      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 chin_node_toe",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/door_horn.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -2889,7 +2977,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/generate_cargo_mounts.py": {
-      "description": "generate_cargo_mounts.py",
+      "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See CLAUDE.md.",
       "tags": [
         "structural"
       ],
@@ -2903,7 +2991,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_bracket_port.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_bracket_port",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2911,7 +2999,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_bracket_stbd.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_bracket_stbd",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2919,7 +3007,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_wheel.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_wheel",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2927,7 +3015,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_actuator_worm.stl": {
-      "description": "STL mesh \u2014 header: SerenityUAV AIRCRAFT-FRAME R2 tilt_actuator_worm",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2935,7 +3023,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_brake_guide.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -2943,7 +3031,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/tilt_brake_guide_stbd.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh \u2014 header: OpenSCAD Model",
       "tags": [
         "cad-mesh",
         "structural"
@@ -3020,7 +3108,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl": {
+    "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -3028,7 +3116,7 @@
       ],
       "archived": false
     },
-    "airframe/stls/fuselage/head/bay_a_cn1_gate.stl": {
+    "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl": {
       "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
@@ -3093,6 +3181,38 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/head/pack_hatch.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/head/pack_hatch_bar_aft.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/head/pack_hatch_rail_port.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/head/twin_pack_gate.stl": {
       "description": "STL mesh (ASCII): OpenSCAD_Model",
       "tags": [
@@ -3125,7 +3245,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz": {
-      "description": "\b\bW",
+      "description": "\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003wTTGPX\u0010-\u07bd",
       "tags": [
         "structural"
       ],
@@ -3299,7 +3419,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/landing-gear/lg_r6_3_0in_hull_legs.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "landing-gear",
@@ -3308,7 +3428,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/landing-gear/lg_r6_3_0in_hull_stance.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "landing-gear",
@@ -4174,7 +4294,8 @@
       "description": "archives/ \u2014 compacted",
       "tags": [
         "archive",
-        "documentation"
+        "documentation",
+        "emi-hardening"
       ],
       "archived": true
     },
@@ -4236,6 +4357,13 @@
     },
     "archives/rev-T-frozen.tar.gz": {
       "description": "\b\u0000\u0000\u0000\u0000\u0000\u0002r\u001bYv.k<",
+      "tags": [
+        "archive"
+      ],
+      "archived": true
+    },
+    "archives/rev-U-cargo-observer-can-2026-12-27.tar.gz": {
+      "description": "nd\u0004o6:}\u0018A\u0010-PKW6$#.=K;\u0001\u0007[\u0014Tp`a\\\u00004F,w)\u0015Ad\u04fbEH,0Q",
       "tags": [
         "archive"
       ],
@@ -8349,6 +8477,23 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md": {
+      "description": "cargo-observer routing scripts",
+      "tags": [
+        "avionics-hardware",
+        "documentation",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/cleanup_vias.py": {
+      "description": "Rev U4c fab clean-up (2026-12-27): DRC warnings that would reach the drill file.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/crtyd.py": {
       "description": "Courtyard boxes (board coords) parsed from the .kicad_pcb text.",
       "tags": [
@@ -8382,6 +8527,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair_gen.py": {
+      "description": "Generic coupled-pair router (same A* core as do_pair.py / do_pair2.py) for",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py": {
       "description": "Turn a routed pair centreline (path_*.json from do_pair.py) into copper.",
       "tags": [
@@ -8398,8 +8551,48 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py": {
+      "description": "Rev U4c K2S RGMII echelon fan-out (2026-12-27).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/move_fp.py": {
+      "description": "move_fp.py BOARD DX DY REF [REF ...] -- move footprints and rip the copper they strand.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_back.py": {
+      "description": "Rev U4b (2026-12-27, owner decision): move the U2 group back 1.5 mm WEST so the",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_c.py": {
+      "description": "Rev U4b (2026-12-27, owner decision): move the U2 group a further 0.75 mm WEST (Rev U4c, 2.25 mm west of Rev\u2026",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/move_via.py": {
+      "description": "move_via.py BOARD X Y NEWX NEWY [STUB_LAYER STUB_FROM_X STUB_FROM_Y WIDTH]",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/net_astar.cpp": {
-      "description": "include <cstdio>",
+      "description": "include <cstdlib>",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8415,7 +8608,7 @@
       "archived": false
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_astar.cpp": {
-      "description": "include <cstdio>",
+      "description": "include <cstdlib>",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8424,6 +8617,14 @@
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_router.py": {
       "description": "Coupled differential-pair centreline router on a 45-degree grid.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py": {
+      "description": "Reroute the MIPI CSI-2 lanes (CLK, D0) as coupled pairs away from U2's west",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8446,11 +8647,52 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/place_revU4.py": {
+      "description": "place_revU4.py BOARD -- cargo Observer Rev U4 floorplan (owner request 2026-12-27: combine",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/pre_odd.py": {
+      "description": "Rev U4c: pre-place the staggered B.Cu fan-out for the odd U_SOM A-column K2S pads",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/prune_dangling.py": {
       "description": "Delete DRC-reported dangling tracks/vias (one pass per process: KiCad 9.0.2",
       "tags": [
         "avionics-hardware",
         "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/refill.py": {
+      "description": "refill.py BOARD - refill all zones and save (run after any text-level copper edit).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/restore_removed.py": {
+      "description": "restore_removed.py OLD_BOARD BOARD NET[,NET...]",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py": {
+      "description": "Seeded order search for the 12 RGMII nets: restore the ripped base, route in a",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design",
+        "security"
       ],
       "archived": false
     },
@@ -8470,6 +8712,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/ripup.py": {
+      "description": "ripup.py NET [NET ...] -- rip-up and reroute for signal opens the plain router",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side.py": {
       "description": "Route the Ethernet LINE side (transformer line pins -> CMC -> jack pins / ESD)",
       "tags": [
@@ -8480,6 +8730,22 @@
     },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side_in3.py": {
       "description": "Route the Ethernet LINE side (transformer line pins -> CMC -> jack pins / ESD)",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_c_ctl.py": {
+      "description": "Rev U4c: hand fan-out for RGMII_S2K_C and RGMII_S2K_CTL inside U2's pin ring",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_echelon.py": {
+      "description": "Rev U4c S2K RGMII fan-out (2026-12-27).",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -8517,6 +8783,14 @@
         "avionics-hardware",
         "pcb-design",
         "power"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/tune_pair.py": {
+      "description": "Length-tune one conductor of an emitted pair with rectangular bumps.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
       ],
       "archived": false
     },
@@ -8560,7 +8834,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_dru": {
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_dru": {
       "description": "KiCad custom design-rules file",
       "tags": [
         "avionics-hardware",
@@ -8568,7 +8842,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_pcb": {
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_pcb": {
       "description": "KiCad PCB layout",
       "tags": [
         "avionics-hardware",
@@ -8576,7 +8850,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_pro": {
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_pro": {
       "description": "KiCad project file",
       "tags": [
         "avionics-hardware",
@@ -8584,8 +8858,76 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.md": {
-      "description": "trial_cargo_6layer_x2_eth_rev2: Ethernet chain re-placement (2026-12-27)",
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.md": {
+      "description": "trial_cargo_6layer_x2_revU2: Ethernet chain re-placement and CSI reroute (2026-12-27)",
+      "tags": [
+        "avionics-hardware",
+        "documentation",
+        "pcb-design",
+        "security"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_dru": {
+      "description": "KiCad custom design-rules file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_pcb": {
+      "description": "KiCad PCB layout",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_pro": {
+      "description": "KiCad project file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.md": {
+      "description": "trial_cargo_6layer_x2_revU3: open-net pass and fabrication blockers (2026-12-27)",
+      "tags": [
+        "avionics-hardware",
+        "documentation",
+        "pcb-design",
+        "security"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_dru": {
+      "description": "KiCad custom design-rules file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_pcb": {
+      "description": "KiCad PCB layout",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_pro": {
+      "description": "KiCad project file",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.md": {
+      "description": "trial_cargo_6layer_x2_revU4: longer board, U2/regulator floorplan, full RGMII (2026-12-27)",
       "tags": [
         "avionics-hardware",
         "documentation",
@@ -8900,6 +9242,14 @@
     },
     "avionics/kicad/Observer/scripts/placement_plan.py": {
       "description": "Zone-level placement plan for the resized Cargo Observer (OBS-CARGO-RESIZE).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Observer/scripts/placement_score.py": {
+      "description": "Score an Observer board's support-part placement AS PLACED (moves nothing).",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -9382,7 +9732,7 @@
       "archived": false
     },
     "avionics/kicad/Pilot/scripts/gen_pilot_pcb.py": {
-      "description": "Python script",
+      "description": "gen_pilot_pcb.py \u2014 Build the Pilot (CAPE-A-2) PCB from the schematic netlist.",
       "tags": [
         "avionics-hardware",
         "pcb-design",
@@ -9709,7 +10059,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod": {
+    "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod": {
       "description": "KiCad footprint",
       "tags": [
         "avionics-hardware",
@@ -9717,7 +10067,7 @@
       ],
       "archived": false
     },
-    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod": {
+    "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod": {
       "description": "KiCad footprint",
       "tags": [
         "avionics-hardware",
@@ -10808,6 +11158,14 @@
       ],
       "archived": false
     },
+    "avionics/kicad/pb2i_mechanical.json": {
+      "description": "JSON data (5 top-level keys)",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/replace_footprints.py": {
       "description": "Replace placeholder IC footprints in KiCad PCB files with proper library footprints.",
       "tags": [
@@ -11096,7 +11454,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (274 items)",
+      "description": "Bill of materials, CSV (290 items)",
       "tags": [
         "bom",
         "specification"
@@ -11104,7 +11462,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (268 items)",
+      "description": "Bill of materials, JSON (278 items)",
       "tags": [
         "bom",
         "specification"
@@ -11434,7 +11792,8 @@
     "docs/BAY_A_FWD_LAYOUT.md": {
       "description": "Bay A Forward \u2014 Layout, Mounts, Routes, and Access",
       "tags": [
-        "documentation"
+        "documentation",
+        "emi-hardening"
       ],
       "archived": false
     },
@@ -12369,6 +12728,76 @@
       ],
       "archived": false
     },
+    "docs/figures/brief_h5.json": {
+      "description": "JSON data (9 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h5_fe.json": {
+      "description": "JSON data (8 top-level keys)",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h5_six_checks.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_coverage.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_ground.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_nose.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_overview.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_spines.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_stern.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/brief_h6_wire_belly_fin.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/brief_h_esc_skin.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -12625,6 +13054,27 @@
       "archived": false
     },
     "docs/figures/brief_s7_pawl_options.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/cargo_hook.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/cargo_hook_stowed.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/fuselage_feed_route.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -12946,6 +13396,20 @@
       ],
       "archived": false
     },
+    "docs/figures/pack_hatch.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/pack_hatch_seal.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/figures/trunnion_interface_angular.png": {
       "description": "Rendered image / reference photo",
       "tags": [
@@ -12989,6 +13453,13 @@
       "archived": false
     },
     "docs/figures/trunnion_interface_part2.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/winch_foot_pocket.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18117,6 +18588,13 @@
       ],
       "archived": false
     },
+    "tools/bay_a_way_out.py": {
+      "description": "bay_a_way_out.py -- do both Bay A nodes come out through the roof hatch, past the Observer?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/belly_panel_fastener_fit.py": {
       "description": "Belly service panel: does the quarter-turn receptacle fit the frame, does the frame hold it,",
       "tags": [
@@ -18180,6 +18658,48 @@
       "tags": [
         "build-tooling",
         "propulsion"
+      ],
+      "archived": false
+    },
+    "tools/brief_h5_fe.py": {
+      "description": "brief_h5_fe.py -- voxel finite element comparison of the forward hull with the roof cut.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h5_fig.py": {
+      "description": "brief_h5_fig.py -- six-check sheet for Brief H5 (how the battery packs get in).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h5_pack_access.py": {
+      "description": "brief_h5_pack_access.py -- numbers for Brief H5: how the battery packs get into the head.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h6_antenna_fig.py": {
+      "description": "brief_h6_antenna_fig.py -- label the Brief H6 renders and draw coverage, link and ground figures.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h6_coverage.py": {
+      "description": "brief_h6_coverage.py -- which headings each Brief H6 antenna station can see past the hull.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/brief_h6_render.py": {
+      "description": "brief_h6_render.py -- render the Brief H6 antenna stations on the real hull meshes.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -18314,6 +18834,14 @@
       ],
       "archived": false
     },
+    "tools/cargo_bay_mounts_check.py": {
+      "description": "cargo_bay_mounts_check.py -- fit and strength of the S9 cargo bay mounts (hull frame, mm).",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/cargo_bulkhead_context.py": {
       "description": "In-context fit of the port and starboard cargo-bay bulkheads (side walls).",
       "tags": [
@@ -18324,6 +18852,20 @@
     },
     "tools/cargo_duct_layout_fit.py": {
       "description": "Python script",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/cargo_hook_fit.py": {
+      "description": "Gravity cargo hook: geometry source, STL generator and gate (owner request, 2026-12-27).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/cargo_hook_stow_fit.py": {
+      "description": "Belly pocket that holds the empty cargo hook flat (owner request, 2026-12-27): shape and gate.",
       "tags": [
         "build-tooling"
       ],
@@ -18583,6 +19125,13 @@
       ],
       "archived": false
     },
+    "tools/fuselage_feed_route.py": {
+      "description": "fuselage_feed_route.py -- 10 AWG nacelle feeds and nav-light leads inside the hull (mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/gear_box_concept_fit.py": {
       "description": "Contour the canonical gear-box concept to the wing root (plan 2026-11-01-001).",
       "tags": [
@@ -18649,6 +19198,13 @@
       ],
       "archived": false
     },
+    "tools/generate_arming_plug.py": {
+      "description": "generate_arming_plug.py -- roof arming plug and socket above the head packs (hull frame, mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/generate_lg_a1b_housing.py": {
       "description": "Place the LG Option A1b flank-housing envelope at the fore corners.",
       "tags": [
@@ -18664,6 +19220,27 @@
       ],
       "archived": false
     },
+    "tools/generate_pack_hatch.py": {
+      "description": "generate_pack_hatch.py -- roof hatch for the flight packs, and its bonded frame (hull frame, mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hatch_seal.py": {
+      "description": "hatch_seal.py -- shared geometry for the hidden gaskets under the two roof hatches (mm).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/hatch_seal_fe.py": {
+      "description": "hatch_seal_fe.py -- do the two roof hatches stay flat enough to squeeze their gaskets all round?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/head_layout_fit.py": {
       "description": "Python script",
       "tags": [
@@ -18672,7 +19249,7 @@
       "archived": false
     },
     "tools/hover_trim_rcs.py": {
-      "description": "hover_trim_rcs.py -- hover pitch trim, RCS jet authority, CG window and the tilt-vectoring",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -19244,6 +19821,14 @@
       ],
       "archived": false
     },
+    "tools/nonfo_inara_fit.py": {
+      "description": "nonfo_inara_fit.py -- fit and shelf strength of Inara's merged Pilot-NoNFO node (hull frame, mm).",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/nonfo_simon_fit.py": {
       "description": "nonfo_simon_fit.py -- S34 gates for the NoNFO-Pilot-PB2 stern stack at Simon's med bay.",
       "tags": [
@@ -19432,6 +20017,20 @@
       "tags": [
         "build-tooling",
         "redundancy-failover"
+      ],
+      "archived": false
+    },
+    "tools/pack_bay_way_in.py": {
+      "description": "pack_bay_way_in.py -- can the bonded parts of the battery bay be fitted, and in what order?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/pb2i_stack.py": {
+      "description": "PocketBeagle 2 Industrial stack heights from the one measured source.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -19744,6 +20343,20 @@
       ],
       "archived": false
     },
+    "tools/tests/test_cargo_hook_fit.py": {
+      "description": "Tests for tools/cargo_hook_fit.py (gravity cargo hook).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_cargo_hook_stow_fit.py": {
+      "description": "Belly pocket for the stowed cargo hook: the gate passes, and its checks can fail.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_check_agents_size.py": {
       "description": "Tests for tools/check_agents_size.py.",
       "tags": [
@@ -19921,6 +20534,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_nonfo_inara_fit.py": {
+      "description": "Tests for tools/nonfo_inara_fit.py (Inara node: hull fit and shelf strength).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_nonfo_simon_fit.py": {
       "description": "Mesh-free tests for tools/nonfo_simon_fit.py (the hull fit itself runs as a tool).",
       "tags": [
@@ -19948,6 +20568,20 @@
       "tags": [
         "build-tooling",
         "redundancy-failover"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_pack_bay_way_in.py": {
+      "description": "test_pack_bay_way_in.py -- the battery tray and the pack hatch frame can be fitted, in order.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_pb2i_stack.py": {
+      "description": "PB2-I stack heights follow the measured source, and the gate catches a drifted layout.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -19994,6 +20628,13 @@
       "tags": [
         "build-tooling",
         "project-tracking"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_winch_foot_pocket.py": {
+      "description": "Starboard winch foot with the hook pocket: published mesh, neighbors, and the way out.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -20096,6 +20737,13 @@
       "tags": [
         "build-tooling",
         "project-tracking"
+      ],
+      "archived": false
+    },
+    "tools/winch_foot_strength.py": {
+      "description": "winch_foot_strength.py -- belly panel and starboard winch foot with the hook pocket (hull frame).",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -20344,7 +20992,10 @@
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/PCBNEW_SWIG_BUG.md",
       "avionics/kicad/Observer/VERA_NOSE_TRAPEZOID.md",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.md",
       "avionics/kicad/Observer/observer/TODO.md",
       "avionics/kicad/Observer/observer/WBS.md",
@@ -20509,6 +21160,16 @@
       "docs/figures/brief_h2_six_checks.png",
       "docs/figures/brief_h3_six_checks.png",
       "docs/figures/brief_h4_het_vs_qx.png",
+      "docs/figures/brief_h5.json",
+      "docs/figures/brief_h5_fe.json",
+      "docs/figures/brief_h5_six_checks.png",
+      "docs/figures/brief_h6_coverage.png",
+      "docs/figures/brief_h6_ground.png",
+      "docs/figures/brief_h6_nose.png",
+      "docs/figures/brief_h6_overview.png",
+      "docs/figures/brief_h6_spines.png",
+      "docs/figures/brief_h6_stern.png",
+      "docs/figures/brief_h6_wire_belly_fin.png",
       "docs/figures/brief_h_esc_skin.png",
       "docs/figures/brief_h_xray.png",
       "docs/figures/brief_j/design_J1a.json",
@@ -20545,6 +21206,9 @@
       "docs/figures/brief_s7_pawl_checks.png",
       "docs/figures/brief_s7_pawl_layout.png",
       "docs/figures/brief_s7_pawl_options.png",
+      "docs/figures/cargo_hook.png",
+      "docs/figures/cargo_hook_stowed.png",
+      "docs/figures/fuselage_feed_route.png",
       "docs/figures/h1_esc_housing_canonical.png",
       "docs/figures/nacelle64_bay_stud_after.png",
       "docs/figures/nacelle64_bay_stud_interaction.png",
@@ -20589,6 +21253,8 @@
       "docs/figures/odb_theme_n_d.png",
       "docs/figures/odb_theme_n_e.png",
       "docs/figures/odb_theme_n_f.png",
+      "docs/figures/pack_hatch.png",
+      "docs/figures/pack_hatch_seal.png",
       "docs/figures/trunnion_interface_angular.png",
       "docs/figures/trunnion_interface_brief.json",
       "docs/figures/trunnion_interface_current.png",
@@ -20596,6 +21262,7 @@
       "docs/figures/trunnion_interface_mass.png",
       "docs/figures/trunnion_interface_part1.png",
       "docs/figures/trunnion_interface_part2.png",
+      "docs/figures/winch_foot_pocket.png",
       "docs/figures/winch_pawl_engagement.png",
       "docs/figures/wing_xfoil/root146_182000.txt",
       "docs/figures/wing_xfoil/s1223_182000.txt",
@@ -21066,13 +21733,14 @@
       "airframe/README.md",
       "airframe/TODO.md",
       "airframe/fuselage-joints/WBS.md",
+      "airframe/openscad/fuselage/cargo/cargo_observer_mount.scad",
       "airframe/openscad/fuselage/cargo/cargo_sect_shell24.scad",
-      "airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad",
       "airframe/openscad/fuselage/rcrs49_wire_post.scad",
       "airframe/openscad/nacelles/nacelle_trunnion_64mm.scad",
       "airframe/placeholders/faraday/Far_EMI_vent_40x40x6mm.stl",
       "airframe/placeholders/generate_placeholders.py",
       "airframe/wings-nacelles/tilt-spar/WBS.md",
+      "archives/README.md",
       "avionics/AGENTS.md",
       "avionics/README.md",
       "avionics/TODO.md",
@@ -21105,6 +21773,7 @@
       "avionics/rev-s1/WBS.md",
       "docs/AVIONICS_PB2_REDESIGN.md",
       "docs/BATTERY_MOUNT.md",
+      "docs/BAY_A_FWD_LAYOUT.md",
       "docs/ETHERNET_PHY_TRADE.md",
       "docs/FIRST_FLIGHT_READINESS.md",
       "docs/NACELLE_64MM_POWER_CROSSING_BRIEF.md",
@@ -21292,8 +21961,11 @@
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.md",
       "avionics/kicad/Observer/observer/TODO.md",
       "avionics/kicad/Observer/observer/WBS.md",
@@ -21385,6 +22057,7 @@
       "tools/TOOL_REFERENCE.md",
       "tools/add_landing_gear_bosses.py",
       "tools/build_landing_gear_views.py",
+      "tools/cargo_bay_mounts_check.py",
       "tools/cargo_bulkhead_context.py",
       "tools/gen_build_guide_cards.py",
       "tools/generate_lg_bays.py",
@@ -21397,6 +22070,7 @@
       "tools/mesh_field.py",
       "tools/nacelle64_assembly_check.py",
       "tools/nacelle_tandem_thrust_cfd.py",
+      "tools/nonfo_inara_fit.py",
       "tools/nozzle64_cfd/gci.py",
       "tools/nozzle64_linkage_ma.py",
       "tools/nozzle_servo_linkage.py",
@@ -21735,9 +22409,10 @@
       "airframe/openscad/fuselage/cargo/cargo_context_sections.scad",
       "airframe/openscad/fuselage/cargo/cargo_door_hinge_params.scad",
       "airframe/openscad/fuselage/cargo/cargo_layout_t5_params.scad",
+      "airframe/openscad/fuselage/cargo/cargo_node_hanger.scad",
+      "airframe/openscad/fuselage/cargo/cargo_observer_mount.scad",
       "airframe/openscad/fuselage/cargo/cargo_sect_shell24.scad",
       "airframe/openscad/fuselage/cargo/cargo_spar_drive.scad",
-      "airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad",
       "airframe/openscad/fuselage/cargo/chin_node_shelf.scad",
       "airframe/openscad/fuselage/cargo/door_latch_mechanism.scad",
       "airframe/openscad/fuselage/cargo/gateway_door_tray.scad",
@@ -21893,6 +22568,8 @@
       "airframe/stls/coupons/pa12cf_coupon_flap_component_fatigue.stl",
       "airframe/stls/coupons/pa12cf_coupon_insert.stl",
       "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
+      "airframe/stls/fuselage/arming_plug_cap.stl",
+      "airframe/stls/fuselage/arming_plug_socket.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -21906,10 +22583,16 @@
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_arm.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_link.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_carrier.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl",
+      "airframe/stls/fuselage/cargo/cargo_observer_mount.stl",
       "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
-      "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_clutch_collar.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
@@ -21922,6 +22605,8 @@
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
+      "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl",
+      "airframe/stls/fuselage/cargo/chin_node_toe.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_stbd.stl",
@@ -21947,8 +22632,8 @@
       "airframe/stls/fuselage/dorsal_antenna_fin.stl",
       "airframe/stls/fuselage/generate_conforming_collars.py",
       "airframe/stls/fuselage/generate_wing_root_flange.py",
+      "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl",
       "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl",
-      "airframe/stls/fuselage/head/bay_a_cn1_gate.stl",
       "airframe/stls/fuselage/head/bay_a_fc1_shelf.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_cover.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_flange.stl",
@@ -21956,6 +22641,10 @@
       "airframe/stls/fuselage/head/head_cell_catch.stl",
       "airframe/stls/fuselage/head/head_cell_rail.stl",
       "airframe/stls/fuselage/head/head_cell_sled.stl",
+      "airframe/stls/fuselage/head/pack_hatch.stl",
+      "airframe/stls/fuselage/head/pack_hatch_bar_aft.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_port.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl",
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
@@ -22155,9 +22844,10 @@
       "airframe/openscad/fuselage/cargo/cargo_context_sections.scad",
       "airframe/openscad/fuselage/cargo/cargo_door_hinge_params.scad",
       "airframe/openscad/fuselage/cargo/cargo_layout_t5_params.scad",
+      "airframe/openscad/fuselage/cargo/cargo_node_hanger.scad",
+      "airframe/openscad/fuselage/cargo/cargo_observer_mount.scad",
       "airframe/openscad/fuselage/cargo/cargo_sect_shell24.scad",
       "airframe/openscad/fuselage/cargo/cargo_spar_drive.scad",
-      "airframe/openscad/fuselage/cargo/cargo_vera_faraday.scad",
       "airframe/openscad/fuselage/cargo/chin_node_shelf.scad",
       "airframe/openscad/fuselage/cargo/door_latch_mechanism.scad",
       "airframe/openscad/fuselage/cargo/gateway_door_tray.scad",
@@ -22311,6 +23001,8 @@
       "airframe/stls/coupons/pa12cf_coupon_flap_component_fatigue.stl",
       "airframe/stls/coupons/pa12cf_coupon_insert.stl",
       "airframe/stls/coupons/pa12cf_coupon_lug_slot.stl",
+      "airframe/stls/fuselage/arming_plug_cap.stl",
+      "airframe/stls/fuselage/arming_plug_socket.stl",
       "airframe/stls/fuselage/battery_tray.stl",
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
@@ -22323,10 +23015,16 @@
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_arm.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_link.stl",
+      "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_carrier.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_hanger_aft.stl",
+      "airframe/stls/fuselage/cargo/cargo_node_hanger_fwd.stl",
+      "airframe/stls/fuselage/cargo/cargo_observer_mount.stl",
       "airframe/stls/fuselage/cargo/cargo_release_servo_bracket.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl",
       "airframe/stls/fuselage/cargo/cargo_sect_shell24_repaired.stl",
-      "airframe/stls/fuselage/cargo/cargo_vera_faraday.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_clutch_collar.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_dog_coupler.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_fairlead.stl",
@@ -22339,6 +23037,8 @@
       "airframe/stls/fuselage/cargo/cargo_winch_spool.stl",
       "airframe/stls/fuselage/cargo/cargo_winch_spool_r2.stl",
       "airframe/stls/fuselage/cargo/chin_node_shelf.stl",
+      "airframe/stls/fuselage/cargo/chin_node_tail_bar.stl",
+      "airframe/stls/fuselage/cargo/chin_node_toe.stl",
       "airframe/stls/fuselage/cargo/door_horn.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_port.stl",
       "airframe/stls/fuselage/cargo/door_latch_bracket_stbd.stl",
@@ -22358,8 +23058,8 @@
       "airframe/stls/fuselage/cargo/void_former_cargo_node_bay.stl",
       "airframe/stls/fuselage/cargo_middle_splice_collar.stl",
       "airframe/stls/fuselage/dorsal_antenna_fin.stl",
+      "airframe/stls/fuselage/head/bay_a_cn1_carrier.stl",
       "airframe/stls/fuselage/head/bay_a_cn1_drawer.stl",
-      "airframe/stls/fuselage/head/bay_a_cn1_gate.stl",
       "airframe/stls/fuselage/head/bay_a_fc1_shelf.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_cover.stl",
       "airframe/stls/fuselage/head/bay_a_hatch_flange.stl",
@@ -22367,6 +23067,10 @@
       "airframe/stls/fuselage/head/head_cell_catch.stl",
       "airframe/stls/fuselage/head/head_cell_rail.stl",
       "airframe/stls/fuselage/head/head_cell_sled.stl",
+      "airframe/stls/fuselage/head/pack_hatch.stl",
+      "airframe/stls/fuselage/head/pack_hatch_bar_aft.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_port.stl",
+      "airframe/stls/fuselage/head/pack_hatch_rail_stbd.stl",
       "airframe/stls/fuselage/head/twin_pack_gate.stl",
       "airframe/stls/fuselage/head/twin_pack_sled.stl",
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
@@ -23098,6 +23802,7 @@
       "archives/loose-zips.tar.gz",
       "archives/rev-T-and-earlier.tar.gz",
       "archives/rev-T-frozen.tar.gz",
+      "archives/rev-U-cargo-observer-can-2026-12-27.tar.gz",
       "archives/rev-U-g1-esc-covers-2026-12-01.tar.gz",
       "archives/rev-U-nozzle-print-meshes-2026-12-01.tar.gz",
       "archives/root-readme-deep-dive-2026-08-03.tar.gz",
@@ -23625,36 +24330,62 @@
       "avionics/kicad/Observer/kicads/Observer.kicad_pro",
       "avionics/kicad/Observer/kicads/Observer.kicad_sch",
       "avionics/kicad/Observer/kicads/Observer.net",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/cleanup_vias.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/crtyd.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair2.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair_gen.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_fp.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_back.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_c.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_via.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/net_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/obst.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_router.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/place_eth.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/place_revU4.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pre_odd.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/prune_dangling.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/refill.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/restore_removed.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_conflicts.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_nets.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/ripup.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side_in3.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_c_ctl.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_echelon.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/sexp_tracks.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step2.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step4_power.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/tune_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/view.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/zoom.py",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2.kicad_dru",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2.kicad_pcb",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2.kicad_pro",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_dru",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_pcb",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_pro",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_dru",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_pcb",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_pro",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_dru",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_pcb",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_pro",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_dru",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_pcb",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_pro",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_dru",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_pcb",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_pro",
@@ -23692,6 +24423,7 @@
       "avionics/kicad/Observer/scripts/observer_relink_pins.json",
       "avionics/kicad/Observer/scripts/placement_by_function.py",
       "avionics/kicad/Observer/scripts/placement_plan.py",
+      "avionics/kicad/Observer/scripts/placement_score.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
       "avionics/kicad/Observer/scripts/step_heights.py",
       "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py",
@@ -23788,8 +24520,8 @@
       "avionics/kicad/Serenity-Custom.pretty/M3_Chassis_Lug_PGND.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MAXI_Blade_Fuseholder_2P.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod",
+      "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod",
-      "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Murata_Type2EL_LGA107.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/PGND_ViaPad_1p2mm.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Pigtail_7W_DirectSolder.kicad_mod",
@@ -23924,6 +24656,7 @@
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-Margin.gbr",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-job.gbrjob",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer.drl/FlightEngineer.drl",
+      "avionics/kicad/pb2i_mechanical.json",
       "avionics/kicad/replace_footprints.py",
       "avionics/kicad/retarget_mspm0g351x_slb9672.py",
       "avionics/kicad/retarget_pcb_footprints.py",
@@ -24137,36 +24870,62 @@
       "avionics/kicad/Observer/kicads/Observer.kicad_pro",
       "avionics/kicad/Observer/kicads/Observer.kicad_sch",
       "avionics/kicad/Observer/kicads/Observer.net",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/README.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/cleanup_vias.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/crtyd.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_net.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair2.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair_gen.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/emit_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/hand.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/k2s_echelon.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_fp.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_back.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_u2_c.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/move_via.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/net_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/obst.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_router.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/place_eth.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/place_revU4.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pre_odd.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/prune_dangling.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/refill.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/restore_removed.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_conflicts.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rip_nets.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/ripup.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/route_line_side_in3.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_c_ctl.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/s2k_echelon.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/sexp_tracks.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step2.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step4_power.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/tune_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/view.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/zoom.py",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2.kicad_dru",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2.kicad_pcb",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2.kicad_pro",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_dru",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_pcb",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.kicad_pro",
-      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_eth_rev2.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_dru",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_pcb",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.kicad_pro",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_dru",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_pcb",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.kicad_pro",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU3.md",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_dru",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_pcb",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.kicad_pro",
+      "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU4.md",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_dru",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_pcb",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_routed.kicad_pro",
@@ -24204,6 +24963,7 @@
       "avionics/kicad/Observer/scripts/observer_relink_pins.json",
       "avionics/kicad/Observer/scripts/placement_by_function.py",
       "avionics/kicad/Observer/scripts/placement_plan.py",
+      "avionics/kicad/Observer/scripts/placement_score.py",
       "avionics/kicad/Observer/scripts/placement_trial.py",
       "avionics/kicad/Observer/scripts/step_heights.py",
       "avionics/kicad/Observer/scripts/sync_pcb_from_netlist.py",
@@ -24300,8 +25060,8 @@
       "avionics/kicad/Serenity-Custom.pretty/M3_Chassis_Lug_PGND.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MAXI_Blade_Fuseholder_2P.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Molex_NanoFit_1x04_Horizontal.kicad_mod",
+      "avionics/kicad/Serenity-Custom.pretty/MountingHole_1.8mm_No0-80_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.26mm_2-56_Compact.kicad_mod",
-      "avionics/kicad/Serenity-Custom.pretty/MountingHole_2.7mm_M2.5_PGND_Ring.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Murata_Type2EL_LGA107.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/PGND_ViaPad_1p2mm.kicad_mod",
       "avionics/kicad/Serenity-Custom.pretty/Pigtail_7W_DirectSolder.kicad_mod",
@@ -24436,6 +25196,7 @@
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-Margin.gbr",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer-job.gbrjob",
       "avionics/kicad/gerbers/FlightEngineer-S1/FlightEngineer.drl/FlightEngineer.drl",
+      "avionics/kicad/pb2i_mechanical.json",
       "avionics/kicad/replace_footprints.py",
       "avionics/kicad/retarget_mspm0g351x_slb9672.py",
       "avionics/kicad/retarget_pcb_footprints.py",
@@ -24781,6 +25542,7 @@
       "tools/auw_ledger.py",
       "tools/bake_hull_frame.py",
       "tools/bay_a_thermal_budget.py",
+      "tools/bay_a_way_out.py",
       "tools/belly_panel_fastener_fit.py",
       "tools/belly_panel_fastener_load.py",
       "tools/bhd02_option_study.py",
@@ -24790,6 +25552,12 @@
       "tools/brief_h1_fig.py",
       "tools/brief_h2_fig.py",
       "tools/brief_h3_thrust.py",
+      "tools/brief_h5_fe.py",
+      "tools/brief_h5_fig.py",
+      "tools/brief_h5_pack_access.py",
+      "tools/brief_h6_antenna_fig.py",
+      "tools/brief_h6_coverage.py",
+      "tools/brief_h6_render.py",
       "tools/brief_h_esc_skin_fig.py",
       "tools/brief_het_vs_qx.py",
       "tools/brief_j_aft_lug_fig.py",
@@ -24808,8 +25576,11 @@
       "tools/build_landing_gear_views.py",
       "tools/build_pm_data.py",
       "tools/cargo_bay_envelope.py",
+      "tools/cargo_bay_mounts_check.py",
       "tools/cargo_bulkhead_context.py",
       "tools/cargo_duct_layout_fit.py",
+      "tools/cargo_hook_fit.py",
+      "tools/cargo_hook_stow_fit.py",
       "tools/cargo_layout_fit.py",
       "tools/cargo_observer_sensor_fit.py",
       "tools/cfd_internal_air_domain.py",
@@ -24845,6 +25616,7 @@
       "tools/fdm_whatif.py",
       "tools/flight_envelope_endurance.py",
       "tools/frame_inventory.py",
+      "tools/fuselage_feed_route.py",
       "tools/gear_box_concept_fit.py",
       "tools/gear_box_hull_merge.py",
       "tools/gen_bay_a_fwd_mounts.py",
@@ -24854,8 +25626,12 @@
       "tools/gen_head_cell_rail.py",
       "tools/gen_part_drawings.py",
       "tools/gen_todo_from_wbs.py",
+      "tools/generate_arming_plug.py",
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
+      "tools/generate_pack_hatch.py",
+      "tools/hatch_seal.py",
+      "tools/hatch_seal_fe.py",
       "tools/head_layout_fit.py",
       "tools/hover_trim_rcs.py",
       "tools/hull_datums.py",
@@ -24932,6 +25708,7 @@
       "tools/nacelle_tandem_thrust_cfd.py",
       "tools/nacelle_tilt_dynamics.py",
       "tools/node_thermal_forced_air.py",
+      "tools/nonfo_inara_fit.py",
       "tools/nonfo_simon_fit.py",
       "tools/nozzle64_cfd/beam.py",
       "tools/nozzle64_cfd/gci.py",
@@ -24958,6 +25735,8 @@
       "tools/od3_esc_figures.py",
       "tools/open_mating_faces.py",
       "tools/pace_balance.py",
+      "tools/pack_bay_way_in.py",
+      "tools/pb2i_stack.py",
       "tools/placement_audit.py",
       "tools/plot_battery_bay.py",
       "tools/precommit_doc_wording.py",
@@ -25000,6 +25779,8 @@
       "tools/tests/test_belly_panel_fastener_load.py",
       "tools/tests/test_brief_l_spring_tab_and_esc_envelope.py",
       "tools/tests/test_cargo_duct_layout_fit.py",
+      "tools/tests/test_cargo_hook_fit.py",
+      "tools/tests/test_cargo_hook_stow_fit.py",
       "tools/tests/test_check_agents_size.py",
       "tools/tests/test_check_hull_tarballs.py",
       "tools/tests/test_check_plan_status.py",
@@ -25024,16 +25805,20 @@
       "tools/tests/test_nacelle_64_scale.py",
       "tools/tests/test_nacelle_esc_service.py",
       "tools/tests/test_nacelle_hollow_profile.py",
+      "tools/tests/test_nonfo_inara_fit.py",
       "tools/tests/test_nonfo_simon_fit.py",
       "tools/tests/test_nozzle64_f1_drive.py",
       "tools/tests/test_nozzle_servo_linkage.py",
       "tools/tests/test_pace_balance.py",
+      "tools/tests/test_pack_bay_way_in.py",
+      "tools/tests/test_pb2i_stack.py",
       "tools/tests/test_rear_cone_layout_fit.py",
       "tools/tests/test_sync_operators_manual.py",
       "tools/tests/test_tail_edf_flow.py",
       "tools/tests/test_tail_strike_requirement.py",
       "tools/tests/test_wbs_burndown.py",
       "tools/tests/test_wbs_issue_sync.py",
+      "tools/tests/test_winch_foot_pocket.py",
       "tools/theme_n_od_briefs.py",
       "tools/tile_drawings_letter.py",
       "tools/tilt_actuator_options.py",
@@ -25048,6 +25833,7 @@
       "tools/via-stitcher2.py",
       "tools/wbs_burndown.py",
       "tools/wbs_issue_sync.py",
+      "tools/winch_foot_strength.py",
       "tools/winch_hardware_sizing.py",
       "tools/winch_packaging_fit.py",
       "tools/wing_airfoil_integrity.py",

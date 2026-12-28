@@ -10,7 +10,7 @@ resolves it (we use a conservative constant). Zones on plane layers are skipped
 import pcbnew, numpy as np
 from PIL import Image, ImageDraw
 RES = 0.025  # mm per pixel
-X0, Y0, W, H = 199.95, 129.95, 46.1, 58.1
+X0, Y0, W, H = 199.95, 129.95, 50.1, 58.1  # Rev U4: board 50 mm along x (was 46)
 NX, NY = int(W/RES)+1, int(H/RES)+1
 SIG = {'F.Cu': pcbnew.F_Cu, 'In2.Cu': pcbnew.In2_Cu, 'In3.Cu': pcbnew.In3_Cu, 'B.Cu': pcbnew.B_Cu}
 
@@ -28,7 +28,7 @@ def build(b, exclude_nets, inflate_mm, layers=SIG, edge_mm=0.5, track_ok=None, p
     """exclude_nets: names whose copper is NOT an obstacle (the nets being routed).
     track_ok(net)->bool: when given, only tracks/vias with track_ok(net) True are painted.
     pads=False skips pads (used to paint soft, rippable copper alone)."""
-    out = {}
+    out: dict[str, np.ndarray] = {}
     infl = pcbnew.FromMM(inflate_mm)
     err = pcbnew.FromMM(0.005)
     for lname, lid in layers.items():

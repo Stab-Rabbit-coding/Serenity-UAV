@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Revision:** Rev U.6 (2026-12-27) — masses recomputed after the owner's cuts (EMI hardening off the PCBs, stern stack, mesh battery tray) and the nacelle pocket fixes (owner 2026-12-27, "apply all three": eight OD-17 feed ring lugs, the 0.060 in disconnect-pocket cover with its screws and inserts, the passage keep-out; +0.94 oz (26.6 g), with the tilt pivot following the nacelle CG to 4.10 in (104.25 mm)); derived sections below still carry the Rev U.4 values. The tandem factor is now the CFD value, 0.66, was 0.9 assumed (`docs/NACELLE_TANDEM_THRUST_CFD.md`). With 0.66 the aircraft cannot hover at sea level on any ledger configuration (T/W 0.91 to 0.94, below the 1.2 floor). Rev U.5 (2026-12-27) — the ledger prices printed parts at the FDM PA12-CF density, 1.08 g/cc (REF-MAT-019; was SLS 1.11; owner density fix 2026-12-26) and the tilt pivot moved onto the nacelle CG (4.12 in, owner 2026-12-27): the design-input table above is recomputed from `tools/flight_envelope_endurance.py`; the derived sections below still carry the Rev U.4 values (about 1 % heavier, so conservative) until their full refresh; by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U.4 (2026-12-26) — every mass-dependent value recomputed from `tools/flight_envelope_endurance.py` on the current ledger (two cells + payload 15.84 lbm (7,187 g), was 16.11 lbm (7,306 g)); by Claude (Claude Opus 5.6, Anthropic) under the direction of Stab-Rabbit-coding. Rev U.3 (2026-12-15) — the ledger now carries the tail EDF, its speed controller and the RCS hardware (+11.75 oz (333.1 g); owner direction 2026-12-15, ahead of TEDF-14) and `flight_limits.json` reads the 70 A ESC of OD-3; every mass-dependent value below recomputed from `tools/flight_envelope_endurance.py`; by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U.2 (2026-12-15) — values refreshed from `tools/flight_envelope_endurance.py` and `tools/auw_ledger.py` at `edbaead` (MASS-01 keeper-wire change, −0.10 oz (−2.9 g)); every mass in pounds-mass and ounces and every thrust in pounds-force and ounces-force, with metric in parentheses only (owner request 2026-12-15); ESC rating corrected to OD-3; by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U.1 (2026-12-14) — regenerated from `tools/flight_envelope_endurance.py`, which now reads the AUW from `current-specification/auw_ledger.json` (`hover_twin_2200`) and applies the owner's 0.9 tandem factor to thrust (`flight_limits.json` `fan.tandem_factor`; WBS NAC-64-TANDEM-FACTOR); by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U (2026-11-07; carried forward from Rev T-SB2, 2026-11-02) — owner corrections: zero tilt datum is horizontal, tilt range −5° to +135°, EDF is the QX QF2822-2300KV (83.60 ozf / 2,370 gf at 24 V, 57.0 A) on 80 A ESCs; every thrust-dependent figure below was recomputed from `current-specification/flight_limits.json`. Rev T-SB (2026-10-26) — numbers recomputed for the split-battery aircraft by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding, per `AGENTS.md` §3. Rev S text by the author above; recompute tool `tools/flight_envelope_endurance.py`.
+**Revision:** Rev U.6 (2026-12-27) — masses recomputed after the owner's cuts (EMI hardening off the PCBs, stern stack, mesh battery tray); derived sections below still carry the heavier Rev U.4 values. The tandem factor is now the CFD value, 0.66, was 0.9 assumed (`docs/NACELLE_TANDEM_THRUST_CFD.md`). Rev U.5 (2026-12-27) — the ledger prices printed parts at the FDM PA12-CF density, 1.08 g/cc (REF-MAT-019; was SLS 1.11; owner density fix 2026-12-26) and the tilt pivot moved onto the nacelle CG (4.12 in, owner 2026-12-27): the design-input table above is recomputed from `tools/flight_envelope_endurance.py`; the derived sections below still carry the Rev U.4 values (about 1 % heavier, so conservative) until their full refresh; by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U.4 (2026-12-26) — every mass-dependent value recomputed from `tools/flight_envelope_endurance.py` on the current ledger (two cells + payload 15.84 lbm (7,187 g), was 16.11 lbm (7,306 g)); by Claude (Claude Opus 5.6, Anthropic) under the direction of Stab-Rabbit-coding. Rev U.3 (2026-12-15) — the ledger now carries the tail EDF, its speed controller and the RCS hardware (+11.75 oz (333.1 g); owner direction 2026-12-15, ahead of TEDF-14) and `flight_limits.json` reads the 70 A ESC of OD-3; every mass-dependent value below recomputed from `tools/flight_envelope_endurance.py`; by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U.2 (2026-12-15) — values refreshed from `tools/flight_envelope_endurance.py` and `tools/auw_ledger.py` at `edbaead` (MASS-01 keeper-wire change, −0.10 oz (−2.9 g)); every mass in pounds-mass and ounces and every thrust in pounds-force and ounces-force, with metric in parentheses only (owner request 2026-12-15); ESC rating corrected to OD-3; by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U.1 (2026-12-14) — regenerated from `tools/flight_envelope_endurance.py`, which now reads the AUW from `current-specification/auw_ledger.json` (`hover_twin_2200`) and applies the owner's 0.9 tandem factor to thrust (`flight_limits.json` `fan.tandem_factor`; WBS NAC-64-TANDEM-FACTOR); by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding. Rev U (2026-11-07; carried forward from Rev T-SB2, 2026-11-02) — owner corrections: zero tilt datum is horizontal, tilt range −5° to +135°, EDF is the QX QF2822-2300KV (83.60 ozf / 2,370 gf at 24 V, 57.0 A) on 80 A ESCs; every thrust-dependent figure below was recomputed from `current-specification/flight_limits.json`. Rev T-SB (2026-10-26) — numbers recomputed for the split-battery aircraft by Claude (Claude Opus 5.5, Anthropic) under the direction of Stab-Rabbit-coding, per `AGENTS.md` §3. Rev S text by the author above; recompute tool `tools/flight_envelope_endurance.py`.
 
 Resolves `TODO.md` Phase 0 pre-print documentation gate item "Flight Envelope
 Document." All measurements are imperial-primary with metric in parentheses
@@ -19,15 +19,15 @@ no payload.
 
 | Quantity | Value | Source |
 | --- | --- | --- |
-| AUW, two cells + payload (governing) | 15.21 lbm (6,900 g); weight 15.21 lbf (67.7 N) | ledger `hover_twin_2200` 14.71 lbm + 8.0 oz payload (`README.md`) |
-| AUW, two cells, no payload | 14.71 lbm (6,673 g); weight 14.71 lbf (65.4 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
-| AUW, three cells, no payload | 15.24 lbm (6,913 g); weight 15.24 lbf (67.8 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
-| Other ledger configurations | `hover_4000` 14.67 lbm (6,655 g), T/W 0.940; `cargo_2800_payload` 14.95 lbm (6,783 g), T/W 0.922; `heaviest_4000_payload` 15.17 lbm (6,882 g), T/W 0.909; V_min at 0° 102.9–104.6 kt in the tool output | `auw_ledger.json`; `tools/flight_envelope_endurance.py` |
+| AUW, two cells + payload (governing) | 15.54 lbm (7,048 g); weight 15.54 lbf (69.1 N) | ledger `hover_twin_2200` 15.04 lbm + 8.0 oz payload (`README.md`) |
+| AUW, two cells, no payload | 15.04 lbm (6,821 g); weight 15.04 lbf (66.9 N) | `current-specification/auw_ledger.json` `hover_twin_2200` |
+| AUW, three cells, no payload | 15.57 lbm (7,061 g); weight 15.57 lbf (69.3 N) | `hover_twin_2200` + 8.47 oz (240 g) third cell (`docs/BATTERY_SPLIT_OPTIONS.md` §3); not a ledger configuration |
+| Other ledger configurations | `hover_4000` 15.00 lbm (6,803 g), T/W 0.920; `cargo_2800_payload` 15.28 lbm (6,931 g), T/W 0.903; `heaviest_4000_payload` 15.50 lbm (7,030 g), T/W 0.890 | `auw_ledger.json`; V_min at 0° 103.9–105.7 kt in the tool output |
 | Nacelle count / layout | 2 (port + starboard), each 2× 64 mm QX QF2822-2300KV EDF in tandem, co-rotating | `tools/auw_ledger.py`; `docs/NACELLE_64MM_VERIFICATION.md` |
 | Rated thrust per fan | 5.23 lbf = 83.60 ozf (2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle; 70 A Open-Secure-ESC | [REF-EDF-003] second sheet, QF2822-2300KV; ESC per OD-3 (2026-11-12), which superseded the 80 A of owner 2026-11-02 (`flight_limits.json` `fan.esc_a` = 70 since 2026-12-15) |
 | Total nacelle thrust | 13.79 lbf (6,257 gf, 61.4 N) | 4 × 83.60 ozf × **0.66 tandem factor** (CFD, owner 2026-12-27: the ledger states what is generated; not yet confirmed on a thrust stand; `flight_limits.json` `fan.tandem_factor`, `tools/auw_ledger.py`) |
-| T/W, two cells + payload | 0.907 (below the 1.2 floor; cannot hover at sea level) | computed (13.79 lbf / 15.21 lbf) |
-| T/W, two cells, no payload | 0.938 | computed (13.79 lbf / 14.71 lbf) |
+| T/W, two cells + payload | 0.888 | computed (13.79 lbf / 15.54 lbf) |
+| T/W, two cells, no payload | 0.917 | computed (13.79 lbf / 15.04 lbf) |
 | Nacelle tilt range | −5° to +135°; **0° = horizontal (cruise)**, 90° = hover | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Wing area (both wings) | 0.2048 ft² = 29.49 in² (19,025 mm²) — planform unchanged | `airframe/openscad/wings/wings_s1223_revo.scad` |
 | Airfoil | **S1223/t17.7 (root) / S1223/t26.7 (tip)** — S1223 camber line, thickness envelope scaled ×1.46 / ×2.20. **NOT an S1223.** | `wings_s1223_revo.scad`; `docs/WING_ATTACH_INTERFACE.md` §4A |
@@ -37,7 +37,7 @@ no payload.
 | Air density (ISA sea level) | ρ = 0.002377 slug/ft³ = 0.0765 lbm/ft³ (1.225 kg/m³) | Standard atmosphere |
 
 > [!WARNING]
-> **The aircraft cannot hover at the computed thrust: T/W 0.91 with payload, 0.94 without**
+> **The aircraft cannot hover at the computed thrust: T/W 0.89 with payload, 0.92 without**
 > (`docs/NACELLE_TANDEM_THRUST_CFD.md`). The table above carries the CFD tandem factor, 0.66. Every
 > hover, tilt and endurance result in the sections below was derived at the retired 0.9 and is void
 > until a thrust fix is chosen. Do not attempt flight.
@@ -92,24 +92,24 @@ V_min(θ)      = 0  (thrust alone supports weight — no minimum airspeed)   oth
 **Critical tilt angle** — above which nacelle thrust alone supports weight
 with zero forward airspeed (θ_hover, solving sin(θ) = W/T):
 
-- Two cells + payload: **θ_hover ≈ 57.4°**
-- Two cells, no payload: θ_hover ≈ 54.7°
+- Two cells + payload: none (T/W 0.89, below 1.0)
+- Two cells, no payload: none (T/W 0.92, below 1.0)
 
 ### V_min table
 
 | Tilt θ | V_min, two cells + payload | V_min, two cells, no payload | Note |
 | --- | --- | --- | --- |
-| −5° (soft limit; mechanical stop −6°) | 112.3 kt (57.8 m/s) | 110.7 kt (56.9 m/s) | Above V_NE (87 kt) |
-| 0° (cruise) | 106.9 kt (55.0 m/s) | 105.2 kt (54.1 m/s) | Wings alone carry the weight; **above V_NE** |
-| 10° | 95.2 kt (49.0 m/s) | 93.3 kt (48.0 m/s) | **Above V_NE** |
-| 20° | 82.4 kt (42.4 m/s) | 80.2 kt (41.2 m/s) | Just below V_NE |
-| 30° | 68.1 kt (35.1 m/s) | 65.5 kt (33.7 m/s) | |
-| 40° | 52.0 kt (26.8 m/s) | 48.4 kt (24.9 m/s) | |
-| 57.4° / 54.7° (θ_hover) | 0 kt | 0 kt | Thrust alone equals weight |
-| 60°–90° | 0 kt | 0 kt | Fully thrust-borne |
-| 120° (backing thrust) | 0 kt (vertical T/W 1.03) | 0 kt (1.06) | |
-| 130° | 0 kt (vertical T/W 0.91) | 0 kt (0.94) | **Thrust alone no longer supports weight** |
-| 135° (`flight_limits.json` tilt max) | 0 kt (vertical T/W 0.84) | 0 kt (0.87) | Below 1.0: the aircraft sinks unless airspeed adds wing lift; hold only briefly |
+| −5° (soft limit; mechanical stop −6°) | 109.8 kt (56.5 m/s) | 108.2 kt (55.6 m/s) | Above V_NE (87 kt) |
+| 0° (cruise) | 105.8 kt (54.4 m/s) | 104.1 kt (53.5 m/s) | Wings alone carry the weight; **above V_NE** |
+| 10° | 97.3 kt (50.1 m/s) | 95.4 kt (49.1 m/s) | **Above V_NE** |
+| 20° | 88.3 kt (45.4 m/s) | 86.2 kt (44.3 m/s) | Two cells + payload is above V_NE (87 kt) |
+| 30° | 78.9 kt (40.6 m/s) | 76.6 kt (39.4 m/s) | |
+| 40° | 69.3 kt (35.6 m/s) | 66.6 kt (34.3 m/s) | |
+| θ_hover | none | none | T/W is below 1.0: no tilt carries the weight on thrust alone |
+| 90° | none (vertical T/W 0.89) | none (0.92) | **Cannot hover** |
+| 120° (backing thrust) | none (vertical T/W 0.77) | none (0.80) | **Thrust alone does not support weight** |
+| 130° | none (vertical T/W 0.68) | none (0.70) | As above |
+| 135° (`flight_limits.json` tilt max) | none (vertical T/W 0.63) | none (0.65) | Below 1.0: the aircraft sinks unless airspeed adds wing lift |
 
 **Important caveat on CL_max — strengthened at Rev S1e.** The 2.0 figure is
 wind-tunnel data at Re ≈ 100,000 for the **unmodified** S1223. This airframe's
@@ -409,7 +409,7 @@ target is 318 s (5.3 min) airborne, two cells, payload aboard.**
 | --- | --- | --- |
 | T/W, two cells + payload | 1.187 (0.9 tandem factor applied) — **below the 1.2 floor** | Computed from the ledger |
 | T/W, two cells, no payload | 1.226 | ledger `hover_twin_2200` |
-| V_min at 0° (cruise) | 106.9 kt — above V_NE | Computed; CL_max unverified |
+| V_min at 0° (cruise) | 105.8 kt — above V_NE | Computed; CL_max unverified |
 | V_min at θ_hover ≈ 57.4° and above | 0 kt (thrust-borne) | Computed from design data |
 | V_NE (never-exceed) | 87 kt | Regulatory ceiling (§107.51(a)); actual top speed pending flight test (Phase 9) |
 | AGL ceiling | 400 ft | Regulatory (§107.51(b)) |

@@ -59,27 +59,27 @@
       "Ref": "SERVO-CARGO",
       "Description": "SG90 micro servo -- payload release (1x; the 2 door servos retired 2026-12-19 with the fused doors), OpenServoCore control board, driven by CAN-PERIPH-GW-DOOR",
       "Category": "Cargo",
-      "Qty": "1",
+      "Qty": "0",
       "Unit_Mass_g": "9",
-      "Total_Mass_g": "9",
+      "Total_Mass_g": "0",
       "Supplier": "Amazon / AliExpress (servo) + github.com/OpenServoCore/open-servo-core (board, self-build)",
       "Supplier_PN_or_Search": "SG90 9g micro servo 1.8kg cm",
       "Est_Unit_Price_USD": "3.00",
-      "Est_Total_Price_USD": "3.00",
-      "Notes": "Rev P new; Ch-A = door cam via DRV8833 H-bridge; Ch-B = latch release pull-wire; both on TACCO GPIO PWM. 2026-08-02: control board specified as OpenServoCore \"OSC SG90 M007\" (REFERENCES.md REF-SENSOR-015), a swap board that physically replaces the SG90 factory PCB — same body envelope, no bracket change. ⚠ Upstream hardware is pre-production (\"nothing here is shippable yet\" per project status); do not procure in flight-article quantity until upstream reaches a shippable release. 2026-09-21 (docs/CARGO_DOOR_GATEWAY_SPEC.md, D-GW-2): Qty 2 -> 3 -- the doors are two INDEPENDENT piano-hinged halves (Rev R1b), one actuator each, plus the release; all three are driven by CAN-PERIPH-GW-DOOR (osc-native chain, or PWM fallback with stock SG90s), NOT by DRV8833-CARGO (retired) or TACCO GPIO. The old 'Ch-A/Ch-B' wording is historical. Owner to confirm the two-actuator reading (GW-DOOR-4). Qty 3 -> 1 on 2026-12-19 (owner, issue #335 thread): the two door servos are removed with the fused doors (plan 2026-11-15-002 KD5, R12, U14); the payload-release servo stays until G1 decides OQ10."
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Rev P new; Ch-A = door cam via DRV8833 H-bridge; Ch-B = latch release pull-wire; both on TACCO GPIO PWM. 2026-08-02: control board specified as OpenServoCore \"OSC SG90 M007\" (REFERENCES.md REF-SENSOR-015), a swap board that physically replaces the SG90 factory PCB — same body envelope, no bracket change. ⚠ Upstream hardware is pre-production (\"nothing here is shippable yet\" per project status); do not procure in flight-article quantity until upstream reaches a shippable release. 2026-09-21 (docs/CARGO_DOOR_GATEWAY_SPEC.md, D-GW-2): Qty 2 -> 3 -- the doors are two INDEPENDENT piano-hinged halves (Rev R1b), one actuator each, plus the release; all three are driven by CAN-PERIPH-GW-DOOR (osc-native chain, or PWM fallback with stock SG90s), NOT by DRV8833-CARGO (retired) or TACCO GPIO. The old 'Ch-A/Ch-B' wording is historical. Owner to confirm the two-actuator reading (GW-DOOR-4). Qty 3 -> 1 on 2026-12-19 (owner, issue #335 thread): the two door servos are removed with the fused doors (plan 2026-11-15-002 KD5, R12, U14); the payload-release servo stays until G1 decides OQ10. *** RETIRED 2026-12-27 (owner): the winch pays its line off the spool to release the load (docs/CARGO_WINCH_SPECIFICATION.md 3.6). Qty 1 -> 0. ***"
     },
     {
       "Ref": "CAN-PERIPH-GW-DOOR",
       "Description": "Cargo-door servo gateway GW-CARGO-DOOR -- SKIPPER-CAN-PERIPH-GW-PCB built at N_STACKS=1 (MSPM0G3518-Q1 + SLB9672 TPM + ISOW1044 CAN-FD + ISOW1412 RS-485), hosts the 3 SG90-class door/release servos on J_FLEX",
       "Category": "Avionics",
-      "Qty": "1",
+      "Qty": "0",
       "Unit_Mass_g": "6",
-      "Total_Mass_g": "6",
+      "Total_Mass_g": "0",
       "Supplier": "JLCPCB (fab from avionics/kicad/CAN-PERIPH-GW-1) + hand assembly",
       "Supplier_PN_or_Search": "avionics/kicad/CAN-PERIPH-GW-1/ (N_STACKS=1 layout)",
       "Est_Unit_Price_USD": "28.00",
-      "Est_Total_Price_USD": "28.00",
-      "Notes": "Rev A 2026-09-21 (docs/CARGO_DOOR_GATEWAY_SPEC.md): the SG90 door/release servos are bus-networked trunk actuators (avionics/WBS.md 1.9.2, 2026-09-20) and this is the node that drives them -- their own N_STACKS=1 board, NOT a lane on the winch gateway (CARGO_WINCH_SPECIFICATION.md section 5.1 already uses every J_FLEX pin; D-GW-1). Primary: OpenServoCore osc-native chain on FLEX_UART_TX/RX; fallback: stock SG90 PWM on FLEX_PWM_IO (PA25 TIMA0_C3, port door) + FLEX_BSHOT_IO (PA26 TIMG8_C0, stbd door), release on FLEX_TTL_GPIO. Servo power is a fused 6 V rail branch, not J_FLEX +5V. Mounts in PRINT-GW-DOOR-TRAY on 4 slab bosses (Rev T5f shell) at hull X_CL / Y -17..-2 / Z 10..44, standing transverse, component side aft. Mass 6 g and price are ESTIMATES until a populated board is weighed/quoted. Outline 49.0 x 25.5 mm, no mounting holes (card-edge rails). No BOM rows exist yet for the two nacelle gateway boards (GW-PORT/GW-STBD) -- separate item."
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Rev A 2026-09-21 (docs/CARGO_DOOR_GATEWAY_SPEC.md): the SG90 door/release servos are bus-networked trunk actuators (avionics/WBS.md 1.9.2, 2026-09-20) and this is the node that drives them -- their own N_STACKS=1 board, NOT a lane on the winch gateway (CARGO_WINCH_SPECIFICATION.md section 5.1 already uses every J_FLEX pin; D-GW-1). Primary: OpenServoCore osc-native chain on FLEX_UART_TX/RX; fallback: stock SG90 PWM on FLEX_PWM_IO (PA25 TIMA0_C3, port door) + FLEX_BSHOT_IO (PA26 TIMG8_C0, stbd door), release on FLEX_TTL_GPIO. Servo power is a fused 6 V rail branch, not J_FLEX +5V. Mounts in PRINT-GW-DOOR-TRAY on 4 slab bosses (Rev T5f shell) at hull X_CL / Y -17..-2 / Z 10..44, standing transverse, component side aft. Mass 6 g and price are ESTIMATES until a populated board is weighed/quoted. Outline 49.0 x 25.5 mm, no mounting holes (card-edge rails). No BOM rows exist yet for the two nacelle gateway boards (GW-PORT/GW-STBD) -- separate item. *** RETIRED 2026-12-27 (owner) with SERVO-CARGO. Qty 1 -> 0. GW-RCS uses the same board design and has its own ledger row. ***"
     },
     {
       "Ref": "BRG-MF104ZZ",
@@ -202,79 +202,79 @@
       "Ref": "PB2-I-FC",
       "Description": "PocketBeagle 2 Industrial AM6254 — FC node, Pilot",
       "Category": "Avionics",
-      "Qty": "3",
+      "Qty": "2",
       "Unit_Mass_g": "13",
-      "Total_Mass_g": "39",
+      "Total_Mass_g": "26",
       "Supplier": "BeagleBoard.org / DigiKey",
       "Supplier_PN_or_Search": "PocketBeagle 2 Industrial (AM6254)",
       "Est_Unit_Price_USD": "51.03",
-      "Est_Total_Price_USD": "153.09",
-      "Notes": "FC node upper slot in bays A/B/D/E; runs ArduPilot / flight control stack *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+      "Est_Total_Price_USD": "102.06",
+      "Notes": "FC node upper slot in bays A/B/D/E; runs ArduPilot / flight control stack *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) *** *** 2026-12-27 (owner): qty 3 -> 2, Shepherd and River; Inara is a merged NoNFO stack. ***"
     },
     {
       "Ref": "PB2-I-CN",
       "Description": "PocketBeagle 2 Industrial AM6254 — CN node, TACCO",
       "Category": "Avionics",
-      "Qty": "3",
+      "Qty": "2",
       "Unit_Mass_g": "13",
-      "Total_Mass_g": "39",
+      "Total_Mass_g": "26",
       "Supplier": "BeagleBoard.org / DigiKey",
       "Supplier_PN_or_Search": "PocketBeagle 2 Industrial (AM6254)",
       "Est_Unit_Price_USD": "51.03",
-      "Est_Total_Price_USD": "153.09",
-      "Notes": "CN node lower slot in bays A/B/D/E; comms + logging + payload control *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+      "Est_Total_Price_USD": "102.06",
+      "Notes": "CN node lower slot in bays A/B/D/E; comms + logging + payload control *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) *** *** 2026-12-27 (owner): qty 3 -> 2, Shepherd and River; Inara is a merged NoNFO stack. ***"
     },
     {
       "Ref": "PB2-I-STERN",
-      "Description": "PocketBeagle 2 Industrial AM6254 — stern node, NoNFO-Pilot-PB2",
+      "Description": "PocketBeagle 2 Industrial AM6254 — host of each NoNFO-Pilot-PB2 board (Inara and Simon)",
       "Category": "Avionics",
-      "Qty": "1",
+      "Qty": "2",
       "Unit_Mass_g": "13",
-      "Total_Mass_g": "13",
+      "Total_Mass_g": "26",
       "Supplier": "BeagleBoard.org / DigiKey",
       "Supplier_PN_or_Search": "PocketBeagle 2 Industrial (AM6254)",
       "Est_Unit_Price_USD": "51.03",
-      "Est_Total_Price_USD": "51.03",
-      "Notes": "Seventh and last node (owner 2026-11-12, booked 2026-12-27)"
+      "Est_Total_Price_USD": "102.06",
+      "Notes": "Seventh and last node (owner 2026-11-12, booked 2026-12-27) *** 2026-12-27 (owner): qty 1 -> 2, six PB2-I in all. The reference keeps its old name. ***"
     },
     {
       "Ref": "NoNFO-Pilot-PB2",
-      "Description": "NoNFO-Pilot-PB2 merged Pilot + TACCO board 86.4x53.3 mm — stern stack",
+      "Description": "NoNFO-Pilot-PB2 merged Pilot + TACCO board 86.4x53.3 mm — Inara and Simon stacks",
       "Category": "Avionics",
-      "Qty": "1",
+      "Qty": "2",
       "Unit_Mass_g": "73.3",
-      "Total_Mass_g": "73.3",
+      "Total_Mass_g": "146.6",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "SecureControllers kicad/NoNFO-Pilot/PB2",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Price open. Mass CALC (avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json): 1.6 mm board 19.3 + parts 55 - duplicates 10 (ASSUMED) + added 2 + fasteners 4 + mating halves 3 g"
+      "Notes": "Price open. Mass CALC (avionics/kicad/NoNFO-Pilot-PB2/zone_contract.json): 1.6 mm board 19.3 + parts 55 - duplicates 10 (ASSUMED) + added 2 + fasteners 4 + mating halves 3 g *** 2026-12-27 (owner): qty 1 -> 2, Inara added. ***"
     },
     {
       "Ref": "Pilot",
       "Description": "Pilot PCB 55x35mm — EMI-hardened Pilot: ISOW1044BDFMR 5kV CAN FD isolation + ADM2795EBRWZ 5kV RS-485 isolation + ADIN1300BCPZ 1000BASE-T PHY + 2x ISO7642FDWRR 6-ch digital isolators + Wurth 749010012A ETH transformer + JST GH 4P + SRF2012 CMC + PRTR5V0U2X TVS",
       "Category": "Avionics",
-      "Qty": "3",
+      "Qty": "2",
       "Unit_Mass_g": "31",
-      "Total_Mass_g": "93",
+      "Total_Mass_g": "62",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "serenity/kicad/ Pilot gerbers + BOM",
       "Est_Unit_Price_USD": "68.00",
-      "Est_Total_Price_USD": "204.00",
-      "Notes": "Pilot PCB 55x35mm EMI-hardened — ALL 4 FC positions — Rev Q primary FC cape. ISOW1044BDFMR 5kV CAN FD + ADM2795EBRWZ 5kV RS-485 + ADIN1300BCPZ 1000BASE-T. Gerbers pending DRC. DTS: cape-a2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+      "Est_Total_Price_USD": "136.00",
+      "Notes": "Pilot PCB 55x35mm EMI-hardened — ALL 4 FC positions — Rev Q primary FC cape. ISOW1044BDFMR 5kV CAN FD + ADM2795EBRWZ 5kV RS-485 + ADIN1300BCPZ 1000BASE-T. Gerbers pending DRC. DTS: cape-a2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) *** *** 2026-12-27 (owner): qty 3 -> 2, Shepherd and River. ***"
     },
     {
       "Ref": "TACCO",
       "Description": "TACCO PCB 55x35mm — EMI-hardened TACCO: same CAN FD + RS-485 + Ethernet isolation stack as Pilot plus TACCO payload ICs (MAVLink, TI WL1837MOD WiFi/BT, SLB9672 TPM 2.0, ATF16V8BQL CPLD write-blocker, log microSD); P1+P2 passthrough socket rails on upper face for Commo XCVR stack (LoRa removed from XO — moved to Commo board Rev R1)",
       "Category": "Avionics",
-      "Qty": "3",
+      "Qty": "2",
       "Unit_Mass_g": "40",
-      "Total_Mass_g": "120",
+      "Total_Mass_g": "80",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "serenity/kicad/ TACCO gerbers + BOM",
       "Est_Unit_Price_USD": "105.00",
-      "Est_Total_Price_USD": "315.00",
-      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see TODO §avionics. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+      "Est_Total_Price_USD": "210.00",
+      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see avionics/WBS.md. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) *** *** 2026-12-27 (owner): qty 3 -> 2, Shepherd and River. ***"
     },
     {
       "Ref": "RCRS-49",
@@ -293,27 +293,27 @@
       "Ref": "Pilot",
       "Description": "Pilot PCB 55x35mm — EMI-hardened Pilot: ISOW1044BDFMR 5kV CAN FD isolation + ADM2795EBRWZ 5kV RS-485 isolation + ADIN1300BCPZ 1000BASE-T PHY + 2x ISO7642FDWRR 6-ch digital isolators + Wurth 749010012A ETH transformer + JST GH 4P + SRF2012 CMC + PRTR5V0U2X TVS",
       "Category": "Avionics",
-      "Qty": "3",
+      "Qty": "2",
       "Unit_Mass_g": "31",
-      "Total_Mass_g": "93",
+      "Total_Mass_g": "62",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "serenity/kicad/ Pilot gerbers + BOM",
       "Est_Unit_Price_USD": "68.00",
-      "Est_Total_Price_USD": "204.00",
-      "Notes": "Pilot PCB 55x35mm EMI-hardened — ALL 4 FC positions — Rev Q primary FC cape. ISOW1044BDFMR 5kV CAN FD + ADM2795EBRWZ 5kV RS-485 + ADIN1300BCPZ 1000BASE-T. Gerbers pending DRC. DTS: cape-a2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+      "Est_Total_Price_USD": "136.00",
+      "Notes": "Pilot PCB 55x35mm EMI-hardened — ALL 4 FC positions — Rev Q primary FC cape. ISOW1044BDFMR 5kV CAN FD + ADM2795EBRWZ 5kV RS-485 + ADIN1300BCPZ 1000BASE-T. Gerbers pending DRC. DTS: cape-a2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) *** *** 2026-12-27 (owner): qty 3 -> 2, Shepherd and River. ***"
     },
     {
       "Ref": "TACCO",
       "Description": "TACCO PCB 55x35mm — EMI-hardened TACCO: same CAN FD + RS-485 + Ethernet isolation stack as Pilot plus TACCO payload ICs (MAVLink, TI WL1837MOD WiFi/BT, SLB9672 TPM 2.0, ATF16V8BQL CPLD write-blocker, log microSD); P1+P2 passthrough socket rails on upper face for Commo XCVR stack (LoRa removed from XO — moved to Commo board Rev R1)",
       "Category": "Avionics",
-      "Qty": "3",
+      "Qty": "2",
       "Unit_Mass_g": "40",
-      "Total_Mass_g": "120",
+      "Total_Mass_g": "80",
       "Supplier": "JLCPCB (fab from project gerbers)",
       "Supplier_PN_or_Search": "serenity/kicad/ TACCO gerbers + BOM",
       "Est_Unit_Price_USD": "105.00",
-      "Est_Total_Price_USD": "315.00",
-      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see TODO §avionics. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) ***"
+      "Est_Total_Price_USD": "210.00",
+      "Notes": "TACCO PCB 55x35mm EMI-hardened — ALL 4 CN positions — Rev R1: LoRa RFM95W removed (moved to Commo); P1+P2 passthrough rails added to upper face (Commo plugs onto River and Simon stacks; rails bare/capped on Shepherd and Inara stacks). PCB redesign required — see avionics/WBS.md. Gerbers pending DRC. DTS: cape-b2.dts *** 2026-12-27: qty 4 -> 3, stern stack is NoNFO-Pilot-PB2 on PB2-I-STERN (avionics/WBS.md 1.11) *** *** 2026-12-27 (owner): qty 3 -> 2, Shepherd and River. ***"
     },
     {
       "Ref": "Commo",
@@ -323,23 +323,23 @@
       "Unit_Mass_g": "20",
       "Total_Mass_g": "40",
       "Supplier": "JLCPCB (fab from project gerbers)",
-      "Supplier_PN_or_Search": "Commo gerbers (redesign pending — see TODO §avionics)",
+      "Supplier_PN_or_Search": "Commo gerbers (redesign pending — see avionics/WBS.md)",
       "Est_Unit_Price_USD": "32.00",
       "Est_Total_Price_USD": "64.00",
       "Notes": "Commo XCVR sub-module — River's Room + Simon's Medbay only (Rev R1). LoRa RFM95W added (moved from TACCO); P1+P2 socket rails replace JST GH 6P for clean board-to-board stacking on XO passthrough rails. RF Z0=52.26Ohm PASS. PCB redesign required. Gerbers pending DRC."
     },
     {
       "Ref": "MICROSD-LOG",
-      "Description": "64GB microSD — TACCO write-blocked flight log",
+      "Description": "64GB microSD — write-blocked flight log, one per stack",
       "Category": "Avionics",
-      "Qty": "3",
+      "Qty": "4",
       "Unit_Mass_g": "1",
-      "Total_Mass_g": "3",
+      "Total_Mass_g": "4",
       "Supplier": "Amazon",
       "Supplier_PN_or_Search": "Samsung 64GB microSD Class 10 U3",
       "Est_Unit_Price_USD": "12.00",
-      "Est_Total_Price_USD": "36.00",
-      "Notes": "Write-blocked; flight log storage; formatted FAT32 or ext4 per firmware"
+      "Est_Total_Price_USD": "48.00",
+      "Notes": "Write-blocked; flight log storage; formatted FAT32 or ext4 per firmware *** 2026-12-27: qty 3 -> 4; each NoNFO board has its own slot (NFP-OD23). ***"
     },
     {
       "Ref": "WIRE-49MHZ",
@@ -417,7 +417,7 @@
       "Supplier_PN_or_Search": "avionics/kicad/ Flight Engineer gerbers + BOM",
       "Est_Unit_Price_USD": "65.00",
       "Est_Total_Price_USD": "65.00",
-      "Notes": "Rev A1: 6V/5A TPS54540 servo BEC removed; replaced with 5V/3A servo output from third TPS54620 instance sharing 5V rail (DS3218MG operates 4.8-7.4V; ~21 kg·cm at 5V vs 25 kg·cm at 6V — adequate for nacelle tilt loads with safety margin). Dual redundant 5V avionics SMPS retained. 5x INA226 current sense (0x40-0x44). BQ76930 cell monitor 0x08. 150A MAXI main fuse + 4x40A mini ESC fuses. PCB redesign required — see TODO §avionics. [Rev T mass correction: BOM carried 75 g (stale); the board's own documented populated-assembly mass is ~158 g bare (avionics/kicad/FlightEngineer/FlightEngineer.md:713-733: bare PCB ~32g + connectors ~24g + fuse holders/fuses ~15g + 5x INA226 ~1g + BQ76930 ~1g + 3x TPS546xx ~3g + passives ~10g + 5x shunts ~5g + MOSFET ~1g + C_DEC1-4 electrolytics ~16g + CM_ESC1-4/CM2 chokes ~50g); installed with the EMI enclosure/lid/gasket/glands/standoffs the doc gives ~278 g -- this BOM row carries the bare populated-PCB-assembly figure (158 g), consistent with how Pilot/TACCO/Commo are listed (no separate enclosure row exists for any of them either).]"
+      "Notes": "Rev A1: 6V/5A TPS54540 servo BEC removed; replaced with 5V/3A servo output from third TPS54620 instance sharing 5V rail (DS3218MG operates 4.8-7.4V; ~21 kg·cm at 5V vs 25 kg·cm at 6V — adequate for nacelle tilt loads with safety margin). Dual redundant 5V avionics SMPS retained. 5x INA226 current sense (0x40-0x44). BQ76930 cell monitor 0x08. 150A MAXI main fuse + 4x40A mini ESC fuses. PCB redesign required — see avionics/WBS.md. [Rev T mass correction: BOM carried 75 g (stale); the board's own documented populated-assembly mass is ~158 g bare (avionics/kicad/FlightEngineer/FlightEngineer.md:713-733: bare PCB ~32g + connectors ~24g + fuse holders/fuses ~15g + 5x INA226 ~1g + BQ76930 ~1g + 3x TPS546xx ~3g + passives ~10g + 5x shunts ~5g + MOSFET ~1g + C_DEC1-4 electrolytics ~16g + CM_ESC1-4/CM2 chokes ~50g); installed with the EMI enclosure/lid/gasket/glands/standoffs the doc gives ~278 g -- this BOM row carries the bare populated-PCB-assembly figure (158 g), consistent with how Pilot/TACCO/Commo are listed (no separate enclosure row exists for any of them either).]"
     },
     {
       "Ref": "FUSE-MAIN-150A",
@@ -600,6 +600,58 @@
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
       "Notes": "2026-12-26, Brief S7-PAWL C. One 0.002 in shim moves the shed load about 7 %. Size to be matched to stock. Mass ESTIMATE."
+    },
+    {
+      "Ref": "HOOK-ARM-304",
+      "Description": "Cargo hook arm, 0.060 in 304 stainless sheet, two center and two side plates — gravity scissor claw",
+      "Category": "Structural Hardware",
+      "Qty": "4",
+      "Unit_Mass_g": "3.32",
+      "Total_Mass_g": "13.28",
+      "Supplier": "Laser-cut sheet, shop to be selected",
+      "Supplier_PN_or_Search": "airframe/stls/fuselage/cargo/cargo_hook_arm.stl outline",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Owner 2026-12-27: passive gravity claw. tools/cargo_hook_fit.py. Mass from geometry. Price and supplier not yet sourced."
+    },
+    {
+      "Ref": "HOOK-LINK-304",
+      "Description": "Cargo hook link, 0.060 in 304 stainless sheet — elbow to apex",
+      "Category": "Structural Hardware",
+      "Qty": "3",
+      "Unit_Mass_g": "0.66",
+      "Total_Mass_g": "1.98",
+      "Supplier": "Laser-cut sheet, shop to be selected",
+      "Supplier_PN_or_Search": "airframe/stls/fuselage/cargo/cargo_hook_link.stl outline",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Owner 2026-12-27: passive gravity claw. tools/cargo_hook_fit.py. Mass from geometry. Price and supplier not yet sourced."
+    },
+    {
+      "Ref": "HOOK-SPACER-304",
+      "Description": "Cargo hook spacer, 0.060 in 304 stainless — fills the single-link elbow",
+      "Category": "Hardware",
+      "Qty": "1",
+      "Unit_Mass_g": "0.23",
+      "Total_Mass_g": "0.23",
+      "Supplier": "Laser-cut sheet, shop to be selected",
+      "Supplier_PN_or_Search": "airframe/stls/fuselage/cargo/cargo_hook_spacer.stl outline",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Owner 2026-12-27: passive gravity claw. tools/cargo_hook_fit.py. Mass from geometry. Price and supplier not yet sourced."
+    },
+    {
+      "Ref": "PIN-HOOK-0625",
+      "Description": "Hook pin, 1/16 in dia x 1/4 in, 18-8 stainless — press fit in the side plates",
+      "Category": "Hardware",
+      "Qty": "4",
+      "Unit_Mass_g": "0.1",
+      "Total_Mass_g": "0.4",
+      "Supplier": "To be selected",
+      "Supplier_PN_or_Search": "1/16 in x 1/4 in 18-8 stainless dowel pin",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Owner 2026-12-27: passive gravity claw. tools/cargo_hook_fit.py. Mass from geometry. Price and supplier not yet sourced."
     },
     {
       "Ref": "KEEPER-WINCH",
@@ -891,14 +943,14 @@
       "Ref": "CONDUIT-PTFE",
       "Description": "PTFE conduit 3mm ID — data bus run full hull length",
       "Category": "Wiring",
-      "Qty": "1",
-      "Unit_Mass_g": "25",
-      "Total_Mass_g": "25",
+      "Qty": "0",
+      "Unit_Mass_g": "8.5",
+      "Total_Mass_g": "0",
       "Supplier": "Amazon / AliExpress",
       "Supplier_PN_or_Search": "PTFE tube 3mm ID 4mm OD 700mm",
       "Est_Unit_Price_USD": "8.00",
-      "Est_Total_Price_USD": "8.00",
-      "Notes": "Houses CAN FD / RS-485 / 1553 / ETH data bus bundle; full hull length"
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "Houses CAN FD / RS-485 / 1553 / ETH data bus bundle; full hull length. Mass 25 -> 8.5 g (2026-12-27): 3 mm ID x 4 mm OD x 700 mm x 2.2 g/cc PTFE (density ASSUMED); weigh at build. *** RETIRED 2026-12-27 (owner): bundle laced and clipped to the hull instead. Qty 1 -> 0. ***"
     },
     {
       "Ref": "FIL-PETG",
@@ -1035,13 +1087,13 @@
       "Description": "twin_pack_tray.stl — Twin flat battery tray (SLS), ceiling-mounted in the forward hull",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "66",
-      "Total_Mass_g": "66",
+      "Unit_Mass_g": "69.6",
+      "Total_Mass_g": "69.6",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-03) NEW. Twin flat battery pack parts for the one-piece forward hull (docs/BATTERY_TRIM_ENDURANCE_OPTIONS.md section 6). PRINT FROM airframe/stls/fuselage/head/twin_pack_tray.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]). Replaces the retired battery cradle, head-cell rail, sled and catch. OPEN: gate latch and catch statics on PA CF for 2 x 321 g at 79.4 g; the AUW ledger battery model still uses the pre-twin-pack pack position. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 86.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-03) NEW. Twin flat battery pack parts for the one-piece forward hull (docs/BATTERY_TRIM_ENDURANCE_OPTIONS.md section 6). PRINT FROM airframe/stls/fuselage/head/twin_pack_tray.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]). Replaces the retired battery cradle, head-cell rail, sled and catch. OPEN: gate latch and catch statics on PA CF for 2 x 321 g at 79.4 g; the AUW ledger battery model still uses the pre-twin-pack pack position. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 69.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TWIN-PACK-SLED",
@@ -1685,13 +1737,13 @@
       "Description": "cargo_winch_pedestal_stbd.stl — Stbd bearing pocket, pawl pivot held on both sides, spring pocket, solenoid saddle, PA12-CF",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "17.3",
-      "Total_Mass_g": "17.3",
+      "Unit_Mass_g": "19.8",
+      "Total_Mass_g": "19.8",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG + hardened nozzle — see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md Rev C §3.3/§3.4/§3.5. NOT YET GENERATED — see PRINT-CARGO-WINCH-PEDESTAL-PORT notes. 0.15mm / 40% gyroid / 4 walls. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-CARGO-WINCH-SPOOL-R2",
@@ -1776,13 +1828,13 @@
       "Description": "cargo_winch_fairlead.stl — line exit fairlead, 10 mm lip radius, at X +7.5 (0.30 in port) under the tilt pivot",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "2.9",
-      "Total_Mass_g": "2.9",
+      "Unit_Mass_g": "2.5",
+      "Total_Mass_g": "2.5",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "PETG — see FIL-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.3 and §8 note (single line, owner 2026-12-20) Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "docs/CARGO_WINCH_SPECIFICATION.md §3.3 and §8 note (single line, owner 2026-12-20) Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 2.9 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-GPS-RETENTION",
@@ -2510,7 +2562,7 @@
       "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): web Y 4..97.5, feet (10.6/124.09), (40/124.09), (64/77); board rails outboard of the web at Y 55..97.9 / Z 83..119.5 (T5d-2: the T5b rails ran through the worm); worm/collar slot (T5d-3); face plate flat-bottomed at the motor underside. Exported volume x 1.05 g/cm3. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad PART=bracket SIDE=+/-1; mass = STL volume 18,291 mm3 x 1.05 g/cm3 as-printed. 3 x M3 heat-set + M3x8 SHCS per side (into the shell's T5 foot bosses), 2 x M3x6 to the gearmotor face. Print web DOWN, 4 perimeters, 40% gyroid. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 18.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): web Y 4..97.5, feet (10.6/124.09), (40/124.09), (64/77); board rails outboard of the web at Y 55..97.9 / Z 83..119.5 (T5d-2: the T5b rails ran through the worm); worm/collar slot (T5d-3); face plate flat-bottomed at the motor underside. Exported volume x 1.05 g/cm3. Rev T5b 2026-09-15 (docs/TILT_ACTUATOR_SELECTION.md, D5): SCAD airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad PART=bracket SIDE=+/-1; mass = STL volume 18,291 mm3 x 1.05 g/cm3 as-printed. 3 x M3 heat-set + M3x8 SHCS per side (into the shell's T5 foot bosses), 2 x M3x6 to the gearmotor face. Print web DOWN, 4 perimeters, 40% gyroid. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 17.4 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-TILT-WORM",
@@ -2631,29 +2683,107 @@
     },
     {
       "Ref": "PRINT-NODE-SADDLE",
-      "Description": "node_saddle.stl -- avionics node saddle for a pouch-wrapped PB2I + cape, bolts to the battery cradle aft wall (4 x M3)",
+      "Description": "Aft node hanger set (one per node N2, N4): cargo_node_carrier.stl, cargo_node_hanger_fwd.stl, cargo_node_hanger_aft.stl; print the N4 set mirrored",
       "Category": "Printed Part",
       "Qty": "2",
-      "Unit_Mass_g": "8",
-      "Total_Mass_g": "16",
+      "Unit_Mass_g": "11.7",
+      "Total_Mass_g": "23.4",
       "Supplier": "In-house 3D print",
-      "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
+      "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): aft nodes moved to Y 99.5..121.5 (were 89.5..111.5) so the tilt-controller boards clear them; saddles on the cradle aft wall now need a 13 mm reach or a floor-standing design -- SCAD still NOT AUTHORED. Rev T5c 2026-09-15: N2 FC2 port / N4 FC3 stbd at Y 89.5..111.5, Z 87..124 (docs/CARGO_SECTION_LAYOUT.md 3a). SCAD NOT YET AUTHORED -- envelope proven in tools/cargo_layout_fit.py; mass estimate."
+      "Notes": "2026-12-27 (S9 NODE-SADDLE): slide-in carrier for the bare PB2-I + cape, hung from the dorsal antenna cup floor, 4 x #2-56 flat screws and nuts, 1 x #2-56 lock screw from below; tools/cargo_bay_mounts_check.py PASS. Replaces the never-authored pouch saddle on the retired battery cradle. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 11.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+    },
+    {
+      "Ref": "PRINT-CARGO-OBSERVER-MOUNT",
+      "Description": "cargo_observer_mount.stl: open frame that stands the 46 x 58 mm Cargo Observer on the belly panel",
+      "Category": "Printed Part",
+      "Qty": "1",
+      "Unit_Mass_g": "4",
+      "Total_Mass_g": "4",
+      "Supplier": "In-house 3D print",
+      "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "2026-12-27 (S9 OBS-CARGO): replaces the cargo_vera_faraday shield can (owner dropped EMI hardening off the PCBs). 3 x #2-56 to the board, 3 x #2-56 to the panel."
+    },
+    {
+      "Ref": "PRINT-ARMING-PLUG",
+      "Description": "Roof arming plug prints: arming_plug_cap.stl (flush roof panel) and arming_plug_socket.stl (fixed under the head roof)",
+      "Category": "Printed Part",
+      "Qty": "1",
+      "Unit_Mass_g": "15.1",
+      "Total_Mass_g": "15.1",
+      "Supplier": "In-house 3D print",
+      "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "2026-12-27 (ARM-PLUG, owner): layout only; do not print until the contact sizes are verified. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 23.6 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+    },
+    {
+      "Ref": "CONN-ARMING-SOCKET",
+      "Description": "Amphenol RADSOK 5.7 mm knurled busbar socket, 120 A -- roof arming plug",
+      "Category": "Connector",
+      "Qty": "4",
+      "Unit_Mass_g": "0",
+      "Total_Mass_g": "0",
+      "Supplier": "DigiKey",
+      "Supplier_PN_or_Search": "10-737503-001",
+      "Est_Unit_Price_USD": "8.45",
+      "Est_Total_Price_USD": "33.80",
+      "Notes": "CANDIDATE 2026-12-27 [REF-CONN-RADSOK-001]; not approved for purchase. Mass is in the ledger gap row (ESTIMATE)."
+    },
+    {
+      "Ref": "CONN-ARMING-PIN",
+      "Description": "Amphenol RADSOK 5.7 mm solder pin, 17.8 mm mating length -- roof arming plug",
+      "Category": "Connector",
+      "Qty": "4",
+      "Unit_Mass_g": "0",
+      "Total_Mass_g": "0",
+      "Supplier": "DigiKey",
+      "Supplier_PN_or_Search": "10-737585-178",
+      "Est_Unit_Price_USD": "5.79",
+      "Est_Total_Price_USD": "23.16",
+      "Notes": "CANDIDATE 2026-12-27 [REF-CONN-RADSOK-001]; not approved for purchase. Mass is in the ledger gap row (ESTIMATE)."
     },
     {
       "Ref": "PRINT-CHIN-SHELF",
-      "Description": "chin_node_shelf.stl -- shelf for the two chin-floor avionics nodes (CN2/CN3 pouches, flat under the battery nose), CF-PETG, 4 x #4-40 to floor bosses, 4 cam-strap slots",
+      "Description": "chin_node_shelf.stl -- cradle for Inara's merged NoNFO board: 4 x #4-40 flat head into the floor bosses, two lips for the toes, 2 heat-set inserts for the tail bar",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "9.6",
-      "Total_Mass_g": "9.6",
+      "Unit_Mass_g": "13.5",
+      "Total_Mass_g": "13.5",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev T5e 2026-09-16 (docs/TILT_ACTUATOR_SELECTION.md Rev T5e, docs/TILT_ACTUATOR_OPTIONS.md Opt 4): nodes N1/N3 at Y -58..0, Z 66..88, X_CL +/-5..42 (docs/CARGO_SECTION_LAYOUT.md 3a); exported volume x 1.05 g/cm3. Uses 4 x BATT-STRAP-CAM (add 4 to that row's qty at order).  SAE 2026-12-12 (owner, AGENTS.md): best-fit SAE size; hole sizes in airframe/openscad/fasteners_sae.scad are ASSUMED until checked against the vendor part. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 9.9 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "REDRAWN 2026-12-27, rev 2: the board leaves through the belly (owner chose the one-pack roof hatch, so nothing reaches it from above). Fit, strength and way out in tools/nonfo_inara_fit.py. Print in PA12-CF20 [REF-MAT-019]. REDRAWN 2026-12-27 (owner: Inara becomes one Pilot-NoNFO stack): one board in place of the CN2/CN3 pouches; fit and strength in tools/nonfo_inara_fit.py. Print in PA12-CF20 [REF-MAT-019]. No cam straps. Was the two-pouch shelf of Rev T5e, 9.6 g. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 9.6 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+    },
+    {
+      "Ref": "PRINT-CHIN-TAIL-BAR",
+      "Description": "chin_node_tail_bar.stl -- bar under the board's two aft holes, 2 heat-set inserts; 2 x #4-40 driven up from the belly side",
+      "Category": "Printed Part",
+      "Qty": "1",
+      "Unit_Mass_g": "2.3",
+      "Total_Mass_g": "2.3",
+      "Supplier": "In-house 3D print",
+      "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "REDRAWN 2026-12-27, rev 2: the board leaves through the belly (owner chose the one-pack roof hatch, so nothing reaches it from above). Fit, strength and way out in tools/nonfo_inara_fit.py. Print in PA12-CF20 [REF-MAT-019]."
+    },
+    {
+      "Ref": "PRINT-CHIN-TOE",
+      "Description": "chin_node_toe.stl -- foot under each forward board hole, #4-40 screw and hex nut; its tongue slides under the cradle lip",
+      "Category": "Printed Part",
+      "Qty": "2",
+      "Unit_Mass_g": "0.1",
+      "Total_Mass_g": "0.2",
+      "Supplier": "In-house 3D print",
+      "Supplier_PN_or_Search": "CF-PETG (20% CF) -- see FIL-CF-PETG",
+      "Est_Unit_Price_USD": "0.00",
+      "Est_Total_Price_USD": "0.00",
+      "Notes": "REDRAWN 2026-12-27, rev 2: the board leaves through the belly (owner chose the one-pack roof hatch, so nothing reaches it from above). Fit, strength and way out in tools/nonfo_inara_fit.py. Print in PA12-CF20 [REF-MAT-019]."
     },
     {
       "Ref": "SPAR-CF-20X16",
@@ -3102,13 +3232,13 @@
       "Description": "bay_a_cn1_drawer.stl — Bay A CN1 node drawer (SLS), floor and side walls under CN1",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "24.8",
-      "Total_Mass_g": "24.8",
+      "Unit_Mass_g": "17",
+      "Total_Mass_g": "17",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_cn1_drawer.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. BONDED to the skin seat. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 25.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_cn1_drawer.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. BONDED to the skin seat. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 18.6 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-BAY-A-GATE",
@@ -3128,13 +3258,13 @@
       "Description": "bay_a_fc1_shelf.stl — Bay A FC1 shelf (SLS), floor under FC1, screwed to the drawer wall tops",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "9.9",
-      "Total_Mass_g": "9.9",
+      "Unit_Mass_g": "3.9",
+      "Total_Mass_g": "3.9",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_fc1_shelf.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. REMOVABLE, 4 x M2.5. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 10.2 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_fc1_shelf.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. REMOVABLE, 4 x M2.5. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 4.3 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-BAY-A-HATCH-COVER",
@@ -3154,13 +3284,13 @@
       "Description": "bay_a_hatch_flange.stl — Bay A hatch landing flange (SLS), 6 mm flange under the roof cut",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "6.9",
-      "Total_Mass_g": "6.9",
+      "Unit_Mass_g": "10.3",
+      "Total_Mass_g": "10.3",
       "Supplier": "SLS service bureau (vendor not yet selected)",
       "Supplier_PN_or_Search": "SLS DuraForm PA CF [3DS-30108A] (REF-MAT-015)",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_hatch_flange.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. BONDED to the skin seat. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 7.1 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "Rev U (2026-11-17, TEDF-01 ledger gap) NEW. Bay A forward node mount, generated by tools/gen_bay_a_fwd_mounts.py. PRINT FROM airframe/stls/fuselage/head/bay_a_hatch_flange.stl. Mass is STL volume x 1.11 g/cc (3DS-30108A [REF-MAT-015]); Unit_Mass_g is synced to the mesh by tools/check_bom_mesh_sync.py. BONDED to the skin seat. Placeholder mass, replaced by the sync. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 10.5 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-SPAR-COLLAR",
