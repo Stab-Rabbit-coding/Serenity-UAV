@@ -9,7 +9,6 @@
 // viasoft(u8) planegoal(u8)
 //              nstart then (r c L) list / via_cost viasoft_cost turn_cost
 //              min_run plane_cost ngoal then (r c L) list / max_expand
-#include <cstdio>
 #include <cstdlib>
 #include <cstdint>
 #include <cmath>
@@ -17,6 +16,7 @@
 #include <queue>
 #include <string>
 #include <fstream>
+#include <iostream>
 #include <algorithm>
 #include <functional>
 #include <utility>
@@ -46,12 +46,11 @@ int              main(int argc, char **argv) {
     const size_t NC = (size_t)NX * NY;
     auto         rd = [&](const std::string &fn, size_t bytes) {
         std::vector<char> v(bytes);
-        FILE             *f = fopen(fn.c_str(), "rb");
-        if (!f || fread(v.data(), 1, bytes, f) != bytes) {
-            fprintf(stderr, "read %s\n", fn.c_str());
-            exit(3);
+        std::ifstream     f(fn, std::ios::binary);
+        if (!f.read(v.data(), static_cast<std::streamsize>(bytes))) {
+            std::cerr << "read " << fn << "\n";
+            std::exit(3);
         }
-        fclose(f);
         return v;
     };
     std::vector<std::vector<char>> fr(NL), so(NL);
@@ -66,7 +65,7 @@ int              main(int argc, char **argv) {
     };
     const uint64_t NS = (uint64_t)NC * NL * 8 * R;
     if (NS > 0xFFFFFFF0ull) {
-        fprintf(stderr, "too large\n");
+        std::cerr << "too large\n";
         return 4;
     }
     std::vector<float>    g(NS, INFINITY);
@@ -181,8 +180,12 @@ int              main(int argc, char **argv) {
         found = best_plane_s;
         foundplane = 1;
     }
-    FILE *o = fopen(argv[2], "w");
-    fprintf(o, "%lld %d\n", n, foundplane);
+    std::ofstream o(argv[2]);
+    if (!o) {
+        std::cerr << "cannot open " << argv[2] << "\n";
+        return 5;
+    }
+    o << n << " " << foundplane << "\n";
     if (found != UINT64_MAX) {
         std::vector<uint64_t> ch;
         for (uint64_t s = found;;) {
@@ -197,9 +200,8 @@ int              main(int argc, char **argv) {
         for (auto s : ch) {
             int r, c, L, d, run;
             dec(s, r, c, L, d, run);
-            fprintf(o, "%d %d %d %d\n", r, c, L, d);
+            o << r << " " << c << " " << L << " " << d << "\n";
         }
     }
-    fclose(o);
     return found != UINT64_MAX ? 0 : 1;
 }

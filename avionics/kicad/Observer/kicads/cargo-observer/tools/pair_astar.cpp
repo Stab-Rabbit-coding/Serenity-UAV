@@ -10,7 +10,6 @@
 //
 // I/O: argv[1] = parameter file (text), argv[2] = output path file (text).
 // Parameter file: see pair_router.route_cpp() which writes it.
-#include <cstdio>
 #include <cstdlib>
 #include <cstdint>
 #include <cmath>
@@ -32,7 +31,7 @@ struct Goal {
 
 int main(int argc, char **argv) {
     if (argc < 3) {
-        fprintf(stderr, "usage: pair_astar params out\n");
+        std::cerr << "usage: pair_astar params out\n";
         return 2;
     }
     std::ifstream pf(argv[1]);
@@ -59,12 +58,11 @@ int main(int argc, char **argv) {
     const size_t NC = (size_t)NX * NY;
     auto         rd = [&](const std::string &fn, size_t bytes) {
         std::vector<char> v(bytes);
-        FILE             *f = fopen(fn.c_str(), "rb");
-        if (!f || fread(v.data(), 1, bytes, f) != bytes) {
-            fprintf(stderr, "read %s\n", fn.c_str());
-            exit(3);
+        std::ifstream     f(fn, std::ios::binary);
+        if (!f.read(v.data(), static_cast<std::streamsize>(bytes))) {
+            std::cerr << "read " << fn << "\n";
+            std::exit(3);
         }
-        fclose(f);
         return v;
     };
     std::vector<std::vector<char>> fr(NL), so(NL);
@@ -89,7 +87,7 @@ int main(int argc, char **argv) {
     std::vector<float>    g(NS, INFINITY);
     std::vector<uint32_t> par(NS, 0xFFFFFFFFu);
     if (NS > 0xFFFFFFF0ull) {
-        fprintf(stderr, "state space too large\n");
+        std::cerr << "state space too large\n";
         return 4;
     }
     std::vector<uint8_t> isgoal(NS / R + 1, 0);
@@ -191,8 +189,12 @@ int main(int argc, char **argv) {
             }
         }
     }
-    FILE *o = fopen(argv[2], "w");
-    fprintf(o, "%lld\n", n);
+    std::ofstream o(argv[2]);
+    if (!o) {
+        std::cerr << "cannot open " << argv[2] << "\n";
+        return 5;
+    }
+    o << n << "\n";
     if (found != UINT64_MAX) {
         std::vector<uint64_t> chain;
         for (uint64_t s = found;;) {
@@ -206,9 +208,8 @@ int main(int argc, char **argv) {
         for (auto s : chain) {
             int r, c, L, sd, d, run;
             decode(s, r, c, L, sd, d, run);
-            fprintf(o, "%d %d %d %d %d\n", r, c, L, sd, d);
+            o << r << " " << c << " " << L << " " << sd << " " << d << "\n";
         }
     }
-    fclose(o);
     return found != UINT64_MAX ? 0 : 1;
 }
