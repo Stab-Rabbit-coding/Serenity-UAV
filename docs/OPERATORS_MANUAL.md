@@ -1,6 +1,6 @@
 <!-- SYNC-STAMP
-parent commit: 7cce95cf
-source digest: a297d7dbb789
+parent commit: c994a8bb
+source digest: 0f4351bc082f
 current-specification/auw_ledger.json: 9b6b476b95
 current-specification/flight_limits.json: 0bbbaf5fe3
 docs/CARGO_WINCH_SPECIFICATION.md: c585f47a28
@@ -9,7 +9,7 @@ docs/POWER_DISTRIBUTION.md: 7f22ae5a1d
 docs/failsafe_thresholds.md: 6af0586b02
 docs/flight_envelope.md: 4c58d4bd69
 graphical-build-guide/flight-phases/WBS.md: 441e09ce9f
-tools/auw_ledger.py: 556e0eec22
+tools/auw_ledger.py: 1460fdd946
 tools/flight_envelope_endurance.py: 1d5d740fc8
 -->
 <!-- markdownlint-disable MD033 MD036 MD041 -->

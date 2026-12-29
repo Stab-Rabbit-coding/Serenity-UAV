@@ -154,7 +154,7 @@ NODE_ST = {
     "A": (_BAY_A_C, "head_layout_fit Bay A node CN1 + FC1 envelopes (mean centroid)"),
     "inara": ((X_CL, 0.5 * (clf.NF_Y0 + clf.NF_Y1), 0.5 * (clf.NF_Z0 + clf.NF_Z1)),
               "cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"),
-    # 2026-12-28 (NODE-STATION-LEDGER): was the retired strip seat, cargo_layout_fit N_AFT_*, Y 416.2
+    # 2026-12-28 (NODE-STATION-LEDGER): was the retired seat, cargo_layout_fit N_AFT_*, Y 416.2
     "aft": ((X_CL, 401.5, 192.0), "cargo_bay_mounts_check.BOARDS center, both sides (River)"),
     "simon": ((mlf.SIMON_XC, 0.5 * (mlf.SIMON_Y0 + mlf.SIMON_Y1), mlf.SIMON_ZC),
               "middle_layout_fit SIMON_* (stern stack)"),
