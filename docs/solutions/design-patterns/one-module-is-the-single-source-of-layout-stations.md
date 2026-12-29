@@ -79,6 +79,11 @@ nodes in Rev T5e touched one file's constants; the merge, the parts and the
 proof followed. The failure modes that remain are the interesting ones —
 missing envelopes, wrong measurements — not transcription.
 
+**Update 2026-12-28:** the pattern slipped in the cargo bay. The aft nodes moved to roof hangers and the packs to
+the head, but `cargo_layout_fit.py` kept both old seats, and `auw_ledger.py` weighed the boards there. See
+[a moved part leaves its old seat in other tools](../workflow-issues/a-moved-part-leaves-its-old-seat-in-other-tools.md).
+Present stations are in `tools/cargo_duct_layout_fit.py` and `tools/cargo_bay_mounts_check.py`.
+
 ## When to Apply
 
 Any subsystem whose geometry is shared by a proof, a mesh pipeline and printed

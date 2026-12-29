@@ -169,25 +169,26 @@ stand calibration," "T/W measured" pass criteria, `TODO.md` §3.0 Phase 9).
 
 ### 2.3 Wing spar structural margin (order-of-magnitude check)
 
-Using the bonded carbon-fiber tube spar, OD 0.787 in × ID 0.642 in (20.0 mm × 16.3 mm;
-`bom_revU` SPAR-CF-20X16), and the allowable-stress method of
-`docs/structural_analysis.md` §3 (σ_u ≈ 217.6 ksi (1,500 N/mm²) conservative pultruded
-CF estimate, FOS 4.0 design-team judgment value pending supplier test
-certificates):
+Using the bonded carbon-fiber tube spar, OD 0.787 in × ID 0.709 in (20.0 mm × 18.0 mm;
+`bom_revU` SPAR-CF-20X16, tube chosen 2026-12-28 [REF-MAT-022]), and the allowable-stress method of
+`docs/structural_analysis.md` §3 with σ_u = 43.5 ksi (300 N/mm²), the bending stand-in of
+`tools/wing_spar_carrythrough.py`, and FOS 4.0 (design-team judgment). The maker gives no bending
+strength; the tube's bend test (WBS SPAR-20-ALLOW) replaces the stand-in. CORRECTED 2026-12-28: this
+check used the old 16.3 mm bore and 1,500 N/mm², more than twice the maker's typical tension figure:
 
 ```text
-Section modulus, tube:  Z = π(D_o⁴ − D_i⁴) / (32·D_o) = 0.0268 in³ (438.9 mm³)
-Allowable moment:        M_allow = Z · σ_u / FOS = 1,457 lbf·in (164.6 N·m)
+Section modulus, tube:  Z = π(D_o⁴ − D_i⁴) / (32·D_o) = 0.0165 in³ (270.1 mm³)
+Allowable moment:        M_allow = Z · σ_u / FOS = 179 lbf·in (20.3 N·m)
 Moment arm (conservative, per-wing lift at mid-semi-span):  0.5 × 3.37 in = 1.687 in (42.85 mm)
-Total wing lift capacity:  L_total = M_allow / (0.5 × arm) ≈ 1,727 lbf (7,682 N)
+Total wing lift capacity:  L_total = M_allow / (0.5 × arm) ≈ 213 lbf (947 N)
 Solving V from L_total = 0.5·ρ·V²·S·CL (CL = 1.0, a maneuvering condition):
-  V_struct ≈ 1,578 kt (812 m/s)
+  V_struct ≈ 554 kt (285 m/s)
 ```
 
 This is a rough-order-of-magnitude strength check only. It does not cover
 deflection or flutter, the wing shell's share of the load, or a validated CF
-modulus. **Conclusion: the spar is not the binding constraint**, by a wider
-margin than the Rev S 0.47 in (12 mm) tube (811 kt) gave.
+modulus. **Conclusion: the spar is not the binding constraint**
+at the speeds this aircraft reaches.
 
 ### 2.4 V_max determination
 
@@ -418,7 +419,7 @@ target is 318 s (5.3 min) airborne, two cells, payload aboard.**
 | Hover endurance, two cells + payload | 55 s PLANNING (65 s NOMINAL) | Computed |
 | Max hover endurance, three cells, no payload | 75 s PLANNING retained; 92 s NOMINAL with the third cell jettisoned | Computed |
 | Derived mission endurance target | 318 s (5.3 min) airborne | **Not met, and not reachable by capacity alone** (§6.2 CAUTION); durations ASSUMED |
-| V_struct (spar, ROM) | ≈ 1,578 kt | Not binding |
+| V_struct (spar, ROM) | ≈ 554 kt | Not binding |
 | Max demonstrated crosswind | Pending flight test | Phase 9 WBS acceptance target ≥ 10 kt (hover) |
 | Transition corridor floor | 20 ft (6.1 m) AGL | Conservative pre-validation policy |
 

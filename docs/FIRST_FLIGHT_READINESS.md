@@ -61,7 +61,7 @@ carried two stale-warning banners since 2026-08-22.
 ## 3. What changed since the 2026-07-05 snapshot
 
 - **Wings Rev S1g:** the rotating 8 mm steel spar the old report described is gone; the
-  spar is a bonded 20 × 16.3 mm CF tube, the root joint is socket + flange (FOS 29.2), the
+  spar is a bonded 20 × 18 mm CF tube (chosen 2026-12-28; tests open, SPAR-20-ALLOW), the root joint is socket + flange (FOS 29.2), the
   cargo bay stays clear, `wing_root_deconflict.py` is CLEAR.
 - **Nacelles Rev S4c/S4d:** trunnion pivot on 2 × 6704ZZ with an integral 50T ring gear;
   pods hollowed (−179 g/pair); hinged ESC bays with four flush covers; 4 × 90° motor
