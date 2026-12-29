@@ -15,7 +15,9 @@
 //              the floor slots on the centerline, run over the port pack and through the slots at the
 //              top of the port wall.  With the port pack in, the starboard pack cannot move.
 //              Pads 0.04 in (1 mm) thick go under both packs where the sleds' pans were.
-//   "assy"  -- tray, with packs and straps shown as ghosts.
+//              A foam spacer 0.16 in (4 mm) thick ahead of each pack holds it against the aft plate:
+//              the hover balance needs both packs there.  Pull the spacer to lift the pack out.
+//   "assy"  -- tray, with packs, spacers and straps shown as ghosts.
 //
 // The sleds and the hinged aft gate went with the old way in through the belly (retired 2026-12-27).
 //
@@ -164,8 +166,11 @@ if (PART == "tray") tray();
 else {
     tray();
     for (s = [-1, 1])
-        %translate([s * LANE_X - CELL_H / 2, TRAY_Y0 + SLED_LIP, Z0 + SLED_FLOOR_T])
+        %translate([s * LANE_X - CELL_H / 2, TRAY_Y0 + PACK_SPACER_T, Z0 + SLED_FLOOR_T])
             cube([CELL_H, CELL_L, CELL_W]);
+    for (s = [-1, 1])
+        %translate([s * LANE_X - CELL_H / 2, TRAY_Y0, Z0 + SLED_FLOOR_T])
+            cube([CELL_H, PACK_SPACER_T, CELL_W]);
     for (y = STRAP_Y)
         %translate([-0.5, y - 9.5, Z0 + SLED_FLOOR_T + CELL_W]) cube([HW + 1, 19, 1]);
 }

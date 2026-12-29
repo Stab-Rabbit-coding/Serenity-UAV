@@ -1224,14 +1224,15 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
     - Drawer, carrier, shelf, flange and screws booked 2026-12-27 (screws ESTIMATE). Still open: nose pods and
       pitot masses (0.58 oz (16.4 g) ASSUMED, five rows; 2026-12-28: with the moved aft gear the hover balance takes only about 0.17 oz (5 g) more or 0.26 oz (7.5 g) less at the nose, so weigh them). No figure can replace the assumed ones yet: the nose camera and ToF are not selected and the pitot parts are not built. Until then the nose camera, lens and adapter together should not exceed 0.35 oz (10 g). 2026-12-28: the second gateway is now booked in the wings, two at 6 g (ESTIMATE), hover balance still PASS; a BOM row for the 6S 2200 cells; owner decision to make
       `hover_twin_2200` the headline configuration for the tools that read `hover_4000`.
-- [ ] **NODE-STATION-LEDGER — the aft computers are weighed in the wrong place (found 2026-12-28, S9 close-out).**
-    `tools/auw_ledger.py` `NODE_ST["aft"]` still puts the 3.46 oz (98 g) of River's boards at the old strip seat,
-    Y 16.39 in (416.2 mm). They hang with their center at Y 15.81 in (401.5 mm) (`BOARDS` in
-    `tools/cargo_bay_mounts_check.py`), 0.58 in (14.7 mm) further forward. Trial run with that corrected: the hover balance
-    margin goes from +0.0075 in (+0.19 mm) to -0.0008 in (-0.02 mm), so `tools/hover_trim_rcs.py` FAILS (R23, and R30
-    at 0.507 against 0.5). The nose masses are still ASSUMED (BAYA-FWD-08), which moves the balance by more than this. Not
-    corrected in the ledger yet: it needs a balance fix in the same change. Option without added weight: slide both
-    packs aft, about 0.1 in (2.3 mm) wins back the old margin (ESTIMATE; tray and hatch fit not checked).
+- [x] **NODE-STATION-LEDGER — the aft computers were weighed in the wrong place (closed 2026-12-28).** River's 3.46 oz
+    (98 g) of boards now weigh at Y 15.81 in (401.5 mm), where they hang (`BOARDS` in `tools/cargo_bay_mounts_check.py`;
+    a test ties the two), not at the old seat, Y 16.39 in (416.2 mm). That alone fails the hover balance by 0.0008 in
+    (0.02 mm). Fix: a foam spacer 0.16 in (4 mm) thick ahead of each pack (BOM PACK-SPACER, `PACK_SPACER_T`) holds both
+    packs against the aft tray plate, 0.08 in (2 mm) aft of center. Balance margin **+0.0056 in (+0.14 mm)**, with 0.04 oz
+    (1 g, ASSUMED) added. Without the spacers a pack can slide forward and the balance fails, so they are flight parts.
+- [ ] **PACK-SPACER-FIT** — choose the foam (stiff enough, low creep), weigh it, and try it with real packs and leads in the
+    fit gauge. Pack length 4.57 in (116 mm) is the seller's figure. The margin is used up by about 0.12 oz (3.3 g) more at
+    the nose, so weigh the nose parts (BAYA-FWD-08).
 - [ ] **BAYA-FWD-09** — Assembly/build guide: use `head_cargo_shell24_2mm_merged_hatch.stl`
     and the new parts; retire the single-cell rail/sled/catch from the assembly.
     - 2026-12-01: `serenity_assembly.py` now imports the hatch-integrated hull; the assembly

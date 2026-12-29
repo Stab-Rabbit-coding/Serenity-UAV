@@ -481,8 +481,8 @@ GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from 
     - *Closed:* BAYA-FWD-05, -06, -07, HARN-CLIP, NAV-LEAD-FUSE, BHD-09, BHD-10.
     - *Moved to Theme A (owner, 2026-12-28):* the tilt controller board (TC-BOARD, now TILT-CTL-BOARD) and the wing
       gateway (WING-GW). They no longer hold this exit. ENC-DAUGHTER needs its board drawn there first.
-    - *Work left before the exit:* NODE-STATION-LEDGER (the hover balance fails once a wrong weight position is
-      corrected); OBS-CARGO (needs maker drawings of the camera and laser); GPS-ANT (carrier board, ground plane).
+    - *Work left before the exit:* PACK-SPACER-FIT (NODE-STATION-LEDGER closed 2026-12-28: two foam
+      spacers hold the packs aft and restore the hover balance); OBS-CARGO (needs maker drawings of the camera and laser); GPS-ANT (carrier board, ground plane).
     - *Waits on the hull recut (S48):* cup screw holes, GPS seats, encoder slot, roof hatches, PACK-LOAD.
     - *Waits on parts or tests:* BAYA-FWD-08 (nose weights), -09, -10 (seal), -11 (antennas), 20D VERIFY (shaft thrust).
     - *Waits on S12:* TILT-GEAR, because the gear is on hold.

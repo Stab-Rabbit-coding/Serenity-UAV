@@ -154,8 +154,8 @@ NODE_ST = {
     "A": (_BAY_A_C, "head_layout_fit Bay A node CN1 + FC1 envelopes (mean centroid)"),
     "inara": ((X_CL, 0.5 * (clf.NF_Y0 + clf.NF_Y1), 0.5 * (clf.NF_Z0 + clf.NF_Z1)),
               "cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"),
-    "aft": ((X_CL, clf.N_AFT_Y0 + clf.NODE_T / 2, clf.N_AFT_Z0 + clf.NODE_L / 2 * 0.64),
-            "cargo_layout_fit N_AFT_* (River: CN3/FC3)"),
+    # 2026-12-28 (NODE-STATION-LEDGER): was the retired strip seat, cargo_layout_fit N_AFT_*, Y 416.2
+    "aft": ((X_CL, 401.5, 192.0), "cargo_bay_mounts_check.BOARDS center, both sides (River)"),
     "simon": ((mlf.SIMON_XC, 0.5 * (mlf.SIMON_Y0 + mlf.SIMON_Y1), mlf.SIMON_ZC),
               "middle_layout_fit SIMON_* (stern stack)"),
 }
@@ -507,6 +507,7 @@ EXCLUDED = {
     "BATT-6S-4000": "the configurations pick ONE battery",
     "PRINT-BAY-A-HATCH-COVER": "the roof panel is inside the published merged hull's mass "
                                "(the hatch opening is cut only in the separate _hatch mesh)",
+    "PACK-SPACER": "priced by twin_pack_items() (ASSUMED), hover_twin_2200 only",
     "CONN-ARMING-SOCKET": "priced in the gap row for the roof arming plug (ESTIMATE)",
     "CONN-ARMING-PIN": "priced in the gap row for the roof arming plug (ESTIMATE)",
     "CELL-6S-2200": "the two twin-pack cells; priced from this row by twin_pack_items() in "
@@ -885,13 +886,16 @@ def twin_pack_items() -> list[Item]:
     cell mass is the BOM row CELL-6S-2200 (added TEDF-01, 2026-11-17; the same figure as
     head_layout_fit CELL_G)."""
     m = float(bom_rows()["CELL-6S-2200"]["Unit_Mass_g"])
-    y = 0.5 * (twin.TRAY_Y0 + twin.TRAY_Y1)
+    y = twin.PACK_Y
     ln, w, ht = hlf.CELL_L, hlf.CELL_H, hlf.CELL_W  # flat: 34 lateral, 38.5 tall
     inertia = m / 12.0 * np.diag([ln * ln + ht * ht, w * w + ht * ht, w * w + ln * ln])
     return [Item(f"Tattu R-Line 6S 2200 cell ({side})", "CELL-6S-2200", m,
                  (sgn * twin.LANE_X, y, twin.TRAY_ZC), inertia,
                  "head_layout_fit CELL_G; twin_head_pack_fit tray lane; solid box", "BOM")
-            for side, sgn in (("port", 1.0), ("stbd", -1.0))]
+            for side, sgn in (("port", 1.0), ("stbd", -1.0))] + [
+        Item("Pack spacers (2)", "GAP", 1.0,
+             (0.0, twin.TRAY_Y0 + twin.PACK_SPACER_T / 2, twin.TRAY_ZC), None,
+             "ASSUMED: 2 x 5.2 cm3 of firm closed-cell foam ahead of the packs", "GAP")]
 
 
 # ---------------------------------------------------------------------------

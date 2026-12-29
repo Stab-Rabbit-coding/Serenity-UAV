@@ -55,6 +55,7 @@ The landing gear is on hold until Theme G, and Theme G waits for Themes H, A and
    trial, the hover balance margin goes from +0.0075 in (+0.19 mm) to -0.0008 in (-0.02 mm). Not applied, because it needs
    the balance fix in the same change. The option without added weight is to slide the packs about 0.1 in (2.3 mm) aft
    (ESTIMATE, fit not checked).
+   **CORRECTED 2026-12-28:** closed. Two foam pack spacers, no tray change; margin +0.0056 in (+0.14 mm).
 2. **CARGO-LAYOUT-TOOL.** Owner: name the two current tools in the S7 exit, or have the old tool rebuilt.
 3. **Before the S9 exit:** OBS-CARGO needs maker drawings of the camera and laser; GPS-ANT needs its carrier board
    and ground plane; ENC-DAUGHTER needs its board (Theme A).

@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89660842.989156,
+   "I_pitch_gmm2": 89532688.09566,
    "T_W": 0.89992,
    "cg": [
     -0.032493,
-    349.19244,
-    153.853002
+    348.985238,
+    153.943777
    ],
-   "k_pitch_mm": 113.56051,
+   "k_pitch_mm": 113.479323,
    "mass_g": 6952.614534
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90050444.663663,
+   "I_pitch_gmm2": 89920438.501228,
    "T_W": 0.887286,
    "cg": [
     -0.032037,
-    348.764346,
-    154.346443
+    348.560053,
+    154.435943
    ],
-   "k_pitch_mm": 113.005257,
+   "k_pitch_mm": 112.923655,
    "mass_g": 7051.614534
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87522216.772846,
+   "I_pitch_gmm2": 87388756.361728,
    "T_W": 0.916772,
    "cg": [
     -0.033101,
-    349.075539,
-    157.784141
+    348.864457,
+    157.876615
    ],
-   "k_pitch_mm": 113.243616,
+   "k_pitch_mm": 113.157242,
    "mass_g": 6824.814534
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 95059806.519652,
-   "T_W": 0.914361,
+   "I_pitch_gmm2": 94654561.825518,
+   "T_W": 0.914227,
    "cg": [
-    -0.033014,
-    340.861352,
-    158.053896
+    -0.033009,
+    340.814089,
+    158.150928
    ],
-   "k_pitch_mm": 117.863974,
-   "mass_g": 6842.814534
+   "k_pitch_mm": 117.603882,
+   "mass_g": 6843.814534
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.09506,
-  "I_lbm_in2": 324.835964,
+  "I_kg_m2": 0.094655,
+  "I_lbm_in2": 323.451173,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.640314
+  "k_pitch_in": 4.630074
  },
  "rows_hover": [
   {
@@ -910,14 +910,14 @@
   {
    "cg": [
     0.0,
-    416.2,
-    185.6
+    401.5,
+    192.0
    ],
    "kind": "BOM",
    "mass_g": 13.0,
    "name": "PB2-I-FC (node aft)",
    "ref": "PB2-I-FC",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_bay_mounts_check.BOARDS center, both sides (River)"
   },
   {
    "cg": [
@@ -934,14 +934,14 @@
   {
    "cg": [
     0.0,
-    416.2,
-    185.6
+    401.5,
+    192.0
    ],
    "kind": "BOM",
    "mass_g": 13.0,
    "name": "PB2-I-CN (node aft)",
    "ref": "PB2-I-CN",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_bay_mounts_check.BOARDS center, both sides (River)"
   },
   {
    "cg": [
@@ -958,14 +958,14 @@
   {
    "cg": [
     0.0,
-    416.2,
-    185.6
+    401.5,
+    192.0
    ],
    "kind": "BOM",
    "mass_g": 31.0,
    "name": "Pilot (node aft)",
    "ref": "Pilot",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_bay_mounts_check.BOARDS center, both sides (River)"
   },
   {
    "cg": [
@@ -982,14 +982,14 @@
   {
    "cg": [
     0.0,
-    416.2,
-    185.6
+    401.5,
+    192.0
    ],
    "kind": "BOM",
    "mass_g": 40.0,
    "name": "TACCO (node aft)",
    "ref": "TACCO",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_bay_mounts_check.BOARDS center, both sides (River)"
   },
   {
    "cg": [
@@ -1078,14 +1078,14 @@
   {
    "cg": [
     0.0,
-    416.2,
-    185.6
+    401.5,
+    192.0
    ],
    "kind": "BOM",
    "mass_g": 1.0,
    "name": "MICROSD-LOG (node aft)",
    "ref": "MICROSD-LOG",
-   "source": "BOM Unit_Mass_g; cargo_layout_fit N_AFT_* (River: CN3/FC3)"
+   "source": "BOM Unit_Mass_g; cargo_bay_mounts_check.BOARDS center, both sides (River)"
   },
   {
    "cg": [
