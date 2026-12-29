@@ -204,7 +204,7 @@ def stern_sections(text: str) -> list[tuple[int, str, str]]:
 
 
 STATUS_LINE = re.compile(
-    r"\*\*(?:Current status \((?P<d1>20\d\d-\d\d-\d\d)\)"
+    r"\*\*(?:Current status \((?P<d1>20\d\d-\d\d-\d\d)[^)]*\)"
     r"|Status (?P<d2>20\d\d-\d\d-\d\d)[^*:]*):\s*(?P<txt>[^*]+?)\*\*"
 )
 
