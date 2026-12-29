@@ -2,7 +2,7 @@
 artifact_contract: "ce-handoff/v1"
 created_at: "2026-12-28T22:00:00Z"
 title: "Theme H close-out for S9, with S7, S8 and the S6 leftovers"
-summary: "S8 stays closed. S7 is open on one outdated check. S9 is open: camera, GPS and balance work, then the hull recut and tests. S6 is open only on three tests of the chosen spar tube. The tilt controller and wing gateway boards moved to Theme A. Found: the aft computers are weighed in the wrong place, and the hover balance fails when that is corrected."
+summary: "S8 stays closed. S7 closed once the owner reworded its exit. S9 is open: camera, GPS and balance work, then the hull recut and tests. S6 is open only on three tests of the chosen spar tube. The tilt controller and wing gateway boards moved to Theme A. Found: the aft computers are weighed in the wrong place, and the hover balance fails when that is corrected."
 keywords: ["theme-h", "s9", "s7", "s8", "s6", "sprint-close", "winch", "spar-tube", "hover-trim", "theme-a"]
 cwd: "/home/user/Serenity-UAV"
 resume_focus: "NODE-STATION-LEDGER first: correct the weight position and restore the hover balance in one change"
@@ -17,7 +17,7 @@ supersedes: []
 | Sprint | State | What keeps it open |
 | --- | --- | --- |
 | S6 wings and spar | Open, tests only | Bend, clamp squeeze and feed heating tests on the received tube (SPAR-20-ALLOW). The tube itself is chosen: Easy Composites CFT-WF-20-18-1, 0.787 x 0.709 in (20 x 18 mm) [REF-MAT-022] |
-| S7 winch | Open, one check | `cargo_layout_fit.py` still checks a retired layout (CARGO-LAYOUT-TOOL) |
+| S7 winch | Closed 2026-12-28, after the owner reworded the exit | Nothing; WINCH-CLUTCH-TEST before slung flight |
 | S8 cargo doors | Closed 2026-12-26, re-checked | Nothing |
 | S9 Bay A and cargo bay | Open | See "Open findings" |
 
@@ -55,7 +55,9 @@ The landing gear is on hold until Theme G, and Theme G waits for Themes H, A and
    trial, the hover balance margin goes from +0.0075 in (+0.19 mm) to -0.0008 in (-0.02 mm). Not applied, because it needs
    the balance fix in the same change. The option without added weight is to slide the packs about 0.1 in (2.3 mm) aft
    (ESTIMATE, fit not checked).
+   **CORRECTED 2026-12-28:** closed. Two foam pack spacers, no tray change; margin +0.0056 in (+0.14 mm).
 2. **CARGO-LAYOUT-TOOL.** Owner: name the two current tools in the S7 exit, or have the old tool rebuilt.
+   **CORRECTED 2026-12-28:** the owner named the two current tools; both pass, so S7 is closed.
 3. **Before the S9 exit:** OBS-CARGO needs maker drawings of the camera and laser; GPS-ANT needs its carrier board
    and ground plane; ENC-DAUGHTER needs its board (Theme A).
 4. **Hull recut (S48):** cup screw holes, GPS seats, encoder slot, roof hatches, PACK-LOAD gates, HULL-JOIN-Y260 (build-blocking).

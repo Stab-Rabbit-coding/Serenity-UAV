@@ -806,12 +806,12 @@ Record: `docs/CARGO_SECTION_LAYOUT.md`, `docs/TILT_ACTUATOR_SELECTION.md`,
     `tools/cargo_layout_fit.py`: door gateway and internal payload/roof winch retired (KD5, H1-B); it
     still FAILS on pre-existing items: tilt controller board vs hull (83 mm3) and vs worm (1,003 mm3
     each side, TC-BOARD), chin nodes N1/N3 vs hull (11 mm3), gap-only on the chin shelf and N4.
-    **CARGO-LAYOUT-TOOL (OPEN, 2026-12-28):** re-run, it fails only on N2 and N4 at the old strip seat they left on
+    **CARGO-LAYOUT-TOOL (CLOSED 2026-12-28, owner):** re-run, it fails only on N2 and N4 at the old strip seat they left on
     2026-12-27: 0.23 and 0.24 in3 (3,694 and 3,961 mm3) into the tilt controller boards, and 15 mm3 inside the 2 mm
     gap to the hull. Putting the boards at their real place makes them hit the roof battery cradle, which is retired
     too, so the tool checks a layout that no longer exists. `cargo_duct_layout_fit.py` and `cargo_bay_mounts_check.py`
-    hold the present layout and pass (the second lists the gear overlap as open). Owner: name those two in the S7
-    exit, or have this tool rebuilt.
+    hold the present layout and pass (the second lists the gear overlap as open). The owner named those two in the S7
+    exit. This tool is no longer a gate; other tools still import its envelopes.
 - [x] (CLOSED 2026-12-28, S7: the owner chose the belly panel mount, Brief H1-B, and the STS3032 servo; `tools/winch_packaging_fit.py` exits 0 at the panel station) **WINCH-PKG-01 — ★ owner decision: the Rev C1 winch stack does not fit the one-piece forward hull as specified (2026-11-07, `tools/winch_packaging_fit.py`, Claude Opus 5.5).** At the layout reservation (X 0, Y 14.04 in (356.5 mm), axle Z 8.72 in (221.4 mm)) the SPT5425LV clashes with the hull wall by 0.37 in² (241 mm²) of section and both pedestals and the solenoid also clash; 523 hull-clear placements exist (X −2.36…1.57 in (−60…40 mm)) but none of the 30 nearest the payload centre is clear of the tilt-actuator worm/motor/brake (up to 0.354 in³ (5,800 mm³)). Options (a) aft/low spool + bridle/fairlead, (b) right-angle or belt servo, (c) move the tilt hardware, (d) two spools. Detail: `docs/CARGO_WINCH_SPECIFICATION.md` §3.11. Blocks the six Rev C winch STLs and their BOM mesh sync. Exit: one option chosen, stack clear of hull + layout solids in the tool (exit 0).
 - [ ] **OBS-CARGO — Cargo Observer mount.** 2026-12-27: `cargo_observer_mount.scad`, open frame for the 1.97 x 2.28 in (50 x 58 mm, Rev U4) board on the belly panel, 0.13 oz (3.8 g); it replaces the archived shield can (owner: no EMI hardening off the PCBs). 2026-12-28: the Rev U4 frame ran 0.06 in (1.5 mm) past the panel opening's aft edge (Y 424), so the panel could not come out with it; the upright moved into the bare strip aft of the SoM (aft face Y 422, screws back at Y 413 and 417), and `tools/belly_panel_fastener_fit.py` now fails on that. Board top tab counted. `tools/cargo_bay_mounts_check.py`: clear of hull, winch, pawl and nodes. Watch: 0.2 in (5 mm) from the Ethernet header mouths to the winch gears for plugs and wire bend. Open: camera and laser parts not selected; panel pads and inserts, and removal of the four old belly bosses (`merge_cargo_interior.py` OBSERVER_BOSS), in S48.
 - [x] **T5e — tilt bracket re-cut** — DONE 2026-09-16. The tilted-motor idea was tried in `cargo_layout_fit.py` and REJECTED (a coaxial motor's gap to the wheel tip is `WORM_PD/2 − MOTOR_D/2 − m` at any worm angle, and a worm swung ≥ 5° aft lands on the port hoist line at Y 55.5). Built instead: Pololu 20D 25:1 CB (#3712) + six-start m1 Ø26 worm (C 33, 144 °/s no-load), motor 2.0 mm above the wheel tip. Closes **T5d-1**; also found and closed **T5d-2** (T5b board rails ran through the worm — board now on the web's OUTBOARD face, Y 55..97.9 / Z 83..119.5) and **T5d-3** (web not cut for the worm; brake guide straddled the web). Shell re-merged (287.2 cm³ / 301.6 g), all gates PASS, STLs exported (bracket 16.3 g, worm 6.0, wheel 6.9, guide 2.1, chin shelf 9.4).
@@ -1224,14 +1224,15 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
     - Drawer, carrier, shelf, flange and screws booked 2026-12-27 (screws ESTIMATE). Still open: nose pods and
       pitot masses (0.58 oz (16.4 g) ASSUMED, five rows; 2026-12-28: with the moved aft gear the hover balance takes only about 0.17 oz (5 g) more or 0.26 oz (7.5 g) less at the nose, so weigh them). No figure can replace the assumed ones yet: the nose camera and ToF are not selected and the pitot parts are not built. Until then the nose camera, lens and adapter together should not exceed 0.35 oz (10 g). 2026-12-28: the second gateway is now booked in the wings, two at 6 g (ESTIMATE), hover balance still PASS; a BOM row for the 6S 2200 cells; owner decision to make
       `hover_twin_2200` the headline configuration for the tools that read `hover_4000`.
-- [ ] **NODE-STATION-LEDGER — the aft computers are weighed in the wrong place (found 2026-12-28, S9 close-out).**
-    `tools/auw_ledger.py` `NODE_ST["aft"]` still puts the 3.46 oz (98 g) of River's boards at the old strip seat,
-    Y 16.39 in (416.2 mm). They hang with their center at Y 15.81 in (401.5 mm) (`BOARDS` in
-    `tools/cargo_bay_mounts_check.py`), 0.58 in (14.7 mm) further forward. Trial run with that corrected: the hover balance
-    margin goes from +0.0075 in (+0.19 mm) to -0.0008 in (-0.02 mm), so `tools/hover_trim_rcs.py` FAILS (R23, and R30
-    at 0.507 against 0.5). The nose masses are still ASSUMED (BAYA-FWD-08), which moves the balance by more than this. Not
-    corrected in the ledger yet: it needs a balance fix in the same change. Option without added weight: slide both
-    packs aft, about 0.1 in (2.3 mm) wins back the old margin (ESTIMATE; tray and hatch fit not checked).
+- [x] **NODE-STATION-LEDGER — the aft computers were weighed in the wrong place (closed 2026-12-28).** River's 3.46 oz
+    (98 g) of boards now weigh at Y 15.81 in (401.5 mm), where they hang (`BOARDS` in `tools/cargo_bay_mounts_check.py`;
+    a test ties the two), not at the old seat, Y 16.39 in (416.2 mm). That alone fails the hover balance by 0.0008 in
+    (0.02 mm). Fix: a foam spacer 0.16 in (4 mm) thick ahead of each pack (BOM PACK-SPACER, `PACK_SPACER_T`) holds both
+    packs against the aft tray plate, 0.08 in (2 mm) aft of center. Balance margin **+0.0056 in (+0.14 mm)**, with 0.04 oz
+    (1 g, ASSUMED) added. Without the spacers a pack can slide forward and the balance fails, so they are flight parts.
+- [ ] **PACK-SPACER-FIT** — choose the foam (stiff enough, low creep), weigh it, and try it with real packs and leads in the
+    fit gauge. Pack length 4.57 in (116 mm) is the seller's figure. The margin is used up by about 0.12 oz (3.3 g) more at
+    the nose, so weigh the nose parts (BAYA-FWD-08).
 - [ ] **BAYA-FWD-09** — Assembly/build guide: use `head_cargo_shell24_2mm_merged_hatch.stl`
     and the new parts; retire the single-cell rail/sled/catch from the assembly.
     - 2026-12-01: `serenity_assembly.py` now imports the hatch-integrated hull; the assembly

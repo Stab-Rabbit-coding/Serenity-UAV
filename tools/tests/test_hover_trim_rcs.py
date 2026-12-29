@@ -291,3 +291,11 @@ def test_the_scoop_de_swirl_loss_adds_to_the_path_loss_and_lowers_the_jet_capaci
     a = ht.pair_capacity(PLAN, plain, 1.0, ht.VENTRAL)["pitch"]
     b = ht.pair_capacity(PLAN, vaned, 1.0, ht.VENTRAL)["pitch"]
     assert abs(b) < abs(a)
+
+
+def test_the_ledger_weighs_rivers_boards_where_they_hang():
+    """NODE-STATION-LEDGER: the ledger once kept the retired seat, 14.7 mm too far aft."""
+    import auw_ledger as al
+    import cargo_bay_mounts_check as mounts
+    _, _, y0, y1, z0, z1 = mounts.BOARDS
+    assert al.NODE_ST["aft"][0][1:] == ((y0 + y1) / 2, (z0 + z1) / 2)
