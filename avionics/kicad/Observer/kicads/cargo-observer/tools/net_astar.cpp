@@ -60,6 +60,10 @@ int              main(int argc, char **argv) {
     }
     auto      vf = rd(vff, NC), vs = rd(vsf, NC), pg = rd(pgf, NC);
     const int R = min_run + 1;
+    // A via or plane drop needs VRUN straight cells since the last via.  It
+    // was a fixed 2, which can never be met when min_run < 2 (run is capped at
+    // min_run), so every min_run = 1 call silently forbade vias (2026-12-28).
+    const int VRUN = std::min(2, min_run);
     auto      IDX = [&](int r, int c, int L, int d, int run) -> uint64_t {
         return ((((uint64_t)r * NX + c) * NL + L) * 8 + d) * R + run;
     };
@@ -133,7 +137,7 @@ int              main(int argc, char **argv) {
         if (++n > max_expand) break;
         size_t ci = (size_t)r * NX + c;
         if (plane && pg[ci] && vf[ci] &&
-            run >= 2) {  // drop a via to the plane here (not on a fresh via)
+            run >= VRUN) {  // drop a via to the plane here (not on a fresh via)
             float pc = gcur + (float)(plane_cost + (vs[ci] ? viasoft_cost : 0));
             if (pc < best_plane[0]) {
                 best_plane[0] = pc;
@@ -159,7 +163,7 @@ int              main(int argc, char **argv) {
                 pq.push({ngc + (float)H(rr, cc), t});
             }
         }
-        if (run >= 2 && vf[ci]) {
+        if (run >= VRUN && vf[ci]) {
             float vc = gcur + (float)(via_cost + (vs[ci] ? viasoft_cost : 0));
             for (int L2 = 0; L2 < NL; L2++) {
                 if (L2 == L || !fr[L2][ci]) continue;
