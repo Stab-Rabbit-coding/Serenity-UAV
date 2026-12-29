@@ -98,7 +98,7 @@ sprints. P items are grouped into build blocks (§7), and each block has an agen
 |---|---|---|---|
 | **Now** | S0 Record + plan | Findings recorded, plan and burndown in place | **Done** this session |
 | **Now** | N — Nacelle mechanical close | Assembly clashes 0, cable route found, pivot converged, pods re-baked | Unblocked: OD-1 (2026-11-07), OD-3 (2026-11-12, 70 A) and OD-4 (2026-11-12) decided |
-| **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | S8 closed; S7 and S9 open (status in §6); S10 and S11 follow |
+| **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | S7 and S8 closed; S9 open (status in §6); S10 and S11 follow |
 | **Next** | A — Avionics fab-ready | Pilot, TACCO, Commo, FE, gateway, Observer: DRC 0, ERC 0, Gerbers | OD-6, OD-11, OD-12 |
 | **Later** | G — Landing gear close | LG design items closed, gear re-massed for the measured aircraft | **On hold (owner, 2026-12-28)** until Themes H, A and C are complete; then OD-5, OD-7 |
 | **Later** | F — Firmware | Phase-5 firmware set, then security buses, then autonomy | depends on A |
@@ -451,13 +451,14 @@ inserts, open mouth.)
 **S7 — Winch, as decided.** Needs OD-2 and OD-15. *Changed 2026-11-16 (Theme C): there is no internal cargo; the winch stays on the cargo floor at its present station, with the fairlead under the tilt pivot and a hook recess in the belly. OD-2 narrows to the spool arrangement that suits a belly fairlead. Run S7 after S44.*
 - Implement the chosen option; six Rev C STLs in `generate_cargo_mounts.py`; pedestal stations;
   containment checks (spec §3.10) on the assembly; refresh `cargo_layout_fit.py` to the one-piece hull.
-- Exit: `winch_packaging_fit.py` exit 0; `cargo_layout_fit.py` PASS; BOM NOT COVERED −6. −8.
-- **Current status (2026-12-28): OPEN on one check.** Built: OD-2 is settled by Brief H1-B (winch on the belly
-  panel) and OD-15 is decided; all nine winch prints exist; `winch_packaging_fit.py` exits 0 and no winch part is in
-  BOM NOT COVERED. Blocks the exit: `cargo_layout_fit.py` FAILS, because it still checks the old roof battery and node
-  seats (WBS CARGO-LAYOUT-TOOL). The two tools that hold the present layout, `cargo_duct_layout_fit.py` and
-  `cargo_bay_mounts_check.py`, pass. The owner may name those in the exit instead. Not part of this exit, but needed
-  before slung flight: WINCH-CLUTCH-TEST. Handoff: `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`.
+- Exit (reworded by the owner, 2026-12-28): `winch_packaging_fit.py`, `cargo_duct_layout_fit.py` and
+  `cargo_bay_mounts_check.py` exit 0; BOM NOT COVERED −6. −8. The last two replace `cargo_layout_fit.py`, which checks a
+  retired layout.
+- **Current status (2026-12-28): CLOSED.** Exit met on this day's runs: the winch and both layout checks exit 0, all nine
+  winch prints exist, and no winch part is in BOM NOT COVERED. `cargo_duct_layout_fit.py` passes as PROVISIONAL.
+  `cargo_bay_mounts_check.py` still lists the tilt bracket against the gear as open; that belongs to S12 (TILT-GEAR).
+  Not part of this exit, but needed before slung flight: WINCH-CLUTCH-TEST.
+  Handoff: `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`.
 - Est. 1 / 2 / 3.
 
 **S8 — Cargo doors.** *Retired in part 2026-11-16 (Theme C): the doors are fused into the hull skin in S48, with one belly service hatch. Close the door actuation, latch and door gateway items with that reason. HULL-LEAK-04 becomes the hatch gasket in S52.* Original scope: U1 re-fit, DOOR-LATCH-1..6, DOOR-SEAM-1, SERVO-PLACE, SG90 bell-crank boss,
