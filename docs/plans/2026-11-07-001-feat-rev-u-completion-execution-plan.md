@@ -98,9 +98,9 @@ sprints. P items are grouped into build blocks (§7), and each block has an agen
 |---|---|---|---|
 | **Now** | S0 Record + plan | Findings recorded, plan and burndown in place | **Done** this session |
 | **Now** | N — Nacelle mechanical close | Assembly clashes 0, cable route found, pivot converged, pods re-baked | Unblocked: OD-1 (2026-11-07), OD-3 (2026-11-12, 70 A) and OD-4 (2026-11-12) decided |
-| **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | Blocked on OD-2 |
-| **Next** | G — Landing gear close | LG design items closed, gear re-massed for the measured aircraft | OD-5, OD-7 |
+| **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | S8 closed; S7 and S9 open (status in §6); S10 and S11 follow |
 | **Next** | A — Avionics fab-ready | Pilot, TACCO, Commo, FE, gateway, Observer: DRC 0, ERC 0, Gerbers | OD-6, OD-11, OD-12 |
+| **Later** | G — Landing gear close | LG design items closed, gear re-massed for the measured aircraft | **On hold (owner, 2026-12-28)** until Themes H, A and C are complete; then OD-5, OD-7 |
 | **Later** | F — Firmware | Phase-5 firmware set, then security buses, then autonomy | depends on A |
 | **Later** | D — Docs, BOM, compliance | Every row priced, standards verified, Operator's Manual v1.0 | OD-13, OD-14 |
 | **Later** | B — Build guide | Rev U build guide and SVG cards regenerated, stale Phase 0–4 steps reconciled | depends on N, H, G |
@@ -168,7 +168,7 @@ shape, each with a picture and vectors where loads or motion are involved (owner
 | ID | Decision | Item | Needed before |
 |---|---|---|---|
 | OD-1 | Nozzle spigot vs cartridge: shorten cartridge 0.12 in (3 mm) or drop the spigot — **DECIDED 2026-11-07: option A; implemented, NAC-64-ASM-01 closed** | NAC-64-ASM-01 | S1 |
-| OD-2 | Winch layout: (a) aft/low spool + bridle, (b) right-angle/belt servo, (c) move tilt hardware, (d) two spools — **narrowed 2026-11-16: floor winch at its present station, fairlead under the tilt pivot (Theme C)** | WINCH-PKG-01 | S7 |
+| OD-2 | Winch layout: (a) aft/low spool + bridle, (b) right-angle/belt servo, (c) move tilt hardware, (d) two spools — **narrowed 2026-11-16: floor winch at its present station, fairlead under the tilt pivot (Theme C)** — **DECIDED 2026-12-19 (owner, Brief H1-B): winch on the belly panel** | WINCH-PKG-01 | S7 |
 | OD-3 | ESC part and rating (70 A vs 80 A) — **decided 2026-11-12: 70 A Open-Secure-ESC** | NAC-64-ESC-80A, NAC-64-ESC70-QUAL | S4 |
 | OD-4 | Release the NAC-64-REBAKE hold — **RELEASED by the owner 2026-11-12** | NAC-64-REBAKE | S3 |
 | OD-5 | Hover ground-clearance margin / mandatory gear height | LG-HOVER-01 | S12 |
@@ -371,13 +371,18 @@ inserts, open mouth.)
 - Est. 1 / 2 / 3.
 
 **S6 — Wings and spar.** Needs OD-9 (closed 2026-11-21: SPAR-25-5 superseded).
-- **Current status (2026-12-19): OPEN on SPAR-20-ALLOW only** (procurement: the named tube plus the
-  ASTM D7264 path, Brief O). SPAR-20-AERO closed 2026-12-19 by the owner's aero sign-off (XFOIL and
-  the UNVERIFIED RANS sweep accepted as meeting O-3). The same day the wings were re-shelled to the
-  owner's FDM skin rule (0.060 in skin, foam core; FDM-U2 in plan 2026-12-19-001): both wings
-  re-render and validate watertight, `wing_internal_clearance.py` and `assembly_integrity_check.py`
-  PASS, and the ledger is re-run (hover_4000 6,976 g (15.38 lbm), T/W 1.22).
+- **Current status (2026-12-28): OPEN on SPAR-20-ALLOW only, and that only on tests.** The spar tube is
+  selected (owner, 2026-12-28): Easy Composites CFT-WF-20-18-1, 0.787 x 0.709 in (20 x 18 mm)
+  [REF-MAT-022]. What closes S6: a bend test, a clamp squeeze test and a feed heating test on the
+  received tube, or the owner moves them to a later theme. Every other exit item is met. Handoff:
+  `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`. Blocks: first flight, not Theme H.
 - **History** (newest first):
+    - **Status 2026-12-19: OPEN on SPAR-20-ALLOW only** (procurement: the named tube plus the
+      ASTM D7264 path, Brief O). SPAR-20-AERO closed 2026-12-19 by the owner's aero sign-off (XFOIL and
+      the UNVERIFIED RANS sweep accepted as meeting O-3). The same day the wings were re-shelled to the
+      owner's FDM skin rule (0.060 in skin, foam core; FDM-U2 in plan 2026-12-19-001): both wings
+      re-render and validate watertight, `wing_internal_clearance.py` and `assembly_integrity_check.py`
+      PASS, and the ledger is re-run (hover_4000 6,976 g (15.38 lbm), T/W 1.22).
     - **Open, 2026-12-15.** The exit was blocked by SPAR-20-ALLOW and SPAR-20-AERO (owner: whether
       the 2-D RANS lean sweep, UNVERIFIED, meets Brief O-3). The RANS sprint is labelled "S7" in its
       handoff; it is not plan S7 (winch). Handoff: `docs/handoffs/2026-12-15-S7-wing-section-rans.md`.
@@ -447,6 +452,12 @@ inserts, open mouth.)
 - Implement the chosen option; six Rev C STLs in `generate_cargo_mounts.py`; pedestal stations;
   containment checks (spec §3.10) on the assembly; refresh `cargo_layout_fit.py` to the one-piece hull.
 - Exit: `winch_packaging_fit.py` exit 0; `cargo_layout_fit.py` PASS; BOM NOT COVERED −6. −8.
+- **Current status (2026-12-28): OPEN on one check.** Built: OD-2 is settled by Brief H1-B (winch on the belly
+  panel) and OD-15 is decided; all nine winch prints exist; `winch_packaging_fit.py` exits 0 and no winch part is in
+  BOM NOT COVERED. Blocks the exit: `cargo_layout_fit.py` FAILS, because it still checks the old roof battery and node
+  seats (WBS CARGO-LAYOUT-TOOL). The two tools that hold the present layout, `cargo_duct_layout_fit.py` and
+  `cargo_bay_mounts_check.py`, pass. The owner may name those in the exit instead. Not part of this exit, but needed
+  before slung flight: WINCH-CLUTCH-TEST. Handoff: `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`.
 - Est. 1 / 2 / 3.
 
 **S8 — Cargo doors.** *Retired in part 2026-11-16 (Theme C): the doors are fused into the hull skin in S48, with one belly service hatch. Close the door actuation, latch and door gateway items with that reason. HULL-LEAK-04 becomes the hatch gasket in S52.* Original scope: U1 re-fit, DOOR-LATCH-1..6, DOOR-SEAM-1, SERVO-PLACE, SG90 bell-crank boss,
@@ -455,7 +466,7 @@ HULL-LEAK-04, PRINT-GW-DOOR-TRAY hardware.
   marked superseded by TEDF-10 with the reason recorded in its owning WBS file (owner direction: the belly service
   panel with captive quarter-turn fasteners replaces them). S8 only verifies that no door item is left open. The fused
   doors and the panel are built in S48 and the panel gasket in S52; no door swing check remains. −8.
-- **Current status (2026-12-26): CLOSED.** Every door item in the WBS files is closed with its reason, and the
+- **Current status (2026-12-26, re-checked 2026-12-28): CLOSED.** Every door item in the WBS files is closed with its reason, and the
   Operator's Manual, build guide, cards and READMEs no longer tell the crew to fit, open or latch doors. Moved on, not
   done here: panel fastener selection (HATCH-FAST-1), panel gasket (HULL-LEAK-04, S52), door meshes and the build card
   picture (S48), renaming the door gateway and gasket BOM rows (TEDF-14), release servo (OQ10, owner). Blocks: none.
@@ -465,6 +476,17 @@ HULL-LEAK-04, PRINT-GW-DOOR-TRAY hardware.
 GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from the spar exit to its driver; added 2026-12-19, owner).
 - Exit: each part placed in the hull frame with 0 in³ (0 mm³) clash in `assembly_integrity_check.py`; BOM NOT
   COVERED −1 (node saddle). −12.
+- **Current status (2026-12-28): OPEN.** `assembly_integrity_check.py` PASS and the node saddle is off BOM NOT COVERED,
+  but not every part can be placed yet, so the exit is not met.
+    - *Closed:* BAYA-FWD-05, -06, -07, HARN-CLIP, NAV-LEAD-FUSE, BHD-09, BHD-10.
+    - *Moved to Theme A (owner, 2026-12-28):* the tilt controller board (TC-BOARD, now TILT-CTL-BOARD) and the wing
+      gateway (WING-GW). They no longer hold this exit. ENC-DAUGHTER needs its board drawn there first.
+    - *Work left before the exit:* NODE-STATION-LEDGER (the hover balance fails once a wrong weight position is
+      corrected); OBS-CARGO (needs maker drawings of the camera and laser); GPS-ANT (carrier board, ground plane).
+    - *Waits on the hull recut (S48):* cup screw holes, GPS seats, encoder slot, roof hatches, PACK-LOAD.
+    - *Waits on parts or tests:* BAYA-FWD-08 (nose weights), -09, -10 (seal), -11 (antennas), 20D VERIFY (shaft thrust).
+    - *Waits on S12:* TILT-GEAR, because the gear is on hold.
+    - Handoff: `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`. Blocks: Theme H close, and so Theme G.
 - Est. 1 / 2 / 2.
 
 - **Open item 2026-12-12 (owner: hull and cargo theme; get it right with rigor, and watch mass
@@ -484,7 +506,7 @@ GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from 
      (0.112 in).
   Tracked with LG-AFT-BOLT-01 below and WBS LG-02.
 **S10 — Middle/rear bays.** *Changed 2026-11-16 (Theme C): COOL-01 is superseded by S42–S54; the Flight Engineer box moves forward into the cargo duct (S44), so its room mount is re-scoped there.* FE room PDB mount, Simon bay, CF skid channels, COOL-01, HULL-FUSE-02,
-LG-AFT-BOLT-01, light mounts, `flight_engineer_{battery,pdb}_tray.scad`, battery boss pattern +
+light mounts, `flight_engineer_{battery,pdb}_tray.scad`, battery boss pattern +
 swap hatch (emi-hardening items), retire or regenerate the legacy `head_shell24`/`cargo_sect_shell24`
 STL items now that the one-piece hulls supersede them (close with a reason).
 - Exit: middle/rear hull merged with the new features, watertight, mass within the plan G1–G3 gates
@@ -508,10 +530,26 @@ Part of the mass reduction plan (payload T/W at the 1.2 floor). WBS HULL-FDM-SKI
 
 ### Theme G — Landing gear (`airframe/landing-gear/WBS.md`)
 
-**S12 — Gear design close.** Needs OD-5, OD-7.
-- LG-02, LG-13, LG-27, LG-29, LG-30, LG-REMASS, LG-18, LG-19, PROTO-LG-1, remaining-parts list,
+**On hold (owner, 2026-12-28).** Theme G starts after Themes H, A and C are complete, "so there's a
+reasonable weight to design to". Until then no gear part is changed. The findings it starts from are in
+`airframe/landing-gear/WBS.md` LG-THEME-G. Theme A now includes finishing the tilt controller and wing gateway boards
+(S18), so Theme G waits for those too.
+
+**What moves (change management, §9).**
+- **S12** runs after S11, S21, S41 and S54, no longer beside Themes H and A.
+- **Hull cuts for the gear** leave Theme C: the aft gear tab, notch and moved opening, the wider fore
+  collars and the corner radius were due in the S47 and S48 hull recuts. S12 now makes them, with a
+  second export of the hulls. S47 and S48 keep the rest of their scope.
+- **LG-AFT-BOLT-01** moves from S10 to S12; LG-BAYGEN-01 and LG-02 also stay in S12.
+- **S50 to S53** (airflow, coupled analysis, mass, control) run with the gear as drawn today. S12 re-runs the
+  weight, balance and hover trim checks after the gear changes.
+- **S27** (prices) and **S28 to S33** cannot finish until S12 closes, because they need the final gear parts.
+  Block P1 shall not buy gear wire (LG-15) before then.
+
+**S12 — Gear design close.** Needs Themes H, A and C complete, then OD-5, OD-7.
+- LG-THEME-G, LG-H7, LG-AFT-BOLT-01, LG-BAYGEN-01, LG-02, LG-13, LG-27, LG-29, LG-30, LG-REMASS, LG-18, LG-19, PROTO-LG-1, remaining-parts list,
   assembly + exploded views; fix `test_gear_tool_regression_at_13_lbm`.
-- Exit: gear tools PASS at the S3 ledger AUW; pytest failures → 0. −12.
+- Exit: gear tools PASS at the ledger AUW when Themes H, A and C close; pytest failures → 0. −12.
 - Est. 1 / 2 / 3.
 
 ### Theme A — Avionics fab-ready (`avionics/*`, `avionics/kicad/Observer/observer`)
@@ -534,6 +572,9 @@ Measured by `tools/validate_kicad.py` counts per board.
   the gateway; −13. Est. 2/2/3.
   - *Added 2026-12-28 (owner):* WING-GW, relayout of the nacelle angle gateway as a narrow board for the
     wing (`avionics/WBS.md`). Do not order the old gateway gerbers (GW-CAN-5V).
+  - *Added 2026-12-28 (owner: "direct the finishing of the two new pcbs to theme A"):* finish the wing gateway
+    (WING-GW, routed) and the nacelle tilt controller (TILT-CTL-BOARD, routed, in the Open-Secure-ESC repo). Added exit:
+    both reviewed by a qualified person, part origins checked, Gerbers generated. Nothing is ordered before the review.
 - **S19 — Observer PCB + mechanical.** sch↔pcb parity, 305 unrouted, Gerbers, mechanical integration
   items against the one-piece hulls, power-feed and laser unification docs. Exit: DRC 0, ERC 0, parity
   0, Gerbers. −15. Est. 2/3/4.

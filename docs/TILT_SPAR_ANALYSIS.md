@@ -417,6 +417,11 @@ its bending duty so much as *sized by a different requirement altogether*.
 
 #### 3.6.3 Section properties and margins
 
+> **CORRECTED 2026-12-28.** The tube the owner chose has a 0.709 in (18 mm) bore [REF-MAT-022], not 16.3 mm. At
+> the present ultimate root moment, 158 lbf·in (17.84 N·m), the stress is 9.6 ksi (66 MPa) and FOS is 4.5 on
+> the 43.5 ksi (300 MPa) stand-in (`tools/wing_spar_carrythrough.py`). The table below is the earlier tube. The
+> bend test in WBS SPAR-20-ALLOW decides the real figure.
+
 20 mm OD × 16.3 mm ID:
 
 ```text

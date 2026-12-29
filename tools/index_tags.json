@@ -7395,7 +7395,7 @@
       "archived": false
     },
     "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py": {
-      "description": "Placement trial of WING-GW-1: footprints, nets and outline, no tracks.",
+      "description": "Place WING-GW-1: footprints, nets and outline, no tracks (route_wing_gw.py adds those).",
       "tags": [
         "avionics-hardware",
         "pcb-design"
@@ -7410,8 +7410,24 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Bus-Gateway/wing/scripts/route_wing_gw.py": {
+      "description": "Route WING-GW-1: planes, vias at the supply pads, tracks and ground fill.",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
+    "avionics/kicad/Bus-Gateway/wing/scripts/router.cpp": {
+      "description": "include <algorithm>",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py": {
-      "description": "Parts, nets and trial placement of WING-GW-1, the narrow nacelle angle gateway.",
+      "description": "Parts, nets and placement of WING-GW-1, the narrow nacelle angle gateway.",
       "tags": [
         "avionics-hardware",
         "pcb-design",
@@ -13807,6 +13823,13 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-12-28-S9-theme-h-close-out.md": {
+      "description": "Result by sprint",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html": {
       "description": "HTML document",
       "tags": [
@@ -17041,6 +17064,13 @@
     },
     "docs/solutions/runtime-errors/pcbnew-flip-segfault-before-board-add.md": {
       "description": "pcbnew: FOOTPRINT.Flip()/SetLayerAndFlip() segfaults if called before board.Add()",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/workflow-issues/a-moved-part-leaves-its-old-seat-in-other-tools.md": {
+      "description": "A moved part leaves its old seat in other tools",
       "tags": [
         "documentation"
       ],
@@ -21547,6 +21577,7 @@
       "docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md",
       "docs/handoffs/2026-12-14-S6-sweep-close.md",
       "docs/handoffs/2026-12-15-S7-wing-section-rans.md",
+      "docs/handoffs/2026-12-28-S9-theme-h-close-out.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
       "docs/ideation/2026-10-31-aft-cg-single-pivot-options-ideation.md",
@@ -21959,6 +21990,7 @@
       "docs/solutions/runtime-errors/gmsh-boundary-layer-thickness-ignores-nblayers.md",
       "docs/solutions/runtime-errors/openfoam-v1912-ubuntu-build-and-steady-rans-pitfalls.md",
       "docs/solutions/runtime-errors/pcbnew-flip-segfault-before-board-add.md",
+      "docs/solutions/workflow-issues/a-moved-part-leaves-its-old-seat-in-other-tools.md",
       "docs/solutions/workflow-issues/a-recorded-route-or-clearance-goes-stale-when-its-part-changes.md",
       "docs/solutions/workflow-issues/a-sprint-is-not-a-session-hand-over-through-one-status-block.md",
       "docs/solutions/workflow-issues/cloud-container-pauses-background-runs-when-idle.md",
@@ -24485,6 +24517,8 @@
       "avionics/kicad/Bus-Gateway/wing/fp-lib-table",
       "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_sch.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/route_wing_gw.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/router.cpp",
       "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py",
       "avionics/kicad/Commo/COMMO_REVT_PHASE1_PARTS.md",
       "avionics/kicad/Commo/COMMO_REVT_RF_DESIGN.md",
@@ -25039,6 +25073,8 @@
       "avionics/kicad/Bus-Gateway/wing/fp-lib-table",
       "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_pcb.py",
       "avionics/kicad/Bus-Gateway/wing/scripts/gen_wing_gw_sch.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/route_wing_gw.py",
+      "avionics/kicad/Bus-Gateway/wing/scripts/router.cpp",
       "avionics/kicad/Bus-Gateway/wing/scripts/wing_gw_parts.py",
       "avionics/kicad/Commo/COMMO_REVT_PHASE1_PARTS.md",
       "avionics/kicad/Commo/COMMO_REVT_RF_DESIGN.md",

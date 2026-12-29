@@ -26,12 +26,12 @@
 | Domain | End State | Current Status |
 |--------|-------------------|----------------|
 | Hull   | 609.6 mm two-part SLS DuraForm PA CF (33% carbon-fibre-filled PA12) hull / PU foam / CF skeleton; CF-PETG for prototypes only | Rev U: one-piece head+cargo and one-piece middle+rear prints (the four named regions are design regions, not separate prints); the four SCAD region shells are the secondary sources; STLs pending regeneration where noted |
-| Wings | Fixed CF spar (20x16.3mm tube, 35% root chord), S1223-derived section, gear-linked nacelle tilt drive | Rev S1g: spar bonded wing member (not rotating shaft), root joint splits shear(socket)/moment(80x60 flange); 14T/50T reduction drive; SPAR-20-2 station 45.15→28.0mm |
+| Wings | Fixed CF spar (20 x 18 mm tube, chosen 2026-12-28, 35% root chord), S1223-derived section, gear-linked nacelle tilt drive | Rev S1g: spar bonded wing member (not rotating shaft), root joint splits shear(socket)/moment(80x60 flange); 14T/50T reduction drive; SPAR-20-2 station 45.15→28.0mm |
 | Nacelles | Radially enlarged, QMx-proportioned shell around 2x64mm tandem EDFs, interstage stator, servo variable nozzle; axial length held | Rev U: the 64 mm nacelle is current and the 50 mm Rev S4c/S4d geometry is archived; NAC-64-SERVO-01: servo nozzle drive designed and fit-closed 2026-10-04, uniform x1.06 enlargement wired through a single source 2026-10-05 (pivot, CFD, mass/CG and bench gates open) |
 | Nacelle EDFs | 2x QX-Motor 64mm EDF per nacelle, QF2822-2300KV (83.60 ozf / 2,370 gf at 24 V, 57.0 A; 70 A Open-Secure-ESC per OD-3, owner 2026-11-12, superseding the 80 A ESC of owner 2026-11-02); nominal 64mm thrust tube; QX 4xM3/16mm spider mounts | Rev U: the 64 mm QX configuration is current. Open item: complete the 64 mm fit, power, mass and thrust verification (the 50 mm XFly configuration is archived) |
 | Landing gear | Sponson-mounted bays, 3.0in canonical leg is the flight article (1.5in leg retired to bench/handling, 2026-09-06) | Rev T (component design generation "R6" retained as its own permanent name): sponson wells CLOSED, leg length derived from nozzle clearance not belly height (`docs/LANDING_GEAR_ANALYSIS.md`) |
 | Tail propulsion | QX-Motor 64 mm tail EDF (QF2822 2300 KV, 12-blade rotor, pusher; fifth Open-Secure-ESC), ramp intake through the sealed cargo duct, fixed elliptical tail nozzle (2.06x1.76 in / 52.3x44.7 mm) + 3 RCS jets (2 upper, 1 ventral; owner 2026-11-18) | *2026-11-16 design shift (`airframe/fuselage-mid/WBS.md` §1.1.1.4.0, `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`):* the QX 64 mm tail EDF (QF2822 2300 KV, fifth Open-Secure-ESC) flies from the first build as a pusher, drawing all its air through the fuselage interior; flight-critical in hover (pitch trim couple and the three RCS jets); not counted in hover T/W. Pre-shift: 55 mm, deferred to former Phase 11 |
-| Cargo bay | *2026-11-16 design shift (`airframe/fuselage-mid/WBS.md` §1.1.1.4.0, `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`):* a sealed duct for the tail EDF: doors fused into the skin, one bolted belly service hatch, louvred and screened forward ramp intake, floor winch with the fairlead under the tilt pivot, external sling only. Pre-shift: clamshell doors + SG90 servos (OpenServoCore) + DRV8833 + SPT5425LV/LibreServo v2 winch + Dyneema + auto-latch + GPS ring + FPV bezel | N20 winch train retired Rev S; STS3215 winch servo superseded 2026-08-02 by SPT5425LV+LibreServo v2 (envelope gate resolved, 6 winch STLs still unimplemented — see WBS §1.1.1.2.1); other cargo STLs generated; gondola shell open |
+| Cargo bay | *2026-11-16 design shift (`airframe/fuselage-mid/WBS.md` §1.1.1.4.0, `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`):* a sealed duct for the tail EDF: doors fused into the skin, one bolted belly service hatch, louvred and screened forward ramp intake, floor winch with the fairlead under the tilt pivot, external sling only. Pre-shift: clamshell doors + SG90 servos (OpenServoCore) + DRV8833 + SPT5425LV/LibreServo v2 winch + Dyneema + auto-latch + GPS ring + FPV bezel | 2026-12-28: winch drawn on the belly panel with an STS3032 servo and one slip clutch (Brief S7-PAWL C), all winch STLs exported, fit PASS; doors retired. Open: clutch bench test before slung flight, hull recut (S48) |
 | PCBs | 8 nodes each carry a Pilot + TACCO cape pair; Flight Engineer is the PDB; one standalone Commo node (Rev T) at the antennas; Observer is a standalone vision/ToF/laser board | Rev T 2026-10-07: Pilot (120/120 placed) and TACCO (163 placed, 60 x 35 mm) are ERC 0 / DRC 0 / parity 0 before routing on corrected 4.80 mm PB2 rails; routing and Gerbers open on both. Flight Engineer DRC items open; Observer PCB resync not started; Commo Rev T in design; Bus-Gateway ~84% routed |
 | Firmware | 8-node cooperative flight, PID governor, OA, cargo, logging | serenity-cn Phase 6 done; serenity-fc Phase 6 stub only; all Phase 7 items open |
 | Physical build | Airborne, autonomous, cargo-capable | Not started — awaiting STL exports, PCB fabrication |
@@ -96,8 +96,8 @@
 - [ ] Add 4130 corrosion-finish spec (zinc/cad plate) to BOM/build guide
 - [ ] AK7455 off-axis bench-cal: 10–70 mT window, INL cal (pinout verified)
 - [ ] ASTM D3039/D695 coupon: CF-PLATE-2MM bending allowable (thwarts FOS 8.5)
-- [ ] ★ ASTM D3039/D695 certificate for the 20 x 16.3 CF spar tube (FOS 9.0)
-- [ ] Measure procured 10 AWG silicone wire OD (5.5 mm bore chain is assumed)
+- [ ] ★ CF spar tube chosen 2026-12-28 (20 x 18 mm); bend, clamp and heat tests open: SPAR-20-ALLOW
+- [x] Measure procured 10 AWG silicone wire OD (5.5 mm bore chain is assumed) — wire named 2026-11-12, SPAR-20-WIREOD (mirror synced 2026-12-28)
 - [x] Tilt servo angular range 180 vs 270° — VOID 2026-08-29 (drive is a reduction)
 - [x] ★ Actuator re-select — DONE 2026-09-15 (D5), RE-CUT 2026-09-16 (Rev T5e): Pololu 20D 25:1 + six-start worm 6.67:1 + pin brake; the 25D pick could not clear the wheel (T5d-1) (`docs/TILT_ACTUATOR_SELECTION.md` §1a)
 - [ ] LG-11 coupon — demoted at wing root (flange FOS 29.2); gates tenon/thwarts
@@ -139,16 +139,16 @@
 - [ ] ★ LEDGER-GAPS — no BOM rows for: Observer, 2 × CAN-PERIPH-GW-1, node pouches, FE can, epoxy (250.6 g estimated in the ledger); add rows and weigh
 - [ ] ★ LEDGER-STATUS — owner confirm: PRINT-PYLON excluded (no Rev T source), PRINT-PISTONS kept (no source), belly panels kept (roof battery), Faraday cage 1 of 4 bays
 - [ ] ★ NAC-64-BAYB-SHROUD — DECIDED A1: build the OD-3 four-bay 70 A layout
-- [ ] NAC-64-LEAD-AZ — DECIDED B1: enforce the X-mirror rule on ESC features
+- [x] NAC-64-LEAD-AZ — DECIDED B1: enforce the X-mirror rule on ESC features — built 2026-12-06 (mirror synced 2026-12-28)
 - [ ] NAC-64-SERVO-HOLD — servo cannot hold the closed nozzle (load study)
 - [x] NAC-64-NOZ-EXIT — exit targets set on the flow surface (75.0 % / 104.5 % measured)
 - [x] NAC-64-NOZ-BALANCE — rejected: the owner wants the hinge forward at the canonical petal root
-- [ ] NAC-64-NOZ-ROOT — DECIDED F1: hinge at the canonical petal root, canonical tip (brief F)
-- [ ] NAC-64-SERVO-F1B — F1 bellcrank drive designed (PASS); build into tools and SCAD
-- [ ] NAC-64-NOZ-ROOT-ESC — F1 x A1: 70 A ESC short 14.3 / 25.7 mm; owner: shorter board (Open-Secure-ESC issue)
+- [x] NAC-64-NOZ-ROOT — DECIDED F1: hinge at the canonical petal root, canonical tip (brief F) — closed in the detail file (mirror synced 2026-12-28)
+- [x] NAC-64-SERVO-F1B — F1 bellcrank drive designed (PASS); build into tools and SCAD — closed in the detail file (mirror synced 2026-12-28)
+- [x] NAC-64-NOZ-ROOT-ESC — F1 x A1: 70 A ESC short 14.3 / 25.7 mm; owner: shorter board (Open-Secure-ESC issue) — closed in the detail file (mirror synced 2026-12-28)
 - [ ] NAC-64-SERVO-RAIL — 6 V rail all-stall 5.53 A > 5 A BEC continuous
-- [ ] NAC-64-SERVO-PAIR — servo power pair missing from spar-bore census
-- [ ] LG-CLR-TOOL-64 — port landing_gear_ground_clearance.py to 64 mm
+- [x] NAC-64-SERVO-PAIR — servo power pair missing from spar-bore census — closed in the detail file (mirror synced 2026-12-28)
+- [x] LG-CLR-TOOL-64 — port landing_gear_ground_clearance.py to 64 mm — closed 2026-12-14 (mirror synced 2026-12-28)
 - [ ] NAC-64-SPECK — zero-volume sliver in the stbd pod cavity
 - [ ] ★ DATUM-R2 — one aircraft datum (centreline, nose tip, static ground on 3.0 in gear); migrate every frame coordinate (plan `docs/plans/2026-10-19-001-aircraft-datum-migration-plan.md` U1–U10) BEFORE the fuselage rebuild
 - [x] ★ NAC-64-REBAKE — **DONE 2026-11-21 (S3): pods, trunnions, pinions re-rendered (x1.06, OD-17 shift, PIVOT_Z 118.9) and re-baked, watertight; ESC covers added; ledger boss row retired (spar +3.9 g/side kept as ESTIMATE until S6); AUW hover_twin_2200 6,887 g (15.18 lbm), was 6,632 g priced on the stale x1.00 pod.** Original: published 64 mm pods are x1.00 (axis X ±229.39 from centreline) but nacelle_64_scale.scad says x1.06; re-render + re-bake; **HOLD RELEASED by the owner 2026-11-12 (OD-4); Sprint 3 may proceed.** The re-bake brings in the x1.06 scale, the OD-17 joint shift (0.91 in (23 mm)), the wire channels and the stud inserts (+0.0055 lbm (+2.5 g) stbd, +0.0035 lbm (+1.6 g) port); both pods are also NOT watertight. At the re-bake delete the `OD-17 joint extension` rows in `tools/auw_ledger.py nacelle_items()` or the boss is counted twice (+0.046 lbm (+20.8 g) per nacelle), and retire the two `render delta + spar ESTIMATE` ledger rows
@@ -567,27 +567,27 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [x] Cargo winch Rev C spec — SPT5425LV+LibreServo v2 replaces STS3215, pin removed
 - [x] Nacelle tilt servo bracket updated for SPT5425LV envelope (DS3218MG→SPT5425LV)
 - [x] SG90 cargo servos specified to use OpenServoCore control board
-- [ ] ★ Bench-verify SPT5425LV stall current + pin-removal procedure (unblocks §5.4/§6)
-- [ ] RS-485 gateway integration for LibreServo v2 bus (J_FLEX has no local transceiver)
+- [x] ★ Bench-verify SPT5425LV stall current + pin-removal procedure (unblocks §5.4/§6) — superseded, part not used (mirror synced 2026-12-28)
+- [x] RS-485 gateway integration for LibreServo v2 bus (J_FLEX has no local transceiver) — superseded, STS3032 (mirror synced 2026-12-28)
 - [x] Winch coupler trade closed: slip clutch in the spool hub
-- [ ] ★ WINCH-PKG-01 — Rev C1 stack doesn't fit the hull: owner pick
+- [x] ★ WINCH-PKG-01 — Rev C1 stack doesn't fit the hull: owner pick — closed 2026-12-28, Brief H1-B (mirror synced 2026-12-28)
 - [ ] ★ Winch containment: 5 positive fixes (spool = projectile)
 - [ ] Verify Part 107 dropped-object section number
 - [ ] Containment checks on assembly + pre-flight cards
-- [ ] ★ Shed threshold vs maneuver envelope (2.0g = 0.98x)
-- [ ] Calibrate T_slip 0.060 N·m at the spool hub collar
+- [x] ★ Shed threshold vs maneuver envelope (2.0g = 0.98x) — decided 2026-12-20, OD-15 (mirror synced 2026-12-28)
+- [x] Calibrate T_slip 0.060 N·m at the spool hub collar — superseded, WINCH-CLUTCH-TEST (mirror synced 2026-12-28)
 - [ ] Set servo torque ceiling below T_slip (wear protection)
-- [ ] Servo mode: continuous rotation by construction (pin removed); confirm LibreServo v2 protocol commands
+- [x] Servo mode: continuous rotation by construction (pin removed); confirm LibreServo v2 protocol commands — superseded, STS3032 (mirror synced 2026-12-28)
 - [ ] Mark winch spool a consumable (wear item + spare)
 - [ ] AK7455 spool encoder on gateway J_ENC (spec §3.7.3)
-- [ ] Implement the six Rev S winch STLs
-- [ ] Winch pedestal M3 boss stations in cargo_sect_shell24.scad
-- [ ] RS-485 differential bus wiring for LibreServo v2 (was: half-duplex TTL on FLEX_TTL_GPIO)
+- [x] Implement the six Rev S winch STLs — done 2026-12-26, S7-PAWL C (mirror synced 2026-12-28)
+- [x] Winch pedestal M3 boss stations in cargo_sect_shell24.scad — superseded, belly panel mount (mirror synced 2026-12-28)
+- [x] RS-485 differential bus wiring for LibreServo v2 (was: half-duplex TTL on FLEX_TTL_GPIO) — superseded, STS3032 (mirror synced 2026-12-28)
 - [ ] Catch solenoid drive (AO3400 + pull-down + SS34)
-- [ ] Bench-calibrate ratchet slip to 8.0 N ± 1.0 N
+- [x] Bench-calibrate ratchet slip to 8.0 N ± 1.0 N — superseded, WINCH-CLUTCH-TEST (mirror synced 2026-12-28)
 - [ ] Line-shed test (inboard end must NOT be anchored)
 - [ ] Winch state machine firmware (Simon + gateway)
-- [ ] Re-run winch mass/CG once SPT5425LV+LibreServo v2 mass is bench-weighed
+- [x] Re-run winch mass/CG once SPT5425LV+LibreServo v2 mass is bench-weighed — superseded, STS3032 (mirror synced 2026-12-28)
 - [x] Blender canonical source baked
 - [ ] Slicer verification
 - [ ] Flight Engineer's room — PDB mounting in inner neck
@@ -603,10 +603,11 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [ ] Mount ant-collision steady white tail light on upper pod of rea…
 
 - [x] BAYA-FWD-01..04 Bay A fwd, tray Y163, routes, mounts+hatch
-- [ ] BAYA-FWD-05 Verify hatch seams vs full-res QMx Sheet Six
-- [ ] BAYA-FWD-06 Bay A retention statics (cite allowables)
-- [ ] BAYA-FWD-07 Select M2.5 heat-set insert (datasheet bore)
+- [x] BAYA-FWD-05 Verify hatch seams vs full-res QMx Sheet Six — checked 2026-12-27 (mirror synced 2026-12-28)
+- [x] BAYA-FWD-06 Bay A retention statics (cite allowables) — done 2026-12-27 (mirror synced 2026-12-28)
+- [x] BAYA-FWD-07 Select M2.5 heat-set insert (datasheet bore) — done 2026-12-27 (mirror synced 2026-12-28)
 - [ ] BAYA-FWD-08 Mass ledger + CG for Bay A mounts/hatch
+- [ ] ★ NODE-STATION-LEDGER Aft computers weighed 0.58 in too far aft; hover balance fails when corrected
 - [ ] BAYA-FWD-09 Assembly/build guide: hatch hull + new parts
 - [ ] BAYA-FWD-10 Hatch seal + cover PGND bond decision
 - [ ] BAYA-FWD-11 Place TACCO antennas; cut MMCX coax to length
@@ -650,8 +651,8 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [x] SPAR-02 DS3225 torque re-derived (aero+inertia only, gravity nulled by CG pivot) -- DS3225 clears at ~7.3% margin, no part change; 6 V tilt-servo rail resized to 2.3A/servo (RAIL-2 is unrelated -- winch/Observer rail, corrected citation)
 - [x] SPAR-04 Hall tip jog crosses the spar bore — CLOSED
 - [ ] ASTM D3039/D695 coupon test for the CF-PLATE-2MM bending allowable…
-- [ ] SPAR-02 — bulkhead servo mounts
-- [ ] Re-render and re-bake both wings (Rev S1b OML change)
+- [x] SPAR-02 — bulkhead servo mounts — closed 2026-12-14, D5 (mirror synced 2026-12-28)
+- [x] Re-render and re-bake both wings (Rev S1b OML change) — done, wings re-shelled 2026-12-19 (mirror synced 2026-12-28)
 
 #### 1.1.3 — Nacelles
 → detail: `airframe/wings-nacelles/WBS.md` §1.1.3
@@ -684,7 +685,7 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
   (trunnion) — the owner's LOCAL numbering, not root §1.1.4/§1.1.5
 - [ ] [OPEN — VERIFY] Mass/CG impact of the shingle
 - [ ] [OPEN — VERIFY] Seal-flap aerodynamic step
-- [ ] [OPEN — NO-GO, was VERIFY] Spatial RSSR linkage synthesis
+- [x] [OPEN — NO-GO, was VERIFY] Spatial RSSR linkage synthesis — closed 2026-09-28, servo drive (mirror synced 2026-12-28)
 - [ ] [OPEN — IMPLEMENT] Adopted nozzle drive
 - [ ] Re-hub `spar_crank()` onto the pinion
 - [ ] [BLOCKED — needs an owner decision, do NOT assume resolved] The KTD3…
@@ -706,20 +707,20 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [ ] [OPEN — cross-subsystem, rescoped 2026-07-26] `Pilot.md` §13 /…
 - [ ] AK7455 off-axis bench validation
 - [x] SPAR-20-8 (U8) — CLOSED 2026-12-06 SUPERSEDED by F1-B servo nozzle drive (see airframe/wings-nacelles/WBS.md). Re-datum the nozzle drive onto the fixed trunnion…
-- [ ] SPAR-20-9 (U9) — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but…
+- [x] SPAR-20-9 (U9) — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but… — closed 2026-12-14 (mirror synced 2026-12-28)
 - [ ] NAC-MOULD-01 — nacelle mould-line conformance + nozzle shortening
-- [ ] EDF-DATA-01 — datasheet or measured source for every EDF figure
+- [x] EDF-DATA-01 — datasheet or measured source for every EDF figure — closed 2026-12-14 (mirror synced 2026-12-28)
 - [ ] NAC-64-SERVO-01 — radial 64 mm tandem-EDF nacelle + servo nozzle
 - [x] NAC-64-ASM-01 — spigot vs cartridge: cartridge 3 mm short (OD-1)
 - [x] NAC-64-ASM-02 — pinion sweep finding RETRACTED (sign error)
 - [x] NAC-64-ASM-03 — bay floor, 0.138 in inserts, mouth open (2026-11-08)
 - [ ] NAC-64-ASM-04 — assembly-check coverage gaps
 - [x] SPAR-20-AERO — closed 2026-12-19 (owner aero sign-off: XFOIL + RANS meet O-3)
-- [ ] SPAR-20-TSCALE — `s1223_section()` carries a note that `t_scale` was…
-- [ ] SPAR-20-ALLOW — No verified CF tube flexural allowable exists in…
+- [x] SPAR-20-TSCALE — `s1223_section()` carries a note that `t_scale` was… — closed 2026-11-28 (mirror synced 2026-12-28)
+- [ ] SPAR-20-ALLOW — tube chosen 2026-12-28; bend, clamp and heat tests on it are open
 - [x] SPAR-20-WIREOD — closed 2026-11-12 (owner): Daburn 2617/10 (mirror synced 2026-11-23)
 - [x] SPAR-25-5 (U5) — superseded 2026-11-21 (OD-9 closed; servo drive, CM07)
-- [ ] SPAR-25-6 (U6) — Integration, load check, mass/CG, BOM, and the…
+- [x] SPAR-25-6 (U6) — Integration, load check, mass/CG, BOM, and the… — closed 2026-12-14, D5 (mirror synced 2026-12-28)
 
 #### 1.1.4 — Landing Gear
 → detail: `airframe/landing-gear/WBS.md` §1.1.4

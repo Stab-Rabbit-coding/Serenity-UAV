@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP  
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Last updated:** 2026-12-27
+**Last updated:** 2026-12-28
 
 > **This file lists only currently-open (unchecked) tasks — one line each,
 > <=70 chars, no prose — for a fast "what's actually left" view.** Every
@@ -22,8 +22,7 @@
 - [ ] Add 4130 corrosion-finish spec (zinc/cad plate) to BOM/build guide
 - [ ] AK7455 off-axis bench-cal: 10–70 mT window, INL cal (pinout verified)
 - [ ] ASTM D3039/D695 coupon: CF-PLATE-2MM bending allowable (thwarts FOS…
-- [ ] ★ ASTM D3039/D695 certificate for the 20 x 16.3 CF spar tube (FOS 9.0)
-- [ ] Measure procured 10 AWG silicone wire OD (5.5 mm bore chain is…
+- [ ] ★ CF spar tube chosen 2026-12-28 (20 x 18 mm)
 - [ ] LG-11 coupon — demoted at wing root (flange FOS 29.2)
 - [ ] ★ Aero revalidation of the re-lofted wing (S1223/t17.7–t26.7
 - [ ] LG-PIN-SHEAR: verify 0.6 x Su pin shear for A2 pins (REF-MAT-005)
@@ -52,14 +51,8 @@
 - [ ] ★ LEDGER-GAPS — no BOM rows for: Observer, 2 × CAN-PERIPH-GW-1, node…
 - [ ] ★ LEDGER-STATUS — owner confirm: PRINT-PYLON excluded (no Rev T…
 - [ ] ★ NAC-64-BAYB-SHROUD — DECIDED A1: build the OD-3 four-bay 70 A layout
-- [ ] NAC-64-LEAD-AZ — DECIDED B1: enforce the X-mirror rule on ESC features
 - [ ] NAC-64-SERVO-HOLD — servo cannot hold the closed nozzle (load study)
-- [ ] NAC-64-NOZ-ROOT — DECIDED F1: hinge at the canonical petal root…
-- [ ] NAC-64-SERVO-F1B — F1 bellcrank drive designed (PASS)
-- [ ] NAC-64-NOZ-ROOT-ESC — F1 x A1: 70 A ESC short 14.3 / 25.7 mm; owner
 - [ ] NAC-64-SERVO-RAIL — 6 V rail all-stall 5.53 A > 5 A BEC continuous
-- [ ] NAC-64-SERVO-PAIR — servo power pair missing from spar-bore census
-- [ ] LG-CLR-TOOL-64 — port landing_gear_ground_clearance.py to 64 mm
 - [ ] NAC-64-SPECK — zero-volume sliver in the stbd pod cavity
 - [ ] ★ DATUM-R2 — one aircraft datum (centreline, nose tip, static ground…
 - [ ] ★ WEIGHT-13LB — owner target 13.0 lbm heaviest config (2026-10-19)
@@ -227,26 +220,15 @@
 - [ ] cargo_sect_shell24.scad — shuttle exterior fairing profiles on…
 - [ ] Update REVN_BUILD_GUIDE_24IN.md bay layout table
 - [ ] Regenerate cargo_sect_shell24.stl
-- [ ] ★ Bench-verify SPT5425LV stall current + pin-removal procedure…
-- [ ] RS-485 gateway integration for LibreServo v2 bus (J_FLEX has no…
-- [ ] ★ WINCH-PKG-01 — Rev C1 stack doesn't fit the hull: owner pick
 - [ ] ★ Winch containment: 5 positive fixes (spool = projectile)
 - [ ] Verify Part 107 dropped-object section number
 - [ ] Containment checks on assembly + pre-flight cards
-- [ ] ★ Shed threshold vs maneuver envelope (2.0g = 0.98x)
-- [ ] Calibrate T_slip 0.060 N·m at the spool hub collar
 - [ ] Set servo torque ceiling below T_slip (wear protection)
-- [ ] Servo mode: continuous rotation by construction (pin removed)
 - [ ] Mark winch spool a consumable (wear item + spare)
 - [ ] AK7455 spool encoder on gateway J_ENC (spec §3.7.3)
-- [ ] Implement the six Rev S winch STLs
-- [ ] Winch pedestal M3 boss stations in cargo_sect_shell24.scad
-- [ ] RS-485 differential bus wiring for LibreServo v2 (was
 - [ ] Catch solenoid drive (AO3400 + pull-down + SS34)
-- [ ] Bench-calibrate ratchet slip to 8.0 N ± 1.0 N
 - [ ] Line-shed test (inboard end must NOT be anchored)
 - [ ] Winch state machine firmware (Simon + gateway)
-- [ ] Re-run winch mass/CG once SPT5425LV+LibreServo v2 mass is…
 - [ ] Slicer verification
 - [ ] Flight Engineer's room — PDB mounting in inner neck
 - [ ] CF skid rod channels
@@ -255,10 +237,8 @@
 - [ ] Avionics-bay interior name marks (DEFERRED, 2026-06-13).
 - [ ] Mount ant-collision strobe on belly of middle section in accord…
 - [ ] Mount ant-collision steady white tail light on upper pod of rea…
-- [ ] BAYA-FWD-05 Verify hatch seams vs full-res QMx Sheet Six
-- [ ] BAYA-FWD-06 Bay A retention statics (cite allowables)
-- [ ] BAYA-FWD-07 Select M2.5 heat-set insert (datasheet bore)
 - [ ] BAYA-FWD-08 Mass ledger + CG for Bay A mounts/hatch
+- [ ] ★ NODE-STATION-LEDGER Aft computers weighed 0.58 in too far aft
 - [ ] BAYA-FWD-09 Assembly/build guide: hatch hull + new parts
 - [ ] BAYA-FWD-10 Hatch seal + cover PGND bond decision
 - [ ] BAYA-FWD-11 Place TACCO antennas; cut MMCX coax to length
@@ -286,15 +266,12 @@
 → detail: `airframe/wings-nacelles/WBS.md` §1.1.2
 
 - [ ] ASTM D3039/D695 coupon test for the CF-PLATE-2MM bending allowable…
-- [ ] SPAR-02 — bulkhead servo mounts
-- [ ] Re-render and re-bake both wings (Rev S1b OML change)
 
 #### 1.1.3 — Nacelles
 → detail: `airframe/wings-nacelles/WBS.md` §1.1.3
 
 - [ ] [OPEN — VERIFY] Mass/CG impact of the shingle
 - [ ] [OPEN — VERIFY] Seal-flap aerodynamic step
-- [ ] [OPEN — NO-GO, was VERIFY] Spatial RSSR linkage synthesis
 - [ ] [OPEN — IMPLEMENT] Adopted nozzle drive
 - [ ] Re-hub `spar_crank()` onto the pinion
 - [ ] [BLOCKED — needs an owner decision, do NOT assume resolved] The KTD3…
@@ -313,14 +290,10 @@
 - [ ] Window structural allowance
 - [ ] [OPEN — cross-subsystem, rescoped 2026-07-26] `Pilot.md` §13 /…
 - [ ] AK7455 off-axis bench validation
-- [ ] SPAR-20-9 (U9) — Mass/CG/T-W re-derive (spar 96.2 → 67.5 g/pair, but…
 - [ ] NAC-MOULD-01 — nacelle mould-line conformance + nozzle shortening
-- [ ] EDF-DATA-01 — datasheet or measured source for every EDF figure
 - [ ] NAC-64-SERVO-01 — radial 64 mm tandem-EDF nacelle + servo nozzle
 - [ ] NAC-64-ASM-04 — assembly-check coverage gaps
-- [ ] SPAR-20-TSCALE — `s1223_section()` carries a note that `t_scale` was…
-- [ ] SPAR-20-ALLOW — No verified CF tube flexural allowable exists in…
-- [ ] SPAR-25-6 (U6) — Integration, load check, mass/CG, BOM, and the…
+- [ ] SPAR-20-ALLOW — tube chosen 2026-12-28; bend, clamp and heat tests…
 
 #### 1.1.4 — Landing Gear
 → detail: `airframe/landing-gear/WBS.md` §1.1.4
