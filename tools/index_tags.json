@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -8806,6 +8806,15 @@
       ],
       "archived": false
     },
+    "avionics/kicad/Observer/kicads/cargo-observer/tools/pin_escape.py": {
+      "description": "pin_escape.py [RADIUS_MM] -- free trapped pins, then reroute (cargo Observer Rev U4 tab).",
+      "tags": [
+        "avionics-hardware",
+        "pcb-design",
+        "security"
+      ],
+      "archived": false
+    },
     "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py": {
       "description": "Reroute the MIPI CSI-2 lanes (CLK, D0) as coupled pairs away from U2's west",
       "tags": [
@@ -13823,6 +13832,13 @@
       ],
       "archived": false
     },
+    "docs/handoffs/2026-12-28-S9-cargo-observer-routing.md": {
+      "description": "What changed",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
     "docs/handoffs/2026-12-28-S9-theme-h-close-out.md": {
       "description": "Result by sprint",
       "tags": [
@@ -17022,6 +17038,13 @@
     },
     "docs/solutions/logic-errors/move-a-derate-to-the-source-then-delete-every-downstream-copy.md": {
       "description": "Context",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/solutions/logic-errors/router-plateau-was-a-via-gate-defect-not-board-area.md": {
+      "description": "Problem",
       "tags": [
         "documentation"
       ],
@@ -21577,6 +21600,7 @@
       "docs/handoffs/2026-12-13-S6-flaps-wear-plate-close.md",
       "docs/handoffs/2026-12-14-S6-sweep-close.md",
       "docs/handoffs/2026-12-15-S7-wing-section-rans.md",
+      "docs/handoffs/2026-12-28-S9-cargo-observer-routing.md",
       "docs/handoffs/2026-12-28-S9-theme-h-close-out.md",
       "docs/ideation/2026-09-19-pilot-cape-four-bus-area-ideation.html",
       "docs/ideation/2026-10-10-pilot-placement-routability-ideation.html",
@@ -21984,6 +22008,7 @@
       "docs/solutions/logic-errors/mesh-boolean-layout-proofs-silent-zero-volumes-and-shared-profiles.md",
       "docs/solutions/logic-errors/mesh-skin-check-exclusion-mask-hid-the-breach.md",
       "docs/solutions/logic-errors/move-a-derate-to-the-source-then-delete-every-downstream-copy.md",
+      "docs/solutions/logic-errors/router-plateau-was-a-via-gate-defect-not-board-area.md",
       "docs/solutions/logic-errors/twisted-extrusion-worm-thread-needs-a-transverse-section-from-the-lead.md",
       "docs/solutions/runtime-errors/autopep8-splits-fstrings-that-only-python312-can-parse.md",
       "docs/solutions/runtime-errors/curaengine-hangs-on-overlapping-mesh-faces.md",
@@ -22261,6 +22286,7 @@
       "avionics/kicad/Observer/OBSERVER_SOM_NETMAP.md",
       "avionics/kicad/Observer/Observer.md",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/do_pair.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pin_escape.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/rg_search.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/step3.py",
       "avionics/kicad/Observer/kicads/cargo-observer/trial_cargo_6layer_x2_revU2.md",
@@ -24683,6 +24709,7 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/obst.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_router.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pin_escape.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/place_eth.py",
@@ -25239,6 +25266,7 @@
       "avionics/kicad/Observer/kicads/cargo-observer/tools/obst.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_astar.cpp",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pair_router.py",
+      "avionics/kicad/Observer/kicads/cargo-observer/tools/pin_escape.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_csi.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/pipe_pair.py",
       "avionics/kicad/Observer/kicads/cargo-observer/tools/place_eth.py",

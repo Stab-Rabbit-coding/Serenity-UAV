@@ -53,7 +53,6 @@ JPWM = (25.6, 35.25, 411.3, 416.4, 191.5, 211.9)    # N4, Pilot J-PWM, no plug
 PWR = {"N2 power connector": (-32.24, -25.6, 405.7, 411.7, 190.7, 201.9),
        "N4 power connector": (25.6, 32.24, 396.6, 407.8, 212.9, 218.9)}
 OBS_BOARD = (3.0, 4.6, 372.0, 422.0, 97.0, 155.0)
-OBS_TAB = (-3.0, 9.0, 377.0, 404.0, 155.0, 165.0)   # Rev U4 top tab (OBSERVER_TAB, duct tool)
 LEGS = 12                                           # lg_r6_3_0in_hull_legs in wall_meshes()
 LOAD = 135.5                                        # N per node, FOS 3.0 included
 SCREW_Z = (167.5, 216.5)
@@ -124,7 +123,6 @@ def main() -> int:
     parts = {n: trimesh.load_mesh(os.path.join(STL, n + ".stl")) for n in (*NODE, OBS)}
     gear = {k: block(v) for k, v in PLACED.items()}
     gear["Observer board"] = block(OBS_BOARD)
-    gear["Observer tab"] = block(OBS_TAB)
     # Envelopes of the parts that have no printed mesh: motors, brake solenoids, controller boards.
     for k in cdl.kept_boxes():
         if k.name.startswith(("tilt", "brake solenoid", "motor")):

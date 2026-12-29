@@ -46,8 +46,13 @@ def plane_mask(b, net, layer, erode_mm):
 
 def connect(board, net, starts, goals=None, plane_layer=None, width=0.3, clear=0.2,
             layers=SIGL, soft_nets=frozenset(), soft_cost=4.0, via_cost=30.0, min_run=3,
-            window=None, write=True, extra_block=None, layer_cost=None, prefix=None):
-    """prefix: [(layer, [pts])] fixed escape stubs written as-is (router starts at their ends)."""
+            window=None, write=True, extra_block=None, layer_cost=None, prefix=None, via_span=None):
+    """prefix: [(layer, [pts])] fixed escape stubs written as-is (router starts at their ends).
+    via_span: None for through vias, or (top, bottom) layer names for blind vias
+              (Rev U4e, owner decision 2026-12-28): the via mask then covers only
+              the layers the via drills through, and vias are written blind.
+              Pass layers inside the span only (e.g. ['F.Cu', 'In2.Cu']).
+    """
     b = pcbnew.LoadBoard(board)
     step = int(round(GRID / obst.RES))
     lay = {k: LID[k] for k in layers}
@@ -55,7 +60,12 @@ def connect(board, net, starts, goals=None, plane_layer=None, width=0.3, clear=0
     softf = lambda n: n in soft_nets
     cl = obst.build(b, {net}, width / 2 + clear + 0.04, lay, track_ok=hard)
     scl = obst.build(b, {net}, width / 2 + clear + 0.04, lay, track_ok=softf, pads=False, edge=False)
-    vl = {k: LID[k] for k in SIGL}
+    if via_span:
+        _ord = ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu']
+        _i, _j = sorted((_ord.index(via_span[0]), _ord.index(via_span[1])))
+        vl = {k: LID[k] for k in _ord[_i:_j + 1] if k in SIGL}
+    else:
+        vl = {k: LID[k] for k in SIGL}
     vi = obst.build(b, {net}, VIA_D / 2 + clear + 0.03, vl, track_ok=hard)
     free = [~cl[k][::step, ::step] for k in layers]
     soft = [np.where(scl[k][::step, ::step], soft_cost, 0.0).astype(np.float32) for k in layers]
@@ -65,6 +75,19 @@ def connect(board, net, starts, goals=None, plane_layer=None, width=0.3, clear=0
     vf = np.ones_like(free[0])
     for k in vl:
         vf &= ~vi[k][::step, ::step]
+    # No via-in-pad: block vias over the routed net's OWN SMD pads too (the
+    # obstacle build excludes own-net copper).  Via-in-pad needs filled/capped
+    # vias, which is not part of the JLCPCB/PCBWay common standard build.
+    own = Image.new('1', (obst.NX, obst.NY), 0); od = ImageDraw.Draw(own)
+    for fp_ in b.GetFootprints():
+        for pd in fp_.Pads():
+            if pd.GetNetname() != net or pd.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            ps = pcbnew.SHAPE_POLY_SET()
+            pd.TransformShapeToPolygon(ps, pd.GetPrincipalLayer(), pcbnew.FromMM(VIA_D / 2 + 0.05),
+                                       pcbnew.FromMM(0.005), pcbnew.ERROR_OUTSIDE)
+            obst.paint(od, ps)
+    vf &= ~np.array(own, dtype=bool)[::step, ::step]
     # vias must also respect other nets' plane fills? (planes are refilled around new vias - OK)
     if extra_block:
         for (x0_, y0_, x1_, y1_, lname) in extra_block:
@@ -117,7 +140,12 @@ def connect(board, net, starts, goals=None, plane_layer=None, width=0.3, clear=0
     lines.append('300000000')
     pfile = os.path.join(tmp, 'p.txt'); open(pfile, 'w').write('\n'.join(lines) + '\n')
     of = os.path.join(tmp, 'o.txt')
-    subprocess.run(['tools/net_astar', pfile, of])
+    res = subprocess.run(['tools/net_astar', pfile, of], check=False)
+    if res.returncode != 0 or not os.path.exists(of):
+        # Router crashed or found nothing to write (e.g. a start cell outside the
+        # window): treat as "no path" so callers fall through to the next try.
+        shutil.rmtree(tmp, ignore_errors=True)
+        return None
     rows = [r for r in open(of).read().split('\n') if r.strip()]
     n, planedrop = map(int, rows[0].split())
     shutil.rmtree(tmp)
@@ -177,16 +205,21 @@ def connect(board, net, starts, goals=None, plane_layer=None, width=0.3, clear=0
                 t.SetLayer(LID[L]); t.SetNet(nt); b.Add(t)
         for x, y in vias:
             v = pcbnew.PCB_VIA(b); v.SetPosition(V(x, y)); v.SetDrill(pcbnew.FromMM(VIA_DR))
-            v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+            if via_span:
+                v.SetViaType(pcbnew.VIATYPE_BLIND_BURIED); v.SetLayerPair(LID[via_span[0]], LID[via_span[1]])
+            else:
+                v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
             for _L in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu):
                 v.SetWidth(pcbnew.FromMM(VIA_D), _L)  # KiCad 9 padstack: set every layer
-            v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(nt); b.Add(v)
+            if not via_span:
+                v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+            v.SetNet(nt); b.Add(v)
         pcbnew.ZONE_FILLER(b).Fill(b.Zones())
         pcbnew.SaveBoard(board, b)
         # KiCad 9.0.2 SWIG: PCB_VIA.SetWidth() is a no-op -> vias saved with size ~0 (observed 0 and 0.000002).
         # Patch the saved text: every size-0 via becomes VIA_D.
         _t = open(board).read()
-        _t = re.sub(r'(\(via\s*\n\s*\(at [^)]*\)\s*\n\s*)\(size ([0-9.e-]+)\)', lambda m: m.group(1) + (f'(size {VIA_D})' if float(m.group(2)) < 0.1 else f'(size {m.group(2)})'), _t)
+        _t = re.sub(r'(\(via(?: blind| buried)?\s*\n\s*\(at [^)]*\)\s*\n\s*)\(size ([0-9.e-]+)\)', lambda m: m.group(1) + (f'(size {VIA_D})' if float(m.group(2)) < 0.1 else f'(size {m.group(2)})'), _t)
         open(board, 'w').write(_t)
         # refill planes AFTER the size patch: the first fill cut clearance around a
         # size-~0 via, leaving In1/In4 copper inside the real 0.5 mm via's clearance
