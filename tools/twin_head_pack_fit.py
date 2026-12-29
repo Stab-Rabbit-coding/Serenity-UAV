@@ -64,7 +64,7 @@ TRAY_ZC = 191.0
 TRAY_Y0, TRAY_Y1 = 172.0, 292.0  # 2026-12-27 balance (CG-FWD-S9); 163 from 2026-11-01
 STOP_T = 4.0
 # Foam spacer ahead of each pack (2026-12-28, hover balance, NODE-STATION-LEDGER): it takes up the
-# tray's 4 mm of end play, so that both packs sit against the aft plate.  Pull it to lift a pack out.
+# tray's 4 mm of end play, so that both packs sit against the aft plate.  Pull it to unload.
 PACK_SPACER_T = TRAY_Y1 - TRAY_Y0 - h.CELL_L
 PACK_Y = TRAY_Y1 - h.CELL_L / 2  # pack center
 LANE_X = TRAY_W / 4  # 17.375: lane centre off the centreline
