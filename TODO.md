@@ -2,7 +2,7 @@
 
 **Author:** Steve Griffing, PE(CSE), CISSP-ISSEP, CPP  
 **License:** CC BY-SA 4.0 — creativecommons.org/licenses/by-sa/4.0 (SPDX-License-Identifier: CC-BY-SA-4.0)
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-29
 
 > **This file lists only currently-open (unchecked) tasks — one line each,
 > <=70 chars, no prose — for a fast "what's actually left" view.** Every
@@ -238,7 +238,7 @@
 - [ ] Mount ant-collision strobe on belly of middle section in accord…
 - [ ] Mount ant-collision steady white tail light on upper pod of rea…
 - [ ] BAYA-FWD-08 Mass ledger + CG for Bay A mounts/hatch
-- [ ] ★ NODE-STATION-LEDGER Aft computers weighed 0.58 in too far aft
+- [ ] PACK-SPACER-FIT Choose and weigh the pack spacer foam
 - [ ] BAYA-FWD-09 Assembly/build guide: hatch hull + new parts
 - [ ] BAYA-FWD-10 Hatch seal + cover PGND bond decision
 - [ ] BAYA-FWD-11 Place TACCO antennas; cut MMCX coax to length

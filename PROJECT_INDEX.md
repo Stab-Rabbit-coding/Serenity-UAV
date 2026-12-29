@@ -2464,7 +2464,7 @@ WBS.md — Serenity UAV — Avionics Rev S1 Redesign (Commo / XO / Flight Engine
 AGENTS.md — Current Specification — Agent Instructions [documentation, specification]
 allowables.json — JSON data (4 top-level keys) [specification]
 auw_ledger.json — JSON data (8 top-level keys) [specification]
-bom_revU.csv — Bill of materials, CSV (294 items) [bom, specification]
+bom_revU.csv — Bill of materials, CSV (295 items) [bom, specification]
 bom_revU.json — Bill of materials, JSON (281 items) [bom, specification]
 flight_limits.json — JSON data (6 top-level keys) [specification]
 joint_register.json — JSON data (4 top-level keys) [specification]

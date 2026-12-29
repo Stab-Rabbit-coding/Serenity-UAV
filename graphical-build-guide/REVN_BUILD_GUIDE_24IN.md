@@ -379,7 +379,11 @@ load test (`docs/THEME_H_DECISION_BRIEFS.md` Brief H5). The steps after the cut 
 6. Fit the two Camloc 5R2 receptacles [REF-STD-BOLT-003] to the starboard pads and the studs to the
    ears of `pack_hatch`. Receptacle depth and stud grip **require verification**.
 7. Bond the gasket to the ledge in one unbroken ring, 13.1 in (333 mm), inside the stud holes.
-8. Hook the three port tongues under the sill, lower the starboard edge, and lock both studs.
+8. Slide each pack aft against the tray's aft plate and push a foam spacer, 0.16 x 1.34 x 1.52 in
+   (4 x 34 x 38.5 mm), in ahead of it (`PACK-SPACER`; foam not chosen yet).
+   **CAUTION:** both spacers shall be in place for flight. Without them the packs can slide forward and
+   the hover balance check fails.
+9. Hook the three port tongues under the sill, lower the starboard edge, and lock both studs.
 
 **6. Tilt drive in the cargo bay.** **DRAFT — not bench-verified.**
 

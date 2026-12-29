@@ -607,7 +607,8 @@ wings/nacelles at Rev S1g/S4c — see `docs/WBS.md` §6.4)
 - [x] BAYA-FWD-06 Bay A retention statics (cite allowables) — done 2026-12-27 (mirror synced 2026-12-28)
 - [x] BAYA-FWD-07 Select M2.5 heat-set insert (datasheet bore) — done 2026-12-27 (mirror synced 2026-12-28)
 - [ ] BAYA-FWD-08 Mass ledger + CG for Bay A mounts/hatch
-- [ ] ★ NODE-STATION-LEDGER Aft computers weighed 0.58 in too far aft; hover balance fails when corrected
+- [x] NODE-STATION-LEDGER Aft computers weighed where they hang; two foam pack spacers restore the hover balance (2026-12-28)
+- [ ] PACK-SPACER-FIT Choose and weigh the pack spacer foam; try it with real packs and leads
 - [ ] BAYA-FWD-09 Assembly/build guide: hatch hull + new parts
 - [ ] BAYA-FWD-10 Hatch seal + cover PGND bond decision
 - [ ] BAYA-FWD-11 Place TACCO antennas; cut MMCX coax to length
