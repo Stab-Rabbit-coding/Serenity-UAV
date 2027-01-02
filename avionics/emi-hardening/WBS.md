@@ -327,21 +327,21 @@ Battery swap access via a **ventral hatch** in the middle section belly skin (ha
 X≈−190 mm, ~120×60 mm opening; 2 mm shoulder lip; 4× M2 captive screws).
 
 **Open items — BLOCKS Phase 1 foam pour:**
-- [ ] **Add FlightEngineer/battery boss pattern to `middle_canonical_shell24.scad`.**
+- [x] (superseded, closed 2027-01-02, S10: packs fly in the forward twin tray and the Flight Engineer modules in the cargo duct, TEDF-06) **Add FlightEngineer/battery boss pattern to `middle_canonical_shell24.scad`.**
     Boss posts: 4× M3 at (±55 mm X) × (±25 mm Z) from X=−190 mm keel center for battery tray.
     Flight Engineer PDB: 4× M3 boss posts at X≈−205 mm, Z=CZ±25 mm. Both on keel interior face (+Y rail).
     Verify boss positions clear keel CF flat bar (6×3 mm) and ring frame station notches in slicer.
 
-- [ ] **Add ventral battery-swap hatch cut to `middle_canonical_shell24.scad`.**
+- [x] (superseded, closed 2027-01-02, S10: packs fly in the forward twin tray and the Flight Engineer modules in the cargo duct, TEDF-06) **Add ventral battery-swap hatch cut to `middle_canonical_shell24.scad`.**
     120×60 mm belly cut centered at X=−190 mm; 2 mm shoulder lip; same pattern as avionics panels.
     **BLOCKS Phase 1 foam pour** (void former must clear hatch zone before foam pour).
 
-- [ ] **Create `flight_engineer_battery_tray.scad`.**
+- [x] (superseded, closed 2027-01-02, S10: packs fly in the forward twin tray and the Flight Engineer modules in the cargo duct, TEDF-06) **Create `flight_engineer_battery_tray.scad`.**
     CF-PETG slide-in rail guide tray for 6S LiPo 155×52×36 mm; M3 attachment to boss posts;
     two captive Velcro strap slots; XT90 connector exit cutout on AFT face.
     **Add to Phase 0 print schedule.**
 
-- [ ] **Create `flight_engineer_pdb_tray.scad`.**
+- [x] (superseded, closed 2027-01-02, S10: packs fly in the forward twin tray and the Flight Engineer modules in the cargo duct, TEDF-06) **Create `flight_engineer_pdb_tray.scad`.**
     CF-PETG mounting tray for Flight Engineer PDB (80×60 mm footprint); M3 boss attachment;
     XT90 input pigtail route-through; 4× XT30 output ports facing AFT (toward ESC conduits).
     **Add to Phase 0 print schedule.**

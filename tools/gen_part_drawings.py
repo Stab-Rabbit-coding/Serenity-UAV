@@ -129,6 +129,7 @@ PRINTED: tuple[tuple[str, str, int], ...] = (
     ("PRINT-CHIN-SHELF", "fuselage/cargo/chin_node_shelf.stl", 1),
     ("PRINT-CHIN-TAIL-BAR", "fuselage/cargo/chin_node_tail_bar.stl", 1),
     ("PRINT-CHIN-TOE", "fuselage/cargo/chin_node_toe.stl", 2),
+    ("PRINT-STERN-NODE-CARRIER", "fuselage/cargo/stern_node_carrier.stl", 1),
     ("PRINT-GPS-LID", "fuselage/cargo/cargo_gps_lid.stl", 2),
     ("PRINT-GPS-RETENTION", "fuselage/cargo/cargo_gps_retention_ring.stl", 1),
     ("PRINT-FPV-BEZEL", "fuselage/cargo/cargo_fpv_bezel.stl", 1),
@@ -150,7 +151,7 @@ RETIRED: tuple[tuple[str, str], ...] = tuple(
 
 #: Active BOM printed rows with no published STL, so no drawing yet.
 NOT_DRAWN: tuple[tuple[str, str], ...] = (
-    ("PRINT-NODE-SADDLE", "simon_node_saddle.stl not exported yet"),
+    ("PRINT-STERN-NODE-RAILS", "cut into the aft hull at S47, not a separate print"),
     ("PRINT-NECK-INTAKE-FRAME", "only a deferred aft-EDF STL exists (deferred/aft-edf); "
                                 "BOM Qty 1 to be reviewed"),
 )

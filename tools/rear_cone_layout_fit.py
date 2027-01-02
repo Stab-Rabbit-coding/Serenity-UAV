@@ -68,7 +68,7 @@ LEDGER = os.path.join(REPO, "current-specification", "auw_ledger.json")
 
 # --- fixed by the owner, the plan or a cited document ------------------------------------
 NOZZLE_A, NOZZLE_B = 52.3, 44.7  # mm, fixed elliptical exit, wide x tall (R22)
-STERN_STACK_Y1 = 500.0  # aft face of the stern stack (tools/middle_layout_fit.py SIMON_Y1)
+STERN_STACK_Y1 = 515.4  # aft edge of Simon's board (tools/stern_node_fit.py)
 STATIC_GAP = 2.0  # mm, static part to fixed hull (cargo_layout_fit convention)
 # QX-Motor 64 mm unit [REF-EDF-003]: shroud diameters 77 / 72.4 / 67.2 / 66.4 mm, shroud 45 mm,
 # motor can 27.8 mm, overall motor 68.7 mm, body to mount face 58.0 mm, shaft 3.0 mm, 140 g.

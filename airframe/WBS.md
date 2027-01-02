@@ -405,7 +405,7 @@ run with `freecadcmd airframe/FreeCAD-scripts/serenity_placeholders_assembly.py`
     VOID objects in FreeCAD. *(done 2026-06-12)*
 
 **Open sub-tasks:**
-- [ ] **Rear skid reinforcement — SCAD update (TWO files)**
+- [x] (superseded, closed 2027-01-02, S10: owner decision 2026-10-31, PA12-CF skid frame, `docs/SKID_FAILURE_MODE_STUDY.md` §8) **Rear skid reinforcement — SCAD update (TWO files)**
     The skids are the aft extensions of the middle-section horseshoe ring; the
     middle/rear section cut was made purely for printability and carries no load.
     The CF rod must therefore span BOTH sections continuously to reinforce the

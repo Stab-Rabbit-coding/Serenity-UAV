@@ -542,6 +542,9 @@ light mounts, `flight_engineer_{battery,pdb}_tray.scad`, battery boss pattern +
 swap hatch (emi-hardening items), retire or regenerate the legacy `head_shell24`/`cargo_sect_shell24`
 STL items now that the one-piece hulls supersede them (close with a reason).
 - S47 (aft hull provisions, TEDF-09) is part of this sprint (owner, 2027-01-02). Its cuts wait on gate G1 (OD-22).
+- **2027-01-02 status: OPEN on S47 only.** Simon bay redrawn in line with the air (`tools/stern_node_fit.py` PASS); its floor rails are
+  cut with S47. Closed as superseded: FE room PDB mount, CF skid channels, both FE trays, battery bosses, swap hatch, legacy shell STLs.
+  HULL-FUSE-02 assessed. Light mounts held for Theme A (HULL-SYNC): no lamp is chosen.
 - Exit: middle/rear hull merged with the new features, watertight, mass within the plan G1–G3 gates
   or a recorded owner waiver. −15.
 - Est. 1 / 2 / 3.

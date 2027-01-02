@@ -24,16 +24,6 @@
 - [ ] Bond Simon's forward post to the starboard flank at sta 120 mm
 - [ ] Install both temporary aft posts (port + starboard) at sta 580 mm
 
-##### 1.1.1.1 *Head*
-→ full detail: `WBS.md` §1.1.1.1
-
-- [ ] head_shell24.stl — regenerate from `airframe/openscad/fuselage/head_s…
-
-##### 1.1.1.2 *Cargo*
-→ full detail: `WBS.md` §1.1.1.2
-
-- [ ] cargo_sect_shell24.stl — regenerate from `serenity/stl/cargo_sect_she…
-
 ###### 1.1.1.2.1 *Cargo Handling*
 → full detail: `WBS.md` §1.1.1.2.1
 
@@ -77,15 +67,12 @@
 → full detail: `WBS.md` §1.1.1.3
 
 - [ ] Slicer verification — open baked `middle_shell24_2mm_repaired.stl`…
-- [ ] Flight Engineer's room — PDB mounting in inner neck *(superseded in…
-- [ ] CF skid rod channels — add 4.2 mm bore channel along each…
 - [ ] Simon bay — define avionics bay in the MIDDLE section (moved here…
-- [ ] Flight Engineer room — PDB + battery bay, middle VENTRAL (2026-06-13)
 
 ###### 1.1.1.3.1 *Anti-Collision Strobe*
 → full detail: `WBS.md` §1.1.1.3.1
 
-- [ ] Mount ant-collision strobe on belly of middle section in accordance…
+- [ ] (held 2027-01-02, S10: no lamp or board is chosen
 
 ### Bay A forward — head nodes, twin tray, access hatch (2026-11-01)
 → full detail: `WBS.md` Bay A forward

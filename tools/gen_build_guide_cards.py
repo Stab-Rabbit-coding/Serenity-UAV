@@ -729,7 +729,7 @@ CARDS = [
             ("4+4", "Pilot capes + TACCO capes", "avionics/kicad/"),
             ("1", "chin node shelf (CN2/CN3 pouches)", "PRINT-CHIN-SHELF"),
             ("2", "cargo node saddles: MOUNT OPEN (cradle retired)", "PRINT-NODE-SADDLE"),
-            ("1", "Simon saddle (CN4/FC4), aft-section neck", "simon_node_saddle.scad"),
+            ("1", "stern node carrier (Simon), aft-section neck", "PRINT-STERN-NODE-CARRIER"),
             ("1+1+1", "Observer, Flight Engineer, Commo", ""),
         ],
         steps=[

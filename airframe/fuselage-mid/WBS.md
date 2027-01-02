@@ -159,24 +159,24 @@
 
 **Rev R shell updates (sensor/antenna mounts; carried fwd from Rev O, 2026-05-24):**
 
-- [ ] **head_shell24.stl** — regenerate from `airframe/openscad/fuselage/head_shell24.scad` Rev S2.
+- [x] (superseded, closed 2027-01-02, S10: the one-piece forward hull replaced this shell. The laser mount and the camera board bracket stay open under OBS-CARGO and HULL-SYNC) **head_shell24.stl** — regenerate from `airframe/openscad/fuselage/head_shell24.scad` Rev S2.
     - Rev S2 (2026-06-16) corrected FWD_ROT and all three nose-face aperture positions;
         see Rev S2 note at top of SCAD for root-cause detail.
-    - [ ] **Verify S1A, S1B, FPV positions at nose surface in slicer** — load generated STL
+    - [x] (superseded with the shell) **Verify S1A, S1B, FPV positions at nose surface in slicer** — load generated STL
         and cross-section at Y ≈ −268 to −280 mm (pre-bake frame); confirm apertures cut
         cleanly through the nose-face hull skin, not the port lateral skin.
         Adjust S1A_POS / S1B_POS / FPV_POS Y values if nose face is at a different Y
         at the sensor's (X, Z) coordinates.
-    - [ ] **Specify laser pointer mount** — laser pointer is currently documented as
+    - [x] (moved to HULL-SYNC, Theme A) **Specify laser pointer mount** — laser pointer is currently documented as
         colocated with S1A/S1B (green highlight, port side nose face), but no separate
         aperture is cut.  Once laser pointer hardware is selected, add a laser_cut()
         module with the appropriate bore size adjacent to or integrated with S1A aperture.
-    - [ ] **Correct BOSS_AFT positions** — BOSS_AFT_* in `head_shell24.scad` use X=99 as
+    - [x] (superseded: the one-piece hull has no joint here) **Correct BOSS_AFT positions** — BOSS_AFT_* in `head_shell24.scad` use X=99 as
         the aft face (legacy X=longitudinal convention, same root cause as Rev S2 sensor
         correction).  Hull-frame aft joint face is at Y ≈ −53 mm; BOSS_AFT_ROT should be
         [0,90,0] only if facing into the joint (−Y direction → [−90,0,0]).  See §1.1.0
         open item and §1.1.1 for the full correction plan — this is a pre-existing blocker.
-    - [ ] create mounting bracket for camera/tof/laser control pcb
+    - [x] (moved to HULL-SYNC, Theme A) create mounting bracket for camera/tof/laser control pcb
     - Verify Faraday tray cutout and all other non-boss geometry unchanged after SCAD re-render.
 
 - [x] **★ CARGO-03 — the wing root mortise does not penetrate the bulkhead.**
@@ -683,7 +683,7 @@
 
 **Rev R shell updates (sensor/antenna mounts; carried fwd from Rev O, 2026-05-24):**
 
-- [ ] **cargo_sect_shell24.stl** — regenerate from `serenity/stl/cargo_sect_shell24.scad` (cargo nadir FPV mount added)
+- [x] (superseded, closed 2027-01-02, S10: the one-piece forward hull replaced this shell) **cargo_sect_shell24.stl** — regenerate from `serenity/stl/cargo_sect_shell24.scad` (cargo nadir FPV mount added)
     - Both outputs go to `thingverse-serenity/files-hollowed-18in/`
 
 ###### 1.1.1.2.1 *Cargo Handling*
@@ -1124,7 +1124,7 @@ were **DEFERRED to former Phase 11** — do not cut or modify the inner neck bef
     - Z-range +1.3..+166.1 mm in hull frame; total height ≈ 165 mm — fits build-volume vertical
     **BLOCKS middle section printing.**
 
-- [ ] **Flight Engineer's room — PDB mounting in inner neck** *(superseded in part 2026-11-16: the Flight Engineer box moves forward into the cargo duct under TEDF-06, and the neck is the tail EDF's air passage; close this item with TEDF-06.)* — the Flight Engineer Power Distribution Board
+- [x] **Flight Engineer's room — PDB mounting in inner neck** *(superseded 2026-11-16, closed 2027-01-02, S10: both Flight Engineer modules sit in the cargo duct under TEDF-06, which owns their mounts; the neck is the tail EDF's air passage.)* — the Flight Engineer Power Distribution Board
     (Flight Engineer Rev A1; 75 g) is housed inside the inner neck of the middle section, accessible
     through the open ventral face of the horseshoe ring.  The inner neck central location
     minimises power run lengths to all four nacelles, all four avionics stacks, and the battery.
@@ -1138,11 +1138,18 @@ were **DEFERRED to former Phase 11** — do not cut or modify the inner neck bef
         at hull Y ≈ +165 mm (midpoint of middle section) before adding boss features.
     **BLOCKS middle section Blender mesh update; BLOCKS Flight Engineer installation.**
 
-- [ ] **CF skid rod channels** — add 4.2 mm bore channel along each horseshoe-to-skid arm (lower
+- [x] (superseded, closed 2027-01-02, S10: owner decision 2026-10-31 made the skids a PA12-CF frame with inside wall growth and a strut, `docs/SKID_FAILURE_MODE_STUDY.md` §8 and §9. That wall growth goes with the landing gear, Theme G) **CF skid rod channels** — add 4.2 mm bore channel along each horseshoe-to-skid arm (lower
     legs of the horseshoe) in the Blender mesh, coaxial with the matching channels in the rear shell.
     Export updated STL, re-bake, verify watertight.  See §1.1.0a skid task.  **BLOCKS taxi test.**
 
 - [ ] **Simon bay — define avionics bay in the MIDDLE section (moved here from §1.1.1.2, 2026-06-13).**
+    - **2027-01-02 (S10): redrawn in line with the air.** `stern_node_carrier.scad`, `tools/stern_node_fit.py` PASS,
+      `docs/figures/stern_node_carrier.png`. The older saddle stood the board across the tail EDF's stream, against `airframe/AGENTS.md`
+      "Interior Air Path": free area 9.8 in2 (6,310 mm2) against the 12.4 in2 floor. On edge it is 15.1 in2 (9,772 mm2).
+      Carrier 0.34 oz (9.5 g), rails 0.14 oz (3.9 g). One screw out, 3.8 in (97 mm) forward, then down through the belly opening.
+      Board Y 429 to 515. **Do not move it aft:** at Y 449 to 535 the aircraft could not hold hover trim at the end of hover (19.8 V).
+    - Open: cut the rails into the aft hull (with TEDF-09, S47); cable service loop (ASSUMED 3.8 in (97 mm) at least); heat (NFP-THERM); dry fit.
+    - The text below is the 2026-06-13 record, superseded.
     Simon's stack (Cape-B-2 + Pilot, 55×35 mm both, 39.2 mm stack height) + Faraday tray (60×40×55 mm)
     mounts in the **middle inner-neck dorsal** interior. Add boss standoffs + dorsal access panel to the
     middle Blender/SCAD source. Verify the inner-neck dorsal band has clearance (middle Z ≈ 1.3..166 mm,
@@ -1150,7 +1157,7 @@ were **DEFERRED to former Phase 11** — do not cut or modify the inner neck bef
     Ref: CLAUDE.md PACE (Simon = alternate watchdog, aft EDF control); shuttle Faraday-fit method in
     `engrave_plaques.py`/cavity-profile check. **BLOCKS Phase 6 full 8-node installation.**
 
-- [ ] **Flight Engineer room — PDB + battery bay, middle VENTRAL (2026-06-13).**
+- [x] (superseded, closed 2027-01-02, S10: packs fly in the forward twin tray, the modules in the cargo duct, TEDF-06) **Flight Engineer room — PDB + battery bay, middle VENTRAL (2026-06-13).**
     The Flight Engineer power-distribution board and the main battery mount together in the middle section's
     ventral region (the open −Z side of the horseshoe). Define the mounting bay / strap points there;
     keep mass low and central for CG. Coordinate with §1.4.5 (power distribution).
@@ -1188,7 +1195,7 @@ were **DEFERRED to former Phase 11** — do not cut or modify the inner neck bef
 
 ###### 1.1.1.3.1 *Anti-Collision Strobe*
 
-- [ ] Mount ant-collision strobe on belly of middle section in accordance with [REF-FAA-003]
+- [ ] (held 2027-01-02, S10: no lamp or board is chosen; goes with HULL-SYNC, Theme A) Mount ant-collision strobe on belly of middle section in accordance with [REF-FAA-003]
 
     - [ ] Create cableways from mount point to avionics bay
 
@@ -1267,6 +1274,9 @@ Plan `docs/plans/2026-11-01-001-feat-bay-a-forward-adoption-plan.md`; spec
 - [ ] **HULL-FUSE-02** — Assess fusing the other bonded mounts into the one-piece print
     (gear bays, A1b housings, chin node shelf, Bay A drawer + hatch flange, twin tray
     rails); keep removable / different-material parts separate.
+    - Assessed 2027-01-02 (S10). Fuse with the next forward recut (gate G1 cuts), so the hull is cut once: the Bay A hatch flange and,
+      if its support can be cleaned out, the pack tray; both are bonded today. Keep separate: Bay A drawer and the chin cradle, which come out.
+      Gear bays and A1b housings wait for Theme G. Weight saved is only adhesive, not measured.
 - [x] **COOL-01** — Rear-fan cooling stream. **Superseded 2026-11-15** by the tail EDF
     cooling design shift below (TEDF-01..16). The Delta fan stage is not built.
 
