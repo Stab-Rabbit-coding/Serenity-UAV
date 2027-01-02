@@ -508,8 +508,11 @@ reopen §1.2a.4.
     2026-10-12 (scratch run of `tools/cargo_layout_fit.py` geometry, Claude Opus 5.5): **O28 mm x
     8 mm** fits under each cup centred 4 mm aft of the station (X -135 / -205, Y 96), 1 mm to the
     skin, 2 mm to the battery-cradle aft hanger and the aft-node cable zone; O30 does not fit.
-    - [ ] Owner chose an **isolated** puck (ISOW1044 in the puck). Prove it fits: ISOW1044
-        SOIC-20W + its own §13.1 4 mm bubble + MAX-M10S + MSPM0G3518 + OPTIGA Trust M + LDO +
+    **CHANGED 2026-12-29 (owner): u-blox SAM-M10Q [REF-SENSOR-077]** replaces the antenna and the MAX-M10S. It sits
+    in the roof on a 1 in board, wired to the isolated CAN-FD board; both boards are still to be drawn. The O28 check used the retired cradle; the puck now lands in the N2/N4 hangers. The free
+    place is between the aft nodes, 8 x 34 x 24 mm each (`tools/gps_seat_fit.py`, WBS GPS-SEAT in `airframe/fuselage-mid`).
+    - [ ] Owner chose an **isolated** puck (ISOW1044 on the CAN-FD board). Prove it fits: ISOW1044
+        SOIC-20W + its own §13.1 4 mm bubble + MSPM0G3518 (the GPS module sits apart, 2026-12-29) + OPTIGA Trust M + LDO +
         GH connector on a O28 mm board, and keep the isolated DC-DC away from the GNSS front end.
     - [ ] Power: the Pilot's ISOW1044 offers only 20 mA extra on VISOOUT (SLLSFF7A §8.9), so each
         puck needs its own 5 V feed from the cargo rail (harness + connector pinout).
@@ -517,7 +520,7 @@ reopen §1.2a.4.
     - [ ] Schematic, PCB, enclosure/cup adapter, `tools/cargo_layout_fit.py` envelope + gate.
 - [ ] **AVI-WEIGH-1: weigh the avionics rows the ledger carries as estimates (2026-12-27).** Populated
     Observer (60 g placeholder predates the 46 x 58 mm outline), NoNFO-Pilot-PB2, Flight Engineer,
-    each GPS puck (10 g ASSUMED), harness lacing (1.5 g ASSUMED) and the inter-board
+    each GPS CAN-FD board (10 g ASSUMED), each GPS module on its 1 in board (7 g, part ESTIMATE), harness lacing (1.5 g ASSUMED) and the inter-board
     harness (no ledger row). Commo is booked as two 20 g modules; Rev T is one node, mass unknown.
 - [ ] [CAUTION] **FE-FUSE-PN: Flight Engineer fuse numbers not found (2026-12-27).** DigiKey and Mouser
     searches return no Littelfuse 0297040.WXNV or 0297150.ZXNV, and no Wurth 7440640500. Confirm with the

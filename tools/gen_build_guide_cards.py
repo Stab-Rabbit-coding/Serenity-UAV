@@ -852,7 +852,7 @@ CARDS = [
             ("", "Wi-Fi 5 GHz, Zigbee 2.4 GHz, mLRS on every TACCO", ""),
             ("", "SiK 915 MHz MAVLink via Commo", ""),
             ("", "AX.25 49 MHz (Part 15 15.235) via Commo", "REF-FCC-003"),
-            ("2", "GNSS antenna, 1 in square, one per dorsal cup", "ANT-GPS-PATCH25"),
+            ("2", "GPS module with its antenna, one per side", "GPS-SAM-M10Q"),
             ("1", "FPV bezel", "PRINT-FPV-BEZEL"),
         ],
         steps=[

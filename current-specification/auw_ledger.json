@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89532688.09566,
-   "T_W": 0.89992,
+   "I_pitch_gmm2": 89606109.625269,
+   "T_W": 0.898112,
    "cg": [
-    -0.032493,
-    348.985238,
-    153.943777
+    -0.031997,
+    349.068521,
+    154.060446
    ],
-   "k_pitch_mm": 113.479323,
-   "mass_g": 6952.614534
+   "k_pitch_mm": 113.411716,
+   "mass_g": 6966.614534
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 89920438.501228,
-   "T_W": 0.887286,
+   "I_pitch_gmm2": 89993561.891934,
+   "T_W": 0.885528,
    "cg": [
-    -0.032037,
-    348.560053,
-    154.435943
+    -0.031549,
+    348.643012,
+    154.550002
    ],
-   "k_pitch_mm": 112.923655,
-   "mass_g": 7051.614534
+   "k_pitch_mm": 112.857584,
+   "mass_g": 7065.614534
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87388756.361728,
-   "T_W": 0.916772,
+   "I_pitch_gmm2": 87456151.352895,
+   "T_W": 0.914895,
    "cg": [
-    -0.033101,
-    348.864457,
-    157.876615
+    -0.032595,
+    348.949544,
+    157.987413
    ],
-   "k_pitch_mm": 113.157242,
-   "mass_g": 6824.814534
+   "k_pitch_mm": 113.084939,
+   "mass_g": 6838.814534
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94654561.825518,
-   "T_W": 0.914227,
+   "I_pitch_gmm2": 94733534.637385,
+   "T_W": 0.912353,
    "cg": [
-    -0.033009,
-    340.814089,
-    158.150928
+    -0.032504,
+    340.913915,
+    158.261145
    ],
-   "k_pitch_mm": 117.603882,
-   "mass_g": 6843.814534
+   "k_pitch_mm": 117.532264,
+   "mass_g": 6857.874534
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094655,
-  "I_lbm_in2": 323.451173,
+  "I_kg_m2": 0.094734,
+  "I_lbm_in2": 323.721036,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.630074
+  "k_pitch_in": 4.627255
  },
  "rows_hover": [
   {
@@ -2817,27 +2817,51 @@
   },
   {
    "cg": [
-    34.8,
-    397.7,
-    225.0
+    17.8,
+    390.0,
+    232.0
    ],
    "kind": "GAP",
-   "mass_g": 10.0,
-   "name": "GPS puck, isolated CAN-FD (port cup)",
+   "mass_g": 7.0,
+   "name": "GPS module SAM-M10Q on a 1 in board (port)",
    "ref": "GAP",
-   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z of the cups"
+   "source": "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board; gps_seat_fit nearest flush seat; Z mid height"
   },
   {
    "cg": [
-    -35.2,
-    397.7,
-    225.0
+    -17.8,
+    390.0,
+    232.0
+   ],
+   "kind": "GAP",
+   "mass_g": 7.0,
+   "name": "GPS module SAM-M10Q on a 1 in board (stbd)",
+   "ref": "GAP",
+   "source": "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board; gps_seat_fit nearest flush seat; Z mid height"
+  },
+  {
+   "cg": [
+    6.0,
+    398.0,
+    211.0
    ],
    "kind": "GAP",
    "mass_g": 10.0,
-   "name": "GPS puck, isolated CAN-FD (stbd cup)",
+   "name": "GPS CAN-FD board, isolated (port)",
    "ref": "GAP",
-   "source": "ASSUMED 10 g -- no part selected; weigh at build; merge_cargo_interior T5_GPS_STATIONS; Z of the cups"
+   "source": "ASSUMED 10 g -- no board exists; weigh at build; gps_seat_fit RECEIVER_AT, center"
+  },
+  {
+   "cg": [
+    -6.0,
+    398.0,
+    211.0
+   ],
+   "kind": "GAP",
+   "mass_g": 10.0,
+   "name": "GPS CAN-FD board, isolated (stbd)",
+   "ref": "GAP",
+   "source": "ASSUMED 10 g -- no board exists; weigh at build; gps_seat_fit RECEIVER_AT, center"
   },
   {
    "cg": [
@@ -3010,7 +3034,7 @@
  ],
  "subtotals_hover_g": {
   "BOM": 2380.716857,
-  "GAP": 451.6984,
+  "GAP": 465.6984,
   "NACELLE": 2104.088945,
   "PRINT": 1888.310332
  },

@@ -23,7 +23,8 @@ Everything below this section is history. Owner decision: Brief H5 X1 (`docs/THE
   (`tools/twin_pack_tray_strength.py`); strap and buckle parts are not chosen.
 - **Building it in:** the tray goes in through the open aft end of the forward hull, after the hatch rails and before the hatch
   frame's aft bar (`tools/pack_bay_way_in.py`; build guide step 5b).
-- **Pack spacers:** a foam spacer 0.16 in (4 mm) thick ahead of each pack holds it against the aft end plate.
+- **Pack spacers:** a strip of PORON 4701-60 foam [REF-MAT-023], 0.16 x 0.53 x 1.52 in (4 x 13.5 x 38.5 mm), ahead of
+  each pack holds it against the aft end plate.
   **CAUTION:** both spacers shall be in place for flight. Without them a pack can slide forward, the hover balance check
   fails, and the aircraft may be lost.
 - **Pack change:** no payload or line attached, fans stopped.
@@ -33,7 +34,7 @@ Everything below this section is history. Owner decision: Brief H5 X1 (`docs/THE
   4. Lay the straps to port, pull the starboard spacer, slide that pack across, unplug it and lift it out.
   5. Refit in reverse: starboard pack, port pack, spacers, straps, leads, hatch. The arming plug goes in last. Push each
      pack against the aft end plate and fit its spacer ahead of it.
-- **Open:** lead route and connectors, proven with the fit gauge; the spacer foam; the rain seal; the hull opening itself (S48).
+- **Open:** lead route and connectors, proven with the fit gauge; the spacer fit; the rain seal; the hull opening itself (S48).
 
 > [!WARNING]
 > Keep the arming plug out whenever a pack lead is joined or parted. With it in, the fans can start.

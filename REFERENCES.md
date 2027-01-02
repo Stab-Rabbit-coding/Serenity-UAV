@@ -118,6 +118,8 @@ itself, the CF spar tube and 4130/17-4 PH/7075 allowables verification remains o
     - [REF-SENSOR-027: u-blox MAX-M10S — GNSS module data sheet UBX-20035208](#ref-sensor-027-u-blox-max-m10s--gnss-module-data-sheet-ubx-20035208)
     - [REF-SENSOR-074: Taoglas AP.25M.07.0080A — 25 mm one-stage GPS/Galileo active patch antenna, specification SPE-12-8-001/D/SS](#ref-sensor-074-taoglas-ap25m070080a--25-mm-one-stage-gpsgalileo-active-patch-antenna-specification-spe-12-8-001dss)
     - [REF-SENSOR-075: Taoglas CGGBP.25.4.A.02 — 25 x 25 x 4 mm passive GNSS patch antenna, specification SPE-14-8-071-G](#ref-sensor-075-taoglas-cggbp254a02--25-x-25-x-4-mm-passive-gnss-patch-antenna-specification-spe-14-8-071-g)
+    - [REF-SENSOR-076: Taoglas CGGBP254.07.0100A — 25 mm passive GNSS patch on a 35 mm board with cable, specification SPE-24-8-223-A](#ref-sensor-076-taoglas-cggbp254070100a--25-mm-passive-gnss-patch-on-a-35-mm-board-with-cable-specification-spe-24-8-223-a)
+    - [REF-SENSOR-077: u-blox SAM-M10Q — GNSS antenna module data sheet UBX-22013293 R05](#ref-sensor-077-u-blox-sam-m10q--gnss-antenna-module-data-sheet-ubx-22013293-r05)
     - [REF-SENSOR-028: Würth Elektronik 749010012A — WE-LAN 10/100BASE-TX SMT transformer, data sheet rev 004.000 (2024-04-11)](#ref-sensor-028-würth-elektronik-749010012a--we-lan-10100base-tx-smt-transformer-data-sheet-rev-004000-2024-04-11)
     - [REF-SENSOR-029: Texas Instruments DP83825I — low-power 10/100 Ethernet PHY data sheet](#ref-sensor-029-texas-instruments-dp83825i--low-power-10100-ethernet-phy-data-sheet)
     - [REF-SENSOR-030: Holt Integrated Circuits HI-1573/HI-1574 — 3.3 V MIL-STD-1553 dual transceiver, DS1573 Rev U](#ref-sensor-030-holt-integrated-circuits-hi-1573hi-1574--33-v-mil-std-1553-dual-transceiver-ds1573-rev-u)
@@ -2195,6 +2197,20 @@ which prints that caveat on every run.
 
 ---
 
+### REF-MAT-023: Rogers / Stockwell — PORON 4701-60 Very Firm urethane foam data sheet
+
+| Field | Value |
+| --- | --- |
+| **Issuing body** | Rogers Corporation (US) figures, published by Stockwell Elastomerics; © 2024 as printed. |
+| **Source** | <https://www.stockwell.com/data-sheets/poron-4701-60-very-firm.pdf> |
+| **Verified** | 2026-12-29: downloaded and read. |
+| **Values applied** | 15 lb/ft³ (240 kg/m³) ±10 % at 0.125 to 0.250 in; 20 lb/ft³ (320 kg/m³) at 0.031 to 0.188 in; thickness ±10 %. Force at 25 % squeeze (ASTM D3574) 18 to 50 psi, typical 36 psi (249 kPa) at 15 lb/ft³ and 62 psi (428 kPa) at 20 lb/ft³. Compression set 5 % max at 73 °F, 10 % at 158 °F. |
+| **Limitation** | No stiffness is given for small squeezes; the project scales the 25 % figure linearly (ESTIMATE). |
+
+**Used in:** `PACK-SPACER` (BOM), `airframe/fuselage-mid/WBS.md` PACK-SPACER-FIT.
+
+---
+
 ### REF-MFG-001: 3D Systems — SLS Design Guide: Application and Design Tips (June 2019)
 
 | Field | Value |
@@ -3604,7 +3620,26 @@ design target is fs ≥ 2 at ultimate load (the catalogue's high-accuracy class)
 | **Official access** | <https://cdn.taoglas.com/datasheets/CGGBP.25.4.A.02.pdf> |
 | **URL status** | validated 2026-12-28 (downloaded and read) |
 | **Section applied** | §2 (bands, peak gain 3.68 dBi at 1575.42 MHz, 25 x 25 x 4 mm, -40 to 85 °C); §4 (one feed pin; at least 70 x 70 mm ground plane recommended) |
-| **Cited in** | `current-specification/bom_revU.csv` ANT-GPS-PATCH25; `airframe/fuselage-mid/WBS.md` GPS-ANT |
+| **Cited in** | `airframe/fuselage-mid/WBS.md` GPS-ANT (superseded 2026-12-29) |
+
+### REF-SENSOR-076: Taoglas CGGBP254.07.0100A — 25 mm passive GNSS patch on a 35 mm board with cable, specification SPE-24-8-223-A
+
+| Field | Value |
+|---|---|
+| **Official access** | <https://cdn.taoglas.com/datasheets/CGGBP254.07.0100A.pdf> |
+| **URL status** | validated 2026-12-29 (downloaded and read) |
+| **Section applied** | §2 (bands, zenith gain 1.74 dBi at 1575.42 MHz, 15 g, -40 to 85 °C); §3 drawing D04 (35 ± 0.2 mm FR4 board, 1.0 ± 0.2 mm thick, holes 30 mm apart, patch 25.1 ± 0.2 mm square and 4 ± 0.2 mm high, feed bump 0.5 mm max, 100 ± 9 mm of 1.13 mm coax, I-PEX MHF plug 3 x 2 mm) |
+| **Limitation** | The sheet is marked proprietary, so no copy is kept here. Two antennas side by side and carbon-filled plastic around them are not covered. |
+| **Cited in** | `airframe/fuselage-mid/WBS.md` GPS-SEAT; `tools/gps_seat_fit.py` |
+
+### REF-SENSOR-077: u-blox SAM-M10Q — GNSS antenna module data sheet UBX-22013293 R05
+
+| Field | Value |
+|---|---|
+| **Official access** | <https://content.u-blox.com/sites/default/files/documents/SAM-M10Q_DataSheet_UBX-22013293.pdf> |
+| **URL status** | validated 2026-12-29 (downloaded and read) |
+| **Section applied** | §1.6 (built-in patch, filter and amplifier; 3 dBic peak; best on a 50 x 50 mm ground plane, less on a small one); §4 (2.7 to 3.6 V, -40 to 85 °C, inrush up to 100 mA); §6 drawing (15.5 mm typical, 16.0 mm max square, 6.3 mm typical, 6.8 mm max high, 5.6 g) |
+| **Cited in** | `current-specification/bom_revU.csv` GPS-SAM-M10Q; `airframe/fuselage-mid/WBS.md` GPS-SEAT; `tools/gps_seat_fit.py` |
 
 ### REF-SENSOR-028: Würth Elektronik 749010012A — WE-LAN 10/100BASE-TX SMT transformer, data sheet rev 004.000 (2024-04-11)
 

@@ -238,7 +238,7 @@
 - [ ] Mount ant-collision strobe on belly of middle section in accord…
 - [ ] Mount ant-collision steady white tail light on upper pod of rea…
 - [ ] BAYA-FWD-08 Mass ledger + CG for Bay A mounts/hatch
-- [ ] PACK-SPACER-FIT Choose and weigh the pack spacer foam
+- [ ] PACK-SPACER-FIT Weigh the pack spacers (foam chosen 2026-12-29)
 - [ ] BAYA-FWD-09 Assembly/build guide: hatch hull + new parts
 - [ ] BAYA-FWD-10 Hatch seal + cover PGND bond decision
 - [ ] BAYA-FWD-11 Place TACCO antennas; cut MMCX coax to length

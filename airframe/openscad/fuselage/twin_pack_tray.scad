@@ -169,8 +169,8 @@ else {
         %translate([s * LANE_X - CELL_H / 2, TRAY_Y0 + PACK_SPACER_T, Z0 + SLED_FLOOR_T])
             cube([CELL_H, CELL_L, CELL_W]);
     for (s = [-1, 1])
-        %translate([s * LANE_X - CELL_H / 2, TRAY_Y0, Z0 + SLED_FLOOR_T])
-            cube([CELL_H, PACK_SPACER_T, CELL_W]);
+        %translate([s * LANE_X - 13.5 / 2, TRAY_Y0, Z0 + SLED_FLOOR_T])  // 0.53 in strip, PACK-SPACER
+            cube([13.5, PACK_SPACER_T, CELL_W]);
     for (y = STRAP_Y)
         %translate([-0.5, y - 9.5, Z0 + SLED_FLOOR_T + CELL_W]) cube([HW + 1, 19, 1]);
 }

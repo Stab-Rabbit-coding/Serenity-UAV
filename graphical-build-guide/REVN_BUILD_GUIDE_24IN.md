@@ -379,8 +379,9 @@ load test (`docs/THEME_H_DECISION_BRIEFS.md` Brief H5). The steps after the cut 
 6. Fit the two Camloc 5R2 receptacles [REF-STD-BOLT-003] to the starboard pads and the studs to the
    ears of `pack_hatch`. Receptacle depth and stud grip **require verification**.
 7. Bond the gasket to the ledge in one unbroken ring, 13.1 in (333 mm), inside the stud holes.
-8. Slide each pack aft against the tray's aft plate and push a foam spacer, 0.16 x 1.34 x 1.52 in
-   (4 x 34 x 38.5 mm), in ahead of it (`PACK-SPACER`; foam not chosen yet).
+8. Slide each pack aft against the tray's aft plate and push a foam spacer, 0.16 x 0.53 x 1.52 in
+   (4 x 13.5 x 38.5 mm), in ahead of it, in the middle of the pack end so the leads pass each side (`PACK-SPACER`).
+   Make it from 1/8 in and 1/32 in PORON 4701-60 [REF-MAT-023]; add or drop the thin layer to suit the measured gap.
    **CAUTION:** both spacers shall be in place for flight. Without them the packs can slide forward and
    the hover balance check fails.
 9. Hook the three port tongues under the sill, lower the starboard edge, and lock both studs.
