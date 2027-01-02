@@ -1012,6 +1012,7 @@ and a dimensioned 2D drawing of every printed piece and every PCB.
 - [ ] DRW-PART-2 — add mating-feature dimensions (splice-joint detail on the hull sections first, then hole patterns and bosses) from each part's SCAD parameters or `tools/hull_datums.py`; draw the 8 BOM printed rows that have no STL yet (winch set, node saddle, neck intake frame) once their STLs exist
 - [ ] DRW-PCB — one fabrication drawing per PCB (Bus-Gateway, Commo, Encoder, FlightEngineer, Observer, Pilot, TACCO; NoNFO-Pilot-PB2 when its board exists): outline, mounting holes, thickness and stack-up, drill table, from `kicad-cli` exports
 - [ ] DRW-STD — catalog the drawing standards used (ASME Y14.3 views, Y14.5 dimensioning) in `REFERENCES.md` from a verified copy before any drawing cites a section
+- [ ] REF-NOISE-001-READ — read SAE 620532 (Tyler and Sofrin) and record the section for the blade and vane count rule; only the publisher record is confirmed (2027-01-02).
 - [ ] DRW-DUP — dorsal antenna fin STL has no frame-R2 header and sits at the origin; bake it to its installed position so the GA can show it
 - [x] REF-MAT-019-URL — SUNLU PA12-CF data sheet SL-TE-WI-108 A/1 source recorded 2026-12-19: owner downloaded it from https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg (owner-supplied; not fetchable from the build container)
 

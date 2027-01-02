@@ -103,6 +103,9 @@ Thrust goes as power to the 2/3, so a factor of 0.90 needs about 14 % more shaft
 
 ## Limits
 
+- **Vane loss is not in these figures (found 2027-01-02).** With the square-edged vanes as drawn, screening
+  gives a factor near 0.51, not 0.66. Part may be counted twice, because the maker's fan has its own stators. See
+  `docs/plans/2027-01-02-001-feat-nacelle-thrust-optimization-plan.md`; the stand test decides.
 - No blades are resolved. The off-design fan curve comes from one calibration point and an assumed
   constant blade exit angle.
 - The calibration needs a fan pressure efficiency of 0.97, which is implausibly high. The maker's

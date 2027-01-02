@@ -1961,6 +1961,16 @@ tail EDF (plan 002): `tools/tail_edf_flow.py`, `tools/hover_trim_rcs.py`,
 | **Limits** | Small thrust, printed fans, vibration-limited; both rotors turned the same way for parts availability |
 | **Cited in** | `docs/THEME_N_DECISION_BRIEFS.md` Brief H3 |
 
+### REF-NOISE-001: SAE 620532 — Tyler and Sofrin, Axial Flow Compressor Noise Studies
+
+| Field | Value |
+|---|---|
+| **Type** | SAE Technical Paper 620532, 1962; J. M. Tyler and T. G. Sofrin (Pratt & Whitney Aircraft); *SAE Transactions* Vol. 70, pp. 309-332 |
+| **URL** | <https://saemobilus.sae.org/papers/axial-flow-compressor-noise-studies-620532>, DOI 10.4271/620532 |
+| **Retrieved** | 2027-01-02 (Claude Opus 5.6, search record only: title, authors and number confirmed; volume and pages from a patent that cites it. **Full text not read — requires verification**, `docs/WBS.md` REF-NOISE-001-READ) |
+| **Applied** | Spinning pattern order = blades x harmonic + any whole multiple of vanes; used to compare 7, 11 and 13 vanes behind a 12-blade rotor. Section not recorded: not read |
+| **Cited in** | `docs/plans/2027-01-02-001-feat-nacelle-thrust-optimization-plan.md` |
+
 ### REF-STD-GEAR-001: ISO 53:1998 — Cylindrical gears for general and heavy engineering — Standard basic rack tooth profile
 
 | Field | Value |
