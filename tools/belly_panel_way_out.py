@@ -5,13 +5,13 @@ past the REAL hull walls?  (hull frame: X port, Z up, mm; WBS HATCH-FAST-1.)
 tools/belly_panel_fastener_fit.py finds a path past the frame lands only and says so.  The hull's
 port wall leans in just above the land (X 52 to 58, Z 89 to 102, Y 346 to 382) and the winch servo
 overhangs it, so the panel cannot drop straight: lowering and tipping go together.  This tool
-repeats the search with the wall sections of the published hull at every bay station.
+repeats the search with the wall sections of the recut hull at every bay station, then moves the
+real panel, winch and Observer parts along the path and measures any overlap with that hull.
 
 Model:    STACK boxes and panel plate of belly_panel_fastener_fit.py; moves in the X-Z plane in
           1 mm and 1 deg steps, taken singly or together; 0.5 mm (0.02 in) kept to
           the wall, 1 mm (0.04 in) to the lands.
-          The opening is cut from the hull as laid out there (S48 cuts the real one), with the
-          two old bosses on that skin (X +-30, Y 417) gone.
+          The search widens the lands to the layout's figure; the solid check uses the cut ones.
 NOT covered: leads, hands, fore-and-aft pitch, parts other than the hull (checked once against the
           assembly's tilt drive, node hangers and hatches on 2027-01-02: none touched).
 
@@ -41,6 +41,7 @@ import winch_packaging_fit as winch  # noqa: E402
 
 IN = 25.4
 WALL_CLR, CAP, CAP_STEP = 0.5, 30, 3            # mm, deg, deg: least tilt found 2027-01-02
+RUB = 0.05                                     # mm3, mesh noise
 MOVES = [m for m in itertools.product((0, 1, -1), (-1, 0, 1), (1, 0, -1)) if any(m)]
 # Two bosses of the published hull stand on the belly skin inside the opening (X +-30, Y 417, top
 # Z 94.2).  The Observer would hit the starboard one.  S48 cuts the skin they stand on.
@@ -59,7 +60,7 @@ def walls(y0: float, y1: float, hull) -> Any:
 def stations(hull=None, stack=None) -> list[tuple[Any, ...]]:
     """(Y0, Y1, moving section, fixed section) along the bay; the lands narrow at receptacles."""
     import trimesh
-    hull = hull if hull is not None else winch.load_hull()
+    hull = hull if hull is not None else winch.load_hull(winch.RECUT)
     hull = trimesh.boolean.intersection(
         [hull, trimesh.creation.box(bounds=[[-100, 295, 60], [100, 426, 165]])])
     stack = panel.STACK if stack is None else stack
@@ -130,6 +131,24 @@ def way_out(secs: list[tuple], cap: int = CAP) -> list[Pose] | None:
     return None
 
 
+def rubs(hull, way: list[Pose]) -> list[tuple[str, Pose, float]]:
+    """(part, pose, mm3) wherever a part that leaves with the panel cuts into the hull."""
+    import recut_forward_hull as recut
+    import s9_placement_check as s9
+    solid = s9.to_man(hull) ^ recut.box(-100, 100, 290, 436, 40, 175)
+    placed = s9.parts()
+    out = []
+    for name in placed:
+        if not name.startswith(("winch", "fairlead", "belly panel", "Observer")):
+            continue
+        part = placed[name].translate([0, 0, -panel.IN_Z])
+        for p in way:
+            at = part.rotate([0, -p[2], 0]).translate([p[0], 0, p[1] + panel.IN_Z])
+            if (v := (at ^ solid).volume()) > RUB:
+                out.append((name, p, v))
+    return out
+
+
 def figure(path: str, secs: list[tuple], way: list[Pose]) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -162,7 +181,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--least", action="store_true", help="prove the next smaller tilt is stuck")
     ap.add_argument("--fig", metavar="PNG")
     a = ap.parse_args(argv)
-    secs = stations()
+    import trimesh
+
+    import recut_forward_hull as recut
+    hull = trimesh.load(recut.OUT)
+    secs = stations(hull)
     way = way_out(secs)
     if way is None:
         print(f"Way out past the hull walls: FAIL, stuck at any tilt up to {CAP} deg")
@@ -172,6 +195,11 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Way out past the hull walls: PASS. Tip the starboard edge down while lowering, to "
           f"{full[2]} deg at {-full[1] / IN:.1f} in ({-full[1]} mm) down, sliding {slide / IN:.1f} "
           f"in ({slide} mm) to port; then lower it out")
+    if hits := rubs(hull, way):
+        for name, p, v in hits[:10]:
+            print(f"FAIL  {name} cuts {v:.1f} mm3 into the hull at {p}")
+        return 1
+    print("The drawn panel, winch and Observer follow that path clear of the recut hull: PASS")
     if a.least:
         less = way_out(secs, CAP - CAP_STEP)
         print(f"At {CAP - CAP_STEP} deg: " + ("also comes out, lower CAP" if less else "stuck"))

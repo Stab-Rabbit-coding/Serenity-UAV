@@ -36,7 +36,7 @@ def test_a_moved_part_is_caught(placed):
     assert hits and not s9.excuse(hits[0][1], hits[0][2], hits[0][0])
 
 
-def test_hull_excuse_covers_only_the_named_parts():
-    assert s9.excuse("hull", "belly panel", 4000.0)
+def test_nothing_in_the_hull_is_excused():
+    assert not s9.excuse("hull", "belly panel", 1.0)
     assert not s9.excuse("hull", "twin_pack_tray", 1.0)
     assert not s9.excuse("GPS lid port", "GPS board port", 8.0)

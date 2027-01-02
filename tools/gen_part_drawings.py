@@ -68,7 +68,8 @@ AXES_TITLE = "AXES: AS NOTED IN EACH CELL (FRAME R2, PRINT OR PART-LOCAL)"
 #: tools/auw_ledger.py prices for them (PRINTED, nacelle roll-up).  NOT_DRAWN lists the active
 #: rows with no published STL.
 PRINTED: tuple[tuple[str, str, int], ...] = (
-    ("PRINT-HEAD-CARGO-ONEPIECE", "fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz", 1),
+    ("PRINT-HEAD-CARGO-ONEPIECE", "fuselage/head_cargo_shell24_2mm_recut.stl.tar.gz", 1),
+    ("PRINT-CARGO-BELLY-PANEL", "fuselage/cargo/cargo_belly_panel.stl", 1),
     ("PRINT-MIDDLE-REAR-ONEPIECE", "fuselage/middle_rear_shell24_2mm_merged.stl.tar.gz", 1),
     ("PRINT-CARGO-MIDDLE-COLLAR", "fuselage/cargo_middle_splice_collar.stl", 1),
     ("PRINT-WINGS-S1223", "wings/wing_port_s1223_revo.stl", 1),

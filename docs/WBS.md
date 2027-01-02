@@ -980,7 +980,7 @@ Open items (mirrored to root `TODO.md` §0.10.3 by `tools/gen_todo_from_wbs.py`)
 - [ ] **CARGO-HOOK-STOW** — Belly pocket for the empty hook (owner 2026-12-27; winch spec §3.6.2,
     `tools/cargo_hook_stow_fit.py` PASS). Drawn 2026-12-27 as one part with the
     starboard winch foot; duct check PASS (provisional), panel removal PASS, `tools/winch_foot_strength.py` PASS.
-    Open: cut the panel (`stow_panel_cutter()`, with S48); seal the cutout; owner to
+    Panel cut 2027-01-02 (`cargo_belly_panel.stl`). Open: seal the cutout; owner to
     confirm the PROVISIONAL winch inhibit (off unless a cargo flight is set), then firmware; print a coupon and measure the snap force and line groove.
 
 ## §1.6 — Rev Q: Repo-Wide Architecture Propagation

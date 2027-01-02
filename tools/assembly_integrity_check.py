@@ -52,12 +52,14 @@ SPAR_TOL_MM = 1.0
 Y_RANGE = (0.0, 690.0)
 
 ENCLOSURE = (
-    ("merged head+cargo hull", os.path.join(FS, "head_cargo_shell24_2mm_merged.stl")),
+    ("merged head+cargo hull", os.path.join(FS, "head_cargo_shell24_2mm_recut.stl")),
     ("middle shell", os.path.join(FS, "middle_shell24_2mm_repaired.stl")),
     ("rear shell", os.path.join(FS, "rear_shell24_2mm_repaired.stl")),
     ("cargo/middle collar", os.path.join(FS, "cargo_middle_splice_collar.stl")),
-    ("cargo door port", os.path.join(FS, "cargo", "cargo_door_port.stl")),
-    ("cargo door stbd", os.path.join(FS, "cargo", "cargo_door_stbd.stl")),
+    ("belly panel", os.path.join(FS, "cargo", "cargo_belly_panel.stl")),
+    ("pack hatch", os.path.join(FS, "head", "pack_hatch.stl")),
+    ("Bay A hatch cover", os.path.join(FS, "head", "bay_a_hatch_cover.stl")),
+    ("arming plug cap", os.path.join(FS, "arming_plug_cap.stl")),
     # the wing-root flanges are FUSED into the merged hull (2026-11-01); their
     # generated STLs are still loaded for the S1 datum check
     ("wing-root flange port", os.path.join(FS, "wing_root_flange_port.stl")),

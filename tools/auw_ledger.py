@@ -208,6 +208,7 @@ SPAR_ST = ((X_CL, hd.SPAR_Y, hd.SPAR_Z), "wing spar station, both sides (sym)")
 HATCH_ST = ((X_CL, 115.0, 250.0), "Bay A hatch frame, 6 screw bosses (gen_bay_a_fwd_mounts.py)")
 DOOR_ST = ((X_CL, (hd.CARGO_BAY_Y_FWD + hd.CARGO_BAY_Y_AFT) / 2, 88.0),
            "clamshell door aperture (hull_datums.CARGO_BAY_*)")
+PANEL_ST = ((X_CL, 364.0, 84.0), "round the belly panel opening (recut_forward_hull.py)")
 GW_DOOR_ST = ((X_CL, 305.7, 90.0), "ESTIMATE: fwd belly slab (CARGO_DOOR_GATEWAY_SPEC)")
 WIRE_ST = ((X_CL, 395.7, 160.0), "ESTIMATE: battery (Y 13) -> FE (Y 162) -> nacelles")
 KEEL_ST = ((X_CL, 345.7, 82.0), "ESTIMATE: keel bar mid-length")
@@ -224,18 +225,19 @@ PRINTED = [
     # Rev U: the hull is two SLS parts, forward (head+cargo) and aft (middle+rear). Retired at
     # Qty 0 in bom_revU: PRINT-HEAD-SHELL, PRINT-CARGO-SECT, PRINT-HEAD-CARGO-COLLAR,
     # PRINT-MIDDLE-CANONICAL, PRINT-REAR-NECK-INTAKE, PRINT-MIDDLE-REAR-COLLAR, PRINT-BATT-CRADLE.
-    ("PRINT-HEAD-CARGO-ONEPIECE", "fuselage/head_cargo_shell24_2mm_merged.stl", 1, "hull"),
+    ("PRINT-HEAD-CARGO-ONEPIECE", "fuselage/head_cargo_shell24_2mm_recut.stl", 1, "hull"),
+    # Cut out of that hull at S48 (tools/recut_forward_hull.py), so each is its own row now.
+    ("PRINT-CARGO-BELLY-PANEL", "fuselage/cargo/cargo_belly_panel.stl", 1, "hull"),
+    ("PRINT-PACK-HATCH", "fuselage/head/pack_hatch.stl", 1, "hull"),
+    ("PRINT-BAY-A-HATCH-COVER", "fuselage/head/bay_a_hatch_cover.stl", 1, "hull"),
     ("PRINT-MIDDLE-REAR-ONEPIECE", "fuselage/middle_rear_shell24_2mm_merged.stl", 1, "hull"),
     ("PRINT-TWIN-PACK-TRAY", "fuselage/head/twin_pack_tray.stl", 1, "hull"),
-    # Roof hatch (Brief H5 X1, owner 2026-12-27).  The hatch itself is NOT listed: it is cut from
-    # the published hull's roof, whose mass already carries it.
+    # Roof hatch frame (Brief H5 X1, owner 2026-12-27).
     ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_rail_stbd.stl", 1, "hull"),
     ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_rail_port.stl", 1, "hull"),
     ("PRINT-PACK-HATCH-RAILS", "fuselage/head/pack_hatch_bar_aft.stl", 1, "hull"),
     # Bay A forward node mounts (tools/gen_bay_a_fwd_mounts.py), published in the hull frame.
-    # TEDF-01 (2026-11-17): they were in the head layout gate but not in this ledger.  The hatch
-    # cover is NOT listed: it is the roof panel of the published merged hull (section check
-    # 2026-11-17: 100 % inside that hull), whose mass already carries it.
+    # TEDF-01 (2026-11-17): they were in the head layout gate but not in this ledger.
     ("PRINT-BAY-A-DRAWER", "fuselage/head/bay_a_cn1_drawer.stl", 1, "hull"),
     ("PRINT-BAY-A-CARRIER", "fuselage/head/bay_a_cn1_carrier.stl", 1, "hull"),
     ("PRINT-BAY-A-SHELF", "fuselage/head/bay_a_fc1_shelf.stl", 1, "hull"),
@@ -377,7 +379,8 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "LC-ADC": (1, WINCH_ST),   # ADS1231 load-cell ADC board, replaces HX711-LC (main, 2026-10-20)
     "DYNEEMA-SK75": (1, WINCH_ST),
     # PRINT-CARGO-WINCH-* (six Rev C1 parts) are mesh rows in PRINTED since S7 (2026-12-20)
-    "FOAM-GASKET-CARGO": (1, DOOR_ST),
+    "FOAM-GASKET-CARGO": (1, PANEL_ST),
+    "SCREW-BELLY-PANEL": (9, PANEL_ST),
     "CF-BAR-6X3": (1, KEEL_ST),
     "WIRE-6AWG": (1, WIRE_ST),
     "WIRE-10AWG": (1, ((X_CL, 338.0, 148.0),
@@ -512,8 +515,6 @@ EXCLUDED = {
                     "(CF_PLATE_PARTS)",
     "BATT-6S-2800": "alternate pack; the configurations pick ONE battery",
     "BATT-6S-4000": "the configurations pick ONE battery",
-    "PRINT-BAY-A-HATCH-COVER": "the roof panel is inside the published merged hull's mass "
-                               "(the hatch opening is cut only in the separate _hatch mesh)",
     "PACK-SPACER": "priced by twin_pack_items() (ESTIMATE), hover_twin_2200 only",
     "CONN-ARMING-SOCKET": "priced in the gap row for the roof arming plug (ESTIMATE)",
     "CONN-ARMING-PIN": "priced in the gap row for the roof arming plug (ESTIMATE)",
@@ -542,7 +543,6 @@ EXCLUDED = {
     "SHAFT-CF-3MM": "gear-train shafts, deleted",
     "BRG-MR63ZZ": "gear-train bearings, deleted",
     "PTFE-SLEEVE-4MM": "gear-train shaft sleeve, deleted",
-    "PRINT-PACK-HATCH": "cut from the roof of the published hull, whose mass already carries it",
     "PRINT-TWIN-PACK-SLED": "retired 2026-12-27, Qty 0: packs load from above (Brief H5 X1)",
     "PRINT-TWIN-PACK-GATE": "retired 2026-12-27, Qty 0: fixed aft end plate on the tray",
     "PRINT-BAY-A-GATE": "retired 2026-12-27, Qty 0: the CN1 carrier screws replace it",
@@ -570,17 +570,12 @@ TAIL_SRC = "tail axis, rear-cone layout"  # station source of the tail EDF gap r
 
 # Coverage gaps: installed items with no BOM row.  Stated estimates.
 GAPS = [
-    # Roof back to canonical (owner 2027-01-02, WBS GPS-SEAT): the GPS cups and two retired winch
-    # bosses leave the forward hull; openings, rims and hanger ribs go in.  Booked here until S48.
-    ("Roof rebuild, change to the forward hull", -6.8,
-     ((0.0, 364.5, 224.7), "centroid of the volume change"),
-     "-6,282 mm3 x 1.08 g/cc (tools/generate_roof_rebuild.py --hull) until the S48 recut"),
     # Brief H7 (owner 2026-12-28): the aft gear moved 0.65 in (16.5 mm) aft.  The 11 mm joint tab is
     # part of the forward hull and replaces the 4 mm aft backing plate and the wall it is cut from.
-    # Until the hull meshes are recut at S48 the difference is booked here.
+    # The S48 recut left the gear openings for Theme G, so the difference is still booked here.
     ("Fore gear collars, 5 mm wider all round", 17.0,
      ((X_CL, 283.0, 125.0), "fore bay plate origin"),
-     "ESTIMATE: 7.9 cm3 a side (tools/fore_gear_mount_fe.py, LG-H7) until the S48 recut"),
+     "ESTIMATE: 7.9 cm3 a side (tools/fore_gear_mount_fe.py, LG-H7) until Theme G cuts the hull"),
     ("Aft gear joint tabs, net of wall and backing plate", 10.0,
      ((X_CL, 432.5, 127.0), "tab Y 418-447"), "ESTIMATE: tools/aft_gear_joint.py volumes"),
     # OD-17 wing-tip fairing foam core (owner 2026-11-11: hollow, foam filled): cavity 11,804 mm3 x
@@ -609,10 +604,9 @@ GAPS = [
     ("FE insulating cover (0.5 mm sheet) + hardware",
      mlf.guard_mass() + mlf.M_FE_HW, FE_POWER_ST,
      "ESTIMATE: middle_layout_fit.py guard_mass(), M_FE_HW; no cover is designed yet"),
-    ("Pack hatch fasteners, seal, rim and rib", 13.0,
+    ("Pack hatch fasteners and seal", 8.0,
      ((-6.0, 226.0, 232.0), "tools/generate_pack_hatch.py quarter turn stations"),
-     "ESTIMATE: two 5R2 receptacles 1.9 g [REF-STD-BOLT-003], two studs 4 g and seal 2 g ASSUMED; "
-     "5.0 g the hatch weighs over the roof it replaces (generate_pack_hatch.py: 19.5 less 14.5)"),
+     "ESTIMATE: two 5R2 receptacles 1.9 g [REF-STD-BOLT-003], two studs 4 g and seal 2 g ASSUMED"),
     ("Pack straps and pads", 12.0, ((9.0, 232.0, 195.0), "twin_pack_tray.scad STRAP_Y"),
      "ESTIMATE: two 3/4 in webbing straps with buckles 5 g each, pads 2 g; no part chosen"),
     ("Roof arming plug: four 5.7 mm contacts, copper bridges and bars", 61.0,

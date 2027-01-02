@@ -44,6 +44,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hull_datums as hd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+RECUT = "head_cargo_shell24_2mm_recut"
 HULL_TAR = ROOT / "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz"
 SLICE_MM = 2.0
 CLEARANCE_MM = 1.0
@@ -106,9 +107,10 @@ def cu_in(mm3: float) -> str:
     return f"{mm3 / 25.4 ** 3:.3f} in3 ({mm3:,.0f} mm3)"
 
 
-def load_hull() -> trimesh.Trimesh:
-    with tarfile.open(HULL_TAR) as tz:
-        member = tz.extractfile("head_cargo_shell24_2mm_merged.stl")
+def load_hull(stem: str = "head_cargo_shell24_2mm_merged") -> trimesh.Trimesh:
+    """A forward hull from its tarball; RECUT is the flight hull, the default is the uncut one."""
+    with tarfile.open(HULL_TAR.with_name(f"{stem}.stl.tar.gz")) as tz:
+        member = tz.extractfile(f"{stem}.stl")
         assert member is not None
         return trimesh.load_mesh(member, file_type="stl", force="mesh")
 

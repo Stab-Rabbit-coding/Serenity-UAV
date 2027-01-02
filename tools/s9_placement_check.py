@@ -4,12 +4,12 @@
 `assembly_integrity_check.py`, the tool the S9 exit named, looks for leaks in the hull and loads
 none of the S9 parts.  Each S9 part has its own fit tool, but no tool placed them all together.
 This one does: Bay A forward, pack bay, aft nodes, Observer frame, winch and belly panel, GPS seats
-and the feed leads, pair by pair, and each against the hull as the S48 re-cut leaves it.
+and the feed leads, pair by pair, and each against the recut flight hull (S48).
 
 Hull frame, mm: X port, Y aft, Z dorsal.  Boards, packs and leads are envelopes.  Avionics
 not drawn or not selected yet are listed as HELD: they are not checked until Theme A settles them.
 
-Needs:   manifold3d; the forward hull unpacked (airframe/stls/fuselage, `make` in airframe/stls).
+Needs:   manifold3d; the forward hull unpacked (airframe/stls/fuselage, the .stl.tar.gz beside it).
 Usage:   python3 tools/s9_placement_check.py
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 AI note: Written by Claude Opus 5.6 (Anthropic) under the author's direction, 2027-01-02.
@@ -31,7 +31,6 @@ FUSELAGE = ROOT / "airframe" / "stls" / "fuselage"
 CARGO = FUSELAGE / "cargo"
 sys.path[:0] = [str(ROOT / "tools"), str(CARGO)]
 import bay_a_way_out as bay_a  # noqa: E402
-import belly_panel_fastener_fit as panel  # noqa: E402
 import cargo_bay_mounts_check as mounts  # noqa: E402
 import cargo_hook_stow_fit as stow  # noqa: E402
 import fuselage_feed_route as feed  # noqa: E402
@@ -40,18 +39,13 @@ import generate_cargo_mounts as winch  # noqa: E402
 import generate_roof_rebuild as roof  # noqa: E402
 import head_layout_fit as head  # noqa: E402
 import pack_bay_way_in as pack_bay  # noqa: E402
+import recut_forward_hull as recut  # noqa: E402
 import twin_head_pack_fit as packs  # noqa: E402
 from cargo_layout_fit import box, to_man  # noqa: E402
 
 TOUCH = 0.5                  # mm3 allowed: parts that rest on each other, mesh noise
-EDGE_RELIEF = (-37.6, -33.0, 371.0, 408.5)   # X, Y: 10 of the edge's 14 mm stay full thickness
 BY_DESIGN = {                # pairs that share volume on purpose, and the most they may share, mm3
     ("GPS lid", "GPS board"): 7.0,       # the lid's four pins stand in the board's corner holes
-}
-AT_S48 = {                   # hull material the S48 re-cut removes; the WBS item that holds it
-    "belly panel": "HATCH-FAST-1, panel opening and land",
-    "Observer frame": "OBS-CARGO, old belly skin 0.03 mm proud and the old bosses",
-    "encoder lead": "BHD-04, slot for the lead",
 }
 HELD = (                     # owner 2027-01-02: settled with Theme A, avionics/WBS.md HULL-SYNC
     "Cargo Observer camera: module chosen (mono IMX296), height with its lens not published",
@@ -74,21 +68,6 @@ def lead(points, radius: float) -> Manifold:
         if np.linalg.norm(np.subtract(b, a)) > 1e-6:
             out += to_man(trimesh.creation.cylinder(radius, segment=[a, b], sections=16))
     return out
-
-
-def belly_panel() -> Manifold:
-    """The belly panel (no print file yet): plate, thicker edges, hook pocket and hook mouth.
-
-    The starboard edge is thin where the winch's hook-pocket flange lies on it.
-    """
-    y, half = (298.3, 423.7), panel.PANEL_X - 0.5
-    plate = to_man(box(-half, half, *y, panel.OUT_Z, panel.IN_Z))
-    for side in (-1, 1):
-        x0, x1 = sorted((side * half, side * (panel.PANEL_X - panel.EDGE_W)))
-        plate += to_man(box(x0, x1, *y, panel.OUT_Z, panel.OUT_Z + panel.EDGE_T))
-    plate -= to_man(box(*EDGE_RELIEF, panel.IN_Z, panel.IN_Z + 9))
-    mouth = Manifold.cylinder(20, winch._socket_outer(0.0) + 0.3).translate([*stow.LINE, 71])
-    return plate - to_man(winch.stow_panel_cutter()) - mouth
 
 
 def parts() -> dict[str, Manifold]:
@@ -130,7 +109,7 @@ def parts() -> dict[str, Manifold]:
     for n, m in winch.winch_hardware().items():
         out[f"winch {n}"] = to_man(m).translate(list(axle))
     out["fairlead"] = solid(CARGO / "cargo_winch_fairlead.stl", at=(*stow.LINE, stow.BELLY_Z))
-    out["belly panel"] = belly_panel()
+    out["belly panel"] = solid(recut.PANEL_OUT)
     for n in mounts.TILT[:2]:
         out[n] = solid(CARGO / f"{n}.stl")
     runs, center = feed.feeds()
@@ -158,8 +137,8 @@ def overlaps(placed: dict[str, Manifold]) -> list[tuple[float, str, str, tuple]]
 
 
 def hull() -> Manifold:
-    """The forward hull with the roof rebuilt and the hatch and plug openings cut, as at S48."""
-    return pack_bay.cut_hull(roof.rebuild(trimesh.load(fwd.HULL_OUT)))
+    """The flight hull, as the S48 recut leaves it."""
+    return to_man(trimesh.load(recut.OUT))
 
 
 def excuse(a: str, b: str, volume: float) -> str:
@@ -167,8 +146,6 @@ def excuse(a: str, b: str, volume: float) -> str:
     for (p, q), most in BY_DESIGN.items():
         if a.startswith(p) and b.startswith(q) and volume <= most:
             return "by design"
-    if a == "hull":
-        return next((why for n, why in AT_S48.items() if b.startswith(n)), "")
     return ""
 
 
