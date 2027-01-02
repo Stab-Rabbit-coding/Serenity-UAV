@@ -58,9 +58,10 @@ AXLE_Z = 119.0
 #: with the slimmer STS3032 (REF-SENSOR-070, 37.2 mm flange to flange, 23 x 19 mm section);
 #: the stack then clears on the centreline, so the spool and the fairlead stay at X 0.
 WINCH_X = 0.0
-#: The duct tool mirrors the stack (hand -1) so the servo sits to STARBOARD, clear of the port
-#: tilt drive.  The element names below keep the spec's port/stbd labels for the UNMIRRORED stack.
-HAND = -1
+#: Servo to PORT, as the printed parts are drawn; the hook pocket is in the starboard foot.  This
+#: was -1 (servo to starboard) until 2027-01-02, a leftover from the retired larger servo.  The
+#: duct tool clears the port tilt drive with hand +1 too.
+HAND = 1
 #: Retired 2026-12-19 (H1-B): the roof reservation over the internal payload, Z 221.4.
 ROOF_AXLE_Z = 221.4
 
@@ -74,7 +75,7 @@ ELEMENTS_SPEC = [
     ("port flange", "cyl", 7.8, 9.8, 13.0, 0, 0, 0),
     ("clutch pack", "cyl", 9.8, 19.0, 13.0, 0, 0, 0),
     ("port pedestal", "box", 19.0, 25.5, -12.0, 28.5, -10.0, 16.0),
-    ("servo", "box", 25.0, 56.9, -8.21, 23.79, -6.0, 6.0),   # STS3032, REF-SENSOR-071
+    ("servo", "box", 25.0, 56.9, -11.46, 23.04, -6.0, 6.0),   # STS3032 on its posts
     ("keeper bar", "box", -24.0, 25.5, -3.5, 12.0, 16.0, 17.0),  # FM4 1 mm Al strap
     ("pawl and pivot", "box", -24.1, -7.0, 12.0, 34.5, -6.7, 15.6),
     ("catch solenoid", "box", -26.0, -10.0, 20.2, 51.0, -10.1, 2.6),  # plunger ends, both states
