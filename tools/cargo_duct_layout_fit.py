@@ -73,7 +73,7 @@ BAY_Y0, BAY_Y1 = 288.0, 432.0  # the bay stations gated for free area (aft of th
 STATION_STEP = 4.0
 MAX_CLOSE = 4  # mm: seams narrower than about twice this are closed when finding the cavity
 # The aft gear moved 0.65 in aft on 2026-12-28; the published hull keeps its old gear opening,
-# uncovered in this Y band, until the S48 recut.  Bridge it there only.  Delete at S48.
+# uncovered in this Y band: the S48 recut left it for Theme G.  Bridge it there only.
 OLD_GEAR_OPENING, OLD_GEAR_CLOSE = (381.0, 393.0), 8
 SEED_XZ = (0.0, 150.0)  # inside the bay at every station
 
@@ -104,8 +104,8 @@ AFT_HANGER = ((36.2, 41.3, 417.0, 424.0, 161.4, 173.0),   # lock screw block
               (36.2, 45.5, 379.0, 424.0, 221.9, 225.9))   # feet under the roof ribs
 # GPS board, module and its solder side at the port roof edge (generate_roof_rebuild.board())
 GPS_BOX = (21.7, 44.7, 349.5, 374.9, 220.2, 238.7)
-# 50 x 58 board (Rev U4, 2026-12-27; was 46 x 58) plus its open mount frame
-OBSERVER_EDGE = (20.0, 54.0, 62.0)
+# 50 x 58 board (Rev U4, 2026-12-27; was 46 x 58) in its open mount frame as drawn, Y 372 to 422
+OBSERVER_EDGE = (20.0, 50.0, 62.0)
 # The Rev U4 top tab (2026-12-28) was withdrawn the same day: the board stays 50 x 58 mm.
 #                                    (OQ6; ASSUMED)
 RELAID = ("node N2", "node N4", "observer")
@@ -207,14 +207,14 @@ def wall_meshes():
         return _WALLS["m"]
     import trimesh
     import winch_packaging_fit as wp
-    hull = wp.load_hull()
+    hull = wp.load_hull(wp.RECUT)
     if not hull.is_watertight or not hull.volume > 0.0:
         raise SystemExit("head+cargo hull mesh is not a closed solid")
     skins = [hull]
-    # The belly panel, flush with the canonical belly.  Until 2027-01-02 the retired cargo doors
-    # closed the bay here, and their ribs (Z 89) were read as the belly.
+    # The covers of the openings cut at S48.  The belly panel is a plain plate that also fills its
+    # 0.5 mm edge gap, which the gasket closes.
     skins.append(trimesh.creation.box(
-        bounds=[[-50.5, 307.7, hd.BELLY_Z], [50.5, 413.7, hd.PANEL_IN_Z]]))
+        bounds=[[-47.6, 297.9, hd.BELLY_Z], [47.6, 430.1, hd.PANEL_IN_Z]]))
     skins.append(trimesh.load(os.path.join(FS, "cargo_middle_splice_collar.stl")))
     for f in ("wing_root_flange_port.stl", "wing_root_flange_stbd.stl"):
         skins.append(trimesh.load(os.path.join(FS, f)))
@@ -226,6 +226,13 @@ def wall_meshes():
               "lg_r6_3_0in_hull_legs.stl", "lg_a1b_housing_fore-port.stl",
               "lg_a1b_housing_fore-stbd.stl"):
         skins.append(trimesh.load(os.path.join(lg, f)))
+    # last, so the numbers cargo_bay_mounts_check.py knows the walls by stay as they were
+    for f in ("pack_hatch.stl", "pack_hatch_bar_aft.stl", "bay_a_hatch_cover.stl"):
+        skins.append(trimesh.load(os.path.join(FS, "head", f)))
+    # the 0.5 mm seam at the hatch's aft edge runs across a station: cover it too
+    skins.append(skins[-3].copy().apply_translation([0.0, 1.0, 0.0]))
+    lid = trimesh.load(os.path.join(FS, "cargo", "cargo_gps_lid.stl"))
+    skins += [lid, lid.copy().apply_transform(np.diag([-1.0, 1.0, 1.0, 1.0]))]
     _WALLS["m"] = skins
     return skins
 
@@ -274,7 +281,7 @@ def cavity(y: float):
     from scipy import ndimage
     if y in _CAV:
         return _CAV[y]
-    w = np.zeros((NX, NZ), bool)
+    w: np.ndarray = np.zeros((NX, NZ), bool)
     for m in wall_meshes():
         if m.bounds[0][1] <= y <= m.bounds[1][1]:
             _raster_lines(w, m, y)
@@ -297,7 +304,7 @@ def cavity(y: float):
 
 
 def box_mask(b: Box) -> np.ndarray:
-    m = np.zeros((NX, NZ), bool)
+    m: np.ndarray = np.zeros((NX, NZ), bool)
     i0, j0 = _ij(b.x0, b.z0)
     i1, j1 = _ij(b.x1, b.z1)
     m[max(i0, 0):min(i1 + 1, NX), max(j0, 0):min(j1 + 1, NZ)] = True

@@ -2659,6 +2659,14 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_belly_panel.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_cradle_autolatch.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -3263,6 +3271,13 @@
     },
     "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz": {
       "description": "\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003wTTGPX\u0010-\u07bd",
+      "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/head_cargo_shell24_2mm_recut.stl.tar.gz": {
+      "description": "e[nYn\u0001E\u0317{k\b\u0019P \u007f\u0014@o^EK\u0001;}\u0629v\u00b5[?>lA;&=Z\u02e6U]\u0006@vb+x-;?TWm\u0655\u05e5E\u0002\u0013*WE,WG",
       "tags": [
         "structural"
       ],
@@ -11663,7 +11678,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (297 items)",
+      "description": "Bill of materials, CSV (299 items)",
       "tags": [
         "bom",
         "specification"
@@ -13680,6 +13695,13 @@
       "archived": false
     },
     "docs/figures/pack_hatch_seal.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/recut_forward_hull.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18966,6 +18988,13 @@
       ],
       "archived": false
     },
+    "tools/belly_land_fe.py": {
+      "description": "belly_land_fe.py -- does the hull's land hold a belly panel screw when the winch line breaks?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/belly_panel_fastener_fit.py": {
       "description": "Belly service panel: does the quarter-turn receptacle fit the frame, does the frame hold it,",
       "tags": [
@@ -20566,6 +20595,20 @@
       ],
       "archived": false
     },
+    "tools/recut_forward_hull.py": {
+      "description": "The one re-cut of the forward hull (sprint S48, WBS TEDF-10): every settled change, in one pass.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/recut_hull_fig.py": {
+      "description": "recut_hull_fig.py -- pictures of the recut forward hull (sprint S48, WBS TEDF-10).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/roof_rebuild_fig.py": {
       "description": "roof_rebuild_fig.py -- picture of the dorsal roof before and after the rebuild (WBS GPS-SEAT).",
       "tags": [
@@ -20575,6 +20618,13 @@
     },
     "tools/roof_rebuild_strength.py": {
       "description": "roof_rebuild_strength.py -- is the rebuilt dorsal roof as strong as the one it replaces?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/s9_placement_check.py": {
+      "description": "S9 exit gate: every sprint S9 part in the hull frame at once, no overlap with its neighbors.",
       "tags": [
         "build-tooling"
       ],
@@ -21070,6 +21120,20 @@
     },
     "tools/tests/test_rear_cone_layout_fit.py": {
       "description": "Tests for tools/rear_cone_layout_fit.py (plan 002 U5, TEDF-05).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_recut_forward_hull.py": {
+      "description": "test_recut_forward_hull.py -- the recut hull's belly panel and its land agree with each other.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_s9_placement_check.py": {
+      "description": "test_s9_placement_check.py -- the S9 parts clear each other, and the check can fail.",
       "tags": [
         "build-tooling"
       ],
@@ -21754,6 +21818,7 @@
       "docs/figures/odb_theme_n_f.png",
       "docs/figures/pack_hatch.png",
       "docs/figures/pack_hatch_seal.png",
+      "docs/figures/recut_forward_hull.png",
       "docs/figures/roof_rebuild.png",
       "docs/figures/som_fit.png",
       "docs/figures/som_numbers.png",
@@ -23088,6 +23153,7 @@
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
       "airframe/stls/fuselage/cargo/battery_cradle.stl",
+      "airframe/stls/fuselage/cargo/cargo_belly_panel.stl",
       "airframe/stls/fuselage/cargo/cargo_cradle_autolatch.stl",
       "airframe/stls/fuselage/cargo/cargo_door_hinge_params.py",
       "airframe/stls/fuselage/cargo/cargo_door_port.stl",
@@ -23165,6 +23231,7 @@
       "airframe/stls/fuselage/head/twin_pack_tray.stl",
       "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz",
       "airframe/stls/fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz",
+      "airframe/stls/fuselage/head_cargo_shell24_2mm_recut.stl.tar.gz",
       "airframe/stls/fuselage/head_cargo_splice_collar.stl",
       "airframe/stls/fuselage/head_shell24.stl",
       "airframe/stls/fuselage/head_shell24_2mm_repaired.stl",
@@ -23529,6 +23596,7 @@
       "airframe/stls/fuselage/belly_panel.stl",
       "airframe/stls/fuselage/bow_sensor_faceplate.stl",
       "airframe/stls/fuselage/cargo/battery_cradle.stl",
+      "airframe/stls/fuselage/cargo/cargo_belly_panel.stl",
       "airframe/stls/fuselage/cargo/cargo_cradle_autolatch.stl",
       "airframe/stls/fuselage/cargo/cargo_door_port.stl",
       "airframe/stls/fuselage/cargo/cargo_door_servo_bracket.stl",
@@ -26129,6 +26197,7 @@
       "tools/bake_hull_frame.py",
       "tools/bay_a_thermal_budget.py",
       "tools/bay_a_way_out.py",
+      "tools/belly_land_fe.py",
       "tools/belly_panel_fastener_fit.py",
       "tools/belly_panel_fastener_load.py",
       "tools/belly_panel_way_out.py",
@@ -26344,8 +26413,11 @@
       "tools/purge_stale_fcstd_objects.py",
       "tools/rcs_jets.py",
       "tools/rear_cone_layout_fit.py",
+      "tools/recut_forward_hull.py",
+      "tools/recut_hull_fig.py",
       "tools/roof_rebuild_fig.py",
       "tools/roof_rebuild_strength.py",
+      "tools/s9_placement_check.py",
       "tools/scad_flatten.py",
       "tools/servo_cover_bosses.py",
       "tools/servo_thermal_standoff.py",
@@ -26414,6 +26486,8 @@
       "tools/tests/test_pack_bay_way_in.py",
       "tools/tests/test_pb2i_stack.py",
       "tools/tests/test_rear_cone_layout_fit.py",
+      "tools/tests/test_recut_forward_hull.py",
+      "tools/tests/test_s9_placement_check.py",
       "tools/tests/test_sync_operators_manual.py",
       "tools/tests/test_tail_edf_flow.py",
       "tools/tests/test_tail_strike_requirement.py",

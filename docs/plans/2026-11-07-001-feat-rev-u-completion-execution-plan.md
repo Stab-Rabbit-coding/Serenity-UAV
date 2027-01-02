@@ -98,7 +98,7 @@ sprints. P items are grouped into build blocks (§7), and each block has an agen
 |---|---|---|---|
 | **Now** | S0 Record + plan | Findings recorded, plan and burndown in place | **Done** this session |
 | **Now** | N — Nacelle mechanical close | Assembly clashes 0, cable route found, pivot converged, pods re-baked | Unblocked: OD-1 (2026-11-07), OD-3 (2026-11-12, 70 A) and OD-4 (2026-11-12) decided |
-| **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | S7 and S8 closed; S9 open (status in §6); S10 and S11 follow |
+| **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | S7 and S8 closed; S9 done but for hull cuts (S48) that wait on gate G1 (its avionics fits are held for Theme A, §6); S10 and S11 follow |
 | **Next** | A — Avionics fab-ready | Pilot, TACCO, Commo, FE, gateway, Observer: DRC 0, ERC 0, Gerbers | OD-6, OD-11, OD-12 |
 | **Later** | G — Landing gear close | LG design items closed, gear re-massed for the measured aircraft | **On hold (owner, 2026-12-28)** until Themes H, A and C are complete; then OD-5, OD-7 |
 | **Later** | F — Firmware | Phase-5 firmware set, then security buses, then autonomy | depends on A |
@@ -497,25 +497,29 @@ HULL-LEAK-04, PRINT-GW-DOOR-TRAY hardware.
 GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from the spar exit to its driver; added 2026-12-19, owner).
 - Exit: each part placed in the hull frame with 0 in³ (0 mm³) clash in `assembly_integrity_check.py`; BOM NOT
   COVERED −1 (node saddle). −12.
-- **Current status (2026-12-28): OPEN.** `assembly_integrity_check.py` PASS and the node saddle is off BOM NOT COVERED,
-  but not every part can be placed yet, so the exit is not met.
-    - *Closed:* BAYA-FWD-05, -06, -07, HARN-CLIP, NAV-LEAD-FUSE, BHD-09, BHD-10.
-    - *Moved to Theme A (owner, 2026-12-28):* the tilt controller board (TC-BOARD, now TILT-CTL-BOARD) and the wing
-      gateway (WING-GW). They no longer hold this exit. ENC-DAUGHTER needs its board drawn there first.
-    - *Work left before the exit:* PACK-SPACER-FIT (NODE-STATION-LEDGER closed 2026-12-28: two foam
-      spacers hold the packs aft and restore the hover balance); OBS-CARGO (needs maker drawings of the camera and laser); GPS-SEAT (owner chose the
-      u-blox SAM-M10Q 2026-12-29; its 1 in board is Theme A work, the seat is drawn at S48). Spacer foam chosen 2026-12-29.
-    - *Waits on the hull recut (S48):* cup screw holes, GPS seats, encoder slot, roof hatches, PACK-LOAD.
-    - *Waits on parts or tests:* BAYA-FWD-08 (nose weights), -09, -10 (seal), -11 (antennas), 20D VERIFY (shaft thrust).
+- **Current status (2027-01-02): DONE except cuts that wait on gate G1.** Owner, 2027-01-02: "48 is part of 9"; the S48
+  hull recut is done for every cut that is settled. Owner to say whether S9 closes with the rest carried in TEDF-10. Placement is met. Owner, 2027-01-02: "Hold the camera, laser, and other
+  avionics for synchronized resolution with theme a." The exit names `assembly_integrity_check.py`, but that tool looks
+  for leaks in the hull and loads none of the S9 parts. `tools/s9_placement_check.py` replaces it: 79 parts placed
+  together against the recut hull, 0 unexplained overlaps after three fixes (Cargo Observer foot, belly
+  panel edge, Bay A drawer): PASS. The node saddle is off BOM NOT COVERED.
+    - *Closed:* BAYA-FWD-05, -06, -07, HARN-CLIP, NAV-LEAD-FUSE, BHD-03, BHD-09, BHD-10.
+    - *Held for Theme A (S18, `avionics/WBS.md` HULL-SYNC):* Cargo Observer camera and laser (OBS-CARGO), nacelle angle
+      sensor board (ENC-DAUGHTER), TACCO antenna leads (BAYA-FWD-11), GPS boards (GPS-SEAT); and, since 2026-12-28, the
+      tilt controller board (TILT-CTL-BOARD) and wing gateway (WING-GW). Each needs a hull fit check when it is settled.
+    - *Done in the recut (S48, `tools/recut_forward_hull.py`):* GPS seats, encoder slot, roof hatches, belly panel opening, HULL-JOIN-Y260.
+    - *Cannot be done yet:* louvres, bow inlets, ballast pocket, screen and window seats, Observer orifices (S48, gate G1, OD-22);
+      gear openings (Theme G); PACK-LOAD hands-on gates, before the flight hull is printed.
+    - *Open, on parts or tests:* PACK-SPACER-FIT, BAYA-FWD-08 (nose weights), -09, -10 (seal), 20D VERIFY (shaft thrust).
     - *Waits on S12:* TILT-GEAR, because the gear is on hold.
-    - Handoff: `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`. Blocks: Theme H close, and so Theme G.
+    - Handoff: `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`. Blocks: S10. The held items block the Theme A close, and so Theme G.
 - Est. 1 / 2 / 2.
 
 - **Open item 2026-12-28 (OBS-CARGO, Cargo Observer board):** Rev U4 routes to 20 unconnected
   items, 0 copper DRC errors, on the rectangular 50 × 58 mm (1.97 × 2.28 in) outline. The top tab
   approved the same day was withdrawn (PR #387); the plateau behind it was a router defect, see
   `docs/solutions/logic-errors/router-plateau-was-a-via-gate-defect-not-board-area.md`. S9's exit
-  gate is not met by this work. Handoff: `docs/handoffs/2026-12-28-S9-cargo-observer-routing.md`.
+  gate is not met by this work (held for Theme A since 2027-01-02). Handoff: `docs/handoffs/2026-12-28-S9-cargo-observer-routing.md`.
 
 - **Open item 2026-12-12 (owner: hull and cargo theme; get it right with rigor, and watch mass
   creep). The landing-gear bay generator (`tools/generate_lg_bays.py`) fails at HEAD and at the
@@ -537,6 +541,7 @@ GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from 
 light mounts, `flight_engineer_{battery,pdb}_tray.scad`, battery boss pattern +
 swap hatch (emi-hardening items), retire or regenerate the legacy `head_shell24`/`cargo_sect_shell24`
 STL items now that the one-piece hulls supersede them (close with a reason).
+- S47 (aft hull provisions, TEDF-09) is part of this sprint (owner, 2027-01-02). Its cuts wait on gate G1 (OD-22).
 - Exit: middle/rear hull merged with the new features, watertight, mass within the plan G1–G3 gates
   or a recorded owner waiver. −15.
 - Est. 1 / 2 / 3.
@@ -594,7 +599,7 @@ Measured by `tools/validate_kicad.py` counts per board.
   §15.235 pre-compliance checklist doc. Exit: DRC 0, ERC 0, Gerbers; checklist in `docs/`. −10. Est. 2/3/4.
 - **S17 — Flight Engineer.** Last DRC, routing, Gerbers, dangling NCs, rev-S1 FE item, DRC
   accepted-violations record. Exit: DRC 0 (or documented accepted list), Gerbers. −5. Est. 1/1/2.
-- **S18 — Gateway + trust module** (needs OD-11). MSPM0G351x errata/TRM, pinmux constants, support
+- **S18 — Gateway + trust module** (needs OD-11). Also HULL-SYNC (owner 2027-01-02): settle the avionics held from S9 together with their hull fits. MSPM0G351x errata/TRM, pinmux constants, support
   parts, PA0/PA1 pull-up, PA18 pull-down, thermal vias, lanes 3–4, gateway re-route, GW-DOOR-1, -2 and -6
   (now the GW-RCS board; GW-DOOR-3, -5 and -7 superseded 2026-11-16), SLB9672 ERC/DRC re-run. Exit: DRC 0, ERC 0 on
   the gateway; −13. Est. 2/2/3.
@@ -673,12 +678,14 @@ carries the engineering-review notice of the skill that produced it.
   pre-G1 bench run (a QX 64 mm unit behind the printed coupons, with a stall sweep and the RCS jet coupon). The
   bench-data recalibration and re-runs are a separate session from the brief. Exit: brief and
   figures in the repo, every figure viewed; OD-22 put to the owner. −2. Est. 2/3/4.
-- **S47 — Aft hull provisions. [STD]** TEDF-09. Plan U9. Needs OD-22. Exit: aft hull tarball
+- **S47 — Aft hull provisions. [STD]** Part of S10 (owner, 2027-01-02). TEDF-09. Plan U9. Needs OD-22. Exit: aft hull tarball
   rebuilt; `validate_stls.py`, `check_hull_tarballs.py --check`, `check_datum_drift.py` exit 0;
   previews viewed. −1. Est. 1/2/3.
-- **S48 — Forward hull provisions. [STD]** TEDF-10. Plan U10. Needs OD-22. Build the louvre panel to the
+- **S48 — Forward hull provisions. [STD]** Part of S9 (owner, 2027-01-02). TEDF-10. Plan U10. Needs OD-22. Build the louvre panel to the
   design measured on the pre-G1 coupon, and the belly panel with captive-fastener receptacles. Exit: forward hull tarball rebuilt and the same three checks exit
   0; `cargo_duct_layout_fit.py` and `head_layout_fit.py` PASS against it. −1. Est. 2/3/4.
+  **2027-01-02: settled cuts DONE, all five checks pass on `head_cargo_shell24_2mm_recut`; the gate G1 cuts
+  (louvres, bow inlets, ballast pocket, screen and window seats, Observer orifices) stay open under TEDF-10.**
 - **S49 — Separate parts and the fifth controller. [STD]** TEDF-11, OSESC-TAIL-1. Plan U11. Needs
   OD-22. OSESC-TAIL-1 here is the mount, cooling path and lead run; its bench qualification stays a P3 hardware
   item. Exit: every part exports manifold in the R2 frame; previews viewed; BOM rows added. −2.

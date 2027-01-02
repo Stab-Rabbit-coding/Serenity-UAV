@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 90078317.381132,
-   "T_W": 0.899426,
+   "I_pitch_gmm2": 90299058.67598,
+   "T_W": 0.893464,
    "cg": [
-    0.160672,
-    348.98388,
-    153.620445
+    0.192533,
+    349.090687,
+    153.108338
    ],
-   "k_pitch_mm": 113.793277,
-   "mass_g": 6956.440236
+   "k_pitch_mm": 113.55443,
+   "mass_g": 7002.853836
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90468284.378521,
-   "T_W": 0.886805,
+   "I_pitch_gmm2": 90693240.965545,
+   "T_W": 0.881009,
    "cg": [
-    0.158418,
-    348.558945,
-    154.116881
+    0.189849,
+    348.66704,
+    153.608669
    ],
-   "k_pitch_mm": 113.236417,
-   "mass_g": 7055.440236
+   "k_pitch_mm": 113.006024,
+   "mass_g": 7101.853836
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87497762.19023,
-   "T_W": 0.916259,
+   "I_pitch_gmm2": 87749558.495057,
+   "T_W": 0.910073,
    "cg": [
-    0.163679,
-    348.863141,
-    157.843947
+    0.196112,
+    348.972749,
+    157.293807
    ],
-   "k_pitch_mm": 113.196072,
-   "mass_g": 6828.640236
+   "k_pitch_mm": 112.975538,
+   "mass_g": 6875.053836
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94765528.095083,
-   "T_W": 0.913708,
+   "I_pitch_gmm2": 95034428.661072,
+   "T_W": 0.907557,
    "cg": [
-    0.163224,
-    340.815813,
-    158.118485
+    0.19557,
+    340.979295,
+    157.568018
    ],
-   "k_pitch_mm": 117.639406,
-   "mass_g": 6847.700236
+   "k_pitch_mm": 117.408965,
+   "mass_g": 6894.113836
   }
  },
  "cooling_airflow": {
@@ -97,22 +97,58 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094766,
-  "I_lbm_in2": 323.830364,
+  "I_kg_m2": 0.095034,
+  "I_lbm_in2": 324.749244,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.631473
+  "k_pitch_in": 4.6224
  },
  "rows_hover": [
   {
    "cg": [
-    -1.0,
-    280.5,
-    166.9
+    -1.3,
+    285.1,
+    161.8
    ],
    "kind": "PRINT",
-   "mass_g": 655.35,
-   "name": "head_cargo_shell24_2mm_merged",
+   "mass_g": 625.68,
+   "name": "head_cargo_shell24_2mm_recut",
    "ref": "PRINT-HEAD-CARGO-ONEPIECE",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    2.2,
+    361.9,
+    81.7
+   ],
+   "kind": "PRINT",
+   "mass_g": 32.14,
+   "name": "cargo_belly_panel",
+   "ref": "PRINT-CARGO-BELLY-PANEL",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    15.9,
+    231.6,
+    228.5
+   ],
+   "kind": "PRINT",
+   "mass_g": 19.46,
+   "name": "pack_hatch",
+   "ref": "PRINT-PACK-HATCH",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    -0.0,
+    102.0,
+    265.4
+   ],
+   "kind": "PRINT",
+   "mass_g": 13.05,
+   "name": "bay_a_hatch_cover",
+   "ref": "PRINT-BAY-A-HATCH-COVER",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
   },
   {
@@ -178,11 +214,11 @@
   {
    "cg": [
     0.0,
-    97.3,
+    97.4,
     210.2
    ],
    "kind": "PRINT",
-   "mass_g": 16.99,
+   "mass_g": 16.96,
    "name": "bay_a_cn1_drawer",
    "ref": "PRINT-BAY-A-DRAWER",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -465,12 +501,12 @@
   },
   {
    "cg": [
-    2.0,
-    407.6,
-    97.1
+    2.3,
+    409.0,
+    98.0
    ],
    "kind": "PRINT",
-   "mass_g": 3.78,
+   "mass_g": 3.55,
    "name": "cargo_observer_mount",
    "ref": "PRINT-CARGO-OBSERVER-MOUNT",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -1510,14 +1546,26 @@
   {
    "cg": [
     0.0,
-    357.7,
-    88.0
+    364.0,
+    84.0
    ],
    "kind": "BOM",
    "mass_g": 5.0,
    "name": "FOAM-GASKET-CARGO",
    "ref": "FOAM-GASKET-CARGO",
-   "source": "BOM Unit_Mass_g; clamshell door aperture (hull_datums.CARGO_BAY_*)"
+   "source": "BOM Unit_Mass_g; round the belly panel opening (recut_forward_hull.py)"
+  },
+  {
+   "cg": [
+    0.0,
+    364.0,
+    84.0
+   ],
+   "kind": "BOM",
+   "mass_g": 9.9,
+   "name": "SCREW-BELLY-PANEL",
+   "ref": "SCREW-BELLY-PANEL",
+   "source": "BOM Unit_Mass_g; round the belly panel opening (recut_forward_hull.py)"
   },
   {
    "cg": [
@@ -1793,7 +1841,7 @@
    "mass_g": 0.0,
    "name": "GASKET-ROOF-HATCH",
    "ref": "GASKET-ROOF-HATCH",
-   "source": "BOM Unit_Mass_g; mass in the pack hatch fasteners row"
+   "source": "BOM Unit_Mass_g; mass in the pack hatch fasteners and seal row"
   },
   {
    "cg": [
@@ -2650,18 +2698,6 @@
   {
    "cg": [
     0.0,
-    364.5,
-    224.7
-   ],
-   "kind": "GAP",
-   "mass_g": -6.8,
-   "name": "Roof rebuild, change to the forward hull",
-   "ref": "GAP",
-   "source": "-6,282 mm3 x 1.08 g/cc (tools/generate_roof_rebuild.py --hull) until the S48 recut; centroid of the volume change"
-  },
-  {
-   "cg": [
-    0.0,
     283.0,
     125.0
    ],
@@ -2669,7 +2705,7 @@
    "mass_g": 17.0,
    "name": "Fore gear collars, 5 mm wider all round",
    "ref": "GAP",
-   "source": "ESTIMATE: 7.9 cm3 a side (tools/fore_gear_mount_fe.py, LG-H7) until the S48 recut; fore bay plate origin"
+   "source": "ESTIMATE: 7.9 cm3 a side (tools/fore_gear_mount_fe.py, LG-H7) until Theme G cuts the hull; fore bay plate origin"
   },
   {
    "cg": [
@@ -2750,10 +2786,10 @@
     232.0
    ],
    "kind": "GAP",
-   "mass_g": 13.0,
-   "name": "Pack hatch fasteners, seal, rim and rib",
+   "mass_g": 8.0,
+   "name": "Pack hatch fasteners and seal",
    "ref": "GAP",
-   "source": "ESTIMATE: two 5R2 receptacles 1.9 g [REF-STD-BOLT-003], two studs 4 g and seal 2 g ASSUMED; 5.0 g the hatch weighs over the roof it replaces (generate_pack_hatch.py: 19.5 less 14.5); tools/generate_pack_hatch.py quarter turn stations"
+   "source": "ESTIMATE: two 5R2 receptacles 1.9 g [REF-STD-BOLT-003], two studs 4 g and seal 2 g ASSUMED; tools/generate_pack_hatch.py quarter turn stations"
   },
   {
    "cg": [
@@ -3081,10 +3117,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2382.316857,
-  "GAP": 458.8984,
+  "BOM": 2392.216857,
+  "GAP": 460.6984,
   "NACELLE": 2104.088945,
-  "PRINT": 1883.336033
+  "PRINT": 1918.049633
  },
  "thrust_gf": 6256.8,
  "unclassified": []

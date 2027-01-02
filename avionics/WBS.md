@@ -937,6 +937,12 @@ Applied 2026-08-03 by `avionics/kicad/retarget_mspm0g351x_slb9672.py` (schematic
       CANFD_H, 2 pads missing +3V3, 11 pads with no matching schematic pin); the 9 `copper_edge_clearance` hits are `OBSERVER-EDGE-DRC`.
       Both clear before `KiCad Validation` can pass on this board.
 - [ ] ★ **GW-CAN-5V — gateway isolated CAN chip on the wrong supply.** Found 2026-12-28 from the `CAN-PERIPH-GW-1` netlist: ISOW1044 VDD (U3_1..U3_4, pin 9) was on +3V3, but TI specifies 4.5–5.5 V (`avionics/datasheets/ti/isow1044.pdf` p. 5). Move VDD to the board's +5V input; VIO stays on +3V3. Pilot, TACCO, FlightEngineer and Observer already have VDD on +5V. ISOW1412 is specified from 3 V, so it is not affected. Schematic and generator corrected 2026-12-28. Open: the PCB and gerbers still have the fault; do not order them. Carry the fix into the narrow WING-GW layout.
+- [ ] **HULL-SYNC — avionics held from S9 (Theme A with the hull; owner 2027-01-02: "Hold the camera, laser, and other avionics for synchronized resolution with theme a").** Settle the part and its place in the hull together; then move it from `HELD` into `parts()` in `tools/s9_placement_check.py` and rerun the hover balance (margin 0.0057 in (0.145 mm)).
+    - [ ] Cargo Observer camera (mono IMX296) and dot-grid laser: height with lens, optic size and masses from the makers; camera connector ground and rails (`airframe/fuselage-mid/WBS.md` OBS-CARGO).
+    - [ ] Nose Observer camera: the balance takes about 0.32 oz (9 g) in all (BAYA-FWD-08).
+    - [ ] Nacelle angle sensor board (ENC-DAUGHTER).
+    - [ ] GPS module boards and the CAN-FD board between the aft nodes (GPS-SEAT).
+    - [ ] TACCO antenna leads: route and length, after the tail ESC noise test (BAYA-FWD-11).
 - [ ] **TILT-CTL-BOARD — finish the nacelle tilt controller board (Theme A, owner 2026-12-28: "direct the finishing of the two new pcbs to theme A").** Took over TC-BOARD (`airframe/fuselage-mid/WBS.md`). Files: Open-Secure-ESC repo, `builds/6s/10A/BRUSHED_CAN_485_isolation/` (`README.md`, `kicad/`); its work record is that repo's `WBS.md` §18. Routed 2026-12-28, 90 parts on one face, DRC 0 errors, copper rating check passes (Open-Secure-ESC PR 40). Use only the PR 40 layout; the one in PR 39 shall not be built. Still open:
     - [ ] Heat of U5, U6, L1 and D1 (§18.6).
     - [ ] Country of origin of DRV8874-Q1, TPS54560B, TPL7407L and AEAT-8800-Q24 (§18.4, `docs/SOURCING_POLICY.md`).

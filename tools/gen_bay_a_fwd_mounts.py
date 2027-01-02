@@ -317,6 +317,7 @@ def cn1_drawer(hull):
             x0, x1 = sorted((s * SH_X, s * (SH_X + 5.0)))
             af = _fs("2-56").nut_af / 2 + 0.15
             m = m - to_man(box(x0, x1, y - af, y + af, SHELF_Z0 - 4.4, SHELF_Z0 - 4.4 + NUT_H))
+    m = m - to_man(h.observer_board()).translate([0, 0.5, -0.5])     # 0.5 mm off the nose Observer
     return _mesh(m - to_man(hull))  # conform: forward of Y ~76 the floor seats ON the chin skin
 
 
