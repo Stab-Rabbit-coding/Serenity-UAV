@@ -16,7 +16,7 @@ generate_cargo_mounts.py
 Generate STL files for all Serenity UAV cargo handling equipment mounts.
 
 Components generated (all to thingverse-serenity/files-hollowed-18in/):
-    cargo_winch_pedestal_port.stl   -- Port bearing pocket + STS3032 cradle (PA12-CF, 1)
+    cargo_winch_pedestal_port.stl   -- Port bearing pocket + STS3032 ear posts (PA12-CF, 1)
     cargo_winch_pedestal_stbd.stl   -- Stbd bearing pocket + pawl pivot, spring seat, solenoid
                                        and the hook pocket (tools/cargo_hook_stow_fit.py)
                                         saddle (PA12-CF, 1)
@@ -310,10 +310,15 @@ PED_TOP = 10.5                                      # above the axle; 2.5 mm ove
 # Pawl spring (0.180 in OD, 0.342 in installed) in a blind pocket; shims at its closed end (FM5)
 SPRING_POCKET_D, SPRING_POCKET_L, SPRING_LEN, SPRING_Z = 5.1, 2.0, 8.7, 6.5
 # REF-SENSOR-071 STS3032: X shaft, Y ears, Z thick; 4 x D2.5 ear holes, ears 20.5-22 mm up.
-# Output 8.21 mm from the forward ear end, long side aft.
+# The 8.21 and 19.79 mm on the outline drawing run from the output to the ear HOLES (28 mm apart);
+# the ear ends are 2 mm farther out.  Corrected 2027-01-02: the ears had been drawn 2 mm aft.
 SERVO_ENV = (31.9, 32.0, 12.0)
-SERVO_Y0 = -8.21
-CRADLE_WALL = 2.0                                   # structural FDM wall, 0.079 in
+SERVO_Y0 = -10.21
+SERVO_EAR_Y = (-8.21, 19.79)                        # ear holes, from the output axis
+SERVO_EAR_Z = 3.5                                   # +-; SCALED from the drawing, measure one
+SERVO_EAR_X = 34.9                                  # inboard face of the ears
+SERVO_BODY = (29.4, 56.9, -5.71, 17.29)             # X, Y
+SERVO_POST_W = 2.45                                 # ear hole to post side, beside the body
 SOL_W, SOL_L = 12.0, 20.5                           # Adafruit 2776 body, UNVERIFIED drawing
 SOL_SHAFT_R, SOL_SHAFT = 1.5, 4.3                   # ASSUMED: 29.1 mm overall, both ends alike
 LINK_D = 1.2                                        # 0.032 in lockwire loop, 0.047 in hole
@@ -476,28 +481,34 @@ def _pedestal_block(t, x_c):
 
 
 def make_winch_pedestal_port():
-    """Port pedestal (X 19..25) + STS3032 cradle (X 25..56.9, REF-SENSOR-071), servo coaxial with
-    the tube.  The coupler passes through the shoulder bore."""
+    """Port pedestal (X 19..25) with two posts (X 25..34.9) that hold the STS3032 by its ears
+    [REF-SENSOR-071], coaxial with the tube.  The coupler passes through the shoulder bore.
+
+    Redrawn 2027-01-02.  The cradle before it stood on a skirt out to X 56.9, past the belly
+    panel's edge (X 39.5): it cut into the hull's port wall, and the panel could not come out.
+    Nothing outboard of X 25.5 may now reach below the servo (Z -6)."""
     ped = _pedestal_block(PED_T_PORT, 22.0)
-    sx, sy, sz = SERVO_ENV
-    cx = 25.0 + sx / 2
-    cy = SERVO_Y0 + sy / 2
-    shell = moved(box(sx, sy + 2 * CRADLE_WALL, sz / 2 + CRADLE_WALL),
-                  _T(cx, cy, -sz / 4 - CRADLE_WALL / 2 + 0.0))
-    pocket = moved(box(sx + 0.2, sy + 0.4, sz), _T(cx, cy, 0.0))
-    column = moved(box(sx, sy + 2 * CRADLE_WALL, WINCH_AXLE_H - sz / 2),
-                   _T(cx, cy, -WINCH_AXLE_H + (WINCH_AXLE_H - sz / 2) / 2))
-    # hollow column, open at the panel face; the cradle floor is its roof (mass, 2026-12-26)
-    roof_z = -sz / 2 - 3.0
-    hollow = moved(box(sx - 2 * CRADLE_WALL, sy, WINCH_AXLE_H + roof_z + 1.0),
-                   _T(cx, cy, (roof_z - WINCH_AXLE_H - 1.0) / 2))
+    half, w = SERVO_ENV[2] / 2, SERVO_POST_W
+    # the free side is wider; the fore one stops short of the panel receptacle at hull Y 330
+    fore = (SERVO_EAR_Y[0] - w - 0.8, SERVO_EAR_Y[0] + w)
+    aft = (SERVO_EAR_Y[1] - w, SERVO_EAR_Y[1] + w + 0.8)
+    posts = [block(24.0, SERVO_EAR_X, *y, -half, half) for y in (fore, aft)]
+    # the upright runs aft to carry the aft post, on a 45 deg underside that prints unsupported
+    drop = aft[1] - PED_Y / 2
+    wing = trimesh.convex.convex_hull(np.array([
+        (x, y, z) for x in (19.0, 25.0) for y, z in (
+            (PED_Y / 2 - 1.0, half), (aft[1], half), (aft[1], -half),
+            (PED_Y / 2 - 1.0, -half - drop - 1.0))]))
+    pilots = [moved(cyl_x(PILOT_R, 9.0), _T(SERVO_EAR_X - 4.0, y, z * SERVO_EAR_Z))
+              for y in SERVO_EAR_Y for z in (-1, 1)]
     # encoder post under the drum, tied to the pedestal foot; the board screws to its port face
     xb, zb = ENC_BOARD[0], -WINCH_AXLE_H
     post = bunion(block(xb - ENC_POST_T, xb, ENC_Y - 6.3, ENC_Y + 7.9, zb, ENC_Z + 4.2),
                   block(xb - ENC_POST_T, 16.0, ENC_Y - 6.3, ENC_Y + 7.9, zb, zb + 2.5))
     holes = [moved(cyl_x(PILOT_R, 12.0), _T(xb, ENC_Y + ENC_HOLE_DY, ENC_Z + s * ENC_HOLE_DZ))
              for s in (-1, 1)]
-    return bsub(bunion(ped, shell, column, bsub(post, *holes)), pocket, hollow)
+    bore = moved(cyl_x(BRG_SHOULDER_R, 20.0), _T(32.0))             # coupler
+    return bsub(bunion(ped, wing, *posts, bsub(post, *holes)), bore, *pilots)
 
 
 # Starboard foot with the hook pocket (owner, 2026-12-27: "Create a pocket in the bottom panel to
@@ -675,7 +686,7 @@ def winch_hardware():
                 moved(cyl_x(2.08, 1.17), _T(ENC_BOARD[1] + 0.585, y, z)))]),
         "keeper bar": block(-24.0, 25.5, -3.5, 12.0, KEEPER_TOP_Z, KEEPER_TOP_Z + 1.0),
         "servo": bunion(block(29.4, 56.9, -5.71, 17.29, -6.0, 6.0),
-                        block(34.9, 36.4, SERVO_Y0, SERVO_Y0 + 32.0, -6.0, 6.0),
+                        block(SERVO_EAR_X, 36.4, SERVO_Y0, SERVO_Y0 + 32.0, -6.0, 6.0),
                         disc_x(4.5, 28.4, 29.5), disc_x(SPLINE_BORE_D / 2, *SPLINE_X)),
     }
 

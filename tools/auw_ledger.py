@@ -171,12 +171,13 @@ BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
 # PR 341 (not called here: it takes minutes).  Payload stowed in the hook recess under the
 # fairlead, box centre 1.5 in below the belly (ESTIMATE).
 # The servo, the solenoid and the two pedestals sit off the axle: centers from
-# winch_packaging_fit.ELEMENTS_SPEC and the pedestal mesh centroids (2026-12-26).
-WINCH_SERVO_ST = ((X_CL - 40.9, 364.3, 119.0), "winch_packaging_fit STS3032 box center")
-WINCH_SOL_ST = ((X_CL + 18.0, 391.2, 115.1), "generate_cargo_mounts solenoid body center")
-WINCH_ENC_ST = ((X_CL - 5.9, 360.5, 103.0), "generate_cargo_mounts encoder board center")
-WINCH_PED_PORT = (X_CL - 31.1, 361.2, 104.3)
-WINCH_PED_STBD = (X_CL + 19.0, 372.9, 105.1)
+# winch_packaging_fit.ELEMENTS_SPEC and the pedestal mesh centroids (2026-12-26).  Sides put right
+# 2027-01-02: servo and its foot to PORT, solenoid and hook pocket to starboard, as drawn.
+WINCH_SERVO_ST = ((X_CL + 43.2, 362.3, 119.0), "generate_cargo_mounts STS3032 body center")
+WINCH_SOL_ST = ((X_CL - 18.0, 391.2, 115.1), "generate_cargo_mounts solenoid body center")
+WINCH_ENC_ST = ((X_CL + 5.9, 360.5, 103.0), "generate_cargo_mounts encoder board center")
+WINCH_PED_PORT = (X_CL + 20.6, 359.9, 106.0)
+WINCH_PED_STBD = (X_CL - 19.0, 372.9, 105.1)
 WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
 FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 95.5),
                "fairlead on the belly panel under the tilt pivot, centreline (owner 2026-12-20)")
@@ -363,6 +364,7 @@ INSTALLED: dict[str, tuple[int, Any]] = {
     "SCREW-440-WINCH-FOOT": (4, ((X_CL + 19.2, 377.5, 91.0), "generate_cargo_mounts STOW_SCREWS")),
     "ENC-AK7455-SPOOL": (1, WINCH_ENC_ST),
     "SCREW-256-ENC": (2, WINCH_ENC_ST),
+    "SCREW-256-SERVO": (4, WINCH_SERVO_ST),
     "MAG-RING-WINCH": (1, WINCH_ST),
     "FET-AO3400": (1, WINCH_ST),
     "DIODE-SS34": (1, WINCH_ST),

@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 89606109.625269,
-   "T_W": 0.898112,
+   "I_pitch_gmm2": 89586311.915677,
+   "T_W": 0.898823,
    "cg": [
-    -0.031997,
-    349.068521,
-    154.060446
+    0.160568,
+    349.051154,
+    154.10595
    ],
-   "k_pitch_mm": 113.411716,
-   "mass_g": 6966.614534
+   "k_pitch_mm": 113.444046,
+   "mass_g": 6961.105982
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 89993561.891934,
-   "T_W": 0.885528,
+   "I_pitch_gmm2": 89973348.739088,
+   "T_W": 0.886219,
    "cg": [
-    -0.031549,
-    348.643012,
-    154.550002
+    0.158316,
+    348.625556,
+    154.59525
    ],
-   "k_pitch_mm": 112.857584,
-   "mass_g": 7065.614534
+   "k_pitch_mm": 112.888924,
+   "mass_g": 7060.105982
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87456151.352895,
-   "T_W": 0.914895,
+   "I_pitch_gmm2": 87433749.612254,
+   "T_W": 0.915633,
    "cg": [
-    -0.032595,
-    348.949544,
-    157.987413
+    0.163571,
+    348.931756,
+    158.036935
    ],
-   "k_pitch_mm": 113.084939,
-   "mass_g": 6838.814534
+   "k_pitch_mm": 113.11602,
+   "mass_g": 6833.305982
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94733534.637385,
-   "T_W": 0.912353,
+   "I_pitch_gmm2": 94708636.04607,
+   "T_W": 0.913086,
    "cg": [
-    -0.032504,
-    340.913915,
-    158.261145
+    0.163116,
+    340.889716,
+    158.310749
    ],
-   "k_pitch_mm": 117.532264,
-   "mass_g": 6857.874534
+   "k_pitch_mm": 117.564044,
+   "mass_g": 6852.365982
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094734,
-  "I_lbm_in2": 323.721036,
+  "I_kg_m2": 0.094709,
+  "I_lbm_in2": 323.635954,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.627255
+  "k_pitch_in": 4.628506
  },
  "rows_hover": [
   {
@@ -285,19 +285,19 @@
   },
   {
    "cg": [
-    -31.1,
-    361.2,
-    104.3
+    20.6,
+    359.9,
+    106.0
    ],
    "kind": "PRINT",
-   "mass_g": 18.36,
+   "mass_g": 11.26,
    "name": "cargo_winch_pedestal_port",
    "ref": "PRINT-CARGO-WINCH-PEDESTAL-PORT",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station S7 2026-12-26: mesh centroid at the winch station"
   },
   {
    "cg": [
-    19.0,
+    -19.0,
     372.9,
     105.1
    ],
@@ -1149,19 +1149,19 @@
   },
   {
    "cg": [
-    -40.9,
-    364.3,
+    43.2,
+    362.3,
     119.0
    ],
    "kind": "BOM",
    "mass_g": 20.6,
    "name": "STS3032-WINCH",
    "ref": "STS3032-WINCH",
-   "source": "BOM Unit_Mass_g; winch_packaging_fit STS3032 box center"
+   "source": "BOM Unit_Mass_g; generate_cargo_mounts STS3032 body center"
   },
   {
    "cg": [
-    18.0,
+    -18.0,
     391.2,
     115.1
    ],
@@ -1389,7 +1389,7 @@
   },
   {
    "cg": [
-    -5.9,
+    5.9,
     360.5,
     103.0
    ],
@@ -1401,7 +1401,7 @@
   },
   {
    "cg": [
-    -5.9,
+    5.9,
     360.5,
     103.0
    ],
@@ -1410,6 +1410,18 @@
    "name": "SCREW-256-ENC",
    "ref": "SCREW-256-ENC",
    "source": "BOM Unit_Mass_g; generate_cargo_mounts encoder board center"
+  },
+  {
+   "cg": [
+    43.2,
+    362.3,
+    119.0
+   ],
+   "kind": "BOM",
+   "mass_g": 1.6,
+   "name": "SCREW-256-SERVO",
+   "ref": "SCREW-256-SERVO",
+   "source": "BOM Unit_Mass_g; generate_cargo_mounts STS3032 body center"
   },
   {
    "cg": [
@@ -3033,10 +3045,10 @@
   }
  ],
  "subtotals_hover_g": {
-  "BOM": 2380.716857,
+  "BOM": 2382.316857,
   "GAP": 465.6984,
   "NACELLE": 2104.088945,
-  "PRINT": 1888.310332
+  "PRINT": 1881.201779
  },
  "thrust_gf": 6256.8,
  "unclassified": []

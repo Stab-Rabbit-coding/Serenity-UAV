@@ -2464,7 +2464,7 @@
       "archived": false
     },
     "airframe/stls/coupons/belly_panel_mark_coupon.stl": {
-      "description": "STL mesh \u2014 header: OpenSCAD Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "structural"
@@ -11646,7 +11646,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (295 items)",
+      "description": "Bill of materials, CSV (296 items)",
       "tags": [
         "bom",
         "specification"
@@ -12864,6 +12864,13 @@
       "archived": false
     },
     "docs/figures/belly_panel_mark.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/belly_panel_way_out.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -18901,6 +18908,14 @@
       ],
       "archived": false
     },
+    "tools/belly_panel_way_out.py": {
+      "description": "belly_panel_way_out.py -- can the belly panel, with the winch and Cargo Observer on it, come out",
+      "tags": [
+        "build-tooling",
+        "security"
+      ],
+      "archived": false
+    },
     "tools/bhd02_option_study.py": {
       "description": "BHD-02 option study: geometry and loads for the three owner decisions.",
       "tags": [
@@ -20965,6 +20980,13 @@
       ],
       "archived": false
     },
+    "tools/tests/test_winch_port_foot.py": {
+      "description": "The winch's port foot: it holds the servo by its ears, stays inside the shapes that the belly",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/theme_n_od_briefs.py": {
       "description": "theme_n_od_briefs.py -- numbers and figures for the Theme N Owner Decision Briefs (2026-11-21).",
       "tags": [
@@ -21480,6 +21502,7 @@
       "docs/figures/battery_bay_twin_tray.png",
       "docs/figures/belly_panel_fastener_fit.png",
       "docs/figures/belly_panel_mark.png",
+      "docs/figures/belly_panel_way_out.png",
       "docs/figures/brief_g_esc_pivot.png",
       "docs/figures/brief_h1_six_checks.png",
       "docs/figures/brief_h2_fit.json",
@@ -22396,6 +22419,7 @@
       "graphical-build-guide/flight-phases/WBS.md",
       "tools/TOOL_REFERENCE.md",
       "tools/add_landing_gear_bosses.py",
+      "tools/belly_panel_way_out.py",
       "tools/build_landing_gear_views.py",
       "tools/cargo_bay_mounts_check.py",
       "tools/cargo_bulkhead_context.py",
@@ -25942,6 +25966,7 @@
       "tools/bay_a_way_out.py",
       "tools/belly_panel_fastener_fit.py",
       "tools/belly_panel_fastener_load.py",
+      "tools/belly_panel_way_out.py",
       "tools/bhd02_option_study.py",
       "tools/bhd10_aft_strip_options.py",
       "tools/blender_drawing_views.py",
@@ -26221,6 +26246,7 @@
       "tools/tests/test_wbs_burndown.py",
       "tools/tests/test_wbs_issue_sync.py",
       "tools/tests/test_winch_foot_pocket.py",
+      "tools/tests/test_winch_port_foot.py",
       "tools/theme_n_od_briefs.py",
       "tools/tile_drawings_letter.py",
       "tools/tilt_actuator_options.py",

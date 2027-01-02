@@ -17,7 +17,8 @@ Checks
      gasket line load; the bow must leave the gasket squeezed at mid-span.  Bow per side is on
      the panel only; the frame is taken as rigid.
 
-Stated limits: hull interior, wiring and hands are not modelled in check 3.  Elastic, static,
+Stated limits: check 3 clears the frame lands only; tools/belly_panel_way_out.py checks the hull
+walls and sets the removal steps.  Wiring and hands are not modelled.  Elastic, static,
 isotropic with the ASSUMED build-axis knockdown of tools/fdm_materials.py.  Bench pull test AE9
 closes the strength check, not this tool.
 
@@ -59,8 +60,9 @@ FLOOR = 89.0
 STACK = ((-24, -14.5, 109, 135, 342.5, 370.5), (-14.7, -11, 104, 134, 341.5, 371.5),
          (-11, 19, 106, 132, 343.5, 369.5), (19, 25.5, 109, 135, 344.5, 385),
          (-24, 25.5, 135, 136, 353, 368.5), (-24.1, -7, 112.3, 134.6, 368.5, 391),
-         (-26, -10, 108.9, 121.6, 376.7, 407.5), (25, 56.9, 113, 125, 348.3, 380.3),  # servo
-         (-24, 25.5, 89, 109, 331, 391), (-14, 14, 89, 101, 325, 353.5),  # plinth (solid), recess
+         (-26, -10, 108.9, 121.6, 376.7, 407.5), (25, 56.9, 113, 125, 345.04, 379.54),  # servo
+         (-24, 25.5, 89, 109, 331, 391), (15, 29, 89, 93, 336.5, 376.5),  # plinth, port foot
+         (-14, 14, 89, 101, 325, 353.5),  # recess
          (-5, 15, 94, 155, 372, 422), (-11, 21, 94, 96, 386, 422),    # Observer and foot
          (-30.7, -1.1, 89, 91.5, 332.4, 371), (-37.1, -1.1, 89, 91.5, 371, 408),   # hook pocket
          (-30.7, -10, 89, 96.6, 345.6, 371), (-37.1, -6.1, 89, 100.6, 371, 408.1),
