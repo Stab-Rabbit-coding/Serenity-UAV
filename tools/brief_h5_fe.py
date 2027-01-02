@@ -162,7 +162,12 @@ def brick() -> tuple[np.ndarray, np.ndarray]:
     return k[:24, :24] - k[:24, 24:] @ rec, d @ (bmat(np.zeros(3))[:, :24])
 
 
-def solve(v: np.ndarray, led: dict) -> dict:
+def solve(v: np.ndarray, led: dict, shell: tuple[float, float] = (0.22, 85.0),
+          packs_seated: bool = True, look: tuple[float, float, float] = (160.0, 300.0, 195.0)
+          ) -> dict:
+    """shell: share of the hull print forward of the first section, and its Y.  packs_seated: the
+    packs push on the tray seats; False when they are forward of the section.  look: Y from, Y to
+    and Z from of the region that is read out."""
     v = v.copy()
     fill = nd.binary_fill_holes(v[:, 0])
     v[:, 0] |= fill                                         # stiff forward plate
@@ -186,9 +191,10 @@ def solve(v: np.ndarray, led: dict) -> dict:
     free = np.repeat(pos[:, 1] < Y[-1] + DY / 2 - 0.1, 3)
     kk = kk[free][:, free]
     rows = led["rows_hover"]
-    it = [(r["mass_g"], r["cg"]) for r in rows if not r["ref"].startswith("BATT-6S")
+    it = [(r["mass_g"], r["cg"]) for r in rows
+          if not (packs_seated and r["ref"].startswith("BATT-6S"))
           and r["ref"] != "PRINT-HEAD-CARGO-ONEPIECE"]
-    it.append((655.4 * 0.22, [0.0, 85.0, 212.0]))           # shell forward of Y 147, by length
+    it.append((655.4 * shell[0], [0.0, shell[1], 212.0]))   # shell forward of Y 147, by length
     y_f = Y[0]
     fore = [(m, np.array(c)) for m, c in it if c[1] < y_f]
     m_f = sum(m for m, _ in fore)
@@ -219,7 +225,7 @@ def solve(v: np.ndarray, led: dict) -> dict:
     t0 = time.time()
     direct.factorize(upper)
     print(f"{kk.shape[0]} unknowns, factorized in {time.time() - t0:.0f} s", flush=True)
-    bay = (Y[ej] > 160) & (Y[ej] < 300) & (Z[ek] > 195)
+    bay = (Y[ej] > look[0]) & (Y[ej] < look[1]) & (Z[ek] > look[2])
     for case, way in (("down", [0, 0, -1.0]), ("side", [1.0, 0, 0]),
                       ("nose_on", [0, 1.0, 0])):
         d_ = np.array(way)
@@ -228,7 +234,8 @@ def solve(v: np.ndarray, led: dict) -> dict:
             f[plate] += plate_load(N_ULT * aft_m * d_, aft_c)
         else:
             f[plate] += plate_load(N_ULT * m_f * d_, c_f)
-            f[seat] += N_ULT * b.PACKS_G * d_ / len(seat)
+            if packs_seated:
+                f[seat] += N_ULT * b.PACKS_G * d_ / len(seat)
         u = np.zeros(3 * n)
         u[free] = direct.solve(upper, f.ravel()[free])
         resid = np.linalg.norm(kk @ u[free] - f.ravel()[free]) / np.linalg.norm(f)
@@ -239,7 +246,8 @@ def solve(v: np.ndarray, led: dict) -> dict:
         g = np.argmax(np.where(Y[ej] > 160, vm, 0))
         res[case] = {"p995": float(np.percentile(vm[bay], 99.5)), "max": float(vm[bay].max()),
                      "p95": float(np.percentile(vm[bay], 95)),
-                     "p995_fwd": float(np.percentile(vm[bay & (Y[ej] < 250)], 99.5)),
+                     "p995_fwd": float(np.percentile(
+                         vm[bay & (Y[ej] < np.mean(look[:2]) + 20)], 99.5)),
                      "p995_all": float(np.percentile(vm[Y[ej] > 160], 99.5)),
                      "worst_at": [float(X[ei[g]]), float(Y[ej[g]]), float(Z[ek[g]]), float(vm[g])],
                      "at": [float(X[ei[w]]), float(Y[ej[w]]), float(Z[ek[w]])],

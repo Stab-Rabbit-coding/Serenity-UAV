@@ -44,6 +44,7 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from belly_panel_fastener_load import F_LINE_BREAK, per_fastener  # noqa: E402
+import hull_datums as hd  # noqa: E402
 from fdm_materials import design  # noqa: E402
 
 IN = 25.4
@@ -55,18 +56,22 @@ HOLE = 0.315 * IN                        # frame hole, maximum
 REC_G = 0.21 * 453.592 / 100.0           # g each
 # Layout: tools/cargo_duct_layout_fit.py PANEL_X, PANEL_EDGE and its placed winch stack
 PANEL_X, LAND = 47.5, 8.0
-FLOOR = 89.0
-# Everything that leaves with the panel: (X0, X1, Z0, Z1, Y0, Y1)
-STACK = ((-24, -14.5, 109, 135, 342.5, 370.5), (-14.7, -11, 104, 134, 341.5, 371.5),
-         (-11, 19, 106, 132, 343.5, 369.5), (19, 25.5, 109, 135, 344.5, 385),
-         (-24, 25.5, 135, 136, 353, 368.5), (-24.1, -7, 112.3, 134.6, 368.5, 391),
-         (-26, -10, 108.9, 121.6, 376.7, 407.5), (25, 56.9, 113, 125, 345.04, 379.54),  # servo
-         (-24, 25.5, 89, 109, 331, 391), (15, 29, 89, 93, 336.5, 376.5),  # plinth, port foot
-         (-14, 14, 89, 101, 325, 353.5),  # recess
-         (-5, 15, 94, 155, 372, 422), (-11, 21, 94, 96, 386, 422),    # Observer and foot
-         (-30.7, -1.1, 89, 91.5, 332.4, 371), (-37.1, -1.1, 89, 91.5, 371, 408),   # hook pocket
-         (-30.7, -10, 89, 96.6, 345.6, 371), (-37.1, -6.1, 89, 100.6, 371, 408.1),
-         (-37.2, -7.1, 100.6, 104, 399.8, 408.2))                         # and its aft nuts
+# Panel heights.  The outside is the canonical belly (owner 2027-01-02); the edge laps under the
+# hull's land with the squeezed gasket between them.
+OUT_Z, IN_Z = hd.BELLY_Z, hd.PANEL_IN_Z
+# Everything that leaves with the panel, Z above its inside face: (X0, X1, Z0, Z1, Y0, Y1)
+STACK_UP = (
+    (-24, -14.5, 20, 46, 342.5, 370.5), (-14.7, -11, 15, 45, 341.5, 371.5),
+    (-11, 19, 17, 43, 343.5, 369.5), (19, 25.5, 20, 46, 344.5, 385),
+    (-24, 25.5, 46, 47, 353, 368.5), (-24.1, -7, 23.3, 45.6, 368.5, 391),
+    (-26, -10, 19.9, 32.6, 376.7, 407.5), (25, 56.9, 24, 36, 345.04, 379.54),     # servo
+    (-24, 25.5, 0, 20, 331, 391), (15, 29, 0, 4, 336.5, 376.5),       # plinth, port foot
+    (-14, 14, 0, 12, 325, 353.5),                                     # recess
+    (-5, 15, 0, 61, 372, 422), (-11, 21, 0, 2, 386, 422),             # Observer and foot
+    (-30.7, -1.1, 0, 2.5, 332.4, 371), (-37.1, -1.1, 0, 2.5, 371, 408),           # hook pocket
+    (-30.7, -10, 0, 7.6, 345.6, 371), (-37.1, -6.1, 0, 11.6, 371, 408.1),
+    (-37.2, -7.1, 11.6, 15, 399.8, 408.2))                            # and its aft nuts
+STACK = tuple((b[0], b[1], b[2] + IN_Z, b[3] + IN_Z, b[4], b[5]) for b in STACK_UP)
 OPEN_Y = (298.0, 424.0)
 # Side fasteners, Y; three more on each end land.  None on the port land beside the servo and
 # none on the starboard land beside the Observer: either one there raises the tilt to 42 deg.
@@ -81,6 +86,9 @@ SQUEEZE, SQUEEZE_MIN = 0.25, 0.10        # at the fastener; least allowed at mid
 GASKET_T = 0.125 * IN                    # mm, free thickness
 EDGE_W = 14.0                            # mm of panel edge that bends with the gasket
 FRAME_T = 4.0                            # mm, land thickness proposed at each receptacle
+EDGE_T = 4.0                             # mm, panel edge (check 4)
+LAND_LO = OUT_Z + EDGE_T + (1.0 - SQUEEZE) * GASKET_T      # underside of the hull's land
+LAND_HI = LAND_LO + FRAME_T
 
 
 def land_needed() -> float:
@@ -101,8 +109,10 @@ def panel_edge_thickness() -> tuple[float, float]:
 
 
 def plate():
-    lo = FLOOR - FRAME_T
-    return [box(-24, lo - 2.0, 24, FLOOR), box(-PANEL_X, lo - 2.0, PANEL_X, lo - 0.5)]
+    """Section of the panel: skin flush with the belly, thicker along both edges."""
+    half, rib = PANEL_X - 0.5, PANEL_X - EDGE_W
+    return [box(-half, OUT_Z, half, IN_Z), box(-half, OUT_Z, -rib, OUT_Z + EDGE_T),
+            box(rib, OUT_Z, half, OUT_Z + EDGE_T)]
 
 
 def slices(port=PORT_Y, stbd=STBD_Y) -> list[tuple]:
@@ -130,11 +140,11 @@ def past_the_ends() -> list[tuple]:
 
 def removal(cap: int, layout: list[tuple]) -> list[tuple[int, int, int]] | None:
     """Breadth-first path (dx, dz mm, tilt deg), tilt no more than `cap`, clear at every station."""
-    lo, items = FLOOR - FRAME_T, []
+    lo, items = LAND_LO, []
     for sec, hs, hp in layout:
-        land = unary_union([box(-90, lo, CLEAR - hs, FLOOR), box(hp - CLEAR, lo, 90, FLOOR)])
+        land = unary_union([box(-90, lo, CLEAR - hs, LAND_HI), box(hp - CLEAR, lo, 90, LAND_HI)])
         prepare(land)
-        items.append(({t: affinity.rotate(sec, t, origin=(0, FLOOR))
+        items.append(({t: affinity.rotate(sec, t, origin=(0, IN_Z))
                        for t in range(-9, cap + 1, 3)}, land))
     start = (0, 0, 0)
     back: dict[tuple[int, int, int], tuple[int, int, int] | None] = {start: None}
@@ -172,18 +182,18 @@ def figure(path: str, steps: list[tuple[int, int, int]]) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 4, figsize=(15, 5.6), sharey=True)
-    lo, half = FLOOR - FRAME_T, PANEL_X - LAND
+    lo, half = LAND_LO, PANEL_X - LAND
     whole = unary_union([box(b[0], b[2], b[1], b[3]) for b in STACK] + plate())
     drop = next(i for i, p in enumerate(steps) if p[2] > 0) - 1
     full = next(i for i, p in enumerate(steps) if p[2] == max(q[2] for q in steps))
     for k, (ax, i) in enumerate(zip(axes, (0, drop, full, len(steps) - 1))):
         x, z, t = steps[i]
-        g = affinity.translate(affinity.rotate(whole, t, origin=(0, FLOOR)), x, z)
+        g = affinity.translate(affinity.rotate(whole, t, origin=(0, IN_Z)), x, z)
         for p in getattr(g, "geoms", [g]):
             ax.fill(*[[c / IN for c in v] for v in p.exterior.xy], color="#5b8fb9")
         for s in (-1, 1):
             xs = sorted((s * half / IN, s * 70.0 / IN))
-            ax.fill_between(xs, lo / IN, FLOOR / IN, color="#444")
+            ax.fill_between(xs, lo / IN, LAND_HI / IN, color="#444")
         ax.set_title(f"{k + 1}. tilt {t} deg, lowered {-z / IN:.1f} in")
         ax.set_aspect("equal")
         ax.set_xlabel("X, in (starboard - / port +)")

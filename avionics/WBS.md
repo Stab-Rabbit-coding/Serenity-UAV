@@ -509,7 +509,7 @@ reopen §1.2a.4.
     8 mm** fits under each cup centred 4 mm aft of the station (X -135 / -205, Y 96), 1 mm to the
     skin, 2 mm to the battery-cradle aft hanger and the aft-node cable zone; O30 does not fit.
     **CHANGED 2026-12-29 (owner): u-blox SAM-M10Q [REF-SENSOR-077]** replaces the antenna and the MAX-M10S. It sits
-    in the roof on a 1 in board, wired to the isolated CAN-FD board; both boards are still to be drawn. The O28 check used the retired cradle; the puck now lands in the N2/N4 hangers. The free
+    at the roof edge (2027-01-02, tilted 28.5 deg, hung from a lid on four corner pins) on a 1 in board, wired to the isolated CAN-FD board; both boards are still to be drawn. The O28 check used the retired cradle; the puck now lands in the N2/N4 hangers. The free
     place is between the aft nodes, 8 x 34 x 24 mm each (`tools/gps_seat_fit.py`, WBS GPS-SEAT in `airframe/fuselage-mid`).
     - [ ] Owner chose an **isolated** puck (ISOW1044 on the CAN-FD board). Prove it fits: ISOW1044
         SOIC-20W + its own §13.1 4 mm bubble + MSPM0G3518 (the GPS module sits apart, 2026-12-29) + OPTIGA Trust M + LDO +

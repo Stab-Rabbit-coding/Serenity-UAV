@@ -101,7 +101,9 @@ AFT_NODE = (11.1, 36.2, 379.0, 424.0, 161.4, 225.9)
 AFT_HANGER = ((36.2, 41.3, 417.0, 424.0, 161.4, 173.0),   # lock screw block
               (36.2, 45.5, 379.0, 384.1, 195.0, 225.9),   # forward hanger
               (36.2, 45.5, 418.9, 424.0, 192.0, 225.9),   # aft hanger
-              (36.2, 45.5, 379.0, 424.0, 221.9, 225.9))   # feet under the antenna cup
+              (36.2, 45.5, 379.0, 424.0, 221.9, 225.9))   # feet under the roof ribs
+# GPS board, module and its solder side at the port roof edge (generate_roof_rebuild.board())
+GPS_BOX = (21.7, 44.7, 349.5, 374.9, 220.2, 238.7)
 # 50 x 58 board (Rev U4, 2026-12-27; was 46 x 58) plus its open mount frame
 OBSERVER_EDGE = (20.0, 54.0, 62.0)
 # The Rev U4 top tab (2026-12-28) was withdrawn the same day: the board stays 50 x 58 mm.
@@ -209,8 +211,10 @@ def wall_meshes():
     if not hull.is_watertight or not hull.volume > 0.0:
         raise SystemExit("head+cargo hull mesh is not a closed solid")
     skins = [hull]
-    skins += [trimesh.load(os.path.join(FS, "cargo", f))
-              for f in ("cargo_door_port.stl", "cargo_door_stbd.stl")]
+    # The belly panel, flush with the canonical belly.  Until 2027-01-02 the retired cargo doors
+    # closed the bay here, and their ribs (Z 89) were read as the belly.
+    skins.append(trimesh.creation.box(
+        bounds=[[-50.5, 307.7, hd.BELLY_Z], [50.5, 413.7, hd.PANEL_IN_Z]]))
     skins.append(trimesh.load(os.path.join(FS, "cargo_middle_splice_collar.stl")))
     for f in ("wing_root_flange_port.stl", "wing_root_flange_stbd.stl"):
         skins.append(trimesh.load(os.path.join(FS, f)))
@@ -334,6 +338,9 @@ def kept_boxes() -> list[Box]:
             out.append(Box(f"hanger {name[5:7]} {k + 1}", x0, x1, *b[2:], "kept"))
     for name, x0, x1 in (("brake guide", 34.8, 50.2), ("brake guide (stbd)", -50.2, -34.8)):
         out.append(Box(name, x0, x1, 375.4, 392.5, 169.0, 195.1, "kept"))
+    for name, side in (("GPS", 1), ("GPS (stbd)", -1)):     # bounds of the tilted board and module
+        x0, x1 = sorted((side * GPS_BOX[0], side * GPS_BOX[1]))
+        out.append(Box(name, x0, x1, *GPS_BOX[2:], "kept"))
     return out
 
 

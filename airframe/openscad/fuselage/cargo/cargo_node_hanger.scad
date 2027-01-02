@@ -11,10 +11,11 @@
 // carrier then slides up between two hangers and one #2-56 screw, driven from below through the
 // belly panel opening, locks it.  Station: tools/cargo_duct_layout_fit.py (node N2 / node N4).
 //
-// The hangers hang from the 3 mm floor of the dorsal antenna cup at X +-35, Y 397.7 (underside
-// Z 226).  Their screws go in from inside the cup, under the antenna, into nuts.  No insert and no
-// thread in plastic, so no insert pull-out allowable is needed.  The cup's middle stays open for
-// the antenna connector.  If GPS-ANT moves the antenna to the bow, the cup floor must stay.
+// The hangers bolt to two ribs under the canonical roof skin (underside Z 226, drawn by
+// tools/generate_roof_rebuild.py; until 2027-01-02 they hung from the antenna cup floors).  Their
+// #2-56 x 1/4 in socket head screws go up from below, heads in the hex pockets of the feet, into
+// nuts slid into the ribs.  No insert and no thread in plastic, so no insert pull-out allowable is
+// needed, and no screw shows on the roof.
 //
 // PART: "carrier", "hanger_fwd", "hanger_aft" = print parts; "assembly" = N2 (starboard).
 // SIDE: -1 starboard (N2), +1 port (N4, the mirror image).
@@ -37,7 +38,7 @@ STACK = 1.6 + 3.81 + 9.0;             // cape PCB, TSM-DV strip body, PB2-I (cal
 XP0 = 30.4; TP = 2.0;                 // carrier inboard face |X|, thickness
 SO = 4.8;                             // post height: over the side-entry connectors (4.25), and
                                       // 2 mm left to the Flight Engineer logic module
-CUP = [35.0, 397.7]; ZC = 225.9;      // antenna cup centre, top of the foot (cup floor underside 226.0)
+ZC = 225.9;                           // top of the foot (roof rib underside 226.0)
 ZT = 222.0;                           // top of carrier, bottom of the feet
 SLIP = 0.25;                          // carrier in groove, per side
 RY = [381.0, 422.0];                  // carrier edges
@@ -114,12 +115,12 @@ module hanger(s) {
             } else
                 span(outer, s, 5.0) polygon([[XP0 + TP + 0.7, ZB + 1], [XF, ZB + 1], [XF, ZF], [42.5, 209],
                                              [SX[1] + 3.5, ZT + 0.5], [SX[1] + 3.5, ZC - 1], [XP0 + TP + 0.7, ZC - 1]]);
-            // foot under the cup floor, reaches the screws
+            // foot under the roof rib, reaches the screws
             span(outer, s, abs(yy - outer) + 4) translate([SX[0] - 4, ZT]) square([SX[1] - SX[0] + 8, ZC - ZT]);
         }
         // foot lightening between the screws, clear of the upright
         translate([SX[0] + 4.5, s > 0 ? outer + 7.5 : yy + 0.5, ZT - 1]) cube([SX[1] - SX[0] - 9, s > 0 ? 1.5 : 9.5, 6]);
-        // the roof falls away aft and outboard of the cup
+        // the roof falls away aft and outboard
         if (s < 0) translate([0, 0, ZT]) linear_extrude(20)
             polygon([[47.6, 402], [42.6, 413.5], [38.4, 420], [38.4, 430], [60, 430], [60, 402]]);
         // groove

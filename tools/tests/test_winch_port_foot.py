@@ -17,7 +17,9 @@ CARGO = ROOT / "airframe/stls/fuselage/cargo"
 sys.path[:0] = [str(ROOT / "tools"), str(CARGO)]
 import belly_panel_fastener_fit as panel  # noqa: E402
 import belly_panel_way_out as way  # noqa: E402
+import cargo_hook_stow_fit as stow  # noqa: E402
 import generate_cargo_mounts as g  # noqa: E402
+import hull_datums as hd  # noqa: E402
 
 
 def box(b, grow=0.0):
@@ -56,6 +58,14 @@ class WinchPortFoot(unittest.TestCase):
             out = trimesh.boolean.difference([in_hull_frame(mesh), stack])
             with self.subTest(name):
                 self.assertLess(float(out.volume), 0.5)
+
+    def test_panel_is_flush_with_the_canonical_belly(self):
+        """Owner 2027-01-02: no inset.  The old height (Z 87) came from the retired cargo doors."""
+        self.assertEqual(min(p.bounds[1] for p in panel.plate()), hd.BELLY_Z)
+        self.assertEqual(stow.BELLY_Z, hd.BELLY_Z)
+        self.assertEqual(g.AXLE_Z, hd.WINCH_AXLE_Z)
+        observer = trimesh.load(CARGO / "cargo_observer_mount.stl")
+        self.assertAlmostEqual(float(observer.bounds[0][2]), hd.PANEL_IN_Z, places=3)
 
     def test_clear_of_bought_parts_and_hull(self):
         for name, mesh in self.hardware.items():

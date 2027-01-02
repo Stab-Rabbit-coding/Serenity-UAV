@@ -40,16 +40,20 @@ from shapely.geometry import Polygon, box as sbox
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hull_datums as hd  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 HULL_TAR = ROOT / "airframe/stls/fuselage/head_cargo_shell24_2mm_merged.stl.tar.gz"
 SLICE_MM = 2.0
 CLEARANCE_MM = 1.0
 #: H1-B station (owner 2026-12-19): the winch sits on the belly service panel, drum on the
-#: centreline at Y 356.5 with its axle at Z 119.0 over the belly at Z 89.0, line to the fairlead
-#: under the tilt pivot.  Numbers from tools/cargo_duct_layout_fit.py evaluate() (winch_boxes,
-#: WINCH_Y) on main after PR 341; not imported because that run takes minutes.
+#: centreline at Y 356.5 with its axle 30 mm over the panel, whose outside is the canonical
+#: belly, line to the fairlead under the tilt pivot.  Numbers from
+#: tools/cargo_duct_layout_fit.py evaluate() (winch_boxes, WINCH_Y) on main after PR 341; not
+#: imported because that run takes minutes.
 HOIST_Y = 356.5
-AXLE_Z = 119.0
+AXLE_Z = hd.WINCH_AXLE_Z
 #: S7 2026-12-20 FINDING: on the centreline the mirrored servo's outboard end (X -59..-66.5,
 #: Z 108-123, Y 370-386) cuts the starboard lower wall, up to 0.05 in2 (31 mm2) per slice; no
 #: Y 346-362 or Z 119-131 clears it.  A 7.5 mm (0.30 in) shift to port clears the hull and every

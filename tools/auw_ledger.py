@@ -167,23 +167,25 @@ FE_ST = ((0.4, 358.4, 188.6), "cargo_duct_layout_fit Flight Engineer modules, 77
 BATT_ST = ((clf.BATT_XC, clf.BATT_Y0 + clf.BATT_L / 2,
             0.5 * (clf.BATT_Z0 + clf.BATT_Z1)), "cargo_layout_fit BATT_*")
 # H1-B (owner 2026-12-19): winch on the belly panel, fairlead under the tilt pivot.  Drum axis
-# Z 119.0 over belly Z 89.0 at WINCH_Y 356.5: cargo_duct_layout_fit.evaluate() on main after
-# PR 341 (not called here: it takes minutes).  Payload stowed in the hook recess under the
-# fairlead, box centre 1.5 in below the belly (ESTIMATE).
+# 30 mm over the panel, whose outside is the canonical belly (hull_datums.WINCH_AXLE_Z).
+# Payload stowed in the hook recess under the fairlead, 1.5 in below the belly (ESTIMATE).
 # The servo, the solenoid and the two pedestals sit off the axle: centers from
 # winch_packaging_fit.ELEMENTS_SPEC and the pedestal mesh centroids (2026-12-26).  Sides put right
 # 2027-01-02: servo and its foot to PORT, solenoid and hook pocket to starboard, as drawn.
-WINCH_SERVO_ST = ((X_CL + 43.2, 362.3, 119.0), "generate_cargo_mounts STS3032 body center")
-WINCH_SOL_ST = ((X_CL - 18.0, 391.2, 115.1), "generate_cargo_mounts solenoid body center")
-WINCH_ENC_ST = ((X_CL + 5.9, 360.5, 103.0), "generate_cargo_mounts encoder board center")
-WINCH_PED_PORT = (X_CL + 20.6, 359.9, 106.0)
-WINCH_PED_STBD = (X_CL - 19.0, 372.9, 105.1)
-WINCH_ST = ((X_CL, 356.5, 119.0), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
-FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, 95.5),
+WINCH_SERVO_ST = ((X_CL + 43.2, 362.3, hd.WINCH_AXLE_Z),
+                  "generate_cargo_mounts STS3032 body center")
+WINCH_SOL_ST = ((X_CL - 18.0, 391.2, hd.WINCH_AXLE_Z - 3.9),
+                "generate_cargo_mounts solenoid body center")
+WINCH_ENC_ST = ((X_CL + 5.9, 360.5, hd.WINCH_AXLE_Z - 16.0),
+                "generate_cargo_mounts encoder board center")
+WINCH_PED_PORT = (X_CL + 20.6, 359.9, hd.WINCH_AXLE_Z - 13.0)
+WINCH_PED_STBD = (X_CL - 19.0, 372.9, hd.WINCH_AXLE_Z - 13.9)
+WINCH_ST = ((X_CL, 356.5, hd.WINCH_AXLE_Z), "cargo_duct_layout_fit winch on the belly panel (H1-B)")
+FAIRLEAD_ST = ((X_CL, hd.SPAR_Y, hd.PANEL_IN_Z + 6.5),
                "fairlead on the belly panel under the tilt pivot, centreline (owner 2026-12-20)")
-HOOK_ST = ((X_CL, hd.SPAR_Y, 87.0 - 17.0),
+HOOK_ST = ((X_CL, hd.SPAR_Y, hd.BELLY_Z - 17.0),
            "ESTIMATE: hook stowed in the fairlead socket (tools/cargo_hook_fit.py)")
-PAYLOAD_ST = ((X_CL, hd.SPAR_Y, 89.0 - 38.1),
+PAYLOAD_ST = ((X_CL, hd.SPAR_Y, hd.BELLY_Z - 38.1),
               "ESTIMATE: stowed under the fairlead at the tilt pivot (H1-B, KD7)")
 TILT_ST = {"port": ((45.85, 353.3, 181.0), "tilt bracket centroid (placed STL)"),
            "stbd": ((-45.15, 353.3, 181.0), "tilt bracket centroid (placed STL)")}  # R2
@@ -313,6 +315,9 @@ PRINTED = [
      ("st", (X_CL, 259.2, 2.0), "foot station Y_FOOT_FORE (landing_gear_r6_sizing)")),
     ("PRINT-LG-FOOT", "fuselage/landing-gear/lg_r6_common_foot.stl", 2,
      ("st", (X_CL, 457.2, 2.0), "foot station Y_FOOT_AFT + 16.5 mm (Brief H7)")),
+    ("PRINT-GPS-LID", "fuselage/cargo/cargo_gps_lid.stl", 1, "hull"),
+    ("PRINT-GPS-LID", "fuselage/cargo/cargo_gps_lid.stl", 1,
+     ("st", (-36.9, 362.0, 234.7), "mirror of the port mesh centroid")),
     ("PRINT-FPV-BEZEL", "fuselage/cargo/cargo_fpv_bezel.stl", 1,
      ("st", (X_CL, 245.7, 140.0), "ESTIMATE: forward cargo")),
     ("PRINT-DORSAL-ANTENNA-FIN", "fuselage/dorsal_antenna_fin.stl", 1,
@@ -565,6 +570,11 @@ TAIL_SRC = "tail axis, rear-cone layout"  # station source of the tail EDF gap r
 
 # Coverage gaps: installed items with no BOM row.  Stated estimates.
 GAPS = [
+    # Roof back to canonical (owner 2027-01-02, WBS GPS-SEAT): the GPS cups and two retired winch
+    # bosses leave the forward hull; openings, rims and hanger ribs go in.  Booked here until S48.
+    ("Roof rebuild, change to the forward hull", -6.8,
+     ((0.0, 364.5, 224.7), "centroid of the volume change"),
+     "-6,282 mm3 x 1.08 g/cc (tools/generate_roof_rebuild.py --hull) until the S48 recut"),
     # Brief H7 (owner 2026-12-28): the aft gear moved 0.65 in (16.5 mm) aft.  The 11 mm joint tab is
     # part of the forward hull and replaces the 4 mm aft backing plate and the wall it is cut from.
     # Until the hull meshes are recut at S48 the difference is booked here.
@@ -640,10 +650,10 @@ GAPS = [
     # 1 in board, and their isolated CAN-FD boards.  No CAN-FD board exists: 10 g each stays
     # ASSUMED and stands for that board and its leads alone.  Stations: tools/gps_seat_fit.py.
     ("GPS module SAM-M10Q on a 1 in board (port)", 7.0,
-     ((17.8, 390.0, 232.0), "gps_seat_fit nearest flush seat; Z mid height"),
+     ((34.7, 362.1, 231.0), "gps_seat_fit, board and module in the roof edge seat"),
      "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board"),
     ("GPS module SAM-M10Q on a 1 in board (stbd)", 7.0,
-     ((-17.8, 390.0, 232.0), "gps_seat_fit nearest flush seat; Z mid height"),
+     ((-34.7, 362.1, 231.0), "gps_seat_fit, board and module in the roof edge seat"),
      "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board"),
     ("GPS CAN-FD board, isolated (port)", 10.0,
      ((6.0, 398.0, 211.0), "gps_seat_fit RECEIVER_AT, center"),

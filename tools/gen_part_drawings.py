@@ -128,6 +128,7 @@ PRINTED: tuple[tuple[str, str, int], ...] = (
     ("PRINT-CHIN-SHELF", "fuselage/cargo/chin_node_shelf.stl", 1),
     ("PRINT-CHIN-TAIL-BAR", "fuselage/cargo/chin_node_tail_bar.stl", 1),
     ("PRINT-CHIN-TOE", "fuselage/cargo/chin_node_toe.stl", 2),
+    ("PRINT-GPS-LID", "fuselage/cargo/cargo_gps_lid.stl", 2),
     ("PRINT-GPS-RETENTION", "fuselage/cargo/cargo_gps_retention_ring.stl", 1),
     ("PRINT-FPV-BEZEL", "fuselage/cargo/cargo_fpv_bezel.stl", 1),
     ("PRINT-DORSAL-ANTENNA-FIN", "fuselage/dorsal_antenna_fin.stl", 1),
