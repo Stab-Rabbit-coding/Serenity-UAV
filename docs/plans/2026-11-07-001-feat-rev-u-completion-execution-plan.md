@@ -234,13 +234,22 @@ inserts, open mouth.)
   centreline bend radius ≥ 3 × wire OD (the repo's NASA-STD-8739.4A citation; verify the clause, per
   `REFERENCES.md`) at every bend. Both WA-R10 entries closed. −3.
 - Est. 1 / 2 / 3.
-- **Current status (2026-12-15): OPEN on four WBS items.** Route built and WA-R10 closed
-  2026-11-11; `--stage wires` PASS on both pods in the 2026-12-12 closeout checks (S6 below).
-  OD17-JUNC-RETEST and OD17-CFD-BLOCKAGE are closed. Still open in the nacelle WBS:
-  OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST and NAC-64-OD17-BREACH (agent; the breach box stays open
-  although Brief I X3 was built at S4.5), and NAC-64-WIRE-QUAL (owner bench test). Last handoff
-  on S2: `docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md`.
+- **Current status (2027-01-02): CLOSED with carry-over.** Every exit criterion is met: WA-R10 closed
+  (both entries), the routed length is recorded (NAC-64-WIRE-TWIST, 126.2 mm per wire in the spar), and
+  `--stage wires` passed on both pods at PIVOT_Z 104.25 (PR 356, 2026-12-27: NAV OK, LUNE OK); the channel
+  bend is 0.65 in (16.5 mm) centreline against 3 x 0.209 in OD = 0.626 in (15.9 mm).
+  NAC-64-OD17-BREACH is closed (aae0b11; min skin 0.064 in after PR 356). Carried to the physical build
+  block, because each needs the bench rig (rule 7): NAC-64-WIRE-QUAL (owner bench test),
+  NAC-64-WIRE-TWIST's fatigue-life box, and OD17-FALLBACK-CLR, which is acted on only if WIRE-QUAL
+  fails. The nacelle thrust work that reopened Theme N on 2026-12-27 has not changed the feed route;
+  a stator or nozzle change there would re-run `--stage wires`.
 - **History** (newest first):
+    - **Status 2026-12-15:** Route built and WA-R10 closed
+      2026-11-11; `--stage wires` PASS on both pods in the 2026-12-12 closeout checks (S6 below).
+      OD17-JUNC-RETEST and OD17-CFD-BLOCKAGE are closed. Still open in the nacelle WBS:
+      OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST and NAC-64-OD17-BREACH (agent; the breach box stays open
+      although Brief I X3 was built at S4.5), and NAC-64-WIRE-QUAL (owner bench test). Last handoff
+      on S2: `docs/handoffs/2026-11-23-S4-esc-bays-and-od17-breach-brief.md`.
     - **Status 2026-11-23 (S2 audit before Theme N close-out):** OD17-FAIR-BORE closed 2026-11-21 (owner,
       brief C option C1); OD17-FAIR-WALL closed by reference; root mirror of SPAR-20-WIREOD synced. Still
       open in S2: OD17-FALLBACK-CLR, NAC-64-WIRE-TWIST, OD17-JUNC-RETEST, OD17-CFD-BLOCKAGE (agent, after
@@ -262,6 +271,12 @@ inserts, open mouth.)
 - Exit: pivot residual ≤ 0.04 in (1.0 mm); `check_datum_drift.py` PASS; published pods watertight
   and equal in volume to the source render (±0.1 %); `auw_ledger.py --check` PASS. −4.
 - Est. 1 / 1 / 2.
+- **Current status (2027-01-02): CLOSED.** All four named items are closed in the nacelle WBS
+  (NAC-64-PIVOT-RC, NAC-64-GEOM-05, NAC-64-REBAKE, the S3 LG-HOVER-01 recompute of 2026-11-21).
+  Exit re-run on `main` @ 5f333ac: `nacelle_mass_cg_64.py` residual −0.008 in (−0.20 mm), CONVERGED at
+  PIVOT_Z 104.25; `check_datum_drift.py` PASS; `validate_stls.py` 198 of 198 watertight; published pods
+  equal the source render in volume (+0.000 %, both sides); `auw_ledger.py --check` PASS. Carried
+  elsewhere, not S3: the LG-HOVER-01 margin and the 3.0 in gear shortfall (LG-32, Theme G).
 
 **S4 — ESC bays.** Needs OD-3.
 - NAC-64-GEOM-02 (cooling ports), NAC-64-GEOM-03 (ESC covers from the scaled skin → 4 STLs),
@@ -269,13 +284,18 @@ inserts, open mouth.)
   `test_nacelle_esc_service` failures.
 - Exit: `check_nacelle_deps.py --strict-parts` PASS; BOM NOT COVERED −1 row; pytest failures 3 → 1. −3.
 - Est. 1 / 1 / 2.
-- **Current status (2026-12-15): WBS items closed; exit not re-recorded.** NAC-64-GEOM-02 and
-  NAC-64-GEOM-03 are closed in the nacelle WBS, the pod window allowance closed in the 2026-12-14
-  sweep (`docs/handoffs/2026-12-14-S6-sweep-close.md`), and `check_nacelle_deps --strict-parts`
-  passed in the 2026-12-12 closeout checks with 1 pytest failure
-  (`test_gear_tool_regression_at_13_lbm`, landing gear, pre-existing). The BOM NOT COVERED row was
-  not re-measured; record it at the next sprint close that touches S4.
+- **Current status (2027-01-02): CLOSED.** Exit re-run on `main` @ 5f333ac:
+  `check_nacelle_deps.py --strict-parts` PASS (24 SCAD files); no nacelle row is left in BOM NOT COVERED
+  (the four left are hull parts: PRINT-PACK-HATCH, PRINT-NECK-INTAKE-FRAME, PRINT-VOID-FORMER-CARGO,
+  PRINT-BAY-A-HATCH-COVER); `test_nacelle_esc_service` 2 passed. NAC-64-GEOM-02, NAC-64-GEOM-03 and the
+  window allowance were already closed.
 - **History** (newest first):
+    - **Status 2026-12-15:** NAC-64-GEOM-02 and
+      NAC-64-GEOM-03 are closed in the nacelle WBS, the pod window allowance closed in the 2026-12-14
+      sweep (`docs/handoffs/2026-12-14-S6-sweep-close.md`), and `check_nacelle_deps --strict-parts`
+      passed in the 2026-12-12 closeout checks with 1 pytest failure
+      (`test_gear_tool_regression_at_13_lbm`, landing gear, pre-existing). The BOM NOT COVERED row was
+      not re-measured; record it at the next sprint close that touches S4.
     - **Status 2026-12-05 (S4):** ESC A's bay geometry waits on Brief J's servo station (K1 stack; the
       10 mm buffer was retired by the 2026-11-30 standoff audit). The S4.5 open findings in the 2026-11-28
       handoff still stand.
