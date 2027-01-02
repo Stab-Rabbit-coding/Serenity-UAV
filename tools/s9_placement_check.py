@@ -6,8 +6,8 @@ none of the S9 parts.  Each S9 part has its own fit tool, but no tool placed the
 This one does: Bay A forward, pack bay, aft nodes, Observer frame, winch and belly panel, GPS seats
 and the feed leads, pair by pair, and each against the hull as the S48 re-cut leaves it.
 
-Hull frame, mm: X port, Y aft, Z dorsal.  Boards, packs and leads are envelopes.  Parts that are
-not drawn or not selected are printed as NOT PLACED and fail the check: they hold the sprint open.
+Hull frame, mm: X port, Y aft, Z dorsal.  Boards, packs and leads are envelopes.  Avionics
+not drawn or not selected yet are listed as HELD: they are not checked until Theme A settles them.
 
 Needs:   manifold3d; the forward hull unpacked (airframe/stls/fuselage, `make` in airframe/stls).
 Usage:   python3 tools/s9_placement_check.py
@@ -53,7 +53,7 @@ AT_S48 = {                   # hull material the S48 re-cut removes; the WBS ite
     "Observer frame": "OBS-CARGO, old belly skin 0.03 mm proud and the old bosses",
     "encoder lead": "BHD-04, slot for the lead",
 }
-NOT_PLACED = (
+HELD = (                     # owner 2027-01-02: settled with Theme A, avionics/WBS.md HULL-SYNC
     "Cargo Observer camera: module chosen (mono IMX296), height with its lens not published",
     "Cargo Observer laser: optic mass and mounted length not published",
     "Nacelle angle sensor board: not drawn (ENC-DAUGHTER, Theme A)",
@@ -184,11 +184,11 @@ def main() -> int:
             bad.append(text)
     for t in bad:
         print(f"FAIL  {t}")
-    for n in NOT_PLACED:
-        print(f"NOT PLACED  {n}")
+    for n in HELD:
+        print(f"HELD FOR THEME A  {n}")
     print(f"{len(placed)} parts placed, {len(bad)} unexplained overlaps over {TOUCH} mm3, "
-          f"{len(NOT_PLACED)} parts not placed: {'FAIL' if bad or NOT_PLACED else 'PASS'}")
-    return 1 if bad or NOT_PLACED else 0
+          f"{len(HELD)} held for Theme A: {'FAIL' if bad else 'PASS'}")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

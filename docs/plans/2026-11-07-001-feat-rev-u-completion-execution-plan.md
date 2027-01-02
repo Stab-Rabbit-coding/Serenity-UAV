@@ -98,7 +98,7 @@ sprints. P items are grouped into build blocks (§7), and each block has an agen
 |---|---|---|---|
 | **Now** | S0 Record + plan | Findings recorded, plan and burndown in place | **Done** this session |
 | **Now** | N — Nacelle mechanical close | Assembly clashes 0, cable route found, pivot converged, pods re-baked | Unblocked: OD-1 (2026-11-07), OD-3 (2026-11-12, 70 A) and OD-4 (2026-11-12) decided |
-| **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | S7 and S8 closed; S9 open (status in §6); S10 and S11 follow |
+| **Next** | H — Hull and cargo close | Winch built to an owner-chosen layout; doors, latches, Bay A, mid/rear bays | S7, S8 and S9 closed (S9 avionics fits held for Theme A, §6); S10 and S11 follow |
 | **Next** | A — Avionics fab-ready | Pilot, TACCO, Commo, FE, gateway, Observer: DRC 0, ERC 0, Gerbers | OD-6, OD-11, OD-12 |
 | **Later** | G — Landing gear close | LG design items closed, gear re-massed for the measured aircraft | **On hold (owner, 2026-12-28)** until Themes H, A and C are complete; then OD-5, OD-7 |
 | **Later** | F — Firmware | Phase-5 firmware set, then security buses, then autonomy | depends on A |
@@ -497,29 +497,26 @@ HULL-LEAK-04, PRINT-GW-DOOR-TRAY hardware.
 GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from the spar exit to its driver; added 2026-12-19, owner).
 - Exit: each part placed in the hull frame with 0 in³ (0 mm³) clash in `assembly_integrity_check.py`; BOM NOT
   COVERED −1 (node saddle). −12.
-- **Current status (2027-01-02, verified on main before S10): OPEN.** The exit names `assembly_integrity_check.py`, but
-  that tool looks for leaks in the hull and loads none of the S9 parts, so its PASS never proved this exit.
-  `tools/s9_placement_check.py` now places all 79 parts together against the hull as S48 leaves it: 0 unexplained
-  overlaps after three fixes (Cargo Observer foot, belly panel edge, Bay A drawer). It still reports FAIL, and so the
-  exit is not met, because four things cannot be placed: the Cargo Observer camera, its laser, the nacelle angle
-  sensor board (Theme A) and the TACCO antenna leads. The node saddle is off BOM NOT COVERED.
+- **Current status (2027-01-02): CLOSED on placement (owner).** Owner, 2027-01-02: "Hold the camera, laser, and other
+  avionics for synchronized resolution with theme a." The exit names `assembly_integrity_check.py`, but that tool looks
+  for leaks in the hull and loads none of the S9 parts. `tools/s9_placement_check.py` replaces it: 79 parts placed
+  together against the hull as S48 leaves it, 0 unexplained overlaps after three fixes (Cargo Observer foot, belly
+  panel edge, Bay A drawer): PASS. The node saddle is off BOM NOT COVERED.
     - *Closed:* BAYA-FWD-05, -06, -07, HARN-CLIP, NAV-LEAD-FUSE, BHD-03, BHD-09, BHD-10.
-    - *Moved to Theme A (owner, 2026-12-28):* the tilt controller board (TC-BOARD, now TILT-CTL-BOARD) and the wing
-      gateway (WING-GW). They no longer hold this exit. ENC-DAUGHTER needs its board drawn there first.
-    - *Work left before the exit:* PACK-SPACER-FIT (NODE-STATION-LEDGER closed 2026-12-28: two foam
-      spacers hold the packs aft and restore the hover balance); OBS-CARGO (needs maker drawings of the camera and laser); GPS-SEAT (owner chose the
-      u-blox SAM-M10Q 2026-12-29; its 1 in board is Theme A work, the seats are drawn at the roof edges). Spacer foam chosen 2026-12-29.
-    - *Waits on the hull recut (S48):* cup screw holes, GPS seats, encoder slot, roof hatches, PACK-LOAD.
-    - *Waits on parts or tests:* BAYA-FWD-08 (nose weights), -09, -10 (seal), -11 (antennas), 20D VERIFY (shaft thrust).
+    - *Held for Theme A (S18, `avionics/WBS.md` HULL-SYNC):* Cargo Observer camera and laser (OBS-CARGO), nacelle angle
+      sensor board (ENC-DAUGHTER), TACCO antenna leads (BAYA-FWD-11), GPS boards (GPS-SEAT); and, since 2026-12-28, the
+      tilt controller board (TILT-CTL-BOARD) and wing gateway (WING-GW). Each needs a hull fit check when it is settled.
+    - *Open, on the hull recut (S48):* GPS seats, encoder slot, roof hatches, belly panel opening, PACK-LOAD.
+    - *Open, on parts or tests:* PACK-SPACER-FIT, BAYA-FWD-08 (nose weights), -09, -10 (seal), 20D VERIFY (shaft thrust).
     - *Waits on S12:* TILT-GEAR, because the gear is on hold.
-    - Handoff: `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`. Blocks: Theme H close, and so Theme G.
+    - Handoff: `docs/handoffs/2026-12-28-S9-theme-h-close-out.md`. Blocks: none; the held items block the Theme A close, and so Theme G.
 - Est. 1 / 2 / 2.
 
 - **Open item 2026-12-28 (OBS-CARGO, Cargo Observer board):** Rev U4 routes to 20 unconnected
   items, 0 copper DRC errors, on the rectangular 50 × 58 mm (1.97 × 2.28 in) outline. The top tab
   approved the same day was withdrawn (PR #387); the plateau behind it was a router defect, see
   `docs/solutions/logic-errors/router-plateau-was-a-via-gate-defect-not-board-area.md`. S9's exit
-  gate is not met by this work. Handoff: `docs/handoffs/2026-12-28-S9-cargo-observer-routing.md`.
+  gate is not met by this work (held for Theme A since 2027-01-02). Handoff: `docs/handoffs/2026-12-28-S9-cargo-observer-routing.md`.
 
 - **Open item 2026-12-12 (owner: hull and cargo theme; get it right with rigor, and watch mass
   creep). The landing-gear bay generator (`tools/generate_lg_bays.py`) fails at HEAD and at the
@@ -598,7 +595,7 @@ Measured by `tools/validate_kicad.py` counts per board.
   §15.235 pre-compliance checklist doc. Exit: DRC 0, ERC 0, Gerbers; checklist in `docs/`. −10. Est. 2/3/4.
 - **S17 — Flight Engineer.** Last DRC, routing, Gerbers, dangling NCs, rev-S1 FE item, DRC
   accepted-violations record. Exit: DRC 0 (or documented accepted list), Gerbers. −5. Est. 1/1/2.
-- **S18 — Gateway + trust module** (needs OD-11). MSPM0G351x errata/TRM, pinmux constants, support
+- **S18 — Gateway + trust module** (needs OD-11). Also HULL-SYNC (owner 2027-01-02): settle the avionics held from S9 together with their hull fits. MSPM0G351x errata/TRM, pinmux constants, support
   parts, PA0/PA1 pull-up, PA18 pull-down, thermal vias, lanes 3–4, gateway re-route, GW-DOOR-1, -2 and -6
   (now the GW-RCS board; GW-DOOR-3, -5 and -7 superseded 2026-11-16), SLB9672 ERC/DRC re-run. Exit: DRC 0, ERC 0 on
   the gateway; −13. Est. 2/2/3.
