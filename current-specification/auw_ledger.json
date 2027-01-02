@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 90299058.67598,
-   "T_W": 0.893464,
+   "I_pitch_gmm2": 90030320.824441,
+   "T_W": 0.891761,
    "cg": [
-    0.192533,
-    349.090687,
-    153.108338
+    0.241662,
+    349.046792,
+    152.726188
    ],
-   "k_pitch_mm": 113.55443,
-   "mass_g": 7002.853836
+   "k_pitch_mm": 113.277196,
+   "mass_g": 7016.230017
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90693240.965545,
-   "T_W": 0.881009,
+   "I_pitch_gmm2": 90426940.822877,
+   "T_W": 0.879353,
    "cg": [
-    0.189849,
-    348.66704,
-    153.608669
+    0.2383,
+    348.624552,
+    153.230895
    ],
-   "k_pitch_mm": 113.006024,
-   "mass_g": 7101.853836
+   "k_pitch_mm": 112.733878,
+   "mass_g": 7115.230017
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87749558.495057,
-   "T_W": 0.910073,
+   "I_pitch_gmm2": 87503363.944561,
+   "T_W": 0.908306,
    "cg": [
-    0.196112,
-    348.972749,
-    157.293807
+    0.246146,
+    348.928269,
+    156.89644
    ],
-   "k_pitch_mm": 112.975538,
-   "mass_g": 6875.053836
+   "k_pitch_mm": 112.707353,
+   "mass_g": 6888.430017
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 95034428.661072,
-   "T_W": 0.907557,
+   "I_pitch_gmm2": 94785700.566352,
+   "T_W": 0.905799,
    "cg": [
-    0.19557,
-    340.979295,
-    157.568018
+    0.245467,
+    340.950417,
+    157.171216
    ],
-   "k_pitch_mm": 117.408965,
-   "mass_g": 6894.113836
+   "k_pitch_mm": 117.141634,
+   "mass_g": 6907.490017
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.095034,
-  "I_lbm_in2": 324.749244,
+  "I_kg_m2": 0.094786,
+  "I_lbm_in2": 323.899297,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.6224
+  "k_pitch_in": 4.611875
  },
  "rows_hover": [
   {
@@ -110,7 +110,7 @@
     161.8
    ],
    "kind": "PRINT",
-   "mass_g": 625.68,
+   "mass_g": 625.65,
    "name": "head_cargo_shell24_2mm_recut",
    "ref": "PRINT-HEAD-CARGO-ONEPIECE",
    "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
@@ -693,6 +693,30 @@
   },
   {
    "cg": [
+    -3.9,
+    474.5,
+    119.1
+   ],
+   "kind": "PRINT",
+   "mass_g": 9.5,
+   "name": "stern_node_carrier",
+   "ref": "PRINT-STERN-NODE-CARRIER",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    -0.0,
+    468.7,
+    103.1
+   ],
+   "kind": "PRINT",
+   "mass_g": 3.9,
+   "name": "stern_node_rails",
+   "ref": "PRINT-STERN-NODE-RAILS",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
     57.8,
     289.0,
     127.1
@@ -1065,15 +1089,15 @@
   },
   {
    "cg": [
-    0.0,
-    494.7,
-    160.5
+    4.4,
+    472.2,
+    135.7
    ],
    "kind": "BOM",
    "mass_g": 13.0,
    "name": "PB2-I-STERN (2)",
    "ref": "PB2-I-STERN",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
+   "source": "BOM Unit_Mass_g; stern_node_fit.py board envelope center"
   },
   {
    "cg": [
@@ -1089,15 +1113,15 @@
   },
   {
    "cg": [
-    0.0,
-    494.7,
-    160.5
+    4.4,
+    472.2,
+    135.7
    ],
    "kind": "BOM",
    "mass_g": 73.3,
    "name": "NoNFO-Pilot-PB2 (2)",
    "ref": "NoNFO-Pilot-PB2",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
+   "source": "BOM Unit_Mass_g; stern_node_fit.py board envelope center"
   },
   {
    "cg": [
@@ -1149,15 +1173,15 @@
   },
   {
    "cg": [
-    0.0,
-    494.7,
-    160.5
+    4.4,
+    472.2,
+    135.7
    ],
    "kind": "BOM",
    "mass_g": 1.0,
    "name": "MICROSD-LOG (node simon)",
    "ref": "MICROSD-LOG",
-   "source": "BOM Unit_Mass_g; middle_layout_fit SIMON_* (stern stack)"
+   "source": "BOM Unit_Mass_g; stern_node_fit.py board envelope center"
   },
   {
    "cg": [
@@ -1841,7 +1865,7 @@
    "mass_g": 0.0,
    "name": "GASKET-ROOF-HATCH",
    "ref": "GASKET-ROOF-HATCH",
-   "source": "BOM Unit_Mass_g; mass in the pack hatch fasteners and seal row"
+   "source": "BOM Unit_Mass_g; mass in the pack hatch fasteners row"
   },
   {
    "cg": [
@@ -3120,7 +3144,7 @@
   "BOM": 2392.216857,
   "GAP": 460.6984,
   "NACELLE": 2104.088945,
-  "PRINT": 1918.049633
+  "PRINT": 1931.425814
  },
  "thrust_gf": 6256.8,
  "unclassified": []

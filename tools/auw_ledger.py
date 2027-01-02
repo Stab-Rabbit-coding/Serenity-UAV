@@ -156,8 +156,8 @@ NODE_ST = {
               "cargo_layout_fit NF_* (Inara, merged NoNFO board in the chin)"),
     # 2026-12-28 (NODE-STATION-LEDGER): was the retired seat, cargo_layout_fit N_AFT_*, Y 416.2
     "aft": ((X_CL, 401.5, 192.0), "cargo_bay_mounts_check.BOARDS center, both sides (River)"),
-    "simon": ((mlf.SIMON_XC, 0.5 * (mlf.SIMON_Y0 + mlf.SIMON_Y1), mlf.SIMON_ZC),
-              "middle_layout_fit SIMON_* (stern stack)"),
+    # S10 2027-01-02: on edge, in line with the air
+    "simon": ((4.4, 472.2, 135.7), "stern_node_fit.py board envelope center"),
 }
 # 2026-12-27: the box is two modules in the cargo duct (TEDF-06), no longer at the middle station.
 # Board mass split by envelope volume, 77 % power and 23 % logic (ASSUMED); fuses, shunts, cover
@@ -297,6 +297,9 @@ PRINTED = [
     ("PRINT-CHIN-SHELF", "fuselage/cargo/chin_node_shelf.stl", 1, "hull"),
     ("PRINT-CHIN-TAIL-BAR", "fuselage/cargo/chin_node_tail_bar.stl", 1, "hull"),
     ("PRINT-CHIN-TOE", "fuselage/cargo/chin_node_toe.stl", 2, "hull"),
+    ("PRINT-STERN-NODE-CARRIER", "fuselage/cargo/stern_node_carrier.stl", 1, "hull"),
+    # part of the aft hull from the S47 recut on; drop this row then
+    ("PRINT-STERN-NODE-RAILS", "fuselage/cargo/stern_node_rails.stl", 1, "hull"),
     # The INSTALLED (baked, aircraft-frame) bay meshes, not the *_print.stl bed
     # copies: those are part-local, so measuring them "hull" put all four bays at
     # the datum origin (CG Y -4.8 mm in R2; also wrong, by less, in R1).

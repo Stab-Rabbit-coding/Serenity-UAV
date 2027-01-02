@@ -1308,6 +1308,14 @@
       ],
       "archived": false
     },
+    "airframe/openscad/fuselage/cargo/stern_node_carrier.scad": {
+      "description": "HULL FRAME (AGENTS.md): X = +port, Y = +aft, Z = +dorsal, mm. Modelled in place.",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad": {
       "description": "HULL-FRAME COORDINATE STANDARD - Rev R1 (2026-06-11). See AGENTS.md.",
       "tags": [
@@ -3002,6 +3010,22 @@
     "airframe/stls/fuselage/cargo/starboard-view-of-cargo_sect_shell24_2mm_repaired.svg": {
       "description": "Vector diagram",
       "tags": [
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/stern_node_carrier.stl": {
+      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
+    "airframe/stls/fuselage/cargo/stern_node_rails.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
         "structural"
       ],
       "archived": false
@@ -11669,7 +11693,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (299 items)",
+      "description": "Bill of materials, CSV (301 items)",
       "tags": [
         "bom",
         "specification"
@@ -11677,7 +11701,7 @@
       "archived": false
     },
     "current-specification/bom_revU.json": {
-      "description": "Bill of materials, JSON (281 items)",
+      "description": "Bill of materials, JSON (283 items)",
       "tags": [
         "bom",
         "specification"
@@ -13682,6 +13706,13 @@
       "archived": false
     },
     "docs/figures/som_numbers.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/stern_node_carrier.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -20491,7 +20522,7 @@
       "archived": false
     },
     "tools/rear_cone_layout_fit.py": {
-      "description": "Python script",
+      "description": "rear_cone_layout_fit.py -- rear-cone layout of the tail EDF (QX-Motor 64 mm, QF2822",
       "tags": [
         "build-tooling"
       ],
@@ -20640,6 +20671,13 @@
     },
     "tools/spar_bundle_fit.py": {
       "description": "Size a hollow spar bore against the conductor bundle it has to swallow.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/stern_node_fit.py": {
+      "description": "stern_node_fit.py -- Simon's node in the aft neck, in line with the air (hull frame, mm).",
       "tags": [
         "build-tooling"
       ],
@@ -21036,6 +21074,13 @@
     },
     "tools/tests/test_s9_placement_check.py": {
       "description": "test_s9_placement_check.py -- the S9 parts clear each other, and the check can fail.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_stern_node_fit.py": {
+      "description": "Simon's node in the aft neck: in line with the air, and its load path.",
       "tags": [
         "build-tooling"
       ],
@@ -21720,6 +21765,7 @@
       "docs/figures/roof_rebuild.png",
       "docs/figures/som_fit.png",
       "docs/figures/som_numbers.png",
+      "docs/figures/stern_node_carrier.png",
       "docs/figures/trunnion_interface_angular.png",
       "docs/figures/trunnion_interface_brief.json",
       "docs/figures/trunnion_interface_current.png",
@@ -22889,6 +22935,7 @@
       "airframe/openscad/fuselage/cargo/chin_node_shelf.scad",
       "airframe/openscad/fuselage/cargo/door_latch_mechanism.scad",
       "airframe/openscad/fuselage/cargo/gateway_door_tray.scad",
+      "airframe/openscad/fuselage/cargo/stern_node_carrier.scad",
       "airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad",
       "airframe/openscad/fuselage/cargo/tilt_actuator_options.scad",
       "airframe/openscad/fuselage/cargo/tilt_actuator_options_params.scad",
@@ -23092,6 +23139,8 @@
       "airframe/stls/fuselage/cargo/generate_cargo_hinge_retention.py",
       "airframe/stls/fuselage/cargo/generate_cargo_mounts.py",
       "airframe/stls/fuselage/cargo/starboard-view-of-cargo_sect_shell24_2mm_repaired.svg",
+      "airframe/stls/fuselage/cargo/stern_node_carrier.stl",
+      "airframe/stls/fuselage/cargo/stern_node_rails.stl",
       "airframe/stls/fuselage/cargo/tilt_actuator_bracket_port.stl",
       "airframe/stls/fuselage/cargo/tilt_actuator_bracket_stbd.stl",
       "airframe/stls/fuselage/cargo/tilt_actuator_wheel.stl",
@@ -23333,6 +23382,7 @@
       "airframe/openscad/fuselage/cargo/chin_node_shelf.scad",
       "airframe/openscad/fuselage/cargo/door_latch_mechanism.scad",
       "airframe/openscad/fuselage/cargo/gateway_door_tray.scad",
+      "airframe/openscad/fuselage/cargo/stern_node_carrier.scad",
       "airframe/openscad/fuselage/cargo/tilt_actuator_bracket.scad",
       "airframe/openscad/fuselage/cargo/tilt_actuator_options.scad",
       "airframe/openscad/fuselage/cargo/tilt_actuator_options_params.scad",
@@ -23529,6 +23579,8 @@
       "airframe/stls/fuselage/cargo/door_latch_crank_port.stl",
       "airframe/stls/fuselage/cargo/door_latch_crank_stbd.stl",
       "airframe/stls/fuselage/cargo/gateway_door_tray.stl",
+      "airframe/stls/fuselage/cargo/stern_node_carrier.stl",
+      "airframe/stls/fuselage/cargo/stern_node_rails.stl",
       "airframe/stls/fuselage/cargo/tilt_actuator_bracket_port.stl",
       "airframe/stls/fuselage/cargo/tilt_actuator_bracket_stbd.stl",
       "airframe/stls/fuselage/cargo/tilt_actuator_wheel.stl",
@@ -26310,6 +26362,7 @@
       "tools/sls_retired_parts.py",
       "tools/sls_scale_trim_study.py",
       "tools/spar_bundle_fit.py",
+      "tools/stern_node_fit.py",
       "tools/stitch_vias.py",
       "tools/sync_operators_manual.py",
       "tools/tail_edf_flow.py",
@@ -26364,6 +26417,7 @@
       "tools/tests/test_rear_cone_layout_fit.py",
       "tools/tests/test_recut_forward_hull.py",
       "tools/tests/test_s9_placement_check.py",
+      "tools/tests/test_stern_node_fit.py",
       "tools/tests/test_sync_operators_manual.py",
       "tools/tests/test_tail_edf_flow.py",
       "tools/tests/test_tail_strike_requirement.py",

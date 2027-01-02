@@ -42,10 +42,6 @@
 #### 1.4.5 power distribution — Flight Engineer (PDB) and battery
 → full detail: `WBS.md` §1.4.5
 
-- [ ] Add FlightEngineer/battery boss pattern to `middle_canonical_shell24.…
-- [ ] Add ventral battery-swap hatch cut to `middle_canonical_shell24.scad`
-- [ ] Create `flight_engineer_battery_tray.scad`
-- [ ] Create `flight_engineer_pdb_tray.scad`
 - [ ] DRC accepted violations (document only — not fixable without PCB…
 - [ ] Flight Engineer PCB — remaining layout tasks (BLOCKS fabrication):
 - [ ] Update REVN_BUILD_GUIDE_24IN.md Phase 1 to include Flight Engineer +…

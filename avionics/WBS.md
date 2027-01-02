@@ -937,7 +937,7 @@ Applied 2026-08-03 by `avionics/kicad/retarget_mspm0g351x_slb9672.py` (schematic
       CANFD_H, 2 pads missing +3V3, 11 pads with no matching schematic pin); the 9 `copper_edge_clearance` hits are `OBSERVER-EDGE-DRC`.
       Both clear before `KiCad Validation` can pass on this board.
 - [ ] ★ **GW-CAN-5V — gateway isolated CAN chip on the wrong supply.** Found 2026-12-28 from the `CAN-PERIPH-GW-1` netlist: ISOW1044 VDD (U3_1..U3_4, pin 9) was on +3V3, but TI specifies 4.5–5.5 V (`avionics/datasheets/ti/isow1044.pdf` p. 5). Move VDD to the board's +5V input; VIO stays on +3V3. Pilot, TACCO, FlightEngineer and Observer already have VDD on +5V. ISOW1412 is specified from 3 V, so it is not affected. Schematic and generator corrected 2026-12-28. Open: the PCB and gerbers still have the fault; do not order them. Carry the fix into the narrow WING-GW layout.
-- [ ] **HULL-SYNC — avionics held from S9 (Theme A with the hull; owner 2027-01-02: "Hold the camera, laser, and other avionics for synchronized resolution with theme a").** Settle the part and its place in the hull together; then move it from `HELD` into `parts()` in `tools/s9_placement_check.py` and rerun the hover balance (margin 0.0057 in (0.145 mm)).
+- [ ] **HULL-SYNC — avionics held from S9 (Theme A with the hull; owner 2027-01-02: "Hold the camera, laser, and other avionics for synchronized resolution with theme a").** Settle the part and its place in the hull together; then move it from `HELD` into `parts()` in `tools/s9_placement_check.py` and rerun the hover balance (margin 0.0114 in (0.29 mm) on 2027-01-02). Also held: belly strobe and light mounts (S10), no lamp chosen.
     - [ ] Cargo Observer camera (mono IMX296) and dot-grid laser: height with lens, optic size and masses from the makers; camera connector ground and rails (`airframe/fuselage-mid/WBS.md` OBS-CARGO).
     - [ ] Nose Observer camera: the balance takes about 0.32 oz (9 g) in all (BAYA-FWD-08).
     - [ ] Nacelle angle sensor board (ENC-DAUGHTER).
@@ -1279,7 +1279,8 @@ customer. Plan and sprints S34–S41:
     hand room are not modelled; fastener recount in the BOM; harness lengths for River's CN3.
 - [ ] **HARN-LACE** — Pick lacing tape and adhesive clips to replace the PTFE conduit (owner
     2026-12-27); check chafe at bulkheads and moving parts. 1.5 g is ASSUMED.
-- [ ] **NFP-SADDLE** — Couple the Simon saddle to the new outline in CI (S41).
+- [ ] **NFP-SADDLE** — Couple the Simon saddle to the new outline in CI (S41). 2027-01-02: the saddle is now
+    `stern_node_carrier.scad`; `tools/stern_node_fit.py` reads the outline and the holes stand in the SCAD.
 - [x] **NFP-POLICY** — Update root `AGENTS.md` §1 and §9 to seven nodes (S41). *(done 2026-11-17:
     root §1 roster, §9 Commo row, `avionics/AGENTS.md`, `avionics/PACE.md`, `CONCEPTS.md` "Node".)*
 - [ ] **NFP-TEDF-1** — [STD] Tail EDF cooling design shift (2026-11-15, `docs/plans/2026-11-15-002-feat-ramp-intake-edf-cooling-plan.md`): the

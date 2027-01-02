@@ -6,6 +6,8 @@
 //   into serenity_assembly.py at identity placement.
 // ===========================================================================
 // ============================================================
+// SUPERSEDED 2027-01-02 by cargo/stern_node_carrier.scad: this saddle stands two pouched boards
+// across the tail fan's air, which airframe/AGENTS.md "Interior Air Path" forbids.  Do not print.
 // simon_node_saddle.scad -- Rev U (2026-11-07; carried forward from Rev T6, 2026-09-17)
 // Saddle for Simon's med bay: the aft flight-control / comms node pair
 // CN4 (XO cape, low) + FC4 (Pilot cape, high), each a PB2I + cape stack in a
