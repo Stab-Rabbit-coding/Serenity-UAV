@@ -269,6 +269,14 @@ hover clearance was measured. Holding 45.15 mm would cost a 40 % t/c tip.
     - **NAC-64-BUS-248A:** check the 150 A main fuse, connector and feed wires against 228 A (present
       motors, rated) to 248 A (Brief H3 X4) at full throttle.
     - The thrust stand test on the built tandem stack shall come before any hover.
+    - **2027-01-02 finding:** the 0.66 leaves out vane loss. Screening with the vanes as drawn gives about 0.51.
+      The ledger is unchanged until the stand test or an owner decision.
+- [ ] **NAC-64-THRUST-OPT** (owner request 2027-01-02) — optimize vanes, inlet swirl and thrust tube with stock
+    64 mm rotors, QF2822-2300KV on 6S. Plan and draft spec:
+    `docs/plans/2027-01-02-001-feat-nacelle-thrust-optimization-plan.md`; tool `tools/nacelle_thrust_rank.py`.
+    **Run 2027-01-02** (`docs/NACELLE_THRUST_OPT_RESULTS.md`): best design is 5 long airfoil vanes in both stators, nozzle
+    trimmed: f 0.72 at 57 A and 0.60 at 44 A, from 0.60 and 0.46. Part: `edf_stator5_64mm.scad`, stand test only.
+    Open: stator stress and vibration check, stand test, then the flight pods and ledger.
 - [x] **SPAR-20-AERO** — **CLOSED 2026-12-19 (owner): "Aero sign-off approved."** The owner accepts
     the 2-D XFOIL polars (2026-12-14) and the 2-D RANS lean sweep (2026-12-15) below as meeting Brief O
     O-3. The figures themselves keep their labels: the RANS sweep is a single mesh with no grid study

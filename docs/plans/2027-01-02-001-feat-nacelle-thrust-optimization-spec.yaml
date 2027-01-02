@@ -1,0 +1,51 @@
+# ce-optimize spec for docs/plans/2027-01-02-001-feat-nacelle-thrust-optimization-plan.md
+# Approved by the owner and run 2027-01-02; results: docs/NACELLE_THRUST_OPT_RESULTS.md
+name: nacelle-thrust
+description: Raise tandem nacelle thrust with stock 64 mm rotors and QF2822-2300KV motors on 6S
+
+metric:
+  primary:
+    type: hard
+    name: f                   # nacelle thrust / (2 x 83.60 ozf), owner 2027-01-02
+    direction: maximize
+  degenerate_gates:
+    - {name: amps_per_motor, check: "<= 57.0", description: "maker's 24 V row; limit 60 A for 10 s"}
+    - {name: mesh_ok, check: "== 1"}
+    - {name: drift_pct, check: "<= 0.3", description: "thrust still moving at the last iteration"}
+    - {name: force_balance_pct, check: "<= 3.0", description: "far-field against wall plus disc"}
+    - {name: outer_shape_change_in, check: "== 0", description: "canonical outer shape kept"}
+    - {name: part_clash, check: "== 0", description: "rotor, can, lead, servo and rotor removal"}
+    - {name: vane_wall_in, check: ">= 0.079", description: "as-built vane; load check sets the final"}
+    - {name: abs_blade_angle_shift_deg, check: "<= 5.0", description: "stock blade stays near its rated angle"}
+  diagnostics:
+    - name: f_44A
+    - name: f_eff80
+    - name: f_44A_eff80
+    - name: nacelle_thrust_lbf
+    - name: row_loss_total
+    - name: exit_swirl_deg
+    - name: added_oz
+
+measurement:
+  command: "python3 tools/nacelle_thrust_eval.py --design tools/nacelle_thrust_design.json"
+  timeout_seconds: 600
+  stability: {mode: stable, noise_threshold: 0.01}
+
+scope:
+  mutable:
+    - tools/nacelle_thrust_design.json
+  immutable:
+    - tools/nacelle_thrust_eval.py
+    - tools/nacelle_thrust_rank.py
+    - tools/nacelle_tandem_thrust_cfd.py
+    - current-specification/auw_ledger.json
+
+execution: {mode: serial, backend: worktree, max_concurrent: 1}
+
+constraints:
+  - "Rotors shall be purchased 64 mm rotors; none printed, recut, sanded or reshaped"
+  - "QX QF2822-2300KV motors on 6S stay"
+  - "Every ounce added shall be listed with its reason"
+
+stopping: {max_iterations: 40, max_hours: 8, plateau_iterations: 8, target_reached: false}
+max_runner_up_merges_per_batch: 0

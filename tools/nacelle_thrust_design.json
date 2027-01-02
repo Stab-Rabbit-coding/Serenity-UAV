@@ -1,0 +1,9 @@
+{
+ "tube": "built",
+ "rows": {
+  "front": "none",
+  "interstage": "five_vane",
+  "last": "five_vane"
+ },
+ "rotor": "A"
+}
