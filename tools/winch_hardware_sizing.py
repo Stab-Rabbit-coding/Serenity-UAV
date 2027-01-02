@@ -68,7 +68,7 @@ INS_HOLE, INS_L = 0.128 * IN, 0.157 * IN
 BOSS_WALL = 1.6                         # skill 3d-print-design, screw boss wall minimum, mm
 POST_X, POST_Y, POST_H = 6.5, 6.5, 5.5  # KEEPER_POST_*, KEEPER_TOP_Z - PED_TOP
 BAR_W, BAR_T, BAR_SPAN = 15.5, 1.0, 43.0
-SERVO_X, SERVO_Y, COL_WALL = 31.9, 32.0, 2.0   # SERVO_ENV, CRADLE_WALL in the generator
+SERVO_G, CRASH_G = 20.6, 79.4           # REF-SENSOR-071; crash factor of winch_foot_strength.py
 BRG_C0_N = 50 * LBF                     # lowest listing for this size, UNVERIFIED
 YIELD_304 = 205.0                       # MPa, ASTM A276 304 annealed minimum, REQUIRES VERIFICATION
 FOS = 4.0                               # joint factor of safety used for the belly panel fasteners
@@ -255,14 +255,23 @@ def keeper() -> bool:
 
 
 def bodies(printed: dict[str, trimesh.Trimesh]) -> bool:
-    """Servo column as a thin-walled closed tube (Bredt): shear = T / (2 A t)."""
-    area = (SERVO_X - COL_WALL) * (SERVO_Y + COL_WALL)
-    fs = 0.577 * design("tensile_ult_mpa") / (STALL_6V_NMM / (2 * area * COL_WALL))
+    """Servo posts as two cantilevers from the port upright.  Stall torque is a couple between the
+    ears; a crash pulls the servo's mass sideways or down at its body center.  The fore post is
+    checked alone for half of each, in its weak direction, across the print layers."""
+    wide = 2 * g.SERVO_POST_W + 0.8
+    deep = g.SERVO_ENV[2]
+    root = 25.0
+    couple = STALL_6V_NMM / (g.SERVO_EAR_Y[1] - g.SERVO_EAR_Y[0])
+    crash = SERVO_G / 1000 * CRASH_G * 9.80665 / 2
+    arm = (g.SERVO_BODY[0] + g.SERVO_BODY[1]) / 2 - root
+    bend = couple * (g.SERVO_EAR_X - root) * 6 / (wide * deep ** 2) + crash * arm * 6 / (
+        deep * wide ** 2)
+    fs = design("tensile_ult_mpa") / bend
     loose = [n for n, m in printed.items()
              if len(m.split(only_watertight=False)) != 1 or not m.is_watertight]
     grams = {n: m.volume * PA12_CF["rho_g_cc"] / 1000 for n, m in printed.items()}
     ok = fs >= FOS and not loose
-    print(f"7) servo column wall {COL_WALL / IN:.3f} in: FS {fs:.0f}; loose or open parts: "
+    print(f"7) servo post {bend:.1f} MPa at stall plus crash: FS {fs:.0f}; loose or open parts: "
           f"{loose or 'none'}: {verdict(ok)}\n   printed, g: "
           + ", ".join(f"{n} {v:.1f}" for n, v in grams.items())
           + f"; total {sum(grams.values()):.1f}")

@@ -231,7 +231,7 @@ positive-stop shoulder — no friction-only fits.
 
 | Part (STL) | Mass | Function |
 |---|---|---|
-| `cargo_winch_pedestal_port.stl` | 0.59 oz (16.8 g) | Port bearing pocket and STS3032 cradle |
+| `cargo_winch_pedestal_port.stl` | 0.40 oz (11.3 g) | Port bearing pocket, and two posts that hold the STS3032 by its ears with four #2-56 x 3/8 in screws. Redrawn 2027-01-02: the cradle before it ran past the panel edge into the hull's port wall. Print foot down, support under the posts |
 | `cargo_winch_pedestal_stbd.stl` | 0.70 oz (19.8 g) | Starboard bearing pocket; pawl pivot held on both sides; pawl spring pocket; solenoid saddle; hook pocket in its foot (§3.6.2). Print foot down, with support inside the pocket |
 | `cargo_winch_spool_r2.stl` | 0.21 oz (6.0 g) | Drum; **no anchor slot** |
 | `cargo_winch_ratchet_ring.stl` | 0.07 oz (2.0 g) | 24 teeth and the starboard clutch face; print flat |
@@ -429,7 +429,7 @@ fairlead, with nothing below the skin. A slung load still rides upright in the s
 | Printed part | one part with the starboard winch pedestal (`generate_cargo_mounts.py`). It drops through a cutout in the belly panel, flush outside, and its flange bears on the panel's inside face. The solenoid column stands on the pocket's roof |
 | Screws | four #4-40 flat heads from outside with locknuts: two through the flange, two up the claw-end corners. They replace the foot's two M3 bolts and its backing plate |
 | Strength | 99.5th percentile stress 2,575 psi (17.8 MPa) at the 67.4 lbf (300 N) line break x 1.5, and 1,152 psi (7.9 MPa) at the 79.4 g crash load x 1.5, against 5,802 psi (40 MPa); the solid foot it replaces reads 2,836 and 1,514 psi (`tools/winch_foot_strength.py`, flat panel, screws rigid). One corner brick at the panel cutout reaches 6,100 psi (42 MPa) at line break: round the cutout's corners (S48) |
-| Panel removal | unchanged: 24° tilt, starboard edge down (`tools/belly_panel_fastener_fit.py`) |
+| Panel removal | lower 0.4 in (10 mm) level, then tip the starboard edge down while lowering, to 30° (`tools/belly_panel_way_out.py`, 2027-01-02, against the published hull walls). Was 24° after 0.9 in, which cleared the frame lands but not the hull's port wall |
 | Added mass | 0.18 oz (5.0 g): 2.6 g printed, 2.4 g fasteners less the plate, ESTIMATE |
 
 To stow: pay out about 6 in (150 mm) of line. Slide the ring under the lip with the claws low, and lay
