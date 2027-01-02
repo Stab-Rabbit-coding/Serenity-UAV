@@ -464,9 +464,15 @@ def assemble():
     # -------------------------------------------------------------------
     print("[assembly] Fuselage sections (2-section hull) ...", flush=True)
 
-    fwd = add_mesh(doc, _stl("fuselage/head_cargo_shell24_2mm_merged_hatch.stl"),
+    fwd = add_mesh(doc, _stl("fuselage/head_cargo_shell24_2mm_recut.stl"),
                    "Hull_Forward_HeadCargo")
     place_mesh(fwd, PL_IDENTITY)
+    # The covers of the openings cut at S48 (tools/recut_forward_hull.py), all in the hull frame.
+    for rel, name in (("cargo/cargo_belly_panel", "Cargo_Belly_Panel"),
+                      ("head/pack_hatch", "Pack_Hatch"),
+                      ("head/bay_a_hatch_cover", "Bay_A_Hatch_Cover"),
+                      ("arming_plug_cap", "Arming_Plug_Cap")):
+        place_mesh(add_mesh(doc, _stl(f"fuselage/{rel}.stl"), name), PL_IDENTITY)
 
     aft = add_mesh(doc, _stl("fuselage/middle_rear_shell24_2mm_merged.stl"),
                    "Hull_Aft_MiddleRear")

@@ -11,12 +11,15 @@ Voxel finite element check (the bricks of `brief_h5_fe.py`), published hull agai
  hull  the whole hull section, Y 300 to 434 mm, 1 x 2 x 1 mm bricks, aft end held, the crash load
        of 79.4 g x 1.5 on everything forward of it: down, side, nose-on.  The wing roots would take
        part of it; that is not counted, which is conservative.
+ joint the head section, Y 147 to 313 mm, same bricks and loads, of the recut hull with its hatch
+       frame, no seam closed by hand (WBS HULL-JOIN-Y260).  Nose-on is reported, not judged: every
+       hull so far is over the limit there, and the crushing of the bow is not counted (Brief H5).
 Stress is von Mises at brick centers, against the 43 MPa build-axis strength.  Single-brick peaks
 are unreliable, so the 99.5 % value near the change decides, and the two hulls are compared.
 Isotropic, linear, static; no buckling, no fatigue, no layer-by-layer strength.
 
 Needs:   pip install pypardiso manifold3d.
-Usage:   python3 tools/roof_rebuild_strength.py node|hull [old|new ...]
+Usage:   python3 tools/roof_rebuild_strength.py node|hull|joint [old|new|recut ...]
 Author:  Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 AI note: Written by Claude Opus 5.6 (Anthropic) under the author's direction, 2027-01-02.
          ENGINEERING REVIEW REQUIRED.
@@ -45,13 +48,17 @@ PSI = 145.038
 
 
 def mesh(which: str) -> trimesh.Trimesh:
+    if which == "recut":
+        return wp.load_hull(wp.RECUT)
     h = wp.load_hull()
     return roof.rebuild(h) if which == "new" else h
 
 
 def fill(m: trimesh.Trimesh, x, y, z) -> np.ndarray:
+    gx: np.ndarray
+    gz: np.ndarray
     gx, gz = np.meshgrid(x, z, indexing="ij")
-    v = np.zeros((len(x), len(y), len(z)), bool)
+    v: np.ndarray = np.zeros((len(x), len(y), len(z)), bool)
     for j, s in enumerate(y):
         v[:, j] = shapely.contains_xy(b.section(m, s + 0.013), gx, gz)
     return fe.largest(v)
@@ -126,16 +133,33 @@ def hull(which: str) -> dict[str, dict]:
                     look=(342.0, 428.0, 215.0))
 
 
+def joint(which: str) -> dict[str, dict]:
+    """The head section of brief_h5_fe.py on the cut hull with its hatch frame bonded in and no
+    seam closed by hand, so a gap left at Y 260 would show (WBS HULL-JOIN-Y260)."""
+    from scipy import ndimage as nd
+    import generate_pack_hatch as gh
+    v = fill(mesh(which), fe.X, fe.Y, fe.Z)
+    frame = [trimesh.load_mesh(gh.OUT / f"pack_hatch_{n}.stl")
+             for n in ("rail_stbd", "rail_port", "bar_aft")] + [trimesh.load_mesh(gh.SOCKET)]
+    v |= np.logical_or.reduce([fe.bricks(m) for m in frame])
+    v = nd.binary_closing(np.pad(v, 2), np.ones((3, 1, 3), bool))[2:-2, 2:-2, 2:-2]  # bond lines
+    v = fe.largest(v)
+    v = fe.largest(v & (nd.convolve(v.astype(np.int8), np.ones((3, 1, 3), np.int8)) > 3))
+    return fe.solve(v, json.loads(b.LEDGER.read_text(encoding="utf-8")))
+
+
 def main(argv: list[str]) -> int:
     what, bad = argv[0], 0
     for which in argv[1:] or ["old", "new"]:
         print(f"{what}, {which} roof", flush=True)
-        for case, r in {"node": node, "hull": hull}[what](which).items():
+        for case, r in {"node": node, "hull": hull, "joint": joint}[what](which).items():
             if not isinstance(r, dict):
                 continue
             ok = r["p995"] <= LIMIT
-            bad += (not ok) and which == "new"
-            print(f"  {'PASS' if ok else 'FAIL'}  {case:13s} {r['p995'] * PSI:6,.0f} psi "
+            crush = (what, case) == ("joint", "nose_on")           # reported, not judged
+            bad += not ok and which != "old" and not crush
+            word = "PASS" if ok else "OVER" if crush else "FAIL"
+            print(f"  {word}  {case:13s} {r['p995'] * PSI:6,.0f} psi "
                   f"({r['p995']:.1f} MPa) of {LIMIT * PSI:,.0f} ({LIMIT:.0f}); worst brick "
                   f"{r['max']:.0f} MPa at {[round(q) for q in r['at']]}"
                   + (f"; moves {r['move'] / 25.4:.3f} in ({r['move']:.2f} mm)" if "move" in r

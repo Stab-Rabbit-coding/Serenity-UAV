@@ -213,7 +213,9 @@ BUNDLE_NEAR_MAX = 25.0  # mm^3 inside the gap allowed for a harness bundle
 HATCH_X, HATCH_Y0, HATCH_Y1 = 27.0, 60.0, 137.0
 HATCH_CUT_Z0 = 248.0  # cut box floor: below the roof skin, above every internal part
 HATCH_FLANGE_W = 6.0  # landing flange width inboard of the cut edge
+# The uncut hull (the Bay A cover is cut from it) and the flight hull, where the layout is judged.
 MERGED = os.path.join(REPO, "airframe", "stls", "fuselage", "head_cargo_shell24_2mm_merged.stl")
+RECUT = MERGED.replace("_merged", "_recut")
 # TACCO coax: three MMCX leads (TACCO.md, vertical MMCX jacks) leave CN1's
 # connector edge beside the bus bundle; 1.37 mm micro-coax, 3 abreast + bend.
 # Antenna stations are not placed yet (plan 003 deferred); the leads run with
@@ -729,8 +731,8 @@ def report(write_scad=False):
     if BAYA_MODE == "fwd":
         # one-piece head+cargo hull (tools/merge_head_cargo_shell.py); the
         # splice collar is retired with it
-        hull_path = MERGED
-        head_m = to_man(trimesh.load(MERGED)) - to_man(bay_cutter())
+        hull_path = RECUT
+        head_m = to_man(trimesh.load(RECUT)) - to_man(bay_cutter())
     else:
         hull_path = HEAD
         head_m = to_man(trimesh.load(HEAD)) + to_man(trimesh.load(COLLAR)) - to_man(bay_cutter())

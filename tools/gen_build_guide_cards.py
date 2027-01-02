@@ -164,7 +164,7 @@ CARDS = [
             margin=1.05,
         ),
         parts=[
-            ("1", "head_cargo_shell24_2mm_merged.stl (sPro 140)", "forward section"),
+            ("1", "head_cargo_shell24_2mm_recut.stl", "forward section"),
             ("1", "middle_rear_shell24_2mm_merged.stl (SLS 380)", "aft section"),
             ("1", "cargo_middle_splice_collar.stl", "PRINT-CARGO-MIDDLE-COLLAR"),
         ],
@@ -435,7 +435,7 @@ CARDS = [
             ("6", "spool, ring, plate, collar, pawl, coupler", "PRINT-CARGO-WINCH-*"),
             ("1", "cargo_winch_fairlead", "PRINT-CARGO-WINCH-*"),
             ("1", "STS3032 servo", "STS3032-WINCH"),
-            ("1", "belly panel + captive fasteners", "not designed yet, S48/S49"),
+            ("1", "cargo_belly_panel + 9 screws", "PRINT-CARGO-BELLY-PANEL"),
         ],
         steps=[
             "Assemble the winch on the bench; hold the steel tube at both pedestals.",

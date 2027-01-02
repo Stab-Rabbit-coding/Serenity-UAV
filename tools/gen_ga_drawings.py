@@ -67,11 +67,13 @@ DRAWING_NO = "SUAV-GA-001"
 #: dorsal_antenna_fin.stl is left out: it has no frame-R2 header and sits at the origin
 #: (bounds X +/-10, Y +/-2, Z 0-35 mm), so it is not at its installed position.
 PARTS: tuple[tuple[str, str], ...] = (
-    ("fuselage/head_cargo_shell24_2mm_merged_hatch.stl.tar.gz", "hull"),
+    ("fuselage/head_cargo_shell24_2mm_recut.stl.tar.gz", "hull"),
     ("fuselage/middle_rear_shell24_2mm_merged.stl.tar.gz", "hull"),
     ("fuselage/cargo_middle_splice_collar.stl", "hull"),
-    ("fuselage/cargo/cargo_door_port.stl", "hull"),
-    ("fuselage/cargo/cargo_door_stbd.stl", "hull"),
+    ("fuselage/cargo/cargo_belly_panel.stl", "hull"),
+    ("fuselage/head/pack_hatch.stl", "hull"),
+    ("fuselage/head/bay_a_hatch_cover.stl", "hull"),
+    ("fuselage/arming_plug_cap.stl", "hull"),
     ("wings/wing_port_s1223_revo.stl", "wing"),
     ("wings/wing_stbd_s1223_revo.stl", "wing"),
     ("fuselage/wing_root_flange_port.stl", "wing"),

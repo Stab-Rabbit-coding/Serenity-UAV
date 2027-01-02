@@ -140,6 +140,7 @@ ORIENT = {
         "H",
     ),
     "fuselage/head_cargo_shell24_2mm_merged.stl": HULL,
+    "fuselage/head_cargo_shell24_2mm_recut.stl": HULL,
     # ---- cargo -----------------------------------------------------------------
     "fuselage/cargo/cargo_sect_shell24_2mm_repaired.stl": HULL,
     "fuselage/cargo/cargo_sect_shell24_repaired.stl": HULL,

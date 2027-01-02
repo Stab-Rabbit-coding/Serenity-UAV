@@ -47,6 +47,7 @@ YA = Y0 + BL;                    // aft face, Y 422: flush with the board, 2 mm 
                                  // opening (Y 424) so the panel comes out with the frame on it
 SC = fs_clear(FS_2_56);
 EAR = 7.0;
+WINCH_X = -0.6; WINCH_Y = 402.0; // the foot starts port of this, forward of this
 // Aft face and screws shall stay forward of the opening edge (tools/belly_panel_fastener_fit.py).
 PANEL_SCREWS = [[17.5, 390.0], [17.5, 417.0], [-7.5, 413.0]];
 
@@ -62,7 +63,9 @@ module foot_2d() {
         // lightening, open to the stream each side of the lug line
         translate([5.5, Y0 + 7]) square([XP - 5.5 - 3, 9]);
         translate([5.5, Y0 + 22]) square([XP - 5.5 - 3, 19]);
-        translate([XS + 2.5, Y0 + 7]) square([XB - LUG - XS - 4, 27]);
+        // clear of the winch's hook-pocket flange, which lies on the panel to X -1.1, Y 401
+        // (tools/s9_placement_check.py)
+        translate([XS - 1, Y0 - 1]) square([WINCH_X - XS + 1, WINCH_Y - Y0 + 1]);
     }
     for (s = PANEL_SCREWS)
         hull() {

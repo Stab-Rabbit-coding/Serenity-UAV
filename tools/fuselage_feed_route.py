@@ -36,6 +36,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, os.pardir, "airframe", "blender-scripts"))
 import cargo_bay_mounts_check as cb  # noqa: E402
 import merge_cargo_interior as mci  # noqa: E402
+import recut_forward_hull as recut  # noqa: E402
 import winch_packaging_fit as wp  # noqa: E402
 
 FEED_OD, NAV_OD = 5.30, 2.2
@@ -138,7 +139,7 @@ def main() -> int:
 
     wires, centre = feeds()
     wires["nav lead"] = nav(centre)
-    hull = wp.load_hull()
+    hull = wp.load_hull(wp.RECUT)
     t = hull.triangles
     near = ((t[:, :, 0].max(1) > 10) & (t[:, :, 0].min(1) < 75) & (t[:, :, 1].max(1) > 310)
             & (t[:, :, 1].min(1) < 390) & (t[:, :, 2].max(1) > 130) & (t[:, :, 2].min(1) < 175))
@@ -185,9 +186,7 @@ def main() -> int:
     line(r >= 3 * ENC_CABLE_OD - 0.05,
          f"encoder lead: bend radius {r:.1f} mm ({r / IN:.2f} in), least allowed "
          f"{3 * ENC_CABLE_OD:.1f}; skin to tie {length:.0f} mm ({length / IN:.2f} in)")
-    # The published hull still has the old through bore: cut it with the new slot (S48 recut).
-    solid["hull"] = trimesh.boolean.difference(
-        [wp.load_hull(), mci.encoder_slot(mci.WING_ENC_INB_PORT, 1.0)], check_volume=False)
+    solid["hull"] = trimesh.load(recut.OUT)
     solid["tilt wheel"] = solid.pop("tilt_actuator_wheel")
     for k in ("hull", "tilt wheel", "tilt_actuator_bracket_port", "lg_r6_3_0in_bay_fore-port"):
         inside = enc[enc[:, 0] < 80.0]
