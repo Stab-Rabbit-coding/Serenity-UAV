@@ -1,0 +1,2045 @@
+{
+ "source": "OpenFOAM v1912 simpleFoam k-omega SST, 2027-01-02, SCREENING, not bench tested. rows: tools/nacelle_vane_cfd.py (one passage; loss = total-pressure drop / dynamic pressure of the annulus with the bare-wall part removed; loss_raw keeps it). tubes: tools/nacelle_tube_cfd.py. rotors: stand-ins for the purchased 12-blade rotor, NOT its measured shape. Angles at r 22.95 mm, + with rotor rotation.",
+ "rows": {
+  "none": {
+   "loss": 0.0,
+   "a_out_air": 0.0,
+   "r0": 14.3
+  },
+  "af7": {
+   "loss": 0.0376,
+   "loss_raw": 0.0597,
+   "a_out_air": 8.41,
+   "r0": 14.3,
+   "spec": {
+    "n": 7
+   },
+   "drift": -0.0001
+  },
+  "af11": {
+   "loss": 0.0641,
+   "loss_raw": 0.0862,
+   "a_out_air": 8.96,
+   "r0": 14.3,
+   "spec": {},
+   "drift": 0.0025
+  },
+  "sq11": {
+   "loss": 0.3069,
+   "loss_raw": 0.329,
+   "a_out_air": 5.18,
+   "r0": 14.3,
+   "spec": {
+    "square": true
+   },
+   "drift": -0.0005
+  },
+  "A5_18_o4": {
+   "loss": 0.0287,
+   "loss_raw": 0.0508,
+   "a_out_air": -4.44,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 5,
+    "chord": 18.0,
+    "over": 4.0
+   },
+   "drift": -0.0008
+  },
+  "A5_18_o9": {
+   "loss": 0.0349,
+   "loss_raw": 0.057,
+   "a_out_air": -6.88,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 5,
+    "chord": 18.0,
+    "over": 9.0
+   },
+   "drift": 0.0003
+  },
+  "A7_18_o4": {
+   "loss": 0.0397,
+   "loss_raw": 0.0618,
+   "a_out_air": -5.0,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 7,
+    "chord": 18.0,
+    "over": 4.0
+   },
+   "drift": 0.0006
+  },
+  "A7_18_o9": {
+   "loss": 0.0474,
+   "loss_raw": 0.0695,
+   "a_out_air": -7.92,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 7,
+    "chord": 18.0,
+    "over": 9.0
+   },
+   "drift": 0.0016
+  },
+  "A11_18_o4": {
+   "loss": 0.0656,
+   "loss_raw": 0.0877,
+   "a_out_air": -6.27,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 11,
+    "chord": 18.0,
+    "over": 4.0
+   },
+   "drift": 0.0009
+  },
+  "A11_18_o9": {
+   "loss": 0.0766,
+   "loss_raw": 0.0987,
+   "a_out_air": -10.1,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 11,
+    "chord": 18.0,
+    "over": 9.0
+   },
+   "drift": -0.0025
+  },
+  "A13_18_o9": {
+   "loss": 0.0992,
+   "loss_raw": 0.1213,
+   "a_out_air": -10.48,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 13,
+    "chord": 18.0,
+    "over": 9.0
+   },
+   "drift": -0.0045
+  },
+  "A13_18_o4": {
+   "loss": 0.0834,
+   "loss_raw": 0.1055,
+   "a_out_air": -7.15,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 13,
+    "chord": 18.0,
+    "over": 4.0
+   },
+   "drift": -0.0027
+  },
+  "A7_14_o4": {
+   "loss": 0.0423,
+   "loss_raw": 0.0624,
+   "a_out_air": -2.4,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 7,
+    "chord": 14.0,
+    "over": 4.0
+   },
+   "drift": -0.0001
+  },
+  "A7_14_o9": {
+   "loss": 0.0506,
+   "loss_raw": 0.0707,
+   "a_out_air": -5.07,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 7,
+    "chord": 14.0,
+    "over": 9.0
+   },
+   "drift": -0.0
+  },
+  "A7_24_o4": {
+   "loss": 0.0347,
+   "loss_raw": 0.0598,
+   "a_out_air": -8.91,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 7,
+    "chord": 24.0,
+    "over": 4.0
+   },
+   "drift": 0.0
+  },
+  "A7_24_o9": {
+   "loss": 0.0396,
+   "loss_raw": 0.0648,
+   "a_out_air": -12.54,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 7,
+    "chord": 24.0,
+    "over": 9.0
+   },
+   "drift": 0.0
+  },
+  "A11_14_o4": {
+   "loss": 0.0787,
+   "loss_raw": 0.0988,
+   "a_out_air": -1.67,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 11,
+    "chord": 14.0,
+    "over": 4.0
+   },
+   "drift": 0.0001
+  },
+  "A11_14_o9": {
+   "loss": 0.0903,
+   "loss_raw": 0.1104,
+   "a_out_air": -5.62,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 11,
+    "chord": 14.0,
+    "over": 9.0
+   },
+   "drift": 0.0006
+  },
+  "A5_24_o4": {
+   "loss": 0.027,
+   "loss_raw": 0.0522,
+   "a_out_air": -6.99,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 5,
+    "chord": 24.0,
+    "over": 4.0
+   },
+   "drift": -0.0
+  },
+  "A5_24_o9": {
+   "loss": 0.0327,
+   "loss_raw": 0.0578,
+   "a_out_air": -10.11,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 1.0,
+    "a_out": -10.0,
+    "n": 5,
+    "chord": 24.0,
+    "over": 9.0
+   },
+   "drift": -0.0002
+  },
+  "I5_30": {
+   "loss": 0.0285,
+   "loss_raw": 0.0566,
+   "a_out_air": -9.25,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 30.0
+   },
+   "drift": 0.0
+  },
+  "I7_30": {
+   "loss": 0.0375,
+   "loss_raw": 0.0656,
+   "a_out_air": -11.13,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 7,
+    "chord": 30.0
+   },
+   "drift": 0.0
+  },
+  "I7_24": {
+   "loss": 0.0405,
+   "loss_raw": 0.0656,
+   "a_out_air": -8.78,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 7,
+    "chord": 24.0
+   },
+   "drift": -0.0008
+  },
+  "I5_24": {
+   "loss": 0.032,
+   "loss_raw": 0.0571,
+   "a_out_air": -6.65,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 24.0
+   },
+   "drift": -0.0003
+  },
+  "I5_30_x45": {
+   "loss": 0.0292,
+   "loss_raw": 0.0573,
+   "a_out_air": -8.87,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 30.0,
+    "xt": 0.45
+   },
+   "drift": -0.0
+  },
+  "I5_30_x25": {
+   "loss": 0.0287,
+   "loss_raw": 0.0569,
+   "a_out_air": -9.47,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 30.0,
+    "xt": 0.25
+   },
+   "drift": 0.0
+  },
+  "I5_30_p0.6": {
+   "loss": 0.0309,
+   "loss_raw": 0.059,
+   "a_out_air": -11.04,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 30.0,
+    "p": 0.6
+   },
+   "drift": 0.0
+  },
+  "I5_30_p1.6": {
+   "loss": 0.029,
+   "loss_raw": 0.0571,
+   "a_out_air": -7.12,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 30.0,
+    "p": 1.6
+   },
+   "drift": -0.0003
+  },
+  "I5_30_t2.6": {
+   "loss": 0.035,
+   "loss_raw": 0.0632,
+   "a_out_air": -8.16,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 30.0,
+    "t": 2.6
+   },
+   "drift": 0.0019
+  },
+  "I5_30_t1.5": {
+   "loss": 0.0256,
+   "loss_raw": 0.0537,
+   "a_out_air": -9.63,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 30.0,
+    "t": 1.5
+   },
+   "drift": 0.0
+  },
+  "I5_30_i4": {
+   "loss": 0.029,
+   "loss_raw": 0.0571,
+   "a_out_air": -8.16,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 30.0,
+    "inc": 4.0
+   },
+   "drift": -0.0002
+  },
+  "I5_40": {
+   "loss": 0.0285,
+   "loss_raw": 0.0616,
+   "a_out_air": -11.31,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": -10.0,
+    "over": 6.0,
+    "n": 5,
+    "chord": 40.0
+   },
+   "drift": -0.0
+  },
+  "L5_18": {
+   "loss": 0.0203,
+   "loss_raw": 0.0424,
+   "a_out_air": 2.82,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5
+   },
+   "drift": 0.0
+  },
+  "L5_30": {
+   "loss": 0.0213,
+   "loss_raw": 0.0494,
+   "a_out_air": 1.3,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5,
+    "chord": 30.0
+   },
+   "drift": 0.0
+  },
+  "L5_24": {
+   "loss": 0.0205,
+   "loss_raw": 0.0456,
+   "a_out_air": 1.89,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5,
+    "chord": 24.0
+   },
+   "drift": -0.0
+  },
+  "L7_24": {
+   "loss": 0.0291,
+   "loss_raw": 0.0542,
+   "a_out_air": 1.24,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 7,
+    "chord": 24.0
+   },
+   "drift": -0.0
+  },
+  "W5_18": {
+   "loss": 0.0761,
+   "loss_raw": 0.0982,
+   "a_out_air": 6.74,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5,
+    "t": 6.0
+   },
+   "drift": -0.0023
+  },
+  "W5_30": {
+   "loss": 0.0636,
+   "loss_raw": 0.0917,
+   "a_out_air": 7.39,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5,
+    "chord": 30.0,
+    "t": 6.0
+   },
+   "drift": -0.0025
+  },
+  "W5_40": {
+   "loss": 0.0711,
+   "loss_raw": 0.1043,
+   "a_out_air": 1.29,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5,
+    "chord": 40.0,
+    "t": 6.0
+   },
+   "drift": -0.041
+  },
+  "W5_50": {
+   "loss": 0.0589,
+   "loss_raw": 0.0971,
+   "a_out_air": 1.18,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5,
+    "chord": 50.0,
+    "t": 6.0
+   },
+   "drift": -0.0056
+  },
+  "S5_24": {
+   "loss": 0.0438,
+   "loss_raw": 0.0689,
+   "a_out_air": 6.22,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 5,
+    "chord": 24.0,
+    "over": 6.0
+   },
+   "drift": 0.003
+  },
+  "S5_18": {
+   "loss": 0.0497,
+   "loss_raw": 0.0718,
+   "a_out_air": 9.05,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 5,
+    "chord": 18.0,
+    "over": 6.0
+   },
+   "drift": -0.0022
+  },
+  "S7_18": {
+   "loss": 0.0575,
+   "loss_raw": 0.0796,
+   "a_out_air": 8.2,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 7,
+    "chord": 18.0,
+    "over": 6.0
+   },
+   "drift": 0.0014
+  },
+  "S5_30": {
+   "loss": 0.037,
+   "loss_raw": 0.0651,
+   "a_out_air": 3.51,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 5,
+    "chord": 30.0,
+    "over": 6.0
+   },
+   "drift": -0.0
+  },
+  "S7_30": {
+   "loss": 0.0429,
+   "loss_raw": 0.071,
+   "a_out_air": 1.51,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 7,
+    "chord": 30.0,
+    "over": 6.0
+   },
+   "drift": -0.0
+  },
+  "S7_24": {
+   "loss": 0.0473,
+   "loss_raw": 0.0724,
+   "a_out_air": 4.75,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 7,
+    "chord": 24.0,
+    "over": 6.0
+   },
+   "drift": 0.0028
+  },
+  "S13_18": {
+   "loss": 0.1036,
+   "loss_raw": 0.1257,
+   "a_out_air": 9.05,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 13,
+    "chord": 18.0,
+    "over": 4.0
+   },
+   "drift": -0.0096
+  },
+  "S11_18": {
+   "loss": 0.0899,
+   "loss_raw": 0.112,
+   "a_out_air": 8.72,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 11,
+    "chord": 18.0,
+    "over": 4.0
+   },
+   "drift": -0.0264
+  },
+  "S5_30_p.6": {
+   "loss": 0.0371,
+   "loss_raw": 0.0653,
+   "a_out_air": 1.28,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 5,
+    "chord": 30.0,
+    "over": 6.0,
+    "p": 0.6
+   },
+   "drift": 0.0002
+  },
+  "S5_36": {
+   "loss": 0.0323,
+   "loss_raw": 0.0635,
+   "a_out_air": 2.17,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 5,
+    "chord": 36.0,
+    "over": 5.0
+   },
+   "drift": -0.0
+  },
+  "S7_18_o10": {
+   "loss": 0.0709,
+   "loss_raw": 0.093,
+   "a_out_air": 5.87,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 17.0,
+    "vx": 112.0,
+    "n": 7,
+    "over": 10.0
+   },
+   "drift": -0.0072
+  },
+  "T_ref": {
+   "loss": 0.032,
+   "loss_raw": 0.0631,
+   "a_out_air": -0.36,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 36.0,
+    "over": 6.0,
+    "p": 0.7
+   },
+   "drift": -0.0
+  },
+  "T_o9": {
+   "loss": 0.0342,
+   "loss_raw": 0.0653,
+   "a_out_air": -2.82,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 36.0,
+    "over": 9.0,
+    "p": 0.7
+   },
+   "drift": 0.0
+  },
+  "T_t2.4": {
+   "loss": 0.0347,
+   "loss_raw": 0.0659,
+   "a_out_air": -0.05,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 36.0,
+    "over": 6.0,
+    "p": 0.7,
+    "t": 2.4
+   },
+   "drift": 0.0
+  },
+  "T_n7": {
+   "loss": 0.0408,
+   "loss_raw": 0.072,
+   "a_out_air": -0.78,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 7,
+    "chord": 36.0,
+    "over": 5.0,
+    "p": 0.7
+   },
+   "drift": -0.0
+  },
+  "T_c44": {
+   "loss": 0.0313,
+   "loss_raw": 0.0665,
+   "a_out_air": -0.76,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 44.0,
+    "over": 5.0,
+    "p": 0.7
+   },
+   "drift": 0.0
+  },
+  "T_x45": {
+   "loss": 0.0329,
+   "loss_raw": 0.064,
+   "a_out_air": 0.12,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 36.0,
+    "over": 6.0,
+    "p": 0.7,
+    "xt": 0.5
+   },
+   "drift": 0.0
+  },
+  "T_n4": {
+   "loss": 0.0323,
+   "loss_raw": 0.0635,
+   "a_out_air": -0.74,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 4,
+    "chord": 36.0,
+    "over": 8.0,
+    "p": 0.7
+   },
+   "drift": -0.0003
+  },
+  "T_wire": {
+   "loss": 0.0819,
+   "loss_raw": 0.1131,
+   "a_out_air": 7.45,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 36.0,
+    "over": 6.0,
+    "p": 0.7,
+    "t": 6.0
+   },
+   "drift": 0.0312
+  },
+  "T_bare": {
+   "loss": -0.0006,
+   "loss_raw": 0.0306,
+   "a_out_air": 0.0,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 0.0,
+    "vx": 107.0,
+    "bare": true,
+    "chord": 36.0
+   },
+   "drift": 0.0
+  },
+  "T_inc-4": {
+   "loss": 0.0348,
+   "loss_raw": 0.066,
+   "a_out_air": -1.15,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 36.0,
+    "over": 6.0,
+    "p": 0.7,
+    "inc": -4.0
+   },
+   "drift": -0.0
+  },
+  "T_c52wire": {
+   "loss": 0.0839,
+   "loss_raw": 0.1191,
+   "a_out_air": 2.6,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 44.0,
+    "over": 5.0,
+    "p": 0.7,
+    "t": 6.0
+   },
+   "drift": 0.0521
+  },
+  "T_drawn": {
+   "loss": 0.3194,
+   "loss_raw": 0.3415,
+   "a_out_air": 3.55,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "square": true,
+    "inc": -4.0
+   },
+   "drift": -0.0011
+  },
+  "M_bare": {
+   "loss": 0.0006,
+   "loss_raw": 0.0318,
+   "a_out_air": 0.0,
+   "r0": 14.3,
+   "spec": {
+    "bare": true,
+    "a_in": 0.0,
+    "chord": 36.0,
+    "vx": 107.0
+   },
+   "drift": 0.0
+  },
+  "M_ref": {
+   "loss": 0.0311,
+   "loss_raw": 0.0622,
+   "a_out_air": -1.08,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7
+   },
+   "drift": -0.0
+  },
+  "M_drawn": {
+   "loss": 0.3251,
+   "loss_raw": 0.3472,
+   "a_out_air": 3.38,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "square": true,
+    "inc": -4.0
+   },
+   "drift": -0.0031
+  },
+  "M_wire": {
+   "loss": 0.084,
+   "loss_raw": 0.1151,
+   "a_out_air": 5.8,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "t": 6.0
+   },
+   "drift": 0.029
+  },
+  "T_te1.2": {
+   "loss": 0.0444,
+   "loss_raw": 0.0755,
+   "a_out_air": -2.91,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 1.2
+   },
+   "drift": 0.0
+  },
+  "T_te.8": {
+   "loss": 0.0358,
+   "loss_raw": 0.067,
+   "a_out_air": -2.42,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8
+   },
+   "drift": -0.0
+  },
+  "T_wireA": {
+   "loss": 0.1497,
+   "loss_raw": 0.1868,
+   "a_out_air": 0.29,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 48.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8,
+    "t": 6.0,
+    "xt": 0.085,
+    "xe": 0.345
+   },
+   "drift": -0.0907
+  },
+  "T_wireB": {
+   "loss": 0.127,
+   "loss_raw": 0.1641,
+   "a_out_air": 4.52,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 48.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 2.0,
+    "p": 0.7,
+    "te": 0.8,
+    "t": 6.0,
+    "xt": 0.085,
+    "xe": 0.345
+   },
+   "drift": -0.0522
+  },
+  "T_in12": {
+   "loss": 0.0331,
+   "loss_raw": 0.0643,
+   "a_out_air": -2.54,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 12.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8,
+    "inc": 4.0
+   },
+   "drift": -0.0
+  },
+  "T_in20": {
+   "loss": 0.044,
+   "loss_raw": 0.0751,
+   "a_out_air": -2.21,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 20.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8,
+    "inc": -4.0
+   },
+   "drift": 0.0
+  },
+  "T_wireC": {
+   "loss": 0.1354,
+   "loss_raw": 0.1686,
+   "a_out_air": 4.37,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 40.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8,
+    "t": 6.0,
+    "xt": 0.1,
+    "xe": 0.41
+   },
+   "drift": -0.0226
+  },
+  "M_te.8": {
+   "loss": 0.0365,
+   "loss_raw": 0.0677,
+   "a_out_air": -2.74,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8
+   },
+   "drift": -0.0
+  },
+  "M_in20": {
+   "loss": 0.0441,
+   "loss_raw": 0.0752,
+   "a_out_air": -2.45,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 20.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8,
+    "inc": -4.0
+   },
+   "drift": -0.0
+  },
+  "M_wireC": {
+   "loss": 0.0604,
+   "loss_raw": 0.0936,
+   "a_out_air": 5.72,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 40.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8,
+    "t": 6.0,
+    "xt": 0.1,
+    "xe": 0.41
+   },
+   "drift": 0.0809
+  },
+  "U_o0": {
+   "loss": 0.0351,
+   "loss_raw": 0.0662,
+   "a_out_air": 2.95,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 17.0,
+    "vx": 107.0,
+    "p": 0.7,
+    "te": 0.8,
+    "inc": -1.0,
+    "over": 0.0
+   },
+   "drift": 0.0
+  },
+  "U_o-2": {
+   "loss": 0.0349,
+   "loss_raw": 0.0661,
+   "a_out_air": 4.76,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 17.0,
+    "vx": 107.0,
+    "p": 0.7,
+    "te": 0.8,
+    "inc": -1.0,
+    "over": -2.0
+   },
+   "drift": 0.0
+  },
+  "U_o4": {
+   "loss": 0.0361,
+   "loss_raw": 0.0673,
+   "a_out_air": -0.62,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 17.0,
+    "vx": 107.0,
+    "p": 0.7,
+    "te": 0.8,
+    "inc": -1.0,
+    "over": 4.0
+   },
+   "drift": -0.0
+  },
+  "U_o2": {
+   "loss": 0.0354,
+   "loss_raw": 0.0666,
+   "a_out_air": 1.15,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 17.0,
+    "vx": 107.0,
+    "p": 0.7,
+    "te": 0.8,
+    "inc": -1.0,
+    "over": 2.0
+   },
+   "drift": 0.0
+  },
+  "five_vane": {
+   "loss": 0.0361,
+   "loss_raw": 0.0673,
+   "a_out_air": -0.62,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 17.0,
+    "vx": 107.0,
+    "p": 0.7,
+    "te": 0.8,
+    "inc": -1.0,
+    "over": 4.0
+   },
+   "drift": -0.0,
+   "lead_vane_extra": 0.0199
+  },
+  "five_vane_o3": {
+   "loss": 0.032,
+   "loss_raw": 0.0631,
+   "a_out_air": -0.36,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 16.0,
+    "vx": 107.0,
+    "n": 5,
+    "chord": 36.0,
+    "over": 6.0,
+    "p": 0.7
+   },
+   "drift": -0.0,
+   "lead_vane_extra": 0.0199
+  },
+  "front_-9": {
+   "loss": 0.0205,
+   "loss_raw": 0.0456,
+   "a_out_air": -9.0,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5,
+    "chord": 24.0
+   },
+   "drift": -0.0,
+   "note": "loss of L5_24 (4 deg of turning) assumed"
+  },
+  "front_-5": {
+   "loss": 0.0205,
+   "loss_raw": 0.0456,
+   "a_out_air": -5.0,
+   "r0": 14.3,
+   "spec": {
+    "a_in": 4.0,
+    "a_out": 0.0,
+    "over": 1.0,
+    "n": 5,
+    "chord": 24.0
+   },
+   "drift": -0.0,
+   "note": "loss of L5_24 (4 deg of turning) assumed"
+  },
+  "five_o6": {
+   "loss": 0.0358,
+   "loss_raw": 0.067,
+   "a_out_air": -2.42,
+   "r0": 14.3,
+   "spec": {
+    "n": 5,
+    "chord": 36.0,
+    "a_in": 16.0,
+    "vx": 107.0,
+    "over": 6.0,
+    "p": 0.7,
+    "te": 0.8
+   },
+   "drift": -0.0,
+   "lead_vane_extra": 0.0199
+  }
+ },
+ "tubes": {
+  "built": {
+   "points": [
+    {
+     "r_exit_mm": 27.0,
+     "thrust_N": 20.191,
+     "mdot": 0.23,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 28.5,
+     "thrust_N": 22.383,
+     "mdot": 0.25684,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 30.0,
+     "thrust_N": 24.377,
+     "mdot": 0.28263,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 32.0,
+     "thrust_N": 26.613,
+     "mdot": 0.31372,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 33.43,
+     "thrust_N": 27.67,
+     "mdot": 0.32991,
+     "dp_Pa": 5000.0
+    }
+   ]
+  },
+  "tail_cone_1.77in": {
+   "points": [
+    {
+     "r_exit_mm": 30.0,
+     "thrust_N": 24.869,
+     "mdot": 0.28549,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 32.0,
+     "thrust_N": 27.348,
+     "mdot": 0.3175,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 33.43,
+     "thrust_N": 27.7,
+     "mdot": 0.32646,
+     "dp_Pa": 5000.0
+    }
+   ]
+  },
+  "smooth_hub_tail_not_buildable": {
+   "points": [
+    {
+     "r_exit_mm": 28.0,
+     "thrust_N": 22.132,
+     "mdot": 0.25064,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 30.0,
+     "thrust_N": 25.284,
+     "mdot": 0.28872,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 32.0,
+     "thrust_N": 27.957,
+     "mdot": 0.32254,
+     "dp_Pa": 5000.0
+    },
+    {
+     "r_exit_mm": 33.43,
+     "thrust_N": 28.369,
+     "mdot": 0.33209,
+     "dp_Pa": 5000.0
+    }
+   ]
+  }
+ },
+ "rotors": {
+  "A": [
+   {
+    "maker": false,
+    "phi": 0.8611,
+    "tan_in": -0.1328,
+    "c": 0.9898,
+    "zeta": 0.2805,
+    "eff": 0.601,
+    "drift": -0.0061
+   },
+   {
+    "maker": false,
+    "phi": 0.7901,
+    "tan_in": 0.0,
+    "c": 0.9589,
+    "zeta": 0.2323,
+    "eff": 0.694,
+    "drift": 0.0007
+   },
+   {
+    "maker": false,
+    "phi": 0.8888,
+    "tan_in": -0.2008,
+    "c": 1.032,
+    "zeta": 0.3193,
+    "eff": 0.516,
+    "drift": -0.0204
+   },
+   {
+    "maker": true,
+    "phi": 0.6888,
+    "tan_in": 0.0,
+    "c": 1.0249,
+    "zeta": 0.305,
+    "eff": 0.744,
+    "drift": -0.0033
+   },
+   {
+    "maker": false,
+    "phi": 0.8003,
+    "tan_in": 0.0,
+    "c": 0.9536,
+    "zeta": 0.2279,
+    "eff": 0.686,
+    "drift": 0.0033
+   },
+   {
+    "maker": false,
+    "phi": 0.7413,
+    "tan_in": -0.0827,
+    "c": 1.0305,
+    "zeta": 0.3465,
+    "eff": 0.673,
+    "drift": -0.0217
+   },
+   {
+    "maker": false,
+    "phi": 0.7413,
+    "tan_in": 0.0,
+    "c": 0.9893,
+    "zeta": 0.2568,
+    "eff": 0.727,
+    "drift": -0.003
+   },
+   {
+    "maker": false,
+    "phi": 0.7413,
+    "tan_in": -0.1666,
+    "c": 1.0615,
+    "zeta": 0.5226,
+    "eff": 0.569,
+    "drift": -0.0529
+   },
+   {
+    "maker": false,
+    "phi": 0.8003,
+    "tan_in": -0.0827,
+    "c": 0.9978,
+    "zeta": 0.2707,
+    "eff": 0.671,
+    "drift": -0.0085
+   },
+   {
+    "maker": false,
+    "phi": 0.8003,
+    "tan_in": -0.1666,
+    "c": 1.0431,
+    "zeta": 0.3693,
+    "eff": 0.6,
+    "drift": -0.0023
+   },
+   {
+    "maker": false,
+    "phi": 0.8592,
+    "tan_in": -0.0827,
+    "c": 0.965,
+    "zeta": 0.2291,
+    "eff": 0.647,
+    "drift": 0.0039
+   },
+   {
+    "maker": false,
+    "phi": 0.8592,
+    "tan_in": 0.0,
+    "c": 0.9287,
+    "zeta": 0.192,
+    "eff": 0.644,
+    "drift": 0.0052
+   },
+   {
+    "maker": false,
+    "phi": 0.8592,
+    "tan_in": -0.1666,
+    "c": 1.0146,
+    "zeta": 0.2892,
+    "eff": 0.604,
+    "drift": 0.0204
+   },
+   {
+    "maker": false,
+    "phi": 0.9266,
+    "tan_in": 0.0,
+    "c": 0.9054,
+    "zeta": 0.1712,
+    "eff": 0.539,
+    "drift": 0.003
+   },
+   {
+    "maker": false,
+    "phi": 0.9266,
+    "tan_in": -0.0827,
+    "c": 0.9282,
+    "zeta": 0.1915,
+    "eff": 0.618,
+    "drift": 0.0044
+   },
+   {
+    "maker": false,
+    "phi": 0.9266,
+    "tan_in": -0.1666,
+    "c": 0.9786,
+    "zeta": 0.2671,
+    "eff": 0.536,
+    "drift": 0.0049
+   },
+   {
+    "maker": false,
+    "phi": 0.8003,
+    "tan_in": -0.2709,
+    "c": 1.1358,
+    "zeta": 0.4991,
+    "eff": 0.478,
+    "drift": -0.0833
+   }
+  ],
+  "B": [
+   {
+    "maker": true,
+    "phi": 0.6888,
+    "tan_in": 0.0,
+    "c": 1.0168,
+    "zeta": 0.2445,
+    "eff": 0.797,
+    "drift": 0.0124
+   },
+   {
+    "maker": false,
+    "phi": 0.8003,
+    "tan_in": 0.0,
+    "c": 0.9705,
+    "zeta": 0.1823,
+    "eff": 0.734,
+    "drift": -0.0018
+   },
+   {
+    "maker": false,
+    "phi": 0.8592,
+    "tan_in": -0.1328,
+    "c": 0.9829,
+    "zeta": 0.2086,
+    "eff": 0.713,
+    "drift": -0.0012
+   },
+   {
+    "maker": false,
+    "phi": 0.8592,
+    "tan_in": 0.0,
+    "c": 0.9456,
+    "zeta": 0.1736,
+    "eff": 0.654,
+    "drift": 0.0004
+   }
+  ]
+ },
+ "experiments": [
+  {
+   "name": "as drawn: 11 square vanes",
+   "tube": "built",
+   "rows": {
+    "front": "none",
+    "interstage": "T_drawn",
+    "last": "T_drawn"
+   },
+   "score_A": {
+    "f": 0.595,
+    "f_44A": 0.456,
+    "f_eff80": 0.533,
+    "f_44A_eff80": 0.408,
+    "nacelle_thrust_lbf": 6.214,
+    "volts_at_57A": 23.953,
+    "volts_at_44A": 20.597,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.063,
+    "amps_1": 57.0,
+    "swirl_out_1_deg": 25.066,
+    "blade_angle_shift_1_deg": 0.363,
+    "amps_2": 52.602,
+    "swirl_out_2_deg": 26.242,
+    "blade_angle_shift_2_deg": -0.334,
+    "row_loss_total": 0.72
+   },
+   "score_B": {
+    "f": 0.596,
+    "f_44A": 0.457,
+    "f_eff80": 0.531,
+    "f_44A_eff80": 0.407,
+    "nacelle_thrust_lbf": 6.224,
+    "volts_at_57A": 23.921,
+    "volts_at_44A": 20.567,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.063,
+    "amps_1": 57.0,
+    "swirl_out_1_deg": 25.031,
+    "blade_angle_shift_1_deg": 0.299,
+    "amps_2": 53.396,
+    "swirl_out_2_deg": 26.515,
+    "blade_angle_shift_2_deg": -0.471,
+    "row_loss_total": 0.72
+   }
+  },
+  {
+   "name": "11 airfoil vanes, 0.71 in",
+   "tube": "built",
+   "rows": {
+    "front": "none",
+    "interstage": "S11_18",
+    "last": "S11_18"
+   },
+   "score_A": {
+    "f": 0.656,
+    "f_44A": 0.51,
+    "f_eff80": 0.602,
+    "f_44A_eff80": 0.461,
+    "nacelle_thrust_lbf": 6.851,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 21.107,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.155,
+    "amps_1": 56.492,
+    "swirl_out_1_deg": 22.802,
+    "blade_angle_shift_1_deg": -0.841,
+    "amps_2": 42.953,
+    "swirl_out_2_deg": 25.223,
+    "blade_angle_shift_2_deg": -2.52,
+    "row_loss_total": 0.223
+   },
+   "score_B": {
+    "f": 0.662,
+    "f_44A": 0.526,
+    "f_eff80": 0.595,
+    "f_44A_eff80": 0.455,
+    "nacelle_thrust_lbf": 6.919,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 21.74,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.201,
+    "amps_1": 55.905,
+    "swirl_out_1_deg": 22.385,
+    "blade_angle_shift_1_deg": -0.923,
+    "amps_2": 46.115,
+    "swirl_out_2_deg": 26.184,
+    "blade_angle_shift_2_deg": -2.969,
+    "row_loss_total": 0.223
+   }
+  },
+  {
+   "name": "7 airfoil vanes, 0.94 in",
+   "tube": "built",
+   "rows": {
+    "front": "none",
+    "interstage": "S7_24",
+    "last": "S7_24"
+   },
+   "score_A": {
+    "f": 0.702,
+    "f_44A": 0.575,
+    "f_eff80": 0.635,
+    "f_44A_eff80": 0.498,
+    "nacelle_thrust_lbf": 7.333,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.028,
+    "nozzle_r_exit_in": 1.086,
+    "nozzle_r_exit_44A_in": 1.293,
+    "amps_1": 55.343,
+    "swirl_out_1_deg": 20.076,
+    "blade_angle_shift_1_deg": -2.365,
+    "amps_2": 48.031,
+    "swirl_out_2_deg": 21.768,
+    "blade_angle_shift_2_deg": -3.369,
+    "row_loss_total": 0.112
+   },
+   "score_B": {
+    "f": 0.698,
+    "f_44A": 0.59,
+    "f_eff80": 0.626,
+    "f_44A_eff80": 0.486,
+    "nacelle_thrust_lbf": 7.29,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.827,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.316,
+    "amps_1": 55.066,
+    "swirl_out_1_deg": 21.054,
+    "blade_angle_shift_1_deg": -1.56,
+    "amps_2": 49.497,
+    "swirl_out_2_deg": 23.187,
+    "blade_angle_shift_2_deg": -2.667,
+    "row_loss_total": 0.112
+   }
+  },
+  {
+   "name": "7 airfoil vanes, 1.42 in",
+   "tube": "built",
+   "rows": {
+    "front": "none",
+    "interstage": "T_n7",
+    "last": "T_n7"
+   },
+   "score_A": {
+    "f": 0.734,
+    "f_44A": 0.612,
+    "f_eff80": 0.648,
+    "f_44A_eff80": 0.509,
+    "nacelle_thrust_lbf": 7.674,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.118,
+    "nozzle_r_exit_in": 1.109,
+    "nozzle_r_exit_44A_in": 1.316,
+    "amps_1": 54.21,
+    "swirl_out_1_deg": 18.061,
+    "blade_angle_shift_1_deg": -3.551,
+    "amps_2": 55.306,
+    "swirl_out_2_deg": 17.703,
+    "blade_angle_shift_2_deg": -3.368,
+    "row_loss_total": 0.092
+   },
+   "score_B": {
+    "f": 0.722,
+    "f_44A": 0.625,
+    "f_eff80": 0.642,
+    "f_44A_eff80": 0.501,
+    "nacelle_thrust_lbf": 7.549,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.86,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.316,
+    "amps_1": 54.465,
+    "swirl_out_1_deg": 20.181,
+    "blade_angle_shift_1_deg": -1.986,
+    "amps_2": 55.409,
+    "swirl_out_2_deg": 19.821,
+    "blade_angle_shift_2_deg": -1.808,
+    "row_loss_total": 0.092
+   }
+  },
+  {
+   "name": "5 airfoil vanes, 0.71 in",
+   "tube": "built",
+   "rows": {
+    "front": "none",
+    "interstage": "S5_18",
+    "last": "S5_18"
+   },
+   "score_A": {
+    "f": 0.671,
+    "f_44A": 0.529,
+    "f_eff80": 0.618,
+    "f_44A_eff80": 0.476,
+    "nacelle_thrust_lbf": 7.01,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 21.383,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.201,
+    "amps_1": 56.295,
+    "swirl_out_1_deg": 22.264,
+    "blade_angle_shift_1_deg": -1.134,
+    "amps_2": 41.838,
+    "swirl_out_2_deg": 24.773,
+    "blade_angle_shift_2_deg": -2.884,
+    "row_loss_total": 0.134
+   },
+   "score_B": {
+    "f": 0.677,
+    "f_44A": 0.552,
+    "f_eff80": 0.611,
+    "f_44A_eff80": 0.468,
+    "nacelle_thrust_lbf": 7.078,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.172,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.247,
+    "amps_1": 55.547,
+    "swirl_out_1_deg": 21.8,
+    "blade_angle_shift_1_deg": -1.201,
+    "amps_2": 45.169,
+    "swirl_out_2_deg": 25.782,
+    "blade_angle_shift_2_deg": -3.351,
+    "row_loss_total": 0.134
+   }
+  },
+  {
+   "name": "5 airfoil vanes, 1.42 in, 0.016 in tail",
+   "tube": "built",
+   "rows": {
+    "front": "none",
+    "interstage": "T_ref",
+    "last": "T_ref"
+   },
+   "score_A": {
+    "f": 0.738,
+    "f_44A": 0.628,
+    "f_eff80": 0.652,
+    "f_44A_eff80": 0.521,
+    "nacelle_thrust_lbf": 7.714,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.351,
+    "nozzle_r_exit_in": 1.132,
+    "nozzle_r_exit_44A_in": 1.316,
+    "amps_1": 53.514,
+    "swirl_out_1_deg": 17.029,
+    "blade_angle_shift_1_deg": -4.179,
+    "amps_2": 54.047,
+    "swirl_out_2_deg": 16.863,
+    "blade_angle_shift_2_deg": -4.093,
+    "row_loss_total": 0.072
+   },
+   "score_B": {
+    "f": 0.725,
+    "f_44A": 0.642,
+    "f_eff80": 0.646,
+    "f_44A_eff80": 0.51,
+    "nacelle_thrust_lbf": 7.579,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 23.113,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.316,
+    "amps_1": 54.396,
+    "swirl_out_1_deg": 20.085,
+    "blade_angle_shift_1_deg": -2.033,
+    "amps_2": 54.834,
+    "swirl_out_2_deg": 19.919,
+    "blade_angle_shift_2_deg": -1.951,
+    "row_loss_total": 0.072
+   }
+  },
+  {
+   "name": "same, 0.031 in tail, 2 deg more exit turn, lead vane",
+   "tube": "built",
+   "rows": {
+    "front": "none",
+    "interstage": "five_o6",
+    "last": "five_o6"
+   },
+   "score_A": {
+    "f": 0.73,
+    "f_44A": 0.574,
+    "f_eff80": 0.628,
+    "f_44A_eff80": 0.481,
+    "nacelle_thrust_lbf": 7.633,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 21.345,
+    "nozzle_r_exit_in": 1.132,
+    "nozzle_r_exit_44A_in": 1.293,
+    "amps_1": 53.667,
+    "swirl_out_1_deg": 17.246,
+    "blade_angle_shift_1_deg": -4.046,
+    "amps_2": 56.989,
+    "swirl_out_2_deg": 16.054,
+    "blade_angle_shift_2_deg": -3.457,
+    "row_loss_total": 0.126
+   },
+   "score_B": {
+    "f": 0.72,
+    "f_44A": 0.585,
+    "f_eff80": 0.624,
+    "f_44A_eff80": 0.478,
+    "nacelle_thrust_lbf": 7.521,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.088,
+    "nozzle_r_exit_in": 1.086,
+    "nozzle_r_exit_44A_in": 1.316,
+    "amps_1": 53.601,
+    "swirl_out_1_deg": 19.028,
+    "blade_angle_shift_1_deg": -2.562,
+    "amps_2": 56.665,
+    "swirl_out_2_deg": 17.887,
+    "blade_angle_shift_2_deg": -2.004,
+    "row_loss_total": 0.126
+   }
+  },
+  {
+   "name": "CHOSEN: 5 vanes, 1.42 in, 0.031 in tail, lead vane",
+   "tube": "built",
+   "rows": {
+    "front": "none",
+    "interstage": "five_vane",
+    "last": "five_vane"
+   },
+   "score_A": {
+    "f": 0.724,
+    "f_44A": 0.598,
+    "f_eff80": 0.64,
+    "f_44A_eff80": 0.501,
+    "nacelle_thrust_lbf": 7.569,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.08,
+    "nozzle_r_exit_in": 1.109,
+    "nozzle_r_exit_44A_in": 1.316,
+    "amps_1": 54.392,
+    "swirl_out_1_deg": 18.352,
+    "blade_angle_shift_1_deg": -3.376,
+    "amps_2": 55.258,
+    "swirl_out_2_deg": 18.071,
+    "blade_angle_shift_2_deg": -3.232,
+    "row_loss_total": 0.126
+   },
+   "score_B": {
+    "f": 0.714,
+    "f_44A": 0.61,
+    "f_eff80": 0.636,
+    "f_44A_eff80": 0.494,
+    "nacelle_thrust_lbf": 7.466,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.799,
+    "nozzle_r_exit_in": 1.063,
+    "nozzle_r_exit_44A_in": 1.316,
+    "amps_1": 54.659,
+    "swirl_out_1_deg": 20.456,
+    "blade_angle_shift_1_deg": -1.851,
+    "amps_2": 55.402,
+    "swirl_out_2_deg": 20.171,
+    "blade_angle_shift_2_deg": -1.71,
+    "row_loss_total": 0.126
+   }
+  },
+  {
+   "name": "+ tail cone",
+   "tube": "tail_cone_1.77in",
+   "rows": {
+    "front": "none",
+    "interstage": "five_vane",
+    "last": "five_vane"
+   },
+   "score_A": {
+    "f": 0.726,
+    "f_44A": 0.608,
+    "f_eff80": 0.639,
+    "f_44A_eff80": 0.51,
+    "nacelle_thrust_lbf": 7.59,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 21.918,
+    "nozzle_r_exit_in": 1.181,
+    "nozzle_r_exit_44A_in": 1.267,
+    "amps_1": 52.446,
+    "swirl_out_1_deg": 15.667,
+    "blade_angle_shift_1_deg": -5.031,
+    "amps_2": 53.407,
+    "swirl_out_2_deg": 15.371,
+    "blade_angle_shift_2_deg": -4.879,
+    "row_loss_total": 0.126
+   },
+   "score_B": {
+    "f": 0.706,
+    "f_44A": 0.619,
+    "f_eff80": 0.616,
+    "f_44A_eff80": 0.501,
+    "nacelle_thrust_lbf": 7.378,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 22.594,
+    "nozzle_r_exit_in": 1.181,
+    "nozzle_r_exit_44A_in": 1.267,
+    "amps_1": 50.333,
+    "swirl_out_1_deg": 15.464,
+    "blade_angle_shift_1_deg": -4.446,
+    "amps_2": 51.24,
+    "swirl_out_2_deg": 15.159,
+    "blade_angle_shift_2_deg": -4.295,
+    "row_loss_total": 0.126
+   }
+  },
+  {
+   "name": "+ front row, both rotors about -9 deg",
+   "tube": "tail_cone_1.77in",
+   "rows": {
+    "front": "front_-9",
+    "interstage": "I5_30",
+    "last": "five_vane"
+   },
+   "score_A": {
+    "f": 0.739,
+    "f_44A": 0.567,
+    "f_eff80": 0.576,
+    "f_44A_eff80": 0.442,
+    "nacelle_thrust_lbf": 7.723,
+    "volts_at_57A": 23.221,
+    "volts_at_44A": 19.957,
+    "nozzle_r_exit_in": 1.267,
+    "nozzle_r_exit_44A_in": 1.267,
+    "amps_1": 56.821,
+    "swirl_out_1_deg": 6.031,
+    "blade_angle_shift_1_deg": -4.834,
+    "amps_2": 57.0,
+    "swirl_out_2_deg": 5.826,
+    "blade_angle_shift_2_deg": -4.751,
+    "row_loss_total": 0.118
+   },
+   "score_B": {
+    "f": 0.733,
+    "f_44A": 0.563,
+    "f_eff80": 0.594,
+    "f_44A_eff80": 0.456,
+    "nacelle_thrust_lbf": 7.662,
+    "volts_at_57A": 22.952,
+    "volts_at_44A": 19.722,
+    "nozzle_r_exit_in": 1.255,
+    "nozzle_r_exit_44A_in": 1.255,
+    "amps_1": 56.555,
+    "swirl_out_1_deg": 6.268,
+    "blade_angle_shift_1_deg": -4.9,
+    "amps_2": 57.0,
+    "swirl_out_2_deg": 6.137,
+    "blade_angle_shift_2_deg": -4.84,
+    "row_loss_total": 0.118
+   }
+  },
+  {
+   "name": "+ front row, both rotors about -5 deg",
+   "tube": "tail_cone_1.77in",
+   "rows": {
+    "front": "front_-5",
+    "interstage": "T_o9",
+    "last": "five_vane"
+   },
+   "score_A": {
+    "f": 0.749,
+    "f_44A": 0.574,
+    "f_eff80": 0.613,
+    "f_44A_eff80": 0.47,
+    "nacelle_thrust_lbf": 7.823,
+    "volts_at_57A": 23.983,
+    "volts_at_44A": 20.622,
+    "nozzle_r_exit_in": 1.255,
+    "nozzle_r_exit_44A_in": 1.255,
+    "amps_1": 57.0,
+    "swirl_out_1_deg": 10.056,
+    "blade_angle_shift_1_deg": -5.443,
+    "amps_2": 54.126,
+    "swirl_out_2_deg": 11.418,
+    "blade_angle_shift_2_deg": -6.063,
+    "row_loss_total": 0.124
+   },
+   "score_B": {
+    "f": 0.74,
+    "f_44A": 0.579,
+    "f_eff80": 0.614,
+    "f_44A_eff80": 0.471,
+    "nacelle_thrust_lbf": 7.737,
+    "volts_at_57A": 24.0,
+    "volts_at_44A": 21.088,
+    "nozzle_r_exit_in": 1.181,
+    "nozzle_r_exit_44A_in": 1.267,
+    "amps_1": 56.898,
+    "swirl_out_1_deg": 11.942,
+    "blade_angle_shift_1_deg": -3.801,
+    "amps_2": 53.531,
+    "swirl_out_2_deg": 13.045,
+    "blade_angle_shift_2_deg": -4.323,
+    "row_loss_total": 0.124
+   }
+  }
+ ]
+}

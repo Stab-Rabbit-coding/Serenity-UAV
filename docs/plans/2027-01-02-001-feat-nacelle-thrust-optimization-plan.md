@@ -1,7 +1,7 @@
 ---
 title: "feat: Nacelle thrust optimization, stock 64 mm rotors on 6S (Theme N)"
 type: feat
-status: draft
+status: run
 date: 2027-01-02
 ---
 
@@ -30,6 +30,9 @@ changed, bought or printed. Work item: NAC-64-THRUST-OPT.
 > reference material provided AS-IS (see LICENSE §5), is not an engineering
 > service, and does not constitute a sealed, certified, or reviewed work
 > product for any specific project.
+
+> **Note: run 2027-01-02.** The owner approved the plan and set the score to f = thrust ÷ (2 × 83.60 ozf). Results, including one
+> reversal (the front vane row is rejected), are in `docs/NACELLE_THRUST_OPT_RESULTS.md`. The text below is the plan as approved.
 
 ## Bottom line
 
@@ -202,4 +205,5 @@ The scratch flow scripts are outside the repo until step 1.
 
 ## Changelog
 
+- 2027-01-02 — steps 1 to 6 run; results moved to their own document.
 - 2027-01-02 — first issue.

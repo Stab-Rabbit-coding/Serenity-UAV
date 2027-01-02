@@ -1,14 +1,13 @@
-# DRAFT ce-optimize spec for docs/plans/2027-01-02-001-feat-nacelle-thrust-optimization-plan.md
-# Not approved and not run.  tools/nacelle_thrust_eval.py is step 1 of the plan and does not exist yet.
+# ce-optimize spec for docs/plans/2027-01-02-001-feat-nacelle-thrust-optimization-plan.md
+# Approved by the owner and run 2027-01-02; results: docs/NACELLE_THRUST_OPT_RESULTS.md
 name: nacelle-thrust
 description: Raise tandem nacelle thrust with stock 64 mm rotors and QF2822-2300KV motors on 6S
 
 metric:
   primary:
     type: hard
-    name: tw_payload          # both nacelles over weight with 0.5 lbm payload and any added mass
+    name: f                   # nacelle thrust / (2 x 83.60 ozf), owner 2027-01-02
     direction: maximize
-    target: 1.20
   degenerate_gates:
     - {name: amps_per_motor, check: "<= 57.0", description: "maker's 24 V row; limit 60 A for 10 s"}
     - {name: mesh_ok, check: "== 1"}
@@ -19,10 +18,10 @@ metric:
     - {name: vane_wall_in, check: ">= 0.079", description: "as-built vane; load check sets the final"}
     - {name: abs_blade_angle_shift_deg, check: "<= 5.0", description: "stock blade stays near its rated angle"}
   diagnostics:
-    - name: tw_payload_eff80
+    - name: f_44A
+    - name: f_eff80
+    - name: f_44A_eff80
     - name: nacelle_thrust_lbf
-    - name: tandem_factor
-    - name: hover_amps_per_motor
     - name: row_loss_total
     - name: exit_swirl_deg
     - name: added_oz
@@ -46,7 +45,7 @@ execution: {mode: serial, backend: worktree, max_concurrent: 1}
 constraints:
   - "Rotors shall be purchased 64 mm rotors; none printed, recut, sanded or reshaped"
   - "QX QF2822-2300KV motors on 6S stay"
-  - "Every ounce added shall be charged to tw_payload"
+  - "Every ounce added shall be listed with its reason"
 
-stopping: {max_iterations: 40, max_hours: 8, plateau_iterations: 8, target_reached: true}
+stopping: {max_iterations: 40, max_hours: 8, plateau_iterations: 8, target_reached: false}
 max_runner_up_merges_per_batch: 0
