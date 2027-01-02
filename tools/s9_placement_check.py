@@ -84,8 +84,8 @@ def belly_panel() -> Manifold:
     y, half = (298.3, 423.7), panel.PANEL_X - 0.5
     plate = to_man(box(-half, half, *y, panel.OUT_Z, panel.IN_Z))
     for side in (-1, 1):
-        edge = sorted((side * half, side * (panel.PANEL_X - panel.EDGE_W)))
-        plate += to_man(box(*edge, *y, panel.OUT_Z, panel.OUT_Z + panel.EDGE_T))
+        x0, x1 = sorted((side * half, side * (panel.PANEL_X - panel.EDGE_W)))
+        plate += to_man(box(x0, x1, *y, panel.OUT_Z, panel.OUT_Z + panel.EDGE_T))
     plate -= to_man(box(*EDGE_RELIEF, panel.IN_Z, panel.IN_Z + 9))
     mouth = Manifold.cylinder(20, winch._socket_outer(0.0) + 0.3).translate([*stow.LINE, 71])
     return plate - to_man(winch.stow_panel_cutter()) - mouth
@@ -105,10 +105,10 @@ def parts() -> dict[str, Manifold]:
     for n in ("arming_plug_cap", "arming_plug_socket"):
         out[n] = solid(FUSELAGE / f"{n}.stl")
     y0, t = packs.TRAY_Y0, packs.PACK_SPACER_T
-    z = (packs.TRAY_ZC - 19.25, packs.TRAY_ZC + 19.25)
+    pack_z = (packs.TRAY_ZC - 19.25, packs.TRAY_ZC + 19.25)
     for x, side in ((packs.LANE_X, "port"), (-packs.LANE_X, "stbd")):
-        out[f"battery pack {side}"] = to_man(box(x - 17, x + 17, y0 + t, y0 + t + 116, *z))
-        out[f"pack spacer {side}"] = to_man(box(x - 6.75, x + 6.75, y0, y0 + t, *z))
+        out[f"battery pack {side}"] = to_man(box(x - 17, x + 17, y0 + t, y0 + t + 116, *pack_z))
+        out[f"pack spacer {side}"] = to_man(box(x - 6.75, x + 6.75, y0, y0 + t, *pack_z))
     for n in ("shelf", "tail_bar", "toe"):
         out[f"chin {n}"] = solid(CARGO / f"chin_node_{n}.stl")
     gps_board, gps_module = roof.board()
