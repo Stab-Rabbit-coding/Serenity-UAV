@@ -59,12 +59,13 @@ def load(name: str) -> Manifold:
     return to_man(trimesh.load(p.OUT / f"{name}.stl"))
 
 
-def cut_hull() -> Manifold:
+def cut_hull(hull: trimesh.Trimesh | None = None) -> Manifold:
     """The forward hull with the pack hatch and arming plug openings cut, as at S48."""
+    hull = hull or trimesh.load(g.HULL_OUT)
     seam = p.cutter(p.seal(p.both(trimesh.load(p.b.HULL), p.bx(-70, 70, 140, 315, 190, 275))))
     plug = box(-ap.HX, ap.HX, ap.YC - ap.HY, ap.YC + ap.HY, 212, 280)
     near = to_man(box(-99, 99, 60, AFT_END + 1, 60, 300))      # nothing here goes forward of Y 60
-    return (to_man(trimesh.load(g.HULL_OUT)) ^ near) - to_man(seam) - to_man(plug)
+    return (to_man(hull) ^ near) - to_man(seam) - to_man(plug)
 
 
 def worst(part: Manifold, fixed: Manifold, path, pivot=None) -> tuple[float, tuple]:

@@ -497,14 +497,18 @@ HULL-LEAK-04, PRINT-GW-DOOR-TRAY hardware.
 GPS-ANT, TC-BOARD, ENC-DAUGHTER, 20D VERIFY, NAV-LEAD-FUSE (nav-light lead from the spar exit to its driver; added 2026-12-19, owner).
 - Exit: each part placed in the hull frame with 0 in³ (0 mm³) clash in `assembly_integrity_check.py`; BOM NOT
   COVERED −1 (node saddle). −12.
-- **Current status (2026-12-28): OPEN.** `assembly_integrity_check.py` PASS and the node saddle is off BOM NOT COVERED,
-  but not every part can be placed yet, so the exit is not met.
-    - *Closed:* BAYA-FWD-05, -06, -07, HARN-CLIP, NAV-LEAD-FUSE, BHD-09, BHD-10.
+- **Current status (2027-01-02, verified on main before S10): OPEN.** The exit names `assembly_integrity_check.py`, but
+  that tool looks for leaks in the hull and loads none of the S9 parts, so its PASS never proved this exit.
+  `tools/s9_placement_check.py` now places all 79 parts together against the hull as S48 leaves it: 0 unexplained
+  overlaps after three fixes (Cargo Observer foot, belly panel edge, Bay A drawer). It still reports FAIL, and so the
+  exit is not met, because four things cannot be placed: the Cargo Observer camera, its laser, the nacelle angle
+  sensor board (Theme A) and the TACCO antenna leads. The node saddle is off BOM NOT COVERED.
+    - *Closed:* BAYA-FWD-05, -06, -07, HARN-CLIP, NAV-LEAD-FUSE, BHD-03, BHD-09, BHD-10.
     - *Moved to Theme A (owner, 2026-12-28):* the tilt controller board (TC-BOARD, now TILT-CTL-BOARD) and the wing
       gateway (WING-GW). They no longer hold this exit. ENC-DAUGHTER needs its board drawn there first.
     - *Work left before the exit:* PACK-SPACER-FIT (NODE-STATION-LEDGER closed 2026-12-28: two foam
       spacers hold the packs aft and restore the hover balance); OBS-CARGO (needs maker drawings of the camera and laser); GPS-SEAT (owner chose the
-      u-blox SAM-M10Q 2026-12-29; its 1 in board is Theme A work, the seat is drawn at S48). Spacer foam chosen 2026-12-29.
+      u-blox SAM-M10Q 2026-12-29; its 1 in board is Theme A work, the seats are drawn at the roof edges). Spacer foam chosen 2026-12-29.
     - *Waits on the hull recut (S48):* cup screw holes, GPS seats, encoder slot, roof hatches, PACK-LOAD.
     - *Waits on parts or tests:* BAYA-FWD-08 (nose weights), -09, -10 (seal), -11 (antennas), 20D VERIFY (shaft thrust).
     - *Waits on S12:* TILT-GEAR, because the gear is on hold.

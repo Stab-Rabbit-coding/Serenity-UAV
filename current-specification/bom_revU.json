@@ -2738,13 +2738,13 @@
       "Description": "cargo_observer_mount.stl: open frame that stands the 46 x 58 mm Cargo Observer on the belly panel",
       "Category": "Printed Part",
       "Qty": "1",
-      "Unit_Mass_g": "3.8",
-      "Total_Mass_g": "3.8",
+      "Unit_Mass_g": "3.5",
+      "Total_Mass_g": "3.5",
       "Supplier": "In-house 3D print",
       "Supplier_PN_or_Search": "FDM PA12-CF20 [REF-MAT-019]",
       "Est_Unit_Price_USD": "0.00",
       "Est_Total_Price_USD": "0.00",
-      "Notes": "2026-12-27 (S9 OBS-CARGO): replaces the cargo_vera_faraday shield can (owner dropped EMI hardening off the PCBs). 3 x #2-56 to the board, 3 x #2-56 to the panel. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 4 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
+      "Notes": "2026-12-27 (S9 OBS-CARGO): replaces the cargo_vera_faraday shield can (owner dropped EMI hardening off the PCBs). 3 x #2-56 to the board, 3 x #2-56 to the panel. Mass synced to the STL mesh at the FDM PA12-CF density 1.08 g/cc (2026-12-26): was 3.8 g. Unit_Mass_g is authoritative; masses quoted earlier in this note are history. "
     },
     {
       "Ref": "PRINT-ARMING-PLUG",

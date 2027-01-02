@@ -20482,6 +20482,13 @@
       ],
       "archived": false
     },
+    "tools/s9_placement_check.py": {
+      "description": "S9 exit gate: every sprint S9 part in the hull frame at once, no overlap with its neighbors.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/scad_flatten.py": {
       "description": "scad_flatten.py -- flatten an OpenSCAD file that layers parameter overrides on a base file.",
       "tags": [
@@ -20972,6 +20979,13 @@
     },
     "tools/tests/test_rear_cone_layout_fit.py": {
       "description": "Tests for tools/rear_cone_layout_fit.py (plan 002 U5, TEDF-05).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_s9_placement_check.py": {
+      "description": "test_s9_placement_check.py -- the S9 parts clear each other, and the check can fail.",
       "tags": [
         "build-tooling"
       ],
@@ -26222,6 +26236,7 @@
       "tools/rear_cone_layout_fit.py",
       "tools/roof_rebuild_fig.py",
       "tools/roof_rebuild_strength.py",
+      "tools/s9_placement_check.py",
       "tools/scad_flatten.py",
       "tools/servo_cover_bosses.py",
       "tools/servo_thermal_standoff.py",
@@ -26290,6 +26305,7 @@
       "tools/tests/test_pack_bay_way_in.py",
       "tools/tests/test_pb2i_stack.py",
       "tools/tests/test_rear_cone_layout_fit.py",
+      "tools/tests/test_s9_placement_check.py",
       "tools/tests/test_sync_operators_manual.py",
       "tools/tests/test_tail_edf_flow.py",
       "tools/tests/test_tail_strike_requirement.py",

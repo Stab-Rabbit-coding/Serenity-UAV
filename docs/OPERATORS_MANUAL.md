@@ -1,7 +1,7 @@
 <!-- SYNC-STAMP
-parent commit: 31a7f970
-source digest: 2729677495ea
-current-specification/auw_ledger.json: b1fa91809c
+parent commit: 95e1da9b
+source digest: 9835601b068c
+current-specification/auw_ledger.json: 7efe5fac7b
 current-specification/flight_limits.json: 0bbbaf5fe3
 docs/CARGO_WINCH_SPECIFICATION.md: dda187d160
 docs/FIRST_FLIGHT_READINESS.md: fa9ef96b52
@@ -211,7 +211,7 @@ aircraft with PACE (Primary / Alternate / Contingency / Emergency) failover [roo
 | Rated thrust per fan | 5.22 lbf (83.60 ozf, 2,370 gf, 23.2 N) at 57.0 A, 1,368 W, 24 V, 100 % throttle | [REF-EDF-003] second sheet |
 | Total nacelle thrust | 13.79 lbf (6,257 gf, 61.4 N) — includes the 0.66 tandem factor (CFD, not yet confirmed on a thrust stand) | `current-specification/flight_limits.json` |
 | Battery | 6S, two cells (4.4 Ah pair) on a payload mission | `docs/flight_envelope.md`; `docs/BATTERY_SPLIT_OPTIONS.md` |
-| AUW, two cells + 8.0 oz payload | 15.60 lbm (7,075 g) — **provisional** | `docs/flight_envelope.md` |
+| AUW, two cells + 8.0 oz payload | 15.60 lbm (7,074 g) — **provisional** | `docs/flight_envelope.md` |
 | T/W, two cells + payload | 0.88 (design floor 1.2) | computed |
 | Nacelle tilt range | −5° to +135° (140° span); **0° = horizontal (cruise), 90° = vertical (hover)** | owner 2026-11-02; `current-specification/flight_limits.json` |
 | Payload | 8.0 oz (226.8 g) in a 4 in × 3 in × 3 in (102 × 76 × 76 mm) bay | `README.md` |
@@ -900,8 +900,8 @@ resumption at **1.5 m (4.9 ft)** [`docs/failsafe_thresholds.md` §3].
 <!-- AUTO:performance -->
 | Parameter | Value | Status |
 | --- | --- | --- |
-| AUW, two cells + payload | 15.60 lbm (7,075 g) | Provisional |
-| AUW, two cells, no payload | 15.10 lbm (6,848 g) | Provisional |
+| AUW, two cells + payload | 15.60 lbm (7,074 g) | Provisional |
+| AUW, two cells, no payload | 15.10 lbm (6,847 g) | Provisional |
 | T/W (payload / no payload) | 0.88 / 0.91 | Computed; includes the 0.66 tandem factor |
 | Hover current, two cells + payload | [none] A planning ([none] A nominal) | Computed |
 | Hover endurance to RTH trigger | [none] s planning ([none] s nominal) with payload; [none] s / [none] s without | Computed |
@@ -955,7 +955,7 @@ The manual shall not be released for flight while any gate below is open.
 
 | # | Blocker | Effect on this manual |
 | --- | --- | --- |
-| 1 | Mass truth: AUW may exceed <!--V:auw_pl_g-->7,075<!--/V--> g; T/W may be below <!--V:tw_floor-->1.2<!--/V--> | Ch. 1, 3, 5, 14 |
+| 1 | Mass truth: AUW may exceed <!--V:auw_pl_g-->7,074<!--/V--> g; T/W may be below <!--V:tw_floor-->1.2<!--/V--> | Ch. 1, 3, 5, 14 |
 | 2 | Nozzle drive datum | Ch. 2.2, 12.8 |
 | 3 | Tilt actuator and non-self-locking train | Ch. 2.2, 12.8 |
 | 4 | Landing gear not cleared | Ch. 2.1, 8.4 |
