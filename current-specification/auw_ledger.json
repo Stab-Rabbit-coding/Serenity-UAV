@@ -1,48 +1,48 @@
 {
  "configs": {
   "cargo_2800_payload": {
-   "I_pitch_gmm2": 90123088.549445,
-   "T_W": 0.898823,
+   "I_pitch_gmm2": 90078317.381132,
+   "T_W": 0.899426,
    "cg": [
-    0.160568,
-    349.051154,
-    153.667037
+    0.160672,
+    348.98388,
+    153.620445
    ],
-   "k_pitch_mm": 113.783401,
-   "mass_g": 6961.105982
+   "k_pitch_mm": 113.793277,
+   "mass_g": 6956.440236
   },
   "heaviest_4000_payload": {
-   "I_pitch_gmm2": 90513134.117082,
-   "T_W": 0.886219,
+   "I_pitch_gmm2": 90468284.378521,
+   "T_W": 0.886805,
    "cg": [
-    0.158316,
-    348.625556,
-    154.162492
+    0.158418,
+    348.558945,
+    154.116881
    ],
-   "k_pitch_mm": 113.22705,
-   "mass_g": 7060.105982
+   "k_pitch_mm": 113.236417,
+   "mass_g": 7055.440236
   },
   "hover_4000": {
-   "I_pitch_gmm2": 87539990.994297,
-   "T_W": 0.915633,
+   "I_pitch_gmm2": 87497762.19023,
+   "T_W": 0.916259,
    "cg": [
-    0.163571,
-    348.931756,
-    157.888526
+    0.163679,
+    348.863141,
+    157.843947
    ],
-   "k_pitch_mm": 113.184724,
-   "mass_g": 6833.305982
+   "k_pitch_mm": 113.196072,
+   "mass_g": 6828.640236
   },
   "hover_twin_2200": {
-   "I_pitch_gmm2": 94815433.209884,
-   "T_W": 0.913086,
+   "I_pitch_gmm2": 94765528.095083,
+   "T_W": 0.913708,
    "cg": [
-    0.163116,
-    340.889716,
-    158.162753
+    0.163224,
+    340.815813,
+    158.118485
    ],
-   "k_pitch_mm": 117.63031,
-   "mass_g": 6852.365982
+   "k_pitch_mm": 117.639406,
+   "mass_g": 6847.700236
   }
  },
  "cooling_airflow": {
@@ -97,10 +97,10 @@
   "PRINT-NOZ64-THROAT": 25.6
  },
  "pitch_inertia": {
-  "I_kg_m2": 0.094815,
-  "I_lbm_in2": 324.000898,
+  "I_kg_m2": 0.094766,
+  "I_lbm_in2": 323.830364,
   "config": "hover_twin_2200",
-  "k_pitch_in": 4.631115
+  "k_pitch_in": 4.631473
  },
  "rows_hover": [
   {
@@ -774,6 +774,30 @@
    "name": "lg_r6_common_foot",
    "ref": "PRINT-LG-FOOT",
    "source": "MEASURED mesh x DuraForm PA11 Black 1.03 g/cc; station foot station Y_FOOT_AFT + 16.5 mm (Brief H7)"
+  },
+  {
+   "cg": [
+    36.9,
+    362.0,
+    234.7
+   ],
+   "kind": "PRINT",
+   "mass_g": 1.07,
+   "name": "cargo_gps_lid",
+   "ref": "PRINT-GPS-LID",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc (hull frame)"
+  },
+  {
+   "cg": [
+    -36.9,
+    362.0,
+    234.7
+   ],
+   "kind": "PRINT",
+   "mass_g": 1.07,
+   "name": "cargo_gps_lid",
+   "ref": "PRINT-GPS-LID",
+   "source": "MEASURED mesh x SUNLU PA12-CF (FDM) 1.08 g/cc; station mirror of the port mesh centroid"
   },
   {
    "cg": [
@@ -2626,6 +2650,18 @@
   {
    "cg": [
     0.0,
+    364.5,
+    224.7
+   ],
+   "kind": "GAP",
+   "mass_g": -6.8,
+   "name": "Roof rebuild, change to the forward hull",
+   "ref": "GAP",
+   "source": "-6,282 mm3 x 1.08 g/cc (tools/generate_roof_rebuild.py --hull) until the S48 recut; centroid of the volume change"
+  },
+  {
+   "cg": [
+    0.0,
     283.0,
     125.0
    ],
@@ -2829,27 +2865,27 @@
   },
   {
    "cg": [
-    17.8,
-    390.0,
-    232.0
+    34.7,
+    362.1,
+    231.0
    ],
    "kind": "GAP",
    "mass_g": 7.0,
    "name": "GPS module SAM-M10Q on a 1 in board (port)",
    "ref": "GAP",
-   "source": "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board; gps_seat_fit nearest flush seat; Z mid height"
+   "source": "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board; gps_seat_fit, board and module in the roof edge seat"
   },
   {
    "cg": [
-    -17.8,
-    390.0,
-    232.0
+    -34.7,
+    362.1,
+    231.0
    ],
    "kind": "GAP",
    "mass_g": 7.0,
    "name": "GPS module SAM-M10Q on a 1 in board (stbd)",
    "ref": "GAP",
-   "source": "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board; gps_seat_fit nearest flush seat; Z mid height"
+   "source": "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board; gps_seat_fit, board and module in the roof edge seat"
   },
   {
    "cg": [
@@ -3046,9 +3082,9 @@
  ],
  "subtotals_hover_g": {
   "BOM": 2382.316857,
-  "GAP": 465.6984,
+  "GAP": 458.8984,
   "NACELLE": 2104.088945,
-  "PRINT": 1881.201779
+  "PRINT": 1883.336033
  },
  "thrust_gf": 6256.8,
  "unclassified": []

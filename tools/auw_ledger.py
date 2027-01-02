@@ -315,6 +315,9 @@ PRINTED = [
      ("st", (X_CL, 259.2, 2.0), "foot station Y_FOOT_FORE (landing_gear_r6_sizing)")),
     ("PRINT-LG-FOOT", "fuselage/landing-gear/lg_r6_common_foot.stl", 2,
      ("st", (X_CL, 457.2, 2.0), "foot station Y_FOOT_AFT + 16.5 mm (Brief H7)")),
+    ("PRINT-GPS-LID", "fuselage/cargo/cargo_gps_lid.stl", 1, "hull"),
+    ("PRINT-GPS-LID", "fuselage/cargo/cargo_gps_lid.stl", 1,
+     ("st", (-36.9, 362.0, 234.7), "mirror of the port mesh centroid")),
     ("PRINT-FPV-BEZEL", "fuselage/cargo/cargo_fpv_bezel.stl", 1,
      ("st", (X_CL, 245.7, 140.0), "ESTIMATE: forward cargo")),
     ("PRINT-DORSAL-ANTENNA-FIN", "fuselage/dorsal_antenna_fin.stl", 1,
@@ -567,6 +570,11 @@ TAIL_SRC = "tail axis, rear-cone layout"  # station source of the tail EDF gap r
 
 # Coverage gaps: installed items with no BOM row.  Stated estimates.
 GAPS = [
+    # Roof back to canonical (owner 2027-01-02, WBS GPS-SEAT): the GPS cups and two retired winch
+    # bosses leave the forward hull; openings, rims and hanger ribs go in.  Booked here until S48.
+    ("Roof rebuild, change to the forward hull", -6.8,
+     ((0.0, 364.5, 224.7), "centroid of the volume change"),
+     "-6,282 mm3 x 1.08 g/cc (tools/generate_roof_rebuild.py --hull) until the S48 recut"),
     # Brief H7 (owner 2026-12-28): the aft gear moved 0.65 in (16.5 mm) aft.  The 11 mm joint tab is
     # part of the forward hull and replaces the 4 mm aft backing plate and the wall it is cut from.
     # Until the hull meshes are recut at S48 the difference is booked here.
@@ -642,10 +650,10 @@ GAPS = [
     # 1 in board, and their isolated CAN-FD boards.  No CAN-FD board exists: 10 g each stays
     # ASSUMED and stands for that board and its leads alone.  Stations: tools/gps_seat_fit.py.
     ("GPS module SAM-M10Q on a 1 in board (port)", 7.0,
-     ((17.8, 390.0, 232.0), "gps_seat_fit nearest flush seat; Z mid height"),
+     ((34.7, 362.1, 231.0), "gps_seat_fit, board and module in the roof edge seat"),
      "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board"),
     ("GPS module SAM-M10Q on a 1 in board (stbd)", 7.0,
-     ((-17.8, 390.0, 232.0), "gps_seat_fit nearest flush seat; Z mid height"),
+     ((-34.7, 362.1, 231.0), "gps_seat_fit, board and module in the roof edge seat"),
      "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board"),
     ("GPS CAN-FD board, isolated (port)", 10.0,
      ((6.0, 398.0, 211.0), "gps_seat_fit RECEIVER_AT, center"),
