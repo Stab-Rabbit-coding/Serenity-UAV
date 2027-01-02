@@ -226,7 +226,7 @@ def main() -> int:
     worst, where = 0.0, ""
     moving = carrier + stack
     poses = [(-d, 0.0) for d in np.arange(0, SLIDE + STEP, STEP)]
-    poses += [(poses[-1][0], -d) for d in np.arange(0, DROP, STEP)]
+    poses += [(poses[-1][0], -float(d)) for d in np.arange(0, DROP, STEP)]
     for dy, dz in poses:
         m = moving.translate((0, dy, dz))
         for n, w in world.items():
