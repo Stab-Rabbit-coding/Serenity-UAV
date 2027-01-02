@@ -21,8 +21,8 @@
 // Print: PA12-CF20, starboard side down, so the layers run up the post and along the foot.
 // The bottom port screw ears then print as short cantilevers: use supports there.
 //
-// REQUIRES: the panel pads and inserts (hull model, S48).  The frame rests at Z 94, the panel's
-// inner face found by floor_z() under this footprint.
+// REQUIRES: the panel pads and inserts (hull model, S48).  The frame rests on the panel's inner
+// face, Z 82 (tools/hull_datums.py PANEL_IN_Z; was 94, over the retired cargo doors' ribs).
 //
 // Author: Steve Griffing, PE(CSE), CISSP-ISSEP, CPP
 // AI note: Written by Claude Opus 5.6 (Anthropic) under the author's direction, 2026-12-27.
@@ -35,7 +35,7 @@ SHOW_BOARD = false;              // preview only, never export
 BL = 50.0; BH = 58.0; BT = 1.6;  // board: along Y, along Z, thickness
 HI = 2.2;                        // hole inset
 Y0 = 372.0;                      // board forward edge
-Z0 = 94.0;                       // panel inner face
+Z0 = 82.0;                       // panel inner face
 FOOT = 2.0;                      // foot thickness (0.08 in)
 BZ = Z0 + 3.0;                   // board bottom edge
 XB = 3.0;                        // board starboard face

@@ -2770,7 +2770,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/cargo_observer_mount.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "structural"
@@ -19165,7 +19165,7 @@
       "archived": false
     },
     "tools/cargo_duct_layout_fit.py": {
-      "description": "cargo_duct_layout_fit.py -- the sealed cargo bay as the tail EDF's air duct, with its",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],

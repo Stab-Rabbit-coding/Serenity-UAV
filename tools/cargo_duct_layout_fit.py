@@ -209,8 +209,10 @@ def wall_meshes():
     if not hull.is_watertight or not hull.volume > 0.0:
         raise SystemExit("head+cargo hull mesh is not a closed solid")
     skins = [hull]
-    skins += [trimesh.load(os.path.join(FS, "cargo", f))
-              for f in ("cargo_door_port.stl", "cargo_door_stbd.stl")]
+    # The belly panel, flush with the canonical belly.  Until 2027-01-02 the retired cargo doors
+    # closed the bay here, and their ribs (Z 89) were read as the belly.
+    skins.append(trimesh.creation.box(
+        bounds=[[-50.5, 307.7, hd.BELLY_Z], [50.5, 413.7, hd.PANEL_IN_Z]]))
     skins.append(trimesh.load(os.path.join(FS, "cargo_middle_splice_collar.stl")))
     for f in ("wing_root_flange_port.stl", "wing_root_flange_stbd.stl"):
         skins.append(trimesh.load(os.path.join(FS, f)))

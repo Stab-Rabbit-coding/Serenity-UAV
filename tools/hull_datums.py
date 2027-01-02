@@ -65,6 +65,10 @@ GROUND_Z_3IN = 0.0    # static ground plane, 3.0 in flight gear
 
 # Cargo belly (lowest skin of the cargo section, R1 Z 0).
 BELLY_Z = 80.0
+# Belly service panel: its outside face is the canonical belly (owner 2027-01-02: no inset).  The
+# winch axle stands 30 mm over the inside face.
+PANEL_IN_Z = BELLY_Z + 2.0
+WINCH_AXLE_Z = PANEL_IN_Z + 30.0
 
 # Wing root station -- THE ONE fore/aft number for the wing root and every
 # part that has to fit around it (spar socket, root flange, mortise, harness

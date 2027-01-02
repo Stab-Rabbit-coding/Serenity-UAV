@@ -3,12 +3,13 @@
 past the REAL hull walls?  (hull frame: X port, Z up, mm; WBS HATCH-FAST-1.)
 
 tools/belly_panel_fastener_fit.py finds a path past the frame lands only and says so.  The hull's
-port wall leans in just above the land (X 52 to 58, Z 89 to 99, Y 346 to 382) and the winch servo
-overhangs it, so that path (0.9 in straight down, then 24 deg) runs the servo into the wall.  This
-tool repeats the search with the wall sections of the published hull at every bay station.
+port wall leans in just above the land (X 52 to 58, Z 89 to 102, Y 346 to 382) and the winch servo
+overhangs it, so the panel cannot drop straight: lowering and tipping go together.  This tool
+repeats the search with the wall sections of the published hull at every bay station.
 
 Model:    STACK boxes and panel plate of belly_panel_fastener_fit.py; moves in the X-Z plane in
-          1 mm and 3 deg steps; 0.5 mm (0.02 in) kept to the wall, 1 mm (0.04 in) to the lands.
+          1 mm and 1 deg steps, taken singly or together; 0.5 mm (0.02 in) kept to
+          the wall, 1 mm (0.04 in) to the lands.
           The opening is cut from the hull as laid out there (S48 cuts the real one), with the
           two old bosses on that skin (X +-30, Y 417) gone.
 NOT covered: leads, hands, fore-and-aft pitch, parts other than the hull (checked once against the
@@ -39,11 +40,12 @@ import belly_panel_fastener_fit as panel  # noqa: E402
 import winch_packaging_fit as winch  # noqa: E402
 
 IN = 25.4
-WALL_CLR, TILT_STEP, CAP = 0.5, 3, 30          # mm, deg, deg: least tilt found 2027-01-02
+WALL_CLR, CAP, CAP_STEP = 0.5, 30, 3            # mm, deg, deg: least tilt found 2027-01-02
+MOVES = [m for m in itertools.product((0, 1, -1), (-1, 0, 1), (1, 0, -1)) if any(m)]
 # Two bosses of the published hull stand on the belly skin inside the opening (X +-30, Y 417, top
 # Z 94.2).  The Observer would hit the starboard one.  S48 cuts the skin they stand on.
 OLD_BOSS = (35.0, 94.5)                        # half width, top Z
-LAND_Z = panel.FLOOR - panel.FRAME_T           # underside of the lands
+LAND_Z = panel.LAND_LO                         # underside of the lands
 Pose = tuple[int, int, int]                    # dx mm to port, dz mm, tilt deg (starboard down)
 
 
@@ -75,18 +77,20 @@ def stations(hull=None, stack=None) -> list[tuple[Any, ...]]:
                 for ys in (panel.STBD_Y, panel.PORT_Y))
         edge = panel.PANEL_X + 1.1
         wall = walls(y0, y1, hull).difference(unary_union(
-            [box(-s, 0, p, panel.FLOOR + 0.3), box(-edge, 0, edge, LAND_Z),
+            [box(-s, 0, p, panel.LAND_HI + 0.3), box(-edge, 0, edge, LAND_Z),
              box(-OLD_BOSS[0], 0, OLD_BOSS[0], OLD_BOSS[1])]))
-        fixed = unary_union([wall.buffer(WALL_CLR).difference(box(-edge, 0, edge, LAND_Z)),
-                             box(-90, LAND_Z, panel.CLEAR - s, panel.FLOOR),
-                             box(p - panel.CLEAR, LAND_Z, 90, panel.FLOOR)])
+        # the strip of flush skin and land root that S48 adds between the panel and the walls
+        skirt = [box(a, panel.OUT_Z, b, LAND_Z) for a, b in ((-60, -edge), (edge, 60))]
+        fixed = unary_union([*skirt, wall.buffer(WALL_CLR).difference(box(-edge, 0, edge, LAND_Z)),
+                             box(-90, LAND_Z, panel.CLEAR - s, panel.LAND_HI),
+                             box(p - panel.CLEAR, LAND_Z, 90, panel.LAND_HI)])
         moving = unary_union([box(x0, z0, x1, z1) for x0, x1, z0, z1, *_ in here] + panel.plate())
         out.append((y0, y1, moving, fixed))
     return out
 
 
 def turned(section, tilt: int):
-    return affinity.rotate(section, tilt, origin=(0, panel.FLOOR))
+    return affinity.rotate(section, tilt, origin=(0, panel.IN_Z))
 
 
 def way_out(secs: list[tuple], cap: int = CAP) -> list[Pose] | None:
@@ -94,7 +98,7 @@ def way_out(secs: list[tuple], cap: int = CAP) -> list[Pose] | None:
     items = []
     for _, _, moving, fixed in secs:
         prepare(fixed)
-        items.append(({t: turned(moving, t) for t in range(0, cap + 1, TILT_STEP)}, fixed))
+        items.append(({t: turned(moving, t) for t in range(cap + 1)}, fixed))
 
     def free(p: Pose) -> bool:
         return not any(affinity.translate(m[p[2]], p[0], p[1]).intersects(f) for m, f in items)
@@ -103,6 +107,7 @@ def way_out(secs: list[tuple], cap: int = CAP) -> list[Pose] | None:
     if not free(start):
         return None
     back: dict[Pose, Pose | None] = {start: None}
+    shut: set[Pose] = set()
     todo = deque([start])
     while todo:
         cur = todo.popleft()
@@ -111,14 +116,17 @@ def way_out(secs: list[tuple], cap: int = CAP) -> list[Pose] | None:
             while (prev := back[path[-1]]) is not None:
                 path.append(prev)
             return path[::-1]
-        for d in ((1, 0, 0), (-1, 0, 0), (0, -1, 0), (0, 1, 0), (0, 0, TILT_STEP),
-                  (0, 0, -TILT_STEP)):
+        for d in MOVES:
             nxt = (cur[0] + d[0], cur[1] + d[1], cur[2] + d[2])
-            if nxt in back or not 0 <= nxt[2] <= cap or abs(nxt[0]) > 40 or not -115 <= nxt[1] <= 0:
+            if nxt in back or nxt in shut or not 0 <= nxt[2] <= cap:
+                continue
+            if abs(nxt[0]) > 40 or not -115 <= nxt[1] <= 0:
                 continue
             if free(nxt):
                 back[nxt] = cur
                 todo.append(nxt)
+            else:
+                shut.add(nxt)
     return None
 
 
@@ -127,9 +135,8 @@ def figure(path: str, secs: list[tuple], way: list[Pose]) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     at = next(s for s in secs if s[0] <= 360 <= s[1])
-    first = next(i for i, p in enumerate(way) if p[2])
-    picks = [0, first, *(next(i for i, p in enumerate(way) if p[2] >= t) for t in (15, CAP)),
-             next(i for i, p in enumerate(way) if p[1] <= -64)]
+    picks = [0, *(next(i for i, p in enumerate(way) if p[2] >= t) for t in (8, 20, CAP)),
+             next(i for i, p in enumerate(way) if p[1] <= -55)]
     fig, axes = plt.subplots(1, len(picks), figsize=(16, 4.6), sharey=True)
     for ax, i in zip(axes, picks):
         dx, dz, t = way[i]
@@ -160,15 +167,14 @@ def main(argv: list[str] | None = None) -> int:
     if way is None:
         print(f"Way out past the hull walls: FAIL, stuck at any tilt up to {CAP} deg")
         return 1
-    level = -next(p[1] for p in way if p[2])
     full = next(p for p in way if p[2] == max(q[2] for q in way))
-    print(f"Way out past the hull walls: PASS. Lower {level / IN:.1f} in ({level} mm) level, then "
-          f"tip the starboard edge down while lowering, to {full[2]} deg at {-full[1] / IN:.1f} in "
-          f"({-full[1]} mm) down; slides up to {max(p[0] for p in way) / IN:.1f} in "
-          f"({max(p[0] for p in way)} mm) to port")
+    slide = max(p[0] for p in way)
+    print(f"Way out past the hull walls: PASS. Tip the starboard edge down while lowering, to "
+          f"{full[2]} deg at {-full[1] / IN:.1f} in ({-full[1]} mm) down, sliding {slide / IN:.1f} "
+          f"in ({slide} mm) to port; then lower it out")
     if a.least:
-        less = way_out(secs, CAP - TILT_STEP)
-        print(f"At {CAP - TILT_STEP} deg: " + ("also comes out, lower CAP" if less else "stuck"))
+        less = way_out(secs, CAP - CAP_STEP)
+        print(f"At {CAP - CAP_STEP} deg: " + ("also comes out, lower CAP" if less else "stuck"))
         if less:
             return 1
     if a.fig:
