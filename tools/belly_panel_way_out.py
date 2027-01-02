@@ -27,6 +27,7 @@ import sys
 import warnings
 from collections import deque
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 from shapely import affinity, prepare
@@ -46,14 +47,14 @@ LAND_Z = panel.FLOOR - panel.FRAME_T           # underside of the lands
 Pose = tuple[int, int, int]                    # dx mm to port, dz mm, tilt deg (starboard down)
 
 
-def walls(y0: float, y1: float, hull) -> object:
+def walls(y0: float, y1: float, hull) -> Any:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
         ys = np.linspace(y0 + 0.1, y1 - 0.1, max(2, int((y1 - y0) / 1.5) + 1))
         return unary_union(list(winch.wall_polygons(hull, ys).values())).buffer(0)
 
 
-def stations(hull=None, stack=None) -> list[tuple]:
+def stations(hull=None, stack=None) -> list[tuple[Any, ...]]:
     """(Y0, Y1, moving section, fixed section) along the bay; the lands narrow at receptacles."""
     import trimesh
     hull = hull if hull is not None else winch.load_hull()
@@ -64,7 +65,7 @@ def stations(hull=None, stack=None) -> list[tuple]:
     wide, slim = panel.PANEL_X - panel.LAND, panel.PANEL_X - panel.land_needed()
     cuts = {*panel.OPEN_Y, *(v for b in stack for v in b[4:])}
     cuts |= {y + d for y in (*panel.PORT_Y, *panel.STBD_Y) for d in (-reach, reach)}
-    out = []
+    out: list[tuple[Any, ...]] = []
     for y0, y1 in itertools.pairwise(sorted(cuts)):
         mid = (y0 + y1) / 2
         here = [b for b in stack if b[4] < mid < b[5]]
