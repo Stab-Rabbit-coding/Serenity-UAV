@@ -25,10 +25,10 @@ Rev T5 (2026-09-15) — cargo-section layout freeze (docs/CARGO_SECTION_LAYOUT.m
     measured flank profile (plan 2026-08-25-002 U2 / KTD1), with recessed
     panel lines.  The 52 x 36 mm void in the canted forward face is gone.
   * Inara/River dorsal tray bosses GATED OFF -- both trays leave the cargo
-    section (D-T5-3).  GPS x2 dorsal cups + SMA bores ADDED in hull frame
-    (the legacy-frame SCAD recesses were never cut).
-  * Winch (Phase 7): two roof pedestal bosses reserved for the twin-drum
-    bridle axle at Y 55.5.
+    section (D-T5-3).
+  * Roof (owner 2027-01-02): canonical again; the round GPS cups and the two
+    twin-winch bosses are gone.  GPS openings at the roof edges and the aft
+    node hanger ribs come from tools/generate_roof_rebuild.py.
   Every Rev T5 station is single-sourced from tools/cargo_layout_fit.py,
   which also proves the layout against this script's own output.
 
@@ -1021,17 +1021,10 @@ T5_HANGER = 10.0          # cradle hanger boss section
 # roof holes at their stations (Y 255.7 / 385.7, X +-18), found by
 # tools/assembly_integrity_check.py.
 CARGO_CRADLE = False
-T5_PEDESTAL = 10.0        # winch pedestal boss section (Phase 7 reserve)
 T5_M3_D = _fs("4-40").insert  # #4-40 heat-set insert bore, 0.159 in (SAE fit 2026-12-12; was M3 4.1) ASSUMED
 T5_M25_D = _fs("2-56").insert  # #2-56 heat-set insert bore, 0.126 in, Observer tray bosses (SAE fit 2026-12-12; was M2.5 3.5) ASSUMED
-T5_GPS_STATIONS = ((34.85, 397.70), (-35.15, 397.70))  # R1 ((-135, 92), (-205, 92))   # (X, Y) dorsal, port / stbd
-# 1 in square antennas, both stations kept (owner 2026-12-28); 25 mm patch
-# [REF-SENSOR-075]; the fallback [REF-SENSOR-074] is 25.1 +-0.3 mm.  The antenna is bonded in, so the ring and its four screws are gone.
-# SUPERSEDED 2026-12-29 (owner: u-blox SAM-M10Q): redraw at S48 from tools/gps_seat_fit.py, WBS GPS-SEAT.
-T5_GPS_CUP_OD, T5_GPS_RECESS_SQ, T5_GPS_RECESS_H = 40.0, 25.8, 6.0
-T5_GPS_LEAD_D = 6.5              # the lead and its U.FL plug pass through the cup floor
-T5_WINCH_PEDESTAL_X = (clf.HOIST_XS[0] - clf.DRUM_L / 2 - 5.0,
-                       clf.HOIST_XS[1] + clf.DRUM_L / 2 + 5.0)
+# The dorsal GPS cups and the twin winch roof bosses are gone (owner 2027-01-02): the roof openings,
+# rims and node hanger ribs come from tools/generate_roof_rebuild.py.
 
 
 def _mirror_x(tm):
@@ -1073,18 +1066,6 @@ def t5_cradle_hangers():
                            by + T5_HANGER / 2, clf.CRADLE_TOP_Z, 255.0))
             neg.append(z_cylinder(x, by, clf.CRADLE_TOP_Z - 0.5, clf.CRADLE_TOP_Z + 8.0,
                                   T5_M3_D / 2))
-    return pos, neg
-
-
-def t5_winch_pedestals():
-    """Phase 7 reserve: two roof columns outboard of the bridle drums, at the
-    hoist station, M3 pilot from below at the axle height."""
-    pos, neg = [], []
-    zc = clf.SPOOL_Z0 + clf.DRUM_D / 2
-    for x in T5_WINCH_PEDESTAL_X:
-        pos.append(box(x - T5_PEDESTAL / 2, x + T5_PEDESTAL / 2, clf.HOIST_Y - T5_PEDESTAL / 2,
-                       clf.HOIST_Y + T5_PEDESTAL / 2, zc - 6.0, 255.0))
-        neg.append(z_cylinder(x, clf.HOIST_Y, zc - 6.5, zc + 2.0, T5_M3_D / 2))
     return pos, neg
 
 
@@ -1134,23 +1115,11 @@ def t5_gw_door_bosses():
     return pos, neg
 
 
-def t5_gps_cups(shell_tm):
-    """Two dorsal GPS antenna cups in HULL frame: O40 boss, 1.02 in (25.8 mm) square x 6 mm flush
-    recess, lead bore.  The node hangers N2/N4 bolt to the cup floors: keep boss and floor."""
-    pos, neg = [], []
-    for x, y in T5_GPS_STATIONS:
-        loc, _, _ = shell_tm.ray.intersects_location(
-            np.array([[x, y, 280.0]]), np.array([[0, 0, -1.0]]), multiple_hits=False)
-        loc = np.asarray(loc).reshape(-1, 3)
-        if not len(loc):
-            raise RuntimeError(f"no dorsal skin under GPS station ({x}, {y})")
-        z_skin = float(loc[0, 2])
-        pos.append(z_cylinder(x, y, z_skin - T5_GPS_RECESS_H - 3.0, z_skin + 5.0,
-                              T5_GPS_CUP_OD / 2))
-        h = T5_GPS_RECESS_SQ / 2
-        neg.append(box(x - h, x + h, y - h, y + h, z_skin - T5_GPS_RECESS_H, z_skin + 6.0))
-        neg.append(z_cylinder(x, y, z_skin - 30.0, z_skin + 6.0, T5_GPS_LEAD_D / 2))
-    return pos, neg
+def t5_roof():
+    """Roof edge GPS openings with their rims, and the ribs the N2/N4 node hangers bolt to."""
+    import generate_roof_rebuild as roof
+    return ([roof.to_mesh(roof.both(roof.seat_add() + roof.rib_add()))],
+            [roof.to_mesh(roof.both(roof.seat_cut() + roof.rib_cut()))])
 
 
 def _flank_profile(shell_tm, z0=80.0, z1=134.0, step=0.5):  # R1 Z 0..54
@@ -2013,12 +1982,9 @@ def build_negatives(shell_tm, envelope_tm=None):
         _p, n = t5_cradle_hangers()
         cutters.extend(n)
         notes.append("T5 battery-cradle hanger M3 pilots (4)")
-    _p, n = t5_winch_pedestals()
+    _p, n = t5_roof()
     cutters.extend(n)
-    notes.append("T5 winch pedestal M3 pilots (2, Phase 7 reserve)")
-    _p, n = t5_gps_cups(shell_tm)
-    cutters.extend(n)
-    notes.append("T5 GPS x2 dorsal recess + SMA bore + 4 x M2 ring pilots")
+    notes.append("GPS x2 roof edge openings, node hanger rib screw holes and nut slots")
     _p, n = t5_chin_shelf_bosses()
     cutters.extend(n)
     notes.append("T5e chin-shelf boss M3 pilots (4)")
@@ -2094,12 +2060,9 @@ def build_positives(shell_tm, envelope_tm=None):
         p, _n = t5_cradle_hangers()
         feats.extend(p)
         notes.append("T5 battery-cradle roof hangers (4)")
-    p, _n = t5_winch_pedestals()
+    p, _n = t5_roof()
     feats.extend(p)
-    notes.append("T5 winch pedestal columns (2, Phase 7 reserve)")
-    p, _n = t5_gps_cups(shell_tm)
-    feats.extend(p)
-    notes.append("T5 GPS antenna cups (2)")
+    notes.append("GPS opening rims (2), node hanger ribs (4)")
     p, _n = t5_chin_shelf_bosses()
     feats.extend(p)
     notes.append("T5e chin node shelf floor bosses (4)")

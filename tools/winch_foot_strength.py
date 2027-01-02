@@ -35,12 +35,14 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "airframe", "stls", "fuselage", "
 import belly_panel_fastener_load as bpl  # noqa: E402
 import brief_h5_fe as fe  # noqa: E402
 import generate_cargo_mounts as gcm  # noqa: E402
+import hull_datums as hd  # noqa: E402
 from fdm_materials import design  # noqa: E402
 
 DX, DY, DZ = 0.8, 0.8, 0.5
 X = np.arange(-47.5 + DX / 2, 47.5, DX)
 Y = np.arange(298.0 + DY / 2, 424.0, DY)
-Z = np.arange(87.0 + DZ / 2, 136.0, DZ)
+Z0, ZI, ZA = hd.BELLY_Z, hd.PANEL_IN_Z, hd.WINCH_AXLE_Z
+Z = np.arange(Z0 + DZ / 2, ZA + 17.0, DZ)
 PSI = 145.038
 F_LINE, FS = bpl.F_LINE_BREAK, 1.5
 CRASH_G, WINCH_G = 79.4, 150.0       # winch, servo, line and hook; ESTIMATE from the ledger rows
@@ -67,9 +69,9 @@ def bricks(mesh: trimesh.Trimesh) -> np.ndarray:
 
 def panel(cutter: trimesh.Trimesh | None) -> np.ndarray:
     v = np.zeros((len(X), len(Y), len(Z)), bool)
-    v[:, :, Z < 89.0] = True
+    v[:, :, Z < ZI] = True
     edge = (np.abs(X)[:, None] > 47.5 - EDGE_W) | ((Y < 298 + EDGE_W) | (Y > 424 - EDGE_W))[None]
-    v[:, :, Z < 87.0 + EDGE_T] |= edge[:, :, None]
+    v[:, :, Z < Z0 + EDGE_T] |= edge[:, :, None]
     gx, gy = np.meshgrid(X, Y, indexing="ij")
     v[np.hypot(gx, gy - 339.4) < 13.8] = False            # fairlead
     return v if cutter is None else v & ~bricks(cutter)
@@ -90,7 +92,7 @@ def solve(foot: trimesh.Trimesh, cutter: trimesh.Trimesh | None) -> dict[str, di
     used, conn = np.unique(raw, return_inverse=True)
     conn = conn.reshape(raw.shape)
     n = len(used)
-    p = np.c_[-47.5 + used // (ny * nz) * DX, 298.0 + used // nz % ny * DY, 87.0 + used % nz * DZ]
+    p = np.c_[-47.5 + used // (ny * nz) * DX, 298.0 + used // nz % ny * DY, Z0 + used % nz * DZ]
     dof = (conn[:, :, None] * 3 + np.arange(3)).reshape(len(conn), 24)
     kk = sp.coo_matrix((np.tile(ke.ravel(), len(conn)),
                         (np.repeat(dof, 24, 1).ravel(), np.tile(dof, 24).ravel())),
@@ -104,9 +106,9 @@ def solve(foot: trimesh.Trimesh, cutter: trimesh.Trimesh | None) -> dict[str, di
     upper = sp.triu(kk, format="csr")
     direct.factorize(upper)
 
-    r = np.hypot(p[:, 1] - 356.5, p[:, 2] - 119.0)
+    r = np.hypot(p[:, 1] - 356.5, p[:, 2] - ZA)
     seat = (p[:, 0] < -14.0) & (p[:, 0] > -24.5) & (r > 5.5) & (r < 9.5)
-    port = (np.abs(p[:, 0] - 22.0) < 7.0) & (np.abs(p[:, 1] - 356.5) < 20.0) & (p[:, 2] == 89.0)
+    port = (np.abs(p[:, 0] - 22.0) < 7.0) & (np.abs(p[:, 1] - 356.5) < 20.0) & (p[:, 2] == ZI)
     share = SEAT_P / (SEAT_P - SEAT_S)
     crash = 0.5 * WINCH_G * 1e-3 * 9.80665 * CRASH_G * FS
     cx, cy = X[ei], Y[ej]

@@ -28,6 +28,7 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cargo_hook_fit as hook  # noqa: E402
+import hull_datums as hd  # noqa: E402
 from fdm_materials import design  # noqa: E402
 
 IN, LBF = 25.4, 4.44822
@@ -38,7 +39,7 @@ APEX = hook.apex_z(TH)
 # Stowed pose: hook plane parallel to the skin, apex forward, pivot here
 PIVOT = (-21.6, 369.1)
 LINE = (0.0, 339.4)                # line and socket axis
-BELLY_Z = 87.0                     # outside face, hull frame
+BELLY_Z = hd.BELLY_Z               # outside face, hull frame
 SKIN = 2.0
 
 # Heights above the outside face
@@ -69,7 +70,7 @@ REC_X, REC_Y = 31.8, ((298.0, 328.0), (341.0, 371.0))       # wide land at starb
 END_WIDE_Y = 408.3
 OBSERVER = unary_union([box(-5, 372, 15, 421.5), Point(-7.5, 413).buffer(3.5),
                         box(-7.5, 409.5, -4, 416.5)])
-WINCH_LOW_Z = 104.0                # lowest moving winch part over the panel (ratchet ring)
+WINCH_LOW_Z = hd.WINCH_AXLE_Z - 15.0  # lowest moving winch part over the panel (ratchet ring)
 
 
 def outline() -> Any:

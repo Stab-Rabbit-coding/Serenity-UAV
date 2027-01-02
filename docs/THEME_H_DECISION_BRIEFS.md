@@ -588,7 +588,7 @@ opens only to reach fuses, the winch or a board.
 | Frame width at each fastener | 0.62 in (15.7 mm) | 0.52 in (13.3 mm) |
 | Frame thickness needed | 0.143 in (3.6 mm) | 0.152 in (3.9 mm); 0.157 in (4.0 mm) planned |
 | Mass of ten, neither yet in the ledger | 1.1 oz (30 g), stud ASSUMED | 0.5 oz (13 g) ESTIMATE |
-| Panel removal | 24 deg tilt | 24 deg tilt, same fastener places (2027-01-02: 30 deg past the real hull walls, `tools/belly_panel_way_out.py`) |
+| Panel removal | 24 deg tilt | 24 deg tilt, same fastener places (2027-01-02: 30 deg past the real hull walls, tipping while lowering, panel flush with the canonical belly, `tools/belly_panel_way_out.py`) |
 
 Steel nuts, not heat-set inserts, because a dropped load or a broken line pulls straight on them. The winch,
 fairlead and gasket do not change. The engraved text on the panel changes from fasteners to screws, and line 1,

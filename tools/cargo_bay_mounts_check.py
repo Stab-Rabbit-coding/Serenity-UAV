@@ -43,8 +43,8 @@ PLACED = {"Flight Engineer power": (-27, 28, 318, 375, 163, 208),
           "Flight Engineer logic": (-9, 9, 378, 418, 169, 229),
           "tail speed controller": (21, 36, 308, 341, 88, 132),
           "RCS gateway": (-17, 8.5, 322, 371, 210.4, 224),
-          "winch stack": (-24, 25.5, 331, 370.5, 89, 136),
-          "winch servo": (25, 56.9, 348.3, 380.3, 113, 125),
+          "winch stack": (-24, 25.5, 331, 370.5, 82, 129),
+          "winch servo": (25, 56.9, 345.04, 379.54, 106, 118),
           "winch pawl and solenoid": (-26, -10, 368.5, 407.5, 108.9, 134.6)}
 BOARDS = (11.19, 25.6, 384.0, 419.0, 164.5, 219.5)  # N4 cape and PB2-I; N2 is its mirror
 # Tall parts on the capes' outer faces, through the carrier windows (gen_bay_a_fwd_mounts.py)
@@ -52,8 +52,8 @@ XFMR = (-31.25, -25.6, 392.9, 404.1, 205.9, 218.1)   # N2, TACCO T-RMII2
 JPWM = (25.6, 35.25, 411.3, 416.4, 191.5, 211.9)    # N4, Pilot J-PWM, no plug
 PWR = {"N2 power connector": (-32.24, -25.6, 405.7, 411.7, 190.7, 201.9),
        "N4 power connector": (25.6, 32.24, 396.6, 407.8, 212.9, 218.9)}
-OBS_BOARD = (3.0, 4.6, 372.0, 422.0, 97.0, 155.0)
-LEGS = 12                                           # lg_r6_3_0in_hull_legs in wall_meshes()
+OBS_BOARD = (3.0, 4.6, 372.0, 422.0, 85.0, 143.0)
+LEGS = 11                                           # lg_r6_3_0in_hull_legs in wall_meshes()
 LOAD = 135.5                                        # N per node, FOS 3.0 included
 SCREW_Z = (167.5, 216.5)
 ALLOW = 86.0 - 6.0                                  # MPa [REF-MAT-019], X-Y
@@ -121,6 +121,7 @@ def main() -> int:
     walls = [w if hasattr(w, "vertices") else w[-1] for w in cdl.wall_meshes()]
     doors = [i for i, w in enumerate(walls) if w.bounds[1][2] < 92.0]
     parts = {n: trimesh.load_mesh(os.path.join(STL, n + ".stl")) for n in (*NODE, OBS)}
+    parts[OBS].apply_translation([0.0, 0.0, 0.05])   # off the old skin, which ends at Z 82.03
     gear = {k: block(v) for k, v in PLACED.items()}
     gear["Observer board"] = block(OBS_BOARD)
     # Envelopes of the parts that have no printed mesh: motors, brake solenoids, controller boards.

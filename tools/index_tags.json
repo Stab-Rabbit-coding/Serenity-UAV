@@ -2705,6 +2705,14 @@
       ],
       "archived": false
     },
+    "airframe/stls/fuselage/cargo/cargo_gps_lid.stl": {
+      "description": "STL mesh (binary)",
+      "tags": [
+        "cad-mesh",
+        "structural"
+      ],
+      "archived": false
+    },
     "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl": {
       "description": "STL mesh (binary)",
       "tags": [
@@ -2770,7 +2778,7 @@
       "archived": false
     },
     "airframe/stls/fuselage/cargo/cargo_observer_mount.stl": {
-      "description": "STL mesh (ASCII): OpenSCAD_Model",
+      "description": "STL mesh (binary)",
       "tags": [
         "cad-mesh",
         "structural"
@@ -11646,7 +11654,7 @@
       "archived": false
     },
     "current-specification/bom_revU.csv": {
-      "description": "Bill of materials, CSV (296 items)",
+      "description": "Bill of materials, CSV (297 items)",
       "tags": [
         "bom",
         "specification"
@@ -13639,6 +13647,13 @@
       "archived": false
     },
     "docs/figures/pack_hatch_seal.png": {
+      "description": "Rendered image / reference photo",
+      "tags": [
+        "documentation"
+      ],
+      "archived": false
+    },
+    "docs/figures/roof_rebuild.png": {
       "description": "Rendered image / reference photo",
       "tags": [
         "documentation"
@@ -19189,7 +19204,7 @@
       "archived": false
     },
     "tools/cargo_duct_layout_fit.py": {
-      "description": "cargo_duct_layout_fit.py -- the sealed cargo bay as the tail EDF's air duct, with its",
+      "description": "Python script",
       "tags": [
         "build-tooling"
       ],
@@ -19579,8 +19594,15 @@
       ],
       "archived": false
     },
+    "tools/generate_roof_rebuild.py": {
+      "description": "The dorsal roof back to its canonical shape, with the GPS pair at its port and starboard edges.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/gps_seat_fit.py": {
-      "description": "Where can a flat GPS antenna sit in the dorsal roof without standing proud of the skin?",
+      "description": "GPS fit: the pair at the roof edges, what sky they see, and their CAN-FD boards below.",
       "tags": [
         "build-tooling"
       ],
@@ -20478,6 +20500,20 @@
       ],
       "archived": false
     },
+    "tools/roof_rebuild_fig.py": {
+      "description": "roof_rebuild_fig.py -- picture of the dorsal roof before and after the rebuild (WBS GPS-SEAT).",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
+    "tools/roof_rebuild_strength.py": {
+      "description": "roof_rebuild_strength.py -- is the rebuilt dorsal roof as strong as the one it replaces?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/scad_flatten.py": {
       "description": "scad_flatten.py -- flatten an OpenSCAD file that layers parameter overrides on a base file.",
       "tags": [
@@ -20810,8 +20846,15 @@
       ],
       "archived": false
     },
+    "tools/tests/test_generate_roof_rebuild.py": {
+      "description": "generate_roof_rebuild.py: canonical outside, inside the roof edge, ribs where hangers bolt.",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/tests/test_gps_seat_fit.py": {
-      "description": "tools/gps_seat_fit.py: the seat height follows the roof, and the receiver check can fail.",
+      "description": "gps_seat_fit.py: tilted antennas see more sky in a bank, and the receiver check can fail.",
       "tags": [
         "build-tooling"
       ],
@@ -21642,6 +21685,7 @@
       "docs/figures/odb_theme_n_f.png",
       "docs/figures/pack_hatch.png",
       "docs/figures/pack_hatch_seal.png",
+      "docs/figures/roof_rebuild.png",
       "docs/figures/som_fit.png",
       "docs/figures/som_numbers.png",
       "docs/figures/trunnion_interface_angular.png",
@@ -22980,6 +23024,7 @@
       "airframe/stls/fuselage/cargo/cargo_door_stbd.stl",
       "airframe/stls/fuselage/cargo/cargo_drv8833_tray.stl",
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
+      "airframe/stls/fuselage/cargo/cargo_gps_lid.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
       "airframe/stls/fuselage/cargo/cargo_hook_arm.stl",
@@ -23418,6 +23463,7 @@
       "airframe/stls/fuselage/cargo/cargo_door_stbd.stl",
       "airframe/stls/fuselage/cargo/cargo_drv8833_tray.stl",
       "airframe/stls/fuselage/cargo/cargo_fpv_bezel.stl",
+      "airframe/stls/fuselage/cargo/cargo_gps_lid.stl",
       "airframe/stls/fuselage/cargo/cargo_gps_retention_ring.stl",
       "airframe/stls/fuselage/cargo/cargo_hinge_retention.stl",
       "airframe/stls/fuselage/cargo/cargo_hook_arm.stl",
@@ -26094,6 +26140,7 @@
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
       "tools/generate_pack_hatch.py",
+      "tools/generate_roof_rebuild.py",
       "tools/gps_seat_fit.py",
       "tools/hatch_seal.py",
       "tools/hatch_seal_fe.py",
@@ -26213,6 +26260,8 @@
       "tools/purge_stale_fcstd_objects.py",
       "tools/rcs_jets.py",
       "tools/rear_cone_layout_fit.py",
+      "tools/roof_rebuild_fig.py",
+      "tools/roof_rebuild_strength.py",
       "tools/scad_flatten.py",
       "tools/servo_cover_bosses.py",
       "tools/servo_thermal_standoff.py",
@@ -26259,6 +26308,7 @@
       "tools/tests/test_fdm_materials.py",
       "tools/tests/test_gen_ga_drawings.py",
       "tools/tests/test_gen_todo_date_stamp.py",
+      "tools/tests/test_generate_roof_rebuild.py",
       "tools/tests/test_gps_seat_fit.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",

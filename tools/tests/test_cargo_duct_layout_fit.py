@@ -135,7 +135,8 @@ def test_moving_an_envelope_into_the_stream_fails_the_gate(ev):
     # the least-area bay station (no station is pinched once N2/N4/Observer are re-laid, OQ6)
     pinch = min((y for y in ev["stations"] if cd.BAY_Y0 <= y <= cd.BAY_Y1),
                 key=lambda y: ev["final"][y])
-    moved = replace(esc, x0=-40.0, x1=40.0, y0=pinch - 5.0, y1=pinch + 5.0, z0=120.0, z1=160.0)
+    # 80 mm tall, was 40: the flush belly panel (2027-01-02) gives the stream more room to spare
+    moved = replace(esc, x0=-40.0, x1=40.0, y0=pinch - 5.0, y1=pinch + 5.0, z0=120.0, z1=200.0)
     assert not cd.stream_ok(moved, others)
     wall = cd.Box("wall", -70, 70, 360, 364, 90, 200)  # a bulkhead across the bay
     assert not cd.stream_ok(wall, others)

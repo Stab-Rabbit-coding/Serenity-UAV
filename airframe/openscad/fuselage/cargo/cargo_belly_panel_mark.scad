@@ -5,8 +5,8 @@
 // Owner 2026-12-27: "Add an engraved instruction mark on the exterior of the belly panel to
 // indicate this required removal process."  The winch servo overhangs the port edge of the
 // opening, so the panel cannot drop straight out: it must tip starboard edge down.  Sequence and
-// tilt come from tools/belly_panel_way_out.py (2027-01-02: 0.4 in then tip, was 0.9 in, which ran
-// the winch servo into the hull's port wall).
+// tilt come from tools/belly_panel_way_out.py (2027-01-02, panel flush with the canonical belly:
+// lower and tip together to 30 deg; a straight drop runs the servo into the hull port wall).
 //
 // Reads from below with the nose up (starboard is then on the reader's left).  The text sits
 // forward of the fairlead flange (Y 325) and aft of the panel's forward land.  The arrow is on the
@@ -36,8 +36,8 @@ FONT = "Liberation Sans:style=Bold";
 // turns, since the packs load through the roof hatch (Brief H5 X1; WBS HATCH-FAST-1).
 LINES = ["PULL ROOF ARMING PLUG",
          "1 REMOVE 10 SCREWS",
-         "2 LOWER LEVEL 0.4 IN",
-         "3 TIP STBD DOWN, LOWER ON",
+         "2 LOWER + TIP STBD DOWN",
+         "3 AT 30 DEG LOWER OUT",
          "4 DRAW OUT, UNPLUG LEADS"];
 ARROW = [-34.0, 333.0];          // tail end, starboard side, forward of the hook pocket (Y 343) and
                                  // clear of its forward screw at (-23, 337)

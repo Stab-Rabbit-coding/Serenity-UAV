@@ -269,7 +269,7 @@ def make_winch_spool():
 # Every value not in the spec is marked ASSUMED below.
 # ---------------------------------------------------------------------------
 
-WINCH_AXLE_H = 30.0         # axle above the panel face (duct tool: spool Z 119, belly 89)
+WINCH_AXLE_H = 30.0         # axle above the panel face (hull_datums: axle Z 112, panel 82)
 # --- one-clutch winch (owner 2026-12-26, Brief S7-PAWL C).  All X stations: part frame, mm ---
 TUBE_OD, TUBE_ID = 9.525, 7.747                     # 3/8 in x 0.035 in wall 304 tube
 TUBE_X = (-19.0, 26.0)
@@ -522,7 +522,7 @@ STOW_CUT_GAP = 0.3                                   # panel cutout around the p
 PANEL_IN_X, PANEL_AFT_Y = -37.1, 408.0               # panel removal path; aft frame land
 LAND_WIDE_X = -30.7                                  # 1 mm off the wide land, starboard screws
 LAND_WIDE_Y = ((297.0, 329.0), (340.0, 372.0))
-AXLE_Y, AXLE_Z = 356.5, 119.0                        # axle frame origin, hull frame
+AXLE_Y, AXLE_Z = 356.5, 112.0                        # hull frame; hull_datums.WINCH_AXLE_Z
 
 
 def _plan(x0, x1, y0, y1):

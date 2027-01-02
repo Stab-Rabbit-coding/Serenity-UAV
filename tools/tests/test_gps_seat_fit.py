@@ -1,4 +1,4 @@
-"""tools/gps_seat_fit.py: the seat height follows the roof, and the receiver check can fail."""
+"""gps_seat_fit.py: tilted antennas see more sky in a bank, and the receiver check can fail."""
 import sys
 from pathlib import Path
 
@@ -8,13 +8,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import gps_seat_fit as g  # noqa: E402
 
 
-def test_seat_on_a_flat_and_a_sloped_roof():
-    part = g.PARTS["SAM-M10Q, 1 in board"]
-    flat = g.seat_z(lambda p: np.full(len(p), 240.0), 20.0, 390.0, part)
-    assert np.isclose(flat, 240.0 - part[3])
-    # a slope makes the outboard edge govern, so the seat drops
-    sloped = g.seat_z(lambda p: 240.0 - 0.5 * (p[:, 0] - 20.0), 20.0, 390.0, part)
-    assert sloped < 240.0 - part[3]
+def test_tilted_pair_sees_more_sky_in_a_bank():
+    flat, edge = g.sky(0.0, 30.0), g.sky(28.5, 30.0)
+    assert edge[2] > flat[2] + 0.08
+    assert edge[0] < flat[0]                     # the price: the low side antenna alone sees less
+    assert np.isclose(g.sky(0.0, 0.0)[2], 1.0)
 
 
 def test_receiver_check_finds_the_node_beside_it(monkeypatch):
