@@ -1027,6 +1027,7 @@ T5_M25_D = _fs("2-56").insert  # #2-56 heat-set insert bore, 0.126 in, Observer 
 T5_GPS_STATIONS = ((34.85, 397.70), (-35.15, 397.70))  # R1 ((-135, 92), (-205, 92))   # (X, Y) dorsal, port / stbd
 # 1 in square antennas, both stations kept (owner 2026-12-28); 25 mm patch
 # [REF-SENSOR-075]; the fallback [REF-SENSOR-074] is 25.1 +-0.3 mm.  The antenna is bonded in, so the ring and its four screws are gone.
+# SUPERSEDED 2026-12-29 (owner: u-blox SAM-M10Q): redraw at S48 from tools/gps_seat_fit.py, WBS GPS-SEAT.
 T5_GPS_CUP_OD, T5_GPS_RECESS_SQ, T5_GPS_RECESS_H = 40.0, 25.8, 6.0
 T5_GPS_LEAD_D = 6.5              # the lead and its U.FL plug pass through the cup floor
 T5_WINCH_PEDESTAL_X = (clf.HOIST_XS[0] - clf.DRUM_L / 2 - 5.0,

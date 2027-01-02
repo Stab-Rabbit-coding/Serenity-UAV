@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2027-01-02",
   "files": {
     ".clang-format": {
       "description": "clang-format configuration for the Serenity UAV firmware sources.",
@@ -19540,6 +19540,13 @@
       ],
       "archived": false
     },
+    "tools/gps_seat_fit.py": {
+      "description": "Where can a flat GPS antenna sit in the dorsal roof without standing proud of the skin?",
+      "tags": [
+        "build-tooling"
+      ],
+      "archived": false
+    },
     "tools/hatch_seal.py": {
       "description": "hatch_seal.py -- shared geometry for the hidden gaskets under the two roof hatches (mm).",
       "tags": [
@@ -20753,6 +20760,13 @@
       "tags": [
         "build-tooling",
         "project-tracking"
+      ],
+      "archived": false
+    },
+    "tools/tests/test_gps_seat_fit.py": {
+      "description": "tools/gps_seat_fit.py: the seat height follows the roof, and the receiver check can fail.",
+      "tags": [
+        "build-tooling"
       ],
       "archived": false
     },
@@ -26016,6 +26030,7 @@
       "tools/generate_lg_a1b_housing.py",
       "tools/generate_lg_bays.py",
       "tools/generate_pack_hatch.py",
+      "tools/gps_seat_fit.py",
       "tools/hatch_seal.py",
       "tools/hatch_seal_fe.py",
       "tools/head_layout_fit.py",
@@ -26179,6 +26194,7 @@
       "tools/tests/test_fdm_materials.py",
       "tools/tests/test_gen_ga_drawings.py",
       "tools/tests/test_gen_todo_date_stamp.py",
+      "tools/tests/test_gps_seat_fit.py",
       "tools/tests/test_hover_trim_rcs.py",
       "tools/tests/test_joint_register.py",
       "tools/tests/test_mesh_field.py",

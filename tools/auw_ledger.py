@@ -496,7 +496,7 @@ NACELLE = {
 }
 
 EXCLUDED = {
-    "ANT-GPS-PATCH25": "inside the 10 g GPS puck rows (no maker's mass)",
+    "GPS-SAM-M10Q": "priced port and stbd in the SAM-M10Q rows, with their boards",
     # Counted twice until 2026-12-27: the 158 g row already holds fuses, holders and shunts.
     "FUSE-MAIN-150A": "inside the Flight Engineer 158 g assembly row",
     "FUSE-ESC-40A": "inside the Flight Engineer 158 g assembly row",
@@ -507,7 +507,7 @@ EXCLUDED = {
     "BATT-6S-4000": "the configurations pick ONE battery",
     "PRINT-BAY-A-HATCH-COVER": "the roof panel is inside the published merged hull's mass "
                                "(the hatch opening is cut only in the separate _hatch mesh)",
-    "PACK-SPACER": "priced by twin_pack_items() (ASSUMED), hover_twin_2200 only",
+    "PACK-SPACER": "priced by twin_pack_items() (ESTIMATE), hover_twin_2200 only",
     "CONN-ARMING-SOCKET": "priced in the gap row for the roof arming plug (ESTIMATE)",
     "CONN-ARMING-PIN": "priced in the gap row for the roof arming plug (ESTIMATE)",
     "CELL-6S-2200": "the two twin-pack cells; priced from this row by twin_pack_items() in "
@@ -634,15 +634,21 @@ GAPS = [
      ((float(PITOT_TIP_C[0]), float(PITOT_TIP_C[1]), float(PITOT_TIP_C[2])),
       "head_layout_fit PITOT_TUBE_A (the probe is ~10 mm forward)"),
      "ASSUMED 3 g -- the probe is owner-built (head_layout_fit PITOT-01); weigh at build"),
-    # Isolated CAN-FD GPS pucks for the two dorsal cups (owner 2026-10-12, avionics/WBS.md, open
-    # item): neither had a mass row.  No part is selected and no board exists, so 10 g each is
-    # ASSUMED, a placeholder to weigh against.  X, Y are merge_cargo_interior.T5_GPS_STATIONS.
-    ("GPS puck, isolated CAN-FD (port cup)", 10.0,
-     ((34.85, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z of the cups"),
-     "ASSUMED 10 g -- no part selected; weigh at build"),
-    ("GPS puck, isolated CAN-FD (stbd cup)", 10.0,
-     ((-35.15, 397.7, 225.0), "merge_cargo_interior T5_GPS_STATIONS; Z of the cups"),
-     "ASSUMED 10 g -- no part selected; weigh at build"),
+    # Two u-blox SAM-M10Q GPS modules, antenna inside (owner 2026-12-29, WBS GPS-SEAT), each on a
+    # 1 in board, and their isolated CAN-FD boards.  No CAN-FD board exists: 10 g each stays
+    # ASSUMED and stands for that board and its leads alone.  Stations: tools/gps_seat_fit.py.
+    ("GPS module SAM-M10Q on a 1 in board (port)", 7.0,
+     ((17.8, 390.0, 232.0), "gps_seat_fit nearest flush seat; Z mid height"),
+     "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board"),
+    ("GPS module SAM-M10Q on a 1 in board (stbd)", 7.0,
+     ((-17.8, 390.0, 232.0), "gps_seat_fit nearest flush seat; Z mid height"),
+     "maker's 5.6 g module [REF-SENSOR-077] + 1.4 g ESTIMATE for the 1 in board"),
+    ("GPS CAN-FD board, isolated (port)", 10.0,
+     ((6.0, 398.0, 211.0), "gps_seat_fit RECEIVER_AT, center"),
+     "ASSUMED 10 g -- no board exists; weigh at build"),
+    ("GPS CAN-FD board, isolated (stbd)", 10.0,
+     ((-6.0, 398.0, 211.0), "gps_seat_fit RECEIVER_AT, center"),
+     "ASSUMED 10 g -- no board exists; weigh at build"),
     ("CAN-PERIPH-GW-1 gateway (winch)", 6.0, WINCH_ST,
      "ESTIMATE 6 g, N_STACKS=1 gateway board -- no BOM row"),
     # Nacelle angle gateways, one in each wing (owner 2026-12-28, avionics/WBS.md WING-GW).
@@ -893,9 +899,9 @@ def twin_pack_items() -> list[Item]:
                  (sgn * twin.LANE_X, y, twin.TRAY_ZC), inertia,
                  "head_layout_fit CELL_G; twin_head_pack_fit tray lane; solid box", "BOM")
             for side, sgn in (("port", 1.0), ("stbd", -1.0))] + [
-        Item("Pack spacers (2)", "GAP", 1.0,
+        Item("Pack spacers (2)", "GAP", 1.06,
              (0.0, twin.TRAY_Y0 + twin.PACK_SPACER_T / 2, twin.TRAY_ZC), None,
-             "ASSUMED: 2 x 5.2 cm3 of firm closed-cell foam ahead of the packs", "GAP")]
+             "ESTIMATE: 2 x 0.53 x 1.52 in PORON 4701-60, 1/8 in + 1/32 in [REF-MAT-023]", "GAP")]
 
 
 # ---------------------------------------------------------------------------
